@@ -21,7 +21,12 @@ public enum MagicMaterial {
      * an
      * MV electric blast furnace for its ingots: LV to MV.
      */
-    STARMETAL("Starmetal", 31740, new short[] { 64, 72, 190, 0 }, 1800, true, 120);
+    STARMETAL("Starmetal", 31740, new short[] { 64, 72, 190, 0 }, 1800, true, 120),
+    /**
+     * Valier Embers' MV hybrid alloy: Dawnstone and Starmetal, 1 : 1 (GT mixer). Melts at 2100 K: an MV electric blast
+     * furnace. Registered after both of its parts.
+     */
+    DUSKMETAL("Duskmetal", 31754, new short[] { 96, 72, 120, 0 }, 2100, true, 120);
 
     /** The name GT shows; its ore dictionary suffix is the same without spaces ("ingotDawnstone"). */
     public final String displayName;

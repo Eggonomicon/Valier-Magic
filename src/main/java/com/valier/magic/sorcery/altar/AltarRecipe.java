@@ -17,6 +17,14 @@ public final class AltarRecipe {
     final ItemStack output;
     public final int starlight;
     public final int ticks;
+    /** The result takes the Rock Crystal properties (size, purity, cut) of the crystal in the grid. */
+    public boolean keepsCrystal;
+
+    /** Marks the recipe as one whose result keeps the grid crystal's properties. */
+    public AltarRecipe keepCrystal() {
+        keepsCrystal = true;
+        return this;
+    }
 
     public AltarRecipe(String id, ItemStack output, int starlight, int ticks, Object... grid) {
         if (grid.length != 9) throw new IllegalArgumentException(id + ": grid needs 9 cells");

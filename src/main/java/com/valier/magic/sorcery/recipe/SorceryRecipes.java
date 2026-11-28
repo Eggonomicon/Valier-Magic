@@ -171,6 +171,22 @@ public final class SorceryRecipes {
                 null,
                 marble("bricks", 1),
                 null));
+        // The Starlit Crystal (LV socket gem): a rock crystal set in Dawnstone, Valier Embers' metal.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "starlit_crystal",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(1),
+                500,
+                240,
+                null,
+                "circuitBasic",
+                null,
+                "plateDawnstone",
+                crystal,
+                "plateDawnstone",
+                null,
+                ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                null).keepCrystal());
         ValierSorcery.LOG.info(
             "Valier Sorcery: {} Luminous Crafting Table recipes",
             AltarRecipes.all()
@@ -191,6 +207,26 @@ public final class SorceryRecipes {
     private static final class Gt {
 
         static void register() {
+            // The Starlight Generator Mk I: an LV hull with a glass lens to the sky, Dawnstone (Valier Embers' metal)
+            // around a rock crystal, basic circuits. LV, like the rest of Sorcery's start.
+            net.minecraft.item.crafting.CraftingManager.getInstance()
+                .getRecipeList()
+                .add(
+                    new ShapedOreRecipe(
+                        new ItemStack(SorceryBlocks.starlightGenerator),
+                        " G ",
+                        "CHC",
+                        "DRD",
+                        'G',
+                        ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                        'C',
+                        "circuitBasic",
+                        'H',
+                        gregtech.api.enums.ItemList.Hull_LV.get(1),
+                        'D',
+                        "plateDawnstone",
+                        'R',
+                        new ItemStack(SorceryItems.rockCrystal, 1, OreDictionary.WILDCARD_VALUE)));
             gregtech.api.enums.GTValues.RA.stdBuilder()
                 .itemInputs(new ItemStack(SorceryBlocks.rockCrystalOre))
                 .itemOutputs(new ItemStack(SorceryItems.rockCrystal), new ItemStack(SorceryItems.rockCrystal))

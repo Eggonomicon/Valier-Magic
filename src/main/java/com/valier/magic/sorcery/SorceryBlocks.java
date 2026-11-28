@@ -26,6 +26,7 @@ public final class SorceryBlocks {
     public static BlockMarbleStairs marbleStairs;
     public static BlockMarbleSlab marbleSlab, marbleDoubleSlab;
     public static BlockLuminousTable luminousTable;
+    public static com.valier.magic.sorcery.machine.BlockStarlightGenerator starlightGenerator;
 
     static void register() {
         rockCrystalOre = reg(new BlockRockCrystalOre(), "rock_crystal_ore");
@@ -42,6 +43,10 @@ public final class SorceryBlocks {
             .registerBlock(marbleDoubleSlab, SlabItem.class, "marble_double_slab", marbleSlab, marbleDoubleSlab, true);
         luminousTable = reg(new BlockLuminousTable(), "luminous_table");
         GameRegistry.registerTileEntity(TileLuminousTable.class, "valiermagic.luminous_table");
+        starlightGenerator = reg(new com.valier.magic.sorcery.machine.BlockStarlightGenerator(), "starlight_generator");
+        GameRegistry.registerTileEntity(
+            com.valier.magic.sorcery.machine.TileStarlightGenerator.class,
+            "valiermagic.starlight_generator");
     }
 
     private static <B extends Block> B reg(B block, String name) {

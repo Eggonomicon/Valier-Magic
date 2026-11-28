@@ -36,12 +36,14 @@ public final class SorceryItems {
     public static ItemRockCrystal rockCrystal;
     public static ItemResonatingWand wand;
     public static ItemAstralTome tome;
+    public static com.valier.magic.sorcery.socket.ItemStarlitCrystal starlitCrystal;
 
     static void register() {
         component = reg(new ItemComponent(), "sorcery_component");
         rockCrystal = reg(new ItemRockCrystal(), "rock_crystal");
         wand = reg(new ItemResonatingWand(), "resonating_wand");
         tome = reg(new ItemAstralTome(), "astral_tome");
+        starlitCrystal = reg(new com.valier.magic.sorcery.socket.ItemStarlitCrystal(), "starlit_crystal");
         OreDictionary.registerOre("gemAquamarine", ItemComponent.make(ItemComponent.AQUAMARINE, 1));
         OreDictionary.registerOre("crystalRock", new ItemStack(rockCrystal, 1, OreDictionary.WILDCARD_VALUE));
         OreDictionary.registerOre(

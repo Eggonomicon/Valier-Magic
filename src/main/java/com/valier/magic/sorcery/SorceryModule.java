@@ -35,6 +35,7 @@ public final class SorceryModule implements Module {
         ValierSorcery.proxy = makeProxy(event.getSide());
         SorceryBlocks.register();
         SorceryItems.register();
+        com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework
         ValierSorcery.NET.registerMessage(SkyMessage.Handler.class, SkyMessage.class, 0, Side.CLIENT);
         ValierSorcery.NET.registerMessage(WandMessage.Handler.class, WandMessage.class, 1, Side.CLIENT);
         ValierSorcery.NET.registerMessage(KnowledgeMessage.Handler.class, KnowledgeMessage.class, 2, Side.CLIENT);
@@ -61,6 +62,8 @@ public final class SorceryModule implements Module {
     @Override
     public void postInit(FMLPostInitializationEvent event) {
         com.valier.magic.sorcery.recipe.SorceryRecipes.registerMachines(); // GregTech machine recipes
+        if (cpw.mods.fml.common.Loader.isModLoaded("gregtech"))
+            com.valier.magic.sorcery.socket.SorcerySockets.gregTechRecipes();
         com.valier.magic.sorcery.world.OreFeatures.resolveHosts();
     }
 

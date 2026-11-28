@@ -211,6 +211,35 @@ def luminous_table():
     save(bottom, 'blocks', 'luminous_table_bottom.png')
 
 
+def starlight_generator():
+    """An LV-grey machine casing; on top a ring of Dawnstone round a lens onto the night sky; sides with a glowing
+    blue-white window and Dawnstone bands."""
+    casing = (150, 152, 160)
+    dawn = (166, 120, 60)
+    top = noise_img(16, casing, 0.08, 31)
+    d = ImageDraw.Draw(top)
+    d.ellipse([2, 2, 13, 13], fill=dawn + (255,))
+    d.ellipse([4, 4, 11, 11], fill=(22, 26, 64, 255))
+    px = top.load()
+    for (x, y) in ((6, 6), (9, 7), (7, 9), (8, 5)):
+        px[x, y] = (210, 225, 255, 255)
+    px[5, 5] = (255, 255, 255, 220)
+    bevel(top, shade(casing, 1.2)[:3], shade(casing, 0.6)[:3])
+    save(top, 'blocks', 'starlight_generator_top.png')
+    side = noise_img(16, casing, 0.08, 32)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 2, 15, 3], fill=dawn + (255,))
+    ds.rectangle([0, 12, 15, 13], fill=dawn + (255,))
+    ds.rectangle([5, 5, 10, 10], fill=(30, 40, 96, 255))
+    ds.rectangle([6, 6, 9, 9], fill=(120, 160, 255, 255))
+    side.load()[7, 7] = (235, 245, 255, 255)
+    bevel(side, shade(casing, 1.2)[:3], shade(casing, 0.6)[:3])
+    save(side, 'blocks', 'starlight_generator_side.png')
+    bottom = noise_img(16, casing, 0.08, 33)
+    bevel(bottom, shade(casing, 1.2)[:3], shade(casing, 0.6)[:3])
+    save(bottom, 'blocks', 'starlight_generator_bottom.png')
+
+
 # ---------------------------------------------------------------- items
 
 def item(draw_fn, name):
@@ -253,6 +282,16 @@ def resonating_wand(img, d):
     d.line([(3, 14), (10, 7)], fill=(170, 172, 180, 255))
     d.polygon([(11, 2), (14, 5), (12, 8), (9, 6)], fill=(60, 190, 205, 255), outline=(20, 110, 140, 255))
     img.load()[11, 4] = (190, 250, 250, 255)
+
+
+def starlit_crystal(img, d):
+    d.ellipse([3, 3, 12, 12], outline=(166, 120, 60, 255))
+    d.ellipse([2, 2, 13, 13], outline=(120, 86, 40, 255))
+    d.polygon([(7, 3), (10, 7), (8, 12), (5, 8)], fill=(200, 222, 255, 255), outline=(110, 140, 220, 255))
+    px = img.load()
+    px[7, 5] = (255, 255, 255, 255)
+    for (x, y) in ((3, 4), (12, 11), (12, 4)):
+        px[x, y] = (240, 220, 140, 255)
 
 
 def astral_tome(img, d):
@@ -381,8 +420,9 @@ def main():
     rock_crystal_ore()
     aquamarine_ore()
     luminous_table()
+    starlight_generator()
     for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'),
-                     (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome')):
+                     (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome'), (starlit_crystal, 'starlit_crystal')):
         item(fn, name)
     star()
     line()
