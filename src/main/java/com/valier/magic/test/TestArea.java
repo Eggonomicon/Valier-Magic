@@ -80,6 +80,33 @@ public final class TestArea {
      * A real GregTech iron hammer (with its tool stats), by reflection: GregTech's tool class names interfaces of mods
      * that aren't on the compile path.
      */
+    /**
+     * A GregTech tool ({@code IDMetaTool01} field name, e.g. "PICKAXE") with a head of {@code head} and a wood handle.
+     */
+    public static net.minecraft.item.ItemStack gtTool(String tool, gregtech.api.enums.Materials head) {
+        try {
+            Class<?> c = Class.forName("gregtech.common.items.MetaGeneratedTool01");
+            Object inst = c.getField("INSTANCE")
+                .get(null);
+            Class<?> ids = Class.forName("gregtech.common.items.IDMetaTool01");
+            Object which = ids.getField(tool)
+                .get(null);
+            int id = ids.getField("ID")
+                .getInt(which);
+            return (net.minecraft.item.ItemStack) c
+                .getMethod(
+                    "getToolWithStats",
+                    int.class,
+                    int.class,
+                    gregtech.api.enums.Materials.class,
+                    gregtech.api.enums.Materials.class,
+                    long[].class)
+                .invoke(inst, id, 1, head, gregtech.api.enums.Materials.Wood, null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("GregTech tool " + tool, e);
+        }
+    }
+
     public static net.minecraft.item.ItemStack gtHammer() {
         try {
             Class<?> c = Class.forName("gregtech.common.items.MetaGeneratedTool01");

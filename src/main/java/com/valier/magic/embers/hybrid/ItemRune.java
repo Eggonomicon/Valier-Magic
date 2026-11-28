@@ -45,8 +45,7 @@ public class ItemRune extends ItemSimple implements ISocketable {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        list.add(new ItemStack(item, 1, 1));
-        list.add(new ItemStack(item, 1, 2));
+        for (int t = 1; t <= 3; t++) list.add(new ItemStack(item, 1, t));
     }
 
     @Override

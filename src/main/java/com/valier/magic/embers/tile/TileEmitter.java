@@ -25,7 +25,7 @@ import com.valier.magic.perf.MagicScheduler;
  * or
  * a new link, wakes it); looks again only every second while its source is empty.
  */
-public class TileEmitter extends TileBase implements IEmberStorage {
+public class TileEmitter extends TileBase implements IEmberStorage, IEmberLinkSource {
 
     public static final int MAX_LINK = 32;
 
@@ -48,6 +48,13 @@ public class TileEmitter extends TileBase implements IEmberStorage {
         tz = z;
         sync();
         wake();
+    }
+
+    @Override
+    public boolean link(int x, int y, int z) {
+        if (x == xCoord && y == yCoord && z == zCoord) return false;
+        setTarget(x, y, z);
+        return true;
     }
 
     @Override

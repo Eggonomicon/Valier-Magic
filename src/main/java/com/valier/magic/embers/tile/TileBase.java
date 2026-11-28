@@ -37,6 +37,8 @@ import com.valier.magic.perf.MagicScheduler;
 public abstract class TileBase extends TileEntity implements MagicScheduler.Worker {
 
     protected EmberStorage ember;
+    /** The player who placed this machine (for research triggers), or null. */
+    public java.util.UUID owner;
     private boolean syncPending;
     private long lastSync = -100, lastRun;
 
@@ -185,12 +187,32 @@ public abstract class TileBase extends TileEntity implements MagicScheduler.Work
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
         if (ember != null) ember.writeToNBT(tag, "Ember");
+        if (owner != null) tag.setString("Owner", owner.toString());
     }
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         if (ember != null) ember.readFromNBT(tag, "Ember");
+        if (tag.hasKey("Owner")) try {
+            owner = java.util.UUID.fromString(tag.getString("Owner"));
+        } catch (IllegalArgumentException e) {
+            owner = null;
+        }
+    }
+
+    /** The owner, if online in this world. */
+    public net.minecraft.entity.player.EntityPlayer ownerOnline() {
+        if (owner == null || worldObj == null || worldObj.isRemote) return null;
+        for (Object o : worldObj.playerEntities)
+            if (o instanceof net.minecraft.entity.player.EntityPlayer p && owner.equals(p.getUniqueID())) return p;
+        return null;
+    }
+
+    /** Fires a research event ({@code Codex.event}) for the owner, when the owner is online. */
+    protected void ownerEvent(String key) {
+        net.minecraft.entity.player.EntityPlayer p = ownerOnline();
+        if (p != null) com.valier.magic.codex.Codex.event(p, key);
     }
 
     @Override

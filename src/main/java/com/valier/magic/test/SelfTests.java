@@ -19,7 +19,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Test-server-only checks, enabled with {@code -Dvaliermagic.selftest=true}. Each school registers its steps in preInit
- * with {@link #register}; {@code /vmagic selftest <id>} runs one step, {@code <prefix>*} (e.g. {@code embers.*}) runs
+ * with {@link #register}; {@code /vmagic selftest <id>} runs one step, {@code <prefix>*} (e.g. {@code embers.*}) runs,
+ * comma-separated lists too,
  * every step with that prefix one after another, and {@code all} runs everything. Each check logs
  * {@code [ValierMagic SelfTest] PASS|FAIL <step>: <what>}, each step a {@code SUMMARY} line, and a run ends with a
  * {@code RUN DONE} line.
@@ -58,9 +59,14 @@ public final class SelfTests {
             return;
         }
         List<String> ids = new ArrayList<>();
-        for (String id : STEPS.keySet()) {
-            if ("all".equals(spec) || id.equals(spec)
-                || spec.endsWith("*") && id.startsWith(spec.substring(0, spec.length() - 1))) ids.add(id);
+        // a step, a prefix ("embers.*"), "all", or several of those separated by commas
+        for (String id : STEPS.keySet()) for (String part : spec.split(",")) {
+            String sp = part.trim();
+            if ("all".equals(sp) || id.equals(sp)
+                || sp.endsWith("*") && id.startsWith(sp.substring(0, sp.length() - 1))) {
+                ids.add(id);
+                break;
+            }
         }
         if (ids.isEmpty()) {
             sender.addChatMessage(

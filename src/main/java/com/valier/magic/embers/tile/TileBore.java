@@ -76,6 +76,7 @@ public class TileBore extends TileInventory {
                     insert(out, OUT, false, false);
                     digs++;
                     made += out.stackSize;
+                    if (digs <= 3) ownerEvent("embers.first.bore");
                 }
             }
         } else {

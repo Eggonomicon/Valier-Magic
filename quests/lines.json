@@ -1,0 +1,12 @@
+{
+  "lines": [
+    {
+      "key": "valiermagic",
+      "name": "Valier Magic",
+      "desc": "One craft, two arts. Ember is the fire under the world: metal, heat and machines. Starlight is the light over it: crystals, constellations and altars. Where they meet is the Confluence.",
+      "icon": {"id": "valiermagic:crystal_ember", "damage": 0},
+      "visibility": "UNLOCKED",
+      "after": "Adept Thaumaturgy"
+    }
+  ]
+}

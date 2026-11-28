@@ -18,8 +18,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class ItemRuneStencil extends Item {
 
-    public static final String[] RUNES = { "mending", "haste", "warding", "vigor", "sundering" };
-    public static final int[] COLOURS = { 0x60D070, 0xF0D040, 0x6090F0, 0xE05050, 0xC0C0C0 };
+    public static final String[] RUNES = { "mending", "haste", "warding", "vigor", "sundering", "lumen", "tracking" };
+    public static final int[] COLOURS = { 0x60D070, 0xF0D040, 0x6090F0, 0xE05050, 0xC0C0C0, 0xFFF0A0, 0xB070E0 };
 
     public ItemRuneStencil() {
         setUnlocalizedName("valiermagic.rune_stencil");
@@ -38,6 +38,8 @@ public class ItemRuneStencil extends Item {
             case 2 -> Content.runeWarding;
             case 3 -> Content.runeVigor;
             case 4 -> Content.runeSundering;
+            case 5 -> Content.runeLumen;
+            case 6 -> Content.runeTracking;
             default -> null;
         };
         return rune == null ? null : new ItemStack(rune, 1, tier);

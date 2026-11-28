@@ -76,7 +76,26 @@ public class EntityAncientGolem extends EntityMob {
     }
 
     @Override
+    public boolean attackEntityFrom(net.minecraft.util.DamageSource source, float amount) {
+        if (!worldObj.isRemote && source.getEntity() instanceof net.minecraft.entity.player.EntityPlayer p)
+            com.valier.magic.codex.Codex.event(p, "embers.golem.met");
+        return super.attackEntityFrom(source, amount);
+    }
+
+    /** A ruin's golem (persistent) tells players near it that they found a ruin, every two seconds. */
+    @Override
+    public void onLivingUpdate() {
+        super.onLivingUpdate();
+        if (worldObj.isRemote || ticksExisted % 40 != 0 || !isNoDespawnRequired()) return;
+        for (Object o : worldObj
+            .getEntitiesWithinAABB(net.minecraft.entity.player.EntityPlayer.class, boundingBox.expand(12, 6, 12)))
+            com.valier.magic.codex.Codex.event((net.minecraft.entity.player.EntityPlayer) o, "embers.ruins.found");
+    }
+
+    @Override
     public boolean attackEntityAsMob(Entity e) {
+        if (e instanceof net.minecraft.entity.player.EntityPlayer p)
+            com.valier.magic.codex.Codex.event(p, "embers.golem.met");
         if (!super.attackEntityAsMob(e)) return false;
         playSound(EmbersModule.SOUND + "entity.ancient_golem.punch", 1f, 1f);
         return true;

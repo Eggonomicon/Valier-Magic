@@ -10,6 +10,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.valier.magic.embers.tile.IEmberLinkSource;
 import com.valier.magic.embers.tile.TileEmitter;
 import com.valier.magic.energy.ember.IEmberPacketTarget;
 
@@ -30,24 +31,28 @@ public class ItemTinkerHammer extends ItemSimple {
     public boolean onItemUseFirst(ItemStack stack, EntityPlayer p, World w, int x, int y, int z, int side, float hx,
         float hy, float hz) {
         TileEntity te = w.getTileEntity(x, y, z);
-        if (!(te instanceof IEmberPacketTarget) && !(te instanceof TileEmitter)) return false;
+        boolean source = te instanceof IEmberLinkSource, target = te instanceof IEmberPacketTarget;
+        if (!source && !target) return false;
         if (w.isRemote) return true;
-        if (te instanceof IEmberPacketTarget) {
-            NBTTagCompound t = new NBTTagCompound();
-            t.setInteger("X", x);
-            t.setInteger("Y", y);
-            t.setInteger("Z", z);
-            t.setInteger("Dim", w.provider.dimensionId);
-            stack.setTagInfo("Target", t);
+        NBTTagCompound t = stack.getTagCompound() == null ? null
+            : stack.getTagCompound()
+                .getCompoundTag("Target");
+        boolean have = t != null && t.hasKey("X")
+            && !(t.getInteger("X") == x && t.getInteger("Y") == y && t.getInteger("Z") == z);
+        // a relay is both: with a remembered target it is linked to it, unless sneaking (then it is remembered)
+        if (target && (!source || !have || p.isSneaking())) {
+            NBTTagCompound n = new NBTTagCompound();
+            n.setInteger("X", x);
+            n.setInteger("Y", y);
+            n.setInteger("Z", z);
+            n.setInteger("Dim", w.provider.dimensionId);
+            stack.setTagInfo("Target", n);
             p.addChatComponentMessage(new ChatComponentTranslation("valiermagic.embers.hammer.remembered", x, y, z));
             w.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "random.anvil_land", 0.5f, 1.95f);
             return true;
         }
-        TileEmitter em = (TileEmitter) te;
-        NBTTagCompound t = stack.getTagCompound() == null ? null
-            : stack.getTagCompound()
-                .getCompoundTag("Target");
-        if (t == null || !t.hasKey("X")) {
+        IEmberLinkSource em = (IEmberLinkSource) te;
+        if (!have) {
             p.addChatComponentMessage(new ChatComponentTranslation("valiermagic.embers.hammer.none"));
             return true;
         }
@@ -58,7 +63,8 @@ public class ItemTinkerHammer extends ItemSimple {
                 new ChatComponentTranslation("valiermagic.embers.hammer.toofar", TileEmitter.MAX_LINK));
             return true;
         }
-        em.setTarget(tx, ty, tz);
+        if (!em.link(tx, ty, tz)) return true;
+        com.valier.magic.codex.Codex.event(p, "embers.first.emitter_network");
         p.addChatComponentMessage(new ChatComponentTranslation("valiermagic.embers.hammer.linked", tx, ty, tz));
         w.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "random.anvil_land", 0.5f, 0.95f);
         return true;

@@ -73,6 +73,7 @@ public final class EmbersModule implements Module {
             .bus()
             .register(EmberDensity.EVENTS);
         MinecraftForge.EVENT_BUS.register(EmberDensity.EVENTS);
+        MinecraftForge.EVENT_BUS.register(com.valier.magic.embers.codex.EmbersTriggers.INSTANCE);
         if (SelfTests.ENABLED) EmbersSelfTests.register();
         proxy.preInit(event);
     }
@@ -90,6 +91,7 @@ public final class EmbersModule implements Module {
     @Override
     public void postInit(FMLPostInitializationEvent event) {
         EmbersRecipes.machines(); // after GregTech has filled the ore dictionary and its fluids
+        com.valier.magic.embers.codex.EmbersResearch.register(); // the research map's Ember and Confluence tabs
         EmbersEntities.spawns();
         proxy.postInit(event);
     }

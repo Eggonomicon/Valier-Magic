@@ -23,6 +23,9 @@ public class TileActivatorBottom extends TileInventory {
     private long startedAt; // when the item now burning started (0 = none)
     /** Self-tests: items burnt. */
     public int burnt;
+    /** Ember made here, ever (research thresholds). */
+    public double produced;
+    static final long[] THRESHOLDS = { 1000, 10000, 100000, 1000000 };
 
     public TileActivatorBottom() {
         super(1);
@@ -47,6 +50,10 @@ public class TileActivatorBottom extends TileInventory {
         in.stackSize--;
         if (in.stackSize <= 0) slots[0] = null;
         burnt++;
+        double before = produced;
+        produced += value;
+        if (burnt <= 3) ownerEvent("embers.first.activator");
+        for (long n : THRESHOLDS) if (before < n && produced >= n) ownerEvent("embers.ember." + n);
         markDirty();
         worldObj.playSoundEffect(
             xCoord + 0.5,
@@ -101,12 +108,14 @@ public class TileActivatorBottom extends TileInventory {
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
         tag.setLong("Started", startedAt);
+        tag.setDouble("Produced", produced);
     }
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         startedAt = 0; // the scheduler's clock restarts with the server; begin the item again
+        produced = tag.getDouble("Produced");
     }
 
     // ---- WAILA

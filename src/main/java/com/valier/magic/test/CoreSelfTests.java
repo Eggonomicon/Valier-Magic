@@ -70,6 +70,7 @@ public final class CoreSelfTests {
         SelfTests.register("core.gtbridge", GtGen::new);
         SelfTests.register("core.ores", Ores::new);
         SelfTests.register("core.perf", Perf::new);
+        SelfTests.register("core.quests", QuestSelfTest::new);
         SocketSelfTests.register();
     }
 

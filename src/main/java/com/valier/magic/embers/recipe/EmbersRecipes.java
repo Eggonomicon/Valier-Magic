@@ -23,7 +23,7 @@ public final class EmbersRecipes {
     private EmbersRecipes() {}
 
     private static final long BITS = GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.BUFFERED;
-    private static final int LV = 30, MV = 120;
+    private static final int LV = 30, MV = 120, HV = 480;
 
     public static void crafting() {
         GTModHandler.addShapelessCraftingRecipe(
@@ -335,6 +335,7 @@ public final class EmbersRecipes {
         starmetalAugments();
         bridge();
         mv();
+        hv();
         EmbersModule.LOG.info(
             "Valier Embers: Melter knows {} metals {}, Mixer {} recipes",
             MeltingRecipes.METALS.size(),
@@ -701,6 +702,213 @@ public final class EmbersRecipes {
     }
 
     /** Ingredients: an ItemStack, or an ore name followed by a count. */
+    /**
+     * Batch 3 (HV): Inferno Forge, Resonant (tier-3) Socket Frame, Heat Coil, Ember Relay, Beam Splitter, Ember Siphon,
+     * Geologic Separator; the augments raised to HV and the three new HV augments; the stainless rune stencils (Lumen,
+     * Tracking). Starmetal parts where they exist (Sorcery's material), else Duskmetal or Dawnstone.
+     */
+    private static void hv() {
+        String hvCircuit = gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.HV)
+            .toString();
+        String star = ore("stickStarmetal", ore("plateStarmetal", ore("plateDuskmetal", "plateDawnstone")));
+        String starPlate = ore("plateStarmetal", ore("plateDuskmetal", "plateDawnstone"));
+        String dusk = ore("plateDuskmetal", "plateDawnstone");
+        ItemStack hull = gregtech.api.enums.ItemList.Hull_HV.get(1);
+        // Resonant Socket Frame (HV): stainless steel, a Starmetal rod, an HV circuit
+        assemblerAt(new ItemStack(Content.socketFrame, 1, 3), 10, HV, "plateStainlessSteel", 2, star, 1, hvCircuit, 1);
+        shaped(
+            new ItemStack(Content.socketFrame, 1, 3),
+            "PSP",
+            "DCD",
+            "PhP",
+            'P',
+            "plateStainlessSteel",
+            'S',
+            star,
+            'D',
+            dusk,
+            'C',
+            hvCircuit);
+        // Inferno Forge: an HV hull wrapped in stainless steel and Starmetal, fed by an Ember Receptor
+        shaped(
+            new ItemStack(Content.infernoForge),
+            "SCS",
+            "THT",
+            "SRS",
+            'S',
+            "plateStainlessSteel",
+            'C',
+            hvCircuit,
+            'T',
+            starPlate,
+            'H',
+            hull,
+            'R',
+            Content.receiver);
+        assemblerAt(
+            new ItemStack(Content.infernoForge),
+            30,
+            HV,
+            hull.copy(),
+            "plateStainlessSteel",
+            4,
+            starPlate,
+            2,
+            hvCircuit,
+            2,
+            new ItemStack(Content.receiver));
+        // Heat Coil: copper coils around an HV hull
+        shaped(
+            new ItemStack(Content.heatCoil),
+            "WCW",
+            "PHP",
+            "WBW",
+            'W',
+            "wireGt04Copper",
+            'C',
+            hvCircuit,
+            'P',
+            "plateStainlessSteel",
+            'H',
+            hull,
+            'B',
+            Content.caminiteBricks);
+        // Ember Relay and Beam Splitter
+        shaped(
+            new ItemStack(Content.emberRelay),
+            " S ",
+            "RDE",
+            " S ",
+            'S',
+            "plateStainlessSteel",
+            'R',
+            Content.receiver,
+            'D',
+            "plateDawnstone",
+            'E',
+            Content.emitter);
+        shaped(
+            new ItemStack(Content.beamSplitter),
+            "DCD",
+            "ERE",
+            "DSD",
+            'D',
+            "plateDawnstone",
+            'C',
+            hvCircuit,
+            'E',
+            Content.emitter,
+            'R',
+            Content.emberRelay,
+            'S',
+            "plateStainlessSteel");
+        // Ember Siphon: a Copper Cell that empties into items
+        shaped(
+            new ItemStack(Content.emberSiphon),
+            "BSB",
+            "CXC",
+            "BSB",
+            'B',
+            Content.caminiteBricks,
+            'S',
+            "plateStainlessSteel",
+            'C',
+            hvCircuit,
+            'X',
+            Content.copperCell);
+        // Geologic Separator: beside a Melter
+        shaped(
+            new ItemStack(Content.geoSeparator),
+            "B B",
+            "SCS",
+            "BPB",
+            'B',
+            Content.caminiteBricks,
+            'S',
+            "plateStainlessSteel",
+            'C',
+            hvCircuit,
+            'P',
+            "pipeMediumSteel");
+        // the augments raised to HV; the new HV augments start at HV
+        Item[] up = { Content.superheater, Content.blastingCore, Content.casterOrb };
+        for (Item a : up) assemblerAt(
+            new ItemStack(a, 1, 3),
+            15,
+            HV,
+            new ItemStack(a, 1, 2),
+            "plateStainlessSteel",
+            2,
+            starPlate,
+            1,
+            hvCircuit,
+            1);
+        assemblerAt(
+            new ItemStack(Content.resonatingBell, 1, 3),
+            15,
+            HV,
+            "plateGold",
+            4,
+            "plateDawnstone",
+            2,
+            hvCircuit,
+            1,
+            new ItemStack(Content.crystalEmber));
+        assemblerAt(
+            new ItemStack(Content.windingGears, 1, 3),
+            15,
+            HV,
+            "gearStainlessSteel",
+            2,
+            hvCircuit,
+            1,
+            new ItemStack(Content.ancientMotiveCore));
+        assemblerAt(
+            new ItemStack(Content.rocketBooster, 1, 3),
+            15,
+            HV,
+            "plateStainlessSteel",
+            3,
+            hvCircuit,
+            1,
+            new ItemStack(Content.emberJar));
+        // stainless rune stencils: Lumen (a torch), Tracking (a compass)
+        Object[][] hvStencils = { { 5, new ItemStack(Blocks.torch) }, { 6, new ItemStack(Items.compass) } };
+        for (Object[] st : hvStencils) shaped(
+            new ItemStack(Content.runeStencil, 1, (Integer) st[0]),
+            "APA",
+            "SKS",
+            "APA",
+            'A',
+            "plateStainlessSteel",
+            'P',
+            new ItemStack(Items.paper),
+            'S',
+            Content.shardEmber,
+            'K',
+            st[1]);
+    }
+
+    /** The ore name if anything has it, else the fallback. */
+    private static String ore(String name, String fallback) {
+        return net.minecraftforge.oredict.OreDictionary.getOres(name)
+            .isEmpty() ? fallback : name;
+    }
+
+    private static void assemblerAt(ItemStack out, int seconds, int eut, Object... in) {
+        java.util.List<Object> inputs = new java.util.ArrayList<>();
+        for (int i = 0; i < in.length; i++) {
+            if (in[i] instanceof String s) inputs.add(new Object[] { s, (Integer) in[++i] });
+            else inputs.add(in[i]);
+        }
+        GTValues.RA.stdBuilder()
+            .itemInputs(inputs.toArray())
+            .itemOutputs(out)
+            .duration(seconds * 20)
+            .eut(eut)
+            .addTo(RecipeMaps.assemblerRecipes);
+    }
+
     private static void assembler(ItemStack out, int seconds, Object... in) {
         java.util.List<Object> inputs = new java.util.ArrayList<>();
         for (int i = 0; i < in.length; i++) {

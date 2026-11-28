@@ -76,6 +76,7 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
         if (progress >= EmbersConfig.melterTime) {
             progress = 0;
             top.tank.fill(out, true);
+            com.valier.magic.embers.hv.TileGeoSeparator.melted(worldObj, top.xCoord, top.yCoord, top.zCoord, in);
             in.stackSize--;
             if (in.stackSize <= 0) top.slots[0] = null;
             melted++;

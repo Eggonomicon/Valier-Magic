@@ -316,7 +316,11 @@ across the two arts, and raises every measure below.
 | LuV | VII, 7 | 16.8 | Dawnforged steel (Dawnstone, HSS-G) | Mk VI 32,768 EU/t | 10,240, 16M |
 | ZPM | VIII, 7 | 26.8 | Nova alloy (naquadah, Sunsteel) | Mk VII 131,072 EU/t | 40,960, 64M |
 | UV | IX, 8 | 42.9 | Eventide (neutronium, Astralite) | Mk VIII 524,288 EU/t | 163,840, 256M |
-| UHV+ | X+, 8 | 68.7+ | Cosmic alloys per age | one tier up per age | x4 per age |
+| UHV | X, 8 | 68.7 | Cosmic Sunsteel (Sunsteel, cosmic neutronium) | Mk IX 2,097,152 EU/t | 655,360, Ember Singularity 1B |
+| UEV | XI, 8 | 110 | Starforged Infinity (infinity, Eventide) | Mk X 8,388,608 EU/t | 2,621,440, 4B |
+| UIV | XII, 8 | 281 | Transcendent Sunsteel (transcendent metal) | Mk XI 33,554,432 EU/t | 10,485,760, 16B |
+| UMV | XIII, 8 | 450 | SpaceTime Astralite (spacetime) | Mk XII 134,217,728 EU/t | 41,943,040, 64B |
+| UXV (the last tier) | XIV, 8 | 720 | Starmatter Eventide, then Confluent Magmatter (magmatter) | Mk XIII 536,870,912 EU/t | 167,772,160, the Eternal Store |
 
 - **Power:** socket tier and its 1.6^tier factor, a better hybrid material for hosts and forged-tool parts (higher host
   tier, so more sockets), generators that follow GT's voltages, and ember networks that carry four times more each age.
@@ -333,7 +337,7 @@ places.
 | Item | Kind | School | What it does | Gate |
 | --- | --- | --- | --- | --- |
 | Astralite | GT material | both | Starmetal + tungstensteel quenched in liquid starlight: IV hosts and tool heads | IV EBF, Lightwell |
-| Celestial Gateway | multiblock | Sorcery | links the player's own gateways (and Personal Spaces) | IV hull and circuits, Astralite |
+| Starlight Collectors and Relays | network | Sorcery | collectors gather starlight and relays carry it between them: the starlight network | IV hull and circuits, Astralite |
 | Nebula collectors | collectors | both | starlight in space dimensions, stronger the further out | Galacticraft planets, IV hull |
 | Iridescent Altar | altar | Sorcery | Astral tier 4: the last altar step, with constellation-focused recipes | IV, Astralite |
 | Fountain | multiblock | Sorcery | a liquid-starlight fountain that augments a GT ore vein below it (more yield, never new ores) | IV hull, Astralite |
@@ -354,7 +358,7 @@ LuV brings the assembly line: the first sockets made by machine, the Dawn reacto
 | Dawnforged steel | GT material | both | Dawnstone + HSS-G, forged in the Astral Forge: LuV hosts and parts | Astral Forge, LuV EBF |
 | Dawn Reactor | multiblock | both | burns Ember Crystals in a starlight-cooled core: a late ember source at LuV scale | assembly line, LuV circuits |
 | Observatory | multiblock | Sorcery | finds every constellation of the night and tracks the minor ones; raises attunement strength | LuV hull, Dawnforged steel |
-| Spectral relays | transport | Sorcery | wireless starlight between relays in sight of each other | LuV circuit |
+| Spectral relays | transport | Sorcery | the starlight network's long links: wireless between relays in sight of each other | LuV circuit |
 | Celestial crystal cultivation | machine | Sorcery | grows celestial crystals, the LuV crystal step | Lightwell, LuV |
 | Socket tier VII | sockets | both | sockets raised by the assembly line, up to 7 per host | assembly line, HSS-G |
 | HSS-G runes | runes | both | runes of Phasing and Rebirth | HSS-G plates |
@@ -378,19 +382,92 @@ ZPM is constellation forging: two attunements in one gem, and starlit parts for 
 | Starlight Generator Mk VII | generator | Sorcery | 131,072 EU/t at full night | ZPM hull, ZPM circuit |
 | Forged-tool Nova parts | equipment | Embers | Nova heads; a fourth part slot (an ember core) | Nova alloy |
 
-## UV and beyond
+## UV
 
-From UV the schools follow GTNH to its endgame dimensions, where starlight is strongest, and every age after adds a
-material, a socket tier, a generator and a set.
+From UV the schools follow GTNH to its endgame dimensions, where starlight is strongest.
 
 | Item | Kind | School | What it does | Gate |
 | --- | --- | --- | --- | --- |
 | Eventide | GT material | both | neutronium + Astralite: UV hosts and parts | UV EBF |
 | Starfire Reactor | multiblock | both | ember and starlight fused: UV-scale EU with a running cost of both | UV circuits, Eventide |
-| Cosmic sets and final gems | sets | both | sets of four across both arts; gems that grow with GTNH's endgame dimensions | UV, socket tier IX |
-| Socket tier IX, neutronium runes | sockets, runes | both | the last runes of the series | neutronium plates |
+| Cosmic sets | sets | both | sets of four across both arts, for the four-socket builds of late hosts | UV, socket tier IX |
+| Astral Gateway | multiblock | Sorcery | links the player's own places (gateways and Personal Spaces) | UV circuits, Eventide |
+| Endgame starlight | world | Sorcery | collectors and gems grow stronger in GTNH's endgame dimensions | Galacticraft endgame planets |
+| Socket tier IX, neutronium runes | sockets, runes | both | runes of Eclipse and Nadir | neutronium plates |
+| Ember Charger Mk II, Grand Cartridge | items | Embers | charges every ember item in the player's inventory at once | UV circuit |
 | Starlight Generator Mk VIII | generator | Sorcery | 524,288 EU/t at full night | UV hull, UV circuit |
-| UHV and later | per age | both | a cosmic alloy, a socket tier, a generator tier, a set and a forged-tool head each; planned age by age | that age's GT parts |
+| Forged-tool Eventide parts | equipment | Embers | Eventide heads; the "nightfall" trait (stronger with each kill at night) | Eventide |
+
+## UHV
+
+UHV is the stellar age: gems of three attunements and an ember store the size of a hold.
+
+| Item | Kind | School | What it does | Gate |
+| --- | --- | --- | --- | --- |
+| Cosmic Sunsteel | GT material | both | Sunsteel + cosmic neutronium: UHV hosts and parts | UHV EBF, Astral Forge |
+| Nova Crucible | multiblock | both | fuses three constellations into one stellar gem, heated by ember and sealed by starlight | UHV circuits, Cosmic Sunsteel |
+| Stellar gems | socketables | Sorcery | the three-attunement gems the Crucible makes | Nova Crucible |
+| Ember Singularity | multiblock | Embers | a Crystal Cell network compressed into one store of a billion ember | UHV hull, Cosmic Sunsteel |
+| Celestial Array | multiblock | Sorcery | links several gateways' collectors into one starlight supply | UHV circuits |
+| Constellation sets | sets | both | sets of five, across both arts | socket tier X |
+| Socket tier X, cosmic runes | sockets, runes | both | runes of Aeon and Hollow | cosmic neutronium plates |
+| Dawn Reactor Mk II | multiblock | both | the late ember source at UHV scale | UHV circuits |
+| Starlight Generator Mk IX | generator | Sorcery | 2,097,152 EU/t at full night | UHV hull, UHV circuit |
+| Forged-tool Cosmic parts | equipment | Embers | Cosmic heads; a fifth part slot (a starlight core) | Cosmic Sunsteel |
+
+## UEV
+
+UEV closes the long road for now: the Heart of the Forge, the gate that shares starlight between worlds, and Starforged
+Infinity.
+
+| Item | Kind | School | What it does | Gate |
+| --- | --- | --- | --- | --- |
+| Starforged Infinity | GT material | both | infinity + Eventide, forged in the Nova Crucible: UEV hosts and parts | UEV EBF, Nova Crucible |
+| Heart of the Forge | multiblock | Embers | the last ember source: an Ancient Motive Core reawakened in Starforged Infinity | UEV circuits |
+| Gate of Worlds | multiblock | Sorcery | shares starlight between dimensions, and links gateways across them | UEV circuits, Starforged Infinity |
+| The Confluence Crown | equipment | both | a crown host that takes one socket of every art and wakes when worn with four hybrid sets | Starforged Infinity |
+| Socket tier XI, infinity runes | sockets, runes | both | runes of Genesis and Ending | infinity plates |
+| Starlight Generator Mk X | generator | Sorcery | 8,388,608 EU/t at full night | UEV hull, UEV circuit |
+| Forged-tool Starforged parts | equipment | Embers | Starforged heads; the Grandhammer of the Confluence | Starforged Infinity |
+
+## UIV and UMV: the endgame ladder
+
+Past UEV, Valier Magic follows GTNH's last ages through its endgame machines: each age's alloy is made in GTNH's own
+endgame multiblocks (the Dimensionally Transcendent Plasma Forge, the Forge of the Gods) from GTNH's endgame materials,
+so the magic never runs ahead of the main game.
+
+| Age | Item | Kind | School | What it does | Gate |
+| --- | --- | --- | --- | --- | --- |
+| UIV | Transcendent Sunsteel | GT material | both | Sunsteel + transcendent metal, made in the Plasma Forge: UIV hosts and parts | DTPF |
+| UIV | Ember Lattice | transport | Embers | wireless ember between stores in any dimension, as GT's wireless EU does for power | UIV circuits |
+| UIV | Chrono Forge | multiblock | Embers | tempers hosts to their seventh and eighth levels | Transcendent Sunsteel |
+| UIV | Astral Nexus | multiblock | Sorcery | lifts the perk tree's cap; attunements to minor constellations | UIV circuits |
+| UIV | Socket tier XII, transcendent runes; Mk XI | sockets, generator | both | runes of Stillfall and Kindling; 33,554,432 EU/t at full night | UIV parts |
+| UMV | SpaceTime Astralite | GT material | both | Astralite + spacetime, in the Plasma Forge: UMV hosts and parts | DTPF |
+| UMV | Rift Bore | multiblock | Embers | digs ember from the void between dimensions | UMV circuits |
+| UMV | Celestial Engine | multiblock | Sorcery | turns a night's starlight into a day's (starlight by day, at a cost) | UMV circuits |
+| UMV | Set of sets | sets | both | a full armour set whose four hybrid sets wake a fifth bonus | socket tier XIII |
+| UMV | Socket tier XIII, spacetime runes; Mk XII | sockets, generator | both | runes of Before and After; 134,217,728 EU/t at full night | UMV parts |
+| both | Forged-tool parts per age | equipment | Embers | each age's alloy as heads and bindings, a trait each (timeless, starborn, ...) | that age's alloy |
+
+## UXV: the Confluence ascendant (the endgame)
+
+UXV is GTNH's last real tier (the user's words), so it is Valier Magic's true endgame: everything both arts have made
+comes together in GTNH's last materials, made in the Forge of the Gods.
+
+| Item | Kind | School | What it does | Gate |
+| --- | --- | --- | --- | --- |
+| Starmatter Eventide | GT material | both | Eventide + star matter, in the Forge of the Gods: UXV hosts and parts | Godforge |
+| Confluent Magmatter | GT material | both | magmatter with every earlier hybrid alloy, in the Forge of the Gods: the last hosts and parts | Godforge, magmatter |
+| Stellar Hearth | multiblock | both | ember and starlight fused at star scale, with a running cost of both | UXV circuits |
+| Constellation Forge Prime | station | both | four attunements in one gem | Starmatter Eventide |
+| The Eternal Forge | multiblock | Embers | the last ember source: never runs dry, holds the Eternal Store | UXV circuits, Confluent Magmatter |
+| Throne of Stars | altar | Sorcery | the last altar: a mantle of all sixteen constellations | UXV circuits |
+| Confluence Ascendant | equipment | both | the last armour: each piece takes a socket of every family, and the four together wake every hybrid set | Confluent Magmatter |
+| The Last Hammer | equipment | Embers | the final forged tool, every trait in one | Confluent Magmatter |
+| Socket tier XIV, star-matter and magmatter runes | sockets, runes | both | the last socket tier; runes of Nova, Hearth and Ending | star matter, magmatter plates |
+| Starlight Generator Mk XIII | generator | Sorcery | 536,870,912 EU/t at full night (UXV at one amp) | UXV hull, UXV circuit |
+| Ascension | research, quest | both | the capstone of the research map and the quest line | everything above |
 
 ## Who builds what, and in what order
 
@@ -426,7 +503,8 @@ dev-client screenshots before it is merged:
 4. **EV (right after HV, the user's order):** everything in the EV table, with forged tools v1 (Steam to EV parts and
    Sunsteel heads; Sorcery's starlit and attuned infusion), the Confluence Codex and the naming and art pass, and the EV
    quests.
-5. **IV**, 6. **LuV**, 7. **ZPM**, 8. **UV**, 9. **UHV and beyond:** one batch per age, each with its table above, its
-   forged-tool material, its socket tier and its quests.
+5. **IV**, then 6. **LuV**, 7. **ZPM**, 8. **UV**, 9. **UHV**, 10. **UEV**, 11. **UIV**, 12. **UMV** and 13. **UXV**, the
+   last tier ("UXV is the last real tier": there is no MAX batch). One batch per age, each with its table above, its
+   forged-tool material, its socket tier and its quests, merged into main when green.
 
 The mod goes on Valier only when the user says so, as one tested jar, installed by the main session.
