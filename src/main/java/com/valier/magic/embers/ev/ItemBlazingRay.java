@@ -20,7 +20,7 @@ import com.valier.magic.socket.SocketHosts;
  * at most twice a second. It is a socket host (host tier 4): the beam counts as its hit, so its sockets' attack
  * effects work on it.
  */
-public class ItemBlazingRay extends ItemSimple {
+public class ItemBlazingRay extends ItemSimple implements com.valier.magic.socket.ISocketHost {
 
     /** Tool class that makes it a socket host. */
     public static final String CLASS = "valiermagic_ember_weapon";
@@ -78,5 +78,11 @@ public class ItemBlazingRay extends ItemSimple {
                 Math.round(EvConfig.rayDamage),
                 Math.round(range(s)),
                 Math.round(EvConfig.rayEmber)));
+    }
+
+    /** A socket host of EV's tier (4). */
+    @Override
+    public int hostTier(ItemStack stack) {
+        return 4;
     }
 }

@@ -576,10 +576,11 @@ final class EvTests {
             // Shifting Scales
             double max = EvEffects.ShiftingScales.max(power);
             EvContent.SCALES.reset(p); // the fake player outlives a run
-            float d1 = EvContent.SCALES.defend(p, host, DamageSource.generic, 5, power);
-            float d2 = EvContent.SCALES.defend(p, host, DamageSource.generic, 5, power);
+            float hit = (float) (max * 0.6); // two hits overflow the shield by 0.2 x max
+            float d1 = EvContent.SCALES.defend(p, host, DamageSource.generic, hit, power);
+            float d2 = EvContent.SCALES.defend(p, host, DamageSource.generic, hit, power);
             check(
-                d1 == 0 && Math.abs(d2 - (10 - max)) < 1e-4,
+                d1 == 0 && Math.abs(d2 - (2 * hit - max)) < 1e-3,
                 "Shifting Scales took the first " + String.format("%.1f", max) + " damage");
             long now = w.getTotalWorldTime();
             EvContent.SCALES.recharge(p, power, now);

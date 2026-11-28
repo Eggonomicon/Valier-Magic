@@ -24,7 +24,7 @@ import com.valier.magic.socket.SocketEvents;
  * {@code cinderStaffDamage} fire damage to every creature in it but players, both scaled by the charge, for up to
  * {@code cinderStaffEmber} ember from Mantle Jars. Never breaks blocks. A socket host (host tier 4).
  */
-public class ItemCinderStaff extends ItemSimple {
+public class ItemCinderStaff extends ItemSimple implements com.valier.magic.socket.ISocketHost {
 
     private final Map<EntityPlayer, Long> last = new WeakHashMap<>();
     /** Self-tests: blasts thrown, creatures hit. */
@@ -102,5 +102,11 @@ public class ItemCinderStaff extends ItemSimple {
                 Math.round(EvConfig.staffDamage),
                 String.format("%.1f", EvConfig.staffRadius),
                 Math.round(EvConfig.staffEmber)));
+    }
+
+    /** A socket host of EV's tier (4). */
+    @Override
+    public int hostTier(ItemStack stack) {
+        return 4;
     }
 }

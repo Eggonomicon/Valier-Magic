@@ -119,6 +119,7 @@ public final class SocketHosts {
             || i instanceof ItemBow
             || i instanceof ItemHoe) return true;
         if (gtTool(i)) return true; // GregTech tools: hammers, wrenches, drills, saws ...
+        if (i instanceof ISocketHost) return true; // items that say so (forged tools, ember weapons)
         Set<String> classes = i.getToolClasses(s);
         return classes != null && !classes.isEmpty();
     }

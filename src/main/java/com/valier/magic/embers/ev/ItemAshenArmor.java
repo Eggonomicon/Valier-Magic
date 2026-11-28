@@ -14,7 +14,7 @@ import net.minecraftforge.common.util.EnumHelper;
  * (armour total 24: host tier 4); worn as the full set of three, fire and lava cannot hurt you and you don't burn
  * ({@link EvEvents}). Diamond's protection over three pieces.
  */
-public class ItemAshenArmor extends ItemArmor {
+public class ItemAshenArmor extends ItemArmor implements com.valier.magic.socket.ISocketHost {
 
     /** Durability factor 40 (diamond 33); protection 4/9/7/4 (helmet slot unused: no ashen hood). */
     public static final ArmorMaterial MATERIAL = EnumHelper
@@ -45,5 +45,11 @@ public class ItemAshenArmor extends ItemArmor {
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List lines, boolean adv) {
         lines.add(StatCollector.translateToLocal("valiermagic.embers.ev.ashen.tip"));
+    }
+
+    /** Each piece is a socket host of EV's tier (4). */
+    @Override
+    public int hostTier(net.minecraft.item.ItemStack stack) {
+        return 4;
     }
 }
