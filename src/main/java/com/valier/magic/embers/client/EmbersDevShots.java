@@ -1,0 +1,193 @@
+package com.valier.magic.embers.client;
+
+import net.minecraft.block.Block;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.gui.inventory.GuiInventory;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.WorldServer;
+
+import com.valier.magic.client.dev.DevClient;
+import com.valier.magic.embers.Content;
+import com.valier.magic.embers.block.BlockEmberBore;
+import com.valier.magic.embers.entity.EntityAncientGolem;
+import com.valier.magic.embers.tile.TileCopperCell;
+import com.valier.magic.embers.tile.TileEmitter;
+import com.valier.magic.socket.SocketHosts;
+
+/**
+ * The Embers school's dev-client screenshots: its machines in daylight with an Ancient Golem, the Ancient Codex
+ * (contents
+ * and the Superheater entry), the Atmospheric Gauge's needle, a socketed pickaxe's tooltip, and the creative tab.
+ */
+public final class EmbersDevShots {
+
+    private EmbersDevShots() {}
+
+    public static void add() {
+        DevClient.add(new Machines());
+        DevClient.add(screen("embers-2-codex.png", () -> new GuiCodex()));
+        DevClient.add(screen("embers-3-codex-superheater.png", () -> new GuiCodex("superheater")));
+        DevClient.add(new Gauge());
+        DevClient.add(new Tooltip());
+        DevClient.add(new DevClient.Shot() {
+
+            @Override
+            public String file() {
+                return "embers-6-creative-tab.png";
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 2) DevClient.creativeTab(mc, Content.TAB);
+                if (t == 10) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+                return t >= 20;
+            }
+        });
+    }
+
+    static void set(WorldServer w, int x, int y, int z, Block b, int meta) {
+        w.setBlock(x, y, z, b, meta, 3);
+    }
+
+    /** All the machines in a row, linked emitter to receptor and firing, an Ancient Golem beside them. */
+    static final class Machines implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "embers-1-machines.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            w.setWorldTime(6000);
+            for (int dx = -9; dx <= 12; dx++) for (int dz = -3; dz <= 8; dz++)
+                set(w, x + dx, y - 1, z + dz, (dx + dz & 1) == 0 ? Content.archaicBricks : Content.caminiteBricks, 0);
+            set(w, x - 7, y, z, Content.emberBore, 0);
+            BlockEmberBore.placeEdges(w, x - 7, y, z);
+            set(w, x - 3, y, z, Content.activator, 0);
+            set(w, x - 3, y + 1, z, Content.activator, 1);
+            set(w, x, y, z, Content.copperCell, 0);
+            set(w, x, y + 1, z, Content.emitter, 1);
+            set(w, x - 1, y + 1, z, Blocks.redstone_block, 0);
+            set(w, x, y, z + 6, Content.copperCell, 0);
+            set(w, x, y + 1, z + 6, Content.receiver, 1);
+            if (w.getTileEntity(x, y, z) instanceof TileCopperCell c) c.addEmber(20000, false);
+            if (w.getTileEntity(x, y + 1, z) instanceof TileEmitter em) em.setTarget(x, y + 1, z + 6);
+            set(w, x + 3, y, z, Content.melter, 0);
+            set(w, x + 3, y + 1, z, Content.melter, 1);
+            set(w, x + 6, y, z, Content.bin, 0);
+            set(w, x + 6, y + 1, z, Content.stampBase, 0);
+            set(w, x + 6, y + 3, z, Content.stamper, 0);
+            set(w, x + 9, y, z, Content.mixer, 0);
+            set(w, x + 9, y + 1, z, Content.mixer, 1);
+            set(w, x + 11, y, z + 3, Content.emberDynamo, 0);
+            set(w, x + 11, y, z + 5, Content.emberKindler, 0);
+            set(w, x - 3, y, z + 4, Content.archaicLight, 0);
+            set(w, x + 3, y, z + 4, Content.mechCore, 0);
+            EntityAncientGolem g = new EntityAncientGolem(w);
+            g.setLocationAndAngles(x - 4.5, y, z + 6.5, 200, 0);
+
+            w.spawnEntityInWorld(g);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 1.5, y + 6.5, z - 9.5, 0F, 24F);
+            return t >= 100;
+        }
+    }
+
+    /** Holding the Atmospheric Gauge, HUD on. */
+    static final class Gauge implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "embers-4-gauge.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            p.inventory.currentItem = 0;
+            p.inventory.setInventorySlotContents(0, new ItemStack(Content.emberDetector));
+            p.inventoryContainer.detectAndSendChanges();
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            mc.thePlayer.inventory.currentItem = 0;
+            DevClient.camera(mc, x + 0.5, y + 1.6, z - 3, 0F, 10F);
+            return t >= 40;
+        }
+    }
+
+    /** A pickaxe at level 2 with a Superheater (LV) and a Blasting Core socketed, its tooltip in the inventory. */
+    static final class Tooltip implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "embers-5-socketed-tooltip.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            ItemStack pick = new ItemStack(Items.iron_pickaxe);
+            SocketHosts.enableHeat(pick);
+            for (int lv = 0; lv < 2; lv++) {
+                SocketHosts.addHeat(pick, SocketHosts.heatToTemper(lv));
+                SocketHosts.temper(pick);
+            }
+            SocketHosts.insert(pick, new ItemStack(Content.superheater, 1, 1));
+            SocketHosts.insert(pick, new ItemStack(Content.blastingCore, 1, 0));
+            SocketHosts.addHeat(pick, 431);
+            p.inventory.setInventorySlotContents(0, pick);
+            p.inventory.setInventorySlotContents(1, new ItemStack(Content.superheater, 1, 0));
+            p.inventory.setInventorySlotContents(2, new ItemStack(Content.blastingCore, 1, 1));
+            p.inventoryContainer.detectAndSendChanges();
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            if (t == 2) mc.displayGuiScreen(new GuiInventory(mc.thePlayer));
+            if (t >= 4 && mc.currentScreen instanceof GuiInventory) {
+                ScaledResolution r = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
+                int f = r.getScaleFactor();
+                int left = (r.getScaledWidth() - 176) / 2, top = (r.getScaledHeight() - 166) / 2;
+                DevClient.mouse(mc, (left + 8 + 8) * f, (top + 142 + 8) * f); // hotbar slot 1
+            }
+            return t >= 30;
+        }
+    }
+
+    interface ScreenFactory {
+
+        net.minecraft.client.gui.GuiScreen make();
+    }
+
+    /** A screen opened over the world, the mouse out of the way. */
+    static DevClient.Shot screen(String file, ScreenFactory f) {
+        return new DevClient.Shot() {
+
+            @Override
+            public String file() {
+                return file;
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 2) mc.displayGuiScreen(f.make());
+                if (t == 4) DevClient.mouse(mc, mc.displayWidth - 4, 4);
+                DevClient.camera(mc, x + 0.5, y + 1.6, z - 3, 0F, 10F);
+                return t >= 20;
+            }
+        };
+    }
+}

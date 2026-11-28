@@ -125,7 +125,8 @@ final class EmbersAugmentTests {
             double pw = SocketHosts.powerByType(shPick)
                 .get(Augments.superheater);
             check(
-                Math.abs(pw - SocketPower.power(2, 1, 2)) < 1e-9 && SuperheaterEffect.cookChance(pw) == 1.0,
+                Math.abs(pw - SocketPower.power(2, 1, SocketHosts.hostTier(shPick))) < 1e-9
+                    && SuperheaterEffect.cookChance(pw) == 1.0,
                 String.format("power %.2f, cooks every drop", pw));
             FakePlayer p = player("EmbersAugments");
             p.setPosition(x0, 4, z0);

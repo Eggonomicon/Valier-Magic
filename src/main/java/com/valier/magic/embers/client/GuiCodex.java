@@ -30,6 +30,13 @@ public class GuiCodex extends GuiScreen {
     private int scroll;
     private final List<int[]> hits = new ArrayList<>(); // x0, y0, x1, y1, category, entry
 
+    public GuiCodex() {}
+
+    /** Opened on one entry (the dev client's screenshots). */
+    public GuiCodex(String entry) {
+        open = entry;
+    }
+
     @Override
     public void initGui() {
         sound("item.codex.open");

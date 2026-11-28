@@ -103,6 +103,19 @@ public final class MeltingRecipes {
         return null;
     }
 
+    /** NEI: every melt, as {ore dictionary name, molten metal for one}. */
+    public static java.util.List<Object[]> listing() {
+        java.util.List<Object[]> l = new java.util.ArrayList<>();
+        String[] prefixes = { "ore", "ingot", "dust", "plate", "crushed", "nugget", "block" };
+        for (String metal : METALS.keySet()) for (String p : prefixes) {
+            String name = p + metal;
+            FluidStack f = byName(name);
+            if (f != null && !OreDictionary.getOres(name)
+                .isEmpty()) l.add(new Object[] { name, f });
+        }
+        return l;
+    }
+
     private static boolean isOreMetal(String metal) {
         for (String m : ORE_METALS) if (m.equals(metal)) return true;
         return false;

@@ -176,3 +176,5 @@ valiermagic.embers.augment.superheater.tip=Superheating: %s%% of drops cooked, +
 valiermagic.embers.augment.blasting_core.tip=Blasting: %s damage within %s blocks
 death.attack.valiermagic.blast=%1$s was blown up by %2$s's Blasting Core
 death.attack.valiermagic.blast.player=%1$s was blown up by %2$s's Blasting Core
+valiermagic.embers.nei.ember=%s ember each
+valiermagic.embers.nei.ember_tick=%s ember a tick

@@ -1,0 +1,39 @@
+package com.valier.magic.embers.nei;
+
+import net.minecraft.item.ItemStack;
+
+import com.valier.magic.Tags;
+import com.valier.magic.embers.Content;
+
+import codechicken.nei.api.API;
+import codechicken.nei.api.IConfigureNEI;
+
+/**
+ * Found by NEI by its name (NEI...Config): the Embers machines' recipe pages, with the machine as each page's catalyst.
+ * Only loaded when NEI is.
+ */
+public class NEIValierMagicEmbersConfig implements IConfigureNEI {
+
+    @Override
+    public void loadConfig() {
+        register(new EmbersNeiHandlers.Melter(), new ItemStack(Content.melter));
+        register(new EmbersNeiHandlers.Stamper(), new ItemStack(Content.stamper));
+        register(new EmbersNeiHandlers.Mixer(), new ItemStack(Content.mixer));
+    }
+
+    private static void register(EmbersNeiHandler h, ItemStack machine) {
+        API.registerRecipeHandler(h);
+        API.registerUsageHandler(h);
+        API.addRecipeCatalyst(machine, h);
+    }
+
+    @Override
+    public String getName() {
+        return "Valier Magic: Embers";
+    }
+
+    @Override
+    public String getVersion() {
+        return Tags.VERSION;
+    }
+}
