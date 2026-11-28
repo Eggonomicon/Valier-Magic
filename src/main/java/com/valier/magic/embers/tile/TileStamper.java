@@ -184,13 +184,13 @@ public class TileStamper extends TileInventory implements IEmberStorage {
         long now = MagicScheduler.INSTANCE.now();
         long left = powered ? EmbersConfig.retractTime - (now - clock) + EmbersConfig.stampTime
             : clock <= 0 ? EmbersConfig.stampTime : EmbersConfig.stampTime - (now - clock);
-        t.setTag("Out", stackTag(r.output));
+        t.setTag("Make", stackTag(r.output));
         t.setInteger("Left", (int) Math.max(0, left));
     }
 
     @Override
     public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
-        String out = stackName(t.getCompoundTag("Out"));
+        String out = stackName(t.getCompoundTag("Make"));
         if (out != null) {
             tip.add(EmbersWaila.tr("stamper.next", out, fmt(t.getInteger("Left") / 20.0)));
             if (t.getDouble("E") < t.getDouble("Need"))

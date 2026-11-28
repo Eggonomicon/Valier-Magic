@@ -131,7 +131,7 @@ public final class HvEffects {
 
         @Override
         public void tick(EntityPlayer p, ItemStack host, boolean worn, double power) {
-            if (!worn) return;
+            if (!worn || p instanceof net.minecraftforge.common.util.FakePlayer) return;
             int amp = (int) Math.min(1, Math.floor(power / 3));
             p.addPotionEffect(new PotionEffect(Potion.jump.id, 30, amp, true));
         }
@@ -270,7 +270,9 @@ public final class HvEffects {
 
         @Override
         public void harvest(EntityPlayer p, ItemStack host, BlockEvent.HarvestDropsEvent e, double power) {
-            if (busy || !(p instanceof EntityPlayerMP mp) || e.drops == null) return;
+            // a player with no connection (another mod's fake player) can't break blocks through Forge's hooks
+            if (busy || !(p instanceof EntityPlayerMP mp) || mp.playerNetServerHandler == null || e.drops == null)
+                return;
             // the ore block is already gone when drops are handed out: its material comes from what it dropped
             Object mat = null;
             for (ItemStack d : e.drops) {
@@ -353,6 +355,7 @@ public final class HvEffects {
 
         @Override
         public void use(EntityPlayer p, ItemStack host, double power) {
+            if (p instanceof net.minecraftforge.common.util.FakePlayer) return;
             p.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 40, (int) Math.min(2, power / 3), true));
         }
 

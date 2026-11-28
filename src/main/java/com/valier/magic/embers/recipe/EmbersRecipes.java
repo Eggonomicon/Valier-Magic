@@ -687,7 +687,8 @@ public final class EmbersRecipes {
                 .addTo(RecipeMaps.assemblerRecipes);
     }
 
-    private static void shaped(ItemStack out, Object... recipe) {
+    /** A GT-style shaped recipe (ore names, GT tool letters); public for the tier packages. */
+    public static void shaped(ItemStack out, Object... recipe) {
         // GregTech's recipe helper takes ItemStacks and ore names only: turn our Items and Blocks into stacks
         for (int i = 0; i < recipe.length; i++) {
             if (recipe[i] instanceof Item it) recipe[i] = new ItemStack(it);
@@ -890,12 +891,12 @@ public final class EmbersRecipes {
     }
 
     /** The ore name if anything has it, else the fallback. */
-    private static String ore(String name, String fallback) {
+    public static String ore(String name, String fallback) {
         return net.minecraftforge.oredict.OreDictionary.getOres(name)
             .isEmpty() ? fallback : name;
     }
 
-    private static void assemblerAt(ItemStack out, int seconds, int eut, Object... in) {
+    public static void assemblerAt(ItemStack out, int seconds, int eut, Object... in) {
         java.util.List<Object> inputs = new java.util.ArrayList<>();
         for (int i = 0; i < in.length; i++) {
             if (in[i] instanceof String s) inputs.add(new Object[] { s, (Integer) in[++i] });

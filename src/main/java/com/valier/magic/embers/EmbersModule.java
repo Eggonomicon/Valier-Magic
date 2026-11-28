@@ -66,6 +66,7 @@ public final class EmbersModule implements Module {
         proxy = makeProxy();
         EmbersConfig.load(config);
         Content.register();
+        for (EmbersTier t : EmbersTier.loaded()) t.register(config); // the ages after HV, each in its own package
         EmbersEntities.register();
         EmbersNet.register();
         Features.register(new SmallRuinFeature());
@@ -74,13 +75,17 @@ public final class EmbersModule implements Module {
             .register(EmberDensity.EVENTS);
         MinecraftForge.EVENT_BUS.register(EmberDensity.EVENTS);
         MinecraftForge.EVENT_BUS.register(com.valier.magic.embers.codex.EmbersTriggers.INSTANCE);
-        if (SelfTests.ENABLED) EmbersSelfTests.register();
+        if (SelfTests.ENABLED) {
+            EmbersSelfTests.register();
+            for (EmbersTier t : EmbersTier.loaded()) t.selfTests();
+        }
         proxy.preInit(event);
     }
 
     @Override
     public void init(FMLInitializationEvent event) {
         EmbersRecipes.crafting();
+        for (EmbersTier t : EmbersTier.loaded()) t.init();
         MagicGui.register(GUI_FIRST, GUI_LAST, new EmbersGui());
         // WAILA: the provider class is only loaded by WAILA, so Valier Magic runs without it
         if (Loader.isModLoaded("Waila")) FMLInterModComms
@@ -92,6 +97,7 @@ public final class EmbersModule implements Module {
     public void postInit(FMLPostInitializationEvent event) {
         EmbersRecipes.machines(); // after GregTech has filled the ore dictionary and its fluids
         com.valier.magic.embers.codex.EmbersResearch.register(); // the research map's Ember and Confluence tabs
+        for (EmbersTier t : EmbersTier.loaded()) t.postInit();
         EmbersEntities.spawns();
         proxy.postInit(event);
     }

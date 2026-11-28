@@ -193,7 +193,7 @@ final class EmbersWailaTests {
             mt.setInventorySlotContents(0, EmbersSelfTests.gt(OrePrefixes.ingot, Materials.Copper));
             d = EmbersWaila.data(mb);
             check(
-                d.hasKey("In") && EmbersSelfTests.molten("Copper") != null
+                d.hasKey("Melt") && EmbersSelfTests.molten("Copper") != null
                     && EmbersSelfTests.molten("Copper")
                         .getName()
                         .equals(d.getString("F")),
@@ -232,8 +232,8 @@ final class EmbersWailaTests {
             base.fill(ForgeDirection.UP, new FluidStack(EmbersSelfTests.molten("Copper"), 144), true);
             d = EmbersWaila.data(st);
             check(
-                d.hasKey("Out") && d.getInteger("Left") <= EmbersConfig.stampTime,
-                "the Stamper sends its next stamp (" + TileBase.stackName(d.getCompoundTag("Out")) + ") and when");
+                d.hasKey("Make") && d.getInteger("Left") <= EmbersConfig.stampTime,
+                "the Stamper sends its next stamp (" + TileBase.stackName(d.getCompoundTag("Make")) + ") and when");
             l = look(st, false);
             shows(l, TileBase.fmt(EmbersConfig.stamperEmber), "and that it waits for its ember");
             look(base, true);

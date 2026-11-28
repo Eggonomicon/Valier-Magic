@@ -126,6 +126,11 @@ final class QuestSelfTest extends SelfTestStep {
         FakePlayer p = FakePlayerFactory
             .get(w, new GameProfile(UUID.fromString("00000000-0000-4000-8000-00000000b0e5"), "[VMagicQuests]"));
         UUID pid = p.getUniqueID();
+        // BetterQuesting syncs to the player: give the test player a connection that goes nowhere
+        if (p.playerNetServerHandler == null) new net.minecraft.network.NetHandlerPlayServer(
+            net.minecraft.server.MinecraftServer.getServer(),
+            new net.minecraft.network.NetworkManager(false),
+            p);
         Object caminite = get.invoke(db, quest("embers.caminite"));
         Class<?> iq = Class.forName("betterquesting.api.questing.IQuest");
         Method setComplete = iq.getMethod("setComplete", UUID.class, long.class),
@@ -135,10 +140,45 @@ final class QuestSelfTest extends SelfTestStep {
         try {
             setComplete.invoke(codex, pid, w.getTotalWorldTime());
             boolean before = (Boolean) isComplete.invoke(caminite, pid);
-            p.inventory.mainInventory[0] = new ItemStack(GameRegistry.findBlock("valiermagic", "caminite_bricks"), 1);
+            p.inventory.mainInventory[0] = new ItemStack(GameRegistry.findBlock("valiermagic", "caminite_bricks"), 4);
+            boolean unlocked = (Boolean) iq.getMethod("isUnlocked", UUID.class)
+                .invoke(caminite, pid);
+            boolean submit = (Boolean) iq.getMethod("canSubmit", net.minecraft.entity.player.EntityPlayer.class)
+                .invoke(caminite, p);
             detect.invoke(caminite, p);
             boolean after = (Boolean) isComplete.invoke(caminite, pid);
-            check(!before && after, "a player holding Caminite Bricks completes the Caminite quest");
+            // diagnostics: BQ's id for the player, and each task's own state
+            Object qid = Class.forName("betterquesting.api.api.QuestingAPI")
+                .getMethod("getQuestingUUID", net.minecraft.entity.player.EntityPlayer.class)
+                .invoke(null, p);
+            StringBuilder tasks = new StringBuilder();
+            Object taskDb = iq.getMethod("getTasks")
+                .invoke(caminite);
+            for (Object entry : (Collection<?>) taskDb.getClass()
+                .getMethod("getEntries")
+                .invoke(taskDb)) {
+                Object task = entry.getClass()
+                    .getMethod("getValue")
+                    .invoke(entry);
+                tasks.append(' ')
+                    .append(
+                        task.getClass()
+                            .getSimpleName())
+                    .append('=')
+                    .append(
+                        task.getClass()
+                            .getMethod("isComplete", UUID.class)
+                            .invoke(task, pid));
+            }
+            if (!after) log("quest diagnostics: questing id " + qid + " (player " + pid + "), tasks" + tasks);
+            check(
+                !before && after,
+                "a player holding 4 Caminite Bricks completes the Caminite quest (unlocked " + unlocked
+                    + ", can submit "
+                    + submit
+                    + ", codex done "
+                    + isComplete.invoke(codex, pid)
+                    + ")");
         } finally {
             p.inventory.mainInventory[0] = null;
             reset.invoke(caminite, pid, true);

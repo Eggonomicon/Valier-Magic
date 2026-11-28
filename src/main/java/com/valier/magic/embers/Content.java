@@ -248,7 +248,8 @@ public final class Content {
         tile(com.valier.magic.embers.hv.TileGeoSeparator.class, "geo_separator");
     }
 
-    private static Item item(Item item) {
+    /** Registers an Embers item (name from its unlocalised name); tier packages register through these. */
+    public static Item item(Item item) {
         String name = item.getUnlocalizedName()
             .substring("item.valiermagic.".length());
         item.setCreativeTab(TAB);
@@ -256,7 +257,7 @@ public final class Content {
         return item;
     }
 
-    private static Block block(Block block, Class<? extends ItemBlock> itemBlock) {
+    public static Block block(Block block, Class<? extends ItemBlock> itemBlock) {
         String name = block.getUnlocalizedName()
             .substring("tile.valiermagic.".length());
         block.setCreativeTab(TAB);
@@ -265,7 +266,7 @@ public final class Content {
         return block;
     }
 
-    private static void tile(Class<? extends net.minecraft.tileentity.TileEntity> c, String name) {
+    public static void tile(Class<? extends net.minecraft.tileentity.TileEntity> c, String name) {
         GameRegistry.registerTileEntity(c, EmbersModule.DOMAIN + "." + name);
     }
 }

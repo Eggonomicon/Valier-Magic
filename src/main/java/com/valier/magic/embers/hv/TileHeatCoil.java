@@ -136,14 +136,14 @@ public class TileHeatCoil extends TileInventory implements IEmberStorage {
     public void wailaData(NBTTagCompound t) {
         super.wailaData(t);
         ItemStack out = result();
-        if (out != null) t.setTag("Out", stackTag(out));
+        if (out != null) t.setTag("Make", stackTag(out));
         t.setFloat("P", progress / (float) Math.max(1, EmbersConfig.heatCoilTime));
         t.setInteger("Made", smelted);
     }
 
     @Override
     public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
-        String out = stackName(t.getCompoundTag("Out"));
+        String out = stackName(t.getCompoundTag("Make"));
         if (out != null) tip.add(EmbersWaila.tr("coil.smelting", out, pct(t.getFloat("P"))));
         else tip.add(EmbersWaila.tr("coil.idle"));
         if (sneaking) tip.add(EmbersWaila.tr("coil.made", t.getInteger("Made")));

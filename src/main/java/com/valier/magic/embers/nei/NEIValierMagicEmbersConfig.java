@@ -16,6 +16,7 @@ public class NEIValierMagicEmbersConfig implements IConfigureNEI {
 
     @Override
     public void loadConfig() {
+        for (com.valier.magic.embers.EmbersTier t : com.valier.magic.embers.EmbersTier.loaded()) t.nei();
         register(new EmbersNeiHandlers.Melter(), new ItemStack(Content.melter));
         register(new EmbersNeiHandlers.Stamper(), new ItemStack(Content.stamper));
         register(new EmbersNeiHandlers.Mixer(), new ItemStack(Content.mixer));
