@@ -18,7 +18,7 @@ import com.valier.magic.socket.SocketPower;
 public class ItemAugment extends ItemSimple implements ISocketable {
 
     /** Tiers shown in the creative tab and NEI: the ones with a recipe so far. */
-    public static final int CRAFTED_TIERS = 4;
+    public static int CRAFTED_TIERS = 4; // later ages raise it
 
     private final String socketId;
     /** The lowest tier made (HV augments start at HV). */

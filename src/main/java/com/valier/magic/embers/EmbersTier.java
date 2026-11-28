@@ -31,8 +31,8 @@ public interface EmbersTier {
     /** Client, dev client: this age's screenshots ({@code DevClient.add}). */
     default void devShots() {}
 
-    /** The ages after HV, in order (UXV is the last). */
-    String[] AGES = { "ev", "iv", "luv", "zpm", "uv", "uhv", "uev", "uiv", "umv", "uxv" };
+    /** The ages after HV, in order (UXV is the last), with "forged" (forged tools, from EV on) after EV. */
+    String[] AGES = { "ev", "forged", "iv", "luv", "zpm", "uv", "uhv", "uev", "uiv", "umv", "uxv" };
 
     /** The ages present in this build, in order. */
     static List<EmbersTier> loaded() {

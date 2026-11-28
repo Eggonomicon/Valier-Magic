@@ -22,6 +22,8 @@ public class ItemRune extends ItemSimple implements ISocketable {
 
     private final String socketId;
     private final int colour;
+    /** The highest rune tier with a plate at the Rune Scribe (later ages raise it). */
+    public static int maxTier = 3;
 
     public ItemRune(String name, String socketId, int colour) {
         super(name, "archaic_circuit");
@@ -45,7 +47,7 @@ public class ItemRune extends ItemSimple implements ISocketable {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (int t = 1; t <= 3; t++) list.add(new ItemStack(item, 1, t));
+        for (int t = 1; t <= maxTier; t++) list.add(new ItemStack(item, 1, t));
     }
 
     @Override

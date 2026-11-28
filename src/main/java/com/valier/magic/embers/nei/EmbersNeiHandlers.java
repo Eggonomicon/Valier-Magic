@@ -168,7 +168,7 @@ public final class EmbersNeiHandlers {
                     "valiermagic.embers.nei.both",
                     (int) Math.round(com.valier.magic.embers.hybrid.TileRuneScribe.emberCost(tier)),
                     (int) Math.round(com.valier.magic.embers.hybrid.TileRuneScribe.starlightCost(tier)));
-                for (int r = 0; r < com.valier.magic.embers.hybrid.ItemRuneStencil.RUNES.length; r++) {
+                for (int r = 0; r < com.valier.magic.embers.hybrid.ItemRuneStencil.count(); r++) {
                     ItemStack stencil = new ItemStack(com.valier.magic.embers.Content.runeStencil, 1, r);
                     l.add(
                         new Cached(
