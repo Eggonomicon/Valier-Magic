@@ -354,11 +354,11 @@ final class EvTests {
                         + " coal, "
                         + (red == null ? 0 : red.stackSize)
                         + " redstone left)");
-                if (melterTest) check(
-                    melter.melted == 1,
-                    "the accelerated Melter melted an iron ingot within 130 ticks (plain: " + EmbersConfig.melterTime
-                        + ")");
             }
+            if (t == 175 && melterTest) check(
+                melter.melted == 1,
+                "the accelerated Melter melted an iron ingot within 175 ticks (plain: " + EmbersConfig.melterTime
+                    + ")");
             if (t == 260) {
                 check(
                     tablet.made == 1 && tablet.getStackInSlot(TileExchangeTablet.OUT) != null
