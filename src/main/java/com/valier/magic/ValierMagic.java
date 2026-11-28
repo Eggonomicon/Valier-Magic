@@ -141,6 +141,7 @@ public class ValierMagic {
             CoreSelfTests.register();
         }
         MagicMaterials.preInit(); // Dawnstone and Starmetal as GT materials (BartWorks Werkstoffs)
+        com.valier.magic.codex.Codex.preInit(); // the shared research map: channel, unlock events, toasts
         proxy.preInit(event);
         loadModules();
         for (Module m : modules) m.preInit(event, MagicConfig.config);
@@ -169,6 +170,7 @@ public class ValierMagic {
     @Mod.EventHandler
     public void loadComplete(FMLLoadCompleteEvent event) {
         MagicMaterials.afterRecipes();
+        com.valier.magic.codex.Codex.index(); // every school's research is registered
     }
 
     @Mod.EventHandler

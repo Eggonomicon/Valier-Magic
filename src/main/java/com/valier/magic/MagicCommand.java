@@ -20,7 +20,7 @@ import com.valier.magic.worldgen.StructureRecords;
  */
 public class MagicCommand extends CommandBase {
 
-    private static final String USAGE = "/vmagic retrogen status|pause|resume | features | structures | cost"
+    private static final String USAGE = "/vmagic retrogen status|pause|resume | features | structures | cost | research"
         + (SelfTests.ENABLED ? " | selftest <step|prefix*|all>" : "");
 
     @Override
@@ -65,6 +65,7 @@ public class MagicCommand extends CommandBase {
             case "structures" -> {
                 for (String line : StructureRecords.describeAll()) say(sender, line);
             }
+            case "research" -> com.valier.magic.codex.ResearchCommand.run(sender, args);
             case "selftest" -> {
                 if (!SelfTests.ENABLED || args.length < 2) throw new WrongUsageException(USAGE);
                 SelfTests.run(sender, args[1]);

@@ -71,6 +71,7 @@ public final class SorceryModule implements Module {
         if (cpw.mods.fml.common.Loader.isModLoaded("gregtech"))
             com.valier.magic.sorcery.socket.SorcerySockets.gregTechRecipes();
         com.valier.magic.sorcery.world.OreFeatures.resolveHosts();
+        com.valier.magic.sorcery.codex.SorceryResearch.register(); // the codex's Basics and Sorcery tabs
     }
 
     @Override

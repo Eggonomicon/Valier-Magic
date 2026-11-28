@@ -6,13 +6,10 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.WorldServer;
 
-import com.valier.magic.ValierMagic;
 import com.valier.magic.client.dev.DevClient;
 import com.valier.magic.sorcery.SorceryBlocks;
-import com.valier.magic.sorcery.SorceryGui;
 import com.valier.magic.sorcery.SorceryItems;
 import com.valier.magic.sorcery.altar.TileLuminousTable;
-import com.valier.magic.sorcery.codex.Knowledge;
 import com.valier.magic.sorcery.item.ItemComponent;
 import com.valier.magic.sorcery.item.ItemRockCrystal;
 
@@ -24,13 +21,15 @@ import com.valier.magic.sorcery.item.ItemRockCrystal;
  * <li>{@code sorcery-2-blocks.png}: the Luminous Crafting Table, every marble shape, both ores, stairs and slab, by
  * day;</li>
  * <li>{@code sorcery-3-table-menu.png}: the table's menu with a parchment pattern and its starlight gauge;</li>
- * <li>{@code sorcery-4-tome.png}: the Astral Tome with Discovery and Luminous Crafting open;</li>
+ * <li>{@code sorcery-4-codex-map.png}: the research map's Sorcery tab, partly learned;</li>
  * <li>{@code sorcery-5-creative-tab.png}: every Valier Sorcery block and item;</li>
  * <li>{@code sorcery-6-nei-table.png}, {@code sorcery-7-nei-altar.png}: the table's and the altar's NEI pages;</li>
  * <li>{@code sorcery-8-table-pattern.png}: the table's menu after a craft used up the paper: the emptied cells show
  * the pattern they remember, faded;</li>
  * <li>{@code sorcery-9-waila-lightwell.png}: WAILA on a working Lightwell, sneaking (all its lines);</li>
- * <li>{@code sorcery-10-waila-table.png}: WAILA on a table mid-craft.</li>
+ * <li>{@code sorcery-10-waila-table.png}: WAILA on a table mid-craft;</li>
+ * <li>{@code sorcery-11-codex-page.png}: the Luminous Crafting Table's research, at its recipe;</li>
+ * <li>{@code sorcery-12-codex-basics.png}: the Basics tab (the codex and the GregTech ages).</li>
  * </ol>
  */
 public final class SorceryDevShots {
@@ -44,7 +43,9 @@ public final class SorceryDevShots {
         DevClient.add(new TablePattern());
         DevClient.add(new WailaLightwell());
         DevClient.add(new WailaTable());
-        DevClient.add(new Tome());
+        DevClient.add(new CodexMap());
+        DevClient.add(new CodexPage());
+        DevClient.add(new CodexBasics());
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -263,9 +264,7 @@ public final class SorceryDevShots {
             t.starlight = t.maxStarlight();
             for (int i = 0; i < 120 && t.getStackInSlot(TileLuminousTable.OUTPUT) == null; i++) t.updateEntity();
             DevClient.log(
-                "pattern: crafted " + t.getStackInSlot(TileLuminousTable.OUTPUT)
-                    + ", cell 1 remembers "
-                    + t.ghost(1));
+                "pattern: crafted " + t.getStackInSlot(TileLuminousTable.OUTPUT) + ", cell 1 remembers " + t.ghost(1));
         }
     }
 
@@ -304,18 +303,14 @@ public final class SorceryDevShots {
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             lookAt(mc, x, y, z);
-            net.minecraft.client.settings.KeyBinding.setKeyBindState(
-                mc.gameSettings.keyBindSneak.getKeyCode(),
-                true);
+            net.minecraft.client.settings.KeyBinding.setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), true);
             if (t == 45) DevClient.log("waila: looking at " + mc.objectMouseOver);
             return t >= 50;
         }
 
         @Override
         public void after(Minecraft mc) {
-            net.minecraft.client.settings.KeyBinding.setKeyBindState(
-                mc.gameSettings.keyBindSneak.getKeyCode(),
-                false);
+            net.minecraft.client.settings.KeyBinding.setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), false);
             mc.displayGuiScreen(null);
         }
     }
@@ -351,12 +346,15 @@ public final class SorceryDevShots {
         }
     }
 
-    /** The Tome with the first two chapters open (granted by the server). */
-    static final class Tome implements DevClient.Shot {
+    /**
+     * The research map on the Sorcery tab: Discovery to Crafting by Starlight known (gold), what comes next available
+     * (blue, pulsing), the rest locked. The server grants it; the map opens once the client has the list.
+     */
+    static final class CodexMap implements DevClient.Shot {
 
         @Override
         public String file() {
-            return "sorcery-4-tome.png";
+            return "sorcery-4-codex-map.png";
         }
 
         @Override
@@ -366,16 +364,75 @@ public final class SorceryDevShots {
 
         @Override
         public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
-            Knowledge.grant(player, Knowledge.Tier.BASIC_CRAFT);
+            com.valier.magic.codex.Codex.force(player, "sorcery.basic_craft");
+            com.valier.magic.codex.Codex.force(player, "sorcery.wand");
+            com.valier.magic.codex.Codex.force(player, "sorcery.lens");
         }
 
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
-            if (t >= 5 && !(mc.currentScreen instanceof GuiAstralTome) && Knowledge.clientTier >= 1) {
-                mc.thePlayer.openGui(ValierMagic.instance, SorceryGui.TOME, mc.theWorld, 0, 0, 0);
+            boolean open = mc.currentScreen instanceof com.valier.magic.codex.client.GuiResearchMap;
+            if (!open && t >= 5 && com.valier.magic.codex.client.ClientResearch.done.contains("sorcery.basic_craft")) {
+                com.valier.magic.codex.client.CodexClient.open("sorcery");
+                DevClient.log(
+                    "codex: map opened, " + com.valier.magic.codex.client.ClientResearch.done.size()
+                        + " research known");
             }
-            if (t == 8) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
-            return t >= 20 && mc.currentScreen instanceof GuiAstralTome;
+            if (t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+            return open && t >= 40;
+        }
+    }
+
+    /** A research's pages: the Luminous Crafting Table, turned to its recipe (drawn by NEI's handler). */
+    static final class CodexPage implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-11-codex-page.png";
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            com.valier.magic.codex.Codex.force(player, "sorcery.luminous_table");
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            if (t == 5) {
+                com.valier.magic.codex.client.GuiResearchPage page = new com.valier.magic.codex.client.GuiResearchPage(
+                    com.valier.magic.codex.Codex.get("sorcery.luminous_table"),
+                    null);
+                mc.displayGuiScreen(page);
+                page.showSpread(1);
+            }
+            if (t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+            return t >= 30 && mc.currentScreen instanceof com.valier.magic.codex.client.GuiResearchPage;
+        }
+    }
+
+    /** The Basics tab: the codex and the GregTech ages. */
+    static final class CodexBasics implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-12-codex-basics.png";
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            if (t == 5) com.valier.magic.codex.client.CodexClient.open("basics");
+            if (t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+            return t >= 30 && mc.currentScreen instanceof com.valier.magic.codex.client.GuiResearchMap;
         }
     }
 }

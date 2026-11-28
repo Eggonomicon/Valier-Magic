@@ -10,7 +10,6 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 
 import com.valier.magic.sorcery.SorceryConfig;
-import com.valier.magic.sorcery.codex.Knowledge;
 import com.valier.magic.sorcery.sky.SkyEvents;
 import com.valier.magic.sorcery.sky.Starlight;
 
@@ -222,7 +221,10 @@ public class TileLuminousTable extends TileEntity
         dirty = true;
         markDirty();
         EntityPlayer p = crafterPlayer();
-        if (p != null) Knowledge.grant(p, Knowledge.Tier.BASIC_CRAFT);
+        if (p != null) { // research: the first craft by starlight, and what was made
+            com.valier.magic.codex.Codex.event(p, "sorcery.table.crafted");
+            com.valier.magic.codex.Codex.made(p, out);
+        }
     }
 
     private EntityPlayer crafterPlayer() {
