@@ -79,4 +79,4 @@ Credit and what came from where: `NOTICE-ASTRAL.txt`, `ASSETS-PROVENANCE-SORCERY
   - `energy.starlight` (IStarlightStorage / IStarlightHandler / StarlightApi);
   - `codex` (later).
 - **Self-tests:** `/vmagic selftest sorcery.*` and `core.materials`.
-- **Dev-client screenshots:** `docs/sorcery/screenshots`. Run with `-Dvaliersorcery.devclient=true`.
+- **Dev-client screenshots:** `docs/sorcery/screenshots`, taken by the core harness (`gradlew runClient -PvalierDevClient -PforceEnableMixins=true`; Sorcery's shots are in `sorcery/client/SorceryDevShots`).
