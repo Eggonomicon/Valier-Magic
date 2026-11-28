@@ -19,6 +19,9 @@ public class NEIValierMagicEmbersConfig implements IConfigureNEI {
         register(new EmbersNeiHandlers.Melter(), new ItemStack(Content.melter));
         register(new EmbersNeiHandlers.Stamper(), new ItemStack(Content.stamper));
         register(new EmbersNeiHandlers.Mixer(), new ItemStack(Content.mixer));
+        register(new EmbersNeiHandlers.RuneScribe(), new ItemStack(Content.runeScribe));
+        register(new EmbersNeiHandlers.Kindling(), new ItemStack(Content.starfireHearth));
+        register(new EmbersNeiHandlers.Socketing(), new ItemStack(Content.socketingTable));
     }
 
     private static void register(EmbersNeiHandler h, ItemStack machine) {

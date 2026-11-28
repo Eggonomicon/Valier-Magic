@@ -34,6 +34,10 @@ public final class EmbersDevShots {
         DevClient.add(new Tooltip());
         DevClient.add(nei("embers-7-nei-melter.png", "valiermagic.melter"));
         DevClient.add(nei("embers-8-nei-mixer.png", "valiermagic.mixer"));
+        DevClient.add(new Hybrids());
+        DevClient.add(new HearthfireTooltip());
+        DevClient.add(nei("embers-11-nei-rune-scribe.png", "valiermagic.rune_scribe"));
+        DevClient.add(nei("embers-12-nei-socketing.png", "valiermagic.socketing"));
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -184,6 +188,83 @@ public final class EmbersDevShots {
                 int f = r.getScaleFactor();
                 int left = (r.getScaledWidth() - 195) / 2, top = (r.getScaledHeight() - 136) / 2;
                 DevClient.mouse(mc, (left + 9 + 8) * f, (top + 112 + 8) * f); // hotbar slot 1: the pickaxe
+            }
+            return t >= 30;
+        }
+    }
+
+    /** Batch 1: Socketing Table, Rune Scribe, Dawnstone Anvil with a sword on it, Starfire Hearth and Ember Prism. */
+    static final class Hybrids implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "embers-9-hybrids.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            w.setWorldTime(6000);
+            for (int dx = -5; dx <= 5; dx++) for (int dz = -2; dz <= 4; dz++)
+                set(w, x + dx, y - 1, z + dz, (dx + dz & 1) == 0 ? Content.archaicBricks : Content.caminiteBricks, 0);
+            set(w, x + 3, y, z, Content.socketingTable, 0);
+            set(w, x + 3, y + 1, z, Content.receiver, 1);
+            set(w, x + 2, y, z, Content.emberPrism, 0);
+            set(w, x, y, z, Content.runeScribe, 0);
+            set(w, x - 3, y, z, Content.dawnstoneAnvil, 0);
+            set(w, x - 3, y, z + 3, Content.starfireHearth, 0);
+            set(w, x, y, z + 3, Content.emberPrism, 0);
+            if (w.getTileEntity(x - 3, y, z) instanceof com.valier.magic.embers.tile.TileInventory a)
+                a.setInventorySlotContents(0, new ItemStack(Items.iron_sword));
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 2.6, z - 4.5, 0F, 28F);
+            return t >= 120 && mc.theWorld.getBlock(x + 3, y, z) == Content.socketingTable;
+        }
+    }
+
+    /** A pickaxe with a Kindled Crystal, a Superheater (the Hearthfire set) and a Rune of Haste, its tooltip. */
+    static final class HearthfireTooltip implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "embers-10-hearthfire-tooltip.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            ItemStack pick = new ItemStack(Items.diamond_pickaxe);
+            SocketHosts.enableHeat(pick);
+            for (int lv = 0; lv < 2; lv++) {
+                SocketHosts.addHeat(pick, SocketHosts.heatToTemper(lv));
+                SocketHosts.temper(pick);
+            }
+            SocketHosts.raiseSocket(pick, 1);
+            SocketHosts.addHeat(pick, SocketHosts.heatToTemper(2));
+            SocketHosts.temper(pick);
+            SocketHosts.raiseSocket(pick, 1);
+            ItemStack k = com.valier.magic.sorcery.item.ItemRockCrystal.withProps(
+                new ItemStack(Content.kindledCrystal),
+                new com.valier.magic.sorcery.item.ItemRockCrystal.Props(320, 80, 60));
+            SocketHosts.insert(pick, k);
+            SocketHosts.insert(pick, new ItemStack(Content.runeHaste, 1, 1));
+            SocketHosts.insert(pick, new ItemStack(Content.superheater, 1, 0));
+            SocketHosts.addHeat(pick, 120);
+            p.inventory.setInventorySlotContents(0, pick);
+            p.inventory.setInventorySlotContents(1, k.copy());
+            p.inventory.setInventorySlotContents(2, new ItemStack(Content.runeWarding, 1, 1));
+            p.inventoryContainer.detectAndSendChanges();
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            if (t == 2) DevClient.creativeTab(mc, Content.TAB);
+            if (t >= 4) {
+                ScaledResolution r = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
+                int f = r.getScaleFactor();
+                int left = (r.getScaledWidth() - 195) / 2, top = (r.getScaledHeight() - 136) / 2;
+                DevClient.mouse(mc, (left + 9 + 8) * f, (top + 112 + 8) * f);
             }
             return t >= 30;
         }

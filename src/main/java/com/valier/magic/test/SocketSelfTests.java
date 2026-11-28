@@ -244,6 +244,7 @@ public final class SocketSelfTests {
                 w,
                 new GameProfile(java.util.UUID.fromString("00000000-0000-4000-8000-0000000050c7"), "[VMagicSockets]"));
             p.inventory.currentItem = 0;
+            SocketHosts.raiseSocket(two, 1); // past the Steam cap of 2, so it can take heat again
             p.inventory.mainInventory[0] = two;
             int heat0 = SocketHosts.heat(two), calls0 = PROBE.harvests, setCalls = SET_BONUS.harvests;
             ArrayList<ItemStack> drops = new ArrayList<>();

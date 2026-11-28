@@ -136,7 +136,7 @@ public abstract class EmbersNeiHandler extends TemplateRecipeHandler {
         GuiDraw.changeTexture(ARROW_TEX);
         int w = (cycleticks % 40) * 24 / 40;
         GuiDraw.drawTexturedModalRect(74, 23, 176, 14, w, 16);
-        if (c.note != null) GuiDraw.drawStringC(c.note, 85, 48, 0x404040, false);
+        if (c.note != null) GuiDraw.drawStringC(c.note, 85, 55, 0x404040, false);
     }
 
     /** A molten metal amount as GregTech's fluid display item. */

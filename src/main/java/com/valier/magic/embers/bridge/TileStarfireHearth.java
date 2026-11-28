@@ -1,10 +1,13 @@
 package com.valier.magic.embers.bridge;
 
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.oredict.OreDictionary;
 
+import com.valier.magic.embers.Content;
 import com.valier.magic.embers.EmbersConfig;
-import com.valier.magic.embers.tile.TileBase;
+import com.valier.magic.embers.tile.TileInventory;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberStorage;
 import com.valier.magic.energy.starlight.IStarlightHandler;
@@ -18,8 +21,14 @@ import com.valier.magic.perf.MagicScheduler;
  * neighbouring starlight store (a Luminous Table's buffer, a collector, an Ember Prism) and turns each starlight into
  * {@code energy.emberPerStarlight} ember, which emitters pull out. Starlight can also be pushed into it on any side;
  * none comes back out. It looks for neighbours every 20 ticks while it has one, and sleeps without.
+ * <p>
+ * Kindling: a Rock Crystal put in (by hand or pipe, slot 0) is fired with {@code bridge.kindleEmber} of its ember into
+ * a
+ * Kindled Crystal (slot 1), keeping the crystal's size, purity and cut.
  */
-public class TileStarfireHearth extends TileBase implements IEmberStorage, IStarlightHandler {
+public class TileStarfireHearth extends TileInventory implements IEmberStorage, IStarlightHandler {
+
+    public static final int CRYSTAL = 0, KINDLED = 1;
 
     final StarlightStorage starlight = new StarlightStorage(EmbersConfig.hearthStarlightCapacity, Double.MAX_VALUE, 0) {
 
@@ -30,11 +39,19 @@ public class TileStarfireHearth extends TileBase implements IEmberStorage, IStar
             return a;
         }
     };
-    /** Self-tests: starlight burnt and ember made. */
+    /** Self-tests: starlight burnt, ember made, crystals kindled. */
     public double starlightIn, emberOut;
+    public int kindled;
 
     public TileStarfireHearth() {
+        super(2);
         ember = new EmberStorage(EmbersConfig.hearthEmberCapacity);
+    }
+
+    public static boolean isRockCrystal(ItemStack s) {
+        if (s == null) return false;
+        for (int id : OreDictionary.getOreIDs(s)) if ("crystalRock".equals(OreDictionary.getOreName(id))) return true;
+        return false;
     }
 
     @Override
@@ -56,7 +73,21 @@ public class TileStarfireHearth extends TileBase implements IEmberStorage, IStar
             emberOut += burn * EmbersConfig.emberPerStarlight;
             syncSoon();
         }
-        return neighbour || starlight.getStarlight() > 0 ? 20 : MagicScheduler.SLEEP;
+        boolean waiting = false;
+        if (isRockCrystal(slots[CRYSTAL]) && slots[KINDLED] == null) {
+            if (ember.getEmber() + 1e-9 >= EmbersConfig.kindleEmber) {
+                ember.removeEmber(EmbersConfig.kindleEmber, false);
+                ItemStack out = new ItemStack(Content.kindledCrystal);
+                if (slots[CRYSTAL].hasTagCompound()) out.setTagCompound(
+                    (NBTTagCompound) slots[CRYSTAL].getTagCompound()
+                        .copy());
+                decrStackSize(CRYSTAL, 1);
+                slots[KINDLED] = out;
+                kindled++;
+                onSlotsChanged();
+            } else waiting = true;
+        }
+        return neighbour || starlight.getStarlight() > 0 || waiting ? 20 : MagicScheduler.SLEEP;
     }
 
     @Override
@@ -67,6 +98,37 @@ public class TileStarfireHearth extends TileBase implements IEmberStorage, IStar
     @Override
     public boolean acceptsEmberFrom(int side) {
         return false;
+    }
+
+    // ---- crystal slots: hands and pipes
+    @Override
+    public boolean isItemValidForSlot(int slot, ItemStack s) {
+        return slot == CRYSTAL && isRockCrystal(s);
+    }
+
+    @Override
+    protected int[] handInsertSlots() {
+        return new int[] { CRYSTAL };
+    }
+
+    @Override
+    protected int[] handTakeSlots() {
+        return new int[] { KINDLED, CRYSTAL };
+    }
+
+    @Override
+    public int[] getAccessibleSlotsFromSide(int side) {
+        return new int[] { CRYSTAL, KINDLED };
+    }
+
+    @Override
+    public boolean canInsertItem(int slot, ItemStack s, int side) {
+        return slot == CRYSTAL && isRockCrystal(s);
+    }
+
+    @Override
+    public boolean canExtractItem(int slot, ItemStack s, int side) {
+        return slot == KINDLED;
     }
 
     @Override

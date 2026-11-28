@@ -57,12 +57,13 @@ public final class Content {
     // items
     public static Item dustEmber, shardEmber, crystalEmber, blendCaminite, brickCaminite, plateCaminite,
         plateCaminiteRaw, brickArchaic, ancientMotiveCore, tinkerHammer, codex, emberDetector, stampBar, stampPlate,
-        stampFlat, stampBarRaw, stampPlateRaw, stampFlatRaw, superheater, blastingCore;
+        stampFlat, stampBarRaw, stampPlateRaw, stampFlatRaw, superheater, blastingCore, socketFrame, kindledCrystal,
+        runeMending, runeHaste, runeWarding, runeStencil;
 
     // blocks
     public static Block archaicBricks, archaicEdge, archaicLight, ashenTile, ashenBrick, caminiteBricks, mechCore,
         emberBore, mechEdge, activator, emitter, receiver, copperCell, emberDial, melter, stamper, stampBase, bin,
-        mixer, emberDynamo, emberKindler, starfireHearth, emberPrism;
+        mixer, emberDynamo, emberKindler, starfireHearth, emberPrism, socketingTable, runeScribe, dawnstoneAnvil;
 
     public static void register() {
         dustEmber = item(new ItemSimple("dust_ember"));
@@ -77,6 +78,15 @@ public final class Content {
         superheater = item(new com.valier.magic.embers.augment.ItemAugment("superheater", "embers.superheater"));
         blastingCore = item(new com.valier.magic.embers.augment.ItemAugment("blasting_core", "embers.blasting_core"));
         com.valier.magic.embers.augment.Augments.registerTypes(superheater, blastingCore);
+        socketFrame = item(new com.valier.magic.embers.hybrid.ItemSocketFrame());
+        kindledCrystal = item(new com.valier.magic.embers.hybrid.ItemKindledCrystal());
+        runeMending = item(
+            new com.valier.magic.embers.hybrid.ItemRune("rune_mending", "embers.rune_mending", 0x60D070));
+        runeHaste = item(new com.valier.magic.embers.hybrid.ItemRune("rune_haste", "embers.rune_haste", 0xF0D040));
+        runeWarding = item(
+            new com.valier.magic.embers.hybrid.ItemRune("rune_warding", "embers.rune_warding", 0x6090F0));
+        runeStencil = item(new com.valier.magic.embers.hybrid.ItemRuneStencil());
+        com.valier.magic.embers.hybrid.HybridContent.registerTypes();
         stampBar = item(new ItemSimple("stamp_bar").setMaxStackSize(1));
         stampPlate = item(new ItemSimple("stamp_plate").setMaxStackSize(1));
         stampFlat = item(new ItemSimple("stamp_flat").setMaxStackSize(1));
@@ -115,6 +125,30 @@ public final class Content {
         emberKindler = block(new com.valier.magic.embers.block.BlockEmberKindler(), null);
         starfireHearth = block(com.valier.magic.embers.bridge.BlockBridge.hearth(), null);
         emberPrism = block(com.valier.magic.embers.bridge.BlockBridge.prism(), null);
+        socketingTable = block(
+            new com.valier.magic.embers.hybrid.BlockHybrid(
+                Material.iron,
+                "socketing_table",
+                "socketing_table",
+                "dawnstone_side",
+                com.valier.magic.embers.hybrid.TileSocketingTable::new),
+            null);
+        runeScribe = block(
+            new com.valier.magic.embers.hybrid.BlockHybrid(
+                Material.iron,
+                "rune_scribe",
+                "rune_scribe",
+                "auto_hammer",
+                com.valier.magic.embers.hybrid.TileRuneScribe::new),
+            null);
+        dawnstoneAnvil = block(
+            new com.valier.magic.embers.hybrid.BlockHybrid(
+                Material.anvil,
+                "dawnstone_anvil",
+                "dawnstone_anvil",
+                "anvil_sides",
+                com.valier.magic.embers.hybrid.TileDawnstoneAnvil::new),
+            null);
 
         tile(TileBore.class, "bore");
         tile(TileActivatorBottom.class, "activator_bottom");
@@ -133,6 +167,9 @@ public final class Content {
         tile(com.valier.magic.embers.tile.TileEmberKindler.class, "ember_kindler");
         tile(com.valier.magic.embers.bridge.TileStarfireHearth.class, "starfire_hearth");
         tile(com.valier.magic.embers.bridge.TileEmberPrism.class, "ember_prism");
+        tile(com.valier.magic.embers.hybrid.TileSocketingTable.class, "socketing_table");
+        tile(com.valier.magic.embers.hybrid.TileRuneScribe.class, "rune_scribe");
+        tile(com.valier.magic.embers.hybrid.TileDawnstoneAnvil.class, "dawnstone_anvil");
     }
 
     private static Item item(Item item) {

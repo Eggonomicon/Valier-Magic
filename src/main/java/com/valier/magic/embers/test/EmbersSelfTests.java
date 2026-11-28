@@ -81,6 +81,7 @@ public final class EmbersSelfTests {
         EmbersIntegrationTests.register();
         EmbersAugmentTests.register();
         EmbersBridgeTests.register();
+        EmbersHybridTests.register();
     }
 
     static Fluid molten(String metal) {

@@ -40,16 +40,19 @@ final class EmbersAugmentTests {
         SelfTests.register("embers.augments", Augment::new);
     }
 
-    /** A heat-bearing, tempered host with one augment of {@code tier} socketed (through the recipe list). */
+    /**
+     * A heat-bearing, tempered host with one augment socketed: heat and tempering as the Dawnstone Anvil does them (its
+     * own step covers the anvil), Steam augments through the grid, higher ones into a raised socket as the Socketing
+     * Table does (its own step covers the table).
+     */
     static ItemStack hostWith(EmbersStep s, ItemStack host, ItemStack augment) {
-        ItemStack h = SocketRecipes.craftAny(s.w, host, new ItemStack(Content.ancientMotiveCore));
-        if (h == null) return null;
+        ItemStack h = host.copy();
+        if (!SocketHosts.enableHeat(h)) return null;
         SocketHosts.addHeat(h, SocketHosts.heatToTemper(0));
-        h = SocketRecipes.craftAny(s.w, h, new ItemStack(Content.crystalEmber));
-        if (h == null) return null;
+        if (!SocketHosts.temper(h)) return null;
         int tier = SocketHosts.tierOf(augment);
         if (tier == 0) return SocketRecipes.craftAny(s.w, h, augment); // Steam tier: the grid
-        SocketHosts.raiseSocket(h, tier); // what the Socketing Table does (its own test step covers it)
+        SocketHosts.raiseSocket(h, tier);
         return SocketHosts.insert(h, augment) ? h : null;
     }
 
@@ -103,28 +106,19 @@ final class EmbersAugmentTests {
             }
             check(mv, "MV assembler raises the Superheater to MV with Starmetal plates (Sorcery's metal in Embers)");
 
-            // hosts through the grid
+            // the grid: Steam augments only, and only into a host that takes heat
             ItemStack pick = new ItemStack(Items.iron_pickaxe);
             check(SocketRecipes.craftAny(w, pick, sh0) == null, "an augment won't go into a host that takes no heat");
-            ItemStack heated = SocketRecipes.craftAny(w, pick, new ItemStack(Content.ancientMotiveCore));
-            check(heated != null && SocketHosts.hasHeat(heated), "pick + Ancient Motive Core = it takes heat");
-            if (heated == null) {
-                done();
-                return;
-            }
-            check(
-                SocketRecipes.craftAny(w, heated, new ItemStack(Content.crystalEmber)) == null,
-                "can't temper before the heat is full");
+            ItemStack heated = pick.copy();
+            SocketHosts.enableHeat(heated);
             SocketHosts.addHeat(heated, SocketHosts.heatToTemper(0));
+            SocketHosts.temper(heated);
+            check(SocketRecipes.craftAny(w, heated, sh1) == null, "an LV augment doesn't go in through the grid");
+            ItemStack lv1 = SocketRecipes.craftAny(w, heated, sh0);
             check(
-                SocketRecipes
-                    .craftAny(w, heated, new ItemStack(Content.crystalEmber), new ItemStack(Content.crystalEmber))
-                    == null,
-                "level 1 takes exactly one Ember Crystal");
-            ItemStack lv1 = SocketRecipes.craftAny(w, heated, new ItemStack(Content.crystalEmber));
-            check(
-                lv1 != null && SocketHosts.level(lv1) == 1 && SocketHosts.slots(lv1) == 1,
-                "full heat + 1 crystal = level 1, one socket");
+                lv1 != null && SocketHosts.gems(lv1)
+                    .size() == 1,
+                "a Steam augment does");
 
             // Superheater: drops cooked (tier 2 on an iron pick: power 2.56 x 1.2 > 2, so every drop)
             ItemStack shPick = hostWith(
@@ -220,11 +214,14 @@ final class EmbersAugmentTests {
             p.inventory.armorInventory[2] = null;
 
             // taking it out again
-            ItemStack bare = SocketRecipes.craftAny(w, shPick, com.valier.magic.test.TestArea.gtHammer());
+            // the grid takes Steam-tier items out with a GregTech hammer; higher tiers need the Socketing Table
+            ItemStack hammer = com.valier.magic.test.TestArea.gtHammer();
+            ItemStack bare = lv1 == null ? null : SocketRecipes.craftAny(w, lv1, hammer);
             check(
                 bare != null && SocketHosts.gems(bare)
                     .isEmpty() && SocketHosts.slots(bare) == 1,
-                "a GregTech hammer takes the Superheater out, the socket stays");
+                "a GregTech hammer takes the Steam Superheater out, the socket stays");
+            check(SocketRecipes.craftAny(w, shPick, hammer) == null, "but not an MV one");
             done();
         }
 

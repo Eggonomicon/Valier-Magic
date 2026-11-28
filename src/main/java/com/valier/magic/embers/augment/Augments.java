@@ -4,7 +4,6 @@ import java.util.List;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.oredict.RecipeSorter;
 
 import com.valier.magic.embers.Content;
 import com.valier.magic.socket.SocketHosts;
@@ -37,18 +36,7 @@ public final class Augments {
 
     /** init: the grid recipes for hosts. */
     public static void hostRecipes() {
-        RecipeSorter.register(
-            "valiermagic:embers_heat",
-            EnableHeat.class,
-            RecipeSorter.Category.SHAPELESS,
-            "after:minecraft:shapeless");
-        RecipeSorter.register(
-            "valiermagic:embers_temper",
-            Temper.class,
-            RecipeSorter.Category.SHAPELESS,
-            "after:minecraft:shapeless");
-        SocketRecipes.add(new EnableHeat());
-        SocketRecipes.add(new Temper());
+        // batch 1: the Dawnstone Anvil does both (TileDawnstoneAnvil); the grid recipes stay defined for reference only
     }
 
     /** Ember Crystals a host needs to be tempered from its current level. */

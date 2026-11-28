@@ -64,6 +64,15 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `textures/blocks/embers/beam_splitter_center.png` | `textures/blocks/beam_splitter_center.png` | `1278d8bf57e1085c` |
 | `textures/blocks/embers/beam_splitter_plates.png` | `textures/blocks/beam_splitter_plates.png` | `74642b4eb90cbc9e` |
 | `models/block/embers/ember_prism.json` | `models/block/beam_splitter_up.json (texture names rewritten)` | `b6c96ced95a6c960` |
+| `textures/blocks/embers/dawnstone_side.png` | `textures/blocks/dawnstone_side.png` | `3d8095a38b3837d7` |
+| `textures/blocks/embers/dawnstone_crafting.png` | `textures/blocks/dawnstone_crafting.png` | `d7db73682568a431` |
+| `models/block/embers/socketing_table.json` | `models/block/alchemy_tablet.json (texture names rewritten)` | `d13f3e7f5d07a63d` |
+| `textures/blocks/embers/auto_hammer.png` | `textures/blocks/auto_hammer.png` | `5845c6911da9e915` |
+| `textures/blocks/embers/copper_coil_top.png` | `textures/blocks/copper_coil_top.png` | `ee36327294de1d60` |
+| `models/block/embers/rune_scribe.json` | `models/block/auto_hammer.json (texture names rewritten)` | `ae66ba2da07751b4` |
+| `textures/blocks/embers/anvil_sides.png` | `textures/blocks/anvil_sides.png` | `a3b3a9f4b2287ca0` |
+| `textures/blocks/embers/anvil_top.png` | `textures/blocks/anvil_top.png` | `7a6b4116dee7fc3c` |
+| `models/block/embers/dawnstone_anvil.json` | `models/block/dawnstone_anvil.json (texture names rewritten)` | `c9d5207fd1cdef8f` |
 | `textures/blocks/embers/archaic_bricks.png` | `textures/blocks/archaic_bricks.png` | `0c6604caa54d73d7` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |
@@ -96,6 +105,8 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `textures/items/embers/golems_eye.png` | `textures/items/golems_eye.png` | `0c486df6fdd26a97` |
 | `textures/items/embers/superheater.png` | `textures/items/superheater.png` | `cbe9c78f4773a3e5` |
 | `textures/items/embers/blasting_core.png` | `textures/items/blasting_core.png` | `c6cdaf428fc5e7aa` |
+| `textures/items/embers/aspectus_dawnstone.png` | `textures/items/aspectus_dawnstone.png` | `10729695fa347b80` |
+| `textures/items/embers/archaic_circuit.png` | `textures/items/archaic_circuit.png` | `005aa5637ef83ced` |
 | `textures/entity/embers/golem.png` | `textures/entity/golem.png` | `af4c43fb097fb2e4` |
 | `textures/entity/embers/golem_eye.png` | `textures/entity/golem_eye.png` | `57a8044eebd29a15` |
 | `textures/entity/embers/particle_glow.png` | `textures/entity/particle_glow.png` | `b2047c09bbdff150` |

@@ -1,0 +1,106 @@
+package com.valier.magic.embers.hybrid;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+
+import com.valier.magic.embers.Content;
+import com.valier.magic.embers.net.EmbersNet;
+import com.valier.magic.embers.tile.TileInventory;
+import com.valier.magic.socket.SocketHosts;
+
+/**
+ * Dawnstone Anvil (Steam, Embers): where hosts are prepared and tempered, as in Embers. Put the tool, weapon or armour
+ * piece on it (right-click), then its material, and strike with the Tinker's Hammer:
+ * <ul>
+ * <li>with an Ancient Motive Core: the host learns to take heat;</li>
+ * <li>with Ember Crystals, when its heat is full: tempered to the next level, for (level + 1) crystals.</li>
+ * </ul>
+ * An empty hand takes the host back, then any material left. Pipes may fill both slots and take the host out once the
+ * material is used up. It never ticks.
+ */
+public class TileDawnstoneAnvil extends TileInventory implements BlockHybrid.HandUse {
+
+    public static final int HOST = 0, MATERIAL = 1;
+    /** Self-tests: strikes that did something. */
+    public int prepared, tempered;
+
+    public TileDawnstoneAnvil() {
+        super(2);
+    }
+
+    /** Ember Crystals a host needs to be tempered from its current level. */
+    public static int crystalsToTemper(ItemStack host) {
+        return SocketHosts.level(host) + 1;
+    }
+
+    @Override
+    public boolean use(EntityPlayer p) {
+        ItemStack held = p.getCurrentEquippedItem();
+        if (held == null || held.getItem() != Content.tinkerHammer) return false;
+        return strike();
+    }
+
+    /** One strike of the hammer; true if it prepared or tempered the host. */
+    public boolean strike() {
+        ItemStack host = slots[HOST], mat = slots[MATERIAL];
+        if (host == null || mat == null) return false;
+        boolean done = false;
+        if (mat.getItem() == Content.ancientMotiveCore && !SocketHosts.hasHeat(host)) {
+            done = SocketHosts.enableHeat(host);
+            if (done) {
+                decrStackSize(MATERIAL, 1);
+                prepared++;
+            }
+        } else if (mat.getItem() == Content.crystalEmber && SocketHosts.canTemper(host)
+            && mat.stackSize >= crystalsToTemper(host)) {
+                int n = crystalsToTemper(host);
+                done = SocketHosts.temper(host);
+                if (done) {
+                    decrStackSize(MATERIAL, n);
+                    tempered++;
+                }
+            }
+        if (done) {
+            worldObj.playSoundEffect(xCoord + 0.5, yCoord + 1, zCoord + 0.5, "random.anvil_use", 0.8f, 1.1f);
+            EmbersNet.fx(worldObj, 2, xCoord + 0.5, yCoord + 1.05, zCoord + 0.5);
+            onSlotsChanged();
+        }
+        return done;
+    }
+
+    @Override
+    public boolean isItemValidForSlot(int slot, ItemStack s) {
+        if (slot == HOST) return SocketHosts.isHostItem(s);
+        return slot == MATERIAL && (s.getItem() == Content.ancientMotiveCore || s.getItem() == Content.crystalEmber);
+    }
+
+    @Override
+    protected int[] handInsertSlots() {
+        return new int[] { HOST, MATERIAL };
+    }
+
+    @Override
+    protected int[] handTakeSlots() {
+        return new int[] { HOST, MATERIAL };
+    }
+
+    @Override
+    public int getInventoryStackLimit() {
+        return 64;
+    }
+
+    @Override
+    public int[] getAccessibleSlotsFromSide(int side) {
+        return new int[] { HOST, MATERIAL };
+    }
+
+    @Override
+    public boolean canInsertItem(int slot, ItemStack s, int side) {
+        return isItemValidForSlot(slot, s) && (slot != HOST || slots[HOST] == null);
+    }
+
+    @Override
+    public boolean canExtractItem(int slot, ItemStack s, int side) {
+        return slot == HOST && slots[MATERIAL] == null;
+    }
+}

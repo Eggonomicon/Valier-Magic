@@ -426,13 +426,14 @@ public final class EmbersRecipes {
         }
         String lv = gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.LV)
             .toString();
+        // LV: Dawnstone (Embers) and the Sorcery school's Rock Crystal or Aquamarine; Starmetal plates are MV (EBF)
         shaped(
             new ItemStack(Content.starfireHearth),
-            "SDS",
+            "DKD",
             "ECE",
-            "SwS",
-            'S',
-            "plateStarmetal",
+            "DwD",
+            'K',
+            "crystalRock",
             'D',
             "plateDawnstone",
             'E',
@@ -441,11 +442,11 @@ public final class EmbersRecipes {
             lv);
         shaped(
             new ItemStack(Content.emberPrism),
-            "DSD",
+            "DAD",
             "RCR",
             "DwD",
-            'S',
-            "plateStarmetal",
+            'A',
+            "gemAquamarine",
             'D',
             "plateDawnstone",
             'R',
@@ -456,9 +457,9 @@ public final class EmbersRecipes {
             new ItemStack(Content.starfireHearth),
             20,
             new ItemStack(Content.emitter, 2),
-            "plateStarmetal",
-            4,
             "plateDawnstone",
+            4,
+            "crystalRock",
             1,
             lv,
             1);
@@ -468,10 +469,104 @@ public final class EmbersRecipes {
             new ItemStack(Content.receiver, 2),
             "plateDawnstone",
             4,
-            "plateStarmetal",
-            1,
+            "gemAquamarine",
+            2,
             lv,
             1);
+        hybrids(lv);
+    }
+
+    /**
+     * Batch-1 hybrids (LV): Socketing Table, Rune Scribe, Fitted Socket Frame, Rune Stencils; and the Steam Dawnstone
+     * Anvil. Each machine by hand with a wrench and an LV circuit, or in an LV assembler.
+     */
+    private static void hybrids(String lv) {
+        shaped(
+            new ItemStack(Content.socketingTable),
+            "DKD",
+            "CHC",
+            "PwP",
+            'D',
+            "plateDawnstone",
+            'K',
+            "crystalRock",
+            'C',
+            lv,
+            'H',
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            'P',
+            "plateSteel");
+        assembler(
+            new ItemStack(Content.socketingTable),
+            20,
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            "plateDawnstone",
+            2,
+            "crystalRock",
+            1,
+            lv,
+            2);
+        shaped(
+            new ItemStack(Content.runeScribe),
+            "DAD",
+            "CHC",
+            "PwP",
+            'D',
+            "plateDawnstone",
+            'A',
+            "gemAquamarine",
+            'C',
+            lv,
+            'H',
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            'P',
+            "plateSteel");
+        assembler(
+            new ItemStack(Content.runeScribe),
+            20,
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            "plateDawnstone",
+            2,
+            "gemAquamarine",
+            1,
+            lv,
+            2);
+        // Fitted Socket Frame (LV): steel, Dawnstone, an LV circuit
+        assembler(new ItemStack(Content.socketFrame, 1, 1), 10, "plateSteel", 2, "plateDawnstone", 2, lv, 1);
+        shaped(
+            new ItemStack(Content.socketFrame, 1, 1),
+            "PDP",
+            "DCD",
+            "PhP",
+            'P',
+            "plateSteel",
+            'D',
+            "plateDawnstone",
+            'C',
+            lv);
+        // Rune Stencils: paper around an Ember Shard and the rune's key
+        Object[] keys = { "gemAquamarine", "dustRedstone", "plateIron" };
+        for (int i = 0; i < keys.length; i++) shaped(
+            new ItemStack(Content.runeStencil, 1, i),
+            " P ",
+            "SKS",
+            " P ",
+            'P',
+            new ItemStack(net.minecraft.init.Items.paper),
+            'S',
+            Content.shardEmber,
+            'K',
+            keys[i]);
+        // Dawnstone Anvil (Steam)
+        shaped(
+            new ItemStack(Content.dawnstoneAnvil),
+            "DDD",
+            " B ",
+            "BhB",
+            'D',
+            "plateDawnstone",
+            'B',
+            Content.caminiteBricks);
     }
 
     private static void shaped(ItemStack out, Object... recipe) {

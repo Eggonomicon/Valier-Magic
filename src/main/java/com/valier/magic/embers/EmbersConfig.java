@@ -53,6 +53,10 @@ public final class EmbersConfig {
     public static double emberPerStarlight = 8, emberPerStarlightOut = 32;
     public static double hearthEmberCapacity = 4000, hearthStarlightCapacity = 200;
     public static double prismEmberCapacity = 4000, prismStarlightCapacity = 100;
+    public static double kindleEmber = 1000;
+
+    // sockets and runes (both schools)
+    public static double socketEmber = 200, socketStarlight = 10, runeEmber = 300, runeStarlight = 15;
 
     // world
     public static int ruinRegion = 8;
@@ -154,6 +158,21 @@ public final class EmbersConfig {
                 "emberPerStarlightOut",
                 emberPerStarlightOut,
                 "Ember the Ember Prism needs for one starlight (keep above emberPerStarlight).")
+            .getDouble();
+        kindleEmber = c
+            .get(br, "kindleEmber", kindleEmber, "Ember the Starfire Hearth spends to kindle one Rock Crystal.")
+            .getDouble();
+        String so = "embers.sockets";
+        c.setCategoryComment(
+            so,
+            "Socketing Table and Rune Scribe costs, both energies, times 1.6 per GregTech tier of what is worked.");
+        socketEmber = c.get(so, "socketEmber", socketEmber, "Ember to socket a Steam-tier item (x1.6 per tier).")
+            .getDouble();
+        socketStarlight = c.get(so, "socketStarlight", socketStarlight, "Starlight to socket a Steam-tier item.")
+            .getDouble();
+        runeEmber = c.get(so, "runeEmber", runeEmber, "Ember to cut a Steam-tier rune (x1.6 per tier).")
+            .getDouble();
+        runeStarlight = c.get(so, "runeStarlight", runeStarlight, "Starlight to cut a Steam-tier rune.")
             .getDouble();
         String w = "embers.world";
         ruinRegion = c

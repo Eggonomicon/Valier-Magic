@@ -57,6 +57,10 @@ public class TileEmberPrism extends TileBase implements IEmberStorage, IStarligh
         return MagicScheduler.SLEEP;
     }
 
+    public double getStarlight() {
+        return starlight.getStarlight();
+    }
+
     @Override
     public IStarlightStorage getStarlightStorage(ForgeDirection side) {
         return starlight;
