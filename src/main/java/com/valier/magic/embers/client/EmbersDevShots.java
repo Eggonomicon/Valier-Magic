@@ -44,6 +44,8 @@ public final class EmbersDevShots {
         DevClient.add(nei("embers-15-nei-starforge.png", "valiermagic.starforge"));
         DevClient.add(new WailaTable());
         DevClient.add(new WailaDynamo());
+        DevClient.add(new HvScene());
+        DevClient.add(new WailaInferno());
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -90,12 +92,17 @@ public final class EmbersDevShots {
 
         abstract Block block();
 
+        /** The camera: 2 blocks north of the block, looking down at its north face. */
+        void aim(Minecraft mc, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 1.6, z - 1.0, 0F, 50F);
+        }
+
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             mc.thePlayer.inventory.currentItem = 8; // an empty hand
             if (sneak) net.minecraft.client.settings.KeyBinding
                 .setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), true);
-            DevClient.camera(mc, x + 0.5, y + 1.6, z - 1.0, 0F, 50F);
+            aim(mc, x, y, z);
             boolean seen = mc.theWorld.getBlock(x, y, z) == block();
             boolean aimed = mc.objectMouseOver != null && mc.objectMouseOver.blockX == x
                 && mc.objectMouseOver.blockY == y
@@ -144,6 +151,81 @@ public final class EmbersDevShots {
                     com.valier.magic.embers.hybrid.TileSocketingTable.PART,
                     new ItemStack(Content.superheater, 1, 1));
                 table.addEmber(8000, false);
+            }
+        }
+    }
+
+    /**
+     * Batch 3 (HV): the Inferno Forge, Heat Coil, Siphon, a Melter with its Geologic Separator, a relay and a splitter.
+     */
+    static final class HvScene implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "embers-18-hv.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            w.setWorldTime(6000);
+            for (int dx = -6; dx <= 6; dx++) for (int dz = -3; dz <= 5; dz++)
+                set(w, x + dx, y - 1, z + dz, (dx + dz & 1) == 0 ? Content.archaicBricks : Content.caminiteBricks, 0);
+            set(w, x, y, z + 2, Content.infernoForge, 0);
+            com.valier.magic.embers.hv.BlockInfernoForge.placeEdges(w, x, y, z + 2);
+            set(w, x - 4, y, z, Content.heatCoil, 0);
+            set(w, x - 4, y, z + 3, Content.emberSiphon, 0);
+            set(w, x + 4, y, z, Content.melter, 0);
+            set(w, x + 4, y + 1, z, Content.melter, 1);
+            set(w, x + 5, y + 1, z, Content.geoSeparator, 0);
+            set(w, x + 4, y, z + 3, Content.emberRelay, 0);
+            set(w, x + 4, y + 1, z + 4, Content.beamSplitter, 0);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 3.2, z - 5.0, 0F, 25F);
+            return t >= 120 && mc.theWorld.getBlock(x, y, z + 2) == Content.infernoForge || t >= 300;
+        }
+    }
+
+    /** WAILA on the Inferno Forge holding a level-4 host and Ember Crystals: what it needs, cost, the host. */
+    static final class WailaInferno extends WailaShot {
+
+        WailaInferno() {
+            super("embers-19-waila-inferno-forge.png", false);
+        }
+
+        /** Above the centre, looking down past the edges onto its top. */
+        @Override
+        void aim(Minecraft mc, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 2.8, z - 0.6, 0F, 72F);
+        }
+
+        @Override
+        Block block() {
+            return Content.infernoForge;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            w.setWorldTime(6000);
+            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++)
+                set(w, x + dx, y - 1, z + dz, (dx + dz & 1) == 0 ? Content.archaicBricks : Content.caminiteBricks, 0);
+            set(w, x, y, z, Content.infernoForge, 0);
+            com.valier.magic.embers.hv.BlockInfernoForge.placeEdges(w, x, y, z);
+            ItemStack pick = new ItemStack(Items.diamond_pickaxe);
+            SocketHosts.enableHeat(pick);
+            for (int lv = 0; lv < 2; lv++) {
+                SocketHosts.addHeat(pick, SocketHosts.heatToTemper(lv));
+                SocketHosts.temper(pick);
+            }
+            SocketHosts.raiseSocket(pick, 3);
+            if (w.getTileEntity(x, y, z) instanceof com.valier.magic.embers.hv.TileInfernoForge f) {
+                f.setInventorySlotContents(com.valier.magic.embers.hv.TileInfernoForge.HOST, pick);
+                f.setInventorySlotContents(
+                    com.valier.magic.embers.hv.TileInfernoForge.CRYSTALS,
+                    new ItemStack(Content.crystalEmber, 3));
+                f.addEmber(12000, false);
             }
         }
     }

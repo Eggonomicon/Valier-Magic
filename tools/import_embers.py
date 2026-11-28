@@ -64,6 +64,11 @@ BLOCK_MODELS = {
     'beam_splitter': ('beam_splitter_down', None),
     'ember_siphon': ('ember_siphon', None),
     'geo_separator': ('geo_separator', None),
+    # batch 4 (EV), the Confluence pieces
+    'astral_forge': ('field_chart_center', None),
+    'astral_edge_straight': ('field_chart_edge', None),
+    'astral_edge_corner': ('field_chart_corner', None),
+    'celestial_socketing_altar': ('knowledge_table', None),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
