@@ -133,6 +133,9 @@ public class ValierMagic {
         MinecraftForge.EVENT_BUS.register(SocketEvents.INSTANCE);
         FMLCommonHandler.instance()
             .bus()
+            .register(SocketEvents.INSTANCE); // the once-a-second tick hook (PlayerTickEvent is on the FML bus)
+        FMLCommonHandler.instance()
+            .bus()
             .register(SocketRecipes.EVENTS);
         if (SelfTests.ENABLED) {
             FMLCommonHandler.instance()

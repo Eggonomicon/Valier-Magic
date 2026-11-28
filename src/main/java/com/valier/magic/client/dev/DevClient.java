@@ -60,7 +60,17 @@ public final class DevClient {
 
     private static final List<Shot> SHOTS = new ArrayList<>();
 
+    /** {@code -Dvaliermagic.devclient.only=embers-16,embers-17}: only shots whose file starts with one of these. */
+    private static final String ONLY = System.getProperty("valiermagic.devclient.only", "");
+
     public static void add(Shot s) {
+        if (!ONLY.isEmpty()) {
+            boolean wanted = false;
+            for (String p : ONLY.split(",")) wanted |= !p.trim()
+                .isEmpty() && s.file()
+                    .startsWith(p.trim());
+            if (!wanted) return;
+        }
         SHOTS.add(s);
     }
 

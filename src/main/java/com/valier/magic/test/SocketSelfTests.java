@@ -17,6 +17,7 @@ import net.minecraftforge.event.world.BlockEvent;
 import com.mojang.authlib.GameProfile;
 import com.valier.magic.ValierMagic;
 import com.valier.magic.socket.SocketEffect;
+import com.valier.magic.socket.SocketEvents;
 import com.valier.magic.socket.SocketHosts;
 import com.valier.magic.socket.SocketKind;
 import com.valier.magic.socket.SocketPower;
@@ -42,8 +43,15 @@ public final class SocketSelfTests {
     /** Counts calls; registered in preInit with the other test steps. */
     static final class Probe implements SocketEffect {
 
-        int harvests;
+        int harvests, ticks;
+        boolean lastWorn;
         double heat = 1;
+
+        @Override
+        public void tick(net.minecraft.entity.player.EntityPlayer player, ItemStack host, boolean worn, double power) {
+            ticks++;
+            lastWorn = worn;
+        }
 
         @Override
         public void harvest(net.minecraft.entity.player.EntityPlayer player, ItemStack host,
@@ -218,6 +226,24 @@ public final class SocketSelfTests {
             check(
                 SocketHosts.canInsert(again, lvGem) && SocketHosts.insert(again, lvGem),
                 "the LV socketable goes into the LV socket");
+            // best fit: with an LV and a Steam socket free, a Steam socketable takes the Steam one
+            ItemStack fit = new ItemStack(Items.iron_pickaxe);
+            SocketHosts.enableHeat(fit);
+            for (int lv = 0; lv < 2; lv++) {
+                SocketHosts.addHeat(fit, SocketHosts.heatToTemper(lv));
+                SocketHosts.temper(fit);
+            }
+            int raised = SocketHosts.raiseSocket(fit, 1);
+            boolean steamIn = SocketHosts.insert(fit, new ItemStack(Items.emerald, 1, 0));
+            check(
+                raised >= 0 && steamIn
+                    && SocketHosts.socketTier(
+                        fit,
+                        SocketHosts.gems(fit)
+                            .get(0).slot)
+                        == 0
+                    && SocketHosts.canInsert(fit, lvGem),
+                "best fit: a Steam socketable takes the free Steam socket, leaving the LV one for an LV socketable");
             check(
                 SocketRecipes.craft(new SocketRecipes.Unsocket(), again, TestArea.gtHammer()) == null,
                 "Table only: nor does a GregTech hammer take it out in the grid");
@@ -263,7 +289,19 @@ public final class SocketSelfTests {
                 PROBE.harvests == calls0 + 1 && SET_BONUS.harvests == setCalls + 1,
                 "a block broken calls the harvest hook of each type and the set");
             check(SocketHosts.heat(two) == heat0 + 1, "and adds one heat");
+            // the once-a-second tick hook: held host, then the same host worn as a helmet would be
+            int ticks0 = PROBE.ticks, setTicks0 = SET_BONUS.ticks;
+            SocketEvents.tickHosts(p);
+            check(
+                PROBE.ticks == ticks0 + 1 && SET_BONUS.ticks == setTicks0 + 1 && !PROBE.lastWorn,
+                "the tick hook runs for each type and the set of the held host");
             p.inventory.mainInventory[0] = null;
+            p.inventory.armorInventory[3] = two;
+            SocketEvents.tickHosts(p);
+            check(PROBE.ticks == ticks0 + 2 && PROBE.lastWorn, "and for worn hosts, marked worn");
+            p.inventory.armorInventory[3] = null;
+            SocketEvents.tickHosts(p);
+            check(PROBE.ticks == ticks0 + 2, "and not for an empty hand and no armour");
 
             // cost
             long t0 = System.nanoTime();

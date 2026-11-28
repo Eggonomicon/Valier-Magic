@@ -78,6 +78,8 @@ if (project.hasProperty("valierDevClient")) {
     }
     tasks.named("runClient") {
         systemProperty("valiermagic.devclient", "true")
+        // -PvalierShots=embers-16,embers-17 takes only those shots
+        if (project.hasProperty("valierShots")) systemProperty("valiermagic.devclient.only", project.property("valierShots"))
         args("--width", "1280", "--height", "720")
     }
 }

@@ -110,6 +110,39 @@ public final class SocketEvents {
         Cost.add("Sockets", t0);
     }
 
+    /** Self-tests: tick hook calls made. */
+    public static long ticked;
+
+    /**
+     * Once a second per player (offset by entity id, so players spread over the second): {@link SocketEffect#tick} for
+     * the held host and each worn armour host. Equipment without sockets costs one cached lookup. Registered on the FML
+     * bus.
+     */
+    @SubscribeEvent
+    public void playerTick(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {
+        if (e.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END || e.player.worldObj.isRemote
+            || (e.player.ticksExisted + e.player.getEntityId()) % 20 != 0) return;
+        tickHosts(e.player);
+    }
+
+    /** One tick pass over a player's held and worn hosts (also called by the self-tests). */
+    public static void tickHosts(EntityPlayer p) {
+        long t0 = Cost.start();
+        ItemStack held = p.getCurrentEquippedItem();
+        if (SocketHosts.hasHeat(held)) for (SocketHosts.Active a : SocketHosts.effects(held)) {
+            a.effect.tick(p, held, false, a.power);
+            ticked++;
+        }
+        for (ItemStack armour : p.inventory.armorInventory) {
+            if (!SocketHosts.hasHeat(armour)) continue;
+            for (SocketHosts.Active a : SocketHosts.effects(armour)) {
+                a.effect.tick(p, armour, true, a.power);
+                ticked++;
+            }
+        }
+        Cost.add("Sockets", t0);
+    }
+
     /** Player's computer only (the event only fires there). */
     @SubscribeEvent
     public void tooltip(ItemTooltipEvent e) {
