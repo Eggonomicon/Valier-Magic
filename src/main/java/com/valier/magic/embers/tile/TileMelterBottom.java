@@ -65,15 +65,19 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
         ItemStack in = top.slots[0];
         FluidStack out = MeltingRecipes.get(in);
         if (out == null || top.tank.fill(out, false) < out.amount) return MagicScheduler.SLEEP;
-        double rate = EmbersConfig.melterEmberPerTick;
-        int k = Math.min(was ? elapsed(now, 10) : 1, EmbersConfig.melterTime - progress); // no head start after a sleep
+        // accelerators (EV) shorten the time; the ember per item stays the same
+        int time = Accelerators.time(this, EmbersConfig.melterTime);
+        if (progress >= time) progress = time - 1;
+        double rate = EmbersConfig.melterEmberPerTick * EmbersConfig.melterTime / time;
+        int k = Math.min(was ? elapsed(now, 10) : 1, time - progress); // no head start after a sleep
         if (rate > 0) k = (int) Math.min(k, Math.floor(ember.getEmber() / rate));
         if (k <= 0) return 10; // waiting for ember (arriving ember wakes it sooner)
         ember.removeEmber(k * rate, false);
         countOut(k * rate);
         progress += k;
+        if (time < EmbersConfig.melterTime) Accelerators.run(this, k);
         working = true;
-        if (progress >= EmbersConfig.melterTime) {
+        if (progress >= time) {
             progress = 0;
             top.tank.fill(out, true);
             com.valier.magic.embers.hv.TileGeoSeparator.melted(worldObj, top.xCoord, top.yCoord, top.zCoord, in);
@@ -83,7 +87,7 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
             top.syncSoon();
         }
         markDirty();
-        return Math.max(1, Math.min(10, EmbersConfig.melterTime - progress));
+        return Math.max(1, Math.min(10, time - progress));
     }
 
     @Override

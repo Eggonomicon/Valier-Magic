@@ -64,6 +64,14 @@ BLOCK_MODELS = {
     'beam_splitter': ('beam_splitter_down', None),
     'ember_siphon': ('ember_siphon', None),
     'geo_separator': ('geo_separator', None),
+    # batch 4 (EV)
+    'exchange_tablet': ('alchemy_tablet', {'0': 'embers:blocks/ashen_brick', '2': 'embers:blocks/tablet_parts',
+                                           'particle': 'embers:blocks/tablet_parts'}),
+    'alchemy_pedestal': ('alchemy_pedestal_base', None),
+    'crystal_cell': ('crystal_base', None),
+    'ember_injector': ('crystal_grower', {'brick': 'embers:blocks/ashen_brick'}),
+    'combustion_chamber': ('combustor', None),
+    'catalytic_plug': ('catalytic_plug_base', None),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -79,6 +87,10 @@ ITEM_TEXTURES = [
     'stamp_bar', 'stamp_plate', 'stamp_flat', 'bar_stamp_raw', 'plate_stamp_raw', 'flat_stamp_raw', 'golems_eye',
     'superheater', 'blasting_core', 'aspectus_dawnstone', 'archaic_circuit', 'ember_jar', 'caster_orb',
     'resonating_bell', 'winding_gears', 'rocket_booster', 'aspectus_iron',
+    # batch 4 (EV)
+    'aspectus_copper', 'aspectus_lead', 'aspectus_silver', 'eldritch_insignia', 'intelligent_apparatus', 'focal_lens',
+    'shifting_scales', 'wildfire_core', 'ashen_cloak_chest', 'ashen_cloak_legs', 'ashen_cloak_boots',
+    'ember_crystal_cluster', 'ashen_cloth',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',

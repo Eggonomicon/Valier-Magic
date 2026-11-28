@@ -91,10 +91,22 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `models/block/embers/ember_siphon.json` | `models/block/ember_siphon.json (texture names rewritten)` | `f3948180c0df252d` |
 | `textures/blocks/embers/geologic_seperator_parts.png` | `textures/blocks/geologic_seperator_parts.png` | `74d361e8b147548c` |
 | `models/block/embers/geo_separator.json` | `models/block/geo_separator.json (texture names rewritten)` | `fa005cb3367be70d` |
+| `textures/blocks/embers/ashen_brick.png` | `textures/blocks/ashen_brick.png` | `c1acd9c34ce12c3b` |
+| `textures/blocks/embers/tablet_parts.png` | `textures/blocks/tablet_parts.png` | `24e108011c9e2c49` |
+| `models/block/embers/exchange_tablet.json` | `models/block/alchemy_tablet.json (texture names rewritten)` | `9ddc38942bcb3acd` |
+| `textures/blocks/embers/alchemy_pedestal.png` | `textures/blocks/alchemy_pedestal.png` | `45cbf0cb77707cb4` |
+| `models/block/embers/alchemy_pedestal.json` | `models/block/alchemy_pedestal_base.json (texture names rewritten)` | `8ae1c47ac4b3c071` |
+| `textures/blocks/embers/crystal_center_top.png` | `textures/blocks/crystal_center_top.png` | `933bdbc1f29fcb61` |
+| `models/block/embers/crystal_cell.json` | `models/block/crystal_base.json (texture names rewritten)` | `a60b7bf0427d4fc4` |
+| `models/block/embers/ember_injector.json` | `models/block/crystal_grower.json (texture names rewritten)` | `fc8a5192ff99a7dd` |
+| `textures/blocks/embers/combustor.png` | `textures/blocks/combustor.png` | `8de909cddf3659ba` |
+| `models/block/embers/combustion_chamber.json` | `models/block/combustor.json (texture names rewritten)` | `479ad73098515d15` |
+| `textures/blocks/embers/plug.png` | `textures/blocks/plug.png` | `23b9b9578badc450` |
+| `textures/blocks/embers/plug_base.png` | `textures/blocks/plug_base.png` | `a9b4d0973642bb64` |
+| `models/block/embers/catalytic_plug.json` | `models/block/catalytic_plug_base.json (texture names rewritten)` | `a84d36372c7428b6` |
 | `textures/blocks/embers/archaic_bricks.png` | `textures/blocks/archaic_bricks.png` | `0c6604caa54d73d7` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |
-| `textures/blocks/embers/ashen_brick.png` | `textures/blocks/ashen_brick.png` | `c1acd9c34ce12c3b` |
 | `textures/blocks/embers/ashen_tile.png` | `textures/blocks/ashen_tile.png` | `45ced5825b646d3f` |
 | `textures/blocks/embers/ashen_stone.png` | `textures/blocks/ashen_stone.png` | `aeee3f384404d697` |
 | `textures/blocks/embers/block_caminite_large_brick.png` | `textures/blocks/block_caminite_large_brick.png` | `eb8d7ac3e71083e4` |
@@ -132,6 +144,20 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `textures/items/embers/winding_gears.png.mcmeta` | `textures/items/winding_gears.png.mcmeta` | `f3ef12476718e3e3` |
 | `textures/items/embers/rocket_booster.png` | `textures/items/rocket_booster.png` | `e59b484f1a57ce86` |
 | `textures/items/embers/aspectus_iron.png` | `textures/items/aspectus_iron.png` | `539b26f9372325ad` |
+| `textures/items/embers/aspectus_copper.png` | `textures/items/aspectus_copper.png` | `0fd8e3735efe8b81` |
+| `textures/items/embers/aspectus_lead.png` | `textures/items/aspectus_lead.png` | `a086148d7b64239d` |
+| `textures/items/embers/aspectus_silver.png` | `textures/items/aspectus_silver.png` | `67733bfec1468772` |
+| `textures/items/embers/eldritch_insignia.png` | `textures/items/eldritch_insignia.png` | `09a0556cc26a4a00` |
+| `textures/items/embers/intelligent_apparatus.png` | `textures/items/intelligent_apparatus.png` | `1c0b234c2e88884c` |
+| `textures/items/embers/focal_lens.png` | `textures/items/focal_lens.png` | `6823b9fe6b9bc0ee` |
+| `textures/items/embers/shifting_scales.png` | `textures/items/shifting_scales.png` | `eccde486064e6981` |
+| `textures/items/embers/shifting_scales.png.mcmeta` | `textures/items/shifting_scales.png.mcmeta` | `ecf791f736461241` |
+| `textures/items/embers/wildfire_core.png` | `textures/items/wildfire_core.png` | `44414f5663061e67` |
+| `textures/items/embers/ashen_cloak_chest.png` | `textures/items/ashen_cloak_chest.png` | `ee949037a17dbe7b` |
+| `textures/items/embers/ashen_cloak_legs.png` | `textures/items/ashen_cloak_legs.png` | `9c39b794ee2f5c66` |
+| `textures/items/embers/ashen_cloak_boots.png` | `textures/items/ashen_cloak_boots.png` | `cbd6eb87af7b8158` |
+| `textures/items/embers/ember_crystal_cluster.png` | `textures/items/ember_crystal_cluster.png` | `452cf1056d4354a4` |
+| `textures/items/embers/ashen_cloth.png` | `textures/items/ashen_cloth.png` | `343834995e308bd3` |
 | `textures/entity/embers/golem.png` | `textures/entity/golem.png` | `af4c43fb097fb2e4` |
 | `textures/entity/embers/golem_eye.png` | `textures/entity/golem_eye.png` | `57a8044eebd29a15` |
 | `textures/entity/embers/particle_glow.png` | `textures/entity/particle_glow.png` | `b2047c09bbdff150` |

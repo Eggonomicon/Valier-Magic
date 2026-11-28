@@ -59,12 +59,13 @@ public class TileStamper extends TileInventory implements IEmberStorage {
     @Override
     protected int serverWork(long now) {
         int meta = getBlockMetadata();
+        int stampTime = Accelerators.time(this, EmbersConfig.stampTime); // accelerators (EV) stamp sooner
         if (powered) {
             long left = EmbersConfig.retractTime - (now - clock);
             if (left > 0) return (int) left;
             retract();
             clock = now;
-            return EmbersConfig.stampTime;
+            return stampTime;
         }
         int[] b = BlockFacing.front(xCoord, yCoord, zCoord, meta, 2);
         TileEntity bt = worldObj.getTileEntity(b[0], b[1], b[2]);
@@ -73,11 +74,12 @@ public class TileStamper extends TileInventory implements IEmberStorage {
         StampingRecipes.Recipe r = StampingRecipes.find(slots[0], base.slots[0], fluid);
         if (r == null) return MagicScheduler.SLEEP;
         if (clock <= 0) clock = now; // first sight of a recipe: the stamp time starts
-        long left = EmbersConfig.stampTime - (now - clock);
+        long left = stampTime - (now - clock);
         if (left > 0) return (int) left;
         if (ember.getEmber() < EmbersConfig.stamperEmber) return 20;
         ember.removeEmber(EmbersConfig.stamperEmber, false);
         countOut(EmbersConfig.stamperEmber);
+        if (stampTime < EmbersConfig.stampTime) Accelerators.run(this, stampTime);
         powered = true;
         clock = now;
         ItemStack out = r.output.copy();
