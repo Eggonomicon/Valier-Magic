@@ -1,0 +1,176 @@
+package com.valier.magic.embers.forged;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraftforge.oredict.OreDictionary;
+
+/**
+ * The forged-tool part API (agreed with Valier Sorcery, whose starlight infusion writes traits onto parts).
+ * <ul>
+ * <li>One item, {@code valiermagic:tool_part}; its damage value is the part's kind: 0 pickaxe head, 1 axe head, 2
+ * shovel head, 3 sword head, 4 binding, 5 handle.</li>
+ * <li>NBT on the stack: {@code {Kind, Material, Traits:[{Id, Level}]}}. {@code Material} is a GregTech material name
+ * ({@code Materials.mName}) or a Werkstoff's ore dictionary name ("Dawnstone", "Sunsteel"); see
+ * {@link ForgedMaterials}. {@code Traits} are the traits added to the part (etched runes, Sorcery's infusions); the
+ * material's own traits are not stored, they come from the material ({@link ForgedMaterials#traits}). Two optional
+ * keys: {@code Grade} (times a head was folded at the Starforge, 0-2) and {@code Worn} (0-1, the share of uses it
+ * brought back worn from a swap at the anvil).</li>
+ * <li>A GregTech rod ({@code stick<Material>}, wooden sticks too) counts as a plain handle and a GT ring
+ * ({@code ring<Material>}) as a plain binding of its material. Heads are only ours: GregTech has no pickaxe, axe,
+ * shovel or sword heads in this pack. {@link #asPart} turns a rod or ring into our item, so traits can be added.</li>
+ * </ul>
+ */
+public final class ToolParts {
+
+    private ToolParts() {}
+
+    public static final int HEAD_PICKAXE = 0, HEAD_AXE = 1, HEAD_SHOVEL = 2, HEAD_SWORD = 3, BINDING = 4, HANDLE = 5,
+        KINDS = 6;
+    /** Kind names, as in the research events {@code embers.tool.part.<name>} and lang keys. */
+    public static final String[] KIND_NAMES = { "head_pickaxe", "head_axe", "head_shovel", "head_sword", "binding",
+        "handle" };
+    public static final String KIND = "Kind", MATERIAL = "Material", TRAITS = "Traits", ID = "Id", LEVEL = "Level",
+        GRADE = "Grade", WORN = "Worn";
+
+    /** The {@code valiermagic:tool_part} item (set in preInit). */
+    public static Item item;
+
+    public static boolean isHead(int kind) {
+        return kind >= HEAD_PICKAXE && kind <= HEAD_SWORD;
+    }
+
+    /** A new part of {@code material} with no traits. */
+    public static ItemStack make(int kind, String material) {
+        ItemStack s = new ItemStack(item, 1, kind);
+        NBTTagCompound t = new NBTTagCompound();
+        t.setInteger(KIND, kind);
+        t.setString(MATERIAL, material);
+        t.setTag(TRAITS, new NBTTagList());
+        s.setTagCompound(t);
+        return s;
+    }
+
+    /** Our own part item (not a GT rod or ring)? */
+    public static boolean isPartItem(ItemStack s) {
+        return s != null && item != null && s.getItem() == item;
+    }
+
+    /** The part kind: our part's, 5 for a GT rod, 4 for a GT ring; -1 if the stack is not a part. */
+    public static int kind(ItemStack s) {
+        if (s == null || s.getItem() == null) return -1;
+        if (isPartItem(s)) {
+            int k = s.hasTagCompound() && s.getTagCompound()
+                .hasKey(KIND) ? s.getTagCompound()
+                    .getInteger(KIND) : s.getItemDamage();
+            return k >= 0 && k < KINDS && material(s) != null ? k : -1;
+        }
+        String[] gt = gtPart(s);
+        return gt == null ? -1 : Integer.parseInt(gt[0]);
+    }
+
+    /** The part's material, or null if it is not a part (or its material has no tool stats). */
+    public static String material(ItemStack s) {
+        if (s == null || s.getItem() == null) return null;
+        if (isPartItem(s)) {
+            String m = s.hasTagCompound() ? s.getTagCompound()
+                .getString(MATERIAL) : "";
+            return ForgedMaterials.known(m) ? m : null;
+        }
+        String[] gt = gtPart(s);
+        return gt == null ? null : gt[1];
+    }
+
+    /** One of our part items for any part (a GT rod or ring becomes a plain part of its material); null if none. */
+    public static ItemStack asPart(ItemStack s) {
+        int k = kind(s);
+        if (k < 0) return null;
+        if (isPartItem(s)) {
+            ItemStack one = s.copy();
+            one.stackSize = 1;
+            return one;
+        }
+        return make(k, material(s));
+    }
+
+    /** Times this head was folded (0-2). */
+    public static int grade(ItemStack part) {
+        return part != null && part.hasTagCompound() ? part.getTagCompound()
+            .getInteger(GRADE) : 0;
+    }
+
+    /** The share of uses this part brought back worn from a swap (0 = fresh). */
+    public static double worn(ItemStack part) {
+        return part != null && part.hasTagCompound() ? part.getTagCompound()
+            .getDouble(WORN) : 0;
+    }
+
+    /** The traits added to this part (not its material's), as stored: [{Id, Level}]; empty for GT rods and rings. */
+    public static NBTTagList traits(ItemStack part) {
+        if (!isPartItem(part) || !part.hasTagCompound()) return new NBTTagList();
+        return part.getTagCompound()
+            .getTagList(TRAITS, 10);
+    }
+
+    /** The part as it is kept inside a tool: {Kind, Material, Traits, Grade?, Worn?}. */
+    static NBTTagCompound toolEntry(ItemStack part) {
+        ItemStack p = asPart(part);
+        if (p == null) return null;
+        NBTTagCompound t = (NBTTagCompound) p.getTagCompound()
+            .copy();
+        t.setInteger(KIND, kind(part));
+        if (!t.hasKey(TRAITS)) t.setTag(TRAITS, new NBTTagList());
+        return t;
+    }
+
+    /** A part item back from a tool's entry. */
+    static ItemStack fromEntry(NBTTagCompound e) {
+        int k = e.getInteger(KIND);
+        ItemStack s = new ItemStack(item, 1, Math.max(0, Math.min(KINDS - 1, k)));
+        s.setTagCompound((NBTTagCompound) e.copy());
+        return s;
+    }
+
+    // ---- GregTech rods and rings, by ore dictionary name (looked up once per item and damage value)
+
+    private static final String[] NONE = new String[0];
+    private static final Map<Long, String[]> GT = new ConcurrentHashMap<>();
+
+    /** {kind, material} for a GT rod or ring, else null. */
+    static String[] gtPart(ItemStack s) {
+        long key = (long) Item.getIdFromItem(s.getItem()) << 32 | s.getItemDamage() & 0xffffffffL;
+        String[] r = GT.get(key);
+        if (r == null) {
+            r = findGtPart(s);
+            GT.put(key, r);
+        }
+        return r == NONE ? null : r;
+    }
+
+    private static String[] findGtPart(ItemStack s) {
+        int[] ids;
+        try {
+            ids = OreDictionary.getOreIDs(s);
+        } catch (RuntimeException e) {
+            return NONE;
+        }
+        for (int id : ids) {
+            String n = OreDictionary.getOreName(id);
+            String m = null;
+            int kind = -1;
+            if (n.startsWith("stick") && !n.startsWith("stickLong")) {
+                m = n.substring(5);
+                kind = HANDLE;
+            } else if (n.startsWith("ring")) {
+                m = n.substring(4);
+                kind = BINDING;
+            }
+            if (m != null && ForgedMaterials.known(m)) return new String[] { String.valueOf(kind), m };
+        }
+        return NONE;
+    }
+}

@@ -15,7 +15,8 @@ import com.valier.magic.socket.SocketPower;
  * Rune Scribe (LV, both schools): cuts a rune from GregTech plates, with ember for the heat and starlight for the
  * inscription. Slot 0: plates; slot 1: a Rune Stencil (kept), which says which rune; slot 2: the rune. The plate's
  * material gives the rune's tier ({@link #PLATES}); a cut takes {@link #PLATES_PER_RUNE} plates and
- * {@code runeEmber}/{@code runeStarlight} x 1.6^tier.
+ * {@code runeEmber}/{@code runeStarlight} x 1.6^tier. Other packages add job kinds through {@link #EXTRA_JOBS} (forged
+ * tools: etching a rune into a tool part).
  */
 public class TileRuneScribe extends TileHybrid {
 
@@ -56,11 +57,26 @@ public class TileRuneScribe extends TileHybrid {
         return EmbersConfig.runeStarlight * SocketPower.tierBase(tier);
     }
 
-    /** The rune it would cut now (2 plates of a rune tier, a stencil, room in the output), or null. */
+    /**
+     * Job kinds other packages add (forged tools: etching a rune into a tool part, the part in the plate slot and the
+     * rune in the stencil slot); see {@link TileHybrid.ExtraJob}.
+     */
+    public static final java.util.List<ExtraJob> EXTRA_JOBS = new java.util.ArrayList<>();
+
+    /** The rune it would cut now, else an extra job's (etching), or null. */
     @Override
     public Job job() {
+        Job j = runeJob();
+        if (j != null) return j;
+        ExtraJob x = extraFor(EXTRA_JOBS);
+        return x == null ? null : x.job(this);
+    }
+
+    /** The rune it would cut now (2 plates of a rune tier, a stencil, room in the output), or null. */
+    private Job runeJob() {
         ItemStack plate = slots[PLATE], stencil = slots[STENCIL];
         if (plate == null || stencil == null || plate.stackSize < PLATES_PER_RUNE) return null;
+        if (stencil.getItem() != Content.runeStencil) return null; // an extra job's item (a rune to etch)
         int tier = tierOf(plate);
         ItemStack rune = ItemRuneStencil.runeOf(stencil, tier);
         if (tier < 0 || rune == null) return null;
@@ -76,8 +92,11 @@ public class TileRuneScribe extends TileHybrid {
 
     @Override
     protected int serverWork(long now) {
-        Job j = job();
-        if (j == null) return MagicScheduler.SLEEP;
+        Job j = runeJob();
+        if (j == null) {
+            ExtraJob x = extraFor(EXTRA_JOBS);
+            return x == null ? MagicScheduler.SLEEP : runExtra(x, x.job(this), 20);
+        }
         boolean neighbours = pullStarlight(j.starlight);
         if (!pay(j.ember, j.starlight)) return neighbours ? 20 : MagicScheduler.SLEEP;
         decrStackSize(PLATE, PLATES_PER_RUNE);
@@ -91,8 +110,8 @@ public class TileRuneScribe extends TileHybrid {
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack s) {
-        if (slot == PLATE) return tierOf(s) >= 0;
-        if (slot == STENCIL) return s.getItem() == Content.runeStencil;
+        if (slot == PLATE) return tierOf(s) >= 0 || extraAccepts(EXTRA_JOBS, slot, s);
+        if (slot == STENCIL) return s.getItem() == Content.runeStencil || extraAccepts(EXTRA_JOBS, slot, s);
         return false;
     }
 

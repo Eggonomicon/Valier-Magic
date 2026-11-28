@@ -22,17 +22,47 @@ import com.valier.magic.socket.SocketHosts;
  * </ul>
  * An empty hand takes the host back, then any material left. Pipes may fill both slots and take the host out once the
  * material is used up. It never ticks.
+ * <p>
+ * Other packages add anvil work through {@link #EXTENSIONS}, tried before the anvil's own (forged tools: assembling a
+ * head, binding and handle, swapping a part, repairing); a third slot, {@link #EXTRA}, only takes what an extension
+ * accepts (a tool's third part).
  */
 public class TileDawnstoneAnvil extends TileInventory implements BlockHybrid.HandUse {
 
-    public static final int HOST = 0, MATERIAL = 1;
+    public static final int HOST = 0, MATERIAL = 1, EXTRA = 2;
     /** The anvil tempers to level 2 at most; the Starforge (MV) goes on to levels 3 and 4. */
     public static final int MAX_LEVEL = 2;
     /** Self-tests: strikes that did something. */
     public int prepared, tempered;
 
     public TileDawnstoneAnvil() {
-        super(2);
+        super(3);
+    }
+
+    /**
+     * Anvil work another package adds (forged tools: assembling, swapping a part, repairing). Each strike of the hammer
+     * asks the extensions in order before the anvil's own preparing and tempering.
+     */
+    public interface Extension {
+
+        /** Can {@code s} go into {@code slot} for this extension's work (on top of the anvil's own rules)? */
+        boolean accepts(TileDawnstoneAnvil anvil, int slot, ItemStack s);
+
+        /**
+         * One strike of the hammer by {@code striker} (null when no player struck it); true if it did something (the
+         * anvil then rings and syncs).
+         */
+        boolean strike(TileDawnstoneAnvil anvil, EntityPlayer striker);
+
+        /** The WAILA hint ({@code valiermagic.embers.waila.anvil.<hint>}) for what is on the anvil now, or null. */
+        String hint(TileDawnstoneAnvil anvil);
+    }
+
+    public static final java.util.List<Extension> EXTENSIONS = new java.util.ArrayList<>();
+
+    private boolean extensionAccepts(int slot, ItemStack s) {
+        for (Extension x : EXTENSIONS) if (x.accepts(this, slot, s)) return true;
+        return false;
     }
 
     /** Ember Crystals a host needs to be tempered from its current level. */
@@ -44,30 +74,40 @@ public class TileDawnstoneAnvil extends TileInventory implements BlockHybrid.Han
     public boolean use(EntityPlayer p) {
         ItemStack held = p.getCurrentEquippedItem();
         if (held == null || held.getItem() != Content.tinkerHammer) return false;
-        return strike();
+        return strike(p);
     }
 
-    /** One strike of the hammer; true if it prepared or tempered the host. */
+    /** One strike of the hammer, not by a player; true if it did something. */
     public boolean strike() {
-        ItemStack host = slots[HOST], mat = slots[MATERIAL];
-        if (host == null || mat == null) return false;
+        return strike(null);
+    }
+
+    /** One strike of the hammer by {@code by} (may be null): an extension's work, else prepare or temper the host. */
+    public boolean strike(EntityPlayer by) {
         boolean done = false;
-        if (mat.getItem() == Content.ancientMotiveCore && !SocketHosts.hasHeat(host)) {
-            done = SocketHosts.enableHeat(host);
-            if (done) {
-                decrStackSize(MATERIAL, 1);
-                prepared++;
-            }
-        } else if (mat.getItem() == Content.crystalEmber && SocketHosts.level(host) < MAX_LEVEL
-            && SocketHosts.canTemper(host)
-            && mat.stackSize >= crystalsToTemper(host)) {
-                int n = crystalsToTemper(host);
-                done = SocketHosts.temper(host);
+        for (Extension x : EXTENSIONS) if (x.strike(this, by)) {
+            done = true;
+            break;
+        }
+        ItemStack host = slots[HOST], mat = slots[MATERIAL];
+        if (!done && host != null && mat != null) {
+            if (mat.getItem() == Content.ancientMotiveCore && !SocketHosts.hasHeat(host)) {
+                done = SocketHosts.enableHeat(host);
                 if (done) {
-                    decrStackSize(MATERIAL, n);
-                    tempered++;
+                    decrStackSize(MATERIAL, 1);
+                    prepared++;
                 }
-            }
+            } else if (mat.getItem() == Content.crystalEmber && SocketHosts.level(host) < MAX_LEVEL
+                && SocketHosts.canTemper(host)
+                && mat.stackSize >= crystalsToTemper(host)) {
+                    int n = crystalsToTemper(host);
+                    done = SocketHosts.temper(host);
+                    if (done) {
+                        decrStackSize(MATERIAL, n);
+                        tempered++;
+                    }
+                }
+        }
         if (done) {
             worldObj.playSoundEffect(xCoord + 0.5, yCoord + 1, zCoord + 0.5, "random.anvil_use", 0.8f, 1.1f);
             EmbersNet.fx(worldObj, 2, xCoord + 0.5, yCoord + 1.05, zCoord + 0.5);
@@ -94,6 +134,13 @@ public class TileDawnstoneAnvil extends TileInventory implements BlockHybrid.Han
             n = crystalsToTemper(host);
             hint = mat != null && mat.getItem() == Content.crystalEmber && mat.stackSize >= n ? "temper" : "crystals";
         }
+        for (Extension x : EXTENSIONS) {
+            String h = x.hint(this);
+            if (h != null) {
+                hint = h;
+                break;
+            }
+        }
         t.setString("Hint", hint);
         t.setInteger("N", n);
         t.setInteger("Max", MAX_LEVEL);
@@ -114,18 +161,20 @@ public class TileDawnstoneAnvil extends TileInventory implements BlockHybrid.Han
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack s) {
-        if (slot == HOST) return SocketHosts.isHostItem(s);
-        return slot == MATERIAL && (s.getItem() == Content.ancientMotiveCore || s.getItem() == Content.crystalEmber);
+        if (slot == HOST) return SocketHosts.isHostItem(s) || extensionAccepts(slot, s);
+        if (slot == MATERIAL) return s.getItem() == Content.ancientMotiveCore || s.getItem() == Content.crystalEmber
+            || extensionAccepts(slot, s);
+        return slot == EXTRA && extensionAccepts(slot, s);
     }
 
     @Override
     protected int[] handInsertSlots() {
-        return new int[] { HOST, MATERIAL };
+        return new int[] { HOST, MATERIAL, EXTRA };
     }
 
     @Override
     protected int[] handTakeSlots() {
-        return new int[] { HOST, MATERIAL };
+        return new int[] { HOST, MATERIAL, EXTRA };
     }
 
     @Override

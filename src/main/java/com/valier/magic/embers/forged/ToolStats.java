@@ -1,0 +1,167 @@
+package com.valier.magic.embers.forged;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+
+import com.google.common.collect.MapMaker;
+import com.valier.magic.socket.SocketEffect;
+
+/**
+ * A forged tool's numbers, from its parts and GregTech's material data, never above the GregTech tool of the head's
+ * material. GregTech in this pack has no pickaxe, axe, shovel or sword, so each kind is held to the GT tool closest to
+ * it ({@link #GT_TOOL}): the pickaxe and shovel to the hard hammer (GT's rock tool, 0.75 x speed, 2 x durability in
+ * blocks), the axe to the saw (1 x speed), the sword to the hammer's blow (3 + quality).
+ * <ul>
+ * <li><b>Harvest level:</b> the head's tool quality, as a GT tool's.</li>
+ * <li><b>Speed and damage:</b> the GT tool's, times 0.85 for a plain head; each fold at the Starforge adds 0.075, so a
+ * twice-folded head equals the GT tool.</li>
+ * <li><b>Uses:</b> head durability x handle factor (1 to 1.5 as the handle's durability nears the head's) + a quarter
+ * of the binding's durability (up to the head's), +10% per fold; capped at the GT tool's 2 x durability.</li>
+ * <li><b>Host tier</b> (sockets): (2 x head quality + binding quality + handle quality) / 4, rounded down, + folds; so
+ * a weak handle costs sockets and folding opens more.</li>
+ * <li><b>Traits:</b> each part's material traits (the head at full strength, binding and handle at half) and the traits
+ * added to each part; the same trait from several parts adds up, as sockets of one type do.</li>
+ * </ul>
+ * Parsed once per tool parts list (the list object changes whenever the parts do), like socket hosts.
+ */
+public final class ToolStats {
+
+    /** The GT tool (IDMetaTool01 name) each forged kind is held to, for the self-test's comparison. */
+    public static final String[] GT_TOOL = { "HARDHAMMER", "SAW", "HARDHAMMER", "HARDHAMMER" };
+    /** GT speed multipliers of those tools (hammer 0.75, saw 1.0; the sword cuts webs and leaves like GT's knife). */
+    public static final float[] SPEED = { 0.75f, 1.0f, 0.75f, 0.5f };
+    /** Attack damage before the material's quality: below or at the GT tool's (hammer 3, saw 1.75). */
+    public static final float[] DAMAGE = { 2.0f, 1.75f, 1.0f, 3.0f };
+    /** A GT tool's durability in blocks: 100 x material durability, 50 a block. */
+    public static final double GT_USES = 2.0;
+
+    public final int kind;
+    public final String head, binding, handle;
+    public final int harvestLevel, maxUses, hostTier, grade;
+    public final float speed, damage;
+    /** Trait id -> total power, in the order found (head first). */
+    public final Map<String, Double> traits;
+    /** The traits with an effect, for the event hooks. */
+    public final List<Active> actives;
+
+    /** One trait that runs for this tool. */
+    public static final class Active {
+
+        public final String id;
+        public final SocketEffect effect;
+        public final double power;
+
+        Active(String id, SocketEffect effect, double power) {
+            this.id = id;
+            this.effect = effect;
+            this.power = power;
+        }
+    }
+
+    private ToolStats(int kind, String head, String binding, String handle, int harvestLevel, int maxUses, int hostTier,
+        int grade, float speed, float damage, Map<String, Double> traits, List<Active> actives) {
+        this.kind = kind;
+        this.head = head;
+        this.binding = binding;
+        this.handle = handle;
+        this.harvestLevel = harvestLevel;
+        this.maxUses = maxUses;
+        this.hostTier = hostTier;
+        this.grade = grade;
+        this.speed = speed;
+        this.damage = damage;
+        this.traits = traits;
+        this.actives = actives;
+    }
+
+    private static final double[] GRADE_FACTOR = { 0.85, 0.925, 1.0 };
+
+    /** Speed and damage factor of a head folded {@code grade} times (twice: exactly the GT tool's). */
+    public static double gradeFactor(int grade) {
+        return GRADE_FACTOR[Math.max(0, Math.min(2, grade))];
+    }
+
+    private static final Map<NBTTagList, ToolStats> CACHE = new MapMaker().weakKeys()
+        .makeMap();
+
+    /** The stats of a tool's parts list ({@code ValierMagic.Tool.Parts}); null if it lacks a known head. */
+    static ToolStats of(int kind, NBTTagList parts) {
+        if (parts == null) return null;
+        ToolStats s = CACHE.get(parts);
+        if (s != null) return s;
+        s = compute(kind, parts);
+        if (s != null) CACHE.put(parts, s);
+        return s;
+    }
+
+    static ToolStats compute(int kind, NBTTagList parts) {
+        NBTTagCompound head = null, binding = null, handle = null;
+        for (int i = 0; i < parts.tagCount(); i++) {
+            NBTTagCompound p = parts.getCompoundTagAt(i);
+            int k = p.getInteger(ToolParts.KIND);
+            if (ToolParts.isHead(k)) head = p;
+            else if (k == ToolParts.BINDING) binding = p;
+            else if (k == ToolParts.HANDLE) handle = p;
+        }
+        if (head == null) return null;
+        ForgedMaterials.Stats h = ForgedMaterials.stats(head.getString(ToolParts.MATERIAL));
+        if (h == null) return null;
+        ForgedMaterials.Stats b = binding == null ? null : ForgedMaterials.stats(binding.getString(ToolParts.MATERIAL));
+        ForgedMaterials.Stats ha = handle == null ? null : ForgedMaterials.stats(handle.getString(ToolParts.MATERIAL));
+        int k = Math.max(0, Math.min(3, kind));
+        int grade = Math.max(0, Math.min(2, head.getInteger(ToolParts.GRADE)));
+        double gf = gradeFactor(grade);
+
+        int harvest = h.quality;
+        float speed = (float) (SPEED[k] * h.speed * gf);
+        float damage = (float) ((DAMAGE[k] + h.quality) * gf);
+        double handleFactor = ha == null ? 1.0 : 1.0 + 0.5 * Math.min(1.0, ha.durability / (double) h.durability);
+        double bindingBonus = b == null ? 0 : 0.25 * Math.min(b.durability, h.durability);
+        double raw = (h.durability * handleFactor + bindingBonus) * (1 + 0.1 * grade);
+        int uses = (int) Math.max(1, Math.min(GT_USES * h.durability, Math.round(raw)));
+        int hostTier = (2 * h.quality + (b == null ? 0 : b.quality) + (ha == null ? 0 : ha.quality)) / 4 + grade;
+        hostTier = Math.max(0, Math.min(10, hostTier));
+
+        Map<String, Double> traits = new LinkedHashMap<>();
+        addTraits(traits, head, 1.0, hostTier);
+        if (binding != null) addTraits(traits, binding, 0.5, hostTier);
+        if (handle != null) addTraits(traits, handle, 0.5, hostTier);
+        List<Active> actives = new ArrayList<>();
+        for (Map.Entry<String, Double> e : traits.entrySet()) {
+            SocketEffect eff = ToolTraits.effect(e.getKey());
+            if (eff != null) actives.add(new Active(e.getKey(), eff, e.getValue()));
+        }
+        return new ToolStats(
+            k,
+            h.name,
+            b == null ? null : b.name,
+            ha == null ? null : ha.name,
+            harvest,
+            uses,
+            hostTier,
+            grade,
+            speed,
+            damage,
+            Collections.unmodifiableMap(traits),
+            Collections.unmodifiableList(actives));
+    }
+
+    /** A part's traits into the map: its material's (times {@code share}) and its own added ones (in full). */
+    private static void addTraits(Map<String, Double> into, NBTTagCompound part, double share, int hostTier) {
+        for (ForgedMaterials.MaterialTrait mt : ForgedMaterials.traits(part.getString(ToolParts.MATERIAL)))
+            into.merge(mt.id, ToolTraits.power(mt.level, hostTier) * mt.scale * share, Double::sum);
+        NBTTagList own = part.getTagList(ToolParts.TRAITS, 10);
+        for (int i = 0; i < own.tagCount(); i++) {
+            NBTTagCompound t = own.getCompoundTagAt(i);
+            String id = t.getString(ToolParts.ID);
+            if (id.isEmpty()) continue;
+            into.merge(id, ToolTraits.power(t.getInteger(ToolParts.LEVEL), hostTier), Double::sum);
+        }
+    }
+}

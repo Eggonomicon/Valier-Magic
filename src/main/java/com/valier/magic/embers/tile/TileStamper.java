@@ -97,6 +97,7 @@ public class TileStamper extends TileInventory implements IEmberStorage {
             worldObj.spawnEntityInWorld(e);
         }
         stamped++;
+        if (r.event != null) ownerEvent(r.event); // e.g. the first forged-tool part of a kind
         worldObj.playSoundEffect(
             xCoord + 0.5,
             yCoord + 0.5,
