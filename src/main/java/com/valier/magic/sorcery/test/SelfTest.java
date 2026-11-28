@@ -35,6 +35,8 @@ public final class SelfTest {
         SelfTests.register("sorcery.lens", () -> new Step(LensTest::run));
         SelfTests.register("sorcery.lightwell", LightwellTest::new);
         SelfTests.register("sorcery.altar2", () -> new Step(AltarTwoTest::run));
+        SelfTests.register("sorcery.valier", ValierPipesTest::new);
+        SelfTests.register("sorcery.waila", () -> new Step(WailaTest::run));
     }
 
     /** A step that does all its checks in {@link #begin()}. */

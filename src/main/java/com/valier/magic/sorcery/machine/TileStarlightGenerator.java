@@ -44,6 +44,8 @@ public class TileStarlightGenerator extends TileEntity
     };
     /** Self-tests and the status line: EU sent since placed (not saved), and starlight gathered at the last look. */
     public long euOut;
+    /** World time it last sent EU (for WAILA); -1 if never since loading. */
+    public long lastSentAt = -1;
     public double lastGather;
     /** World time of the last gather (-1: never); gathering counts the ticks since, so any wake-up time works. */
     private long lastGatherAt = -1;
@@ -142,6 +144,7 @@ public class TileStarlightGenerator extends TileEntity
             if (sent > 0) {
                 bank.setStarlight(bank.getStarlight() - sent * perAmp);
                 euOut += sent * v;
+                lastSentAt = now;
                 markDirty();
                 return 1;
             }

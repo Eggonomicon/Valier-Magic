@@ -39,6 +39,21 @@ public final class GuiLuminousTable extends GuiContainer {
             int w = menu.progress * 22 / menu.ticks;
             if (w > 0) drawTexturedModalRect(x + 92, y + 35, 176, 52, w, 15);
         }
+        // The pattern remembered by emptied cells, faded (pipes fill them again; click one to forget it).
+        for (int i = 0; i < 9; i++) {
+            net.minecraft.item.ItemStack g = menu.ghost(i);
+            if (g == null || menu.getSlot(i)
+                .getHasStack()) continue;
+            int sx = x + 30 + (i % 3) * 18, sy = y + 17 + (i / 3) * 18;
+            net.minecraft.client.renderer.RenderHelper.enableGUIStandardItemLighting();
+            itemRender.renderItemAndEffectIntoGUI(fontRendererObj, mc.getTextureManager(), g, sx, sy);
+            net.minecraft.client.renderer.RenderHelper.disableStandardItemLighting();
+            GL11.glDisable(GL11.GL_LIGHTING);
+            GL11.glDisable(GL11.GL_DEPTH_TEST);
+            drawRect(sx, sy, sx + 16, sy + 16, 0x99C6C6C6);
+            GL11.glEnable(GL11.GL_DEPTH_TEST);
+            GL11.glColor4f(1F, 1F, 1F, 1F);
+        }
     }
 
     @Override

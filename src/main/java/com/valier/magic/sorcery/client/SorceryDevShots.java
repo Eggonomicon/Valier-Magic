@@ -25,7 +25,12 @@ import com.valier.magic.sorcery.item.ItemRockCrystal;
  * day;</li>
  * <li>{@code sorcery-3-table-menu.png}: the table's menu with a parchment pattern and its starlight gauge;</li>
  * <li>{@code sorcery-4-tome.png}: the Astral Tome with Discovery and Luminous Crafting open;</li>
- * <li>{@code sorcery-5-creative-tab.png}: every Valier Sorcery block and item.</li>
+ * <li>{@code sorcery-5-creative-tab.png}: every Valier Sorcery block and item;</li>
+ * <li>{@code sorcery-6-nei-table.png}, {@code sorcery-7-nei-altar.png}: the table's and the altar's NEI pages;</li>
+ * <li>{@code sorcery-8-table-pattern.png}: the table's menu after a craft used up the paper: the emptied cells show
+ * the pattern they remember, faded;</li>
+ * <li>{@code sorcery-9-waila-lightwell.png}: WAILA on a working Lightwell, sneaking (all its lines);</li>
+ * <li>{@code sorcery-10-waila-table.png}: WAILA on a table mid-craft.</li>
  * </ol>
  */
 public final class SorceryDevShots {
@@ -36,7 +41,33 @@ public final class SorceryDevShots {
         DevClient.add(new NightSky());
         DevClient.add(new Blocks());
         DevClient.add(new TableMenu());
+        DevClient.add(new TablePattern());
+        DevClient.add(new WailaLightwell());
+        DevClient.add(new WailaTable());
         DevClient.add(new Tome());
+        DevClient.add(new DevClient.Shot() {
+
+            @Override
+            public String file() {
+                return "sorcery-7-nei-altar.png";
+            }
+
+            @Override
+            public boolean hideGui() {
+                return false;
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 2) DevClient.log(
+                    "NEI " + com.valier.magic.sorcery.nei.LuminousTableNei.ALTAR_ID
+                        + " opened: "
+                        + codechicken.nei.recipe.GuiCraftingRecipe
+                            .openRecipeGui(com.valier.magic.sorcery.nei.LuminousTableNei.ALTAR_ID));
+                if (t == 10) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+                return t >= 20;
+            }
+        });
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -133,17 +164,23 @@ public final class SorceryDevShots {
             w.setBlock(x - 3, y, z - 2, SorceryBlocks.marbleStairs);
             w.setBlock(x + 3, y, z - 2, SorceryBlocks.marbleSlab);
             w.setBlock(x, y, z - 2, SorceryBlocks.starlightGenerator);
+            // Batch 2: a Dawnstone lens on the table, the altar with an Ember-charged lens, the Lightwell, a Mk II.
+            w.setBlock(x, y + 1, z, SorceryBlocks.lens, 0, 3);
+            w.setBlock(x - 2, y, z - 4, SorceryBlocks.starlightAltar);
+            w.setBlock(x - 2, y + 1, z - 4, SorceryBlocks.lens, 1, 3);
+            w.setBlock(x, y, z - 4, SorceryBlocks.lightwell);
+            w.setBlock(x + 2, y, z - 4, SorceryBlocks.starlightGenerator, 1, 3);
         }
 
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
-            DevClient.camera(mc, x + 0.5, y + 2.4, z - 4.5, 0F, 28F);
+            DevClient.camera(mc, x + 0.5, y + 3.2, z - 8.0, 0F, 24F);
             return t >= 40;
         }
     }
 
     /** A table at midnight with the parchment pattern and some starlight, its menu opened by the server. */
-    static final class TableMenu implements DevClient.Shot {
+    static class TableMenu implements DevClient.Shot {
 
         @Override
         public String file() {
@@ -204,6 +241,113 @@ public final class SorceryDevShots {
             }
             if (open && t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
             return open && t >= 40;
+        }
+    }
+
+    /** The table after one craft used the last paper: the four paper cells remember their item (drawn faded). */
+    static final class TablePattern extends TableMenu {
+
+        @Override
+        public String file() {
+            return "sorcery-8-table-pattern.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 18000);
+            w.setBlock(x, y, z, SorceryBlocks.luminousTable);
+            TileLuminousTable t = (TileLuminousTable) w.getTileEntity(x, y, z);
+            if (t == null) return;
+            for (int c : new int[] { 1, 3, 5, 7 }) t.setInventorySlotContents(c, new ItemStack(Items.paper));
+            t.setInventorySlotContents(4, ItemComponent.make(ItemComponent.AQUAMARINE, 3));
+            t.starlight = t.maxStarlight();
+            for (int i = 0; i < 120 && t.getStackInSlot(TileLuminousTable.OUTPUT) == null; i++) t.updateEntity();
+            DevClient.log(
+                "pattern: crafted " + t.getStackInSlot(TileLuminousTable.OUTPUT)
+                    + ", cell 1 remembers "
+                    + t.ghost(1));
+        }
+    }
+
+    /** Looks at (x, y, z) from the north, close, HUD on. */
+    static void lookAt(Minecraft mc, int x, int y, int z) {
+        DevClient.camera(mc, x + 0.5, y + 1.75, z - 1.6, 0F, 40F);
+    }
+
+    /** A working Lightwell under the night sky; the player sneaks, so WAILA shows every line. */
+    static final class WailaLightwell implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-9-waila-lightwell.png";
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 18000);
+            w.setBlock(x, y, z, SorceryBlocks.lightwell);
+            com.valier.magic.sorcery.machine.TileLightwell t = (com.valier.magic.sorcery.machine.TileLightwell) w
+                .getTileEntity(x, y, z);
+            if (t == null) return;
+            t.tank.fill(com.valier.magic.sorcery.fluid.SorceryFluids.stack(3200), true);
+            t.setInventorySlotContents(
+                0,
+                ItemRockCrystal
+                    .withProps(new ItemStack(SorceryItems.rockCrystal, 3), new ItemRockCrystal.Props(240, 60, 8)));
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            lookAt(mc, x, y, z);
+            net.minecraft.client.settings.KeyBinding.setKeyBindState(
+                mc.gameSettings.keyBindSneak.getKeyCode(),
+                true);
+            if (t == 45) DevClient.log("waila: looking at " + mc.objectMouseOver);
+            return t >= 50;
+        }
+
+        @Override
+        public void after(Minecraft mc) {
+            net.minecraft.client.settings.KeyBinding.setKeyBindState(
+                mc.gameSettings.keyBindSneak.getKeyCode(),
+                false);
+            mc.displayGuiScreen(null);
+        }
+    }
+
+    /** A table at night halfway through a parchment craft. */
+    static final class WailaTable implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-10-waila-table.png";
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 18000);
+            w.setBlock(x, y, z, SorceryBlocks.luminousTable);
+            TileLuminousTable t = (TileLuminousTable) w.getTileEntity(x, y, z);
+            if (t == null) return;
+            for (int c : new int[] { 1, 3, 5, 7 }) t.setInventorySlotContents(c, new ItemStack(Items.paper, 16));
+            t.setInventorySlotContents(4, ItemComponent.make(ItemComponent.AQUAMARINE, 16));
+            t.starlight = 760;
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            lookAt(mc, x, y, z);
+            return t >= 50;
         }
     }
 
