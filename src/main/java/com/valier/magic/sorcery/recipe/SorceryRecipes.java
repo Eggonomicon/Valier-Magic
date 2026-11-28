@@ -171,6 +171,22 @@ public final class SorceryRecipes {
                 null,
                 marble("bricks", 1),
                 null));
+        // The Dawnstone-framed lens (LV): a glass lens in a Dawnstone ring; set on a gatherer for x1.25 starlight.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "dawnstone_lens",
+                new ItemStack(SorceryBlocks.lens, 1, 0),
+                300,
+                160,
+                null,
+                "plateDawnstone",
+                null,
+                "plateDawnstone",
+                ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                "plateDawnstone",
+                null,
+                "plateDawnstone",
+                null));
         // The Starlit Crystal (LV socket gem): a rock crystal set in Dawnstone, Valier Embers' metal.
         AltarRecipes.add(
             new AltarRecipe(

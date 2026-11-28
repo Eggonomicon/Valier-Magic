@@ -240,6 +240,29 @@ def starlight_generator():
     save(bottom, 'blocks', 'starlight_generator_bottom.png')
 
 
+
+def lenses():
+    """Thin lens discs: a ring (Dawnstone, or Dawnstone with ember-red inlays) round pale glass."""
+    for name, ring, glow in (('dawnstone_lens', (166, 120, 60), (200, 230, 255)), ('ember_lens', (166, 120, 60), (255, 150, 70))):
+        top = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(top)
+        d.ellipse([1, 1, 14, 14], fill=ring + (255,))
+        d.ellipse([3, 3, 12, 12], fill=(200, 225, 255, 120))
+        px = top.load()
+        px[5, 5] = (255, 255, 255, 230)
+        px[6, 5] = (255, 255, 255, 180)
+        if name == 'ember_lens':
+            for (x, y) in ((7, 1), (14, 7), (7, 14), (1, 7)):
+                px[x, y] = glow + (255,)
+        save(top, 'blocks', name + '_top.png')
+        side = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        ds = ImageDraw.Draw(side)
+        ds.rectangle([1, 13, 14, 15], fill=ring + (255,))
+        if name == 'ember_lens':
+            ds.line([(4, 14), (11, 14)], fill=glow + (255,))
+        save(side, 'blocks', name + '_side.png')
+
+
 # ---------------------------------------------------------------- items
 
 def item(draw_fn, name):
@@ -421,6 +444,7 @@ def main():
     aquamarine_ore()
     luminous_table()
     starlight_generator()
+    lenses()
     for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'),
                      (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome'), (starlit_crystal, 'starlit_crystal')):
         item(fn, name)

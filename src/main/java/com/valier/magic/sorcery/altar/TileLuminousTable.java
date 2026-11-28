@@ -77,7 +77,8 @@ public class TileLuminousTable extends TileEntity
 
     /** Gathers {@code ticks} ticks' worth of starlight at once. */
     public void gather(int ticks) {
-        double s = Starlight.at(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord);
+        double s = com.valier.magic.sorcery.sky.Gathering
+            .rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, ticks);
         lastGather = (int) Math.round(s * SorceryConfig.tableRate * 1000);
         starlight = Math.min(SorceryConfig.tableBuffer, starlight + s * SorceryConfig.tableRate * ticks);
     }

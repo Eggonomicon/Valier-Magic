@@ -81,3 +81,7 @@ valiersorcery.nei.time=Time: %.1f s
 item.valiersorcery.starlit_crystal.name=Starlit Crystal
 valiersorcery.socket.starlit=Under the night sky: +%d%% mining speed, +%d%% damage
 valiersorcery.tome.basic_craft.6=A Starlit Crystal is a rock crystal set in Dawnstone. Socketed into a tool, weapon or armour piece, it quickens mining and strengthens blows while the night sky is open above you. A GregTech assembler raises it a tier: Starmetal plates at MV, stainless steel at HV.
+tile.valiersorcery.dawnstone_lens.name=Dawnstone-framed Lens
+tile.valiersorcery.ember_lens.name=Ember-charged Lens
+valiersorcery.lens.ember=Ember: %d / %d
+valiersorcery.tome.basic_craft.7=Set a Dawnstone-framed Lens on top of a Luminous Crafting Table, a Starlight Generator or any other starlight gatherer: it lets the sky through and gathers a quarter more. An Ember-charged Lens, fed with ember, doubles it at night and even catches some light by day.

@@ -32,6 +32,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.perf", () -> new Step(PerfTest::run));
         SelfTests.register("sorcery.generator", GeneratorTest::new);
         SelfTests.register("sorcery.sockets", () -> new Step(SocketTest::run));
+        SelfTests.register("sorcery.lens", () -> new Step(LensTest::run));
     }
 
     /** A step that does all its checks in {@link #begin()}. */

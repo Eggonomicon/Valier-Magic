@@ -10,7 +10,6 @@ import com.valier.magic.energy.starlight.StarlightStorage;
 import com.valier.magic.perf.MagicScheduler;
 import com.valier.magic.sorcery.SorceryConfig;
 import com.valier.magic.sorcery.sky.SkyEvents;
-import com.valier.magic.sorcery.sky.Starlight;
 
 import gregtech.api.interfaces.tileentity.IEnergyConnected;
 
@@ -102,8 +101,8 @@ public class TileStarlightGenerator extends TileEntity
 
     /** Gathers {@code ticks} ticks' worth of starlight at once. */
     public void gather(int ticks) {
-        double s = Starlight.at(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord)
-            * SorceryConfig.generatorRate;
+        double s = com.valier.magic.sorcery.sky.Gathering
+            .rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, ticks) * SorceryConfig.generatorRate;
         lastGather = s;
         if (s > 0) bank.addStarlight(s * ticks, false);
     }
