@@ -1,0 +1,12 @@
+[
+{
+  "modid": "${modId}",
+  "name": "${modName}",
+  "description": "The starlight school of Valier Magic for GTNH 2.9: Rock Crystals deep in the stone, Aquamarine in sand by water, marble cut from GregTech Marble, the night's constellations in the sky, a Resonating Wand, the Astral Tome and the Luminous Crafting Table, which gathers starlight at night to craft. Opens at LV. Based on Astral Sorcery by HellFirePvP (code) and wiiv (art), https://github.com/HellFirePvP/AstralSorcery. This remake's code, textures and texts are Valier's own. Licensed GPLv3.",
+  "version": "${modVersion}",
+  "mcversion": "${minecraftVersion}",
+  "url": "https://github.com/Eggonomicon/GTNH_Mods",
+  "authorList": ["Valier"],
+  "credits": "Astral Sorcery by HellFirePvP and wiiv, https://github.com/HellFirePvP/AstralSorcery (the original mod this one is based on)"
+}
+]

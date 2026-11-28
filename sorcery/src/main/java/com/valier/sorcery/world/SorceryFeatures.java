@@ -1,0 +1,76 @@
+package com.valier.sorcery.world;
+
+import java.util.Random;
+
+import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
+
+import com.valier.magic.worldgen.Claims;
+import com.valier.magic.worldgen.Feature;
+import com.valier.magic.worldgen.Features;
+import com.valier.sorcery.SorceryConfig;
+
+/**
+ * Valier Sorcery's ores as Valier Magic core features. The core runs them once per chunk: in new chunks while they are
+ * generated, and in older chunks through its retro-gen (marker {@code Level.ValierMagic.<id>} in the chunk save, worked
+ * on only while the chunk is loaded anyway). Raising a version makes retro-gen run that feature again in every chunk.
+ */
+public final class SorceryFeatures {
+
+    private SorceryFeatures() {}
+
+    public static final String CRYSTAL = "sorcery.rock_crystal", AQUAMARINE = "sorcery.aquamarine";
+    public static final int CRYSTAL_VERSION = 1, AQUAMARINE_VERSION = 1;
+
+    public static Feature crystal, aquamarine;
+
+    public static void register() {
+        Features.register(crystal = new Crystal());
+        Features.register(aquamarine = new Aquamarine());
+    }
+
+    static final class Crystal extends Feature {
+
+        Crystal() {
+            super(CRYSTAL, CRYSTAL_VERSION);
+        }
+
+        @Override
+        public boolean allowedIn(World world) {
+            return OreFeatures.dimAllowed(world);
+        }
+
+        @Override
+        public Result generate(World world, int cx, int cz, Random rand, boolean retro) {
+            return OreFeatures.rockCrystal(world, rand, cx, cz) > 0 ? Result.PLACED : Result.NOTHING;
+        }
+    }
+
+    static final class Aquamarine extends Feature {
+
+        Aquamarine() {
+            super(AQUAMARINE, AQUAMARINE_VERSION);
+        }
+
+        @Override
+        public boolean allowedIn(World world) {
+            return OreFeatures.dimAllowed(world);
+        }
+
+        @Override
+        public Result generate(World world, int cx, int cz, Random rand, boolean retro) {
+            if (retro && !surfaceAllowed(world, cx, cz)) return Result.REJECTED;
+            return OreFeatures.aquamarine(world, rand, cx, cz) > 0 ? Result.PLACED : Result.NOTHING;
+        }
+    }
+
+    /**
+     * Surface ores stay out of old chunks that are claimed or that players have spent more than
+     * {@link SorceryConfig#maxInhabitedTicks} in (their sand may be a build).
+     */
+    public static boolean surfaceAllowed(World w, int cx, int cz) {
+        if (Claims.anyClaimed(w, cx, cz, cx, cz)) return false;
+        Chunk c = w.getChunkFromChunkCoords(cx, cz);
+        return c.inhabitedTime <= SorceryConfig.maxInhabitedTicks;
+    }
+}

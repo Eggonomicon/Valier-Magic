@@ -1,0 +1,398 @@
+"""Draws every Valier Sorcery texture from code (no image is used as input; nothing is copied or traced from Astral
+Sorcery or any other mod). Run from anywhere:
+
+    python tools/gen_textures.py [--preview]
+
+--preview also writes docs/textures-preview.png with every block and item texture side by side, enlarged.
+"""
+import math
+import os
+import random
+import sys
+
+from PIL import Image, ImageDraw
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'valiersorcery', 'textures')
+
+
+def clamp(v):
+    return max(0, min(255, int(round(v))))
+
+
+def shade(rgb, f):
+    return tuple(clamp(c * f) for c in rgb[:3]) + tuple(rgb[3:])
+
+
+def mix(a, b, t):
+    return tuple(clamp(a[i] + (b[i] - a[i]) * t) for i in range(len(a)))
+
+
+def noise_img(size, base, spread, seed, alpha=255):
+    rnd = random.Random(seed)
+    img = Image.new('RGBA', (size, size))
+    px = img.load()
+    for y in range(size):
+        for x in range(size):
+            f = 1 + (rnd.random() - 0.5) * spread
+            px[x, y] = shade(base, f) + (alpha,)
+    return img
+
+
+def save(img, *path):
+    out = os.path.join(ASSETS, *path)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    img.save(out)
+    return out
+
+
+# ---------------------------------------------------------------- marble
+
+MARBLE = (226, 224, 218)
+SOOTY = (58, 56, 62)
+
+
+def veined(base, vein, seed):
+    """Stone with soft diagonal veins."""
+    img = noise_img(16, base, 0.06, seed)
+    px = img.load()
+    rnd = random.Random(seed * 7 + 1)
+    for _ in range(2):
+        x, y = rnd.uniform(0, 16), rnd.uniform(0, 16)
+        dx, dy = rnd.uniform(0.6, 1.0), rnd.uniform(0.3, 0.8)
+        for _ in range(28):
+            ix, iy = int(x) % 16, int(y) % 16
+            px[ix, iy] = mix(px[ix, iy], vein + (255,), 0.55)
+            x += dx + rnd.uniform(-0.4, 0.4)
+            y += dy + rnd.uniform(-0.4, 0.4)
+    return img
+
+
+def bevel(img, light, dark, rect=(0, 0, 15, 15)):
+    px = img.load()
+    x0, y0, x1, y1 = rect
+    for x in range(x0, x1 + 1):
+        px[x, y0] = mix(px[x, y0], light + (255,), 0.6)
+        px[x, y1] = mix(px[x, y1], dark + (255,), 0.6)
+    for y in range(y0, y1 + 1):
+        px[x0, y] = mix(px[x0, y], light + (255,), 0.6)
+        px[x1, y] = mix(px[x1, y], dark + (255,), 0.6)
+
+
+def marble_set(prefix, base, seed):
+    light, dark = shade(base, 1.12)[:3], shade(base, 0.72)[:3]
+    vein = shade(base, 0.82)[:3] if base == MARBLE else shade(base, 1.35)[:3]
+    groove = shade(base, 0.66)[:3]
+    out = {}
+    if prefix == 'sooty_marble':
+        raw = veined(base, vein, seed)
+        out['raw'] = raw
+    # Bricks: two courses of offset bricks.
+    b = veined(base, vein, seed + 1)
+    d = ImageDraw.Draw(b)
+    d.line([(0, 7), (15, 7)], fill=groove + (255,))
+    d.line([(0, 15), (15, 15)], fill=groove + (255,))
+    d.line([(7, 0), (7, 6)], fill=groove + (255,))
+    d.line([(0, 8), (0, 14)], fill=groove + (255,))
+    d.line([(15, 8), (15, 14)], fill=groove + (255,))
+    out['bricks'] = b
+    # Pillar: fluted column side, a capital on top.
+    p = veined(base, vein, seed + 2)
+    pp = p.load()
+    for x in (3, 6, 9, 12):
+        for y in range(16):
+            pp[x, y] = mix(pp[x, y], groove + (255,), 0.5)
+    for x in range(16):
+        for y in (0, 15):
+            pp[x, y] = mix(pp[x, y], dark + (255,), 0.5)
+    out['pillar'] = p
+    pt = veined(base, vein, seed + 3)
+    dt = ImageDraw.Draw(pt)
+    dt.ellipse([2, 2, 13, 13], outline=groove + (255,))
+    dt.ellipse([5, 5, 10, 10], outline=shade(base, 0.85)[:3] + (255,))
+    bevel(pt, light, dark)
+    out['pillar_top'] = pt
+    # Arch: a curved keystone band.
+    a = veined(base, vein, seed + 4)
+    da = ImageDraw.Draw(a)
+    da.arc([-4, 3, 19, 26], 180, 360, fill=groove + (255,))
+    da.arc([-1, 6, 16, 23], 180, 360, fill=groove + (255,))
+    da.line([(7, 3), (8, 6)], fill=groove + (255,))
+    bevel(a, light, dark)
+    out['arch'] = a
+    # Chiseled: a sunken square with a raised diamond.
+    c = veined(base, vein, seed + 5)
+    bevel(c, light, dark)
+    bevel(c, dark, light, (3, 3, 12, 12))
+    dc = ImageDraw.Draw(c)
+    dc.polygon([(7.5, 4.5), (10.5, 7.5), (7.5, 10.5), (4.5, 7.5)], outline=groove + (255,))
+    out['chiseled'] = c
+    # Engraved: a four-pointed star cut into a framed face.
+    e = veined(base, vein, seed + 6)
+    bevel(e, light, dark)
+    bevel(e, light, dark, (1, 1, 14, 14))
+    de = ImageDraw.Draw(e)
+    de.polygon([(7.5, 2.5), (9, 6.5), (12.5, 7.5), (9, 8.5), (7.5, 12.5), (6, 8.5), (2.5, 7.5), (6, 6.5)], outline=groove + (255,))
+    out['engraved'] = e
+    # Runed: three rows of small cut runes.
+    r = veined(base, vein, seed + 7)
+    bevel(r, light, dark)
+    rr = random.Random(seed + 70)
+    pr = r.load()
+    for row in (3, 7, 11):
+        x = 2
+        while x < 13:
+            w = rr.choice((1, 2))
+            for k in range(w):
+                pr[x + k, row] = mix(pr[x + k, row], groove + (255,), 0.85)
+            if rr.random() < 0.6:
+                pr[x, row + 1] = mix(pr[x, row + 1], groove + (255,), 0.85)
+            x += w + 1
+    glow = (120, 170, 255) if base == MARBLE else (150, 120, 255)
+    pr[7, 7] = glow + (255,)
+    out['runed'] = r
+    for k, img in out.items():
+        save(img, 'blocks', f'{prefix}_{k}.png')
+    return out
+
+
+# ---------------------------------------------------------------- ores and table
+
+def rock_crystal_ore():
+    img = noise_img(16, (122, 122, 126), 0.22, 11)
+    d = ImageDraw.Draw(img)
+    for (x, y, h) in ((4, 11, 6), (8, 12, 8), (11, 10, 5)):
+        d.polygon([(x - 1, y), (x, y - h), (x + 1, y)], fill=(236, 246, 255, 255))
+        d.line([(x, y - h + 1), (x, y - 1)], fill=(170, 210, 240, 255))
+    px = img.load()
+    for (x, y) in ((3, 4), (12, 3), (6, 6)):
+        px[x, y] = (210, 235, 255, 255)
+    return save(img, 'blocks', 'rock_crystal_ore.png')
+
+
+def aquamarine_ore():
+    img = noise_img(16, (219, 207, 160), 0.14, 12)
+    px = img.load()
+    rnd = random.Random(13)
+    for _ in range(6):
+        x, y = rnd.randrange(1, 15), rnd.randrange(1, 15)
+        px[x, y] = (70, 200, 210, 255)
+        px[x + 1, y] = (40, 160, 190, 255)
+        px[x, y + 1] = (110, 230, 230, 255)
+    return save(img, 'blocks', 'aquamarine_ore.png')
+
+
+def luminous_table():
+    top = veined(MARBLE, shade(MARBLE, 0.82)[:3], 21)
+    d = ImageDraw.Draw(top)
+    d.rectangle([3, 3, 12, 12], fill=(22, 26, 64, 255))
+    rnd = random.Random(22)
+    px = top.load()
+    for _ in range(9):
+        x, y = rnd.randrange(4, 12), rnd.randrange(4, 12)
+        px[x, y] = (200, 220, 255, 255)
+    px[7, 7] = (255, 255, 255, 255)
+    px[8, 8] = (180, 200, 255, 255)
+    bevel(top, (245, 243, 238), (150, 148, 142))
+    bevel(top, (60, 70, 140), (14, 16, 40), (3, 3, 12, 12))
+    save(top, 'blocks', 'luminous_table_top.png')
+    side = veined(MARBLE, shade(MARBLE, 0.82)[:3], 23)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 3], fill=(205, 200, 190, 255))
+    ds.line([(0, 3), (15, 3)], fill=(150, 148, 142, 255))
+    for x in (2, 13):
+        ds.rectangle([x - 1, 4, x, 15], fill=(196, 194, 188, 255))
+    ds.rectangle([5, 7, 10, 11], fill=(30, 36, 84, 255))
+    side.load()[7, 9] = (190, 210, 255, 255)
+    save(side, 'blocks', 'luminous_table_side.png')
+    bottom = veined(MARBLE, shade(MARBLE, 0.82)[:3], 24)
+    bevel(bottom, (240, 238, 232), (150, 148, 142))
+    save(bottom, 'blocks', 'luminous_table_bottom.png')
+
+
+# ---------------------------------------------------------------- items
+
+def item(draw_fn, name):
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    draw_fn(img, ImageDraw.Draw(img))
+    return save(img, 'items', name + '.png')
+
+
+def aquamarine(img, d):
+    d.polygon([(8, 2), (13, 6), (11, 13), (5, 13), (3, 6)], fill=(60, 190, 205, 255), outline=(20, 110, 140, 255))
+    d.polygon([(8, 2), (10, 6), (6, 6)], fill=(150, 240, 240, 255))
+    d.line([(6, 6), (8, 12)], fill=(40, 150, 175, 255))
+    d.line([(10, 6), (8, 12)], fill=(90, 210, 220, 255))
+
+
+def glass_lens(img, d):
+    d.ellipse([2, 2, 13, 13], fill=(200, 230, 255, 110), outline=(170, 150, 90, 255))
+    d.ellipse([3, 3, 12, 12], outline=(220, 200, 130, 255))
+    d.line([(5, 6), (7, 4)], fill=(255, 255, 255, 220))
+
+
+def parchment(img, d):
+    d.polygon([(3, 2), (13, 3), (12, 13), (2, 12)], fill=(232, 220, 182, 255), outline=(170, 150, 105, 255))
+    px = img.load()
+    for (x, y, c) in ((7, 5, (90, 120, 220, 255)), (7, 7, (60, 90, 200, 255)), (5, 7, (90, 120, 220, 255)),
+                      (9, 7, (90, 120, 220, 255)), (7, 9, (90, 120, 220, 255))):
+        px[x, y] = c
+    d.line([(4, 11), (10, 11)], fill=(180, 165, 125, 255))
+
+
+def rock_crystal(img, d):
+    d.polygon([(7, 1), (10, 5), (10, 13), (7, 15), (5, 12), (5, 5)], fill=(225, 238, 250, 255), outline=(130, 160, 200, 255))
+    d.line([(7, 2), (7, 14)], fill=(190, 215, 240, 255))
+    d.polygon([(11, 7), (13, 9), (12, 14), (10, 13)], fill=(210, 228, 248, 255), outline=(130, 160, 200, 255))
+    img.load()[6, 4] = (255, 255, 255, 255)
+
+
+def resonating_wand(img, d):
+    d.line([(2, 14), (10, 6)], fill=(110, 112, 120, 255), width=2)
+    d.line([(3, 14), (10, 7)], fill=(170, 172, 180, 255))
+    d.polygon([(11, 2), (14, 5), (12, 8), (9, 6)], fill=(60, 190, 205, 255), outline=(20, 110, 140, 255))
+    img.load()[11, 4] = (190, 250, 250, 255)
+
+
+def astral_tome(img, d):
+    d.rectangle([3, 2, 13, 14], fill=(36, 44, 112, 255), outline=(16, 18, 52, 255))
+    d.rectangle([3, 2, 4, 14], fill=(24, 28, 80, 255))
+    d.line([(13, 3), (13, 13)], fill=(230, 222, 190, 255))
+    px = img.load()
+    for (x, y) in ((8, 5), (8, 7), (8, 9), (6, 7), (10, 7)):
+        px[x, y] = (230, 200, 90, 255)
+    px[8, 7] = (255, 240, 160, 255)
+
+
+# ---------------------------------------------------------------- sky
+
+def star():
+    img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(32):
+        for x in range(32):
+            r = math.hypot(x - 15.5, y - 15.5) / 15.5
+            a = max(0.0, 1 - r) ** 2.2
+            spike = max(0.0, 1 - abs(x - 15.5) / 1.6) * max(0.0, 1 - r) + max(0.0, 1 - abs(y - 15.5) / 1.6) * max(0.0, 1 - r)
+            a = min(1.0, a + 0.45 * spike)
+            px[x, y] = (255, 255, 255, clamp(a * 255))
+    return save(img, 'environment', 'star.png')
+
+
+def line():
+    img = Image.new('RGBA', (32, 8), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(8):
+        for x in range(32):
+            a = max(0.0, 1 - abs(y - 3.5) / 3.5) ** 1.5
+            px[x, y] = (255, 255, 255, clamp(a * 255))
+    return save(img, 'environment', 'line.png')
+
+
+# ---------------------------------------------------------------- menus
+
+PANEL = (198, 198, 214)
+
+
+def panel(d, x0, y0, x1, y1):
+    d.rectangle([x0, y0, x1, y1], fill=PANEL + (255,))
+    d.line([(x0, y0), (x1, y0)], fill=(255, 255, 255, 255))
+    d.line([(x0, y0), (x0, y1)], fill=(255, 255, 255, 255))
+    d.line([(x0, y1), (x1, y1)], fill=(85, 85, 105, 255))
+    d.line([(x1, y0), (x1, y1)], fill=(85, 85, 105, 255))
+
+
+def slot(d, x, y, w=18, h=18):
+    d.rectangle([x, y, x + w - 1, y + h - 1], fill=(139, 139, 155, 255))
+    d.line([(x, y), (x + w - 1, y)], fill=(55, 55, 75, 255))
+    d.line([(x, y), (x, y + h - 1)], fill=(55, 55, 75, 255))
+    d.line([(x, y + h - 1), (x + w - 1, y + h - 1)], fill=(255, 255, 255, 255))
+    d.line([(x + w - 1, y), (x + w - 1, y + h - 1)], fill=(255, 255, 255, 255))
+
+
+def table_gui():
+    img = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    panel(d, 0, 0, 175, 165)
+    for r in range(3):
+        for c in range(3):
+            slot(d, 29 + c * 18, 16 + r * 18)
+    slot(d, 119, 30, 26, 26)
+    slot(d, 9, 16, 10, 54)  # starlight gauge frame
+    # empty arrow
+    d.polygon([(92, 39), (106, 39), (106, 35), (113, 42), (106, 49), (106, 45), (92, 45)], fill=(150, 150, 170, 255))
+    for r in range(3):
+        for c in range(9):
+            slot(d, 7 + c * 18, 83 + r * 18)
+    for c in range(9):
+        slot(d, 7 + c * 18, 141)
+    # gauge fill (176, 0), 8 x 52: deep blue to white with flecks
+    rnd = random.Random(5)
+    px = img.load()
+    for y in range(52):
+        for x in range(8):
+            t = 1 - y / 51
+            col = mix((40, 60, 170, 255), (220, 235, 255, 255), t)
+            if rnd.random() < 0.06:
+                col = (255, 255, 255, 255)
+            px[176 + x, y] = col
+    # arrow fill (176, 52), 22 x 15
+    d.polygon([(176, 56), (190, 56), (190, 52), (197, 59), (190, 66), (190, 62), (176, 62)], fill=(110, 160, 255, 255))
+    return save(img, 'gui', 'luminous_table.png')
+
+
+def tome_gui():
+    img = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, 255, 191], 6, fill=(30, 36, 92, 255), outline=(12, 14, 40, 255))
+    for x0 in (6, 130):
+        d.rectangle([x0, 6, x0 + 119, 185], fill=(236, 228, 200, 255), outline=(180, 168, 130, 255))
+    d.line([(127, 6), (127, 185)], fill=(120, 110, 80, 255), width=3)
+    rnd = random.Random(9)
+    px = img.load()
+    for _ in range(500):
+        x, y = rnd.randrange(8, 248), rnd.randrange(8, 184)
+        if 6 < x < 126 or 130 < x < 250:
+            px[x, y] = shade(px[x, y], 0.96)
+    for (x, y) in ((118, 14), (240, 176), (20, 176)):
+        px[x, y] = (90, 120, 220, 255)
+    return save(img, 'gui', 'astral_tome.png')
+
+
+def preview(paths):
+    tiles = [Image.open(p).convert('RGBA') for p in paths]
+    scale, cols = 6, 10
+    rows = (len(tiles) + cols - 1) // cols
+    sheet = Image.new('RGBA', (cols * (16 * scale + 8) + 8, rows * (16 * scale + 8) + 8), (40, 40, 48, 255))
+    for i, t in enumerate(tiles):
+        t = t.crop((0, 0, 16, 16)).resize((16 * scale, 16 * scale), Image.NEAREST)
+        x, y = 8 + (i % cols) * (16 * scale + 8), 8 + (i // cols) * (16 * scale + 8)
+        sheet.alpha_composite(t, (x, y))
+    out = os.path.join(ROOT, 'docs', 'textures-preview.png')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    sheet.save(out)
+    return out
+
+
+def main():
+    marble_set('marble', MARBLE, 100)
+    marble_set('sooty_marble', SOOTY, 200)
+    rock_crystal_ore()
+    aquamarine_ore()
+    luminous_table()
+    for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'),
+                     (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome')):
+        item(fn, name)
+    star()
+    line()
+    table_gui()
+    tome_gui()
+    if '--preview' in sys.argv:
+        blocks = sorted(os.path.join(ASSETS, 'blocks', f) for f in os.listdir(os.path.join(ASSETS, 'blocks')))
+        items = sorted(os.path.join(ASSETS, 'items', f) for f in os.listdir(os.path.join(ASSETS, 'items')))
+        print('preview:', preview(blocks + items))
+    print('textures written to', ASSETS)
+
+
+if __name__ == '__main__':
+    main()
