@@ -1,0 +1,13 @@
+[
+{
+  "modid": "${modId}",
+  "name": "${modName}",
+  "description": "The Embers school of Valier Magic: dwarven ember magic and metalworking for GTNH. Dig Ember from deep below with the Ember Bore, burn it in the Ember Activator, send it with emitters and receptors, and melt, stamp and mix GregTech metals. Based on Embers by Elucent and Embers Rekindled by BordListian and contributors (MIT; see LICENSE-EMBERS.txt). Needs Valier Magic.",
+  "version": "${modVersion}",
+  "mcversion": "${minecraftVersion}",
+  "authorList": ["Valier"],
+  "credits": "Embers: Elucent, TehNut, InsomniaKitten. Embers Rekindled: BordListian and contributors (textures, models, sounds and Codex text are theirs, MIT).",
+  "requiredMods": ["valiermagic", "gregtech"],
+  "dependencies": ["valiermagic", "gregtech"]
+}
+]

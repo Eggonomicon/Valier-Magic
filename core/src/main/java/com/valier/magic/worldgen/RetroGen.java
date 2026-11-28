@@ -1,0 +1,214 @@
+package com.valier.magic.worldgen;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraftforge.common.DimensionManager;
+import net.minecraftforge.event.world.WorldEvent;
+
+import com.valier.magic.ValierMagic;
+import com.valier.magic.config.MagicConfig;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+
+/**
+ * Adds features to chunks that existed before them, lazily: a chunk is queued when it loads without the current marker
+ * ({@link ChunkMarkers}), and worked on at the end of server ticks within a time budget. A chunk is only worked on
+ * while
+ * it, and every chunk its features may write into, is loaded; it never loads one. A chunk that unloads first leaves the
+ * queue and comes back the next time it loads, so nothing is lost and nothing runs twice.
+ */
+public final class RetroGen {
+
+    public static final RetroGen INSTANCE = new RetroGen();
+
+    public volatile boolean paused;
+
+    private final Map<World, Queue> queues = new WeakHashMap<>();
+
+    long offered, processed, dropped, waits, ticksWorked, totalNanos, maxTickNanos;
+
+    private RetroGen() {}
+
+    private static final class Queue {
+
+        final ArrayDeque<Long> order = new ArrayDeque<>();
+        final Set<Long> members = new HashSet<>();
+        /** Chunks waiting for neighbours are looked at again only after this tick (once a second). */
+        final java.util.Map<Long, Long> retryAt = new java.util.HashMap<>();
+    }
+
+    private long tickCount;
+    private static final int RETRY_TICKS = 20;
+
+    /** Called from {@link ChunkMarkers} when a populated chunk loads. */
+    void offer(World w, int cx, int cz, NBTTagCompound markers) {
+        if (!MagicConfig.retrogenEnabled || w.isRemote || !WorldUtil.retrogenAllowed(w)) return;
+        if (Features.pending(w, cx, cz, markers)
+            .isEmpty()) return;
+        enqueue(w, cx, cz);
+    }
+
+    /** Queues a loaded chunk (self-tests use this directly). */
+    public void enqueue(World w, int cx, int cz) {
+        Queue q = queues.computeIfAbsent(w, k -> new Queue());
+        long key = WorldUtil.key(cx, cz);
+        if (q.members.add(key)) {
+            q.order.add(key);
+            offered++;
+        }
+    }
+
+    public boolean isQueued(World w, int cx, int cz) {
+        Queue q = queues.get(w);
+        return q != null && q.members.contains(WorldUtil.key(cx, cz));
+    }
+
+    public int queued(World w) {
+        Queue q = queues.get(w);
+        return q == null ? 0 : q.members.size();
+    }
+
+    public int queuedTotal() {
+        int n = 0;
+        for (Queue q : queues.values()) n += q.members.size();
+        return n;
+    }
+
+    public void clear() {
+        queues.clear();
+    }
+
+    @SubscribeEvent
+    public void onServerTick(TickEvent.ServerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END) return;
+        tickCount++;
+        if (paused || !MagicConfig.retrogenEnabled || queues.isEmpty()) return;
+        long start = System.nanoTime();
+        long budget = (long) (MagicConfig.retrogenBudgetMs * 1_000_000L);
+        int worked = 0, scanned = 0;
+        boolean any = false;
+        for (WorldServer w : DimensionManager.getWorlds()) {
+            Queue q = queues.get(w);
+            if (q == null || q.order.isEmpty()) continue;
+            int n = q.order.size();
+            for (int i = 0; i < n; i++) {
+                if (worked >= MagicConfig.retrogenMaxChunksPerTick || scanned >= MagicConfig.retrogenScanPerTick
+                    || System.nanoTime() - start > budget) break;
+                Long key = q.order.poll();
+                if (key == null) break;
+                scanned++;
+                Long due = q.retryAt.get(key);
+                if (due != null && due > tickCount) { // still waiting for its neighbours: cheap skip
+                    q.order.add(key);
+                    continue;
+                }
+                int r = process(w, WorldUtil.keyX(key), WorldUtil.keyZ(key));
+                if (r == WAITING) {
+                    q.order.add(key);
+                    q.retryAt.put(key, tickCount + RETRY_TICKS);
+                } else {
+                    q.members.remove(key);
+                    q.retryAt.remove(key);
+                    if (r == WORKED) {
+                        worked++;
+                        any = true;
+                    }
+                }
+            }
+        }
+        if (scanned > 0) com.valier.magic.perf.Cost.add("Retro-gen", start);
+        if (any) {
+            long t = System.nanoTime() - start;
+            ticksWorked++;
+            totalNanos += t;
+            if (t > maxTickNanos) maxTickNanos = t;
+        }
+    }
+
+    private static final int WORKED = 0, WAITING = 1, GONE = 2;
+
+    private int process(WorldServer w, int cx, int cz) {
+        if (!w.theChunkProviderServer.chunkExists(cx, cz)) {
+            dropped++; // it unloaded; it comes back to the queue when it next loads
+            return GONE;
+        }
+        List<Feature> todo = Features.pending(w, cx, cz, ChunkMarkers.INSTANCE.get(w, cx, cz));
+        if (todo.isEmpty()) return GONE;
+        int reach = 0;
+        for (Feature f : todo) reach = Math.max(reach, f.reach());
+        if (reach > 0 && !WorldUtil.areaLoaded(w, cx, cz, reach)) {
+            waits++;
+            return WAITING;
+        }
+        boolean wait = false;
+        for (Feature f : todo) {
+            Feature.Result r;
+            try {
+                r = f.generate(w, cx, cz, WorldUtil.random(w, cx, cz, f.id), true);
+            } catch (Throwable t) {
+                ValierMagic.LOG.error("Feature " + f.id + " failed in retro-gen of chunk " + cx + "," + cz, t);
+                r = Feature.Result.NOTHING; // marked, so a broken feature doesn't retry every load
+            }
+            Features.count(f, true, r);
+            if (r == Feature.Result.WAIT) wait = true;
+            else ChunkMarkers.INSTANCE.mark(w, cx, cz, f.id, f.version());
+        }
+        processed++;
+        if (wait) {
+            waits++;
+            return WAITING;
+        }
+        return WORKED;
+    }
+
+    @SubscribeEvent
+    public void onWorldUnload(WorldEvent.Unload e) {
+        queues.remove(e.world);
+    }
+
+    public List<String> status() {
+        List<String> lines = new ArrayList<>();
+        lines.add(
+            "Valier Magic retro-gen: "
+                + (!MagicConfig.retrogenEnabled ? "off in config" : paused ? "paused" : "running")
+                + ", "
+                + queuedTotal()
+                + " chunks queued");
+        lines.add(
+            " offered " + offered
+                + ", worked "
+                + processed
+                + ", left unloaded "
+                + dropped
+                + ", waits "
+                + waits
+                + String.format(
+                    ", %.3f ms per working tick on average, %.3f ms at most",
+                    ticksWorked == 0 ? 0.0 : totalNanos / 1e6 / ticksWorked,
+                    maxTickNanos / 1e6));
+        for (WorldServer w : DimensionManager.getWorlds()) {
+            int n = queued(w);
+            if (n > 0) lines.add(" dim " + w.provider.dimensionId + ": " + n + " queued");
+        }
+        return lines;
+    }
+
+    /** Self-tests: average and max ms per working tick, and how many ticks worked. */
+    public double[] timing() {
+        return new double[] { ticksWorked == 0 ? 0 : totalNanos / 1e6 / ticksWorked, maxTickNanos / 1e6, ticksWorked };
+    }
+
+    public void resetTiming() {
+        ticksWorked = totalNanos = maxTickNanos = 0;
+    }
+}

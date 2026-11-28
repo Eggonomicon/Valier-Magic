@@ -1,0 +1,167 @@
+{
+ "block.generator.loop": {
+  "category": "block",
+  "sounds": [
+   "valierembers:generator_hold_embers"
+  ]
+ },
+ "block.activator.plume": {
+  "category": "block",
+  "sounds": [
+   "valierembers:activator/plume1",
+   "valierembers:activator/plume2"
+  ]
+ },
+ "block.stamper.down": {
+  "category": "block",
+  "sounds": [
+   "valierembers:stamper/down1",
+   "valierembers:stamper/down2",
+   "valierembers:stamper/down3"
+  ]
+ },
+ "block.stamper.up": {
+  "category": "block",
+  "sounds": [
+   "valierembers:stamper/up1",
+   "valierembers:stamper/up2",
+   "valierembers:stamper/up3"
+  ]
+ },
+ "block.bore.start": {
+  "category": "block",
+  "sounds": [
+   "valierembers:ember_bore/start"
+  ]
+ },
+ "block.bore.stop": {
+  "category": "block",
+  "sounds": [
+   "valierembers:ember_bore/stop"
+  ]
+ },
+ "block.bore.loop": {
+  "category": "block",
+  "sounds": [
+   "valierembers:ember_bore/run_loop"
+  ]
+ },
+ "block.bore.loop_mine": {
+  "category": "block",
+  "sounds": [
+   "valierembers:ember_bore/mine_loop"
+  ]
+ },
+ "block.melter.loop": {
+  "category": "block",
+  "sounds": [
+   "valierembers:melter_loop"
+  ]
+ },
+ "block.mixer.loop": {
+  "category": "block",
+  "sounds": [
+   "valierembers:mixer_loop"
+  ]
+ },
+ "block.ember_transfer.emit.small": {
+  "category": "block",
+  "sounds": [
+   "valierembers:ember_transmission/emit1",
+   "valierembers:ember_transmission/emit2",
+   "valierembers:ember_transmission/emit3",
+   "valierembers:ember_transmission/emit4"
+  ]
+ },
+ "block.ember_transfer.emit.big": {
+  "category": "block",
+  "sounds": [
+   "valierembers:ember_transmission/emit_big1",
+   "valierembers:ember_transmission/emit_big2",
+   "valierembers:ember_transmission/emit_big3",
+   "valierembers:ember_transmission/emit_big4"
+  ]
+ },
+ "block.ember_transfer.receive.small": {
+  "category": "block",
+  "sounds": [
+   "valierembers:ember_transmission/recep1",
+   "valierembers:ember_transmission/recep2",
+   "valierembers:ember_transmission/recep3",
+   "valierembers:ember_transmission/recep4"
+  ]
+ },
+ "block.ember_transfer.receive.big": {
+  "category": "block",
+  "sounds": [
+   "valierembers:ember_transmission/recep_big1",
+   "valierembers:ember_transmission/recep_big2",
+   "valierembers:ember_transmission/recep_big3",
+   "valierembers:ember_transmission/recep_big4"
+  ]
+ },
+ "item.codex.open": {
+  "category": "player",
+  "sounds": [
+   "valierembers:ancient_codex/open"
+  ]
+ },
+ "item.codex.close": {
+  "category": "player",
+  "sounds": [
+   "valierembers:ancient_codex/close"
+  ]
+ },
+ "item.codex.page.switch": {
+  "category": "player",
+  "sounds": [
+   "valierembers:ancient_codex/flip1",
+   "valierembers:ancient_codex/flip2"
+  ]
+ },
+ "item.codex.category.open": {
+  "category": "player",
+  "sounds": [
+   "valierembers:ancient_codex/category_open"
+  ]
+ },
+ "item.codex.category.close": {
+  "category": "player",
+  "sounds": [
+   "valierembers:ancient_codex/category_close"
+  ]
+ },
+ "entity.ancient_golem.death": {
+  "category": "hostile",
+  "sounds": [
+   "valierembers:agolem/die"
+  ]
+ },
+ "entity.ancient_golem.hurt": {
+  "category": "hostile",
+  "sounds": [
+   "valierembers:agolem/hit1",
+   "valierembers:agolem/hit2",
+   "valierembers:agolem/hit3",
+   "valierembers:agolem/hit4"
+  ]
+ },
+ "entity.ancient_golem.punch": {
+  "category": "hostile",
+  "sounds": [
+   "valierembers:agolem/punch1",
+   "valierembers:agolem/punch2",
+   "valierembers:agolem/punch3",
+   "valierembers:agolem/punch4"
+  ]
+ },
+ "entity.ancient_golem.step": {
+  "category": "hostile",
+  "sounds": [
+   "valierembers:agolem/step1",
+   "valierembers:agolem/step2",
+   "valierembers:agolem/step3",
+   "valierembers:agolem/step4"
+  ]
+ }
+}

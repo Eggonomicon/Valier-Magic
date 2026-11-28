@@ -1,0 +1,92 @@
+package com.valier.magic.config;
+
+import java.io.File;
+
+import net.minecraftforge.common.config.Configuration;
+
+/** {@code config/valiermagic.cfg}: the shared world-gen, retro-gen and structure-safety settings. */
+public final class MagicConfig {
+
+    private MagicConfig() {}
+
+    public static Configuration config;
+
+    // retrogen
+    public static boolean retrogenEnabled = true;
+    public static double retrogenBudgetMs = 0.5;
+    public static int retrogenMaxChunksPerTick = 4;
+    public static int retrogenScanPerTick = 64;
+    /** Dimension ids, plus "space" for Galacticraft/GalaxySpace planets. Personal Spaces are always excluded. */
+    public static String[] retrogenDimensions = { "0", "-1", "1", "space" };
+
+    // performance
+    public static double perfBudgetMs = 1.0;
+
+    // structures
+    public static int structureClaimRadius = 4;
+    public static long structureMaxInhabitedTicks = 12000;
+    public static int structureMargin = 3;
+
+    public static void load(File file) {
+        config = new Configuration(file);
+        Configuration c = config;
+        String rg = "retrogen";
+        c.setCategoryComment(
+            rg,
+            "Retro-gen: Valier Magic features (ruins, ores, ...) are added once to chunks that existed before, when a chunk "
+                + "loads. A marker in the chunk (Level.ValierMagic) keeps it to once per feature version. It never loads a chunk.");
+        retrogenEnabled = c.getBoolean("enabled", rg, true, "Add features to old chunks as they load.");
+        retrogenBudgetMs = c
+            .getFloat("budgetMs", rg, 0.5f, 0.05f, 20f, "Milliseconds per server tick for retro-gen work.");
+        retrogenMaxChunksPerTick = c
+            .getInt("maxChunksPerTick", rg, 4, 1, 256, "Most chunks worked on per server tick.");
+        retrogenScanPerTick = c.getInt(
+            "scanPerTick",
+            rg,
+            64,
+            1,
+            4096,
+            "Most queued chunks looked at per tick (a chunk whose neighbours aren't loaded yet waits in the queue).");
+        retrogenDimensions = c.getStringList(
+            "dimensions",
+            rg,
+            new String[] { "0", "-1", "1", "space" },
+            "Dimension ids that get retro-gen; \"space\" = Galacticraft and GalaxySpace planets and moons. Personal Space "
+                + "dimensions never do. Each feature can narrow this further.");
+        String pf = "performance";
+        c.setCategoryComment(
+            pf,
+            "Valier Magic machines run in one bounded loop each tick instead of ticking one by one.");
+        perfBudgetMs = c.getFloat(
+            "budgetMs",
+            pf,
+            1.0f,
+            0.1f,
+            20f,
+            "Most milliseconds per server tick for all Valier Magic machines together; the rest waits for the next tick.");
+        String st = "structures";
+        c.setCategoryComment(st, "Where structures may appear (new chunks and old chunks alike).");
+        structureClaimRadius = c.getInt(
+            "claimRadiusChunks",
+            st,
+            4,
+            0,
+            32,
+            "No structure within this many chunks of a ServerUtilities claim.");
+        structureMaxInhabitedTicks = c.getInt(
+            "maxInhabitedTicks",
+            st,
+            12000,
+            0,
+            Integer.MAX_VALUE,
+            "No structure in or next to a chunk players have spent more than this many ticks in (20 ticks = 1 s).");
+        structureMargin = c.getInt(
+            "marginBlocks",
+            st,
+            3,
+            0,
+            8,
+            "Around a structure, this many blocks must be natural too (no player blocks, no tile entities).");
+        if (c.hasChanged()) c.save();
+    }
+}

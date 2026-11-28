@@ -1,0 +1,152 @@
+package com.valier.embers.tile;
+
+import java.util.Random;
+
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntityFurnace;
+import net.minecraft.util.AxisAlignedBB;
+
+import com.valier.embers.Content;
+import com.valier.embers.EmbersConfig;
+import com.valier.embers.world.EmberDensity;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/**
+ * Ember Bore (Embers' TileEntityEmberBore): burns {@code bore.fuelPerTick} furnace burn-ticks a tick; every
+ * {@code bore.digTicks} ticks, at or below {@code bore.maxY}, a dig succeeds with the chance of the ember density at
+ * its
+ * x, z and yields one Ember Crystal, Shard or Grit (weights 20/60/20). Slots 0-7 are output, slot 8 is fuel.
+ */
+public class TileBore extends TileInventory {
+
+    public static final int FUEL = 8;
+    private static final int[] OUT = { 0, 1, 2, 3, 4, 5, 6, 7 }, ALL = { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+
+    public double ticksFueled;
+    public boolean running;
+    private final Random rand = new Random();
+    private long digClock;
+    /** Self-tests: successful digs and items made. */
+    public int digs, made;
+
+    @SideOnly(Side.CLIENT)
+    public float angle, lastAngle;
+
+    public TileBore() {
+        super(9);
+    }
+
+    public boolean canMine() {
+        return yCoord <= EmbersConfig.boreMaxY;
+    }
+
+    @Override
+    protected void serverTick() {
+        boolean was = running;
+        running = false;
+        digClock++;
+        if (ticksFueled >= EmbersConfig.boreFuelPerTick) {
+            running = true;
+            ticksFueled -= EmbersConfig.boreFuelPerTick;
+            if (canMine() && digClock % EmbersConfig.boreTime == 0
+                && rand.nextFloat() < EmberDensity.get(worldObj, xCoord, zCoord)) {
+                ItemStack out = roll();
+                if (out != null && insert(out, OUT, true, false) == null) {
+                    insert(out, OUT, false, false);
+                    digs++;
+                    made += out.stackSize;
+                }
+            }
+        } else {
+            ticksFueled = 0;
+            ItemStack fuel = slots[FUEL];
+            if (fuel != null) {
+                int burn = TileEntityFurnace.getItemBurnTime(fuel);
+                if (burn > 0) {
+                    ticksFueled = burn;
+                    ItemStack container = fuel.getItem()
+                        .getContainerItem(fuel);
+                    fuel.stackSize--;
+                    if (fuel.stackSize <= 0) slots[FUEL] = container;
+                    markDirty();
+                }
+            }
+        }
+        if (running != was) sync();
+    }
+
+    private ItemStack roll() {
+        int a = EmbersConfig.boreWeightCrystal, b = EmbersConfig.boreWeightShard, c = EmbersConfig.boreWeightGrit;
+        int total = a + b + c;
+        if (total <= 0) return null;
+        int r = rand.nextInt(total);
+        if (r < a) return new ItemStack(Content.crystalEmber);
+        if (r < a + b) return new ItemStack(Content.shardEmber);
+        return new ItemStack(Content.dustEmber);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected void clientTick() {
+        lastAngle = angle;
+        if (running) angle += 12f;
+    }
+
+    @Override
+    public boolean isItemValidForSlot(int slot, ItemStack stack) {
+        return slot == FUEL && TileEntityFurnace.getItemBurnTime(stack) > 0;
+    }
+
+    @Override
+    protected int[] handInsertSlots() {
+        return new int[] { FUEL };
+    }
+
+    @Override
+    protected int[] handTakeSlots() {
+        return OUT;
+    }
+
+    @Override
+    public int[] getAccessibleSlotsFromSide(int side) {
+        return ALL;
+    }
+
+    @Override
+    public boolean canInsertItem(int slot, ItemStack stack, int side) {
+        return isItemValidForSlot(slot, stack);
+    }
+
+    @Override
+    public boolean canExtractItem(int slot, ItemStack stack, int side) {
+        return slot != FUEL;
+    }
+
+    @Override
+    protected void onSlotsChanged() {
+        markDirty();
+    }
+
+    @Override
+    public void writeToNBT(NBTTagCompound tag) {
+        super.writeToNBT(tag);
+        tag.setDouble("Fueled", ticksFueled);
+        tag.setBoolean("Running", running);
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound tag) {
+        super.readFromNBT(tag);
+        ticksFueled = tag.getDouble("Fueled");
+        running = tag.getBoolean("Running");
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public AxisAlignedBB getRenderBoundingBox() {
+        return AxisAlignedBB.getBoundingBox(xCoord - 1, yCoord - 2, zCoord - 1, xCoord + 2, yCoord + 1, zCoord + 2);
+    }
+}

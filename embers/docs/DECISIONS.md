@@ -1,0 +1,48 @@
+# Valier Embers: design decisions (first slice, 28 Nov 2026)
+
+The user gave full permission for design choices ("you dont have to ask you have full permission"). Each choice below
+says what was decided and why.
+
+1. **Base: Embers Rekindled 1.12.2** (DaedalusGame/EmbersRekindled, branch `rekindled`, commit `a2437713`).
+   - The user chose the 1.12 era, and the code and art are MIT.
+   - Mechanics are rewritten for 1.7.10. The textures, models, sounds and Codex text are copied verbatim, with
+     provenance in `ASSETS-PROVENANCE.md` and the MIT notices in `LICENSE-EMBERS.txt`.
+2. **Rendering: upstream JSON models.**
+   - The core renderer (`com.valier.magic.client.model`) draws the 1.12 JSON element models in 1.7.10: an ISBRH for
+     static parts and TESRs for moving ones (bore blades, stamper arm, contents).
+   - This keeps Embers' look without hand-modelling. Astral 1.12 models can use the same renderer.
+3. **No Embers ores.**
+   - Copper, lead, silver, tin, nickel and aluminium all exist as GregTech veins (user decision 6: no duplicates).
+   - The Melter takes GT ores of every stone type by ore dictionary.
+   - Embers' own world-gen is the Small Ruin (with an Ancient Golem) and the ember density field. Both run through the
+     core: inside GregTech's world generation for new chunks, and by retro-gen for old ones.
+4. **Balance rule.**
+   - Yield never above the best GT Steam Age route.
+   - Fuel per operation about equal to the GT steam route: the Bore makes ~960 ember per coal, and GT steam ~4800 EU
+     per coal, so Embers' ember costs roughly double upstream's.
+   - Numbers come from `_staging/research/steam-age-balance.md`.
+
+   | Thing | Embers | Valier | Why |
+   |---|---|---|---|
+   | Melter ore | 288 mB, 200 ember | 288 mB GT molten metal, 400 ember | Same yield as the Steam Macerator (2 crushed) |
+   | Aluminium | melts | refused | GTNH aluminium needs the Electric Blast Furnace |
+   | Stamper plate | 144 mB | 216 mB | GT's Steam Age makes 2 plates from 3 ingots |
+   | Stamper ember | 80 | 160 | fuel parity |
+   | Mixer bronze | 6 Cu + 2 Sn → 8 | → 6 | GTNH hand-mixing ratio; lossless mixing stays with GT's mixer |
+   | Mixer electrum | yes | no | LV-mixer-only in GTNH |
+   | Mixer ember | 2/t | 4/t | fuel parity |
+   | Caminite blend | 8 per craft | 4 | GTNH halves cheap bulk recipes |
+
+   - Machine recipes keep Embers' shapes with GT plates and rods, plus one GT hammer.
+   - Each machine also has an LV assembler recipe, as in valier-tweaks.
+5. **Ruins:** one seeded candidate per 8x8-chunk region, chance 0.35 (Embers: 1 in 5 chunks, far too dense for GTNH).
+   - Each ruin is kept inside its own chunk.
+   - Natural golem spawns at weight 8 in the overworld biomes Embers used.
+6. **Dawnstone:** comes from the core material registrar (Valier Sorcery side, as a real GT material).
+   - The Mixer's Dawnstone recipe switches on as soon as `molten.dawnstone` exists.
+   - No temporary fluid is registered, to avoid clashing with the real one.
+7. **Codex:** the slice has its own simple screen over `CodexPages`. It moves onto the shared journal framework when
+   that lands.
+8. **Linking UX:** as in 1.12: right-click the receptor with the Tinker's Hammer, then the emitter. Range is capped at
+   32 blocks (Embers had no cap; bursts fade after ~30 blocks anyway).
+9. **Sounds:** one-shot only in this slice; machine loop sounds come later.
