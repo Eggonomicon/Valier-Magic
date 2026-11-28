@@ -58,14 +58,18 @@ public class TileHeatCoil extends TileInventory implements IEmberStorage {
             }
             return MagicScheduler.SLEEP;
         }
-        double perTick = EmbersConfig.heatCoilEmber / (double) EmbersConfig.heatCoilTime;
-        int k = Math.min(elapsed(now, 10), EmbersConfig.heatCoilTime - progress);
+        // accelerators (EV) shorten the time; the ember per item stays the same
+        int time = com.valier.magic.embers.tile.Accelerators.time(this, EmbersConfig.heatCoilTime);
+        if (progress >= time) progress = time - 1;
+        double perTick = EmbersConfig.heatCoilEmber / (double) time;
+        int k = Math.min(elapsed(now, 10), time - progress);
         if (perTick > 0) k = (int) Math.min(k, Math.floor(ember.getEmber() / perTick + 1e-9));
         if (k <= 0) return 10; // waiting for ember
         ember.removeEmber(k * perTick, false);
         countOut(k * perTick);
         progress += k;
-        if (progress >= EmbersConfig.heatCoilTime) {
+        if (time < EmbersConfig.heatCoilTime) com.valier.magic.embers.tile.Accelerators.run(this, k);
+        if (progress >= time) {
             progress = 0;
             if (slots[OUT] == null) slots[OUT] = out.copy();
             else slots[OUT].stackSize += out.stackSize;
