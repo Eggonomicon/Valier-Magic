@@ -46,7 +46,11 @@ final class EmbersAugmentTests {
         if (h == null) return null;
         SocketHosts.addHeat(h, SocketHosts.heatToTemper(0));
         h = SocketRecipes.craftAny(s.w, h, new ItemStack(Content.crystalEmber));
-        return h == null ? null : SocketRecipes.craftAny(s.w, h, augment);
+        if (h == null) return null;
+        int tier = SocketHosts.tierOf(augment);
+        if (tier == 0) return SocketRecipes.craftAny(s.w, h, augment); // Steam tier: the grid
+        SocketHosts.raiseSocket(h, tier); // what the Socketing Table does (its own test step covers it)
+        return SocketHosts.insert(h, augment) ? h : null;
     }
 
     static final class Augment extends EmbersStep {

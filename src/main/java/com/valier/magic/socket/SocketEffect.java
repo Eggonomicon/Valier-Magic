@@ -34,6 +34,11 @@ public interface SocketEffect {
         return damage;
     }
 
+    /** Multiplies the heat the host gains from use (Kindled crystals, the Hearthfire set). */
+    default double heatMultiplier(ItemStack host, double power) {
+        return 1.0;
+    }
+
     /** Extra tooltip lines on the host for this socketable (after its name, tier and grade). */
     default void tooltip(ItemStack host, double power, List<String> lines) {}
 }

@@ -165,6 +165,7 @@ public final class EmbersDevShots {
                 SocketHosts.addHeat(pick, SocketHosts.heatToTemper(lv));
                 SocketHosts.temper(pick);
             }
+            SocketHosts.raiseSocket(pick, 1);
             SocketHosts.insert(pick, new ItemStack(Content.superheater, 1, 1));
             SocketHosts.insert(pick, new ItemStack(Content.blastingCore, 1, 0));
             SocketHosts.addHeat(pick, 431);
