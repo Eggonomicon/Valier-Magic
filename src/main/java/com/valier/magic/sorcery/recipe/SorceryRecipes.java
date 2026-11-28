@@ -186,7 +186,7 @@ public final class SorceryRecipes {
                 "plateDawnstone",
                 null,
                 ItemComponent.make(ItemComponent.GLASS_LENS, 1),
-                null));
+                null).keepCrystal());
         ValierSorcery.LOG.info(
             "Valier Sorcery: {} Luminous Crafting Table recipes",
             AltarRecipes.all()

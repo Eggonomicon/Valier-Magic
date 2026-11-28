@@ -89,6 +89,16 @@ final class SocketTest {
             w.setWorldTime(time);
         }
 
+        // Crystal properties as socket factors.
+        com.valier.magic.sorcery.socket.ItemStarlitCrystal item = SorceryItems.starlitCrystal;
+        ItemStack big = com.valier.magic.sorcery.item.ItemRockCrystal
+            .withProps(SorcerySockets.crystal(1), new com.valier.magic.sorcery.item.ItemRockCrystal.Props(300, 80, 50));
+        check(
+            Math.abs(item.quality(big) - 1.25) < 1e-9 && Math.abs(item.growth(big) - 1.0) < 1e-9
+                && Math.abs(item.xpKeptOnTemper(big) - 0.8) < 1e-9,
+            "size 300 / cut 50 / purity 80 -> quality 1.25, growth 1.0, keeps 80% on tempering");
+        check(item.quality(SorcerySockets.crystal(1)) == 1.0, "a crystal without properties counts as 1.0");
+
         AltarRecipe r = AltarRecipes.byId("starlit_crystal");
         check(
             r != null && r.output()
@@ -99,6 +109,9 @@ final class SocketTest {
         check(
             r != null && "plateDawnstone".equals(r.cell(3)) && "plateDawnstone".equals(r.cell(5)),
             "with Dawnstone plates (Valier Embers' metal)");
+        if (r != null) check(
+            TableCraft.keepsProps(w, r),
+            "the Luminous Table gives the gem the grid crystal's size, purity and cut");
         if (Loader.isModLoaded("gregtech")) {
             check(Gt.upgrade(1, 2), "a GregTech assembler raises it LV -> MV (Starmetal plates)");
             check(Gt.upgrade(2, 3), "and MV -> HV");
@@ -118,6 +131,65 @@ final class SocketTest {
                 }
             }
             return false;
+        }
+    }
+
+    /** Crafts the Starlit Crystal on a real table with a known rock crystal and checks the result's properties. */
+    static final class TableCraft {
+
+        static boolean keepsProps(WorldServer w, AltarRecipe r) {
+            int cx = SelfTest.CX + 56, cz = SelfTest.CZ + 1;
+            SelfTest.load(w, cx - 1, cz - 1, cx + 1, cz + 1);
+            int x = (cx << 4) + 8, y = 200, z = (cz << 4) + 8;
+            w.setBlock(x, y, z, com.valier.magic.sorcery.SorceryBlocks.luminousTable);
+            com.valier.magic.sorcery.altar.TileLuminousTable t = (com.valier.magic.sorcery.altar.TileLuminousTable) w
+                .getTileEntity(x, y, z);
+            try {
+                com.valier.magic.sorcery.item.ItemRockCrystal.Props want = new com.valier.magic.sorcery.item.ItemRockCrystal.Props(
+                    270,
+                    66,
+                    12);
+                for (int i = 0; i < 9; i++) {
+                    Object c = r.cell(i);
+                    ItemStack s = null;
+                    if (c instanceof String) {
+                        List<ItemStack> ores = net.minecraftforge.oredict.OreDictionary.getOres((String) c);
+                        if (ores.isEmpty()) return false;
+                        s = ores.get(0)
+                            .copy();
+                        if (s.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE)
+                            s.setItemDamage(0);
+                    } else if (c instanceof ItemStack) {
+                        s = ((ItemStack) c).getItem() == SorceryItems.rockCrystal
+                            ? com.valier.magic.sorcery.item.ItemRockCrystal
+                                .withProps(new ItemStack(SorceryItems.rockCrystal), want)
+                            : ((ItemStack) c).copy();
+                        if (s.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE)
+                            s.setItemDamage(0);
+                    }
+                    t.setInventorySlotContents(i, s);
+                }
+                t.starlight = 1000;
+                long time = w.getWorldTime();
+                w.setWorldTime(6000);
+                for (int i = 0; i < r.ticks; i++) t.updateEntity();
+                w.setWorldTime(time);
+                ItemStack out = t.getStackInSlot(com.valier.magic.sorcery.altar.TileLuminousTable.OUTPUT);
+                com.valier.magic.sorcery.item.ItemRockCrystal.Props got = com.valier.magic.sorcery.item.ItemRockCrystal
+                    .get(out);
+                SelfTest.log(
+                    "table craft: " + out
+                        + " props "
+                        + (got == null ? "none" : got.size + "/" + got.purity + "/" + got.cut));
+                return out != null && out.getItem() == SorceryItems.starlitCrystal
+                    && got != null
+                    && got.size == want.size
+                    && got.purity == want.purity
+                    && got.cut == want.cut;
+            } finally {
+                if (t != null) for (int i = 0; i < t.getSizeInventory(); i++) t.setInventorySlotContents(i, null);
+                w.setBlockToAir(x, y, z);
+            }
         }
     }
 }

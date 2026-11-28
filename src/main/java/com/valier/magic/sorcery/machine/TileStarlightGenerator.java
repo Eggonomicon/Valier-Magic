@@ -43,6 +43,8 @@ public class TileStarlightGenerator extends TileEntity
     /** Self-tests and the status line: EU sent since placed (not saved), and starlight gathered at the last look. */
     public long euOut;
     public double lastGather;
+    /** World time of the last gather (-1: never); gathering counts the ticks since, so any wake-up time works. */
+    private long lastGatherAt = -1;
     private final IEnergyConnected[] targets = new IEnergyConnected[6];
     private boolean rescan = true;
     private byte colour = -1;
@@ -108,7 +110,10 @@ public class TileStarlightGenerator extends TileEntity
 
     @Override
     public int work(long now) {
-        if (now % 4 == 0) gather(4);
+        if (lastGatherAt < 0 || now - lastGatherAt >= 4) {
+            gather(lastGatherAt < 0 ? 4 : (int) Math.min(40, now - lastGatherAt));
+            lastGatherAt = now;
+        }
         long v = volts();
         double perAmp = v / SorceryConfig.euPerStarlight;
         long amps = Math.min(1, (long) Math.floor(bank.getStarlight() / perAmp));
@@ -137,7 +142,7 @@ public class TileStarlightGenerator extends TileEntity
         }
         // Nothing sent: keep gathering at night (every 4 ticks), otherwise look again in 2 seconds.
         boolean full = bank.getStarlight() >= bank.getMaxStarlight();
-        if (lastGather > 0 && !full) return (int) (4 - now % 4);
+        if (lastGather > 0 && !full) return (int) Math.max(1, 4 - (now - lastGatherAt));
         return 40;
     }
 

@@ -114,7 +114,7 @@ public final class MagicMaterials {
                     continue;
                 }
                 try {
-                    out.put(m, make(m));
+                    out.put(m, make(m, out));
                     LOG.info("Registered {} as Werkstoff {}", m.displayName, m.id);
                 } catch (Throwable t) {
                     problems.put(m, t.toString());
@@ -124,7 +124,7 @@ public final class MagicMaterials {
         }
 
         @SuppressWarnings("unchecked")
-        private static bartworks.system.material.Werkstoff make(MagicMaterial m) {
+        private static bartworks.system.material.Werkstoff make(MagicMaterial m, Map<MagicMaterial, Object> made) {
             bartworks.system.material.Werkstoff.Stats stats = new bartworks.system.material.Werkstoff.Stats()
                 .setMeltingPoint(m.meltingPoint)
                 .setBlastFurnace(m.blastFurnace);
@@ -150,6 +150,23 @@ public final class MagicMaterials {
                     java.util.Collections.emptyList(),
                     org.apache.commons.lang3.tuple.Pair.of(gregtech.api.enums.Materials.Copper, 1),
                     org.apache.commons.lang3.tuple.Pair.of(gregtech.api.enums.Materials.Gold, 1));
+            }
+            if (m == MagicMaterial.DUSKMETAL) {
+                Object dawn = made.get(MagicMaterial.DAWNSTONE), star = made.get(MagicMaterial.STARMETAL);
+                if (dawn == null || star == null)
+                    throw new IllegalStateException("Duskmetal needs Dawnstone and Starmetal");
+                gen.addMixerRecipes();
+                return new bartworks.system.material.Werkstoff(
+                    m.rgba,
+                    m.displayName,
+                    stats,
+                    bartworks.system.material.Werkstoff.Types.MIXTURE,
+                    gen,
+                    m.id,
+                    gregtech.api.enums.TextureSet.SET_METALLIC,
+                    java.util.Collections.emptyList(),
+                    org.apache.commons.lang3.tuple.Pair.of((bartworks.system.material.Werkstoff) dawn, 1),
+                    org.apache.commons.lang3.tuple.Pair.of((bartworks.system.material.Werkstoff) star, 1));
             }
             return new bartworks.system.material.Werkstoff(
                 m.rgba,

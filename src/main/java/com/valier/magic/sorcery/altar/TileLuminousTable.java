@@ -91,6 +91,16 @@ public class TileLuminousTable extends TileEntity
 
     private void finish(AltarRecipe r) {
         ItemStack out = r.output();
+        if (r.keepsCrystal) {
+            for (int i = 0; i < 9; i++) {
+                com.valier.magic.sorcery.item.ItemRockCrystal.Props p = com.valier.magic.sorcery.item.ItemRockCrystal
+                    .get(slots[i]);
+                if (p != null) {
+                    com.valier.magic.sorcery.item.ItemRockCrystal.withProps(out, p);
+                    break;
+                }
+            }
+        }
         for (int i = 0; i < 9; i++) {
             if (slots[i] == null) continue;
             ItemStack container = slots[i].getItem()

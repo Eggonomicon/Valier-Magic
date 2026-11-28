@@ -132,6 +132,19 @@ public final class MaterialSelfTest extends SelfTestStep {
                     MagicMaterials.get(MagicMaterial.DAWNSTONE, OrePrefixes.ingot, 1)) == null,
                 "Dawnstone: no alloy smelter route (the Steam Age keeps it Embers-only)");
         }
+        if (MagicMaterials.ready(MagicMaterial.DUSKMETAL)) {
+            GTRecipe mix = find(
+                RecipeMaps.mixerRecipes,
+                null,
+                MagicMaterials.get(MagicMaterial.DUSKMETAL, OrePrefixes.dust, 1));
+            log("Duskmetal mixer: " + describe(mix));
+            check(
+                mix != null && find(
+                    RecipeMaps.mixerRecipes,
+                    MagicMaterials.get(MagicMaterial.STARMETAL, OrePrefixes.dust, 1),
+                    MagicMaterials.get(MagicMaterial.DUSKMETAL, OrePrefixes.dust, 1)) != null,
+                "Duskmetal: the mixer makes it from Dawnstone and Starmetal dust");
+        }
         if (MagicMaterials.ready(MagicMaterial.STARMETAL)) {
             ItemStack dust = MagicMaterials.get(MagicMaterial.STARMETAL, OrePrefixes.dust, 1);
             GTRecipe ebf = null;
