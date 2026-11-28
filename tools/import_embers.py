@@ -49,6 +49,8 @@ BLOCK_MODELS = {
     'archaic_edge': ('archaic_edge_straight', None),
     'ember_dynamo': ('stirling', None),
     'ember_kindler': ('charger', None),
+    'starfire_hearth': ('crystal_grower', None),
+    'ember_prism': ('beam_splitter_up', None),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png

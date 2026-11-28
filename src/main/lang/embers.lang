@@ -181,3 +181,15 @@ valiermagic.embers.nei.ember_tick=%s ember a tick
 valiermagic.embers.codex.page.receivers=Ember Receptors
 valiermagic.embers.codex.page.receivers.title=Catching Ember
 valiermagic.embers.codex.page.receivers.desc=An Ember Receptor catches the bursts an emitter fires at it and passes the ember on into the machine or Copper Cell it sits on, a little at a time. Link the pair with the Tinker's Hammer: right-click the receptor first, then the emitter.
+
+# Ember <-> starlight bridge (both schools)
+tile.valiermagic.starfire_hearth.name=Starfire Hearth
+tile.valiermagic.ember_prism.name=Ember Prism
+valiermagic.embers.codex.category.bridge=Ember and Starlight
+valiermagic.embers.codex.page.starfire_hearth=Starfire Hearth
+valiermagic.embers.codex.page.starfire_hearth.title=Fire from the Sky
+valiermagic.embers.codex.page.starfire_hearth.desc=Starlight, gathered by the star-watchers' tables and collectors, burns hotter than any coal. The Starfire Hearth draws starlight from any starlight store beside it and turns each measure into eight ember, which an emitter on it sends on as usual.
+valiermagic.embers.codex.page.ember_prism=Ember Prism
+valiermagic.embers.codex.page.ember_prism.title=Light from Fire
+valiermagic.embers.codex.page.ember_prism.desc=Refined through Dawnstone and Starmetal, ember can be coaxed back into light. A receptor on the Ember Prism fills it; every thirty-two ember become one starlight, which the star-watchers' devices and the Starfire Hearth draw out on any side. The way back loses three quarters, as all such things must.
+valiermagic.embers.codex.note.starfire_hearth=Both bridge blocks need Dawnstone (from the Mixer) and Starmetal (from the Sorcery school's liquid starlight), made by hand with a wrench and an LV circuit or in an LV assembler. One starlight gives 8 ember, worth 32 EU through an Ember Dynamo.

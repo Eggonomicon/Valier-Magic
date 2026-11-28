@@ -59,6 +59,11 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `models/block/embers/ember_dynamo.json` | `models/block/stirling.json (texture names rewritten)` | `783fa09483f6cd3f` |
 | `textures/blocks/embers/dawn_stone_rim.png` | `textures/blocks/dawn_stone_rim.png` | `3c3c886f101e3c8c` |
 | `models/block/embers/ember_kindler.json` | `models/block/charger.json (texture names rewritten)` | `2245879c5b961101` |
+| `textures/blocks/embers/crystal_grower.png` | `textures/blocks/crystal_grower.png` | `987ab1c62cc5d74b` |
+| `models/block/embers/starfire_hearth.json` | `models/block/crystal_grower.json (texture names rewritten)` | `e28c34dcdc3dbb7d` |
+| `textures/blocks/embers/beam_splitter_center.png` | `textures/blocks/beam_splitter_center.png` | `1278d8bf57e1085c` |
+| `textures/blocks/embers/beam_splitter_plates.png` | `textures/blocks/beam_splitter_plates.png` | `74642b4eb90cbc9e` |
+| `models/block/embers/ember_prism.json` | `models/block/beam_splitter_up.json (texture names rewritten)` | `b6c96ced95a6c960` |
 | `textures/blocks/embers/archaic_bricks.png` | `textures/blocks/archaic_bricks.png` | `0c6604caa54d73d7` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |

@@ -89,6 +89,8 @@ public final class EmbersDevShots {
             set(w, x + 11, y, z + 5, Content.emberKindler, 0);
             set(w, x - 3, y, z + 4, Content.archaicLight, 0);
             set(w, x + 3, y, z + 4, Content.mechCore, 0);
+            set(w, x + 6, y, z + 5, Content.starfireHearth, 0);
+            set(w, x + 8, y, z + 5, Content.emberPrism, 0);
             EntityAncientGolem g = new EntityAncientGolem(w);
             g.setLocationAndAngles(x - 4.5, y, z + 6.5, 200, 0);
 

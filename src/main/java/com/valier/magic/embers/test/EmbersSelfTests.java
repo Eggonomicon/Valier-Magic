@@ -80,6 +80,7 @@ public final class EmbersSelfTests {
         SelfTests.register("embers.golem", Golem::new);
         EmbersIntegrationTests.register();
         EmbersAugmentTests.register();
+        EmbersBridgeTests.register();
     }
 
     static Fluid molten(String metal) {

@@ -1,0 +1,86 @@
+package com.valier.magic.embers.bridge;
+
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.common.util.ForgeDirection;
+
+import com.valier.magic.embers.EmbersConfig;
+import com.valier.magic.embers.tile.TileBase;
+import com.valier.magic.energy.ember.EmberStorage;
+import com.valier.magic.energy.ember.IEmberStorage;
+import com.valier.magic.energy.starlight.IStarlightHandler;
+import com.valier.magic.energy.starlight.IStarlightStorage;
+import com.valier.magic.energy.starlight.StarlightStorage;
+import com.valier.magic.perf.MagicScheduler;
+
+/**
+ * Ember Prism: the Embers school's ember refined into the Sorcery school's starlight, at a loss. A receptor on top (or
+ * any ember source pushing into it) fills it; every {@code energy.emberPerStarlightOut} ember becomes one starlight,
+ * which Sorcery machines and the Starfire Hearth pull out on any side. It works only when ember arrives or starlight is
+ * taken, and sleeps otherwise.
+ */
+public class TileEmberPrism extends TileBase implements IEmberStorage, IStarlightHandler {
+
+    final StarlightStorage starlight = new StarlightStorage(EmbersConfig.prismStarlightCapacity, 0, Double.MAX_VALUE) {
+
+        @Override
+        public double removeStarlight(double take, boolean simulate) {
+            double r = super.removeStarlight(take, simulate);
+            if (r > 0 && !simulate) wake();
+            return r;
+        }
+    };
+    /** Self-tests: ember refined and starlight made. */
+    public double emberIn, starlightOut;
+
+    public TileEmberPrism() {
+        ember = new EmberStorage(EmbersConfig.prismEmberCapacity);
+    }
+
+    @Override
+    protected void onEmberChanged() {
+        wake();
+    }
+
+    @Override
+    protected int serverWork(long now) {
+        double cost = EmbersConfig.emberPerStarlightOut;
+        double make = Math
+            .min(Math.floor(ember.getEmber() / cost), starlight.getMaxStarlight() - starlight.getStarlight());
+        if (make >= 1) {
+            make = Math.floor(make);
+            ember.removeEmber(make * cost, false);
+            starlight.setStarlight(starlight.getStarlight() + make);
+            emberIn += make * cost;
+            starlightOut += make;
+            syncSoon();
+        }
+        return MagicScheduler.SLEEP;
+    }
+
+    @Override
+    public IStarlightStorage getStarlightStorage(ForgeDirection side) {
+        return starlight;
+    }
+
+    @Override
+    public boolean acceptsEmberFrom(int side) {
+        return true;
+    }
+
+    @Override
+    public boolean givesEmberTo(int side) {
+        return false;
+    }
+
+    @Override
+    public void writeToNBT(NBTTagCompound tag) {
+        super.writeToNBT(tag);
+        tag.setDouble("Starlight", starlight.getStarlight());
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound tag) {
+        super.readFromNBT(tag);
+        starlight.setStarlight(tag.getDouble("Starlight"));
+    }
+}

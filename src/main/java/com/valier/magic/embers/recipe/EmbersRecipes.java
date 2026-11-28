@@ -333,6 +333,7 @@ public final class EmbersRecipes {
         MeltingRecipes.init();
         MixingRecipes.init();
         starmetalAugments();
+        bridge();
         EmbersModule.LOG.info(
             "Valier Embers: Melter knows {} metals {}, Mixer {} recipes",
             MeltingRecipes.METALS.size(),
@@ -408,6 +409,69 @@ public final class EmbersRecipes {
             .duration(15 * 20)
             .eut(MV)
             .addTo(RecipeMaps.assemblerRecipes);
+    }
+
+    /**
+     * The ember-starlight bridge needs both schools' metals: Dawnstone (Embers' Mixer) and Starmetal (Sorcery's
+     * starlight). LV, by hand with a wrench or in an LV assembler. postInit, after BartWorks makes the parts.
+     */
+    private static void bridge() {
+        if (net.minecraftforge.oredict.OreDictionary.getOres("plateStarmetal")
+            .isEmpty()
+            || net.minecraftforge.oredict.OreDictionary.getOres("plateDawnstone")
+                .isEmpty()) {
+            EmbersModule.LOG
+                .warn("No Dawnstone or Starmetal plates: the Starfire Hearth and Ember Prism have no recipe");
+            return;
+        }
+        String lv = gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.LV)
+            .toString();
+        shaped(
+            new ItemStack(Content.starfireHearth),
+            "SDS",
+            "ECE",
+            "SwS",
+            'S',
+            "plateStarmetal",
+            'D',
+            "plateDawnstone",
+            'E',
+            Content.emitter,
+            'C',
+            lv);
+        shaped(
+            new ItemStack(Content.emberPrism),
+            "DSD",
+            "RCR",
+            "DwD",
+            'S',
+            "plateStarmetal",
+            'D',
+            "plateDawnstone",
+            'R',
+            Content.receiver,
+            'C',
+            lv);
+        assembler(
+            new ItemStack(Content.starfireHearth),
+            20,
+            new ItemStack(Content.emitter, 2),
+            "plateStarmetal",
+            4,
+            "plateDawnstone",
+            1,
+            lv,
+            1);
+        assembler(
+            new ItemStack(Content.emberPrism),
+            20,
+            new ItemStack(Content.receiver, 2),
+            "plateDawnstone",
+            4,
+            "plateStarmetal",
+            1,
+            lv,
+            1);
     }
 
     private static void shaped(ItemStack out, Object... recipe) {

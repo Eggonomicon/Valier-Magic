@@ -49,6 +49,11 @@ public final class EmbersConfig {
     public static long dynamoVolts = 32, dynamoAmps = 2, kindlerEuPerTick = 128;
     public static double dynamoCapacity = 8000, kindlerCapacity = 8000;
 
+    // ember <-> starlight (the bridge to the Sorcery school)
+    public static double emberPerStarlight = 8, emberPerStarlightOut = 32;
+    public static double hearthEmberCapacity = 4000, hearthStarlightCapacity = 200;
+    public static double prismEmberCapacity = 4000, prismStarlightCapacity = 100;
+
     // world
     public static int ruinRegion = 8;
     public static double ruinChance = 0.35;
@@ -135,6 +140,21 @@ public final class EmbersConfig {
         dynamoAmps = c.getInt("dynamoAmps", en, (int) dynamoAmps, 1, 16, "Most amps a tick the Dynamo sends.");
         kindlerEuPerTick = c
             .getInt("kindlerEuPerTick", en, (int) kindlerEuPerTick, 1, 1 << 20, "Most EU a tick the Kindler takes.");
+        String br = "embers.bridge";
+        c.setCategoryComment(
+            br,
+            "Starfire Hearth (starlight to ember) and Ember Prism (ember to starlight), the tie to the Sorcery school. A loop "
+                + "through both loses three quarters.");
+        emberPerStarlight = c
+            .get(br, "emberPerStarlight", emberPerStarlight, "Ember the Starfire Hearth makes from one starlight.")
+            .getDouble();
+        emberPerStarlightOut = c
+            .get(
+                br,
+                "emberPerStarlightOut",
+                emberPerStarlightOut,
+                "Ember the Ember Prism needs for one starlight (keep above emberPerStarlight).")
+            .getDouble();
         String w = "embers.world";
         ruinRegion = c
             .getInt("ruinRegionChunks", w, ruinRegion, 2, 64, "One Small Ruin candidate per this many chunks square.");
