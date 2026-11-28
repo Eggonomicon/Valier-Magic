@@ -36,8 +36,10 @@ public class LuminousTableNei extends TemplateRecipeHandler {
 
     public LuminousTableNei(int tier) {
         this.tier = tier;
-        this.id = tier == 1 ? ID : ALTAR_ID;
-        this.nameKey = tier == 1 ? "tile.valiersorcery.luminous_table.name" : "tile.valiersorcery.starlight_altar.name";
+        this.id = tier == 1 ? ID : tier == 2 ? ALTAR_ID : CelestialAltarNei.CELESTIAL_ID;
+        this.nameKey = "tile.valiersorcery."
+            + (tier == 1 ? "luminous_table" : tier == 2 ? "starlight_altar" : "celestial_altar")
+            + ".name";
     }
 
     final class Cached extends CachedRecipe {

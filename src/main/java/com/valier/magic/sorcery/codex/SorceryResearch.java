@@ -39,7 +39,8 @@ public final class SorceryResearch {
         // ---- Basics: the codex and the GregTech ages
         r("basics.codex", BASICS, 0, 0, new ItemStack(SorceryItems.tome)).round()
             .pages(Page.text(t("basics.codex.1")), Page.text(t("basics.codex.2")), Page.note(t("basics.codex.note")));
-        String[] ages = { null, "lv", "mv", "hv", "ev", "iv" };
+        String[] ages = { null, "lv", "mv", "hv", "ev", "iv", "luv", "zpm", "uv", "uhv", "uev", "uiv", "umv", "uxv",
+            "max" };
         String prev = "basics.codex";
         for (int tier = 1; tier < ages.length; tier++) {
             String id = "basics." + ages[tier];
@@ -217,6 +218,175 @@ public final class SorceryResearch {
                 Page.text(t("sorcery.rituals.2")),
                 Page.note(t("sorcery.rituals.note")),
                 Page.recipe(new ItemStack(SorceryBlocks.ritualPedestal)));
+
+        // ---- Sorcery: EV
+        java.util.Map<Character, ItemStack> legend = new java.util.HashMap<>();
+        legend.put('A', new ItemStack(SorceryBlocks.celestialAltar));
+        legend.put('P', new ItemStack(SorceryBlocks.marble, 1, SorceryBlocks.marble.meta("pillar")));
+        ItemStack starBlock = com.valier.magic.material.MagicMaterials
+            .get(com.valier.magic.material.MagicMaterial.STARMETAL, gregtech.api.enums.OrePrefixes.block, 1);
+        if (starBlock != null) legend.put('S', starBlock);
+        String[][] layers = { { "P   P", "     ", "  A  ", "     ", "P   P" },
+            { "P   P", "     ", "     ", "     ", "P   P" }, { "S   S", "     ", "     ", "     ", "S   S" } };
+        r("sorcery.celestial_altar", SORCERY, 22, 0, new ItemStack(SorceryBlocks.celestialAltar)).round()
+            .requires("sorcery.altar", "basics.ev")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.celestialAltar)))
+            .pages(
+                Page.text(t("sorcery.celestial_altar.1")),
+                Page.multiblock(t("sorcery.celestial_altar.layers"), layers, legend),
+                Page.text(t("sorcery.celestial_altar.2")),
+                Page.recipe(new ItemStack(SorceryBlocks.celestialAltar)));
+        r("sorcery.celestial_crystal", SORCERY, 24, -1, new ItemStack(SorceryItems.starlitCrystal, 1, 4))
+            .requires("sorcery.celestial_altar", "sorcery.resonant_crystal")
+            .unlock(Unlock.seen(new ItemStack(SorceryItems.starlitCrystal, 1, 4)))
+            .pages(
+                Page.text(t("sorcery.celestial_crystal.1")),
+                Page.recipe(new ItemStack(SorceryItems.starlitCrystal, 1, 4)),
+                Page.recipe(new ItemStack(SorceryItems.gems[3], 1, 4)));
+        r("sorcery.generator4", SORCERY, 16, 2, new ItemStack(SorceryBlocks.starlightGenerator, 1, 3))
+            .requires("sorcery.generator3", "basics.ev")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightGenerator, 1, 3)))
+            .pages(
+                Page.text(t("sorcery.generator4.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightGenerator, 1, 3)));
+
+        r("sorcery.ev_rituals", SORCERY, 24, 2, new ItemStack(SorceryItems.gems[8], 1, 4))
+            .requires("sorcery.rituals", "sorcery.celestial_crystal")
+            .pages(Page.text(t("sorcery.ev_rituals.1")), Page.note(t("sorcery.ev_rituals.note")));
+
+        // ---- Sorcery: IV
+        r("sorcery.network", SORCERY, 26, 0, new ItemStack(SorceryBlocks.starlightNode, 1, 0)).round()
+            .requires("sorcery.celestial_altar", "basics.iv")
+            .unlock(
+                Unlock.seen(new ItemStack(SorceryBlocks.starlightNode, 1, 0)),
+                Unlock.seen(new ItemStack(SorceryBlocks.starlightNode, 1, 1)))
+            .pages(
+                Page.text(t("sorcery.network.1")),
+                Page.text(t("sorcery.network.2")),
+                Page.note(t("sorcery.network.note")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightNode, 1, 0)),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightNode, 1, 1)));
+        r("sorcery.generator5", SORCERY, 18, 2, new ItemStack(SorceryBlocks.starlightGenerator, 1, 4))
+            .requires("sorcery.generator4", "basics.iv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightGenerator, 1, 4)))
+            .pages(
+                Page.text(t("sorcery.generators.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightGenerator, 1, 4)));
+
+        // ---- Sorcery: LuV
+        r("sorcery.crystal_pool", SORCERY, 28, -1, new ItemStack(SorceryBlocks.luvMachine, 1, 0)).round()
+            .requires("sorcery.network", "basics.luv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.luvMachine, 1, 0)))
+            .pages(
+                Page.text(t("sorcery.crystal_pool.1")),
+                Page.note(t("sorcery.crystal_pool.note")),
+                Page.recipe(new ItemStack(SorceryBlocks.luvMachine, 1, 0)));
+        r("sorcery.observatory", SORCERY, 28, 1, new ItemStack(SorceryBlocks.luvMachine, 1, 1)).round()
+            .requires("sorcery.network", "sorcery.looking_glass", "basics.luv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.luvMachine, 1, 1)))
+            .pages(
+                Page.text(t("sorcery.observatory.1")),
+                Page.text(t("sorcery.observatory.2")),
+                Page.recipe(new ItemStack(SorceryBlocks.luvMachine, 1, 1)));
+        r("sorcery.generator6", SORCERY, 20, 4, new ItemStack(SorceryBlocks.starlightGenerator, 1, 5))
+            .requires("sorcery.generator5", "basics.luv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightGenerator, 1, 5)))
+            .pages(
+                Page.text(t("sorcery.generators.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightGenerator, 1, 5)));
+
+        // ---- Sorcery: ZPM
+        r("sorcery.player_attunement", SORCERY, 30, 0, new ItemStack(SorceryItems.astralSigil)).round()
+            .requires("sorcery.observatory", "basics.zpm")
+            .unlock(Unlock.seen(new ItemStack(SorceryItems.astralSigil)))
+            .pages(
+                Page.text(t("sorcery.player_attunement.1")),
+                Page.text(t("sorcery.player_attunement.2")),
+                Page.note(t("sorcery.player_attunement.note")),
+                Page.recipe(new ItemStack(SorceryItems.astralSigil)));
+        r("sorcery.generator7", SORCERY, 22, 4, new ItemStack(SorceryBlocks.starlightGenerator, 1, 6))
+            .requires("sorcery.generator6", "basics.zpm")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightGenerator, 1, 6)))
+            .pages(
+                Page.text(t("sorcery.generators.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightGenerator, 1, 6)));
+
+        // ---- Sorcery: UV
+        r("sorcery.gateway", SORCERY, 32, 0, new ItemStack(SorceryBlocks.astralGateway)).round()
+            .requires("sorcery.player_attunement", "basics.uv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.astralGateway)))
+            .pages(
+                Page.text(t("sorcery.gateway.1")),
+                Page.text(t("sorcery.gateway.2")),
+                Page.recipe(new ItemStack(SorceryBlocks.astralGateway)));
+        r("sorcery.generator8", SORCERY, 24, 4, new ItemStack(SorceryBlocks.starlightGenerator, 1, 7))
+            .requires("sorcery.generator7", "basics.uv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightGenerator, 1, 7)))
+            .pages(
+                Page.text(t("sorcery.generators.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightGenerator, 1, 7)));
+
+        // ---- Sorcery: UHV
+        r("sorcery.celestial_array", SORCERY, 34, -1, new ItemStack(SorceryBlocks.starlightNode, 1, 2)).round()
+            .requires("sorcery.network", "basics.uhv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightNode, 1, 2)))
+            .pages(
+                Page.text(t("sorcery.celestial_array.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightNode, 1, 2)));
+        r("sorcery.starfall", SORCERY, 34, 1, new ItemStack(SorceryItems.gems[6], 1, 9))
+            .requires("sorcery.ev_rituals", "basics.uhv")
+            .pages(Page.text(t("sorcery.starfall.1")), Page.note(t("sorcery.starfall.note")));
+        r("sorcery.generator9", SORCERY, 26, 4, new ItemStack(SorceryBlocks.starlightGenerator, 1, 8))
+            .requires("sorcery.generator8", "basics.uhv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightGenerator, 1, 8)))
+            .pages(
+                Page.text(t("sorcery.generators.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightGenerator, 1, 8)));
+
+        // ---- Sorcery: UEV
+        r("sorcery.world_gate", SORCERY, 36, 0, new ItemStack(SorceryBlocks.astralGateway, 1, 1)).round()
+            .requires("sorcery.gateway", "sorcery.celestial_array", "basics.uev")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.astralGateway, 1, 1)))
+            .pages(Page.text(t("sorcery.world_gate.1")), Page.recipe(new ItemStack(SorceryBlocks.astralGateway, 1, 1)));
+        r("sorcery.generator10", SORCERY, 28, 4, new ItemStack(SorceryBlocks.starlightGenerator, 1, 9))
+            .requires("sorcery.generator9", "basics.uev")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightGenerator, 1, 9)))
+            .pages(
+                Page.text(t("sorcery.generators.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightGenerator, 1, 9)));
+
+        // ---- Sorcery: UIV to UXV (the last tier)
+        r("sorcery.astral_nexus", SORCERY, 38, -1, new ItemStack(SorceryBlocks.attunementAltar, 1, 1)).round()
+            .requires("sorcery.world_gate", "sorcery.attunement", "basics.uiv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.attunementAltar, 1, 1)))
+            .pages(
+                Page.text(t("sorcery.astral_nexus.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.attunementAltar, 1, 1)));
+        r("sorcery.celestial_engine", SORCERY, 38, 1, new ItemStack(SorceryBlocks.endgame, 1, 0)).round()
+            .requires("sorcery.world_gate", "sorcery.crystal_pool", "basics.umv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.endgame, 1, 0)))
+            .pages(Page.text(t("sorcery.celestial_engine.1")), Page.recipe(new ItemStack(SorceryBlocks.endgame, 1, 0)));
+        r("sorcery.firmament_ward", SORCERY, 40, 0, new ItemStack(SorceryBlocks.endgame, 1, 1)).round()
+            .requires("sorcery.astral_nexus", "sorcery.celestial_engine", "basics.umv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.endgame, 1, 1)))
+            .pages(Page.text(t("sorcery.firmament_ward.1")), Page.recipe(new ItemStack(SorceryBlocks.endgame, 1, 1)));
+        r("sorcery.throne_of_stars", SORCERY, 42, 0, new ItemStack(SorceryBlocks.endgame, 1, 2)).round()
+            .requires("sorcery.firmament_ward", "basics.uxv")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.endgame, 1, 2)))
+            .pages(
+                Page.text(t("sorcery.throne_of_stars.1")),
+                Page.note(t("sorcery.throne_of_stars.note")),
+                Page.recipe(new ItemStack(SorceryBlocks.endgame, 1, 2)));
+        String[] mk = { "generator11", "generator12", "generator13" };
+        for (int i = 0; i < mk.length; i++)
+            r("sorcery." + mk[i], SORCERY, 30 + 2 * i, 4, new ItemStack(SorceryBlocks.starlightGenerator, 1, 10 + i))
+                .requires(
+                    i == 0 ? "sorcery.generator10" : "sorcery." + mk[i - 1],
+                    new String[] { "basics.uiv", "basics.umv", "basics.uxv" }[i])
+                .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightGenerator, 1, 10 + i)))
+                .pages(
+                    Page.text(t("sorcery.generators.1")),
+                    Page.recipe(new ItemStack(SorceryBlocks.starlightGenerator, 1, 10 + i)));
 
         // The old Astral Tome chapters.
         Codex.migration("sorcery.knowledge", (player, data) -> {

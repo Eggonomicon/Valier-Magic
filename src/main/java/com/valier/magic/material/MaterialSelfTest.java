@@ -67,6 +67,7 @@ public final class MaterialSelfTest extends SelfTestStep {
         }
         check(!others, "nothing else uses Valier Magic's Werkstoff ids 31740..31765");
         log("highest Werkstoff id in the pack: " + maxId());
+        ageAlloys();
 
         for (MagicMaterial m : MagicMaterial.values()) {
             if (!MagicMaterials.ready(m)) continue;
@@ -196,6 +197,42 @@ public final class MaterialSelfTest extends SelfTestStep {
             if (o && i) return true;
         }
         return false;
+    }
+
+    /** The per-age alloys: tool quality and durability rise each age; each has molten metal and its own recipe. */
+    private void ageAlloys() {
+        int lastQuality = 0, lastDur = 0, rising = 0, alloys = 0, molten = 0;
+        for (MagicMaterial m : MagicMaterial.values()) {
+            if (!m.ageAlloy() || !MagicMaterials.ready(m)) continue;
+            alloys++;
+            bartworks.system.material.Werkstoff w = (bartworks.system.material.Werkstoff) MagicMaterials.werkstoff(m);
+            int q = w.getStats()
+                .getQualityOverride(), d = m.toolDurability();
+            if (q >= lastQuality && d > lastDur) rising++;
+            else log("  " + m.displayName + ": quality " + q + " after " + lastQuality);
+            lastQuality = q;
+            lastDur = d;
+            if (MagicMaterials.molten(m, 144) != null) molten++;
+            else log("  " + m.displayName + " has no molten fluid");
+            for (String prefix : new String[] { "plate", "stick", "ring", "ingot" })
+                if (net.minecraftforge.oredict.OreDictionary.getOres(prefix + m.oreName())
+                    .isEmpty()) log("  no " + prefix + m.oreName());
+        }
+        check(
+            alloys == 11,
+            "all 11 age alloys (EV Sunsteel ... UXV Confluent Magmatter) are registered (" + alloys + ")");
+        check(rising == alloys, "their tool quality and durability rise age by age");
+        check(molten == alloys, "each has a molten fluid");
+        boolean parts = true;
+        for (MagicMaterial m : MagicMaterial.values())
+            if (m.ageAlloy()) for (String prefix : new String[] { "plate", "stick", "ring", "ingot" })
+                parts &= !net.minecraftforge.oredict.OreDictionary.getOres(prefix + m.oreName())
+                    .isEmpty();
+        check(parts, "each has plate, stick, ring and ingot ore names (plateSunsteel ... ingotConfluentMagmatter)");
+        log("age alloy recipes added (mixer EV-UEV, Plasma Forge UIV-UXV): " + MagicMaterials.alloyRecipes);
+        check(
+            MagicMaterials.alloyRecipes >= 7,
+            "the alloys have their mixer and Plasma Forge recipes (" + MagicMaterials.alloyRecipes + ")");
     }
 
     static int maxId() {

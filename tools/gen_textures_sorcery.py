@@ -362,6 +362,212 @@ def attunement_altar():
     save(bottom, 'blocks', 'attunement_altar_bottom.png')
 
 
+def celestial_altar():
+    """The third altar: a white-gold rim (Sunsteel-to-be) round a deep night field with a bright star-cross and a
+    ring of sixteen stars; Starmetal-blue bands and gold studs on the sides."""
+    gold = (226, 196, 120)
+    top = veined(MARBLE, shade(MARBLE, 0.82)[:3], 91)
+    d = ImageDraw.Draw(top)
+    d.rectangle([1, 1, 14, 14], fill=(10, 12, 40, 255))
+    px = top.load()
+    import math as _m
+    for k in range(16):
+        a = 2 * _m.pi * k / 16
+        px[int(round(7.5 + 5.2 * _m.cos(a))), int(round(7.5 + 5.2 * _m.sin(a)))] = (200, 214, 255, 255)
+    for (x, y) in ((7, 5), (7, 6), (7, 8), (7, 9), (5, 7), (6, 7), (8, 7), (9, 7), (7, 7), (8, 8)):
+        px[x, y] = (255, 250, 230, 255)
+    bevel(top, gold, shade(gold, 0.55)[:3])
+    save(top, 'blocks', 'celestial_altar_top.png')
+    side = veined(MARBLE, shade(MARBLE, 0.82)[:3], 92)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 2], fill=gold + (255,))
+    ds.rectangle([0, 13, 15, 15], fill=(64, 72, 190, 255))
+    ds.rectangle([3, 5, 12, 10], fill=(14, 18, 60, 255))
+    for (x, y) in ((5, 7), (8, 6), (10, 8)):
+        side.load()[x, y] = (230, 236, 255, 255)
+    for x in (1, 14):
+        side.load()[x, 7] = gold + (255,)
+    save(side, 'blocks', 'celestial_altar_side.png')
+    bottom = veined(MARBLE, shade(MARBLE, 0.82)[:3], 93)
+    bevel(bottom, (64, 72, 190), (30, 34, 90))
+    save(bottom, 'blocks', 'celestial_altar_bottom.png')
+
+
+def starlight_nodes():
+    """The Collector: a great pale crystal in a Starmetal frame; the Relay: a smaller blue prism in tungstensteel."""
+    for name, crystal, frame, seed in (('starlight_collector', (200, 220, 255), (64, 72, 190), 101),
+                                       ('starlight_relay', (120, 150, 255), (70, 70, 84), 102),
+                                       ('celestial_array', (255, 244, 210), (40, 40, 52), 103)):
+        for face in ('top', 'side'):
+            img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+            d = ImageDraw.Draw(img)
+            d.rectangle([0, 0, 15, 15], outline=frame + (255,))
+            d.rectangle([1, 1, 14, 14], outline=shade(frame, 0.7)[:3] + (255,))
+            if face == 'top':
+                d.polygon([(8, 3), (12, 8), (8, 13), (4, 8)], fill=crystal + (200,), outline=shade(crystal, 0.7)[:3] + (255,))
+            else:
+                d.polygon([(8, 2), (11, 5), (11, 12), (8, 14), (5, 12), (5, 5)], fill=crystal + (190,),
+                          outline=shade(crystal, 0.7)[:3] + (255,))
+                d.line([(8, 3), (8, 13)], fill=mix(crystal + (255,), (255, 255, 255, 255), 0.5))
+            px = img.load()
+            rnd = random.Random(seed + (0 if face == 'top' else 7))
+            for _ in range(3):
+                x, y = rnd.randrange(6, 10), rnd.randrange(5, 11)
+                px[x, y] = (255, 255, 255, 255)
+            save(img, 'blocks', name + '_' + face + '.png')
+
+
+def luv_machines():
+    """The Crystal Growth Pool: a HSS-G rimmed basin of glowing liquid starlight with a crystal in it; the
+    Observatory: a dark dome-like top with a lens slit and star marks, Starmetal and HSS-G bands on the sides."""
+    hssg = (150, 140, 110)
+    top = veined(MARBLE, shade(MARBLE, 0.82)[:3], 111)
+    d = ImageDraw.Draw(top)
+    d.rectangle([1, 1, 14, 14], fill=hssg + (255,))
+    d.rectangle([3, 3, 12, 12], fill=(60, 100, 220, 255))
+    px = top.load()
+    rnd = random.Random(112)
+    for _ in range(14):
+        x, y = rnd.randrange(3, 13), rnd.randrange(3, 13)
+        px[x, y] = mix(px[x, y], (190, 215, 255, 255), 0.6)
+    d.polygon([(7, 5), (9, 7), (8, 10), (6, 8)], fill=(225, 238, 250, 255), outline=(130, 160, 200, 255))
+    save(top, 'blocks', 'crystal_pool_top.png')
+    side = veined(MARBLE, shade(MARBLE, 0.82)[:3], 113)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 3], fill=hssg + (255,))
+    ds.rectangle([0, 4, 15, 5], fill=(60, 100, 220, 255))
+    ds.rectangle([0, 14, 15, 15], fill=shade(hssg, 0.7)[:3] + (255,))
+    save(side, 'blocks', 'crystal_pool_side.png')
+    bottom = veined(MARBLE, shade(MARBLE, 0.82)[:3], 114)
+    bevel(bottom, hssg, shade(hssg, 0.6)[:3])
+    save(bottom, 'blocks', 'crystal_pool_bottom.png')
+    top = Image.new('RGBA', (16, 16), (24, 26, 44, 255))
+    d = ImageDraw.Draw(top)
+    d.ellipse([1, 1, 14, 14], fill=(40, 44, 70, 255), outline=hssg + (255,))
+    d.rectangle([7, 2, 8, 13], fill=(12, 14, 36, 255))
+    d.ellipse([6, 6, 9, 9], fill=(190, 225, 255, 255), outline=(110, 124, 230, 255))
+    px = top.load()
+    for (x, y) in ((4, 4), (11, 4), (4, 11), (11, 11)):
+        px[x, y] = (220, 232, 255, 255)
+    save(top, 'blocks', 'observatory_top.png')
+    side = veined(MARBLE, shade(MARBLE, 0.82)[:3], 115)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 2], fill=(64, 72, 190, 255))
+    ds.rectangle([0, 13, 15, 15], fill=hssg + (255,))
+    ds.rectangle([5, 4, 10, 10], fill=(14, 18, 60, 255))
+    ds.ellipse([6, 5, 9, 8], outline=(110, 124, 230, 255))
+    save(side, 'blocks', 'observatory_side.png')
+    bottom = veined(MARBLE, shade(MARBLE, 0.82)[:3], 116)
+    bevel(bottom, hssg, shade(hssg, 0.6)[:3])
+    save(bottom, 'blocks', 'observatory_bottom.png')
+
+
+def astral_gateway():
+    """An Osmium-framed plate of deep night with a ring of light (the gate) on top; Osmium sides with a starry band."""
+    osm = (110, 120, 160)
+    top = Image.new('RGBA', (16, 16), (14, 16, 40, 255))
+    d = ImageDraw.Draw(top)
+    d.rectangle([0, 0, 15, 15], outline=osm + (255,))
+    d.ellipse([2, 2, 13, 13], outline=(140, 180, 255, 255))
+    d.ellipse([4, 4, 11, 11], outline=(90, 120, 230, 255))
+    top.load()[7, 7] = (255, 255, 255, 255)
+    top.load()[8, 8] = (200, 220, 255, 255)
+    save(top, 'blocks', 'astral_gateway_top.png')
+    side = Image.new('RGBA', (16, 16), osm + (255,))
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 6, 15, 9], fill=(20, 24, 60, 255))
+    for x in (2, 6, 11, 14):
+        side.load()[x, 7 + (x % 2)] = (220, 232, 255, 255)
+    ds.rectangle([0, 0, 15, 0], fill=shade(osm, 1.2)[:3] + (255,))
+    ds.rectangle([0, 15, 15, 15], fill=shade(osm, 0.6)[:3] + (255,))
+    save(side, 'blocks', 'astral_gateway_side.png')
+    # The Gate of Worlds: the same plate, its ring split into two (two worlds), in gold.
+    top = Image.new('RGBA', (16, 16), (14, 12, 30, 255))
+    d = ImageDraw.Draw(top)
+    d.rectangle([0, 0, 15, 15], outline=(226, 196, 120, 255))
+    d.ellipse([1, 4, 9, 12], outline=(255, 220, 150, 255))
+    d.ellipse([6, 4, 14, 12], outline=(160, 190, 255, 255))
+    top.load()[7, 8] = (255, 255, 255, 255)
+    save(top, 'blocks', 'world_gate_top.png')
+    side = Image.new('RGBA', (16, 16), (60, 54, 70, 255))
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 6, 15, 9], fill=(30, 22, 50, 255))
+    for x in (1, 5, 10, 13):
+        side.load()[x, 7 + (x % 2)] = (255, 230, 170, 255)
+    ds.rectangle([0, 0, 15, 0], fill=(226, 196, 120, 255))
+    ds.rectangle([0, 15, 15, 15], fill=(226, 196, 120, 255))
+    save(side, 'blocks', 'world_gate_side.png')
+
+
+def endgame():
+    """The last ages: the Astral Nexus (sixteen-star ring in gold on black), the Celestial Engine (a furnace of blue
+    flame), the Firmament Ward (a night sky with a horizon), the Throne of Stars (a white-gold crown of stars)."""
+    import math as _m
+    gold = (236, 206, 130)
+    def ring(img, col, r, n, ox=7.5, oy=7.5):
+        px = img.load()
+        for k in range(n):
+            a = 2 * _m.pi * k / n
+            px[int(round(ox + r * _m.cos(a))), int(round(oy + r * _m.sin(a)))] = col
+    # Astral Nexus
+    top = Image.new('RGBA', (16, 16), (8, 8, 18, 255))
+    d = ImageDraw.Draw(top)
+    d.rectangle([0, 0, 15, 15], outline=gold + (255,))
+    ring(top, (255, 240, 200, 255), 5.6, 16)
+    ring(top, (160, 190, 255, 255), 3.0, 8)
+    top.load()[7, 7] = (255, 255, 255, 255)
+    save(top, 'blocks', 'astral_nexus_top.png')
+    side = Image.new('RGBA', (16, 16), (30, 26, 40, 255))
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 1], fill=gold + (255,))
+    ds.rectangle([0, 14, 15, 15], fill=gold + (255,))
+    for x in range(1, 16, 3):
+        side.load()[x, 7] = (220, 230, 255, 255)
+    save(side, 'blocks', 'astral_nexus_side.png')
+    # Celestial Engine
+    top = Image.new('RGBA', (16, 16), (40, 40, 52, 255))
+    d = ImageDraw.Draw(top)
+    d.ellipse([3, 3, 12, 12], fill=(40, 90, 230, 255), outline=(150, 190, 255, 255))
+    d.ellipse([6, 6, 9, 9], fill=(220, 240, 255, 255))
+    save(top, 'blocks', 'celestial_engine_top.png')
+    side = Image.new('RGBA', (16, 16), (52, 52, 66, 255))
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([3, 6, 12, 13], fill=(20, 30, 70, 255))
+    for (x, y, c) in ((5, 11, (80, 140, 255)), (8, 10, (140, 190, 255)), (10, 12, (60, 110, 240)), (7, 8, (200, 230, 255))):
+        side.load()[x, y] = c + (255,)
+    ds.rectangle([0, 0, 15, 1], fill=gold + (255,))
+    save(side, 'blocks', 'celestial_engine_side.png')
+    # Firmament Ward
+    top = Image.new('RGBA', (16, 16), (10, 12, 40, 255))
+    rnd = random.Random(131)
+    for _ in range(20):
+        top.load()[rnd.randrange(16), rnd.randrange(16)] = (210, 225, 255, 255)
+    ImageDraw.Draw(top).rectangle([0, 0, 15, 15], outline=(64, 72, 190, 255))
+    save(top, 'blocks', 'firmament_ward_top.png')
+    side = Image.new('RGBA', (16, 16), (10, 12, 40, 255))
+    for _ in range(10):
+        side.load()[rnd.randrange(16), rnd.randrange(9)] = (210, 225, 255, 255)
+    ImageDraw.Draw(side).rectangle([0, 10, 15, 15], fill=(40, 34, 30, 255))
+    ImageDraw.Draw(side).line([(0, 10), (15, 10)], fill=(120, 140, 220, 255))
+    save(side, 'blocks', 'firmament_ward_side.png')
+    # Throne of Stars
+    top = Image.new('RGBA', (16, 16), (250, 244, 225, 255))
+    d = ImageDraw.Draw(top)
+    d.rectangle([0, 0, 15, 15], outline=gold + (255,))
+    d.ellipse([2, 2, 13, 13], outline=gold + (255,))
+    ring(top, (90, 120, 230, 255), 4.5, 5)
+    top.load()[7, 7] = (255, 255, 255, 255)
+    save(top, 'blocks', 'throne_of_stars_top.png')
+    side = Image.new('RGBA', (16, 16), (240, 232, 210, 255))
+    ds = ImageDraw.Draw(side)
+    for x in (1, 5, 9, 13):
+        ds.polygon([(x, 6), (x + 1, 2), (x + 2, 6)], fill=gold + (255,))
+    ds.rectangle([0, 6, 15, 8], fill=gold + (255,))
+    for x in (2, 6, 10, 14):
+        side.load()[x, 7] = (90, 120, 230, 255)
+    save(side, 'blocks', 'throne_of_stars_side.png')
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -439,6 +645,21 @@ def starmetal_lens(img, d):
     d.point([(4, 8), (11, 8), (8, 4), (8, 11)], fill=(200, 210, 255, 255))
     d.line([(5, 6), (7, 4)], fill=(255, 255, 255, 230))
     d.point([(9, 9)], fill=(255, 255, 255, 255))
+
+
+def astral_sigil(img, d):
+    # A round Iridium seal with a five-pointed star (the five great constellations), a gem at its heart.
+    import math as _m
+    d.ellipse([1, 1, 14, 14], fill=(180, 186, 200, 255), outline=(110, 114, 130, 255))
+    d.ellipse([3, 3, 12, 12], fill=(30, 36, 84, 255))
+    pts = []
+    for k in range(10):
+        r = 4.2 if k % 2 == 0 else 1.8
+        a = -_m.pi / 2 + k * _m.pi / 5
+        pts.append((7.5 + r * _m.cos(a), 7.5 + r * _m.sin(a)))
+    d.polygon(pts, fill=(226, 196, 120, 255))
+    img.load()[7, 7] = (255, 255, 255, 255)
+    img.load()[8, 8] = (200, 220, 255, 255)
 
 
 def looking_glass(img, d):
@@ -647,13 +868,18 @@ def main():
     liquid_starlight()
     lightwell()
     starlight_altar()
-    for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'), (starmetal_lens, 'starmetal_lens'), (looking_glass, 'looking_glass'),
+    for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'), (starmetal_lens, 'starmetal_lens'), (looking_glass, 'looking_glass'), (astral_sigil, 'astral_sigil'),
                      (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome'), (starlit_crystal, 'starlit_crystal'), (starlight_bucket, 'starlight_bucket')):
         item(fn, name)
     constellation_papers()
     constellation_gems()
     attunement_altar()
     ritual_pedestal()
+    celestial_altar()
+    starlight_nodes()
+    luv_machines()
+    astral_gateway()
+    endgame()
     star()
     line()
     table_gui()

@@ -32,6 +32,11 @@ public final class SorceryBlocks {
     public static com.valier.magic.sorcery.machine.BlockLightwell lightwell;
     public static com.valier.magic.sorcery.machine.BlockAttunementAltar attunementAltar;
     public static com.valier.magic.sorcery.machine.BlockRitualPedestal ritualPedestal;
+    public static com.valier.magic.sorcery.altar.BlockCelestialAltar celestialAltar;
+    public static com.valier.magic.sorcery.machine.BlockStarlightNode starlightNode;
+    public static com.valier.magic.sorcery.machine.BlockLuvMachine luvMachine;
+    public static com.valier.magic.sorcery.machine.BlockAstralGateway astralGateway;
+    public static com.valier.magic.sorcery.machine.BlockEndgameMachine endgame;
 
     static void register() {
         rockCrystalOre = reg(new BlockRockCrystalOre(), "rock_crystal_ore");
@@ -65,7 +70,11 @@ public final class SorceryBlocks {
         starlightAltar = reg(new com.valier.magic.sorcery.altar.BlockStarlightAltar(), "starlight_altar");
         GameRegistry
             .registerTileEntity(com.valier.magic.sorcery.altar.TileStarlightAltar.class, "valiermagic.starlight_altar");
-        attunementAltar = reg(new com.valier.magic.sorcery.machine.BlockAttunementAltar(), "attunement_altar");
+        attunementAltar = new com.valier.magic.sorcery.machine.BlockAttunementAltar();
+        GameRegistry.registerBlock(
+            attunementAltar,
+            com.valier.magic.sorcery.machine.BlockAttunementAltar.AltarItem.class,
+            "attunement_altar");
         GameRegistry.registerTileEntity(
             com.valier.magic.sorcery.machine.TileAttunementAltar.class,
             "valiermagic.attunement_altar");
@@ -73,6 +82,48 @@ public final class SorceryBlocks {
         GameRegistry.registerTileEntity(
             com.valier.magic.sorcery.machine.TileRitualPedestal.class,
             "valiermagic.ritual_pedestal");
+        celestialAltar = reg(new com.valier.magic.sorcery.altar.BlockCelestialAltar(), "celestial_altar");
+        GameRegistry
+            .registerTileEntity(com.valier.magic.sorcery.altar.TileCelestialAltar.class, "valiermagic.celestial_altar");
+        starlightNode = new com.valier.magic.sorcery.machine.BlockStarlightNode();
+        GameRegistry.registerBlock(
+            starlightNode,
+            com.valier.magic.sorcery.machine.BlockStarlightNode.NodeItem.class,
+            "starlight_node");
+        GameRegistry.registerTileEntity(
+            com.valier.magic.sorcery.machine.TileStarlightCollector.class,
+            "valiermagic.starlight_collector");
+        GameRegistry.registerTileEntity(
+            com.valier.magic.sorcery.machine.TileStarlightRelay.class,
+            "valiermagic.starlight_relay");
+        luvMachine = new com.valier.magic.sorcery.machine.BlockLuvMachine();
+        GameRegistry.registerBlock(
+            luvMachine,
+            com.valier.magic.sorcery.machine.BlockLuvMachine.MachineItem.class,
+            "luv_machine");
+        GameRegistry
+            .registerTileEntity(com.valier.magic.sorcery.machine.TileCrystalPool.class, "valiermagic.crystal_pool");
+        GameRegistry
+            .registerTileEntity(com.valier.magic.sorcery.machine.TileObservatory.class, "valiermagic.observatory");
+        astralGateway = new com.valier.magic.sorcery.machine.BlockAstralGateway();
+        GameRegistry.registerBlock(
+            astralGateway,
+            com.valier.magic.sorcery.machine.BlockAstralGateway.GateItem.class,
+            "astral_gateway");
+        GameRegistry.registerTileEntity(com.valier.magic.sorcery.machine.TileWorldGate.class, "valiermagic.world_gate");
+        GameRegistry
+            .registerTileEntity(com.valier.magic.sorcery.machine.TileAstralNexus.class, "valiermagic.astral_nexus");
+        endgame = new com.valier.magic.sorcery.machine.BlockEndgameMachine();
+        GameRegistry.registerBlock(
+            endgame,
+            com.valier.magic.sorcery.machine.BlockEndgameMachine.EndgameItem.class,
+            "endgame_machine");
+        GameRegistry.registerTileEntity(
+            com.valier.magic.sorcery.machine.TileCelestialEngine.class,
+            "valiermagic.celestial_engine");
+        GameRegistry.registerTileEntity(com.valier.magic.sorcery.machine.TileSkyField.class, "valiermagic.sky_field");
+        GameRegistry
+            .registerTileEntity(com.valier.magic.sorcery.machine.TileAstralGateway.class, "valiermagic.astral_gateway");
     }
 
     private static <B extends Block> B reg(B block, String name) {

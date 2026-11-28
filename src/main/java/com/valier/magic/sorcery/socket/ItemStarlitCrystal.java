@@ -21,7 +21,7 @@ import com.valier.magic.sorcery.item.ItemRockCrystal;
 public class ItemStarlitCrystal extends Item implements ISocketable {
 
     /** Tiers with a recipe so far (shown in the creative tab and NEI): LV, MV, HV. */
-    public static final int FIRST_TIER = 1, LAST_TIER = 3;
+    public static final int FIRST_TIER = 1, LAST_TIER = 4;
 
     public ItemStarlitCrystal() {
         setHasSubtypes(true);
@@ -65,8 +65,10 @@ public class ItemStarlitCrystal extends Item implements ISocketable {
         ItemRockCrystal.Props p = ItemRockCrystal.get(stack);
         if (p == null) return;
         lines.add(
-            net.minecraft.util.StatCollector
-                .translateToLocalFormatted("valiersorcery.crystal.size", p.size, ItemRockCrystal.MAX_SIZE));
+            net.minecraft.util.StatCollector.translateToLocalFormatted(
+                "valiersorcery.crystal.size",
+                p.size,
+                p.size > ItemRockCrystal.MAX_SIZE ? ItemRockCrystal.CULTIVATED_MAX : ItemRockCrystal.MAX_SIZE));
         lines.add(net.minecraft.util.StatCollector.translateToLocalFormatted("valiersorcery.crystal.purity", p.purity));
         lines.add(net.minecraft.util.StatCollector.translateToLocalFormatted("valiersorcery.crystal.cut", p.cut));
     }

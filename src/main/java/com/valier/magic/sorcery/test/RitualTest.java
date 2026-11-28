@@ -134,6 +134,55 @@ final class RitualTest {
                 dug >= 12 && w.isAirBlock(x - 3, y - 1, z - 3),
                 "the Quarry (evorsio) breaks the stone below into the chest (" + dug + " cobblestone)");
 
+            // EV rituals: only from a tier-4 gem.
+            w.setBlock(x - 4, y, z + 4, Blocks.flowing_water, 3, 2);
+            setTier(p, "octans", owner, 3);
+            run(p);
+            check(
+                w.getBlockMetadata(x - 4, y, z + 4) != 0 || w.getBlock(x - 4, y, z + 4) != Blocks.water,
+                "an HV Octans gem has no ritual");
+            setTier(p, "octans", owner, 4);
+            for (int i = 0; i < 80
+                && !(w.getBlock(x - 4, y, z + 4) == Blocks.water && w.getBlockMetadata(x - 4, y, z + 4) == 0); i++)
+                run(p);
+            check(
+                w.getBlock(x - 4, y, z + 4) == Blocks.water && w.getBlockMetadata(x - 4, y, z + 4) == 0,
+                "an EV Octans gem: Tides stills the flowing water");
+            w.setBlock(x + 4, y - 1, z - 4, Blocks.water, 0, 2);
+            setTier(p, "gelu", owner, 4);
+            for (int i = 0; i < 80 && w.getBlock(x + 4, y - 1, z - 4) != Blocks.ice; i++) run(p);
+            check(w.getBlock(x + 4, y - 1, z - 4) == Blocks.ice, "Frost (Gelu, EV) freezes open water");
+            net.minecraft.entity.passive.EntityCow c1 = new net.minecraft.entity.passive.EntityCow(w),
+                c2 = new net.minecraft.entity.passive.EntityCow(w);
+            c1.setPosition(x + 2.5, y, z - 2.5);
+            c2.setPosition(x + 3.5, y, z - 2.5);
+            w.spawnEntityInWorld(c1);
+            w.spawnEntityInWorld(c2);
+            spawned.add(c1);
+            spawned.add(c2);
+            setTier(p, "bootes", owner, 4);
+            run(p);
+            check(c1.isInLove() && c2.isInLove(), "the Herd (Bootes, EV) brings the cows together");
+
+            // Starfall (UHV): ore falls into the chest.
+            int oresBefore = 0;
+            for (int i = 0; i < chest.getSizeInventory(); i++)
+                if (chest.getStackInSlot(i) != null && isOre(chest.getStackInSlot(i)))
+                    oresBefore += chest.getStackInSlot(i).stackSize;
+            setTier(p, "mineralis", owner, 4);
+            run(p);
+            check(p.lastDone == 0, "an EV Mineralis gem calls no starfall");
+            setTier(p, "mineralis", owner, 9);
+            run(p);
+            int ores = 0;
+            for (int i = 0; i < chest.getSizeInventory(); i++)
+                if (chest.getStackInSlot(i) != null && isOre(chest.getStackInSlot(i)))
+                    ores += chest.getStackInSlot(i).stackSize;
+            check(
+                ores - oresBefore == 3,
+                "a UHV Mineralis gem: Starfall drops 3 ores of the late ages into the chest (" + (ores - oresBefore)
+                    + ")");
+
             // Rest without starlight.
             w.setWorldTime(base + 6000);
             p.starlight.setStarlight(0);
@@ -185,6 +234,19 @@ final class RitualTest {
 
     static net.minecraft.item.Item Item(net.minecraft.block.Block b) {
         return net.minecraft.item.Item.getItemFromBlock(b);
+    }
+
+    static boolean isOre(ItemStack s) {
+        for (int id : net.minecraftforge.oredict.OreDictionary.getOreIDs(s))
+            if (net.minecraftforge.oredict.OreDictionary.getOreName(id)
+                .startsWith("ore")) return true;
+        return false;
+    }
+
+    static void setTier(TileRitualPedestal p, String constellation, net.minecraft.entity.player.EntityPlayer owner,
+        int tier) {
+        p.setGem(new ItemStack(SorceryItems.gems[Constellations.byName(constellation).index], 1, tier), owner);
+        p.starlight.setStarlight(p.starlight.getMaxStarlight());
     }
 
     static void set(TileRitualPedestal p, String constellation, net.minecraft.entity.player.EntityPlayer owner) {

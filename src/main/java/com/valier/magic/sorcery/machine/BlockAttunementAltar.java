@@ -26,7 +26,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class BlockAttunementAltar extends BlockContainer {
 
     @SideOnly(Side.CLIENT)
-    private IIcon top, side, bottom;
+    private IIcon top, side, bottom, nexusTop, nexusSide;
 
     public BlockAttunementAltar() {
         super(Material.rock);
@@ -41,7 +41,40 @@ public class BlockAttunementAltar extends BlockContainer {
 
     @Override
     public TileEntity createNewTileEntity(World world, int meta) {
-        return new TileAttunementAltar();
+        return meta == 1 ? new TileAstralNexus() : new TileAttunementAltar();
+    }
+
+    @Override
+    public int damageDropped(int meta) {
+        return meta;
+    }
+
+    @Override
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public void getSubBlocks(net.minecraft.item.Item item, net.minecraft.creativetab.CreativeTabs tab,
+        java.util.List list) {
+        list.add(new ItemStack(item, 1, 0));
+        list.add(new ItemStack(item, 1, 1));
+    }
+
+    /** The item: meta 0 the Attunement Altar (HV), 1 the Astral Nexus (UIV). */
+    public static class AltarItem extends net.minecraft.item.ItemBlock {
+
+        public AltarItem(Block b) {
+            super(b);
+            setHasSubtypes(true);
+            setMaxDamage(0);
+        }
+
+        @Override
+        public int getMetadata(int damage) {
+            return damage;
+        }
+
+        @Override
+        public String getUnlocalizedName(ItemStack stack) {
+            return "tile.valiersorcery." + (stack.getItemDamage() == 1 ? "astral_nexus" : "attunement_altar");
+        }
     }
 
     @Override
@@ -110,11 +143,14 @@ public class BlockAttunementAltar extends BlockContainer {
         top = reg.registerIcon("valiermagic:sorcery/attunement_altar_top");
         side = reg.registerIcon("valiermagic:sorcery/attunement_altar_side");
         bottom = reg.registerIcon("valiermagic:sorcery/attunement_altar_bottom");
+        nexusTop = reg.registerIcon("valiermagic:sorcery/astral_nexus_top");
+        nexusSide = reg.registerIcon("valiermagic:sorcery/astral_nexus_side");
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int face, int meta) {
+        if (meta == 1) return face == 1 ? nexusTop : face == 0 ? bottom : nexusSide;
         return face == 1 ? top : face == 0 ? bottom : side;
     }
 }

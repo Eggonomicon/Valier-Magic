@@ -41,6 +41,8 @@ public final class SorceryWaila {
             s.setDouble("Starlight", t.starlight);
             s.setDouble("Max", t.maxStarlight());
             s.setInteger("Gather", t.lastGather);
+            if (t instanceof com.valier.magic.sorcery.altar.TileCelestialAltar)
+                s.setBoolean("Pillars", ((com.valier.magic.sorcery.altar.TileCelestialAltar) t).pillarsSeen());
             AltarRecipe r = t.currentRecipe();
             if (r != null) {
                 s.setString("Recipe", r.id);
@@ -102,6 +104,42 @@ public final class SorceryWaila {
             s.setDouble("Ember", t.ember.getEmber());
             s.setDouble("EmberMax", t.ember.getEmberCapacity());
             s.setString("Owner", t.ownerName);
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileStarlightNode) {
+            com.valier.magic.sorcery.machine.TileStarlightNode t = (com.valier.magic.sorcery.machine.TileStarlightNode) te;
+            s.setDouble("Starlight", t.store.getStarlight());
+            s.setDouble("Max", t.store.getMaxStarlight());
+            s.setInteger("Targets", t.targetCount);
+            s.setDouble("Sent", t.lastSent);
+            if (t instanceof com.valier.magic.sorcery.machine.TileStarlightCollector)
+                s.setDouble("Gather", ((com.valier.magic.sorcery.machine.TileStarlightCollector) t).lastGather);
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileCrystalPool) {
+            com.valier.magic.sorcery.machine.TileCrystalPool t = (com.valier.magic.sorcery.machine.TileCrystalPool) te;
+            s.setInteger("Fluid", t.tank.getFluidAmount());
+            s.setInteger("Progress", t.progress);
+            ItemStack c = t.crystal();
+            com.valier.magic.sorcery.item.ItemRockCrystal.Props p = com.valier.magic.sorcery.item.ItemRockCrystal
+                .get(c);
+            if (c != null) s.setString("Crystal", c.getDisplayName());
+            if (p != null) {
+                s.setInteger("Size", p.size);
+                s.setInteger("Purity", p.purity);
+                s.setInteger("Cut", p.cut);
+            }
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileObservatory) {
+            com.valier.magic.sorcery.machine.TileObservatory t = (com.valier.magic.sorcery.machine.TileObservatory) te;
+            s.setDouble("Starlight", t.starlight.getStarlight());
+            s.setDouble("Max", t.starlight.getMaxStarlight());
+            ItemStack paper = t.getStackInSlot(0), out = t.getStackInSlot(1);
+            s.setInteger("Paper", paper == null ? 0 : paper.stackSize);
+            s.setInteger("Charts", out == null ? 0 : out.stackSize);
+            s.setInteger("Progress", t.progress);
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileAstralGateway) {
+            com.valier.magic.sorcery.machine.TileAstralGateway t = (com.valier.magic.sorcery.machine.TileAstralGateway) te;
+            s.setDouble("Starlight", t.starlight.getStarlight());
+            s.setDouble("Max", t.starlight.getMaxStarlight());
+            if (t.constellation >= 0)
+                s.setString("Tuned", com.valier.magic.sorcery.sky.Constellations.ALL.get(t.constellation).name);
+            s.setString("Owner", t.ownerName);
         } else if (te instanceof TileEmberLens) {
             TileEmberLens t = (TileEmberLens) te;
             s.setDouble("Ember", t.getEmber());
@@ -116,12 +154,16 @@ public final class SorceryWaila {
      * WAILA hasn't heard yet, or for blocks without a tile entity), added to {@code out}.
      */
     public static void lines(Block block, int meta, NBTTagCompound tag, List<String> out, boolean sneaking) {
-        if (block == SorceryBlocks.luminousTable || block == SorceryBlocks.starlightAltar) table(tag, out, sneaking);
+        if (block == SorceryBlocks.luminousTable || block == SorceryBlocks.starlightAltar
+            || block == SorceryBlocks.celestialAltar) table(tag, out, sneaking);
         else if (block == SorceryBlocks.starlightGenerator) generator(tag, out, sneaking);
         else if (block == SorceryBlocks.lightwell) lightwell(tag, out, sneaking);
         else if (block == SorceryBlocks.lens) lens(meta, tag, out, sneaking);
         else if (block == SorceryBlocks.attunementAltar) attunement(tag, out, sneaking);
         else if (block == SorceryBlocks.ritualPedestal) ritual(tag, out, sneaking);
+        else if (block == SorceryBlocks.starlightNode) node(tag, out, sneaking);
+        else if (block == SorceryBlocks.luvMachine) luv(meta, tag, out, sneaking);
+        else if (block == SorceryBlocks.astralGateway) gateway(tag, out, sneaking);
         else if (block == SorceryBlocks.rockCrystalOre || block == SorceryBlocks.aquamarineOre) {
             if (sneaking) out.add(GREY + tr("valiersorcery.waila.ore_hint"));
         }
@@ -130,6 +172,7 @@ public final class SorceryWaila {
     static void table(NBTTagCompound t, List<String> out, boolean sneaking) {
         if (t == null) return;
         out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+        if (t.hasKey("Pillars") && !t.getBoolean("Pillars")) out.add(YELLOW + tr("valiersorcery.waila.pillars"));
         if (t.hasKey("Recipe")) {
             int ticks = Math.max(1, t.getInteger("Ticks"));
             boolean waiting = t.getDouble("Starlight") < t.getDouble("Needs");
@@ -250,6 +293,66 @@ public final class SorceryWaila {
             .isEmpty()) out.add(GREY + tr("valiersorcery.waila.owner", WHITE + t.getString("Owner")));
     }
 
+    static void node(NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (t == null) return;
+        out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+        out.add(
+            GREY + tr(
+                "valiersorcery.waila.node",
+                WHITE + t.getInteger("Targets") + GREY,
+                com.valier.magic.sorcery.machine.TileStarlightNode.RANGE,
+                WHITE + whole(t.getDouble("Sent")) + GREY));
+        if (sneaking && t.hasKey("Gather")) out.add(gathering(t.getDouble("Gather")));
+    }
+
+    static void luv(int meta, NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (t == null) return;
+        if (meta == 0) { // the pool
+            out.add(
+                GREY + tr(
+                    "valiersorcery.waila.fluid",
+                    WHITE + String.format("%,d", t.getInteger("Fluid")) + GREY,
+                    String.format("%,d", com.valier.magic.sorcery.machine.TileCrystalPool.TANK)));
+            if (!t.hasKey("Crystal")) {
+                out.add(YELLOW + tr("valiersorcery.waila.pool_empty"));
+                return;
+            }
+            out.add(GREY + tr("valiersorcery.waila.crystal", AQUA + t.getString("Crystal") + GREY));
+            out.add(
+                GREY + tr(
+                    "valiersorcery.waila.grown",
+                    WHITE + t.getInteger("Size") + GREY,
+                    WHITE + t.getInteger("Purity") + GREY,
+                    WHITE + t.getInteger("Cut") + GREY));
+            if (sneaking)
+                out.add(
+                    GREY + tr(
+                        "valiersorcery.waila.progress",
+                        WHITE
+                            + (100 * t.getInteger("Progress") / com.valier.magic.sorcery.machine.TileCrystalPool.CYCLE)
+                            + "%"));
+        } else { // the observatory
+            out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+            out.add(
+                GREY + tr(
+                    "valiersorcery.waila.observatory",
+                    WHITE + t.getInteger("Paper") + GREY,
+                    WHITE + t.getInteger("Charts") + GREY));
+        }
+    }
+
+    static void gateway(NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (t == null) return;
+        out.add(
+            t.hasKey("Tuned")
+                ? GREY
+                    + tr("valiersorcery.waila.tuned", AQUA + tr("valiersorcery.constellation." + t.getString("Tuned")))
+                : YELLOW + tr("valiersorcery.waila.untuned"));
+        out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+        if (sneaking && !t.getString("Owner")
+            .isEmpty()) out.add(GREY + tr("valiersorcery.waila.owner", WHITE + t.getString("Owner")));
+    }
+
     static String starlight(double have, double max) {
         return GREY + tr("valiersorcery.waila.starlight", AQUA + whole(have) + GREY, whole(max));
     }
@@ -260,7 +363,9 @@ public final class SorceryWaila {
     }
 
     static String volt(long v) {
-        return v <= 32 ? "LV" : v <= 128 ? "MV" : v <= 512 ? "HV" : v <= 2048 ? "EV" : "IV";
+        for (int i = 0; i < TileStarlightGenerator.VOLTS.length; i++)
+            if (v <= TileStarlightGenerator.VOLTS[i]) return TileStarlightGenerator.VOLT_NAMES[i];
+        return "MAX";
     }
 
     static String whole(double d) {

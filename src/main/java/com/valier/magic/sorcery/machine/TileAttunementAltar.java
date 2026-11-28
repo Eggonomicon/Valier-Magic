@@ -128,12 +128,14 @@ public class TileAttunementAltar extends TileEntity
         Constellation c = constellation();
         working = c == null ? -1 : c.index;
         String why = "";
-        if (Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 1) <= 0) why = "day";
+        if (needsSky() && Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 1) <= 0)
+            why = "day";
         else if (c == null) why = "unknown";
-        else if (!Discovery.tonight(worldObj)
+        else if (needsSky() && !Discovery.tonight(worldObj)
             .contains(c)) why = "not_tonight";
         else if (!knownByAttuner(c)) why = "unknown";
-        double stepEmber = EMBER_COST * STEP / TICKS, stepStar = STARLIGHT_COST * STEP / TICKS;
+        double stepEmber = EMBER_COST * STEP / TICKS * emberFactor() * speed(),
+            stepStar = STARLIGHT_COST * STEP / TICKS * speed();
         if (why.isEmpty() && ember.getEmber() < stepEmber) why = "ember";
         if (!why.isEmpty()) {
             waiting = why;
@@ -152,10 +154,25 @@ public class TileAttunementAltar extends TileEntity
         waiting = "";
         ember.removeEmber(stepEmber, false);
         starlight.setStarlight(starlight.getStarlight() - stepStar);
-        progress += STEP;
+        progress += STEP * speed();
         if (progress >= TICKS) finish(c, in);
         markDirty();
         return STEP;
+    }
+
+    /** Whether it attunes only at night to a constellation in tonight's sky (the Astral Nexus doesn't). */
+    protected boolean needsSky() {
+        return true;
+    }
+
+    /** How many times as fast it attunes. */
+    protected int speed() {
+        return 1;
+    }
+
+    /** Ember used, times the altar's. */
+    protected double emberFactor() {
+        return 1;
     }
 
     private boolean knownByAttuner(Constellation c) {
@@ -212,7 +229,7 @@ public class TileAttunementAltar extends TileEntity
         for (int k = 1; k <= Constellations.ALL.size(); k++) {
             int i = Math.floorMod(start + k, Constellations.ALL.size());
             Constellation c = Constellations.ALL.get(i);
-            if (tonight.contains(c) && Discovery.knows(p, c)) {
+            if ((tonight.contains(c) || !needsSky()) && Discovery.knows(p, c)) {
                 if (i != target) progress = 0;
                 target = i;
                 markDirty();

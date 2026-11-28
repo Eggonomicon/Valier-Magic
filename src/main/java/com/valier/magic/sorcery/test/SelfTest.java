@@ -42,6 +42,13 @@ public final class SelfTest {
         SelfTests.register("sorcery.attunement", () -> new Step(AttunementTest::run));
         SelfTests.register("sorcery.gems", () -> new Step(GemEffectTest::run));
         SelfTests.register("sorcery.rituals", () -> new Step(RitualTest::run));
+        SelfTests.register("sorcery.celestial", () -> new Step(CelestialTest::run));
+        SelfTests.register("sorcery.generators", () -> new Step(GeneratorLineTest::run));
+        SelfTests.register("sorcery.network", () -> new Step(NetworkTest::run));
+        SelfTests.register("sorcery.luv", () -> new Step(LuvTest::run));
+        SelfTests.register("sorcery.zpm", () -> new Step(ZpmTest::run));
+        SelfTests.register("sorcery.uv", () -> new Step(GatewayTest::run));
+        SelfTests.register("sorcery.endgame", () -> new Step(EndgameTest::run));
     }
 
     /** A step that does all its checks in {@link #begin()}. */

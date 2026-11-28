@@ -49,6 +49,8 @@ public final class SorceryDevShots {
         DevClient.add(new CodexConstellations());
         DevClient.add(new AttunementWaila());
         DevClient.add(new RitualWaila());
+        DevClient.add(new LateAges());
+        DevClient.add(new CodexLate());
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -588,6 +590,70 @@ public final class SorceryDevShots {
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             lookAt(mc, x, y, z);
             return t >= 50;
+        }
+    }
+
+    /** The late ages' blocks by day: IV network, LuV pool and observatory, UV/UEV gates, UIV-MAX machines, Mk V-XIV. */
+    static final class LateAges implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-17-late-ages.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 6000);
+            int[][] row1 = { { 0, 0 }, { 0, 1 }, { 0, 2 } }; // collector, relay, array
+            for (int i = 0; i < row1.length; i++)
+                w.setBlock(x - 4 + 2 * i, y, z, SorceryBlocks.starlightNode, row1[i][1], 3);
+            w.setBlock(x + 2, y, z, SorceryBlocks.luvMachine, 0, 3);
+            w.setBlock(x + 4, y, z, SorceryBlocks.luvMachine, 1, 3);
+            w.setBlock(x - 4, y, z - 3, SorceryBlocks.astralGateway, 0, 3);
+            w.setBlock(x - 2, y, z - 3, SorceryBlocks.astralGateway, 1, 3);
+            w.setBlock(x, y, z - 3, SorceryBlocks.attunementAltar, 1, 3);
+            w.setBlock(x + 2, y, z - 3, SorceryBlocks.endgame, 0, 3);
+            w.setBlock(x + 4, y, z - 3, SorceryBlocks.endgame, 1, 3);
+            w.setBlock(x + 6, y, z - 3, SorceryBlocks.endgame, 2, 3);
+            for (int m = 4; m < 14; m++)
+                w.setBlock(x - 9 + (m - 4) * 2, y, z - 6, SorceryBlocks.starlightGenerator, m, 3);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 3.0, z - 11.0, 0F, 20F);
+            return t >= 40;
+        }
+    }
+
+    /** The research map's late columns: from the network to the Throne of Stars. */
+    static final class CodexLate implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-18-codex-late.png";
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            com.valier.magic.codex.Codex.force(player, "sorcery.gateway");
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            if (t == 8) {
+                mc.ingameGUI.getChatGUI()
+                    .clearChatMessages();
+                com.valier.magic.codex.client.GuiResearchMap.centerOn("sorcery", 34, 1, 0.75F);
+                com.valier.magic.codex.client.CodexClient.open("sorcery");
+            }
+            if (t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+            return t >= 36 && mc.currentScreen instanceof com.valier.magic.codex.client.GuiResearchMap;
         }
     }
 }

@@ -1,0 +1,893 @@
+{
+  "line": "valiermagic",
+  "quests": [
+    {
+      "key": "starlight.discovery",
+      "name": "§2§lDiscovery",
+      "desc": "The Astral Tome opens the codex's Sorcery tab: the night sky, starlight and the constellations.\n[note]Hold it and right-click.[/note]",
+      "icon": {
+        "id": "valiermagic:astral_tome",
+        "damage": 0
+      },
+      "x": 216,
+      "y": 264,
+      "requires": [
+        "gtnh:88"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:astral_tome",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "valiermagic:constellation_paper",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4,
+              "count": 1
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.crystals",
+      "name": "§2§lCrystal and Aquamarine",
+      "desc": "Find a Rock Crystal deep in solid stone, and Aquamarine in the sand beside water.",
+      "icon": {
+        "id": "valiermagic:rock_crystal",
+        "damage": 0
+      },
+      "x": 264,
+      "y": 312,
+      "requires": [
+        "starlight.discovery"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rock_crystal",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:sorcery_component",
+              "damage": 0,
+              "count": 1,
+              "ore": "gemAquamarine"
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.table",
+      "name": "§2§lThe Luminous Crafting Table",
+      "desc": "Build a Luminous Crafting Table under the open sky. It gathers starlight and crafts while it has enough.",
+      "icon": {
+        "id": "valiermagic:luminous_table",
+        "damage": 0
+      },
+      "x": 216,
+      "y": 360,
+      "requires": [
+        "starlight.crystals"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:luminous_table",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "valiermagic:sorcery_component",
+              "damage": 2,
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.generator1",
+      "name": "§2§lStarlight Generator",
+      "desc": "Turn starlight into GregTech power at night: 64 EU for each starlight.",
+      "icon": {
+        "id": "valiermagic:starlight_generator",
+        "damage": 0
+      },
+      "x": 264,
+      "y": 408,
+      "requires": [
+        "starlight.table"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starlight_generator",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.lightwell",
+      "name": "§6§lThe Lightwell",
+      "desc": "Liquid starlight from a crystal and the night sky.",
+      "icon": {
+        "id": "valiermagic:lightwell",
+        "damage": 0
+      },
+      "x": 408,
+      "y": 264,
+      "requires": [
+        "starlight.table",
+        "gtnh:1148"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:lightwell",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5,
+              "count": 1
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.starmetal",
+      "name": "§6§lStarmetal",
+      "desc": "Bathe iron dust in liquid starlight in a chemical bath, then smelt it in an electric blast furnace.",
+      "icon": {
+        "id": "valiermagic:starlight_generator",
+        "damage": 1
+      },
+      "x": 456,
+      "y": 312,
+      "requires": [
+        "starlight.lightwell"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "bartworks:gt.bwMetaGeneratedingot",
+              "damage": 31740,
+              "count": 4,
+              "ore": "ingotStarmetal"
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.looking_glass",
+      "name": "§6§lThe Looking Glass",
+      "desc": "Hold it up to the open night sky: one of tonight's constellations, each time you look.",
+      "icon": {
+        "id": "valiermagic:looking_glass",
+        "damage": 0
+      },
+      "x": 408,
+      "y": 360,
+      "requires": [
+        "starlight.starmetal"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:looking_glass",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "valiermagic:constellation_paper",
+              "damage": 5,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.altar",
+      "name": "§6§lThe Starlight Crafting Altar",
+      "desc": "The table grown up: four times the starlight, twice the gathering, and its own recipes.",
+      "icon": {
+        "id": "valiermagic:starlight_altar",
+        "damage": 0
+      },
+      "x": 456,
+      "y": 408,
+      "requires": [
+        "starlight.starmetal"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starlight_altar",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.attunement",
+      "name": "§5§lThe Attunement Altar",
+      "desc": "Attune a Resonant crystal to a constellation in tonight's sky. It needs ember to stay warm.",
+      "icon": {
+        "id": "valiermagic:attunement_altar",
+        "damage": 0
+      },
+      "x": 600,
+      "y": 264,
+      "requires": [
+        "starlight.altar",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:attunement_altar",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6,
+              "count": 1
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.gem",
+      "name": "§5§lA Constellation Gem",
+      "desc": "Attune your first gem and socket it at the Socketing Table.",
+      "icon": {
+        "id": "valiermagic:gem_armara",
+        "damage": 3
+      },
+      "x": 648,
+      "y": 312,
+      "requires": [
+        "starlight.attunement"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:gem_armara",
+              "damage": 3,
+              "count": 1,
+              "ore": "gemConstellation"
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.ritual",
+      "name": "§5§lRituals",
+      "desc": "Set a gem on a Ritual Pedestal and let its constellation work the land around it.",
+      "icon": {
+        "id": "valiermagic:ritual_pedestal",
+        "damage": 0
+      },
+      "x": 600,
+      "y": 360,
+      "requires": [
+        "starlight.gem"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ritual_pedestal",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.celestial_altar",
+      "name": "§1§lThe Celestial Crafting Altar",
+      "desc": "The third altar, standing inside its four pillars.",
+      "icon": {
+        "id": "valiermagic:celestial_altar",
+        "damage": 0
+      },
+      "x": 792,
+      "y": 264,
+      "requires": [
+        "starlight.ritual",
+        "gtnh:176"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:celestial_altar",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 14,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.generator4",
+      "name": "§1§lStarlight Generator Mk IV",
+      "desc": "2,048 volts from the sky.",
+      "icon": {
+        "id": "valiermagic:starlight_generator",
+        "damage": 3
+      },
+      "x": 840,
+      "y": 312,
+      "requires": [
+        "starlight.celestial_altar"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starlight_generator",
+              "damage": 3,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 14,
+          "levels": true
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.network",
+      "name": "§9§lThe Starlight Network",
+      "desc": "A Starlight Collector on the roof feeds the workshop below.",
+      "icon": {
+        "id": "valiermagic:starlight_node",
+        "damage": 0
+      },
+      "x": 984,
+      "y": 264,
+      "requires": [
+        "starlight.celestial_altar",
+        "gtnh:213"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starlight_node",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 17,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.pool",
+      "name": "§d§lThe Crystal Growth Pool",
+      "desc": "Grow a crystal past what the ground allows.",
+      "icon": {
+        "id": "valiermagic:luv_machine",
+        "damage": 0
+      },
+      "x": 1176,
+      "y": 264,
+      "requires": [
+        "starlight.network",
+        "gtnh:1493"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:luv_machine",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 20,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.observatory",
+      "name": "§d§lThe Observatory",
+      "desc": "Every constellation in tonight's sky at once, and Star Charts for your team.",
+      "icon": {
+        "id": "valiermagic:luv_machine",
+        "damage": 1
+      },
+      "x": 1224,
+      "y": 312,
+      "requires": [
+        "starlight.network"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:luv_machine",
+              "damage": 1,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 20,
+          "levels": true
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.sigil",
+      "name": "§c§lAttunement of the Self",
+      "desc": "Attune yourself to a great constellation with the Astral Sigil.",
+      "icon": {
+        "id": "valiermagic:astral_sigil",
+        "damage": 0
+      },
+      "x": 1368,
+      "y": 264,
+      "requires": [
+        "starlight.observatory",
+        "gtnh:2610"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:astral_sigil",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 23,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.gateway",
+      "name": "§3§lThe Astral Gateway",
+      "desc": "Step from gateway to gateway under the open sky.",
+      "icon": {
+        "id": "valiermagic:astral_gateway",
+        "damage": 0
+      },
+      "x": 1560,
+      "y": 264,
+      "requires": [
+        "starlight.sigil",
+        "gtnh:2613"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:astral_gateway",
+              "damage": 0,
+              "count": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 26,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.array",
+      "name": "§4§lThe Celestial Array",
+      "desc": "Eight collectors' worth, sixteen blocks of reach.",
+      "icon": {
+        "id": "valiermagic:starlight_node",
+        "damage": 2
+      },
+      "x": 1752,
+      "y": 264,
+      "requires": [
+        "starlight.gateway"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starlight_node",
+              "damage": 2,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 29,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.world_gate",
+      "name": "§a§lThe Gate of Worlds",
+      "desc": "Gateways that cross into every world.",
+      "icon": {
+        "id": "valiermagic:astral_gateway",
+        "damage": 1
+      },
+      "x": 1944,
+      "y": 264,
+      "requires": [
+        "starlight.array"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:astral_gateway",
+              "damage": 1,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 32,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.nexus",
+      "name": "§2§lThe Astral Nexus",
+      "desc": "Attune to any constellation you know, by day or night.",
+      "icon": {
+        "id": "valiermagic:attunement_altar",
+        "damage": 1
+      },
+      "x": 2136,
+      "y": 264,
+      "requires": [
+        "starlight.world_gate"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:attunement_altar",
+              "damage": 1,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 35,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.engine",
+      "name": "§e§lThe Celestial Engine",
+      "desc": "UMV power from liquid starlight.",
+      "icon": {
+        "id": "valiermagic:endgame_machine",
+        "damage": 0
+      },
+      "x": 2328,
+      "y": 264,
+      "requires": [
+        "starlight.nexus"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:endgame_machine",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 38,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    },
+    {
+      "key": "starlight.ward",
+      "name": "§e§lThe Firmament Ward",
+      "desc": "A night sky of your own, by day and underground.",
+      "icon": {
+        "id": "valiermagic:endgame_machine",
+        "damage": 1
+      },
+      "x": 2376,
+      "y": 312,
+      "requires": [
+        "starlight.engine"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:endgame_machine",
+              "damage": 1,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 38,
+          "levels": true
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "starlight.throne",
+      "name": "§b§lThe Throne of Stars",
+      "desc": "The end of the sky-craft, at the last age. One per world.",
+      "icon": {
+        "id": "valiermagic:endgame_machine",
+        "damage": 2
+      },
+      "x": 2520,
+      "y": 264,
+      "requires": [
+        "starlight.ward"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:endgame_machine",
+              "damage": 2,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 41,
+          "levels": true
+        }
+      ],
+      "main": true,
+      "visibility": "NORMAL"
+    }
+  ]
+}

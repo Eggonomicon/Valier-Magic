@@ -24,6 +24,9 @@ public class ItemAstralTome extends Item {
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
         if (!world.isRemote) com.valier.magic.codex.Codex.unlock(player, "sorcery.discovery");
         else com.valier.magic.codex.client.CodexClient.open(com.valier.magic.sorcery.codex.SorceryResearch.SORCERY);
+        // One book for both schools: once Valier Magic has the Confluence Codex, the Tome becomes it when used.
+        Item codex = cpw.mods.fml.common.registry.GameRegistry.findItem("valiermagic", "confluence_codex");
+        if (codex != null && !player.capabilities.isCreativeMode) return new ItemStack(codex);
         return stack;
     }
 }

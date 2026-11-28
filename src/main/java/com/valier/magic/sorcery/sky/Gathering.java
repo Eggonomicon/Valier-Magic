@@ -28,7 +28,7 @@ public final class Gathering {
      * above it pays ember for those ticks.
      */
     public static double rate(World w, long skySeed, int x, int y, int z, int ticks) {
-        double base = Starlight.at(w, skySeed, x, y, z);
+        double base = SkyFields.apply(w, x, y, z, Starlight.at(w, skySeed, x, y, z)); // Wards and the Throne
         Block above = y < 255 ? w.getBlock(x, y + 1, z) : null;
         if (above != SorceryBlocks.lens) return base;
         if (w.getBlockMetadata(x, y + 1, z) == 1) {
