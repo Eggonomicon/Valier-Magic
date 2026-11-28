@@ -3,6 +3,7 @@ package com.valier.magic.socket;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -23,33 +24,65 @@ import com.valier.magic.config.MagicConfig;
 /**
  * Equipment that holds sockets, Embers style: a host first learns to take heat (each school has its own way: Embers
  * hammers an Ancient Motive Core into it), gains heat as it is used, and when full is tempered to the next level. Each
- * level opens a socket, up to the host's own limit (1 + its tier: a wooden tool 1, iron 3, diamond 4, better GregTech
- * tools more, at most {@code sockets.maxSlots}). Socketed items grow with the host's use and keep their grade when
- * taken out.
+ * level opens a socket.
+ * <ul>
+ * <li><b>Socket tiers:</b> a socket opens at tier 0 (Steam) and is raised at a station of a later GT age (the
+ * Socketing Table: LV ...). A socketable of tier T only fits a free socket of tier T or higher.</li>
+ * <li><b>How many:</b> at most 1 + the host's own tier, {@code sockets.maxSlots}, and 2 + its highest socket tier (so
+ * Steam gear stops at 2 until a socket is raised).</li>
+ * <li><b>Growth:</b> use adds heat (times the socketed effects' heat factors) and Xp to every socketed item (times its
+ * growth); tempering costs crystals that aren't pure some Xp.</li>
+ * <li><b>Sets:</b> registered {@link SocketSet}s whose types are all present add their bonus.</li>
+ * </ul>
  *
  * <pre>
- * NBT "ValierMagic.Sockets" { Level, Heat, Gems: [ { Id, Tier, Grade, Xp } ] }
+ * NBT "ValierMagic.Sockets" { Level, Heat, Tiers: int[], Gems: [ { Id, Slot, Tier, Grade, Xp, Q, G, K, Item } ] }
  * </pre>
+ *
+ * Item is the socketed stack itself (its own NBT, such as a crystal's size and purity), so it comes back unchanged
+ * apart from its grown Xp.
  */
 public final class SocketHosts {
 
     private SocketHosts() {}
 
-    public static final String LEVEL = "Level", HEAT = "Heat", GEMS = "Gems", ID = "Id", TIER = "Tier", GRADE = "Grade",
-        XP = "Xp";
+    public static final String LEVEL = "Level", HEAT = "Heat", GEMS = "Gems", TIERS = "Tiers", ID = "Id", SLOT = "Slot",
+        TIER = "Tier", GRADE = "Grade", XP = "Xp", QUALITY = "Q", GROWTH = "G", KEPT = "K", ITEM = "Item";
+    /** Share of a gem's Xp a tempering takes when the gem keeps none of it ({@link ISocketable#xpKeptOnTemper} 0). */
+    public static final double TEMPER_XP_LOSS = 0.2;
 
     /** One socketed item, as read from a host. */
     public static final class Socketed {
 
         public final SocketType type;
-        public final int tier, grade;
-        public final double power;
+        public final int slot, tier, grade;
+        public final double quality, power;
 
-        Socketed(SocketType type, int tier, int grade, double power) {
+        Socketed(SocketType type, int slot, int tier, int grade, double quality, double power) {
             this.type = type;
+            this.slot = slot;
             this.tier = tier;
             this.grade = grade;
+            this.quality = quality;
             this.power = power;
+        }
+    }
+
+    /** An effect that runs for this host: a socketed type (all of that type added up) or a set bonus. */
+    public static final class Active {
+
+        public final SocketEffect effect;
+        public final double power;
+        /** The type, or null for a set. */
+        public final SocketType type;
+        /** The set, or null for a type. */
+        public final SocketSet set;
+
+        Active(SocketEffect effect, double power, SocketType type, SocketSet set) {
+            this.effect = effect;
+            this.power = power;
+            this.type = type;
+            this.set = set;
         }
     }
 
@@ -58,14 +91,19 @@ public final class SocketHosts {
 
         final List<Socketed> gems;
         final Map<SocketType, Double> powerByType;
+        final List<Active> actives;
 
-        Parsed(List<Socketed> gems, Map<SocketType, Double> powerByType) {
+        Parsed(List<Socketed> gems, Map<SocketType, Double> powerByType, List<Active> actives) {
             this.gems = gems;
             this.powerByType = powerByType;
+            this.actives = actives;
         }
     }
 
-    private static final Parsed EMPTY = new Parsed(Collections.emptyList(), Collections.emptyMap());
+    private static final Parsed EMPTY = new Parsed(
+        Collections.emptyList(),
+        Collections.emptyMap(),
+        Collections.emptyList());
     /** Weak, identity keys: the host's own gems list. */
     private static final Map<NBTTagList, Parsed> CACHE = new MapMaker().weakKeys()
         .makeMap();
@@ -108,7 +146,14 @@ public final class SocketHosts {
         return Math.max(0, Math.min(10, t));
     }
 
+    /** Most sockets this host can have now: its own limit, the config's, and 2 + its highest socket tier. */
     public static int maxSlots(ItemStack s) {
+        int byHost = Math.min(MagicConfig.socketMaxSlots, 1 + hostTier(s));
+        return Math.min(byHost, 2 + highestSocketTier(s));
+    }
+
+    /** Sockets the host could reach with every socket raised (shown in tooltips). */
+    public static int maxSlotsEver(ItemStack s) {
         return Math.min(MagicConfig.socketMaxSlots, 1 + hostTier(s));
     }
 
@@ -168,29 +213,48 @@ public final class SocketHosts {
         return lv < maxSlots(s) && t.getInteger(HEAT) >= heatToTemper(lv);
     }
 
-    /** Next level, heat back to 0. False if it isn't ready. */
+    /** Next level, heat back to 0; socketed items that aren't pure lose some Xp. False if it isn't ready. */
     public static boolean temper(ItemStack s) {
         if (!canTemper(s)) return false;
         NBTTagCompound t = tag(s);
         t.setInteger(LEVEL, t.getInteger(LEVEL) + 1);
         t.setInteger(HEAT, 0);
+        NBTTagList gems = (NBTTagList) t.getTagList(GEMS, 10)
+            .copy();
+        for (int i = 0; i < gems.tagCount(); i++) {
+            NBTTagCompound g = gems.getCompoundTagAt(i);
+            double kept = g.hasKey(KEPT) ? g.getDouble(KEPT) : 1.0;
+            int xp = g.getInteger(XP);
+            int loss = (int) Math.round(xp * TEMPER_XP_LOSS * (1 - Math.max(0, Math.min(1, kept))));
+            if (loss > 0) {
+                g.setInteger(XP, xp - loss);
+                g.setInteger(GRADE, SocketPower.gradeFor(xp - loss));
+            }
+        }
+        t.setTag(GEMS, gems);
         return true;
     }
 
     /**
-     * Use adds heat (up to what the next temper needs) and grows every socketed item. Cheap: only the host's own NBT is
-     * touched, and the parsed sockets are only redone when a grade goes up.
+     * Use adds heat (times the socketed effects' heat factors, up to what the next temper needs) and grows every
+     * socketed item. Cheap: only the host's own NBT is touched, and the parsed sockets are only redone when a grade
+     * goes
+     * up.
      */
     public static void addHeat(ItemStack s, int amount) {
         NBTTagCompound t = tag(s);
         if (t == null || amount <= 0) return;
+        double factor = 1;
+        for (Active a : parsed(s).actives) factor *= a.effect.heatMultiplier(s, a.power);
+        int heat = (int) Math.round(amount * factor);
         int lv = t.getInteger(LEVEL);
-        if (lv < maxSlots(s)) t.setInteger(HEAT, Math.min(heatToTemper(lv), t.getInteger(HEAT) + amount));
+        if (lv < maxSlots(s)) t.setInteger(HEAT, Math.min(heatToTemper(lv), t.getInteger(HEAT) + heat));
         NBTTagList gems = t.getTagList(GEMS, 10);
         boolean gradeUp = false;
         for (int i = 0; i < gems.tagCount(); i++) {
             NBTTagCompound g = gems.getCompoundTagAt(i);
-            int xp = g.getInteger(XP) + amount;
+            double growth = g.hasKey(GROWTH) ? g.getDouble(GROWTH) : 1.0;
+            int xp = g.getInteger(XP) + Math.max(1, (int) Math.round(amount * growth));
             g.setInteger(XP, xp);
             int grade = SocketPower.gradeFor(xp);
             if (grade != g.getInteger(GRADE)) {
@@ -201,7 +265,67 @@ public final class SocketHosts {
         if (gradeUp) t.setTag(GEMS, gems.copy()); // a new list object, so the parsed copy is redone
     }
 
+    // ---- socket tiers
+
+    /** Tier of open socket {@code i} (0 = Steam until raised). */
+    public static int socketTier(ItemStack s, int i) {
+        NBTTagCompound t = tag(s);
+        if (t == null) return 0;
+        int[] tiers = t.getIntArray(TIERS);
+        return i < tiers.length ? tiers[i] : 0;
+    }
+
+    public static int highestSocketTier(ItemStack s) {
+        NBTTagCompound t = tag(s);
+        if (t == null) return 0;
+        int best = 0;
+        for (int v : t.getIntArray(TIERS)) best = Math.max(best, v);
+        return best;
+    }
+
+    /**
+     * Raises the lowest open socket below {@code tier} to it (a station's work). The first raise above Steam also lets
+     * the host grow past 2 sockets. Returns the socket raised, or -1 if every open socket is already at that tier or
+     * the
+     * host has no open socket.
+     */
+    public static int raiseSocket(ItemStack s, int tier) {
+        NBTTagCompound t = tag(s);
+        if (t == null) return -1;
+        int open = slots(s);
+        int[] old = t.getIntArray(TIERS);
+        int[] tiers = new int[Math.max(open, old.length)];
+        System.arraycopy(old, 0, tiers, 0, old.length);
+        // a free socket first (so what it was raised for can go in), the lowest tier among them
+        boolean[] used = new boolean[open];
+        NBTTagList gl = t.getTagList(GEMS, 10);
+        for (int i = 0; i < gl.tagCount(); i++) {
+            int slot = gl.getCompoundTagAt(i)
+                .hasKey(SLOT)
+                    ? gl.getCompoundTagAt(i)
+                        .getInteger(SLOT)
+                    : i;
+            if (slot < open) used[slot] = true;
+        }
+        int pick = -1;
+        for (int pass = 0; pass < 2 && pick < 0; pass++) for (int i = 0; i < open; i++)
+            if ((pass == 1 || !used[i]) && tiers[i] < tier && (pick < 0 || tiers[i] < tiers[pick])) pick = i;
+        if (pick < 0) return -1;
+        tiers[pick] = tier;
+        t.setIntArray(TIERS, tiers);
+        t.setTag(
+            GEMS,
+            t.getTagList(GEMS, 10)
+                .copy()); // power caps may change: redo the parsed copy
+        return pick;
+    }
+
     // ---- sockets
+
+    /** The GregTech tier of a socketable stack. */
+    public static int tierOf(ItemStack socketable) {
+        return socketable.getItem() instanceof ISocketable is ? is.gtTier(socketable) : socketable.getItemDamage();
+    }
 
     public static List<Socketed> gems(ItemStack s) {
         return parsed(s).gems;
@@ -212,35 +336,70 @@ public final class SocketHosts {
         return parsed(s).powerByType;
     }
 
-    public static boolean hasFreeSlot(ItemStack s) {
-        NBTTagCompound t = tag(s);
-        return t != null && t.getTagList(GEMS, 10)
-            .tagCount() < slots(s);
+    /** Every effect that runs for this host: its socketed types, then its active sets. */
+    public static List<Active> effects(ItemStack s) {
+        return parsed(s).actives;
     }
 
-    /**
-     * Puts a socketable into the next free slot (the stack is not changed). False if it isn't one or there's no room.
-     */
+    /** The first free open socket that takes a socketable of {@code tier}, or -1. */
+    public static int freeSlotFor(ItemStack s, int tier) {
+        NBTTagCompound t = tag(s);
+        if (t == null) return -1;
+        int open = slots(s);
+        boolean[] used = new boolean[Math.max(open, 1)];
+        NBTTagList gems = t.getTagList(GEMS, 10);
+        for (int i = 0; i < gems.tagCount(); i++) {
+            int slot = gems.getCompoundTagAt(i)
+                .hasKey(SLOT)
+                    ? gems.getCompoundTagAt(i)
+                        .getInteger(SLOT)
+                    : i;
+            if (slot < used.length) used[slot] = true;
+        }
+        for (int i = 0; i < open; i++) if (!used[i] && socketTier(s, i) >= tier) return i;
+        return -1;
+    }
+
+    public static boolean hasFreeSlot(ItemStack s) {
+        return freeSlotFor(s, 0) >= 0;
+    }
+
+    /** Can this socketable go into this host (a free socket of its tier)? */
+    public static boolean canInsert(ItemStack host, ItemStack socketable) {
+        return socketable != null && SocketTypes.of(socketable) != null && freeSlotFor(host, tierOf(socketable)) >= 0;
+    }
+
+    /** Puts a socketable into a free socket of its tier (the stack is not changed). False if it doesn't fit. */
     public static boolean insert(ItemStack host, ItemStack socketable) {
         SocketType type = SocketTypes.of(socketable);
-        if (type == null || !hasFreeSlot(host)) return false;
+        if (type == null) return false;
+        int tier = tierOf(socketable);
+        int slot = freeSlotFor(host, tier);
+        if (slot < 0) return false;
         NBTTagCompound t = tag(host);
         NBTTagList gems = (NBTTagList) t.getTagList(GEMS, 10)
             .copy();
         NBTTagCompound g = new NBTTagCompound();
         g.setString(ID, type.id);
-        int tier = socketable.getItem() instanceof ISocketable is ? is.gtTier(socketable) : socketable.getItemDamage();
+        g.setInteger(SLOT, slot);
         g.setInteger(TIER, tier);
         int xp = socketable.hasTagCompound() ? socketable.getTagCompound()
             .getInteger(XP) : 0;
         g.setInteger(XP, xp);
         g.setInteger(GRADE, SocketPower.gradeFor(xp));
+        ISocketable is = socketable.getItem() instanceof ISocketable i ? i : null;
+        g.setDouble(QUALITY, is == null ? 1 : is.quality(socketable));
+        g.setDouble(GROWTH, is == null ? 1 : is.growth(socketable));
+        g.setDouble(KEPT, is == null ? 1 : is.xpKeptOnTemper(socketable));
+        ItemStack one = socketable.copy();
+        one.stackSize = 1;
+        g.setTag(ITEM, one.writeToNBT(new NBTTagCompound()));
         gems.appendTag(g);
         t.setTag(GEMS, gems);
         return true;
     }
 
-    /** Takes the last socketed item out and returns it as an item (keeping its grade and growth), or null. */
+    /** Takes the last socketed item out and returns it as an item (keeping its own NBT, grade and growth), or null. */
     public static ItemStack removeLast(ItemStack host) {
         NBTTagCompound t = tag(host);
         if (t == null) return null;
@@ -250,9 +409,32 @@ public final class SocketHosts {
         for (int i = 0; i < old.tagCount() - 1; i++) gems.appendTag(old.getCompoundTagAt(i));
         NBTTagCompound g = old.getCompoundTagAt(old.tagCount() - 1);
         t.setTag(GEMS, gems);
-        SocketType type = SocketTypes.get(g.getString(ID));
-        if (type == null) return null; // its school is gone from this build: it is lost, as an unknown item would be
-        return type.stack(g.getInteger(TIER), g.getInteger(GRADE), g.getInteger(XP));
+        return itemOf(g);
+    }
+
+    /** The tier of the last socketed item, or -1. */
+    public static int lastTier(ItemStack host) {
+        NBTTagCompound t = tag(host);
+        if (t == null) return -1;
+        NBTTagList gems = t.getTagList(GEMS, 10);
+        return gems.tagCount() == 0 ? -1
+            : gems.getCompoundTagAt(gems.tagCount() - 1)
+                .getInteger(TIER);
+    }
+
+    private static ItemStack itemOf(NBTTagCompound g) {
+        ItemStack s = g.hasKey(ITEM, 10) ? ItemStack.loadItemStackFromNBT(g.getCompoundTag(ITEM)) : null;
+        if (s == null) {
+            SocketType type = SocketTypes.get(g.getString(ID));
+            if (type == null) return null; // its school is gone from this build: lost, as an unknown item would be
+            return type.stack(g.getInteger(TIER), g.getInteger(GRADE), g.getInteger(XP));
+        }
+        if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
+        s.getTagCompound()
+            .setInteger(XP, g.getInteger(XP));
+        s.getTagCompound()
+            .setInteger(GRADE, g.getInteger(GRADE));
+        return s;
     }
 
     private static Parsed parsed(ItemStack s) {
@@ -265,16 +447,41 @@ public final class SocketHosts {
         int hostTier = hostTier(s);
         List<Socketed> list = new ArrayList<>(gems.tagCount());
         Map<SocketType, Double> power = new IdentityHashMap<>();
+        Map<SocketType, Integer> count = new LinkedHashMap<>();
         for (int i = 0; i < gems.tagCount(); i++) {
             NBTTagCompound g = gems.getCompoundTagAt(i);
             SocketType type = SocketTypes.get(g.getString(ID));
             if (type == null) continue;
             int tier = g.getInteger(TIER), grade = Math.max(1, g.getInteger(GRADE));
-            double pw = SocketPower.power(tier, grade, hostTier);
-            list.add(new Socketed(type, tier, grade, pw));
+            double q = g.hasKey(QUALITY) ? g.getDouble(QUALITY) : 1.0;
+            double pw = SocketPower.power(tier, grade, hostTier) * q;
+            list.add(new Socketed(type, g.hasKey(SLOT) ? g.getInteger(SLOT) : i, tier, grade, q, pw));
             power.merge(type, pw, Double::sum);
+            count.merge(type, 1, Integer::sum);
         }
-        p = new Parsed(Collections.unmodifiableList(list), Collections.unmodifiableMap(power));
+        List<Active> actives = new ArrayList<>();
+        for (Map.Entry<SocketType, Double> e : power.entrySet())
+            actives.add(new Active(e.getKey().effect, e.getValue(), e.getKey(), null));
+        for (SocketSet set : SocketSets.all()) {
+            double sum = 0;
+            int n = 0;
+            boolean all = true;
+            for (String id : set.typeIds) {
+                SocketType ty = SocketTypes.get(id);
+                Double pw = ty == null ? null : power.get(ty);
+                if (pw == null) {
+                    all = false;
+                    break;
+                }
+                sum += pw / count.get(ty);
+                n++;
+            }
+            if (all && n > 0) actives.add(new Active(set.bonus, sum / n, null, set));
+        }
+        p = new Parsed(
+            Collections.unmodifiableList(list),
+            Collections.unmodifiableMap(power),
+            Collections.unmodifiableList(actives));
         CACHE.put(gems, p);
         return p;
     }

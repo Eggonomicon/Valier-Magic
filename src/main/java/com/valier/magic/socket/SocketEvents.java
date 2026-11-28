@@ -1,7 +1,6 @@
 package com.valier.magic.socket;
 
 import java.util.List;
-import java.util.Map;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -19,8 +18,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * The one place socket effects run: one handler per Forge event, which looks only at the item involved (the held tool,
- * the worn armour) and does nothing more for equipment without sockets. Use also adds heat: a block broken 1, a hit
- * dealt 1, a hit taken 1 per heat-bearing armour piece.
+ * the worn armour) and does nothing more for equipment without sockets. Every socketed type runs with its total power,
+ * then every active set with its members' average power. Use also adds heat: a block broken 1, a hit dealt 1, a hit
+ * taken 1 per heat-bearing armour piece.
  */
 public final class SocketEvents {
 
@@ -49,11 +49,11 @@ public final class SocketEvents {
     @SubscribeEvent
     public void breakSpeed(PlayerEvent.BreakSpeed e) {
         ItemStack held = e.entityPlayer.getCurrentEquippedItem();
-        Map<SocketType, Double> p = SocketHosts.powerByType(held);
-        if (p.isEmpty()) return;
+        List<SocketHosts.Active> act = SocketHosts.effects(held);
+        if (act.isEmpty()) return;
         float speed = e.newSpeed;
-        for (Map.Entry<SocketType, Double> en : p.entrySet())
-            speed = en.getKey().effect.breakSpeed(e.entityPlayer, held, e.block, e.metadata, speed, en.getValue());
+        for (SocketHosts.Active a : act)
+            speed = a.effect.breakSpeed(e.entityPlayer, held, e.block, e.metadata, speed, a.power);
         e.newSpeed = speed;
     }
 
@@ -64,8 +64,7 @@ public final class SocketEvents {
         ItemStack held = p.getCurrentEquippedItem();
         if (!SocketHosts.hasHeat(held)) return;
         long t0 = Cost.start();
-        Map<SocketType, Double> pw = SocketHosts.powerByType(held);
-        for (Map.Entry<SocketType, Double> en : pw.entrySet()) en.getKey().effect.harvest(p, held, e, en.getValue());
+        for (SocketHosts.Active a : SocketHosts.effects(held)) a.effect.harvest(p, held, e, a.power);
         if (e.block.getBlockHardness(e.world, e.x, e.y, e.z) > 0) SocketHosts.addHeat(held, 1);
         Cost.add("Sockets", t0);
     }
@@ -79,8 +78,8 @@ public final class SocketEvents {
             ItemStack held = p.getCurrentEquippedItem();
             if (SocketHosts.hasHeat(held)) {
                 float dmg = e.ammount;
-                for (Map.Entry<SocketType, Double> en : SocketHosts.powerByType(held)
-                    .entrySet()) dmg = en.getKey().effect.attack(p, held, e.entityLiving, dmg, en.getValue());
+                for (SocketHosts.Active a : SocketHosts.effects(held))
+                    dmg = a.effect.attack(p, held, e.entityLiving, dmg, a.power);
                 e.ammount = dmg;
                 SocketHosts.addHeat(held, 1);
             }
@@ -90,8 +89,8 @@ public final class SocketEvents {
             for (ItemStack armour : p.inventory.armorInventory) {
                 if (!SocketHosts.hasHeat(armour)) continue;
                 float dmg = e.ammount;
-                for (Map.Entry<SocketType, Double> en : SocketHosts.powerByType(armour)
-                    .entrySet()) dmg = en.getKey().effect.defend(p, armour, e.source, dmg, en.getValue());
+                for (SocketHosts.Active a : SocketHosts.effects(armour))
+                    dmg = a.effect.defend(p, armour, e.source, dmg, a.power);
                 e.ammount = dmg;
                 SocketHosts.addHeat(armour, 1);
             }
@@ -106,10 +105,11 @@ public final class SocketEvents {
         List<String> lines = e.toolTip;
         SocketType asGem = SocketTypes.of(s);
         if (asGem != null) {
-            int tier = s.getItem() instanceof ISocketable is ? is.gtTier(s) : s.getItemDamage();
+            int tier = SocketHosts.tierOf(s);
             int xp = s.hasTagCompound() ? s.getTagCompound()
                 .getInteger(SocketHosts.XP) : 0;
             int grade = SocketPower.gradeFor(xp);
+            double q = s.getItem() instanceof ISocketable is ? is.quality(s) : 1.0;
             lines.add(
                 EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted(
                     "valiermagic.socket.gem",
@@ -119,7 +119,7 @@ public final class SocketEvents {
             lines.add(
                 EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
                     "valiermagic.socket.power",
-                    String.format("%.2f", SocketPower.tierBase(tier) * SocketPower.gradeMult(grade))));
+                    String.format("%.2f", SocketPower.tierBase(tier) * SocketPower.gradeMult(grade) * q)));
         }
         if (!SocketHosts.hasHeat(s)) return;
         int lv = SocketHosts.level(s), max = SocketHosts.maxSlots(s);
@@ -129,12 +129,21 @@ public final class SocketEvents {
                 lv,
                 SocketHosts.heat(s),
                 SocketHosts.heatToTemper(lv)));
+        else if (max < SocketHosts.maxSlotsEver(s)) lines.add(
+            EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("valiermagic.socket.host.raise", lv));
         else lines
             .add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("valiermagic.socket.host.max", lv));
         List<SocketHosts.Socketed> gems = SocketHosts.gems(s);
+        StringBuilder tiers = new StringBuilder();
+        for (int i = 0; i < SocketHosts.slots(s); i++) {
+            if (i > 0) tiers.append(' ');
+            tiers.append(SocketPower.tierName(SocketHosts.socketTier(s, i)));
+        }
         lines.add(
-            EnumChatFormatting.GRAY + StatCollector
-                .translateToLocalFormatted("valiermagic.socket.slots", gems.size(), SocketHosts.slots(s), max));
+            EnumChatFormatting.GRAY
+                + StatCollector
+                    .translateToLocalFormatted("valiermagic.socket.slots", gems.size(), SocketHosts.slots(s), max)
+                + (tiers.length() > 0 ? " [" + tiers + "]" : ""));
         for (SocketHosts.Socketed g : gems) {
             lines.add(
                 EnumChatFormatting.YELLOW + " "
@@ -146,7 +155,14 @@ public final class SocketEvents {
                     + ") x"
                     + String.format("%.2f", g.power));
         }
-        for (Map.Entry<SocketType, Double> en : SocketHosts.powerByType(s)
-            .entrySet()) en.getKey().effect.tooltip(s, en.getValue(), lines);
+        for (SocketHosts.Active a : SocketHosts.effects(s)) {
+            if (a.set != null) lines.add(
+                EnumChatFormatting.LIGHT_PURPLE + " "
+                    + StatCollector.translateToLocalFormatted(
+                        "valiermagic.socket.set",
+                        StatCollector.translateToLocal(a.set.nameKey()),
+                        String.format("%.2f", a.power)));
+            a.effect.tooltip(s, a.power, lines);
+        }
     }
 }

@@ -20,9 +20,11 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
  * Crafting-grid socket work, until the schools' own stations take over (the Dawnstone Anvil for augments, an attunement
  * altar for gems); both will write the same NBT.
  * <ul>
- * <li>{@link Socket}: a host with a free socket + one socketable = the host with it socketed.</li>
- * <li>{@link Unsocket}: a host with something socketed + a GregTech hammer = the host without its last socketed item,
- * which goes back to the player (the hammer takes its usual wear).</li>
+ * <li>{@link Socket}: a host with a free socket + one Steam-tier socketable = the host with it socketed.</li>
+ * <li>{@link Unsocket}: a host whose last socketed item is Steam tier + a GregTech hammer = the host without it, and
+ * the item goes back to the player (the hammer takes its usual wear).</li>
+ * <li>Anything above Steam tier is socketed and taken out at a school's station that costs ember and starlight (the
+ * Socketing Table).</li>
  * <li>{@link HostRecipe}: a base for a school's own host recipes (Embers: an Ancient Motive Core lets a host take heat;
  * ember crystals temper it).</li>
  * </ul>
@@ -77,7 +79,9 @@ public final class SocketRecipes {
             if (l.size() != 2) return null;
             for (int i = 0; i < 2; i++) {
                 ItemStack host = l.get(i), gem = l.get(1 - i);
-                if (SocketHosts.hasFreeSlot(host) && SocketTypes.of(gem) != null) return new ItemStack[] { host, gem };
+                // the grid only does Steam-tier socketables; anything higher goes to the Socketing Table
+                if (SocketTypes.of(gem) != null && SocketHosts.tierOf(gem) == 0 && SocketHosts.canInsert(host, gem))
+                    return new ItemStack[] { host, gem };
             }
             return null;
         }
@@ -114,8 +118,7 @@ public final class SocketRecipes {
             if (l.size() != 2) return null;
             for (int i = 0; i < 2; i++) {
                 ItemStack host = l.get(i), hammer = l.get(1 - i);
-                if (isHammer(hammer) && !SocketHosts.gems(host)
-                    .isEmpty()) return host;
+                if (isHammer(hammer) && SocketHosts.lastTier(host) == 0) return host;
             }
             return null;
         }
