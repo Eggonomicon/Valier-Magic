@@ -1,5 +1,5 @@
-Valier Magic batch 1 (Steam/LV hybrids) test run b3 (0.2.0-b3, branch embers), test server, VMagicWorld, 28 Nov 2026
-Core + Embers + Sorcery in one jar; Valier Tweaks 2.4.0 loaded.
+Valier Magic batch 1 (Steam/LV hybrids, both schools) test run b4 (0.2.0-b4 = embers merge 9792197 with sorcery e26c98f), test server, VMagicWorld, 28 Nov 2026
+Valier Tweaks 2.4.0 loaded.
 
 SUMMARY core.boot: 9 passed, 0 failed
 SUMMARY core.retrogen: 18 passed, 0 failed
@@ -8,7 +8,7 @@ SUMMARY core.gtbridge: 7 passed, 0 failed
 SUMMARY core.ores: 7 passed, 0 failed
 SUMMARY core.perf: 3 passed, 0 failed
 SUMMARY core.sockets: 45 passed, 0 failed
-SUMMARY core.materials: 24 passed, 0 failed
+SUMMARY core.materials: 34 passed, 0 failed
 SUMMARY embers.items: 17 passed, 0 failed
 SUMMARY embers.bore: 11 passed, 0 failed
 SUMMARY embers.activator: 5 passed, 0 failed
@@ -34,9 +34,26 @@ SUMMARY sorcery.ores: 18 passed, 0 failed
 SUMMARY sorcery.retrogen: 8 passed, 0 failed
 SUMMARY sorcery.altar: 22 passed, 0 failed
 SUMMARY sorcery.tome: 6 passed, 0 failed
-SUMMARY sorcery.recipes: 22 passed, 0 failed
-SUMMARY sorcery.perf: 4 passed, 0 failed
-RUN DONE: 35 steps, 410 checks, 0 failed steps []
+SUMMARY sorcery.recipes: 23 passed, 0 failed
+SUMMARY sorcery.perf: 5 passed, 0 failed
+SUMMARY sorcery.generator: 12 passed, 0 failed
+SUMMARY sorcery.sockets: 14 passed, 0 failed
+RUN DONE: 37 steps, 448 checks, 0 failed steps []
+
+Perf:
+PASS core.perf: every queued chunk was worked on once (256/256)
+PASS core.perf: average 0.265 ms per tick stays near the 0.50 ms budget
+PASS core.perf: worst tick 0.682 ms
+PASS core.sockets: cached socket lookup 0.125 us
+PASS embers.perf: idle machines cost next to nothing: 3.20 calls a tick for 160 machines (bins and melter tops look for dropped items once a second)
+PASS embers.perf: all 64 links fire (714 bursts caught)
+PASS embers.perf: the machine loop averages 0.1755 ms a tick (well under 1 ms)
+PASS embers.perf: worst tick 0.810 ms
+PASS sorcery.perf: 1,024 tables placed (1024)
+PASS sorcery.perf: 1,024 tables at night cost 0.043 ms a tick (limit 0.5)
+PASS sorcery.perf: and every one of them gathered starlight
+PASS sorcery.perf: 256 Starlight Generators at night cost 0.031 ms a tick (limit 0.5)
+PASS sorcery.perf: one Resonating Wand scan costs 0.285 ms (limit 1; once a second per holding player)
 
 Full PASS/FAIL lines:
 PASS core.boot: valiermagic.cfg loaded
@@ -85,7 +102,7 @@ PASS core.guard: candidates are the same every time
 PASS core.guard: retro-gen waits when a neighbour chunk is not loaded (WAIT (chunk 624,601 not loaded))
 PASS core.guard: ...and the check did not load it
 PASS core.guard: a chunk being generated now skips unloaded neighbours (OK)
-PASS core.gtbridge: chunk 42505,501 is new
+PASS core.gtbridge: chunk 44177,501 is new
 PASS core.gtbridge: the new chunk is populated
 PASS core.gtbridge: the feature ran once in the new chunk (1)
 PASS core.gtbridge: it ran inside GregTech's world generation
@@ -100,8 +117,8 @@ PASS core.ores: never next to a player block
 PASS core.ores: never into a player block
 PASS core.ores: never into, or loading, an unloaded chunk
 PASS core.perf: every queued chunk was worked on once (256/256)
-PASS core.perf: average 0.264 ms per tick stays near the 0.50 ms budget
-PASS core.perf: worst tick 0.681 ms
+PASS core.perf: average 0.265 ms per tick stays near the 0.50 ms budget
+PASS core.perf: worst tick 0.682 ms
 PASS core.sockets: an iron pickaxe can be a host
 PASS core.sockets: an emerald can't
 PASS core.sockets: iron pickaxe host tier from its harvest level (3)
@@ -145,10 +162,11 @@ PASS core.sockets: no set with one member
 PASS core.sockets: both members: the set runs with their average power
 PASS core.sockets: a block broken calls the harvest hook of each type and the set
 PASS core.sockets: and adds one heat
-PASS core.sockets: cached socket lookup 0.126 us
+PASS core.sockets: cached socket lookup 0.125 us
 PASS core.sockets: nothing for equipment without sockets
 PASS core.materials: Dawnstone is registered
 PASS core.materials: Starmetal is registered
+PASS core.materials: Duskmetal is registered
 PASS core.materials: nothing else uses Valier Magic's Werkstoff ids 31740..31765
 PASS core.materials: Dawnstone: all 16 GT parts exist
 PASS core.materials: Dawnstone: each part carries its ore dictionary name
@@ -166,9 +184,18 @@ PASS core.materials: Starmetal: bender makes plates
 PASS core.materials: Starmetal: lathe makes rods
 PASS core.materials: Starmetal: wiremill makes fine wire
 PASS core.materials: Starmetal: fluid solidifier casts plates from molten metal
+PASS core.materials: Duskmetal: all 16 GT parts exist
+PASS core.materials: Duskmetal: each part carries its ore dictionary name
+PASS core.materials: Duskmetal: molten fluid (molten.duskmetal)
+PASS core.materials: Duskmetal: macerator turns the ingot into dust
+PASS core.materials: Duskmetal: bender makes plates
+PASS core.materials: Duskmetal: lathe makes rods
+PASS core.materials: Duskmetal: wiremill makes fine wire
+PASS core.materials: Duskmetal: fluid solidifier casts plates from molten metal
 PASS core.materials: Dawnstone: the mixer makes 2 dust from copper and gold at LV or below
 PASS core.materials: Dawnstone: BartWorks' alloy smelter recipe was taken out (22)
 PASS core.materials: Dawnstone: no alloy smelter route (the Steam Age keeps it Embers-only)
+PASS core.materials: Duskmetal: the mixer makes it from Dawnstone and Starmetal dust
 PASS core.materials: Starmetal: the electric blast furnace makes it, at MV
 PASS core.materials: Starmetal: its dust doesn't smelt in a furnace
 PASS embers.items: 15 items registered
@@ -177,7 +204,7 @@ PASS embers.items: every big machine has an LV assembler recipe
 PASS embers.items: caminite blend smelts into a caminite brick
 PASS embers.items: shard 400, crystal 2400 ember
 PASS embers.items: the Melter knows GregTech's molten copper, gold, tin and iron
-PASS embers.items: copper ingot -> 144 mB molten copper (net.minecraftforge.fluids.FluidStack@a02bc27f)
+PASS embers.items: copper ingot -> 144 mB molten copper (net.minecraftforge.fluids.FluidStack@df47ab11)
 PASS embers.items: copper nugget -> 16 mB
 PASS embers.items: every oreCopper item (14 stone variants) -> 288 mB
 PASS embers.items: aluminium is refused (GTNH needs the blast furnace)
@@ -206,8 +233,8 @@ PASS embers.activator: two shards -> +800 (3200.0)
 PASS embers.activator: a crystal waits while the top has no room for it
 PASS embers.transfer: the Tinker's Hammer links the emitter to the receptor
 PASS embers.transfer: the emitter pulls ember from the cell behind it (120.0 so far)
-PASS embers.transfer: the receptor caught bursts (13, 500.0 ember)
-PASS embers.transfer: the receptor pushed ember into the cell it sits on (500.0)
+PASS embers.transfer: the receptor caught bursts (13, 510.0 ember)
+PASS embers.transfer: the receptor pushed ember into the cell it sits on (510.0)
 PASS embers.transfer: no ember lost or made: 5000.0 -> 5000.0
 PASS embers.transfer: no bursts without a redstone signal
 PASS embers.melter: the top takes a GregTech copper ore
@@ -253,7 +280,7 @@ PASS embers.ruins: about one candidate per 8x8 chunks at chance 0.35: 19 in 64x6
 PASS embers.ruins: the feature itself, on flat land, places nothing and loads nothing (NOTHING)
 PASS embers.golem: golem: 40 health, 6 attack, no knockback, fireproof
 PASS embers.golem: it dies
-PASS embers.golem: it drops 4-11 Archaic Bricks (11)
+PASS embers.golem: it drops 4-11 Archaic Bricks (5)
 PASS embers.golem: and one Ancient Motive Core
 PASS embers.energy: ember -> EU -> ember: the dynamo spent 640.0, the kindler made 320.0
 PASS embers.energy: every EU the dynamo sent arrived (2560 EU)
@@ -278,9 +305,9 @@ PASS embers.vtgrid: a Valier Grid Plug takes EU from the Ember Dynamo (5120 EU)
 PASS embers.vtgrid: a Valier Grid Point powers the Ember Kindler (5056 EU, 632.0 ember)
 PASS embers.vtgrid: the grid makes no energy (5120 out, 5056 in)
 PASS embers.perf: idle machines cost next to nothing: 3.20 calls a tick for 160 machines (bins and melter tops look for dropped items once a second)
-PASS embers.perf: all 64 links fire (716 bursts caught)
-PASS embers.perf: the machine loop averages 0.1745 ms a tick (well under 1 ms)
-PASS embers.perf: worst tick 1.018 ms
+PASS embers.perf: all 64 links fire (714 bursts caught)
+PASS embers.perf: the machine loop averages 0.1755 ms a tick (well under 1 ms)
+PASS embers.perf: worst tick 0.810 ms
 PASS embers.augments: augments are socketables
 PASS embers.augments: names show the tier: Superheater (Steam), Superheater (LV)
 PASS embers.augments: the Steam Superheater has a crafting recipe
@@ -441,11 +468,39 @@ PASS sorcery.recipes: ore dictionary has blockMarbleBricks (1)
 PASS sorcery.recipes: marble is cut from GregTech Marble (gregtech:gt.blockstones:0)
 PASS sorcery.recipes: the macerator takes Rock Crystal ore
 PASS sorcery.recipes: the macerator takes Aquamarine sand ore
-PASS sorcery.recipes: 3 Luminous Crafting Table recipes
+PASS sorcery.recipes: 4 Luminous Crafting Table recipes
 PASS sorcery.recipes: table recipe glass_lens can be laid out from real items
 PASS sorcery.recipes: table recipe parchment can be laid out from real items
 PASS sorcery.recipes: table recipe runed_marble can be laid out from real items
+PASS sorcery.recipes: table recipe starlit_crystal can be laid out from real items
 PASS sorcery.perf: 1,024 tables placed (1024)
-PASS sorcery.perf: 1,024 tables at night cost 0.042 ms a tick (limit 0.5)
+PASS sorcery.perf: 1,024 tables at night cost 0.043 ms a tick (limit 0.5)
 PASS sorcery.perf: and every one of them gathered starlight
-PASS sorcery.perf: one Resonating Wand scan costs 0.314 ms (limit 1; once a second per holding player)
+PASS sorcery.perf: 256 Starlight Generators at night cost 0.031 ms a tick (limit 0.5)
+PASS sorcery.perf: one Resonating Wand scan costs 0.285 ms (limit 1; once a second per holding player)
+PASS sorcery.generator: the generator offers a starlight store to its neighbours
+PASS sorcery.generator: it takes 100 starlight through the API and gives none back
+PASS sorcery.generator: at midnight the open generator gathers (1.225 a tick)
+PASS sorcery.generator: a GregTech LV hull takes its power (2112 EU sent, 2112 stored)
+PASS sorcery.generator: never more than one amp of 32 V a tick (2112 EU in 100 ticks)
+PASS sorcery.generator: the roofed generator gathers nothing
+PASS sorcery.generator: it pays exactly 64 EU per starlight (1024 EU for 16.00 starlight)
+PASS sorcery.generator: its hull got the power (1024 EU)
+PASS sorcery.generator: a Valier Grid Plug takes the generator's power (1696 EU)
+PASS sorcery.generator: the Grid Point passes it on to a hull (1664 EU stored)
+PASS sorcery.generator: at noon the open generator gathers nothing
+PASS sorcery.generator: its bank only drains by day (89.46 -> 89.46)
+PASS sorcery.sockets: the Starlit Crystal is a GEM socketable
+PASS sorcery.sockets: a tier-2 crystal reads as MV through the core
+PASS sorcery.sockets: its school is sorcery
+PASS sorcery.sockets: at midnight under open sky, power 10: mining x1.60, damage 14.0 from 10
+PASS sorcery.sockets: by day it does nothing
+PASS sorcery.sockets: under a roof it does nothing
+PASS sorcery.sockets: its tooltip names the bonus ([Under the night sky: +60% mining speed, +40% damage])
+PASS sorcery.sockets: size 300 / cut 50 / purity 80 -> quality 1.25, growth 1.0, keeps 80% on tempering
+PASS sorcery.sockets: a crystal without properties counts as 1.0
+PASS sorcery.sockets: the Luminous Table makes it at LV
+PASS sorcery.sockets: with Dawnstone plates (Valier Embers' metal)
+PASS sorcery.sockets: the Luminous Table gives the gem the grid crystal's size, purity and cut
+PASS sorcery.sockets: a GregTech assembler raises it LV -> MV (Starmetal plates)
+PASS sorcery.sockets: and MV -> HV
