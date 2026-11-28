@@ -1,10 +1,14 @@
 package com.valier.magic.embers.bridge;
 
+import java.util.List;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.valier.magic.embers.EmbersConfig;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.tile.TileBase;
+import com.valier.magic.energy.FlowMeter;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberStorage;
 import com.valier.magic.energy.starlight.IStarlightHandler;
@@ -51,6 +55,7 @@ public class TileEmberPrism extends TileBase implements IEmberStorage, IStarligh
         if (make >= 1) {
             make = Math.floor(make);
             ember.removeEmber(make * cost, false);
+            countOut(make * cost);
             starlight.setStarlight(starlight.getStarlight() + make);
             emberIn += make * cost;
             starlightOut += make;
@@ -61,8 +66,13 @@ public class TileEmberPrism extends TileBase implements IEmberStorage, IStarligh
         for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
             if (starlight.getStarlight() <= 1e-9) break;
             IStarlightStorage to = StarlightApi.storage(worldObj, xCoord, yCoord, zCoord, d);
-            if (to != null && to != starlight && StarlightApi.transfer(starlight, to, starlight.getStarlight()) > 0)
+            double moved = to != null && to != starlight
+                ? StarlightApi.transfer(starlight, to, starlight.getStarlight())
+                : 0;
+            if (moved > 0) {
                 pushed = true;
+                starOut.add(now, moved);
+            }
         }
         if (pushed) {
             pushedOut = true;
@@ -109,5 +119,27 @@ public class TileEmberPrism extends TileBase implements IEmberStorage, IStarligh
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         starlight.setStarlight(tag.getDouble("Starlight"));
+    }
+
+    // ---- WAILA
+    private final FlowMeter starOut = new FlowMeter();
+
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setDouble("S", starlight.getStarlight());
+        t.setDouble("SC", starlight.getMaxStarlight());
+        t.setDouble("SOut", starOut.perSecond(MagicScheduler.INSTANCE.now()));
+        t.setDouble("Rate", EmbersConfig.emberPerStarlightOut);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        tip.add(EmbersWaila.tr("starlight", fmt(t.getDouble("S")), fmt(t.getDouble("SC"))));
+        double out = t.getDouble("SOut");
+        if (out > 0) tip.add(EmbersWaila.tr("prism.push", fmt(out)));
+        else if (t.getDouble("S") >= t.getDouble("SC") - 1e-9) tip.add(EmbersWaila.tr("prism.full"));
+        else tip.add(EmbersWaila.tr("prism.idle", fmt(t.getDouble("Rate"))));
+        super.wailaLines(t, tip, sneaking);
     }
 }

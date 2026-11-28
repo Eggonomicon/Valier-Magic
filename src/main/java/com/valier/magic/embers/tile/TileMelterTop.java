@@ -136,4 +136,10 @@ public class TileMelterTop extends TileInventory implements IFluidHandler {
         tank.setFluid(null);
         tank.readFromNBT(tag.getCompoundTag("Tank"));
     }
+
+    // ---- WAILA
+    @Override
+    protected boolean showContents() {
+        return true;
+    }
 }

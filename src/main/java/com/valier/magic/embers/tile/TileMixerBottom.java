@@ -1,5 +1,7 @@
 package com.valier.magic.embers.tile;
 
+import java.util.List;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -10,6 +12,7 @@ import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 
 import com.valier.magic.embers.EmbersConfig;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.recipe.MixingRecipes;
 import com.valier.magic.perf.MagicScheduler;
 
@@ -139,5 +142,29 @@ public class TileMixerBottom extends TileBase implements IFluidHandler {
             tanks[i].setFluid(null);
             tanks[i].readFromNBT(tag.getCompoundTag("Tank" + i));
         }
+    }
+
+    // ---- WAILA
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setBoolean("W", active);
+        t.setInteger("Mixed", mixed);
+        MixingRecipes.Recipe r = MixingRecipes.find(tanks);
+        if (r != null && r.output.getFluid() != null) t.setString(
+            "Mix",
+            r.output.getFluid()
+                .getName());
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        Fluid f = t.hasKey("Mix") ? net.minecraftforge.fluids.FluidRegistry.getFluid(t.getString("Mix")) : null;
+        if (f != null) tip.add(
+            EmbersWaila
+                .tr(t.getBoolean("W") ? "mixer.mixing" : "mixer.ready", f.getLocalizedName(new FluidStack(f, 1))));
+        else tip.add(EmbersWaila.tr("mixer.idle"));
+        if (sneaking) tip.add(EmbersWaila.tr("mixer.mixed", t.getInteger("Mixed")));
+        super.wailaLines(t, tip, sneaking);
     }
 }

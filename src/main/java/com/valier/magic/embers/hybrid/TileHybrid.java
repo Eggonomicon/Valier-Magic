@@ -1,8 +1,12 @@
 package com.valier.magic.embers.hybrid;
 
+import java.util.List;
+
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.tile.TileInventory;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberStorage;
@@ -78,6 +82,70 @@ public abstract class TileHybrid extends TileInventory implements IEmberStorage,
     @Override
     public boolean givesEmberTo(int side) {
         return false;
+    }
+
+    // ---- WAILA: starlight, the next job and its cost, or what the machine is missing
+
+    /** What the machine would do next and what it costs. */
+    public static final class Job {
+
+        /** Lang key {@code valiermagic.embers.waila.job.<kind>} (args: the item's name, the tier or level). */
+        public final String kind;
+        public final ItemStack item;
+        public final int tier;
+        public final double ember, starlight;
+
+        public Job(String kind, ItemStack item, int tier, double ember, double starlight) {
+            this.kind = kind;
+            this.item = item;
+            this.tier = tier;
+            this.ember = ember;
+            this.starlight = starlight;
+        }
+    }
+
+    /** The job this machine would do now, or null. Has no side effects (WAILA and the work loop both call it). */
+    public Job job() {
+        return null;
+    }
+
+    /** The WAILA line when there is no job: {@code valiermagic.embers.waila.<key>}. */
+    protected String idleKey() {
+        return "hybrid.idle";
+    }
+
+    @Override
+    protected boolean showContents() {
+        return true;
+    }
+
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setDouble("S", starlight.getStarlight());
+        t.setDouble("SC", starlight.getMaxStarlight());
+        Job j = job();
+        if (j == null) return;
+        NBTTagCompound k = stackTag(j.item);
+        k.setString("K", j.kind);
+        k.setInteger("T", j.tier);
+        k.setDouble("E", j.ember);
+        k.setDouble("S", j.starlight);
+        t.setTag("Job", k);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        if (t.hasKey("Job")) {
+            NBTTagCompound k = t.getCompoundTag("Job");
+            String name = stackName(k);
+            tip.add(EmbersWaila.tr("job." + k.getString("K"), name == null ? "?" : name, k.getInteger("T")));
+            tip.add(EmbersWaila.tr("hybrid.cost", fmt(k.getDouble("E")), fmt(k.getDouble("S"))));
+            if (t.getDouble("E") + 1e-9 < k.getDouble("E")) tip.add(EmbersWaila.tr("waiting.ember"));
+            if (t.getDouble("S") + 1e-9 < k.getDouble("S")) tip.add(EmbersWaila.tr("waiting.starlight"));
+        } else tip.add(EmbersWaila.tr(idleKey()));
+        tip.add(EmbersWaila.tr("starlight", fmt(t.getDouble("S")), fmt(t.getDouble("SC"))));
+        super.wailaLines(t, tip, sneaking);
     }
 
     @Override

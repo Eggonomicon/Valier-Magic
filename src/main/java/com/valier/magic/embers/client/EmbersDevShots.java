@@ -41,6 +41,8 @@ public final class EmbersDevShots {
         DevClient.add(new MvScene());
         DevClient.add(new MvTooltip());
         DevClient.add(nei("embers-15-nei-starforge.png", "valiermagic.starforge"));
+        DevClient.add(new WailaTable());
+        DevClient.add(new WailaDynamo());
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -59,6 +61,114 @@ public final class EmbersDevShots {
 
     static void set(WorldServer w, int x, int y, int z, Block b, int meta) {
         w.setBlock(x, y, z, b, meta, 3);
+    }
+
+    /**
+     * WAILA under the crosshair, HUD on: the camera 2 blocks north of the block at (x, y, z), looking down at its north
+     * face; {@code sneak} holds the sneak key for WAILA's longer view.
+     */
+    abstract static class WailaShot implements DevClient.Shot {
+
+        final String file;
+        final boolean sneak;
+
+        WailaShot(String file, boolean sneak) {
+            this.file = file;
+            this.sneak = sneak;
+        }
+
+        @Override
+        public String file() {
+            return file;
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        abstract Block block();
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            mc.thePlayer.inventory.currentItem = 8; // an empty hand
+            if (sneak) net.minecraft.client.settings.KeyBinding
+                .setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), true);
+            DevClient.camera(mc, x + 0.5, y + 1.5, z - 1.5, 0F, 27F);
+            boolean seen = mc.theWorld.getBlock(x, y, z) == block();
+            boolean aimed = mc.objectMouseOver != null && mc.objectMouseOver.blockX == x
+                && mc.objectMouseOver.blockY == y
+                && mc.objectMouseOver.blockZ == z;
+            if (t % 40 == 0) DevClient.log(file + " t=" + t + ": block seen " + seen + ", crosshair on it " + aimed);
+            return t >= 100 && seen && aimed || t >= 300;
+        }
+
+        @Override
+        public void after(Minecraft mc) {
+            if (sneak) net.minecraft.client.settings.KeyBinding
+                .setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), false);
+            DevClient.Shot.super.after(mc);
+        }
+    }
+
+    /** WAILA on a Socketing Table: its next job and cost, waiting for starlight, the host's level and sockets. */
+    static final class WailaTable extends WailaShot {
+
+        WailaTable() {
+            super("embers-16-waila-socketing-table.png", false);
+        }
+
+        @Override
+        Block block() {
+            return Content.socketingTable;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            w.setWorldTime(6000);
+            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++)
+                set(w, x + dx, y - 1, z + dz, (dx + dz & 1) == 0 ? Content.archaicBricks : Content.caminiteBricks, 0);
+            set(w, x, y, z, Content.socketingTable, 0);
+            ItemStack pick = new ItemStack(Items.iron_pickaxe);
+            SocketHosts.enableHeat(pick);
+            for (int lv = 0; lv < 2; lv++) {
+                SocketHosts.addHeat(pick, SocketHosts.heatToTemper(lv));
+                SocketHosts.temper(pick);
+            }
+            SocketHosts.raiseSocket(pick, 1);
+            SocketHosts.insert(pick, new ItemStack(Content.blastingCore, 1, 0));
+            if (w.getTileEntity(x, y, z) instanceof com.valier.magic.embers.hybrid.TileSocketingTable table) {
+                table.setInventorySlotContents(com.valier.magic.embers.hybrid.TileSocketingTable.HOST, pick);
+                table.setInventorySlotContents(
+                    com.valier.magic.embers.hybrid.TileSocketingTable.PART,
+                    new ItemStack(Content.superheater, 1, 1));
+                table.addEmber(8000, false);
+            }
+        }
+    }
+
+    /** WAILA on an Ember Dynamo feeding a Kindler, sneaking: EU/t, the EU total, ember and its flow out. */
+    static final class WailaDynamo extends WailaShot {
+
+        WailaDynamo() {
+            super("embers-17-waila-dynamo-sneaking.png", true);
+        }
+
+        @Override
+        Block block() {
+            return Content.emberDynamo;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            w.setWorldTime(6000);
+            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++)
+                set(w, x + dx, y - 1, z + dz, (dx + dz & 1) == 0 ? Content.archaicBricks : Content.caminiteBricks, 0);
+            set(w, x, y, z, Content.emberDynamo, 0);
+            set(w, x + 1, y, z, Content.emberKindler, 0);
+            if (w.getTileEntity(x, y, z) instanceof com.valier.magic.embers.tile.TileEmberDynamo d)
+                d.addEmber(8000, false);
+        }
     }
 
     /** All the machines in a row, linked emitter to receptor and firing, an Ancient Golem beside them. */

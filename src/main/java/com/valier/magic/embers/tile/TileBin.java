@@ -56,4 +56,10 @@ public class TileBin extends TileInventory {
     public boolean canExtractItem(int slot, ItemStack stack, int side) {
         return side != 1;
     }
+
+    // ---- WAILA
+    @Override
+    protected boolean showContents() {
+        return true;
+    }
 }

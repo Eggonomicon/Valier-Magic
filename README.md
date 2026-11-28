@@ -61,6 +61,12 @@ Sorcery, warm brass for Embers, blended on shared tabs. Textures come from `tool
 - **Saved per player:** persisted player NBT `ValierMagic.Research`. `/vmagic research grant|revoke|list|reset
   <player> [id|tab:<id>|all]` (ops).
 
+## WAILA
+Every block of both schools shows what it is doing under the crosshair: ember and starlight held and flowing, tanks
+and contents, EU/t, progress, a machine's next job and its cost. Sneaking shows more. The server sends this data only
+while a player looks at a block. Each school registers its provider by IMC only when WAILA is loaded, so Valier Magic
+runs without it (`embers/compat`, `sorcery/compat`). Each school's provider can be switched off in WAILA's options.
+
 ## Tests
 Self-tests run on a test server started with `-Dvaliermagic.selftest=true`:
 

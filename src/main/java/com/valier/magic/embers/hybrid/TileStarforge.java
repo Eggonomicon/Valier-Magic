@@ -1,8 +1,12 @@
 package com.valier.magic.embers.hybrid;
 
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 
 import com.valier.magic.embers.EmbersConfig;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.perf.MagicScheduler;
 import com.valier.magic.socket.SocketHosts;
 import com.valier.magic.socket.SocketPower;
@@ -36,14 +40,40 @@ public class TileStarforge extends TileHybrid {
         return EmbersConfig.forgeStarlight * SocketPower.tierBase(level - FIRST_LEVEL);
     }
 
+    /** The temper it would do now (a host at level 2 or 3 with enough heat, the output empty), or null. */
+    @Override
+    public Job job() {
+        ItemStack host = slots[HOST];
+        if (host == null || slots[OUT] != null || !SocketHosts.canTemper(host)) return null;
+        int lv = SocketHosts.level(host);
+        if (!handles(lv)) return null;
+        return new Job("temper", host, lv + 1, emberCost(lv), starlightCost(lv));
+    }
+
+    @Override
+    protected String idleKey() {
+        return "forge.idle";
+    }
+
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        EmbersWaila.putHost(t, slots[HOST]);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        EmbersWaila.hostLines(t, tip, sneaking);
+        super.wailaLines(t, tip, sneaking);
+    }
+
     @Override
     protected int serverWork(long now) {
+        Job j = job();
+        if (j == null) return MagicScheduler.SLEEP;
+        boolean neighbours = pullStarlight(j.starlight);
+        if (!pay(j.ember, j.starlight)) return neighbours ? 20 : MagicScheduler.SLEEP;
         ItemStack host = slots[HOST];
-        if (host == null || slots[OUT] != null || !SocketHosts.canTemper(host)) return MagicScheduler.SLEEP;
-        int lv = SocketHosts.level(host);
-        if (!handles(lv)) return MagicScheduler.SLEEP;
-        boolean neighbours = pullStarlight(starlightCost(lv));
-        if (!pay(emberCost(lv), starlightCost(lv))) return neighbours ? 20 : MagicScheduler.SLEEP;
         ItemStack out = host.copy();
         SocketHosts.temper(out);
         slots[HOST] = null;

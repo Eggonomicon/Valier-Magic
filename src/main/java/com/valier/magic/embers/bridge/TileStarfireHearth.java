@@ -1,5 +1,7 @@
 package com.valier.magic.embers.bridge;
 
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -7,7 +9,9 @@ import net.minecraftforge.oredict.OreDictionary;
 
 import com.valier.magic.embers.Content;
 import com.valier.magic.embers.EmbersConfig;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.tile.TileInventory;
+import com.valier.magic.energy.FlowMeter;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberStorage;
 import com.valier.magic.energy.starlight.IStarlightHandler;
@@ -68,7 +72,8 @@ public class TileStarfireHearth extends TileInventory implements IEmberStorage, 
         double burn = Math.min(starlight.getStarlight(), room);
         if (burn > 1e-9) {
             starlight.setStarlight(starlight.getStarlight() - burn);
-            ember.addEmber(burn * EmbersConfig.emberPerStarlight, false);
+            countIn(ember.addEmber(burn * EmbersConfig.emberPerStarlight, false));
+            starIn.add(now, burn);
             starlightIn += burn;
             emberOut += burn * EmbersConfig.emberPerStarlight;
             syncSoon();
@@ -77,6 +82,7 @@ public class TileStarfireHearth extends TileInventory implements IEmberStorage, 
         if (isRockCrystal(slots[CRYSTAL]) && slots[KINDLED] == null) {
             if (ember.getEmber() + 1e-9 >= EmbersConfig.kindleEmber) {
                 ember.removeEmber(EmbersConfig.kindleEmber, false);
+                countOut(EmbersConfig.kindleEmber);
                 ItemStack out = new ItemStack(Content.kindledCrystal);
                 if (slots[CRYSTAL].hasTagCompound()) out.setTagCompound(
                     (NBTTagCompound) slots[CRYSTAL].getTagCompound()
@@ -141,5 +147,33 @@ public class TileStarfireHearth extends TileInventory implements IEmberStorage, 
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         starlight.setStarlight(tag.getDouble("Starlight"));
+    }
+
+    // ---- WAILA
+    private final FlowMeter starIn = new FlowMeter();
+
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setDouble("S", starlight.getStarlight());
+        t.setDouble("SC", starlight.getMaxStarlight());
+        t.setDouble("SIn", starIn.perSecond(MagicScheduler.INSTANCE.now()));
+        t.setDouble("Rate", EmbersConfig.emberPerStarlight);
+        if (isRockCrystal(slots[CRYSTAL]) && slots[KINDLED] == null) t.setDouble("Kindle", EmbersConfig.kindleEmber);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        tip.add(EmbersWaila.tr("starlight", fmt(t.getDouble("S")), fmt(t.getDouble("SC"))));
+        double in = t.getDouble("SIn");
+        if (in > 0) tip.add(EmbersWaila.tr("hearth.burn", fmt(in), fmt(in * t.getDouble("Rate"))));
+        else tip.add(EmbersWaila.tr("hearth.idle"));
+        if (t.hasKey("Kindle")) tip.add(EmbersWaila.tr("hearth.kindle", fmt(t.getDouble("Kindle"))));
+        super.wailaLines(t, tip, sneaking);
+    }
+
+    @Override
+    protected boolean showContents() {
+        return true;
     }
 }

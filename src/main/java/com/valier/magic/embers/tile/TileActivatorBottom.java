@@ -1,11 +1,14 @@
 package com.valier.magic.embers.tile;
 
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 
 import com.valier.magic.embers.EmbersConfig;
 import com.valier.magic.embers.EmbersModule;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.net.EmbersNet;
 import com.valier.magic.embers.recipe.EmberValues;
 import com.valier.magic.perf.MagicScheduler;
@@ -104,5 +107,35 @@ public class TileActivatorBottom extends TileInventory {
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         startedAt = 0; // the scheduler's clock restarts with the server; begin the item again
+    }
+
+    // ---- WAILA
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setInteger("Burnt", burnt);
+        if (slots[0] == null) return;
+        long since = startedAt > 0 ? MagicScheduler.INSTANCE.now() - startedAt : 0;
+        t.setFloat("P", (float) (since / (double) Math.max(1, EmbersConfig.activatorTime)));
+        t.setTag("Burn", stackTag(slots[0]));
+        t.setDouble("V", EmberValues.get(slots[0]));
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        if (t.hasKey("Burn")) tip.add(
+            EmbersWaila.tr(
+                "activator.burning",
+                stackName(t.getCompoundTag("Burn")),
+                pct(t.getFloat("P")),
+                fmt(t.getDouble("V"))));
+        else tip.add(EmbersWaila.tr("activator.idle"));
+        if (sneaking) tip.add(EmbersWaila.tr("activator.burnt", t.getInteger("Burnt")));
+        super.wailaLines(t, tip, sneaking);
+    }
+
+    @Override
+    protected boolean showContents() {
+        return true;
     }
 }

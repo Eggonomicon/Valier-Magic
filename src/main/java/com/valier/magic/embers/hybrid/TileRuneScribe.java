@@ -56,20 +56,33 @@ public class TileRuneScribe extends TileHybrid {
         return EmbersConfig.runeStarlight * SocketPower.tierBase(tier);
     }
 
+    /** The rune it would cut now (2 plates of a rune tier, a stencil, room in the output), or null. */
     @Override
-    protected int serverWork(long now) {
+    public Job job() {
         ItemStack plate = slots[PLATE], stencil = slots[STENCIL];
-        if (plate == null || stencil == null || plate.stackSize < PLATES_PER_RUNE) return MagicScheduler.SLEEP;
+        if (plate == null || stencil == null || plate.stackSize < PLATES_PER_RUNE) return null;
         int tier = tierOf(plate);
         ItemStack rune = ItemRuneStencil.runeOf(stencil, tier);
-        if (tier < 0 || rune == null) return MagicScheduler.SLEEP;
+        if (tier < 0 || rune == null) return null;
         ItemStack out = slots[OUT];
-        if (out != null && (!out.isItemEqual(rune) || out.stackSize >= out.getMaxStackSize()))
-            return MagicScheduler.SLEEP;
-        boolean neighbours = pullStarlight(starlightCost(tier));
-        if (!pay(emberCost(tier), starlightCost(tier))) return neighbours ? 20 : MagicScheduler.SLEEP;
+        if (out != null && (!out.isItemEqual(rune) || out.stackSize >= out.getMaxStackSize())) return null;
+        return new Job("rune", rune, tier, emberCost(tier), starlightCost(tier));
+    }
+
+    @Override
+    protected String idleKey() {
+        return "scribe.idle";
+    }
+
+    @Override
+    protected int serverWork(long now) {
+        Job j = job();
+        if (j == null) return MagicScheduler.SLEEP;
+        boolean neighbours = pullStarlight(j.starlight);
+        if (!pay(j.ember, j.starlight)) return neighbours ? 20 : MagicScheduler.SLEEP;
         decrStackSize(PLATE, PLATES_PER_RUNE);
-        if (out == null) slots[OUT] = rune;
+        ItemStack out = slots[OUT];
+        if (out == null) slots[OUT] = j.item;
         else out.stackSize++;
         cut++;
         onSlotsChanged();
