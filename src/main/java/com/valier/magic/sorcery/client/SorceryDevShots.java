@@ -41,6 +41,35 @@ public final class SorceryDevShots {
 
             @Override
             public String file() {
+                return "sorcery-6-nei-table.png";
+            }
+
+            @Override
+            public boolean hideGui() {
+                return false;
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 2) {
+                    boolean ok = codechicken.nei.recipe.GuiCraftingRecipe
+                        .openRecipeGui(com.valier.magic.sorcery.nei.LuminousTableNei.ID);
+                    DevClient.log(
+                        "NEI " + com.valier.magic.sorcery.nei.LuminousTableNei.ID
+                            + " opened: "
+                            + ok
+                            + " ("
+                            + mc.currentScreen
+                            + ")");
+                }
+                if (t == 10) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+                return t >= 20;
+            }
+        });
+        DevClient.add(new DevClient.Shot() {
+
+            @Override
+            public String file() {
                 return "sorcery-5-creative-tab.png";
             }
 
@@ -103,6 +132,7 @@ public final class SorceryDevShots {
             w.setBlock(x + 1, y, z - 2, SorceryBlocks.aquamarineOre);
             w.setBlock(x - 3, y, z - 2, SorceryBlocks.marbleStairs);
             w.setBlock(x + 3, y, z - 2, SorceryBlocks.marbleSlab);
+            w.setBlock(x, y, z - 2, SorceryBlocks.starlightGenerator);
         }
 
         @Override

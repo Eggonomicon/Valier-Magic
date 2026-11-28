@@ -1,0 +1,206 @@
+package com.valier.magic.sorcery.machine;
+
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraftforge.common.util.ForgeDirection;
+
+import com.valier.magic.energy.starlight.IStarlightHandler;
+import com.valier.magic.energy.starlight.IStarlightStorage;
+import com.valier.magic.energy.starlight.StarlightStorage;
+import com.valier.magic.perf.MagicScheduler;
+import com.valier.magic.sorcery.SorceryConfig;
+import com.valier.magic.sorcery.sky.SkyEvents;
+import com.valier.magic.sorcery.sky.Starlight;
+
+import gregtech.api.interfaces.tileentity.IEnergyConnected;
+
+/**
+ * The Starlight Generator: gathers starlight under the night sky (like a Luminous Crafting Table, at
+ * {@link SorceryConfig#generatorRate} times its rate) into a bank, takes more from neighbours through the starlight API
+ * (lenses, Valier Embers' Ember Prism), and pays it out as GregTech EU at {@link SorceryConfig#euPerStarlight} EU per
+ * starlight: at most one amp at its tier's voltage a tick (Mk I: 32 V, LV), so it can't overload a cable. Any GT
+ * energy acceptor next to it takes it, Valier Grid Plugs included.
+ * <p>
+ * Nothing ticks: it is a {@link MagicScheduler.Worker}. It runs every tick while it is sending, every 4 ticks while it
+ * gathers at night, and every 2 seconds when there is nothing to do (day, empty bank, nobody to take power). Energy
+ * acceptors around it are looked up again only after a neighbour changes.
+ */
+public class TileStarlightGenerator extends TileEntity
+    implements MagicScheduler.Worker, IEnergyConnected, IStarlightHandler {
+
+    /** Voltage per tier (meta): Mk I LV ... */
+    public static final long[] VOLTS = { 32, 128, 512, 2048 };
+
+    public final StarlightStorage bank = new StarlightStorage(SorceryConfig.generatorBuffer, Double.MAX_VALUE, 0) {
+
+        @Override
+        public double addStarlight(double add, boolean simulate) {
+            double ok = super.addStarlight(add, simulate);
+            if (!simulate && ok > 0) wake();
+            return ok;
+        }
+    };
+    /** Self-tests and the status line: EU sent since placed (not saved), and starlight gathered at the last look. */
+    public long euOut;
+    public double lastGather;
+    private final IEnergyConnected[] targets = new IEnergyConnected[6];
+    private boolean rescan = true;
+    private byte colour = -1;
+
+    public int tier() {
+        return worldObj == null ? 0 : Math.max(0, Math.min(VOLTS.length - 1, getBlockMetadata()));
+    }
+
+    public long volts() {
+        return VOLTS[tier()];
+    }
+
+    @Override
+    public boolean canUpdate() {
+        return false; // the scheduler drives it
+    }
+
+    @Override
+    public void validate() {
+        super.validate();
+        if (worldObj != null && !worldObj.isRemote) MagicScheduler.INSTANCE.schedule(worldObj, this, 1);
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        if (worldObj != null) MagicScheduler.INSTANCE.remove(worldObj, this);
+    }
+
+    @Override
+    public void onChunkUnload() {
+        super.onChunkUnload();
+        if (worldObj != null) MagicScheduler.INSTANCE.remove(worldObj, this);
+    }
+
+    @Override
+    public boolean isWorkerValid() {
+        return !isInvalid() && worldObj != null && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
+    }
+
+    @Override
+    public String costPart() {
+        return "sorcery.generator";
+    }
+
+    void wake() {
+        if (worldObj != null && !worldObj.isRemote) MagicScheduler.INSTANCE.wake(worldObj, this);
+    }
+
+    /** A neighbour block changed: look the energy acceptors up again. */
+    public void neighbourChanged() {
+        rescan = true;
+        wake();
+    }
+
+    /** Gathers {@code ticks} ticks' worth of starlight at once. */
+    public void gather(int ticks) {
+        double s = Starlight.at(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord)
+            * SorceryConfig.generatorRate;
+        lastGather = s;
+        if (s > 0) bank.addStarlight(s * ticks, false);
+    }
+
+    @Override
+    public int work(long now) {
+        if (now % 4 == 0) gather(4);
+        long v = volts();
+        double perAmp = v / SorceryConfig.euPerStarlight;
+        long amps = Math.min(1, (long) Math.floor(bank.getStarlight() / perAmp));
+        if (amps > 0) {
+            if (rescan) scan();
+            long sent = 0;
+            for (int s = 0; s < 6 && sent < amps; s++) {
+                IEnergyConnected c = targets[s];
+                if (c == null) continue;
+                if (((TileEntity) c).isInvalid()) {
+                    rescan = true;
+                    continue;
+                }
+                ForgeDirection from = ForgeDirection.getOrientation(s)
+                    .getOpposite();
+                if (!c.inputEnergyFrom(from)) continue;
+                long took = c.injectEnergyUnits(from, v, amps - sent);
+                if (took > 0) sent += took;
+            }
+            if (sent > 0) {
+                bank.setStarlight(bank.getStarlight() - sent * perAmp);
+                euOut += sent * v;
+                markDirty();
+                return 1;
+            }
+        }
+        // Nothing sent: keep gathering at night (every 4 ticks), otherwise look again in 2 seconds.
+        boolean full = bank.getStarlight() >= bank.getMaxStarlight();
+        if (lastGather > 0 && !full) return (int) (4 - now % 4);
+        return 40;
+    }
+
+    private void scan() {
+        rescan = false;
+        for (int s = 0; s < 6; s++) {
+            ForgeDirection d = ForgeDirection.getOrientation(s);
+            int x = xCoord + d.offsetX, y = yCoord + d.offsetY, z = zCoord + d.offsetZ;
+            targets[s] = null;
+            if (y < 0 || y > 255 || !worldObj.blockExists(x, y, z)) continue;
+            TileEntity te = worldObj.getTileEntity(x, y, z);
+            if (te instanceof IEnergyConnected && te != this) targets[s] = (IEnergyConnected) te;
+        }
+    }
+
+    // ---- starlight API: anything can top the bank up, nothing takes from it
+
+    @Override
+    public IStarlightStorage getStarlightStorage(ForgeDirection side) {
+        return bank;
+    }
+
+    // ---- GregTech: a source on every side
+
+    @Override
+    public long injectEnergyUnits(ForgeDirection side, long voltage, long amperage) {
+        return 0;
+    }
+
+    @Override
+    public boolean inputEnergyFrom(ForgeDirection side) {
+        return false;
+    }
+
+    @Override
+    public boolean outputsEnergyTo(ForgeDirection side) {
+        return true;
+    }
+
+    @Override
+    public byte getColorization() {
+        return colour;
+    }
+
+    @Override
+    public byte setColorization(byte c) {
+        return colour = c;
+    }
+
+    // ---- saving
+
+    @Override
+    public void writeToNBT(NBTTagCompound tag) {
+        super.writeToNBT(tag);
+        bank.writeToNBT(tag, "Starlight");
+        tag.setByte("Colour", colour);
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound tag) {
+        super.readFromNBT(tag);
+        bank.readFromNBT(tag, "Starlight");
+        colour = tag.hasKey("Colour") ? tag.getByte("Colour") : -1;
+        rescan = true;
+    }
+}

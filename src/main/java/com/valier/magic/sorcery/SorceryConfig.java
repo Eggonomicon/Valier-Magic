@@ -29,6 +29,13 @@ public final class SorceryConfig {
     /** Starlight a Luminous Crafting Table gathers per tick at the best spot on a clear, full-moon midnight. */
     public static double tableRate = 1.0;
 
+    // generator
+    /** EU per starlight in the Starlight Generator (between Valier Embers' Hearth, 32, and Prism, 128: no loop). */
+    public static double euPerStarlight = 64;
+    /** A Starlight Generator gathers this many times what a Luminous Crafting Table does. */
+    public static double generatorRate = 2.0;
+    public static int generatorBuffer = 2000;
+
     // world generation
     public static boolean worldGen = true;
     /**
@@ -87,6 +94,21 @@ public final class SorceryConfig {
                 "Starlight a Luminous Crafting Table gathers per tick at the best spot on a clear, full-moon midnight")
             .getDouble();
 
+        euPerStarlight = c.get(
+            "sorcery.generator",
+            "euPerStarlight",
+            64.0,
+            "EU per starlight in the Starlight Generator. Keep it between Valier Embers' Starfire Hearth (32) and Ember Prism (128), or ember and starlight make free power")
+            .getDouble();
+        generatorRate = c
+            .get(
+                "sorcery.generator",
+                "gatherRate",
+                2.0,
+                "A Starlight Generator gathers this many times what a Luminous Crafting Table does")
+            .getDouble();
+        generatorBuffer = c
+            .getInt("buffer", "sorcery.generator", 2000, 100, 1000000, "Starlight a Starlight Generator can bank");
         worldGen = c.getBoolean(
             "worldGen",
             "sorcery.worldgen",

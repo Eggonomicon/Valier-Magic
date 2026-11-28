@@ -52,6 +52,34 @@ final class PerfTest {
             for (TileLuminousTable t : tables) filled &= t.starlight > 0;
             check(filled, "and every one of them gathered starlight");
 
+            // 256 generators gathering at night, nobody to take power: run as the scheduler would (each when it asked).
+            List<com.valier.magic.sorcery.machine.TileStarlightGenerator> gens = new ArrayList<>();
+            int gx0 = x0, gz0 = z0 + 70;
+            SelfTest.load(w, (gx0 >> 4) - 1, (gz0 >> 4) - 1, (gx0 >> 4) + 3, (gz0 >> 4) + 3);
+            for (int i = 0; i < 16; i++) for (int k = 0; k < 16; k++) {
+                w.setBlock(gx0 + i * 2, y, gz0 + k * 2, SorceryBlocks.starlightGenerator, 0, 2);
+                TileEntity te = w.getTileEntity(gx0 + i * 2, y, gz0 + k * 2);
+                if (te instanceof com.valier.magic.sorcery.machine.TileStarlightGenerator)
+                    gens.add((com.valier.magic.sorcery.machine.TileStarlightGenerator) te);
+            }
+            long[] next = new long[gens.size()];
+            long g0 = System.nanoTime();
+            for (int tt = 0; tt < 400; tt++) {
+                long now = w.getTotalWorldTime() + tt;
+                for (int i = 0; i < gens.size(); i++) if (next[i] <= now) {
+                    int r = gens.get(i)
+                        .work(now);
+                    next[i] = r < 0 ? Long.MAX_VALUE : now + r;
+                }
+            }
+            double gms = (System.nanoTime() - g0) / 1e6 / 400;
+            log(String.format("256 generators: %.4f ms a tick", gms));
+            check(
+                gens.size() == 256 && gms < 0.5,
+                String.format("256 Starlight Generators at night cost %.3f ms a tick (limit 0.5)", gms));
+            for (int i = 0; i < 16; i++) for (int k = 0; k < 16; k++)
+                w.setBlock(gx0 + i * 2, y, gz0 + k * 2, net.minecraft.init.Blocks.air, 0, 2);
+
             long s2 = System.nanoTime();
             for (int i = 0; i < 20; i++) WandScanner.scan(w, x0 + 30, z0 + 30, 24, 40);
             double wand = (System.nanoTime() - s2) / 1e6 / 20;

@@ -211,6 +211,35 @@ def luminous_table():
     save(bottom, 'blocks', 'luminous_table_bottom.png')
 
 
+def starlight_generator():
+    """An LV-grey machine casing; on top a ring of Dawnstone round a lens onto the night sky; sides with a glowing
+    blue-white window and Dawnstone bands."""
+    casing = (150, 152, 160)
+    dawn = (166, 120, 60)
+    top = noise_img(16, casing, 0.08, 31)
+    d = ImageDraw.Draw(top)
+    d.ellipse([2, 2, 13, 13], fill=dawn + (255,))
+    d.ellipse([4, 4, 11, 11], fill=(22, 26, 64, 255))
+    px = top.load()
+    for (x, y) in ((6, 6), (9, 7), (7, 9), (8, 5)):
+        px[x, y] = (210, 225, 255, 255)
+    px[5, 5] = (255, 255, 255, 220)
+    bevel(top, shade(casing, 1.2)[:3], shade(casing, 0.6)[:3])
+    save(top, 'blocks', 'starlight_generator_top.png')
+    side = noise_img(16, casing, 0.08, 32)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 2, 15, 3], fill=dawn + (255,))
+    ds.rectangle([0, 12, 15, 13], fill=dawn + (255,))
+    ds.rectangle([5, 5, 10, 10], fill=(30, 40, 96, 255))
+    ds.rectangle([6, 6, 9, 9], fill=(120, 160, 255, 255))
+    side.load()[7, 7] = (235, 245, 255, 255)
+    bevel(side, shade(casing, 1.2)[:3], shade(casing, 0.6)[:3])
+    save(side, 'blocks', 'starlight_generator_side.png')
+    bottom = noise_img(16, casing, 0.08, 33)
+    bevel(bottom, shade(casing, 1.2)[:3], shade(casing, 0.6)[:3])
+    save(bottom, 'blocks', 'starlight_generator_bottom.png')
+
+
 # ---------------------------------------------------------------- items
 
 def item(draw_fn, name):
@@ -381,6 +410,7 @@ def main():
     rock_crystal_ore()
     aquamarine_ore()
     luminous_table()
+    starlight_generator()
     for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'),
                      (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome')):
         item(fn, name)

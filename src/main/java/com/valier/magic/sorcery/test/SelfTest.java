@@ -30,6 +30,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.tome", () -> new Step(TomeTest::run));
         SelfTests.register("sorcery.recipes", () -> new Step(RecipeTest::run));
         SelfTests.register("sorcery.perf", () -> new Step(PerfTest::run));
+        SelfTests.register("sorcery.generator", GeneratorTest::new);
     }
 
     /** A step that does all its checks in {@link #begin()}. */
