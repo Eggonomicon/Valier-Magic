@@ -16,7 +16,8 @@ import gregtech.api.util.GTOreDictUnificator;
 /**
  * Stamper recipes: Bar Stamp, {@code stamper.barMb} of molten metal -> one ingot; Plate Stamp, {@code stamper.plateMb}
  * (216, GT's Steam Age 3 ingots to 2 plates) -> one plate; Flat Stamp, an Ember Crystal -> 6 Ember Shards. Outputs are
- * GregTech's own (unified) ingots and plates.
+ * GregTech's own (unified) ingots and plates. Other packages add stamps through {@link #EXTRAS} (forged tools: the part
+ * stamps).
  */
 public final class StampingRecipes {
 
@@ -27,21 +28,43 @@ public final class StampingRecipes {
         public final ItemStack output;
         public final int fluidAmount;
         public final boolean consumesItem;
+        /** A research event ({@code Codex.event}) for the Stamper's owner each time this recipe stamps, or null. */
+        public final String event;
 
-        Recipe(ItemStack output, int fluidAmount, boolean consumesItem) {
+        public Recipe(ItemStack output, int fluidAmount, boolean consumesItem) {
+            this(output, fluidAmount, consumesItem, null);
+        }
+
+        public Recipe(ItemStack output, int fluidAmount, boolean consumesItem, String event) {
             this.output = output;
             this.fluidAmount = fluidAmount;
             this.consumesItem = consumesItem;
+            this.event = event;
         }
     }
 
+    /** Stamps another package adds (forged tools: head, binding and handle stamps). */
+    public interface Extra {
+
+        boolean isStamp(ItemStack s);
+
+        /** The recipe for one of its stamps, the base's item and molten metal, or null. */
+        Recipe find(ItemStack stamp, ItemStack input, FluidStack fluid);
+    }
+
+    public static final List<Extra> EXTRAS = new java.util.ArrayList<>();
+
     public static boolean isStamp(ItemStack s) {
-        return s != null && (s.getItem() == Content.stampBar || s.getItem() == Content.stampPlate
-            || s.getItem() == Content.stampFlat);
+        if (s == null) return false;
+        if (s.getItem() == Content.stampBar || s.getItem() == Content.stampPlate || s.getItem() == Content.stampFlat)
+            return true;
+        for (Extra x : EXTRAS) if (x.isStamp(s)) return true;
+        return false;
     }
 
     public static Recipe find(ItemStack stamp, ItemStack input, FluidStack fluid) {
         if (stamp == null) return null;
+        for (Extra x : EXTRAS) if (x.isStamp(stamp)) return x.find(stamp, input, fluid);
         if (stamp.getItem() == Content.stampFlat) {
             if (input != null && input.getItem() == Content.crystalEmber)
                 return new Recipe(new ItemStack(Content.shardEmber, 6), 0, true);

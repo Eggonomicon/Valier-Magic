@@ -109,6 +109,47 @@ public abstract class TileHybrid extends TileInventory implements IEmberStorage,
         return null;
     }
 
+    // ---- extra job kinds from other packages (forged tools: rune etching, head folding)
+
+    /**
+     * A job kind another package adds to a hybrid machine without changing the machine's own work (forged tools:
+     * etching a rune into a tool part at the Rune Scribe, folding a head at the Starforge). A machine that takes extra
+     * jobs keeps a static list of them; it asks for its own job first, pays an extra job's ember and starlight the same
+     * way, then calls {@link #finish}.
+     */
+    public interface ExtraJob {
+
+        /** Can {@code s} go into {@code slot} for this job (on top of the machine's own rules)? */
+        boolean accepts(TileHybrid machine, int slot, ItemStack s);
+
+        /** The job the machine's slots allow now, or null. No side effects (WAILA calls it too). */
+        Job job(TileHybrid machine);
+
+        /** Does the job, already paid for: takes its inputs from the machine's slots and fills the output. */
+        void finish(TileHybrid machine, Job job);
+    }
+
+    /** The first extra job with work now, or null. */
+    protected final ExtraJob extraFor(List<ExtraJob> extras) {
+        for (ExtraJob x : extras) if (x.job(this) != null) return x;
+        return null;
+    }
+
+    /** Whether any extra job takes {@code s} in {@code slot}. */
+    protected final boolean extraAccepts(List<ExtraJob> extras, int slot, ItemStack s) {
+        for (ExtraJob x : extras) if (x.accepts(this, slot, s)) return true;
+        return false;
+    }
+
+    /** Runs one extra job as the machine runs its own: starlight pulled, both costs paid, then done. */
+    protected final int runExtra(ExtraJob x, Job j, int again) {
+        boolean neighbours = pullStarlight(j.starlight);
+        if (!pay(j.ember, j.starlight)) return neighbours ? 20 : com.valier.magic.perf.MagicScheduler.SLEEP;
+        x.finish(this, j);
+        onSlotsChanged();
+        return again;
+    }
+
     /** The WAILA line when there is no job: {@code valiermagic.embers.waila.<key>}. */
     protected String idleKey() {
         return "hybrid.idle";

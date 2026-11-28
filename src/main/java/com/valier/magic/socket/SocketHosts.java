@@ -119,6 +119,7 @@ public final class SocketHosts {
             || i instanceof ItemBow
             || i instanceof ItemHoe) return true;
         if (gtTool(i)) return true; // GregTech tools: hammers, wrenches, drills, saws ...
+        if (i instanceof ISocketHost) return true; // items that say so (forged tools, ember weapons)
         Set<String> classes = i.getToolClasses(s);
         return classes != null && !classes.isEmpty();
     }
@@ -156,6 +157,8 @@ public final class SocketHosts {
     /** How good the host is (0 = wood/leather ... ), from its harvest level or armour. */
     public static int hostTier(ItemStack s) {
         Item i = s.getItem();
+        // an item that decides its own tier (forged tools: from their parts)
+        if (i instanceof ISocketHost h) return Math.max(0, Math.min(10, h.hostTier(s)));
         int t = 0;
         if (i instanceof ItemArmor a) {
             int total = 0;
@@ -275,7 +278,7 @@ public final class SocketHosts {
      */
     public static void addHeat(ItemStack s, int amount) {
         NBTTagCompound t = tag(s);
-        if (t == null || amount <= 0) return;
+        if (t == null || amount <= 0 || !socketsWork(s)) return;
         double factor = 1;
         for (Active a : parsed(s).actives) factor *= a.effect.heatMultiplier(s, a.power);
         int heat = (int) Math.round(amount * factor);
@@ -377,9 +380,18 @@ public final class SocketHosts {
         return parsed(s).powerByType;
     }
 
-    /** Every effect that runs for this host: its socketed types, then its active sets. */
+    /**
+     * Every effect that runs for this host: its socketed types, then its active sets. None while an
+     * {@link ISocketHost} says its sockets rest (a broken forged tool); they stay socketed.
+     */
     public static List<Active> effects(ItemStack s) {
+        if (!socketsWork(s)) return Collections.emptyList();
         return parsed(s).actives;
+    }
+
+    /** False only for an {@link ISocketHost} whose sockets rest now (a broken forged tool). */
+    public static boolean socketsWork(ItemStack s) {
+        return s == null || !(s.getItem() instanceof ISocketHost h) || h.socketsWork(s);
     }
 
     /** The first free open socket that takes a socketable of {@code tier}, or -1. */

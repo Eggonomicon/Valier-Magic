@@ -15,7 +15,8 @@ import com.valier.magic.socket.SocketPower;
  * Starforge (MV, both schools): tempers hosts to levels 3 and 4, with ember for the heat and starlight for the quench.
  * The Dawnstone Anvil only reaches level 2; the Inferno Forge (HV) will take levels 5 and 6. Slot 0: a heat-full host;
  * slot 1: the tempered host. A temper from level L costs {@code forgeEmber}/{@code forgeStarlight} x 1.6^(L - 2).
- * Pipes put hosts in and take them out. It works when a host, ember or starlight arrives and sleeps otherwise.
+ * Pipes put hosts in and take them out. It works when a host, ember or starlight arrives and sleeps otherwise. Other
+ * packages add job kinds through {@link #EXTRA_JOBS} (forged tools: folding a tool head).
  */
 public class TileStarforge extends TileHybrid {
 
@@ -40,9 +41,22 @@ public class TileStarforge extends TileHybrid {
         return EmbersConfig.forgeStarlight * SocketPower.tierBase(level - FIRST_LEVEL);
     }
 
-    /** The temper it would do now (a host at level 2 or 3 with enough heat, the output empty), or null. */
+    /**
+     * Job kinds other packages add (forged tools: folding a head in the host slot); see {@link TileHybrid.ExtraJob}.
+     */
+    public static final java.util.List<ExtraJob> EXTRA_JOBS = new java.util.ArrayList<>();
+
+    /** The temper it would do now, else an extra job's (folding), or null. */
     @Override
     public Job job() {
+        Job j = temperJob();
+        if (j != null) return j;
+        ExtraJob x = extraFor(EXTRA_JOBS);
+        return x == null ? null : x.job(this);
+    }
+
+    /** The temper it would do now (a host at level 2 or 3 with enough heat, the output empty), or null. */
+    private Job temperJob() {
         ItemStack host = slots[HOST];
         if (host == null || slots[OUT] != null || !SocketHosts.canTemper(host)) return null;
         int lv = SocketHosts.level(host);
@@ -69,8 +83,11 @@ public class TileStarforge extends TileHybrid {
 
     @Override
     protected int serverWork(long now) {
-        Job j = job();
-        if (j == null) return MagicScheduler.SLEEP;
+        Job j = temperJob();
+        if (j == null) {
+            ExtraJob x = extraFor(EXTRA_JOBS);
+            return x == null ? MagicScheduler.SLEEP : runExtra(x, x.job(this), MagicScheduler.SLEEP);
+        }
         boolean neighbours = pullStarlight(j.starlight);
         if (!pay(j.ember, j.starlight)) return neighbours ? 20 : MagicScheduler.SLEEP;
         ItemStack host = slots[HOST];
@@ -86,7 +103,7 @@ public class TileStarforge extends TileHybrid {
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack s) {
-        return slot == HOST && SocketHosts.hasHeat(s);
+        return slot == HOST && (SocketHosts.hasHeat(s) || extraAccepts(EXTRA_JOBS, slot, s));
     }
 
     @Override

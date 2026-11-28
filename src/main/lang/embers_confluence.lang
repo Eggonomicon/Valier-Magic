@@ -1,0 +1,15 @@
+item.valiermagic.confluence_codex.name=Confluence Codex
+item.valiermagic.confluence_codex.tip=The one book of Valier Magic: ember and starlight, every research. Right-click to read.
+item.valiermagic.celestial_core.name=Celestial Core
+tile.valiermagic.astral_forge.name=Astral Forge
+tile.valiermagic.astral_edge.name=Astral Forge
+tile.valiermagic.celestial_socketing_altar.name=Celestial Socketing Altar
+valiermagic.embers.waila.job.forge=Next: forge %1$s
+valiermagic.embers.waila.astral.idle=Idle: put a recipe's three inputs in
+valiermagic.embers.waila.astral.working=Forging
+valiermagic.embers.waila.astral.forging=Forging %s: %s
+valiermagic.embers.waila.table.higher=Above tier %s: needs a Celestial Socketing Altar
+valiermagic.research.confluence.codex.1=The Ancient Codex of the dwarves and the Astral Tome of the stargazers were always two halves of one book. Bound together they are the Confluence Codex: every research of both arts on one map, with the lines between them drawn. An Ancient Codex or an Astral Tome becomes it when you open it.
+valiermagic.research.confluence.astral_forge.1=The Astral Forge is a hearth of ember under a chart of the sky: three by three, fed ember by a receptor and starlight by any store beside it or the collector network around it. Put a recipe's three inputs in; it takes them and both energies at once and gives its work some seconds later. It forges the Celestial Core that the Celestial Socketing Altar is built around, and can make Sunsteel, though dearer than the blast furnace.
+valiermagic.research.confluence.astral_forge.note=A Celestial Core costs 8,000 ember and 400 starlight and takes 15 seconds; Sunsteel 6,000 ember and 300 starlight for two ingots from one each of Dawnstone, Starmetal and titanium. Built from an EV hull, Sunsteel and Starmetal plates, two Ember Receptors and EV circuits.
+valiermagic.research.confluence.celestial_altar.1=The Socketing Table works sockets up to EV. Beyond that, the sockets of the Celestial ages (IV and on) are opened, filled and emptied at the Celestial Socketing Altar, which holds the much greater ember and starlight their costs need. It works exactly as the table does otherwise.

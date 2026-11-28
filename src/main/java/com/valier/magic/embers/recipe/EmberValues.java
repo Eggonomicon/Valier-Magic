@@ -12,10 +12,14 @@ public final class EmberValues {
 
     private EmberValues() {}
 
+    /** Ember sources the later ages add (EV: the Wildfire Core), item to ember. */
+    public static final java.util.Map<net.minecraft.item.Item, java.util.function.DoubleSupplier> EXTRA = new java.util.IdentityHashMap<>();
+
     public static double get(ItemStack s) {
         if (s == null) return 0;
         if (s.getItem() == Content.shardEmber) return EmbersConfig.shardEmber;
         if (s.getItem() == Content.crystalEmber) return EmbersConfig.crystalEmber;
-        return 0;
+        java.util.function.DoubleSupplier extra = EXTRA.get(s.getItem());
+        return extra == null ? 0 : extra.getAsDouble();
     }
 }

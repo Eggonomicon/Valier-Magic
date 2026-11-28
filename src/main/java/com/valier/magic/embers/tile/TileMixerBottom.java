@@ -46,6 +46,8 @@ public class TileMixerBottom extends TileBase implements IFluidHandler {
         MixingRecipes.Recipe r = MixingRecipes.find(tanks);
         if (r == null) return MagicScheduler.SLEEP;
         int units = was ? elapsed(now, 5) : 1;
+        double speed = Accelerators.speed(this); // accelerators (EV): more units a tick, the same ember a unit
+        if (speed > 1) units = (int) Math.floor(units * speed + 1e-9);
         double rate = EmbersConfig.mixerEmberPerTick;
         if (rate > 0) units = (int) Math.min(units, Math.floor(top.getEmber() / rate));
         if (units <= 0) return 10; // waiting for ember
@@ -68,6 +70,7 @@ public class TileMixerBottom extends TileBase implements IFluidHandler {
         }
         if (done == 0) return MagicScheduler.SLEEP; // output full: draining it wakes us
         top.removeEmber(done * rate, false);
+        if (speed > 1) Accelerators.run(this, (int) Math.ceil(done / speed));
         active = true;
         syncSoon();
         top.syncSoon();

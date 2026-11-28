@@ -36,7 +36,12 @@ public class TileSocketingTable extends TileHybrid {
     public int socketed, raised, removed, tuned;
 
     public TileSocketingTable() {
-        super(4, 8000, 400);
+        this(8000, 400);
+    }
+
+    /** A socketing station with its own ember and starlight store (the Celestial Socketing Altar). */
+    protected TileSocketingTable(double ember, double starlight) {
+        super(4, ember, starlight);
     }
 
     public static double emberCost(int tier) {
@@ -54,8 +59,24 @@ public class TileSocketingTable extends TileHybrid {
      * What the table would do now, from its slots and redstone: tune (a socketable alone with a frame one tier up),
      * take the last item out (redstone), raise a socket (a frame), or socket (a socketable); null if nothing fits.
      */
+    /** The highest socket tier this station works (EV: 4); the Celestial Socketing Altar goes higher. */
+    public int maxTier() {
+        return 4;
+    }
+
     @Override
     public Job job() {
+        Job j = job0();
+        return j != null && j.tier > maxTier() ? null : j;
+    }
+
+    /** True if a job would run but needs a higher station (WAILA says so). */
+    public boolean needsHigherStation() {
+        Job j = job0();
+        return j != null && j.tier > maxTier();
+    }
+
+    private Job job0() {
         ItemStack host = slots[HOST], part = slots[PART];
         if (host == null || slots[OUT] != null) return null;
         if (!SocketHosts.hasHeat(host)) {
@@ -127,11 +148,14 @@ public class TileSocketingTable extends TileHybrid {
     public void wailaData(NBTTagCompound t) {
         super.wailaData(t);
         t.setBoolean("Uns", worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord));
+        t.setBoolean("Higher", needsHigherStation());
+        t.setInteger("Max", maxTier());
         EmbersWaila.putHost(t, slots[HOST]);
     }
 
     @Override
     public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        if (t.getBoolean("Higher")) tip.add(EmbersWaila.tr("table.higher", t.getInteger("Max")));
         if (t.getBoolean("Uns")) tip.add(EmbersWaila.tr("table.unsocket"));
         EmbersWaila.hostLines(t, tip, sneaking);
         super.wailaLines(t, tip, sneaking);

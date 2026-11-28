@@ -1,0 +1,100 @@
+# Valier Embers, the EV age (com.valier.magic.embers.ev): names, tooltips, WAILA and the Ember-tab research.
+
+# ---- items
+item.valiermagic.aspect_ash.iron.name=Ash of Iron
+item.valiermagic.aspect_ash.copper.name=Ash of Copper
+item.valiermagic.aspect_ash.lead.name=Ash of Lead
+item.valiermagic.aspect_ash.silver.name=Ash of Silver
+item.valiermagic.aspect_ash.dawnstone.name=Ash of Dawnstone
+item.valiermagic.ember_crystal_cluster.name=Ember Crystal Cluster
+item.valiermagic.wildfire_core.name=Wildfire Core
+item.valiermagic.ashen_cloth.name=Ashen Cloth
+item.valiermagic.ashen_cloak_chest.name=Ashen Cloak
+item.valiermagic.ashen_cloak_legs.name=Ashen Leggings
+item.valiermagic.ashen_cloak_boots.name=Ashen Boots
+item.valiermagic.blazing_ray.name=Blazing Ray
+item.valiermagic.cinder_staff.name=Cinder Staff
+item.valiermagic.eldritch_insignia.name=Eldritch Insignia
+item.valiermagic.intelligent_apparatus.name=Intelligent Apparatus
+item.valiermagic.focal_lens.name=Focal Lens
+item.valiermagic.shifting_scales.name=Shifting Scales
+item.valiermagic.rune_flight_step.name=Rune of Flight Step
+item.valiermagic.rune_stillness.name=Rune of Stillness
+
+# ---- blocks
+tile.valiermagic.exchange_tablet.name=Exchange Tablet
+tile.valiermagic.alchemy_pedestal.name=Alchemy Pedestal
+tile.valiermagic.crystal_cell.name=Crystal Cell
+tile.valiermagic.ember_injector.name=Ember Injector
+tile.valiermagic.combustion_chamber.name=Combustion Chamber
+tile.valiermagic.catalytic_plug.name=Catalytic Plug
+
+# ---- tooltips
+valiermagic.embers.ev.cluster.tip=Grows %s more Ember Crystals in an Ember Injector
+valiermagic.embers.ev.ray.tip=Right-click: a beam of %s damage, %s blocks, %s ember from your jars
+valiermagic.embers.ev.staff.tip=Hold right-click and let go: a cinder of up to %s damage in %s blocks, up to %s ember
+valiermagic.embers.ev.ashen.tip=Worn as the full set of three: fire and lava can't hurt you
+valiermagic.embers.ev.insignia.tip=Eldritch Insignia: pushes monsters within %s blocks away (up to %s a second)
+valiermagic.embers.ev.apparatus.tip=Intelligent Apparatus: +%s%% Xp from blocks and kills
+valiermagic.embers.ev.focal.tip=Focal Lens: right-click the air for a %s-block beam, %s damage, %s ember
+valiermagic.embers.ev.scales.tip=Shifting Scales: a shield of %s damage that grows back
+valiermagic.embers.ev.rune.flight_step.effect=Flight Step: no fall damage; an air step (lift %s) when falling
+valiermagic.embers.ev.rune.stillness.effect=Stillness: standing still, %s%% knockback resistance and %s%% less hunger
+valiermagic.embers.ev.nei.injector=%s ember a crystal, %s from a cluster
+
+# ---- WAILA
+valiermagic.embers.waila.ev.accel.ready=Speed x%s for about %s s of machine work
+valiermagic.embers.waila.ev.accel.no_fuel=No fuel: put coal or any furnace fuel in
+valiermagic.embers.waila.ev.accel.no_catalyst=No catalyst: redstone, sulfur, glowstone or blaze powder
+valiermagic.embers.waila.ev.accel.cap=All accelerators on one machine: at most x%s
+valiermagic.embers.waila.ev.accel.ran=Sped up %s s of work
+valiermagic.embers.waila.ev.cell.crystals=Ember Crystals fed: %s of %s
+valiermagic.embers.waila.ev.cell.grow=Each crystal adds %s ember, up to %s
+valiermagic.embers.waila.ev.injector.growing=Growing an Ember Crystal: %s (cluster: %s more)
+valiermagic.embers.waila.ev.injector.empty=Idle: put an Ember Crystal Cluster in
+valiermagic.embers.waila.ev.injector.full=Full: take the crystals out
+valiermagic.embers.waila.ev.injector.cost=%s ember and %s s a crystal
+valiermagic.embers.waila.ev.injector.grown=Grown %s
+valiermagic.embers.waila.ev.pedestal.empty=Empty: set Aspect Ash on it
+valiermagic.embers.waila.ev.pedestal.holds=%s %s
+valiermagic.embers.waila.ev.aspect.iron=iron
+valiermagic.embers.waila.ev.aspect.copper=copper
+valiermagic.embers.waila.ev.aspect.lead=lead
+valiermagic.embers.waila.ev.aspect.silver=silver
+valiermagic.embers.waila.ev.aspect.dawnstone=Dawnstone
+valiermagic.embers.waila.ev.tablet.no_ash=no ash
+valiermagic.embers.waila.ev.tablet.working=Transmuting into %s: %s
+valiermagic.embers.waila.ev.tablet.cost=Costs %s ember
+valiermagic.embers.waila.ev.tablet.needs=%s needs exactly these aspects: %s
+valiermagic.embers.waila.ev.tablet.idle=Idle: put a centre item on it
+valiermagic.embers.waila.ev.tablet.ash=On %s pedestals: %s
+valiermagic.embers.waila.ev.tablet.made=Transmuted %s
+
+# ---- research (Ember tab)
+valiermagic.embers.codex.page.celestial_frame=The Celestial Frame
+valiermagic.embers.codex.page.celestial_frame.desc=At EV the Socket Frame is made of titanium and Sunsteel around an EV circuit. At the Socketing Table it raises a socket to EV, socket tier V, and so lets a host hold EV socketables; alone with an HV socketable it tunes it up to EV.
+valiermagic.embers.codex.note.celestial_frame=Made in an EV assembler: 2 titanium plates, a Sunsteel plate and an EV circuit. Raising a socket costs twice the socketing cost at EV (about 2,600 ember and 130 starlight). A host can open up to 1 + its host tier sockets, 6 at most at EV.
+valiermagic.embers.codex.page.exchange_tablet=Alchemy: the Exchange Tablet
+valiermagic.embers.codex.page.exchange_tablet.desc=The old smiths could turn ash into the parts they could no longer find. Set Alchemy Pedestals around the Exchange Tablet, no more than three blocks away on its level, put Aspect Ash on them and a centre item on the tablet, and feed it ember. The aspects you set out choose the work: ash of an aspect the work doesn't use stops it, and the tablet takes exactly the ash it needs.
+valiermagic.embers.codex.note.exchange_tablet=Aspect Ash: two ash and a dust of iron, copper, lead, silver or Dawnstone with an Ember Shard make four. A Combustion Chamber leaves GregTech ash as it burns. The tablet only makes rare Embers parts, never GregTech materials: Ashen Cloth (wool; 2 iron, 2 lead), Archaic Bricks (a caminite brick; 2 copper, 2 lead), an Ancient Motive Core (an Ember Crystal; 8 iron, 4 copper, 4 Dawnstone), an Ember Crystal Cluster (an Ember Crystal; 4 copper, 4 silver, 8 Dawnstone) and a Wildfire Core (a fresh cluster; 4 iron, 8 silver, 8 Dawnstone). Each takes ten seconds and 1,000 to 8,000 ember.
+valiermagic.embers.codex.page.ember_injector=The Ember Injector
+valiermagic.embers.codex.page.ember_injector.desc=An Ember Crystal Cluster is a seed. In the Ember Injector, fed with ember, it grows Ember Crystals one at a time until it is spent.
+valiermagic.embers.codex.note.ember_injector=A crystal takes 6,000 ember and 20 seconds, more than the 2,400 an Activator gets back from it, so the injector turns ember into crystals for crafting and tempering; it never makes ember. A cluster grows 8 crystals. Accelerators speed it up. Pipes put clusters in and take crystals out.
+valiermagic.embers.codex.page.crystal_cell=The Crystal Cell
+valiermagic.embers.codex.page.crystal_cell.desc=A Copper Cell holds 24,000 ember. The Crystal Cell holds a million, and it grows: every Ember Crystal you feed it adds to what it can hold. Emitters pull from it and receptors push into it on every side, as with any cell.
+valiermagic.embers.codex.note.crystal_cell=1,000,000 ember, plus 20,000 for each Ember Crystal fed (by hand or pipe), up to 50 crystals: 2,000,000. A broken cell keeps the crystals fed, not its ember.
+valiermagic.embers.codex.page.wildfire_core=The Wildfire Core
+valiermagic.embers.codex.page.wildfire_core.desc=A Wildfire Core is ember packed as tight as it goes: one burns in the Ember Activator for 14,000 ember, almost six crystals' worth, and it is the heart of the EV machines and weapons. It is made at the Exchange Tablet from a fresh Ember Crystal Cluster, and costs a little more ember to make than it gives back.
+valiermagic.embers.codex.page.accelerators=Combustion Chamber and Catalytic Plug
+valiermagic.embers.codex.page.accelerators.desc=Set a Combustion Chamber or a Catalytic Plug against an Embers machine and it works faster, burning what is in it while the machine works. They speed up the Melter (its bottom), the Stamper, the Mixer (its bottom), the Heat Coil, the Ember Injector and the Exchange Tablet. The machine uses the same ember for each item; it only comes in faster.
+valiermagic.embers.codex.note.accelerators=Combustion Chamber: any furnace fuel, x1.5; one coal speeds 20 seconds of work and it leaves GregTech ash, one for every two coal. Catalytic Plug: redstone (10 s), sulfur (15 s), glowstone (30 s) or blaze powder (40 s), x1.5. Only the best of each kind on a machine counts, and both together give at most x2. They burn nothing while the machine is idle.
+valiermagic.embers.codex.page.ev_augments=Augments of the EV Age
+valiermagic.embers.codex.page.ev_augments.desc=At EV the augments rise a tier in the assembler, and four new ones are made there. The Eldritch Insignia pushes monsters away from you. The Intelligent Apparatus draws more learning out of what you break and kill. The Focal Lens fires a focused beam of ember, and lengthens a Blazing Ray's. Shifting Scales take blows for you and grow back when the fighting stops.
+valiermagic.embers.codex.page.titanium_runes=Titanium Runes
+valiermagic.embers.codex.page.titanium_runes.desc=Cut from titanium at the Rune Scribe, the EV runes. The Rune of Flight Step, worn, takes all fall damage away and steps on the air when you fall. The Rune of Stillness, worn, roots you when you stand still: blows push you less, and you hunger more slowly.
+valiermagic.embers.codex.page.ashen_armour=Ashen Armour
+valiermagic.embers.codex.page.ashen_armour.desc=Ashen Cloth, woven at the Exchange Tablet, on Sunsteel: a cloak, leggings and boots. Each piece takes sockets as a host of tier 4, and worn together the three make you ember-proof: fire and lava can't hurt you and you don't burn.
+valiermagic.embers.codex.note.ashen_armour=Protection as diamond over three pieces (9, 7 and 4), durability above diamond. The set has no hood; any helmet goes with it.
+valiermagic.embers.codex.page.ember_weapons=The Blazing Ray and the Cinder Staff
+valiermagic.embers.codex.page.ember_weapons.desc=Two weapons fed by the Mantle Jars you carry. The Blazing Ray fires a beam of ember at the first creature in your sight; the Cinder Staff gathers a cinder while you hold it and throws it where you look, where it bursts over everything around. Neither ever harms a block or another player. Both are socket hosts.
+valiermagic.embers.codex.note.ember_weapons=Blazing Ray: 10 fire damage, 24 blocks (a socketed Focal Lens adds up to 24), 40 ember a shot, twice a second. Its sockets' attack effects work on the beam. Cinder Staff: one second of holding for a full charge; up to 8 damage in a 3-block burst up to 20 blocks away, up to 150 ember, once in a second and a half.
