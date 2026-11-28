@@ -139,17 +139,25 @@ final class CodexSelfTest extends SelfTestStep {
             .get(w, new GameProfile(UUID.fromString("5e1f7e57-0000-4000-8000-00000000c0df"), "vmagic_scholar2"));
         q.getEntityData()
             .removeTag(net.minecraft.entity.player.EntityPlayer.PERSISTED_NBT_TAG);
-        q.readFromNBT(save);
-        check(ResearchData.of(q).done.equals(ResearchData.of(p).done), "the research is in the player's save");
+        // A copy: Entity.writeToNBT puts the player's own ForgeData compound into the save, so reading the same tag
+        // object would make the two players share it.
+        q.readFromNBT((NBTTagCompound) save.copy());
+        Set<String> mine = ResearchData.of(p).done, read = ResearchData.of(q).done;
+        check(
+            mine.size() >= 5 && read.equals(mine),
+            "the research is in the player's save (" + read.size() + " of " + mine.size() + " read back)");
         q.getEntityData()
             .removeTag(net.minecraft.entity.player.EntityPlayer.PERSISTED_NBT_TAG);
+        check(ResearchData.of(p).done.equals(mine), "the first player still has it");
 
         List<String> ids = new ArrayList<>(ResearchData.of(p).done);
         ByteBuf buf = Unpooled.buffer();
         new ResearchMessage(true, ids).toBytes(buf);
         ResearchMessage back = new ResearchMessage();
         back.fromBytes(buf);
-        check(back.full && back.ids.equals(ids), "the sync message round-trips (" + ids.size() + " ids)");
+        check(
+            back.full && !ids.isEmpty() && back.ids.equals(ids),
+            "the sync message round-trips (" + ids.size() + " ids)");
 
         Codex.reset(p);
         d = ResearchData.of(p).done;
