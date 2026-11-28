@@ -91,6 +91,18 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `models/block/embers/ember_siphon.json` | `models/block/ember_siphon.json (texture names rewritten)` | `f3948180c0df252d` |
 | `textures/blocks/embers/geologic_seperator_parts.png` | `textures/blocks/geologic_seperator_parts.png` | `74d361e8b147548c` |
 | `models/block/embers/geo_separator.json` | `models/block/geo_separator.json (texture names rewritten)` | `fa005cb3367be70d` |
+| `textures/blocks/embers/field_chart_center_base.png` | `textures/blocks/field_chart_center_base.png` | `7d53c5bb1acc94e7` |
+| `textures/blocks/embers/field_chart_edge_side.png` | `textures/blocks/field_chart_edge_side.png` | `418f576221b9f606` |
+| `models/block/embers/astral_forge.json` | `models/block/field_chart_center.json (texture names rewritten)` | `6964100fca50df8b` |
+| `textures/blocks/embers/field_chart_edge_base.png` | `textures/blocks/field_chart_edge_base.png` | `f67c243e3c40655a` |
+| `models/block/embers/astral_edge_straight.json` | `models/block/field_chart_edge.json (texture names rewritten)` | `5cb7f14684707ed0` |
+| `textures/blocks/embers/field_chart_corner_side.png` | `textures/blocks/field_chart_corner_side.png` | `035e5489acd12a71` |
+| `textures/blocks/embers/field_chart_corner_base.png` | `textures/blocks/field_chart_corner_base.png` | `be95d5e6d05bb613` |
+| `models/block/embers/astral_edge_corner.json` | `models/block/field_chart_corner.json (texture names rewritten)` | `84d7394b8048a355` |
+| `textures/blocks/embers/table_parts.png` | `textures/blocks/table_parts.png` | `35bb2fb2b9b0186d` |
+| `textures/blocks/embers/table_top.png` | `textures/blocks/table_top.png` | `6f09c9c5f9d17f53` |
+| `textures/blocks/embers/tablet_parts.png` | `textures/blocks/tablet_parts.png` | `24e108011c9e2c49` |
+| `models/block/embers/celestial_socketing_altar.json` | `models/block/knowledge_table.json (texture names rewritten)` | `7c51981a20e92b6f` |
 | `textures/blocks/embers/archaic_bricks.png` | `textures/blocks/archaic_bricks.png` | `0c6604caa54d73d7` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |
