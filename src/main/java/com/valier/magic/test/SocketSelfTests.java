@@ -210,9 +210,17 @@ public final class SocketSelfTests {
             check(
                 SocketHosts.highestSocketTier(again) == 1 && SocketHosts.maxSlots(again) == Math.min(3, 1 + ht),
                 "and the host may now grow to 3");
+            // Table only (the user's decision): even with a free LV socket the grid refuses an LV socketable
+            check(
+                SocketHosts.canInsert(again, lvGem)
+                    && SocketRecipes.craft(new SocketRecipes.Socket(), again, lvGem) == null,
+                "Table only: the grid refuses an LV socketable even with a free LV socket");
             check(
                 SocketHosts.canInsert(again, lvGem) && SocketHosts.insert(again, lvGem),
                 "the LV socketable goes into the LV socket");
+            check(
+                SocketRecipes.craft(new SocketRecipes.Unsocket(), again, TestArea.gtHammer()) == null,
+                "Table only: nor does a GregTech hammer take it out in the grid");
             check(
                 SocketHosts.gems(again)
                     .get(1).slot == 1,
