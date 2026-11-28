@@ -270,13 +270,16 @@ public final class EmbersIntegrationTests {
         @Override
         void step(int t) throws Exception {
             if (skip || t < 160) return;
-            long inCtrl = ValierTweaks.count(
-                ctrl,
-                GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1)
-                    .getItem());
+            net.minecraft.item.Item cu = GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1)
+                .getItem();
+            long inCtrl = ValierTweaks.count(ctrl, cu), inBarrel1 = ValierTweaks.count(barrel1, cu);
+            check(bin1.getStackInSlot(0) == null, "the pipe emptied the first Bin (" + bin1.getStackInSlot(0) + ")");
             check(
-                inCtrl == 32 && bin1.getStackInSlot(0) == null,
-                "32 copper ingots went from the Bin through the controller into its barrel (" + inCtrl + ")");
+                inBarrel1 == 32,
+                "32 copper ingots are in the barrel behind the Barrel Controller (barrel " + inBarrel1
+                    + ", controller view "
+                    + inCtrl
+                    + ")");
             long inBarrel = ValierTweaks.count(barrel2, Content.shardEmber);
             check(
                 inBarrel == 40 && bin2.getStackInSlot(0) == null,

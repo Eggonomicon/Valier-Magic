@@ -92,13 +92,17 @@ The user asked for gems, crystals and runes in equipment sockets, growing in pow
 - Astral crystals and perk gems: power from crystal size and purity, as Astral's crystal tools do.
 - **Valier runes:** new, cut from GT materials.
 
-**Power factor:**
+**Power factor** (the structure agreed with Valier Sorcery):
 ```
-power = base(effect) × tierMult(gtTier of the socketable) × (1 + 0.1 × level of the host)
-tierMult = 1.5 ^ gtTier        (Steam/ULV 0 → 1.0, LV 1.5, MV 2.25, HV 3.4, EV 5.1, IV 7.6 ... UV ≈ 38)
+power = tierBase(GT tier of the socketable) x gradeMult(its grade I-V) x hostMult(the host)
+tier bands widen ~1.6x a GT tier: Steam 1.0, LV 1.6, MV 2.6, HV 4.1, EV 6.6 ... UV ~40
 ```
 - A socketable's tier comes from its GT material: e.g. a rune of Aluminium is LV, Titanium EV, Neutronium UV.
-- A socketable can also be **upgraded with tiered GT parts** (circuits, field generators, sensors of its tier) to raise its tier without recrafting.
+- It can be **upgraded a tier** with GT parts of the next voltage (assembler/autoclave), so a Steam gem can become an
+  IV gem.
+- Each socketed gem gains its own grade with use and keeps it when moved.
+- Better hosts (higher-tier GT and Tinkers gear) multiply it.
+- Slot kinds: GEM (Sorcery), AUGMENT (Embers), RUNE (both).
 - So gear stays useful from Steam to late game, and GT progression feeds magic.
 
 **Breadth, as Thaumcraft does it:**

@@ -1,6 +1,7 @@
 package com.valier.magic.compat;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.List;
 import java.util.UUID;
 
@@ -117,12 +118,26 @@ public final class ValierTweaks {
         return w.getTileEntity(x, y, z);
     }
 
-    /** How many of an item a barrel or controller holds (through its ManyStorage view). */
-    public static long count(TileEntity many, Item item) throws Exception {
+    /** How many of an item a barrel (its store) or a Barrel Controller (its ManyStorage view) holds. */
+    public static long count(TileEntity te, Item item) throws Exception {
+        Method store = null;
+        try {
+            store = te.getClass()
+                .getMethod("store");
+        } catch (NoSuchMethodException ignored) {}
+        if (store != null) { // a barrel: BarrelStore.item() / count()
+            Object st = store.invoke(te);
+            ItemStack in = (ItemStack) st.getClass()
+                .getMethod("item")
+                .invoke(st);
+            return in != null && in.getItem() == item ? (Long) st.getClass()
+                .getMethod("count")
+                .invoke(st) : 0;
+        }
         @SuppressWarnings("unchecked")
-        List<ItemStack> l = (List<ItemStack>) many.getClass()
+        List<ItemStack> l = (List<ItemStack>) te.getClass()
             .getMethod("manyPeek")
-            .invoke(many);
+            .invoke(te);
         long n = 0;
         for (ItemStack s : l) if (s != null && s.getItem() == item) n += s.stackSize;
         return n;
