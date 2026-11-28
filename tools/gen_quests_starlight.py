@@ -29,7 +29,7 @@ STARMETAL_INGOT = {"id": "bartworks:gt.bwMetaGeneratedingot", "damage": 31740, "
 
 # (key, age, row, name, desc, icon, retrieve, extra rewards, requires)
 Q = [
-    ("discovery", "lv", 0, "Discovery", "The Astral Tome opens the codex's Sorcery tab: the night sky, starlight and the constellations.\n[note]Hold it and right-click.[/note]",
+    ("discovery", "lv", 0, "Discovery", "The Astral Tome opens the codex's Starlight tab: the night sky, starlight and the constellations.\n[note]Hold it and right-click.[/note]",
      item("astral_tome"), [item("astral_tome")], [item("constellation_paper", 0)], []),
     ("crystals", "lv", 1, "Crystal and Aquamarine", "Find a Rock Crystal deep in solid stone, and Aquamarine in the sand beside water.",
      item("rock_crystal"), [item("rock_crystal"), item("sorcery_component", 0, ore="gemAquamarine")], [], ["discovery"]),

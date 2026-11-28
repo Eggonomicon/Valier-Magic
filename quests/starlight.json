@@ -4,7 +4,7 @@
     {
       "key": "starlight.discovery",
       "name": "§2§lDiscovery",
-      "desc": "The Astral Tome opens the codex's Sorcery tab: the night sky, starlight and the constellations.\n[note]Hold it and right-click.[/note]",
+      "desc": "The Astral Tome opens the codex's Starlight tab: the night sky, starlight and the constellations.\n[note]Hold it and right-click.[/note]",
       "icon": {
         "id": "valiermagic:astral_tome",
         "damage": 0
