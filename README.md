@@ -1,47 +1,53 @@
 # Valier Magic
 
-A magic mod for **GregTech New Horizons 2.9** (Minecraft 1.7.10) made for the Valier server, with two schools that will
-ship as one mod:
+A magic mod for **GregTech New Horizons 2.9** (Minecraft 1.7.10), made for the Valier server: one mod, `valiermagic`,
+with two schools that feed each other.
 
-- **Valier Embers** (`embers/`): dwarven ember magic and metalworking, a rewrite of Embers (Elucent) and Embers
+- **Embers** (`com.valier.magic.embers`): dwarven ember magic and metalworking, a rewrite of Embers (Elucent) and Embers
   Rekindled (BordListian and contributors). Opens in the Steam Age.
-- **Valier Sorcery** (`sorcery/`, branch `sorcery`): starlight magic based on Astral Sorcery by HellFirePvP and wiiv
-  (the GPLv3 versions up to 1.12.2-1.8.5). Opens at LV.
-- **Core** (`core/`): what both share.
-  - World generation that runs inside GregTech's own, plus a lazy once-per-chunk retro-gen for land that already
-    exists (never in claimed land, near player builds or in Personal Spaces).
-  - The self-test runner, the Ember API, a JSON model renderer, and later the journal, GT materials and sockets.
+- **Sorcery** (`com.valier.magic.sorcery`): starlight magic based on Astral Sorcery by HellFirePvP and wiiv (the GPLv3
+  versions up to 1.12.2-1.8.5). Opens at LV.
+- **Core** (`com.valier.magic`): what both share.
+  - World generation inside GregTech's own, plus a lazy once-per-chunk retro-gen for land that already exists (never in
+    claimed land, near player builds or in Personal Spaces).
+  - One bounded machine loop a tick (`perf`), the Ember and Starlight APIs, GT materials (Dawnstone, Starmetal), the
+    journal, sockets, the self-test runner and a JSON model renderer.
 
-Status: in development. Nothing here is on Valier yet. It is installed there, and released here, only as one integrated
-mod that is tested and fitted to GTNH's age progression.
+Status: in development. Nothing here is on Valier yet. It is installed there, and released here, only once it is one
+integrated mod, tested and fitted to GTNH's age progression.
 
 ## Licence
-- Valier Magic as a whole is licensed under the **GNU GPL v3** (`LICENSE`), because Valier Sorcery is based on GPLv3
-  Astral Sorcery.
-- The core's and Valier Embers' own code is also available under the MIT licence (`core/LICENSE`, `embers/LICENSE`).
-- Valier Embers' textures, models, sounds and Codex text come from Embers Rekindled under the MIT licence; their notices
-  are in `embers/LICENSE-EMBERS.txt` and every file's origin is in `embers/ASSETS-PROVENANCE.md`.
-- Valier Sorcery keeps Astral Sorcery's copyright notices and credit in `sorcery/`.
+- Valier Magic is licensed under the **GNU GPL v3** (`LICENSE`), because Sorcery is based on GPLv3 Astral Sorcery.
+- The Embers school's textures, models, sounds and Codex text come from Embers Rekindled under the MIT licence. Their
+  notices are in `LICENSE-EMBERS.txt` (shipped in the jar), and every file's origin is in `ASSETS-PROVENANCE-EMBERS.md`.
+- Sorcery keeps Astral Sorcery's copyright notices and credit ("based on Astral Sorcery by HellFirePvP and wiiv").
 
-## Layout and building
-Each folder is its own Gradle project (GTNH buildscript), built in this order:
-1. `core/`
-2. `embers/` and `sorcery/`, which compile against `core/build/libs/valiermagic-*-dev.jar`.
+## Layout
+- One Gradle project (GTNH buildscript) at the root.
+- **Names:**
+  - Blocks and items are `valiermagic:<name>`, unique across the schools.
+  - Assets sit in a school folder under `assets/valiermagic/` (`textures/blocks/embers/`, `models/block/embers/`,
+    `sounds/embers/`, ...).
+- **Lang and sounds** are kept in parts, `src/main/lang/<part>.lang` and `src/main/sounds/<school>.json`. The build
+  merges them into `en_US.lang` and `sounds.json`, and fails on a key defined twice.
+- **Schools** are `com.valier.magic.Module`s, called by `ValierMagic` in order. They share one config,
+  `config/valiermagic.cfg` (categories `embers.*` and `sorcery.*`), and one GUI handler (ids 0-49 Embers, 50-99 Sorcery).
+- **Asset import:** `tools/import_embers.py` re-imports the Embers Rekindled assets and writes their provenance.
 
-Build with
-`gradlew spotlessApply build -PgtnhInstance=<a GTNH 2.9.2 server folder>`, with JDK 25 as JAVA_HOME and `VERSION` set
-for the jar version.
+Build with `gradlew spotlessApply build -PgtnhInstance=<a GTNH 2.9.2 server folder>` (default `../../test-server`). Use
+JDK 25 as JAVA_HOME, and set `VERSION` for the jar version.
 
 ## Tests
 Self-tests run on a test server started with `-Dvaliermagic.selftest=true`:
 
-`/vmagic selftest all`, or one step / a prefix such as `embers.*`
+`/vmagic selftest all`, or one step or a prefix such as `embers.*`
 
 Each check logs `[ValierMagic SelfTest] PASS|FAIL`, each step a `SUMMARY` line, and the run ends with `RUN DONE`.
+Results are in `docs/`.
 
 ## Branches
 - `main`: tested.
-- `embers`: core and Valier Embers work.
-- `sorcery`: Valier Sorcery work.
+- `embers`: core and Embers work.
+- `sorcery`: Sorcery work.
 
 Work is merged into `main` after a passing test run.

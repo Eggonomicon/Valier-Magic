@@ -1,0 +1,419 @@
+package com.valier.magic.embers.recipe;
+
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+
+import com.valier.magic.embers.Content;
+import com.valier.magic.embers.EmbersModule;
+
+import cpw.mods.fml.common.registry.GameRegistry;
+import gregtech.api.enums.GTValues;
+import gregtech.api.recipe.RecipeMaps;
+import gregtech.api.util.GTModHandler;
+
+/**
+ * Crafting: Embers' own shapes, GTNH-tuned (ingots become GregTech plates and rods; caminite blend makes 4, not 8, as
+ * GTNH halves cheap bulk recipes). Each machine also has an LV assembler recipe. Machine recipes (melting, stamping,
+ * mixing) are built in postInit, once GregTech's fluids and ore dictionary are complete.
+ */
+public final class EmbersRecipes {
+
+    private EmbersRecipes() {}
+
+    private static final long BITS = GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.BUFFERED;
+    private static final int LV = 30;
+
+    public static void crafting() {
+        GTModHandler.addShapelessCraftingRecipe(
+            new ItemStack(Content.blendCaminite, 4),
+            BITS,
+            new Object[] { new ItemStack(Items.clay_ball), new ItemStack(Items.clay_ball),
+                new ItemStack(Items.clay_ball), new ItemStack(Items.clay_ball), "sand" });
+        shaped(new ItemStack(Content.plateCaminiteRaw), "XX", "XX", 'X', Content.blendCaminite);
+        shaped(new ItemStack(Content.stampBarRaw), " X ", "X X", " X ", 'X', Content.blendCaminite);
+        shaped(new ItemStack(Content.stampFlatRaw), "XXX", "X X", "XXX", 'X', Content.blendCaminite);
+        shaped(new ItemStack(Content.stampPlateRaw), "X X", "   ", "X X", 'X', Content.blendCaminite);
+        shaped(new ItemStack(Content.caminiteBricks), "XX", "XX", 'X', Content.brickCaminite);
+        shaped(new ItemStack(Content.archaicBricks), "XX", "XX", 'X', Content.brickArchaic);
+        smelt(Content.blendCaminite, Content.brickCaminite);
+        smelt(Content.plateCaminiteRaw, Content.plateCaminite);
+        smelt(Content.stampBarRaw, Content.stampBar);
+        smelt(Content.stampPlateRaw, Content.stampPlate);
+        smelt(Content.stampFlatRaw, Content.stampFlat);
+
+        shaped(
+            new ItemStack(Content.tinkerHammer),
+            "IBI",
+            "ISI",
+            " S ",
+            'B',
+            "ingotLead",
+            'I',
+            "plateIron",
+            'S',
+            "stickWood");
+        shaped(
+            new ItemStack(Content.emberDetector),
+            " I ",
+            "CRC",
+            "CIC",
+            'C',
+            "plateCopper",
+            'I',
+            "plateIron",
+            'R',
+            "dustRedstone");
+        shaped(
+            new ItemStack(Content.codex),
+            " B ",
+            " E ",
+            " B ",
+            'B',
+            Content.brickArchaic,
+            'E',
+            Content.ancientMotiveCore);
+        shaped(
+            new ItemStack(Content.mechCore),
+            "IBI",
+            " P ",
+            "I I",
+            'I',
+            "plateIron",
+            'P',
+            "plateLead",
+            'B',
+            new ItemStack(Items.compass));
+        shaped(
+            new ItemStack(Content.emberBore),
+            "YCY",
+            "YBY",
+            "III",
+            'Y',
+            Content.caminiteBricks,
+            'C',
+            "plateCopper",
+            'B',
+            Content.mechCore,
+            'I',
+            "plateIron");
+        shaped(
+            new ItemStack(Content.activator),
+            "CCC",
+            "ChC",
+            "IFI",
+            'C',
+            "plateCopper",
+            'F',
+            new ItemStack(Blocks.furnace),
+            'I',
+            "plateIron");
+        shaped(
+            new ItemStack(Content.emitter, 4),
+            " C ",
+            " C ",
+            "IPI",
+            'C',
+            "stickCopper",
+            'I',
+            "plateIron",
+            'P',
+            Content.plateCaminite);
+        shaped(
+            new ItemStack(Content.receiver, 4),
+            "I I",
+            "CPC",
+            'I',
+            "plateIron",
+            'C',
+            "plateCopper",
+            'P',
+            Content.plateCaminite);
+        shaped(
+            new ItemStack(Content.copperCell),
+            "BIB",
+            "ICI",
+            "BIB",
+            'B',
+            Content.caminiteBricks,
+            'I',
+            "plateIron",
+            'C',
+            "blockCopper");
+        shaped(
+            new ItemStack(Content.emberDial),
+            "B",
+            "P",
+            "C",
+            'B',
+            "dustRedstone",
+            'P',
+            new ItemStack(Items.paper),
+            'C',
+            "plateCopper");
+        shaped(
+            new ItemStack(Content.melter),
+            "BPB",
+            "BCB",
+            "IFI",
+            'B',
+            Content.brickCaminite,
+            'P',
+            Content.plateCaminite,
+            'C',
+            "plateCopper",
+            'F',
+            new ItemStack(Blocks.furnace),
+            'I',
+            "plateIron");
+        shaped(
+            new ItemStack(Content.stamper),
+            "XCX",
+            "XBX",
+            "X X",
+            'X',
+            Content.brickCaminite,
+            'C',
+            "plateCopper",
+            'B',
+            "blockIron");
+        shaped(
+            new ItemStack(Content.stampBase),
+            "I I",
+            "XBX",
+            'I',
+            "plateIron",
+            'B',
+            new ItemStack(Items.bucket),
+            'X',
+            Content.caminiteBricks);
+        shaped(new ItemStack(Content.bin), "I I", "I I", "IPI", 'I', "plateIron", 'P', "plateIron");
+        shaped(
+            new ItemStack(Content.mixer),
+            "PPP",
+            "PCP",
+            "IMI",
+            'P',
+            "plateIron",
+            'C',
+            "plateCopper",
+            'M',
+            Content.mechCore,
+            'I',
+            "plateIron");
+
+        // the LV links to GregTech power
+        shaped(
+            new ItemStack(Content.emberDynamo),
+            "PRP",
+            "MHM",
+            "PCP",
+            'P',
+            "plateBronze",
+            'R',
+            Content.receiver,
+            'M',
+            gregtech.api.enums.ItemList.Electric_Motor_LV.get(1),
+            'H',
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            'C',
+            "cableGt01Tin");
+        shaped(
+            new ItemStack(Content.emberKindler),
+            "PEP",
+            "CHC",
+            "PWP",
+            'P',
+            "plateBronze",
+            'E',
+            Content.emitter,
+            'C',
+            gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.LV)
+                .toString(),
+            'H',
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            'W',
+            "cableGt01Tin");
+        assembler(
+            new ItemStack(Content.emberDynamo),
+            20,
+            new ItemStack(Content.receiver),
+            gregtech.api.enums.ItemList.Electric_Motor_LV.get(2),
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            "plateBronze",
+            4,
+            "cableGt01Tin",
+            1);
+        assembler(
+            new ItemStack(Content.emberKindler),
+            20,
+            new ItemStack(Content.emitter),
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.LV)
+                .toString(),
+            2,
+            "plateBronze",
+            4,
+            "cableGt01Tin",
+            1);
+        assembler(new ItemStack(Content.mechCore), 10, "plateIron", 4, "plateLead", 1, new ItemStack(Items.compass));
+        assembler(
+            new ItemStack(Content.emberBore),
+            20,
+            new ItemStack(Content.caminiteBricks, 4),
+            "plateCopper",
+            1,
+            new ItemStack(Content.mechCore),
+            "plateIron",
+            3);
+        assembler(
+            new ItemStack(Content.activator),
+            15,
+            "plateCopper",
+            5,
+            new ItemStack(Blocks.furnace),
+            "plateIron",
+            2);
+        assembler(
+            new ItemStack(Content.emitter, 4),
+            10,
+            "stickCopper",
+            2,
+            "plateIron",
+            2,
+            new ItemStack(Content.plateCaminite));
+        assembler(
+            new ItemStack(Content.receiver, 4),
+            10,
+            "plateIron",
+            2,
+            "plateCopper",
+            2,
+            new ItemStack(Content.plateCaminite));
+        assembler(
+            new ItemStack(Content.copperCell),
+            20,
+            new ItemStack(Content.caminiteBricks, 4),
+            "plateIron",
+            4,
+            "blockCopper",
+            1);
+        assembler(
+            new ItemStack(Content.melter),
+            15,
+            new ItemStack(Content.brickCaminite, 4),
+            new ItemStack(Content.plateCaminite),
+            "plateCopper",
+            1,
+            new ItemStack(Blocks.furnace),
+            "plateIron",
+            2);
+        assembler(
+            new ItemStack(Content.stamper),
+            15,
+            new ItemStack(Content.brickCaminite, 6),
+            "plateCopper",
+            1,
+            "blockIron",
+            1);
+        assembler(
+            new ItemStack(Content.stampBase),
+            10,
+            "plateIron",
+            2,
+            new ItemStack(Items.bucket),
+            new ItemStack(Content.caminiteBricks, 2));
+        assembler(new ItemStack(Content.mixer), 20, "plateIron", 7, "plateCopper", 1, new ItemStack(Content.mechCore));
+        augments();
+    }
+
+    /** Machine recipes, after GregTech has registered its fluids and ore names. */
+    public static void machines() {
+        MeltingRecipes.init();
+        MixingRecipes.init();
+        EmbersModule.LOG.info(
+            "Valier Embers: Melter knows {} metals {}, Mixer {} recipes",
+            MeltingRecipes.METALS.size(),
+            MeltingRecipes.METALS.keySet(),
+            MixingRecipes.all()
+                .size());
+    }
+
+    /**
+     * Augments: made at Steam by hand (Embers' ingredients plus GregTech plates and a hammer), raised to LV in an LV
+     * assembler. Hosts are prepared in the grid (Augments.hostRecipes).
+     */
+    private static void augments() {
+        shaped(
+            new ItemStack(Content.superheater, 1, 0),
+            "PCP",
+            "CEC",
+            "PhP",
+            'P',
+            "plateCopper",
+            'C',
+            Content.plateCaminite,
+            'E',
+            Content.crystalEmber);
+        shaped(
+            new ItemStack(Content.blastingCore, 1, 0),
+            "PGP",
+            "GEG",
+            "PhP",
+            'P',
+            "plateIron",
+            'G',
+            new ItemStack(Items.gunpowder),
+            'E',
+            Content.crystalEmber);
+        String lvCircuit = gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.LV)
+            .toString();
+        assembler(
+            new ItemStack(Content.superheater, 1, 1),
+            10,
+            new ItemStack(Content.superheater, 1, 0),
+            "plateSteel",
+            2,
+            lvCircuit,
+            1);
+        assembler(
+            new ItemStack(Content.blastingCore, 1, 1),
+            10,
+            new ItemStack(Content.blastingCore, 1, 0),
+            "plateSteel",
+            2,
+            lvCircuit,
+            1);
+        com.valier.magic.embers.augment.Augments.hostRecipes();
+    }
+
+    private static void shaped(ItemStack out, Object... recipe) {
+        // GregTech's recipe helper takes ItemStacks and ore names only: turn our Items and Blocks into stacks
+        for (int i = 0; i < recipe.length; i++) {
+            if (recipe[i] instanceof Item it) recipe[i] = new ItemStack(it);
+            else if (recipe[i] instanceof net.minecraft.block.Block b) recipe[i] = new ItemStack(b);
+        }
+        if (!GTModHandler.addCraftingRecipe(out, BITS, recipe))
+            EmbersModule.LOG.warn("Crafting recipe for {} was refused", out.getDisplayName());
+    }
+
+    private static void smelt(Item in, Item out) {
+        GameRegistry.addSmelting(new ItemStack(in), new ItemStack(out), 0.35f);
+    }
+
+    /** Ingredients: an ItemStack, or an ore name followed by a count. */
+    private static void assembler(ItemStack out, int seconds, Object... in) {
+        java.util.List<Object> inputs = new java.util.ArrayList<>();
+        for (int i = 0; i < in.length; i++) {
+            if (in[i] instanceof String s) inputs.add(new Object[] { s, (Integer) in[++i] });
+            else inputs.add(in[i]);
+        }
+        GTValues.RA.stdBuilder()
+            .itemInputs(inputs.toArray())
+            .itemOutputs(out)
+            .duration(seconds * 20)
+            .eut(LV)
+            .addTo(RecipeMaps.assemblerRecipes);
+    }
+}

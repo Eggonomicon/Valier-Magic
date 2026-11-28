@@ -1,0 +1,13 @@
+[
+{
+  "modid": "${modId}",
+  "name": "${modName}",
+  "description": "Two schools of magic for GTNH, in one mod. Embers: dwarven ember magic and metalworking from the Steam Age on; dig Ember near bedrock with the Ember Bore, burn it in the Ember Activator, send it with emitters and receptors, melt, stamp and mix GregTech metals, and trade it with GregTech power. Sorcery: starlight, constellations and altars from LV on. The schools feed each other (ember and starlight, shared metals, one journal), and their world generation joins GregTech's own, with a lazy once-per-chunk retro-gen for land that already exists (never in claimed land, near player builds or in Personal Spaces). Embers is based on Embers by Elucent and Embers Rekindled (MIT, see LICENSE-EMBERS.txt); Sorcery is based on Astral Sorcery by HellFirePvP and wiiv (GPLv3).",
+  "version": "${modVersion}",
+  "mcversion": "${minecraftVersion}",
+  "authorList": ["Valier"],
+  "credits": "Embers: Elucent, TehNut, InsomniaKitten. Embers Rekindled: BordListian and contributors (textures, models, sounds and Codex text, MIT). Based on Astral Sorcery by HellFirePvP and wiiv (GPLv3).",
+  "requiredMods": ["gregtech"],
+  "dependencies": ["gregtech"]
+}
+]

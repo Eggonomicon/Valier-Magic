@@ -1,0 +1,107 @@
+package com.valier.magic.embers.world;
+
+import java.util.Random;
+
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+import net.minecraft.world.World;
+
+import com.valier.magic.embers.Content;
+import com.valier.magic.embers.EmbersConfig;
+import com.valier.magic.embers.entity.EntityAncientGolem;
+import com.valier.magic.worldgen.Feature;
+import com.valier.magic.worldgen.NaturalBlocks;
+import com.valier.magic.worldgen.StructurePlacer;
+import com.valier.magic.worldgen.WorldUtil;
+
+/**
+ * Embers' Small Ruin: a 7x7x6 shrine of archaic bricks with an archaic light on top and an Ancient Golem inside, set
+ * into
+ * underground stone next to a cave. One seeded candidate chunk per {@code world.ruinRegionChunks} square region (chance
+ * {@code world.ruinChance}; Embers had one in five chunks, far too many for GTNH). It runs through the Valier Magic
+ * core:
+ * inside GregTech's world generation for new chunks, by retro-gen for old ones, never near claims, player blocks or
+ * places players have spent time. The whole ruin stays inside its chunk.
+ */
+public class SmallRuinFeature extends Feature {
+
+    public static final String ID = "embers.small_ruin";
+
+    // Embers' layers, bottom to top (A archaic bricks, T ashen tile, B ashen brick, R archaic edge, L archaic light,
+    // . air, G air + golem).
+    static final String[][] LAYERS = { { "       ", " BBTBB ", " BTTTB ", " TTTTT ", " BTTTB ", " BBTBB ", "       " },
+        { "  A.A  ", " AA.AA ", "AA...AA", "...G...", "AA...AA", " AA.AA ", "  A.A  " },
+        { "  A.A  ", " AA.AA ", "AA...AA", ".......", "AA...AA", " AA.AA ", "  A.A  " },
+        { "  AAA  ", " AAAAA ", "AA...AA", "AA...AA", "AA...AA", " AAAAA ", "  AAA  " },
+        { "       ", "  RRR  ", " R...R ", " R...R ", " R...R ", "  RRR  ", "       " },
+        { "       ", "       ", "  AAA  ", "  ALA  ", "  AAA  ", "       ", "       " } };
+
+    public SmallRuinFeature() {
+        super(ID, 1);
+    }
+
+    @Override
+    public int reach() {
+        return 1; // the safety margin reads into neighbour chunks
+    }
+
+    @Override
+    public Result generate(World w, int cx, int cz, Random rand, boolean retro) {
+        if (!StructurePlacer.isCandidate(w, ID, cx, cz, EmbersConfig.ruinRegion, 1, EmbersConfig.ruinChance))
+            return Result.NOTHING;
+        // a few tries for a stone spot next to a cave, Embers-style; the ruin's 7x7 stays inside this chunk
+        for (int attempt = 0; attempt < 12; attempt++) {
+            int x = (cx << 4) + 3 + rand.nextInt(10), z = (cz << 4) + 3 + rand.nextInt(10);
+            int top = w.getChunkFromChunkCoords(cx, cz)
+                .getHeightValue(x & 15, z & 15);
+            if (top < 20) continue;
+            int y = 8 + rand.nextInt(Math.max(1, Math.min(top - 12, 60) - 8));
+            if (!isStone(w, x, y, z) || !nearCave(w, x, y, z)) continue;
+            int bx = x - 3, by = y - 2, bz = z - 3;
+            return StructurePlacer
+                .place(w, ID, cx, cz, bx, by, bz, bx + 6, by + 5, bz + 6, retro, ww -> build(ww, bx, by, bz));
+        }
+        return Result.NOTHING;
+    }
+
+    static boolean isStone(World w, int x, int y, int z) {
+        Block b = w.getBlock(x, y, z);
+        return b == Blocks.stone || b.isReplaceableOreGen(w, x, y, z, Blocks.stone)
+            || NaturalBlocks.isNatural(b, w.getBlockMetadata(x, y, z))
+                && b.getMaterial() == net.minecraft.block.material.Material.rock;
+    }
+
+    /** Embers' rule: air 3 or 4 blocks away along an axis. Only looks inside loaded chunks. */
+    static boolean nearCave(World w, int x, int y, int z) {
+        int[][] d = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
+        for (int[] o : d) for (int n = 3; n <= 4; n++) {
+            int ax = x + o[0] * n, az = z + o[1] * n;
+            if (WorldUtil.loaded(w, ax >> 4, az >> 4) && w.isAirBlock(ax, y, az)) return true;
+        }
+        return false;
+    }
+
+    /** Builds the ruin with its corner at (bx, by, bz) and spawns its golem. */
+    public static void build(World w, int bx, int by, int bz) {
+        for (int ly = 0; ly < LAYERS.length; ly++) for (int lz = 0; lz < 7; lz++) for (int lx = 0; lx < 7; lx++) {
+            char c = LAYERS[ly][lz].charAt(lx);
+            int x = bx + lx, y = by + ly, z = bz + lz;
+            switch (c) {
+                case 'A' -> w.setBlock(x, y, z, Content.archaicBricks, 0, 2);
+                case 'T' -> w.setBlock(x, y, z, Content.ashenTile, 0, 2);
+                case 'B' -> w.setBlock(x, y, z, Content.ashenBrick, 0, 2);
+                case 'R' -> w.setBlock(x, y, z, Content.archaicEdge, 0, 2);
+                case 'L' -> w.setBlock(x, y, z, Content.archaicLight, 0, 2);
+                case '.' -> w.setBlock(x, y, z, Blocks.air, 0, 2);
+                case 'G' -> {
+                    w.setBlock(x, y, z, Blocks.air, 0, 2);
+                    EntityAncientGolem g = new EntityAncientGolem(w);
+                    g.setLocationAndAngles(x + 0.5, y, z + 0.5, 0, 0);
+                    g.func_110163_bv(); // persistent
+                    w.spawnEntityInWorld(g);
+                }
+                default -> {}
+            }
+        }
+    }
+}
