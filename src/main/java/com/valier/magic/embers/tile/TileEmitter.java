@@ -1,5 +1,6 @@
 package com.valier.magic.embers.tile;
 
+import java.util.List;
 import java.util.Random;
 
 import net.minecraft.nbt.NBTTagCompound;
@@ -9,6 +10,7 @@ import com.valier.magic.embers.EmbersConfig;
 import com.valier.magic.embers.EmbersModule;
 import com.valier.magic.embers.block.BlockFacing;
 import com.valier.magic.embers.block.BlockModelBase;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.entity.EntityEmberPacket;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberPacketTarget;
@@ -73,6 +75,7 @@ public class TileEmitter extends TileBase implements IEmberStorage {
                         ember.getEmberCapacity() - ember.getEmber()),
                     false);
                 ember.addEmber(got, false);
+                countIn(got);
                 pulled = got > 0;
             }
         }
@@ -85,6 +88,7 @@ public class TileEmitter extends TileBase implements IEmberStorage {
             if (t instanceof IEmberPacketTarget target && target.wantsPacket()) {
                 double v = Math.min(EmbersConfig.emitterBurst, ember.getEmber());
                 ember.removeEmber(v, false);
+                countOut(v);
                 int[] d = BlockModelBase.DIRS[meta % 6];
                 double vy = d[1] != 0 ? 0.5 * d[1] : -0.01;
                 worldObj.spawnEntityInWorld(
@@ -143,5 +147,25 @@ public class TileEmitter extends TileBase implements IEmberStorage {
         tx = tag.getInteger("TX");
         ty = tag.getInteger("TY");
         tz = tag.getInteger("TZ");
+    }
+
+    // ---- WAILA
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setBoolean("T", hasTarget);
+        if (hasTarget) t.setIntArray("At", new int[] { tx, ty, tz });
+        t.setBoolean("Pow", worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord));
+        t.setInteger("Bursts", bursts);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        int[] at = t.getIntArray("At");
+        if (t.getBoolean("T") && at.length == 3) tip.add(EmbersWaila.tr("emitter.target", at[0], at[1], at[2]));
+        else tip.add(EmbersWaila.tr("emitter.notarget"));
+        if (!t.getBoolean("Pow")) tip.add(EmbersWaila.tr("emitter.redstone"));
+        if (sneaking) tip.add(EmbersWaila.tr("emitter.bursts", t.getInteger("Bursts")));
+        super.wailaLines(t, tip, sneaking);
     }
 }

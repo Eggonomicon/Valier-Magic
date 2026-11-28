@@ -6,6 +6,7 @@
 // - NotEnoughItems + CodeChickenCore: recipe handlers for the schools' machines (only used when NEI is loaded).
 // - Galacticraft and Personal Space: which dimensions have a starry sky and which never get retro-gen (each only used
 //   when loaded).
+// - WAILA: what the schools' blocks are doing, under the crosshair (only used when WAILA is loaded).
 // Point -PgtnhInstance=<folder> (or gtnhInstance in ~/.gradle/gradle.properties) at a GTNH server folder; by default
 // ../../test-server next to this repository (Valier Magic is built and tested against the test server).
 def gtnh = project.findProperty("gtnhInstance") ?: "${projectDir}/../../test-server"
@@ -20,5 +21,6 @@ dependencies {
         "${gtnh}/mods/NotEnoughItems-2.8.176-GTNH.jar",
         "${gtnh}/mods/CodeChickenCore-1.4.24.jar",
         "${gtnh}/mods/Galacticraft-3.4.39-GTNH.jar",
-        "${gtnh}/mods/personalspace-1.0.42.jar"))
+        "${gtnh}/mods/personalspace-1.0.42.jar",
+        "${gtnh}/mods/Waila-1.19.36.jar"))
 }

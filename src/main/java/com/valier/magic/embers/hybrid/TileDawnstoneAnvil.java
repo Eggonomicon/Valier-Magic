@@ -1,9 +1,13 @@
 package com.valier.magic.embers.hybrid;
 
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 
 import com.valier.magic.embers.Content;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.net.EmbersNet;
 import com.valier.magic.embers.tile.TileInventory;
 import com.valier.magic.socket.SocketHosts;
@@ -70,6 +74,42 @@ public class TileDawnstoneAnvil extends TileInventory implements BlockHybrid.Han
             onSlotsChanged();
         }
         return done;
+    }
+
+    // ---- WAILA: the host, and what the next strike does or what is missing
+
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        ItemStack host = slots[HOST], mat = slots[MATERIAL];
+        EmbersWaila.putHost(t, host);
+        String hint;
+        int n = 0;
+        if (host == null) hint = "empty";
+        else if (!SocketHosts.hasHeat(host))
+            hint = mat != null && mat.getItem() == Content.ancientMotiveCore ? "prepare" : "needcore";
+        else if (SocketHosts.level(host) >= MAX_LEVEL) hint = "maxed";
+        else if (!SocketHosts.canTemper(host)) hint = "heat";
+        else {
+            n = crystalsToTemper(host);
+            hint = mat != null && mat.getItem() == Content.crystalEmber && mat.stackSize >= n ? "temper" : "crystals";
+        }
+        t.setString("Hint", hint);
+        t.setInteger("N", n);
+        t.setInteger("Max", MAX_LEVEL);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        String hint = t.getString("Hint");
+        tip.add(EmbersWaila.tr("anvil." + hint, t.getInteger("N"), t.getInteger("Max")));
+        if (!"needcore".equals(hint) && !"prepare".equals(hint)) EmbersWaila.hostLines(t, tip, sneaking);
+        super.wailaLines(t, tip, sneaking);
+    }
+
+    @Override
+    protected boolean showContents() {
+        return true;
     }
 
     @Override

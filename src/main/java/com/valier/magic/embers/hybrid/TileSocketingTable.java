@@ -1,8 +1,12 @@
 package com.valier.magic.embers.hybrid;
 
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 
 import com.valier.magic.embers.EmbersConfig;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.perf.MagicScheduler;
 import com.valier.magic.socket.SocketHosts;
 import com.valier.magic.socket.SocketPower;
@@ -43,78 +47,94 @@ public class TileSocketingTable extends TileHybrid {
         return EmbersConfig.socketStarlight * SocketPower.tierBase(tier);
     }
 
+    /** Job kinds. */
+    public static final String SOCKET = "socket", RAISE = "raise", REMOVE = "remove", TUNE = "tune";
+
+    /**
+     * What the table would do now, from its slots and redstone: tune (a socketable alone with a frame one tier up),
+     * take the last item out (redstone), raise a socket (a frame), or socket (a socketable); null if nothing fits.
+     */
+    @Override
+    public Job job() {
+        ItemStack host = slots[HOST], part = slots[PART];
+        if (host == null || slots[OUT] != null) return null;
+        if (!SocketHosts.hasHeat(host)) {
+            if (SocketTypes.of(host) == null || part == null || !(part.getItem() instanceof ItemSocketFrame))
+                return null;
+            int t = part.getItemDamage();
+            if (SocketHosts.tierOf(host) != t - 1) return null;
+            return new Job(TUNE, host, t, emberCost(t) * 2, starlightCost(t) * 2);
+        }
+        if (worldObj != null && worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord)) {
+            int t = SocketHosts.lastTier(host);
+            if (t < 0 || slots[REMOVED] != null) return null;
+            return new Job(REMOVE, host, t, emberCost(t) / 2, starlightCost(t) / 2);
+        }
+        if (part != null && part.getItem() instanceof ItemSocketFrame) {
+            int t = part.getItemDamage();
+            if (!canRaise(host, t)) return null;
+            return new Job(RAISE, part, t, emberCost(t) * 2, starlightCost(t) * 2);
+        }
+        if (part != null && SocketTypes.of(part) != null) {
+            if (!SocketHosts.canInsert(host, part)) return null;
+            int t = SocketHosts.tierOf(part);
+            return new Job(SOCKET, part, t, emberCost(t), starlightCost(t));
+        }
+        return null;
+    }
+
     @Override
     protected int serverWork(long now) {
-        if (slots[HOST] != null && !SocketHosts.hasHeat(slots[HOST]) && SocketTypes.of(slots[HOST]) != null)
-            return tune();
-        ItemStack host = slots[HOST];
-        if (host == null || slots[OUT] != null || !SocketHosts.hasHeat(host)) return MagicScheduler.SLEEP;
-        boolean unsocket = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord);
-        double e, s;
-        int job; // 0 socket, 1 raise, 2 remove
-        ItemStack part = slots[PART];
-        if (unsocket) {
-            int t = SocketHosts.lastTier(host);
-            if (t < 0 || slots[REMOVED] != null) return MagicScheduler.SLEEP;
-            e = emberCost(t) / 2;
-            s = starlightCost(t) / 2;
-            job = 2;
-        } else if (part != null && part.getItem() instanceof ItemSocketFrame) {
-            int t = part.getItemDamage();
-            if (!canRaise(host, t)) return MagicScheduler.SLEEP;
-            e = emberCost(t) * 2;
-            s = starlightCost(t) * 2;
-            job = 1;
-        } else if (part != null && SocketTypes.of(part) != null) {
-            if (!SocketHosts.canInsert(host, part)) return MagicScheduler.SLEEP;
-            int t = SocketHosts.tierOf(part);
-            e = emberCost(t);
-            s = starlightCost(t);
-            job = 0;
-        } else return MagicScheduler.SLEEP;
-        boolean neighbours = pullStarlight(s);
-        if (!pay(e, s)) return neighbours ? 20 : MagicScheduler.SLEEP; // waits for ember (wakes) or starlight (polls)
-        ItemStack out = host.copy();
-        switch (job) {
-            case 0 -> {
+        Job j = job();
+        if (j == null) return MagicScheduler.SLEEP;
+        boolean neighbours = pullStarlight(j.starlight);
+        // short: wait for ember (arriving ember wakes it) or poll the neighbours for starlight
+        if (!pay(j.ember, j.starlight)) return neighbours ? 20 : MagicScheduler.SLEEP;
+        ItemStack host = slots[HOST], part = slots[PART];
+        if (TUNE.equals(j.kind)) {
+            // tier-up: the socketable at the frame's tier, its own NBT (grade, crystal stats) kept
+            slots[OUT] = SocketHosts.withTier(host, j.tier);
+            decrStackSize(HOST, 1);
+            decrStackSize(PART, 1);
+            tuned++;
+        } else {
+            ItemStack out = host.copy();
+            if (SOCKET.equals(j.kind)) {
                 SocketHosts.insert(out, part);
                 decrStackSize(PART, 1);
                 socketed++;
-            }
-            case 1 -> {
-                SocketHosts.raiseSocket(out, part.getItemDamage());
+            } else if (RAISE.equals(j.kind)) {
+                SocketHosts.raiseSocket(out, j.tier);
                 decrStackSize(PART, 1);
                 raised++;
-            }
-            default -> {
+            } else {
                 slots[REMOVED] = SocketHosts.removeLast(out);
                 removed++;
             }
+            slots[HOST] = null;
+            slots[OUT] = out;
         }
-        slots[HOST] = null;
-        slots[OUT] = out;
         onSlotsChanged();
         return MagicScheduler.SLEEP;
     }
 
-    /**
-     * Tier-up: a socketable alone in slot 0 and a Socket Frame one tier above it in slot 1 = the socketable at the
-     * frame's tier, its own NBT (grade, crystal stats) kept; the frame's cost.
-     */
-    private int tune() {
-        ItemStack gem = slots[HOST], frame = slots[PART];
-        if (slots[OUT] != null || frame == null || !(frame.getItem() instanceof ItemSocketFrame))
-            return MagicScheduler.SLEEP;
-        int t = frame.getItemDamage();
-        if (SocketHosts.tierOf(gem) != t - 1) return MagicScheduler.SLEEP;
-        boolean neighbours = pullStarlight(starlightCost(t) * 2);
-        if (!pay(emberCost(t) * 2, starlightCost(t) * 2)) return neighbours ? 20 : MagicScheduler.SLEEP;
-        slots[OUT] = SocketHosts.withTier(gem, t);
-        decrStackSize(HOST, 1);
-        decrStackSize(PART, 1);
-        tuned++;
-        onSlotsChanged();
-        return MagicScheduler.SLEEP;
+    @Override
+    protected String idleKey() {
+        return "table.idle";
+    }
+
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setBoolean("Uns", worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord));
+        EmbersWaila.putHost(t, slots[HOST]);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        if (t.getBoolean("Uns")) tip.add(EmbersWaila.tr("table.unsocket"));
+        EmbersWaila.hostLines(t, tip, sneaking);
+        super.wailaLines(t, tip, sneaking);
     }
 
     static boolean canRaise(ItemStack host, int tier) {

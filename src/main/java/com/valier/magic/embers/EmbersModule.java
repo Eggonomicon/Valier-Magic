@@ -20,7 +20,9 @@ import com.valier.magic.test.SelfTests;
 import com.valier.magic.worldgen.Features;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLInterModComms;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
@@ -79,6 +81,9 @@ public final class EmbersModule implements Module {
     public void init(FMLInitializationEvent event) {
         EmbersRecipes.crafting();
         MagicGui.register(GUI_FIRST, GUI_LAST, new EmbersGui());
+        // WAILA: the provider class is only loaded by WAILA, so Valier Magic runs without it
+        if (Loader.isModLoaded("Waila")) FMLInterModComms
+            .sendMessage("Waila", "register", "com.valier.magic.embers.compat.EmbersWailaProvider.callbackRegister");
         proxy.init(event);
     }
 

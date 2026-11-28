@@ -1,11 +1,26 @@
 package com.valier.magic.embers.tile;
 
+import java.util.List;
+import java.util.Locale;
+
+import net.minecraft.inventory.IInventory;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTankInfo;
+import net.minecraftforge.fluids.IFluidHandler;
 
+import com.valier.magic.embers.compat.EmbersWaila;
+import com.valier.magic.energy.FlowMeter;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.perf.MagicScheduler;
 
@@ -148,6 +163,7 @@ public abstract class TileBase extends TileEntity implements MagicScheduler.Work
         if (ember == null) return 0;
         double a = ember.addEmber(amount, simulate);
         if (a > 0 && !simulate) {
+            countIn(a);
             syncSoon();
             onEmberChanged();
         }
@@ -158,6 +174,7 @@ public abstract class TileBase extends TileEntity implements MagicScheduler.Work
         if (ember == null) return 0;
         double r = ember.removeEmber(amount, simulate);
         if (r > 0 && !simulate) {
+            countOut(r);
             syncSoon();
             onEmberChanged();
         }
@@ -186,6 +203,131 @@ public abstract class TileBase extends TileEntity implements MagicScheduler.Work
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         readFromNBT(pkt.func_148857_g());
+    }
+
+    // ---- WAILA (EmbersWaila): small server data while a player looks at the block, lines on the client
+
+    /** Ember that went in and out per second: the ember API, bursts, and what machines burn. */
+    protected final FlowMeter flowIn = new FlowMeter(), flowOut = new FlowMeter();
+
+    /** Counts ember that came in without {@link #addEmber} (bursts caught, EU turned into ember, emitter pulls). */
+    protected void countIn(double amount) {
+        if (amount > 0 && worldObj != null && !worldObj.isRemote) flowIn.add(MagicScheduler.INSTANCE.now(), amount);
+    }
+
+    /** Counts ember that went out without {@link #removeEmber} (bursts sent, ember burnt by a machine). */
+    protected void countOut(double amount) {
+        if (amount > 0 && worldObj != null && !worldObj.isRemote) flowOut.add(MagicScheduler.INSTANCE.now(), amount);
+    }
+
+    /**
+     * Server: what WAILA shows for this block, only while a player looks at it, so keep it small. The base sends
+     * ember, flows, tanks and up to 6 stacks; machines add their own and call this.
+     */
+    public void wailaData(NBTTagCompound t) {
+        long now = MagicScheduler.INSTANCE.now();
+        if (ember != null) {
+            t.setDouble("E", ember.getEmber());
+            t.setDouble("EC", ember.getEmberCapacity());
+            t.setDouble("In", flowIn.perSecond(now));
+            t.setDouble("Out", flowOut.perSecond(now));
+        }
+        if (this instanceof IFluidHandler fh) {
+            NBTTagList tanks = new NBTTagList();
+            FluidTankInfo[] infos = fh.getTankInfo(ForgeDirection.UNKNOWN);
+            if (infos != null) for (int i = 0; i < infos.length && i < 6; i++) {
+                NBTTagCompound k = new NBTTagCompound();
+                if (infos[i].fluid != null && infos[i].fluid.getFluid() != null) {
+                    k.setString(
+                        "F",
+                        infos[i].fluid.getFluid()
+                            .getName());
+                    k.setInteger("A", infos[i].fluid.amount);
+                }
+                k.setInteger("C", infos[i].capacity);
+                tanks.appendTag(k);
+            }
+            t.setTag("Tanks", tanks);
+        }
+        if (this instanceof IInventory inv) {
+            NBTTagList items = new NBTTagList();
+            for (int i = 0; i < inv.getSizeInventory() && items.tagCount() < 6; i++) {
+                ItemStack st = inv.getStackInSlot(i);
+                if (st == null || st.getItem() == null) continue;
+                NBTTagCompound k = stackTag(st);
+                k.setInteger("N", st.stackSize);
+                items.appendTag(k);
+            }
+            t.setTag("Items", items);
+        }
+    }
+
+    /** Client: WAILA body lines from {@link #wailaData} (sneak for more). Machines add theirs first, then call this. */
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        if (t.hasKey("E")) {
+            tip.add(EmbersWaila.tr("ember", fmt(t.getDouble("E")), fmt(t.getDouble("EC"))));
+            double in = t.getDouble("In"), out = t.getDouble("Out");
+            if (in > 0 || out > 0 || sneaking) tip.add(EmbersWaila.tr("flow", fmt(in), fmt(out)));
+        }
+        if (t.hasKey("Tanks")) {
+            NBTTagList tanks = t.getTagList("Tanks", 10);
+            for (int i = 0; i < tanks.tagCount(); i++) {
+                NBTTagCompound k = tanks.getCompoundTagAt(i);
+                Fluid f = k.hasKey("F") ? FluidRegistry.getFluid(k.getString("F")) : null;
+                if (f != null) tip.add(
+                    EmbersWaila
+                        .tr("tank", f.getLocalizedName(new FluidStack(f, 1)), k.getInteger("A"), k.getInteger("C")));
+                else if (sneaking) tip.add(EmbersWaila.tr("tank.empty", k.getInteger("C")));
+            }
+        }
+        if (t.hasKey("Items") && (sneaking || showContents())) {
+            NBTTagList items = t.getTagList("Items", 10);
+            StringBuilder b = new StringBuilder();
+            for (int i = 0; i < items.tagCount(); i++) {
+                NBTTagCompound k = items.getCompoundTagAt(i);
+                String name = stackName(k);
+                if (name == null) continue;
+                if (b.length() > 0) b.append(", ");
+                b.append(k.getInteger("N"))
+                    .append(" x ")
+                    .append(name);
+            }
+            if (b.length() > 0) tip.add(EmbersWaila.tr("contents", b.toString()));
+        }
+    }
+
+    /** Show the contents line without sneaking (machines whose contents are the point). */
+    protected boolean showContents() {
+        return false;
+    }
+
+    /** A stack as {Id, M} for WAILA (no NBT, so it stays small). */
+    public static NBTTagCompound stackTag(ItemStack s) {
+        NBTTagCompound k = new NBTTagCompound();
+        if (s == null || s.getItem() == null) return k;
+        k.setInteger("Id", Item.getIdFromItem(s.getItem()));
+        k.setInteger("M", s.getItemDamage());
+        return k;
+    }
+
+    /** The display name of a {@link #stackTag}, or null. */
+    public static String stackName(NBTTagCompound k) {
+        if (k == null || !k.hasKey("Id")) return null;
+        Item it = Item.getItemById(k.getInteger("Id"));
+        return it == null ? null : new ItemStack(it, 1, k.getInteger("M")).getDisplayName();
+    }
+
+    /** 1234.5 -> "1235", 12.34 -> "12.3", 0.25 -> "0.25". */
+    public static String fmt(double v) {
+        double a = Math.abs(v);
+        if (a >= 100) return String.valueOf(Math.round(v));
+        if (a >= 10) return String.format(Locale.ROOT, "%.1f", v);
+        return String.format(Locale.ROOT, "%.2f", v);
+    }
+
+    /** 0.456 -> "46%". */
+    public static String pct(double f) {
+        return Math.round(Math.max(0, Math.min(1, f)) * 100) + "%";
     }
 
     /** Wakes the Embers machine at x, y, z, if there is one. */

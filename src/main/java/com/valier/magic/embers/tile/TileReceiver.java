@@ -1,9 +1,13 @@
 package com.valier.magic.embers.tile;
 
+import java.util.List;
+
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 
 import com.valier.magic.embers.EmbersConfig;
 import com.valier.magic.embers.block.BlockFacing;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberPacketTarget;
 import com.valier.magic.energy.ember.IEmberStorage;
@@ -34,6 +38,7 @@ public class TileReceiver extends TileBase implements IEmberStorage, IEmberPacke
         double put = s.addEmber(Math.min(want, ember.getEmber()), false);
         if (put <= 0) return 20; // the block behind is full: look again in a second
         ember.removeEmber(put, false);
+        countOut(put);
         t.markDirty();
         markDirty();
         return ember.getEmber() > 0 ? 2 : MagicScheduler.SLEEP;
@@ -44,6 +49,7 @@ public class TileReceiver extends TileBase implements IEmberStorage, IEmberPacke
         caught++;
         received += amount;
         double took = ember.addEmber(amount, false);
+        countIn(took);
         markDirty();
         wake();
         return took;
@@ -62,5 +68,19 @@ public class TileReceiver extends TileBase implements IEmberStorage, IEmberPacke
     @Override
     public boolean givesEmberTo(int side) {
         return false;
+    }
+
+    // ---- WAILA
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setInteger("Caught", caught);
+        t.setDouble("Got", received);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        if (sneaking) tip.add(EmbersWaila.tr("receiver.caught", t.getInteger("Caught"), fmt(t.getDouble("Got"))));
+        super.wailaLines(t, tip, sneaking);
     }
 }

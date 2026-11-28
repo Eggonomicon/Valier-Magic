@@ -1,5 +1,6 @@
 package com.valier.magic.embers.tile;
 
+import java.util.List;
 import java.util.Random;
 
 import net.minecraft.item.ItemStack;
@@ -9,6 +10,7 @@ import net.minecraft.util.AxisAlignedBB;
 
 import com.valier.magic.embers.Content;
 import com.valier.magic.embers.EmbersConfig;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.world.EmberDensity;
 import com.valier.magic.perf.MagicScheduler;
 
@@ -164,5 +166,33 @@ public class TileBore extends TileInventory {
     @SideOnly(Side.CLIENT)
     public AxisAlignedBB getRenderBoundingBox() {
         return AxisAlignedBB.getBoundingBox(xCoord - 1, yCoord - 2, zCoord - 1, xCoord + 2, yCoord + 1, zCoord + 2);
+    }
+
+    // ---- WAILA
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setBoolean("Run", running);
+        t.setBoolean("Deep", canMine());
+        t.setInteger("MaxY", EmbersConfig.boreMaxY);
+        t.setFloat("Dens", EmberDensity.get(worldObj, xCoord, zCoord));
+        t.setInteger("Fuel", (int) (ticksFueled / Math.max(1e-9, EmbersConfig.boreFuelPerTick)));
+        t.setInteger("Digs", digs);
+        t.setInteger("Made", made);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        if (!t.getBoolean("Deep")) tip.add(EmbersWaila.tr("bore.toohigh", t.getInteger("MaxY")));
+        tip.add(EmbersWaila.tr(t.getBoolean("Run") ? "bore.running" : "bore.idle", pct(t.getFloat("Dens"))));
+        int fuel = t.getInteger("Fuel");
+        tip.add(fuel > 0 ? EmbersWaila.tr("bore.fuel", fmt(fuel / 20.0)) : EmbersWaila.tr("bore.nofuel"));
+        if (sneaking) tip.add(EmbersWaila.tr("bore.made", t.getInteger("Digs"), t.getInteger("Made")));
+        super.wailaLines(t, tip, sneaking);
+    }
+
+    @Override
+    protected boolean showContents() {
+        return true;
     }
 }

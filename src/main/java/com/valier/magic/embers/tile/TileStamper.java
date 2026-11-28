@@ -1,5 +1,7 @@
 package com.valier.magic.embers.tile;
 
+import java.util.List;
+
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -9,6 +11,7 @@ import net.minecraftforge.fluids.FluidStack;
 import com.valier.magic.embers.EmbersConfig;
 import com.valier.magic.embers.EmbersModule;
 import com.valier.magic.embers.block.BlockFacing;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.net.EmbersNet;
 import com.valier.magic.embers.recipe.StampingRecipes;
 import com.valier.magic.energy.ember.EmberStorage;
@@ -74,6 +77,7 @@ public class TileStamper extends TileInventory implements IEmberStorage {
         if (left > 0) return (int) left;
         if (ember.getEmber() < EmbersConfig.stamperEmber) return 20;
         ember.removeEmber(EmbersConfig.stamperEmber, false);
+        countOut(EmbersConfig.stamperEmber);
         powered = true;
         clock = now;
         ItemStack out = r.output.copy();
@@ -164,5 +168,40 @@ public class TileStamper extends TileInventory implements IEmberStorage {
         super.readFromNBT(tag);
         powered = tag.getBoolean("Powered");
         clock = 0;
+    }
+
+    // ---- WAILA
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setDouble("Need", EmbersConfig.stamperEmber);
+        t.setInteger("Made", stamped);
+        int[] b = BlockFacing.front(xCoord, yCoord, zCoord, getBlockMetadata(), 2);
+        TileEntity bt = worldObj.getTileEntity(b[0], b[1], b[2]);
+        if (!(bt instanceof TileStampBase base)) return;
+        StampingRecipes.Recipe r = StampingRecipes.find(slots[0], base.slots[0], base.tank.getFluid());
+        if (r == null) return;
+        long now = MagicScheduler.INSTANCE.now();
+        long left = powered ? EmbersConfig.retractTime - (now - clock) + EmbersConfig.stampTime
+            : clock <= 0 ? EmbersConfig.stampTime : EmbersConfig.stampTime - (now - clock);
+        t.setTag("Out", stackTag(r.output));
+        t.setInteger("Left", (int) Math.max(0, left));
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        String out = stackName(t.getCompoundTag("Out"));
+        if (out != null) {
+            tip.add(EmbersWaila.tr("stamper.next", out, fmt(t.getInteger("Left") / 20.0)));
+            if (t.getDouble("E") < t.getDouble("Need"))
+                tip.add(EmbersWaila.tr("stamper.ember", fmt(t.getDouble("Need"))));
+        } else tip.add(EmbersWaila.tr("stamper.norecipe"));
+        if (sneaking) tip.add(EmbersWaila.tr("stamper.made", t.getInteger("Made")));
+        super.wailaLines(t, tip, sneaking);
+    }
+
+    @Override
+    protected boolean showContents() {
+        return true;
     }
 }

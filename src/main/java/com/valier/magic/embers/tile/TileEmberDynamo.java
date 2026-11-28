@@ -1,9 +1,14 @@
 package com.valier.magic.embers.tile;
 
+import java.util.List;
+
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.valier.magic.embers.EmbersConfig;
+import com.valier.magic.embers.compat.EmbersWaila;
+import com.valier.magic.energy.FlowMeter;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberPacketTarget;
 import com.valier.magic.energy.ember.IEmberStorage;
@@ -53,6 +58,8 @@ public class TileEmberDynamo extends TileBase implements IEmberStorage, IEmberPa
         }
         if (sent <= 0) return 20;
         ember.removeEmber(sent * emberPerAmp, false);
+        countOut(sent * emberPerAmp);
+        euFlow.add(now, sent * v);
         euOut += sent * v;
         markDirty();
         return 1;
@@ -98,5 +105,24 @@ public class TileEmberDynamo extends TileBase implements IEmberStorage, IEmberPa
     @Override
     public byte setColorization(byte c) {
         return colour = c;
+    }
+
+    // ---- WAILA
+    private final FlowMeter euFlow = new FlowMeter();
+
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setDouble("EUt", euFlow.perTick(MagicScheduler.INSTANCE.now()));
+        t.setLong("V", EmbersConfig.dynamoVolts);
+        t.setLong("A", EmbersConfig.dynamoAmps);
+        t.setLong("Tot", euOut);
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        tip.add(EmbersWaila.tr("eu.out", fmt(t.getDouble("EUt")), t.getLong("V"), t.getLong("A")));
+        if (sneaking) tip.add(EmbersWaila.tr("eu.total", t.getLong("Tot")));
+        super.wailaLines(t, tip, sneaking);
     }
 }

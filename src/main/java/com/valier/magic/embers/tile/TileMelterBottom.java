@@ -1,5 +1,6 @@
 package com.valier.magic.embers.tile;
 
+import java.util.List;
 import java.util.Random;
 
 import net.minecraft.item.ItemStack;
@@ -9,6 +10,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 import com.valier.magic.embers.EmbersConfig;
 import com.valier.magic.embers.EmbersModule;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.recipe.MeltingRecipes;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberStorage;
@@ -68,6 +70,7 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
         if (rate > 0) k = (int) Math.min(k, Math.floor(ember.getEmber() / rate));
         if (k <= 0) return 10; // waiting for ember (arriving ember wakes it sooner)
         ember.removeEmber(k * rate, false);
+        countOut(k * rate);
         progress += k;
         working = true;
         if (progress >= EmbersConfig.melterTime) {
@@ -117,5 +120,40 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
         super.readFromNBT(tag);
         progress = tag.getInteger("Progress");
         working = tag.getBoolean("Working");
+    }
+
+    // ---- WAILA
+    @Override
+    public void wailaData(NBTTagCompound t) {
+        super.wailaData(t);
+        t.setFloat("P", progress / (float) Math.max(1, EmbersConfig.melterTime));
+        t.setBoolean("W", working);
+        t.setDouble("Rate", EmbersConfig.melterEmberPerTick);
+        t.setInteger("Melted", melted);
+        TileEntity te = worldObj.getTileEntity(xCoord, yCoord + 1, zCoord);
+        if (te instanceof TileMelterTop top && top.slots[0] != null) {
+            t.setTag("In", stackTag(top.slots[0]));
+            FluidStack out = MeltingRecipes.get(top.slots[0]);
+            if (out != null && out.getFluid() != null) t.setString(
+                "F",
+                out.getFluid()
+                    .getName());
+        }
+    }
+
+    @Override
+    public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
+        String in = stackName(t.getCompoundTag("In"));
+        net.minecraftforge.fluids.Fluid f = t.hasKey("F")
+            ? net.minecraftforge.fluids.FluidRegistry.getFluid(t.getString("F"))
+            : null;
+        if (in != null && f != null) {
+            tip.add(
+                EmbersWaila.tr("melter.melting", in, f.getLocalizedName(new FluidStack(f, 1)), pct(t.getFloat("P"))));
+            if (!t.getBoolean("W") && t.getDouble("E") < t.getDouble("Rate")) tip.add(EmbersWaila.tr("waiting.ember"));
+        } else if (in != null) tip.add(EmbersWaila.tr("melter.cannot", in));
+        else tip.add(EmbersWaila.tr("melter.idle"));
+        if (sneaking) tip.add(EmbersWaila.tr("melter.melted", t.getInteger("Melted")));
+        super.wailaLines(t, tip, sneaking);
     }
 }
