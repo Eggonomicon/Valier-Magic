@@ -1,0 +1,59 @@
+package com.valier.sorcery.item;
+
+import java.util.List;
+
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.IIcon;
+
+import com.valier.sorcery.SorceryItems;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/** Crafting parts: Aquamarine, Glass Lens, Starlit Parchment. */
+public class ItemComponent extends Item {
+
+    public static final int AQUAMARINE = 0, GLASS_LENS = 1, PARCHMENT = 2;
+    static final String[] NAMES = { "aquamarine", "glass_lens", "parchment" };
+    @SideOnly(Side.CLIENT)
+    private IIcon[] icons;
+
+    public ItemComponent() {
+        setHasSubtypes(true);
+        setMaxDamage(0);
+        setUnlocalizedName("valiersorcery.component");
+        setCreativeTab(SorceryItems.TAB);
+    }
+
+    public static ItemStack make(int kind, int n) {
+        return new ItemStack(SorceryItems.component, n, kind);
+    }
+
+    @Override
+    public String getUnlocalizedName(ItemStack stack) {
+        int m = stack.getItemDamage();
+        return "item.valiersorcery." + NAMES[m >= 0 && m < NAMES.length ? m : 0];
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void getSubItems(Item item, CreativeTabs tab, List<ItemStack> list) {
+        for (int i = 0; i < NAMES.length; i++) list.add(new ItemStack(item, 1, i));
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void registerIcons(IIconRegister reg) {
+        icons = new IIcon[NAMES.length];
+        for (int i = 0; i < NAMES.length; i++) icons[i] = reg.registerIcon("valiersorcery:" + NAMES[i]);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamage(int meta) {
+        return icons[meta >= 0 && meta < icons.length ? meta : 0];
+    }
+}

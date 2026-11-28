@@ -1,0 +1,75 @@
+itemGroup.valiersorcery=Valier Sorcery
+
+tile.valiersorcery.rock_crystal_ore.name=Rock Crystal Ore
+tile.valiersorcery.aquamarine_ore.name=Aquamarine Sand Ore
+tile.valiersorcery.luminous_table.name=Luminous Crafting Table
+tile.valiersorcery.marble_stairs.name=Marble Brick Stairs
+tile.valiersorcery.marble_slab.name=Marble Brick Slab
+tile.valiersorcery.marble.bricks.name=Marble Bricks
+tile.valiersorcery.marble.pillar.name=Marble Pillar
+tile.valiersorcery.marble.arch.name=Marble Arch
+tile.valiersorcery.marble.chiseled.name=Chiseled Marble
+tile.valiersorcery.marble.engraved.name=Engraved Marble
+tile.valiersorcery.marble.runed.name=Runed Marble
+tile.valiersorcery.sooty_marble.raw.name=Sooty Marble
+tile.valiersorcery.sooty_marble.bricks.name=Sooty Marble Bricks
+tile.valiersorcery.sooty_marble.pillar.name=Sooty Marble Pillar
+tile.valiersorcery.sooty_marble.arch.name=Sooty Marble Arch
+tile.valiersorcery.sooty_marble.chiseled.name=Chiseled Sooty Marble
+tile.valiersorcery.sooty_marble.engraved.name=Engraved Sooty Marble
+tile.valiersorcery.sooty_marble.runed.name=Runed Sooty Marble
+
+item.valiersorcery.aquamarine.name=Aquamarine
+item.valiersorcery.glass_lens.name=Glass Lens
+item.valiersorcery.parchment.name=Starlit Parchment
+item.valiersorcery.rock_crystal.name=Rock Crystal
+item.valiersorcery.resonating_wand.name=Resonating Wand
+item.valiersorcery.astral_tome.name=Astral Tome
+
+valiersorcery.crystal.unexamined=§7Unexamined: its qualities show once you carry it
+valiersorcery.crystal.size=§bSize: %d / %d
+valiersorcery.crystal.purity=§bPurity: %d%%
+valiersorcery.crystal.cut=§bCut: %d%%
+valiersorcery.wand.hint1=§7Held: nearby Rock Crystal ore shimmers
+valiersorcery.wand.hint2=§7Hold right-click: see where starlight gathers best
+valiersorcery.table.sky=Sky: %d%%
+valiersorcery.table.starlight=Starlight: %d / %d
+valiersorcery.knowledge.gained=Your Astral Tome has a new chapter: %s
+
+valiersorcery.tier.discovery=Discovery
+valiersorcery.tier.basic_craft=Luminous Crafting
+valiersorcery.tier.attunement=Attunement
+valiersorcery.tier.constellation=Constellations
+valiersorcery.tier.radiance=Radiance
+
+valiersorcery.constellation.aevitas=Aevitas
+valiersorcery.constellation.armara=Armara
+valiersorcery.constellation.discidia=Discidia
+valiersorcery.constellation.evorsio=Evorsio
+valiersorcery.constellation.vicio=Vicio
+valiersorcery.constellation.lucerna=Lucerna
+valiersorcery.constellation.mineralis=Mineralis
+valiersorcery.constellation.horologium=Horologium
+valiersorcery.constellation.octans=Octans
+valiersorcery.constellation.bootes=Bootes
+valiersorcery.constellation.fornax=Fornax
+valiersorcery.constellation.pelotrum=Pelotrum
+valiersorcery.constellation.gelu=Gelu
+valiersorcery.constellation.ulteria=Ulteria
+valiersorcery.constellation.alcara=Alcara
+valiersorcery.constellation.vorux=Vorux
+
+valiersorcery.tome.credits=Credits
+valiersorcery.tome.closed.1=The pages are blank. Use the Tome once more and its first chapter will open.
+valiersorcery.tome.discovery.1=On clear nights the sky over Valier holds more than light. Starlight falls wherever the sky is open, strongest at midnight, under a full moon and high up. Rain and stone overhead take it away.
+valiersorcery.tome.discovery.2=Five great constellations shine every night. Seven lesser ones come and go from night to night, and four faint ones only show at their phases of the moon. Watch the sky to learn them.
+valiersorcery.tome.discovery.3=Aquamarine hides in sand beside water, around sea level. Dig it with a shovel. Rock Crystal sleeps deep in solid stone near bedrock; an iron pickaxe frees it. Each crystal differs in size, purity and cut.
+valiersorcery.tome.discovery.4=A Resonating Wand (steel rods, aquamarine and an ender pearl) makes nearby Rock Crystal ore shimmer through the stone. Hold right-click to see where the sky pours down best: bright motes mark good ground.
+valiersorcery.tome.discovery.5=Marble for this craft is cut from GregTech Marble: bricks, pillars, arches and more. Sooty marble is marble with coal worked in.
+valiersorcery.tome.discovery.6=The Luminous Crafting Table gathers starlight to craft. Build it from a crafting table, marble bricks, aquamarine, a rock crystal, steel plates and a basic circuit, and set it under open sky on good ground.
+valiersorcery.tome.basic_craft.1=Lay a pattern in the table's grid. While it holds enough starlight, the work goes on by itself and the result lands in the output slot. Hoppers below can take it out.
+valiersorcery.tome.basic_craft.2=The gauge on the left shows the starlight it holds. Higher ground, an open sky and a good spot fill it faster; by day it rests. A comparator reads how full it is.
+valiersorcery.tome.basic_craft.3=Starlit Parchment: four paper around an aquamarine. Glass Lens: four glass panes around an aquamarine. Runed Marble: four marble bricks around an aquamarine.
+valiersorcery.tome.basic_craft.4=Further chapters are still being written: wells of liquid starlight, starmetal, crystals that carry light and altars that understand the constellations.
+valiersorcery.tome.credits.1=Valier Sorcery is part of Valier Magic. It is based on Astral Sorcery by HellFirePvP (code) and wiiv (art).
+valiersorcery.tome.credits.2=The original: github.com/HellFirePvP/AstralSorcery. This remake for GTNH 1.7.10 is not made or endorsed by them; its code, textures and texts are Valier's own. Licensed under the GNU GPL v3.
