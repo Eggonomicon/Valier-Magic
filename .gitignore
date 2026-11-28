@@ -1,0 +1,16 @@
+# Build output, IDE and run folders, in every subproject
+build/
+.gradle/
+run/
+out/
+bin/
+logs/
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+__pycache__/
+.settings/
+.classpath
+.project
