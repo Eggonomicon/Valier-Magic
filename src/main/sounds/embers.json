@@ -1,0 +1,167 @@
+{
+ "embers.block.generator.loop": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/generator_hold_embers"
+  ]
+ },
+ "embers.block.activator.plume": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/activator/plume1",
+   "valiermagic:embers/activator/plume2"
+  ]
+ },
+ "embers.block.stamper.down": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/stamper/down1",
+   "valiermagic:embers/stamper/down2",
+   "valiermagic:embers/stamper/down3"
+  ]
+ },
+ "embers.block.stamper.up": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/stamper/up1",
+   "valiermagic:embers/stamper/up2",
+   "valiermagic:embers/stamper/up3"
+  ]
+ },
+ "embers.block.bore.start": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/ember_bore/start"
+  ]
+ },
+ "embers.block.bore.stop": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/ember_bore/stop"
+  ]
+ },
+ "embers.block.bore.loop": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/ember_bore/run_loop"
+  ]
+ },
+ "embers.block.bore.loop_mine": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/ember_bore/mine_loop"
+  ]
+ },
+ "embers.block.melter.loop": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/melter_loop"
+  ]
+ },
+ "embers.block.mixer.loop": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/mixer_loop"
+  ]
+ },
+ "embers.block.ember_transfer.emit.small": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/ember_transmission/emit1",
+   "valiermagic:embers/ember_transmission/emit2",
+   "valiermagic:embers/ember_transmission/emit3",
+   "valiermagic:embers/ember_transmission/emit4"
+  ]
+ },
+ "embers.block.ember_transfer.emit.big": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/ember_transmission/emit_big1",
+   "valiermagic:embers/ember_transmission/emit_big2",
+   "valiermagic:embers/ember_transmission/emit_big3",
+   "valiermagic:embers/ember_transmission/emit_big4"
+  ]
+ },
+ "embers.block.ember_transfer.receive.small": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/ember_transmission/recep1",
+   "valiermagic:embers/ember_transmission/recep2",
+   "valiermagic:embers/ember_transmission/recep3",
+   "valiermagic:embers/ember_transmission/recep4"
+  ]
+ },
+ "embers.block.ember_transfer.receive.big": {
+  "category": "block",
+  "sounds": [
+   "valiermagic:embers/ember_transmission/recep_big1",
+   "valiermagic:embers/ember_transmission/recep_big2",
+   "valiermagic:embers/ember_transmission/recep_big3",
+   "valiermagic:embers/ember_transmission/recep_big4"
+  ]
+ },
+ "embers.item.codex.open": {
+  "category": "player",
+  "sounds": [
+   "valiermagic:embers/ancient_codex/open"
+  ]
+ },
+ "embers.item.codex.close": {
+  "category": "player",
+  "sounds": [
+   "valiermagic:embers/ancient_codex/close"
+  ]
+ },
+ "embers.item.codex.page.switch": {
+  "category": "player",
+  "sounds": [
+   "valiermagic:embers/ancient_codex/flip1",
+   "valiermagic:embers/ancient_codex/flip2"
+  ]
+ },
+ "embers.item.codex.category.open": {
+  "category": "player",
+  "sounds": [
+   "valiermagic:embers/ancient_codex/category_open"
+  ]
+ },
+ "embers.item.codex.category.close": {
+  "category": "player",
+  "sounds": [
+   "valiermagic:embers/ancient_codex/category_close"
+  ]
+ },
+ "embers.entity.ancient_golem.death": {
+  "category": "hostile",
+  "sounds": [
+   "valiermagic:embers/agolem/die"
+  ]
+ },
+ "embers.entity.ancient_golem.hurt": {
+  "category": "hostile",
+  "sounds": [
+   "valiermagic:embers/agolem/hit1",
+   "valiermagic:embers/agolem/hit2",
+   "valiermagic:embers/agolem/hit3",
+   "valiermagic:embers/agolem/hit4"
+  ]
+ },
+ "embers.entity.ancient_golem.punch": {
+  "category": "hostile",
+  "sounds": [
+   "valiermagic:embers/agolem/punch1",
+   "valiermagic:embers/agolem/punch2",
+   "valiermagic:embers/agolem/punch3",
+   "valiermagic:embers/agolem/punch4"
+  ]
+ },
+ "embers.entity.ancient_golem.step": {
+  "category": "hostile",
+  "sounds": [
+   "valiermagic:embers/agolem/step1",
+   "valiermagic:embers/agolem/step2",
+   "valiermagic:embers/agolem/step3",
+   "valiermagic:embers/agolem/step4"
+  ]
+ }
+}

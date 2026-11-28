@@ -1,0 +1,12 @@
+itemGroup.valiermagic=Valier Magic
+
+# Sockets
+valiermagic.socket.gem=%s, %s, grade %s
+valiermagic.socket.power=Power x%s (before the host)
+valiermagic.socket.kind.AUGMENT=Augment
+valiermagic.socket.kind.GEM=Gem
+valiermagic.socket.kind.RUNE=Rune
+valiermagic.socket.host=Level %s, heat %s/%s
+valiermagic.socket.host.ready=Level %s, heat %s/%s: ready to temper
+valiermagic.socket.host.max=Level %s (highest)
+valiermagic.socket.slots=Sockets %s/%s (most %s)
