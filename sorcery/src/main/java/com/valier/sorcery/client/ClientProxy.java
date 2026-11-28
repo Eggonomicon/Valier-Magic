@@ -36,6 +36,7 @@ public class ClientProxy extends CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(events); // client ticks (expiring the wand's finds)
+        if (DevClient.ENABLED) DevClient.register(); // gradlew runClient -PvalierDevClient: scripted screenshots
     }
 
     @Override

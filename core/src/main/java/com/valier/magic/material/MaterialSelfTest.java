@@ -1,0 +1,214 @@
+package com.valier.magic.material;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.FurnaceRecipes;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.oredict.OreDictionary;
+
+import com.valier.magic.test.SelfTestStep;
+import com.valier.magic.test.SelfTests;
+
+import gregtech.api.enums.OrePrefixes;
+import gregtech.api.recipe.RecipeMap;
+import gregtech.api.recipe.RecipeMaps;
+import gregtech.api.util.GTRecipe;
+
+/**
+ * {@code vmagic selftest core.materials}: Dawnstone and Starmetal are registered at their own Werkstoff ids (nothing
+ * else uses 31740..31765); every GT part and the molten fluid exist and carry ore dictionary names; GT processes them
+ * (macerator, bender, lathe, wiremill, fluid solidifier); Dawnstone comes from the LV mixer (copper + gold) and has no
+ * alloy smelter route; Starmetal needs the electric blast furnace (MV) and doesn't smelt in a furnace.
+ */
+public final class MaterialSelfTest extends SelfTestStep {
+
+    static final OrePrefixes[] PARTS = { OrePrefixes.dust, OrePrefixes.dustSmall, OrePrefixes.dustTiny,
+        OrePrefixes.ingot, OrePrefixes.nugget, OrePrefixes.block, OrePrefixes.plate, OrePrefixes.stick,
+        OrePrefixes.stickLong, OrePrefixes.bolt, OrePrefixes.screw, OrePrefixes.ring, OrePrefixes.gearGt,
+        OrePrefixes.gearGtSmall, OrePrefixes.wireFine, OrePrefixes.foil };
+
+    public static void register() {
+        SelfTests.register("core.materials", MaterialSelfTest::new);
+    }
+
+    @Override
+    public void begin() {
+        try {
+            run();
+        } finally {
+            done();
+        }
+    }
+
+    private void run() {
+        for (MagicMaterial m : MagicMaterial.values()) {
+            check(
+                MagicMaterials.ready(m),
+                m.displayName + " is registered"
+                    + (MagicMaterials.problem(m) == null ? "" : " (" + MagicMaterials.problem(m) + ")"));
+        }
+        // Werkstoff ids near ours, to see the range is really free.
+        Map<Integer, String> near = new TreeMap<>();
+        for (bartworks.system.material.Werkstoff w : bartworks.system.material.Werkstoff.werkstoffHashSet) {
+            int id = w.getmID();
+            if (id >= 31600 && id < 31900) near.put(id, w.getDefaultName());
+        }
+        log("Werkstoff ids 31600..31899 in use: " + near);
+        boolean others = false;
+        for (Map.Entry<Integer, String> e : near.entrySet()) {
+            boolean ours = false;
+            for (MagicMaterial m : MagicMaterial.values())
+                ours |= m.id == e.getKey() && m.displayName.equals(e.getValue());
+            if (e.getKey() >= 31740 && e.getKey() <= 31765 && !ours) others = true;
+        }
+        check(!others, "nothing else uses Valier Magic's Werkstoff ids 31740..31765");
+        log("highest Werkstoff id in the pack: " + maxId());
+
+        for (MagicMaterial m : MagicMaterial.values()) {
+            if (!MagicMaterials.ready(m)) continue;
+            List<String> missing = new ArrayList<>(), noOre = new ArrayList<>();
+            for (OrePrefixes p : PARTS) {
+                ItemStack s = MagicMaterials.get(m, p, 1);
+                if (s == null) {
+                    missing.add(p.name());
+                    continue;
+                }
+                if (!hasOre(MagicMaterials.ore(m, p), s)) noOre.add(MagicMaterials.ore(m, p));
+            }
+            check(
+                missing.isEmpty(),
+                m.displayName + ": all "
+                    + PARTS.length
+                    + " GT parts exist"
+                    + (missing.isEmpty() ? "" : " (missing " + missing + ")"));
+            check(
+                noOre.isEmpty(),
+                m.displayName + ": each part carries its ore dictionary name"
+                    + (noOre.isEmpty() ? "" : " (missing " + noOre + ")"));
+            FluidStack f = MagicMaterials.molten(m, 144);
+            check(
+                f != null && f.getFluid() != null && f.amount == 144,
+                m.displayName + ": molten fluid ("
+                    + (f == null ? "none"
+                        : f.getFluid()
+                            .getName())
+                    + ")");
+            ItemStack ingot = MagicMaterials.get(m, OrePrefixes.ingot, 1),
+                dust = MagicMaterials.get(m, OrePrefixes.dust, 1), plate = MagicMaterials.get(m, OrePrefixes.plate, 1),
+                rod = MagicMaterials.get(m, OrePrefixes.stick, 1),
+                fine = MagicMaterials.get(m, OrePrefixes.wireFine, 1);
+            check(
+                has(RecipeMaps.maceratorRecipes, ingot, dust),
+                m.displayName + ": macerator turns the ingot into dust");
+            check(has(RecipeMaps.benderRecipes, ingot, plate), m.displayName + ": bender makes plates");
+            check(
+                has(RecipeMaps.latheRecipes, ingot, rod) || has(RecipeMaps.latheRecipes, null, rod),
+                m.displayName + ": lathe makes rods");
+            check(has(RecipeMaps.wiremillRecipes, null, fine), m.displayName + ": wiremill makes fine wire");
+            check(
+                hasFluidIn(RecipeMaps.fluidSolidifierRecipes, f, plate),
+                m.displayName + ": fluid solidifier casts plates from molten metal");
+        }
+
+        if (MagicMaterials.ready(MagicMaterial.DAWNSTONE)) {
+            ItemStack dust = MagicMaterials.get(MagicMaterial.DAWNSTONE, OrePrefixes.dust, 1);
+            GTRecipe mix = find(RecipeMaps.mixerRecipes, null, dust);
+            log("Dawnstone mixer: " + describe(mix));
+            check(
+                mix != null && mix.mEUt <= 30 && mix.mOutputs[0].stackSize == 2,
+                "Dawnstone: the mixer makes 2 dust from copper and gold at LV or below");
+            check(
+                MagicMaterials.disabledAlloyRecipes > 0,
+                "Dawnstone: BartWorks' alloy smelter recipe was taken out (" + MagicMaterials.disabledAlloyRecipes
+                    + ")");
+            check(
+                find(
+                    RecipeMaps.alloySmelterRecipes,
+                    null,
+                    MagicMaterials.get(MagicMaterial.DAWNSTONE, OrePrefixes.ingot, 1)) == null,
+                "Dawnstone: no alloy smelter route (the Steam Age keeps it Embers-only)");
+        }
+        if (MagicMaterials.ready(MagicMaterial.STARMETAL)) {
+            ItemStack dust = MagicMaterials.get(MagicMaterial.STARMETAL, OrePrefixes.dust, 1);
+            GTRecipe ebf = null;
+            for (GTRecipe r : RecipeMaps.blastFurnaceRecipes.getAllRecipes())
+                if (r.mInputs.length > 0 && same(r.mInputs[0], dust)) ebf = r;
+            log("Starmetal blast furnace: " + describe(ebf));
+            check(ebf != null && ebf.mEUt >= 120, "Starmetal: the electric blast furnace makes it, at MV");
+            ItemStack smelted = FurnaceRecipes.smelting()
+                .getSmeltingResult(dust);
+            check(smelted == null, "Starmetal: its dust doesn't smelt in a furnace");
+        }
+    }
+
+    static boolean hasOre(String name, ItemStack s) {
+        for (ItemStack o : OreDictionary.getOres(name)) if (same(o, s)) return true;
+        return false;
+    }
+
+    static boolean same(ItemStack a, ItemStack b) {
+        return a != null && b != null
+            && a.getItem() == b.getItem()
+            && (a.getItemDamage() == b.getItemDamage() || a.getItemDamage() == OreDictionary.WILDCARD_VALUE);
+    }
+
+    static GTRecipe find(RecipeMap<?> map, ItemStack in, ItemStack out) {
+        if (out == null) return null;
+        for (GTRecipe r : map.getAllRecipes()) {
+            if (r.mOutputs == null) continue;
+            boolean outOk = false;
+            for (ItemStack o : r.mOutputs) outOk |= same(o, out);
+            if (!outOk) continue;
+            if (in == null) return r;
+            if (r.mInputs != null) for (ItemStack i : r.mInputs) if (same(i, in)) return r;
+        }
+        return null;
+    }
+
+    static boolean has(RecipeMap<?> map, ItemStack in, ItemStack out) {
+        return find(map, in, out) != null;
+    }
+
+    static boolean hasFluidIn(RecipeMap<?> map, FluidStack f, ItemStack out) {
+        if (f == null || out == null) return false;
+        for (GTRecipe r : map.getAllRecipes()) {
+            if (r.mOutputs == null || r.mFluidInputs == null) continue;
+            boolean o = false, i = false;
+            for (ItemStack x : r.mOutputs) o |= same(x, out);
+            for (FluidStack x : r.mFluidInputs) i |= x != null && x.getFluid() == f.getFluid();
+            if (o && i) return true;
+        }
+        return false;
+    }
+
+    static int maxId() {
+        int max = 0;
+        for (bartworks.system.material.Werkstoff w : bartworks.system.material.Werkstoff.werkstoffHashSet)
+            max = Math.max(max, w.getmID());
+        return max;
+    }
+
+    static String describe(GTRecipe r) {
+        if (r == null) return "none";
+        StringBuilder s = new StringBuilder();
+        for (ItemStack i : r.mInputs) if (i != null) s.append(i.stackSize)
+            .append('x')
+            .append(i.getDisplayName())
+            .append(' ');
+        s.append("-> ");
+        for (ItemStack o : r.mOutputs) if (o != null) s.append(o.stackSize)
+            .append('x')
+            .append(o.getDisplayName())
+            .append(' ');
+        return s.append("at ")
+            .append(r.mEUt)
+            .append(" EU/t for ")
+            .append(r.mDuration)
+            .append(" ticks")
+            .toString();
+    }
+}
