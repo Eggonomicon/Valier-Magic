@@ -17,7 +17,7 @@ import com.valier.magic.embers.recipe.StampingRecipes;
 import codechicken.nei.PositionedStack;
 
 /** The Melter, Stamper and Mixer Centrifuge in NEI. */
-final class EmbersNeiHandlers {
+public final class EmbersNeiHandlers {
 
     private EmbersNeiHandlers() {}
 
@@ -26,7 +26,9 @@ final class EmbersNeiHandlers {
     }
 
     /** Ores, ingots, dusts, plates, nuggets and blocks to GregTech molten metal. */
-    static final class Melter extends EmbersNeiHandler {
+    public static final class Melter extends EmbersNeiHandler {
+
+        public Melter() {}
 
         private List<Cached> cache;
 
@@ -66,7 +68,9 @@ final class EmbersNeiHandlers {
     }
 
     /** Molten metal and a stamp to GregTech ingots and plates; an Ember Crystal on the flat stamp to shards. */
-    static final class Stamper extends EmbersNeiHandler {
+    public static final class Stamper extends EmbersNeiHandler {
+
+        public Stamper() {}
 
         private List<Cached> cache;
 
@@ -97,7 +101,9 @@ final class EmbersNeiHandlers {
     }
 
     /** Two to four molten metals to an alloy. */
-    static final class Mixer extends EmbersNeiHandler {
+    public static final class Mixer extends EmbersNeiHandler {
+
+        public Mixer() {}
 
         private List<Cached> cache;
 

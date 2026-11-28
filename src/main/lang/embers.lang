@@ -169,7 +169,7 @@ valiermagic.embers.codex.page.kindler.desc=The Ember Kindler does the reverse, a
 # Augments and sockets (Valier Magic socket framework)
 valiermagic.embers.codex.category.augments=Augment Smithing
 valiermagic.embers.codex.note.heat=Until the Dawnstone Anvil is built, put the tool, weapon or armour piece and an Ancient Motive Core together in a crafting grid. Heat comes from use: each block mined, hit dealt or hit taken. When the heat is full, temper it in a crafting grid with as many Ember Crystals as its next level (one for level 1, two for level 2, ...). Each level opens a socket, up to one more than the item's tier: a wooden tool one, iron three, diamond four, better GregTech tools more.
-valiermagic.embers.codex.note.modifiers=Put a tempered item with a free socket and an augment together in a crafting grid. A GregTech hammer takes the last augment out again; it comes back to you with its grade kept. An augment's power is 1.6 to the power of its tier (Steam 1, LV 1.6, MV 2.6, ...) times its grade (I to V, grown by use) times the host's quality. An LV assembler raises an augment from Steam to LV.
+valiermagic.embers.codex.note.modifiers=Put a tempered item with a free socket and an augment together in a crafting grid. A GregTech hammer takes the last augment out again; it comes back to you with its grade kept. An augment's power is 1.6 to the power of its tier (Steam 1, LV 1.6, MV 2.6, ...) times its grade (I to V, grown by use) times the host's quality. An LV assembler raises an augment from Steam to LV, and an MV assembler with Starmetal plates (from the Sorcery school's starlight work) from LV to MV.
 valiermagic.embers.codex.note.superheater=Each broken block's drops are cooked, as a furnace would cook them, with a chance of half the power (a furnace gives one ingot per ore, so GregTech's ore processing stays better). Hits set the target alight and do half the power in extra damage. Embers' own needs ember from your inventory; this one doesn't, yet.
 valiermagic.embers.codex.note.blasting_core=On a weapon, each hit blasts monsters around the target. On armour, a monster that hurts you is blown back. The blasts never break blocks and never hurt players or animals. Embers' area mining waits for a claim-safe version.
 valiermagic.embers.augment.superheater.tip=Superheating: %s%% of drops cooked, +%s damage, burns %ss
@@ -178,3 +178,6 @@ death.attack.valiermagic.blast=%1$s was blown up by %2$s's Blasting Core
 death.attack.valiermagic.blast.player=%1$s was blown up by %2$s's Blasting Core
 valiermagic.embers.nei.ember=%s ember each
 valiermagic.embers.nei.ember_tick=%s ember a tick
+valiermagic.embers.codex.page.receivers=Ember Receptors
+valiermagic.embers.codex.page.receivers.title=Catching Ember
+valiermagic.embers.codex.page.receivers.desc=An Ember Receptor catches the bursts an emitter fires at it and passes the ember on into the machine or Copper Cell it sits on, a little at a time. Link the pair with the Tinker's Hammer: right-click the receptor first, then the emitter.

@@ -22,7 +22,7 @@ import gregtech.api.util.GTUtility;
  * (ember cost) under it, and molten metal shown as GregTech's fluid display items (so NEI can look the fluid up in
  * GregTech's own recipes too).
  */
-abstract class EmbersNeiHandler extends TemplateRecipeHandler {
+public abstract class EmbersNeiHandler extends TemplateRecipeHandler {
 
     static final String SLOT_TEX = "textures/gui/container/generic_54.png",
         ARROW_TEX = "textures/gui/container/furnace.png";

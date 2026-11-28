@@ -18,7 +18,7 @@ import com.valier.magic.socket.SocketPower;
 public class ItemAugment extends ItemSimple implements ISocketable {
 
     /** Tiers shown in the creative tab and NEI: the ones with a recipe so far. */
-    public static final int CRAFTED_TIERS = 2;
+    public static final int CRAFTED_TIERS = 3;
 
     private final String socketId;
 

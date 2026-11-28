@@ -3,7 +3,6 @@ package com.valier.magic.embers.client;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -33,6 +32,8 @@ public final class EmbersDevShots {
         DevClient.add(screen("embers-3-codex-superheater.png", () -> new GuiCodex("superheater")));
         DevClient.add(new Gauge());
         DevClient.add(new Tooltip());
+        DevClient.add(nei("embers-7-nei-melter.png", "valiermagic.melter"));
+        DevClient.add(nei("embers-8-nei-mixer.png", "valiermagic.mixer"));
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -96,8 +97,25 @@ public final class EmbersDevShots {
 
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
-            DevClient.camera(mc, x + 1.5, y + 6.5, z - 9.5, 0F, 24F);
-            return t >= 100;
+            // facing south (+z), so +x is on the left of the picture
+            DevClient.camera(mc, x + 2.0, y + 3.6, z - 6.0, 0F, 26F);
+            boolean cell = mc.theWorld.getBlock(x, y, z) == Content.copperCell,
+                bore = mc.theWorld.getBlock(x - 7, y, z) == Content.emberBore,
+                mixer = mc.theWorld.getBlock(x + 9, y, z) == Content.mixer;
+            if (t % 40 == 0) DevClient.log(
+                "machines t=" + t
+                    + ": client sees cell "
+                    + cell
+                    + ", bore "
+                    + bore
+                    + ", mixer "
+                    + mixer
+                    + ", player at "
+                    + (int) mc.thePlayer.posX
+                    + ","
+                    + (int) mc.thePlayer.posZ);
+            if (t == 120 && !(cell && mixer)) mc.renderGlobal.loadRenderers(); // redraw every chunk
+            return t >= 160 && cell && bore && mixer || t >= 390;
         }
     }
 
@@ -156,15 +174,42 @@ public final class EmbersDevShots {
 
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
-            if (t == 2) mc.displayGuiScreen(new GuiInventory(mc.thePlayer));
-            if (t >= 4 && mc.currentScreen instanceof GuiInventory) {
+            // creative mode: the creative inventory (its bottom row is the hotbar), on the Embers tab
+            if (t == 2) DevClient.creativeTab(mc, Content.TAB);
+            if (t >= 4) {
                 ScaledResolution r = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
                 int f = r.getScaleFactor();
-                int left = (r.getScaledWidth() - 176) / 2, top = (r.getScaledHeight() - 166) / 2;
-                DevClient.mouse(mc, (left + 8 + 8) * f, (top + 142 + 8) * f); // hotbar slot 1
+                int left = (r.getScaledWidth() - 195) / 2, top = (r.getScaledHeight() - 136) / 2;
+                DevClient.mouse(mc, (left + 9 + 8) * f, (top + 112 + 8) * f); // hotbar slot 1: the pickaxe
             }
             return t >= 30;
         }
+    }
+
+    /** NEI's recipe screen on one of the Embers pages. */
+    static DevClient.Shot nei(String file, String handlerId) {
+        return new DevClient.Shot() {
+
+            @Override
+            public String file() {
+                return file;
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                // NEI opens its recipe screen over a container screen
+                if (t == 2) DevClient.creativeTab(mc, Content.TAB);
+                if (t == 8) DevClient.log(
+                    "NEI " + handlerId
+                        + " opened: "
+                        + codechicken.nei.recipe.GuiCraftingRecipe.openRecipeGui(handlerId)
+                        + " ("
+                        + mc.currentScreen
+                        + ")");
+                if (t == 10) DevClient.mouse(mc, mc.displayWidth - 4, 4);
+                return t >= 30;
+            }
+        };
     }
 
     interface ScreenFactory {

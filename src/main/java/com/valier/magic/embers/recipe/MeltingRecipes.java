@@ -36,7 +36,10 @@ public final class MeltingRecipes {
         CACHE.clear();
         for (String n : ORE_METALS) add(n);
         for (String n : ALLOYS) add(n);
-        Fluid dawn = FluidRegistry.getFluid("molten.dawnstone");
+        // Dawnstone: the core's GT material (a BartWorks Werkstoff, its fluid made in BartWorks' postInit)
+        FluidStack dawnstone = com.valier.magic.material.MagicMaterials
+            .molten(com.valier.magic.material.MagicMaterial.DAWNSTONE, 1);
+        Fluid dawn = dawnstone != null ? dawnstone.getFluid() : FluidRegistry.getFluid("molten.dawnstone");
         if (dawn != null) METALS.put("Dawnstone", dawn);
     }
 

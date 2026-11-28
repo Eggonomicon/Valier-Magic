@@ -37,6 +37,10 @@ integrated mod, tested and fitted to GTNH's age progression.
 Build with `gradlew spotlessApply build -PgtnhInstance=<a GTNH 2.9.2 server folder>` (default `../../test-server`). Use
 JDK 25 as JAVA_HOME, and set `VERSION` for the jar version.
 
+`gradlew runClient -PvalierDevClient -PforceEnableMixins=true` starts a scripted dev client with the pack's GregTech
+(dev jars from the GTNH maven). It builds each school's scenes in a fresh flat world, saves screenshots to
+`run/client/screenshots/` and quits (`client.dev.DevClient`; schools add `Shot`s).
+
 ## Tests
 Self-tests run on a test server started with `-Dvaliermagic.selftest=true`:
 

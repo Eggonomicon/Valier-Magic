@@ -76,6 +76,7 @@ public final class DevClient {
     /** Set by the server thread when shot {@link #index}'s scene is built. */
     private volatile int built = -1;
     private volatile int buildWanted = -1;
+    private int teleportedFor = -1, teleportTick;
 
     static boolean titleScreen(Minecraft mc) {
         return mc.currentScreen instanceof GuiMainMenu || mc.theWorld == null && mc.currentScreen != null
@@ -86,7 +87,7 @@ public final class DevClient {
     }
 
     public static int sceneX(int index) {
-        return index * 48;
+        return 64 + index * 48;
     }
 
     public static final int SCENE_Y = 4, SCENE_Z = 0;
@@ -102,6 +103,16 @@ public final class DevClient {
         @SuppressWarnings("unchecked")
         List<EntityPlayerMP> players = srv.getConfigurationManager().playerEntityList;
         if (w == null || players.isEmpty()) return;
+        // first move the player there and let the client get those chunks, then build: the blocks then reach the client
+        // as block updates (blocks placed before the player watches a chunk can be missing from the client's copy)
+        if (teleportedFor != want) {
+            teleportedFor = want;
+            teleportTick = 0;
+            players.get(0).playerNetServerHandler
+                .setPlayerLocation(sceneX(want) + 0.5, SCENE_Y + 2, SCENE_Z - 6, 0F, 20F);
+            return;
+        }
+        if (++teleportTick < 60) return;
         try {
             SHOTS.get(want)
                 .build(w, players.get(0), sceneX(want), SCENE_Y, SCENE_Z);
