@@ -138,6 +138,8 @@ public class ValierMagic {
                 .register(SelfTests.TICKER);
             CoreSelfTests.register();
         }
+        // Dawnstone and Starmetal as GT materials: BartWorks builds Werkstoffs in its own init, so preInit is in time.
+        com.valier.magic.material.MagicMaterials.preInit();
         proxy.preInit(event);
         loadModules();
         for (Module m : modules) m.preInit(event, MagicConfig.config);
@@ -160,6 +162,12 @@ public class ValierMagic {
         if (Loader.isModLoaded("gregtech")) GtBridge.install();
         proxy.postInit(event);
         for (Module m : modules) m.postInit(event);
+    }
+
+    @Mod.EventHandler
+    public void loadComplete(cpw.mods.fml.common.event.FMLLoadCompleteEvent event) {
+        // Every mod's recipes exist now: take Dawnstone out of the alloy smelter (LV mixer only).
+        com.valier.magic.material.MagicMaterials.afterRecipes();
     }
 
     @Mod.EventHandler

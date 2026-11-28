@@ -1,0 +1,146 @@
+package com.valier.magic.sorcery;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import net.minecraftforge.common.config.Configuration;
+
+/**
+ * Valier Sorcery's settings: the {@code sorcery.*} categories of {@code config/valiermagic.cfg}. Read once at startup.
+ */
+public final class SorceryConfig {
+
+    private SorceryConfig() {}
+
+    // sky
+    /** Dimension ids with a starry sky besides the ones found by kind (Overworld, Personal Space, space). */
+    public static Set<Integer> starlitDims = new HashSet<>();
+    /** Dimension ids that never have starlight, even if their kind would. */
+    public static Set<Integer> darkDims = new HashSet<>();
+    public static boolean personalSpaceStarlit = true;
+    public static boolean spaceStarlit = true;
+    /** How much more starlight falls in space (no air in the way). */
+    public static double spaceFactor = 1.25;
+    /** Client: draw the night's constellations in the sky. */
+    public static boolean drawConstellations = true;
+
+    // altar
+    public static int tableBuffer = 1000;
+    /** Starlight a Luminous Crafting Table gathers per tick at the best spot on a clear, full-moon midnight. */
+    public static double tableRate = 1.0;
+
+    // world generation
+    public static boolean worldGen = true;
+    /**
+     * Dimensions that get Valier Sorcery's ores, both in new chunks and in chunks generated before it was installed.
+     */
+    public static Set<Integer> genDims = new HashSet<>();
+    /** One chunk in this many gets a Rock Crystal ore (0 = none). */
+    public static int crystalChance = 16;
+    public static int crystalMinY = 2, crystalMaxY = 8;
+    /** Tries per chunk for Aquamarine in sand next to water (0 = none). */
+    public static int aquamarineTries = 12;
+    public static int aquamarineMinY = 48, aquamarineMaxY = 66;
+    /** Blocks Rock Crystal may replace, as registry name or name:meta. */
+    public static String[] crystalHosts = { "minecraft:stone", "gregtech:gt.blockgranites:0",
+        "gregtech:gt.blockgranites:8", "gregtech:gt.blockstones:0", "gregtech:gt.blockstones:8" };
+    /** Aquamarine and other surface features skip chunks players have spent more than this many ticks in. */
+    public static long maxInhabitedTicks = 12000;
+
+    // wand
+    public static int wandRadius = 24;
+
+    /** Reads the {@code sorcery.*} categories of the shared valiermagic.cfg (the core saves it). */
+    public static void load(Configuration c) {
+        starlitDims = ints(
+            c.get(
+                "sorcery.sky",
+                "starlitDims",
+                new int[0],
+                "Extra dimension ids with a starry sky (the Overworld, Personal Space and space dimensions are found by kind)")
+                .getIntList());
+        darkDims = ints(
+            c.get("sorcery.sky", "darkDims", new int[0], "Dimension ids that never get starlight")
+                .getIntList());
+        personalSpaceStarlit = c
+            .getBoolean("personalSpaceStarlit", "sorcery.sky", true, "Personal Space dimensions have starlight");
+        spaceStarlit = c.getBoolean(
+            "spaceStarlit",
+            "sorcery.sky",
+            true,
+            "Galacticraft and GalaxySpace planets, moons and stations have starlight");
+        spaceFactor = c.get("sorcery.sky", "spaceFactor", 1.25, "Starlight in space dimensions, times the Overworld's")
+            .getDouble();
+        drawConstellations = c.getBoolean(
+            "drawConstellations",
+            "sorcery.client",
+            true,
+            "Draw the night's visible constellations in the sky");
+
+        tableBuffer = c
+            .getInt("tableBuffer", "sorcery.altar", 1000, 100, 100000, "Starlight a Luminous Crafting Table can hold");
+        tableRate = c
+            .get(
+                "sorcery.altar",
+                "tableRate",
+                1.0,
+                "Starlight a Luminous Crafting Table gathers per tick at the best spot on a clear, full-moon midnight")
+            .getDouble();
+
+        worldGen = c.getBoolean(
+            "worldGen",
+            "sorcery.worldgen",
+            true,
+            "Generate Rock Crystal and Aquamarine ores in new chunks");
+        genDims = ints(
+            c.get(
+                "sorcery.worldgen",
+                "dimensions",
+                new int[] { 0, -1, 1 },
+                "Dimensions that get ores (new chunks, and old ones where the Valier Magic core retro-generates). Personal Space dimensions are always skipped")
+                .getIntList());
+        crystalChance = c.getInt(
+            "crystalChance",
+            "sorcery.worldgen",
+            16,
+            0,
+            10000,
+            "One chunk in this many gets a Rock Crystal ore (0 = none)");
+        crystalMinY = c.getInt("crystalMinY", "sorcery.worldgen", 2, 1, 255, "Lowest Rock Crystal ore");
+        crystalMaxY = c.getInt("crystalMaxY", "sorcery.worldgen", 8, 1, 255, "Highest Rock Crystal ore");
+        crystalHosts = c.getStringList(
+            "crystalHosts",
+            "sorcery.worldgen",
+            crystalHosts,
+            "Blocks Rock Crystal ore may replace (registry name, or name:meta). It is only placed where all six neighbours are natural stone, ore or bedrock");
+        aquamarineTries = c.getInt(
+            "aquamarineTries",
+            "sorcery.worldgen",
+            12,
+            0,
+            1000,
+            "Tries per chunk for Aquamarine sand ore next to water (0 = none)");
+        aquamarineMinY = c.getInt("aquamarineMinY", "sorcery.worldgen", 48, 1, 255, "Lowest Aquamarine sand ore");
+        aquamarineMaxY = c.getInt("aquamarineMaxY", "sorcery.worldgen", 66, 1, 255, "Highest Aquamarine sand ore");
+        maxInhabitedTicks = c.getInt(
+            "maxInhabitedTicks",
+            "sorcery.worldgen",
+            12000,
+            0,
+            Integer.MAX_VALUE,
+            "Surface ores (Aquamarine) skip chunks players have spent more than this many ticks in, and claimed chunks");
+        wandRadius = c.getInt(
+            "wandRadius",
+            "sorcery.wand",
+            24,
+            4,
+            64,
+            "How far (blocks, sideways) a held Resonating Wand finds Rock Crystal ores");
+    }
+
+    private static Set<Integer> ints(int[] list) {
+        Set<Integer> out = new HashSet<>();
+        for (int i : list) out.add(i);
+        return out;
+    }
+}

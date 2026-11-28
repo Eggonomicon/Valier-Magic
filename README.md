@@ -51,3 +51,28 @@ Results are in `docs/`.
 - `sorcery`: Sorcery work.
 
 Work is merged into `main` after a passing test run.
+
+## Valier Sorcery (starlight school)
+Package `com.valier.magic.sorcery`, settings in `valiermagic.cfg` under `sorcery.*`, menus 50-99, channel `vm_sorcery`.
+Credit and what came from where: `NOTICE-ASTRAL.txt`, `ASSETS-PROVENANCE-SORCERY.md`; more in `docs/sorcery/README.md`.
+
+- **Starlight** falls at night where the sky is open: more at midnight, under a full moon and up high; less in rain.
+  Some spots are better than others. It works in the Overworld, Personal Space and space dimensions (stronger in space),
+  and in other dimensions by config.
+- **Constellations:** 5 major every night, 7 weak chosen per night, 4 minor by moon phase. They are drawn in the night
+  sky, and clients get a sky seed, never the world seed.
+- **Ores and stone:**
+  - Rock Crystal ore deep in solid stone (crystals with size, purity and cut);
+  - Aquamarine sand ore beside water;
+  - marble shapes cut from GregTech Marble, and sooty marble.
+- **Tools and altar:**
+  - Resonating Wand (nearby crystal ore shows through stone; hold right-click to see the starlight spread);
+  - Astral Tome (chapters open as you progress);
+  - Luminous Crafting Table: gathers starlight and crafts timed patterns. Pipes take the output from below and top up
+    pattern cells.
+- **Core pieces from the Sorcery side:**
+  - `material` (Dawnstone and Starmetal as GT materials);
+  - `energy.starlight` (IStarlightStorage / IStarlightHandler / StarlightApi);
+  - `codex` (later).
+- **Self-tests:** `/vmagic selftest sorcery.*` and `core.materials`.
+- **Dev-client screenshots:** `docs/sorcery/screenshots`. Run with `-Dvaliersorcery.devclient=true`.
