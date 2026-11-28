@@ -73,6 +73,8 @@ public class ValierSorcery {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         SorceryConfig.load(new File(event.getModConfigurationDirectory(), MODID + ".cfg"));
+        // Dawnstone and Starmetal as GT materials (core; idempotent, the merged mod calls it from the core too).
+        com.valier.magic.material.MagicMaterials.preInit();
         SorceryBlocks.register();
         SorceryItems.register();
         NET.registerMessage(SkyMessage.Handler.class, SkyMessage.class, 0, Side.CLIENT);
@@ -105,6 +107,11 @@ public class ValierSorcery {
     public void postInit(FMLPostInitializationEvent event) {
         com.valier.sorcery.recipe.SorceryRecipes.registerMachines(); // GregTech's machine recipes, once GT is set up
         com.valier.sorcery.world.OreFeatures.resolveHosts();
+    }
+
+    @Mod.EventHandler
+    public void loadComplete(cpw.mods.fml.common.event.FMLLoadCompleteEvent event) {
+        com.valier.magic.material.MagicMaterials.afterRecipes(); // Dawnstone stays out of the alloy smelter
     }
 
     @Mod.EventHandler

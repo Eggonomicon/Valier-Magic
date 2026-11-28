@@ -28,5 +28,9 @@ dependencies {
                     "${projectDir}/../../valier-magic/core/build/libs", "${projectDir}/../valier-magic/build/libs"]
     def coreDir = coreLibs.find { new File(it).isDirectory() && new File(it).listFiles().any { f -> f.name ==~ /valiermagic-.*-dev\.jar/ } }
     if (coreDir == null) throw new GradleException("Valier Magic core -dev jar not found; build the core first (looked in " + coreLibs + ")")
-    compileOnly(fileTree(dir: coreDir, include: "valiermagic-*-dev.jar"))
+    // Only the newest -dev jar there: an older one may be left behind (a Gradle daemon can hold it open).
+    def coreJar = new File(coreDir).listFiles().findAll { f -> f.name ==~ /valiermagic-.*-dev\.jar/ }.max { it.lastModified() }
+    compileOnly(files(coreJar))
+    // The dev client (runClient) needs the core at run time too; it is never packed into this jar.
+    runtimeOnlyNonPublishable(files(coreJar))
 }

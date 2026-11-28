@@ -1,1 +1,8 @@
-// Valier Sorcery: nothing extra for now.
+// `gradlew runClient -PvalierDevClient` starts a plain Forge dev client that builds a small Valier Sorcery scene at
+// midnight in a fresh flat world, saves screenshots to run/client/screenshots/ and quits (client.DevClient, DevScene).
+if (project.hasProperty("valierDevClient")) {
+    tasks.named("runClient") {
+        systemProperty("valiersorcery.devclient", "true")
+        args("--width", "1280", "--height", "720")
+    }
+}
