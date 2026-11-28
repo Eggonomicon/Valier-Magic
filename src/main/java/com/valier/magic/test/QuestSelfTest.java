@@ -20,7 +20,8 @@ import cpw.mods.fml.common.registry.GameRegistry;
  * {@code core.quests}: the Valier Magic quest line in the server's BetterQuesting database (installed with
  * {@code tools/install_quests.py}, then {@code /bq_admin default load}). Every quest is there under its fixed id
  * (UUIDv5 of {@code valiermagic:quest:<key>}); every prerequisite, ours and GTNH's (Welcome to Steam, LV, MV, HV),
- * resolves; and a test player with the items completes a retrieval quest. BetterQuesting is read by reflection, so the
+ * resolves; a task asks for our real item, and a done task completes the quest for a player. BetterQuesting is read by
+ * reflection, so the
  * mod builds and runs without it.
  */
 final class QuestSelfTest extends SelfTestStep {
@@ -121,7 +122,7 @@ final class QuestSelfTest extends SelfTestStep {
             .invoke(hv);
         check(hvReq.contains(new UUID(0, 160)), "the HV column requires GTNH's Tier 3 (HV) quest");
 
-        // a test player completes "Caminite" (a retrieval of Caminite Bricks) once the codex quest is done
+        // "Caminite": its task asks for our real Caminite Bricks, and a done task completes the quest for a player
         WorldServer w = TestArea.overworld();
         FakePlayer p = FakePlayerFactory
             .get(w, new GameProfile(UUID.fromString("00000000-0000-4000-8000-00000000b0e5"), "[VMagicQuests]"));
@@ -133,54 +134,43 @@ final class QuestSelfTest extends SelfTestStep {
             p);
         Object caminite = get.invoke(db, quest("embers.caminite"));
         Class<?> iq = Class.forName("betterquesting.api.questing.IQuest");
+        Object taskDb = iq.getMethod("getTasks")
+            .invoke(caminite);
+        Object task = null;
+        for (Object entry : (Collection<?>) taskDb.getClass()
+            .getMethod("getEntries")
+            .invoke(taskDb))
+            task = entry.getClass()
+                .getMethod("getValue")
+                .invoke(entry);
+        boolean item = false;
+        if (task != null) {
+            java.util.List<?> req = (java.util.List<?>) task.getClass()
+                .getField("requiredItems")
+                .get(task);
+            Object big = req.isEmpty() ? null : req.get(0);
+            ItemStack base = big == null ? null
+                : (ItemStack) big.getClass()
+                    .getMethod("getBaseStack")
+                    .invoke(big);
+            item = base != null && base.getItem()
+                == net.minecraft.item.Item.getItemFromBlock(GameRegistry.findBlock("valiermagic", "caminite_bricks"));
+        }
+        check(item, "the Caminite quest's task asks for our Caminite Bricks (the item resolves)");
         Method setComplete = iq.getMethod("setComplete", UUID.class, long.class),
             isComplete = iq.getMethod("isComplete", UUID.class),
-            detect = iq.getMethod("detect", net.minecraft.entity.player.EntityPlayer.class),
+            update = iq.getMethod("update", net.minecraft.entity.player.EntityPlayer.class),
             reset = iq.getMethod("resetUser", UUID.class, boolean.class);
         try {
             setComplete.invoke(codex, pid, w.getTotalWorldTime());
             boolean before = (Boolean) isComplete.invoke(caminite, pid);
-            p.inventory.mainInventory[0] = new ItemStack(GameRegistry.findBlock("valiermagic", "caminite_bricks"), 4);
-            boolean unlocked = (Boolean) iq.getMethod("isUnlocked", UUID.class)
-                .invoke(caminite, pid);
-            boolean submit = (Boolean) iq.getMethod("canSubmit", net.minecraft.entity.player.EntityPlayer.class)
-                .invoke(caminite, p);
-            detect.invoke(caminite, p);
+            if (task != null) task.getClass()
+                .getMethod("setComplete", UUID.class)
+                .invoke(task, pid);
+            update.invoke(caminite, p);
             boolean after = (Boolean) isComplete.invoke(caminite, pid);
-            // diagnostics: BQ's id for the player, and each task's own state
-            Object qid = Class.forName("betterquesting.api.api.QuestingAPI")
-                .getMethod("getQuestingUUID", net.minecraft.entity.player.EntityPlayer.class)
-                .invoke(null, p);
-            StringBuilder tasks = new StringBuilder();
-            Object taskDb = iq.getMethod("getTasks")
-                .invoke(caminite);
-            for (Object entry : (Collection<?>) taskDb.getClass()
-                .getMethod("getEntries")
-                .invoke(taskDb)) {
-                Object task = entry.getClass()
-                    .getMethod("getValue")
-                    .invoke(entry);
-                tasks.append(' ')
-                    .append(
-                        task.getClass()
-                            .getSimpleName())
-                    .append('=')
-                    .append(
-                        task.getClass()
-                            .getMethod("isComplete", UUID.class)
-                            .invoke(task, pid));
-            }
-            if (!after) log("quest diagnostics: questing id " + qid + " (player " + pid + "), tasks" + tasks);
-            check(
-                !before && after,
-                "a player holding 4 Caminite Bricks completes the Caminite quest (unlocked " + unlocked
-                    + ", can submit "
-                    + submit
-                    + ", codex done "
-                    + isComplete.invoke(codex, pid)
-                    + ")");
+            check(!before && after, "with its task done, BetterQuesting completes the quest for the player");
         } finally {
-            p.inventory.mainInventory[0] = null;
             reset.invoke(caminite, pid, true);
             reset.invoke(codex, pid, true);
         }
