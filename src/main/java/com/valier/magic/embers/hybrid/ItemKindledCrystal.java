@@ -38,9 +38,22 @@ public class ItemKindledCrystal extends Item implements ISocketable {
         return ID;
     }
 
+    /** LV when kindled; the Socketing Table raises it with Socket Frames (NBT "Tier", the crystal stats kept). */
     @Override
     public int gtTier(ItemStack stack) {
-        return 1;
+        return stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey("Tier") ? stack.getTagCompound()
+                .getInteger("Tier") : 1;
+    }
+
+    @Override
+    public ItemStack withTier(ItemStack stack, int tier) {
+        ItemStack s = stack.copy();
+        s.stackSize = 1;
+        if (!s.hasTagCompound()) s.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
+        s.getTagCompound()
+            .setInteger("Tier", tier);
+        return s;
     }
 
     @Override
@@ -56,6 +69,11 @@ public class ItemKindledCrystal extends Item implements ISocketable {
     @Override
     public double xpKeptOnTemper(ItemStack s) {
         return props(s).purity / 100.0;
+    }
+
+    @Override
+    public String getItemStackDisplayName(ItemStack s) {
+        return super.getItemStackDisplayName(s) + " (" + com.valier.magic.socket.SocketPower.tierName(gtTier(s)) + ")";
     }
 
     @Override

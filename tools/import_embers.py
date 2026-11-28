@@ -54,6 +54,7 @@ BLOCK_MODELS = {
     'socketing_table': ('alchemy_tablet', None),
     'rune_scribe': ('auto_hammer', None),
     'dawnstone_anvil': ('dawnstone_anvil', None),
+    'starforge': ('heat_coil', None),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -67,7 +68,7 @@ ITEM_TEXTURES = [
     'dust_ember', 'shard_ember', 'crystal_ember', 'blend_caminite', 'brick_caminite', 'plate_caminite',
     'plate_caminite_raw', 'brick_archaic', 'ancient_motive_core', 'tinker_hammer', 'codex', 'ember_meter',
     'stamp_bar', 'stamp_plate', 'stamp_flat', 'bar_stamp_raw', 'plate_stamp_raw', 'flat_stamp_raw', 'golems_eye',
-    'superheater', 'blasting_core', 'aspectus_dawnstone', 'archaic_circuit',
+    'superheater', 'blasting_core', 'aspectus_dawnstone', 'archaic_circuit', 'ember_jar', 'caster_orb',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',
@@ -143,11 +144,13 @@ NAMES = {
     'item.superheater.name': 'item.valiermagic.superheater.name',
     'item.blasting_core.name': 'item.valiermagic.blasting_core.name',
     'tile.dawnstone_anvil.name': 'tile.valiermagic.dawnstone_anvil.name',
+    'item.caster_orb.name': 'item.valiermagic.caster_orb.name',
+    'item.ember_jar.name': 'item.valiermagic.ember_jar.name',
     'entity.ancient_golem.name': 'entity.valiermagic.ancient_golem.name',
 }
 CODEX_PAGES = ['ores', 'hammer', 'ancient_golem', 'caminite', 'activator', 'bore', 'emitters', 'receivers',
                'copper_cell', 'dials', 'melter', 'stamper', 'mixer', 'bin', 'archaic_brick', 'mechanical_core',
-               'modifiers', 'heat', 'superheater', 'blasting_core', 'dawnstone_anvil']
+               'modifiers', 'heat', 'superheater', 'blasting_core', 'dawnstone_anvil', 'jars', 'caster_orb']
 
 
 def sha(path):

@@ -14,12 +14,12 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Rune Stencil: tells the Rune Scribe which rune to cut (kept, not used up). Damage value = rune: 0 Mending, 1 Haste, 2
- * Warding. Drawn as paper in the rune's colour.
+ * Warding (LV stencils), 3 Vigor, 4 Sundering (MV stencils, with aluminium). Drawn as paper in the rune's colour.
  */
 public class ItemRuneStencil extends Item {
 
-    public static final String[] RUNES = { "mending", "haste", "warding" };
-    public static final int[] COLOURS = { 0x60D070, 0xF0D040, 0x6090F0 };
+    public static final String[] RUNES = { "mending", "haste", "warding", "vigor", "sundering" };
+    public static final int[] COLOURS = { 0x60D070, 0xF0D040, 0x6090F0, 0xE05050, 0xC0C0C0 };
 
     public ItemRuneStencil() {
         setUnlocalizedName("valiermagic.rune_stencil");
@@ -36,6 +36,8 @@ public class ItemRuneStencil extends Item {
             case 0 -> Content.runeMending;
             case 1 -> Content.runeHaste;
             case 2 -> Content.runeWarding;
+            case 3 -> Content.runeVigor;
+            case 4 -> Content.runeSundering;
             default -> null;
         };
         return rune == null ? null : new ItemStack(rune, 1, tier);

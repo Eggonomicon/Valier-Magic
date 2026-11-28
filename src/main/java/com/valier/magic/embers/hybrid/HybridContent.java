@@ -12,7 +12,7 @@ public final class HybridContent {
 
     private HybridContent() {}
 
-    public static SocketType kindled, mending, haste, warding;
+    public static SocketType kindled, mending, haste, warding, vigor, sundering, casterOrb;
     public static SocketSet hearthfire;
 
     public static void registerTypes() {
@@ -24,6 +24,20 @@ public final class HybridContent {
             new SocketType("embers.rune_haste", SocketKind.RUNE, Content.runeHaste, new HybridEffects.Haste()));
         warding = SocketTypes.register(
             new SocketType("embers.rune_warding", SocketKind.RUNE, Content.runeWarding, new HybridEffects.Warding()));
+        vigor = SocketTypes.register(
+            new SocketType("embers.rune_vigor", SocketKind.RUNE, Content.runeVigor, new HybridEffects.Vigor()));
+        sundering = SocketTypes.register(
+            new SocketType(
+                "embers.rune_sundering",
+                SocketKind.RUNE,
+                Content.runeSundering,
+                new HybridEffects.Sundering()));
+        casterOrb = SocketTypes.register(
+            new SocketType(
+                "embers.caster_orb",
+                SocketKind.AUGMENT,
+                Content.casterOrb,
+                new com.valier.magic.embers.augment.CasterOrbEffect()));
         hearthfire = SocketSets.register(
             new SocketSet(
                 "embers.hearthfire",

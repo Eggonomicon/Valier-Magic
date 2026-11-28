@@ -322,6 +322,15 @@ public final class SocketHosts {
 
     // ---- sockets
 
+    /** A socketable at another tier, its own NBT kept ({@link ISocketable#withTier}; else the damage value). */
+    public static ItemStack withTier(ItemStack socketable, int tier) {
+        if (socketable.getItem() instanceof ISocketable is) return is.withTier(socketable, tier);
+        ItemStack s = socketable.copy();
+        s.stackSize = 1;
+        s.setItemDamage(tier);
+        return s;
+    }
+
     /** The GregTech tier of a socketable stack. */
     public static int tierOf(ItemStack socketable) {
         return socketable.getItem() instanceof ISocketable is ? is.gtTier(socketable) : socketable.getItemDamage();

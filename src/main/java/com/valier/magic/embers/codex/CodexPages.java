@@ -15,7 +15,8 @@ public final class CodexPages {
         { "mechanisms", "caminite", "hammer", "activator", "emitters", "receivers", "copper_cell", "dials",
             "mechanical_core", "dynamo", "kindler" },
         { "metallurgy", "melter", "stamper", "bin", "mixer" },
-        { "augments", "dawnstone_anvil", "heat", "modifiers", "superheater", "blasting_core" },
-        { "bridge", "starfire_hearth", "ember_prism", "socketing_table", "kindled_crystal", "rune_scribe" },
+        { "augments", "dawnstone_anvil", "heat", "modifiers", "superheater", "blasting_core", "jars", "caster_orb" },
+        { "bridge", "starfire_hearth", "ember_prism", "socketing_table", "kindled_crystal", "rune_scribe",
+            "starforge" },
         { "valier", "credits" } };
 }

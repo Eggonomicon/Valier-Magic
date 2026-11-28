@@ -106,6 +106,57 @@ public final class HybridEffects {
         }
     }
 
+    /** Rune of Vigor (MV): taking a hit heals 0.15 x power of health (at most 2), up to once a second. */
+    public static final class Vigor implements SocketEffect {
+
+        private final java.util.Map<EntityPlayer, Long> last = new java.util.WeakHashMap<>();
+
+        public static float heal(double power) {
+            return (float) Math.min(2.0, 0.15 * power);
+        }
+
+        @Override
+        public float defend(EntityPlayer p, ItemStack host, DamageSource source, float damage, double power) {
+            long now = p.worldObj.getTotalWorldTime();
+            Long l = last.get(p);
+            if (l == null || now - l >= 20) {
+                last.put(p, now);
+                p.heal(heal(power));
+            }
+            return damage;
+        }
+
+        @Override
+        public void tooltip(ItemStack host, double power, List<String> lines) {
+            lines.add(
+                "  " + StatCollector.translateToLocalFormatted(
+                    "valiermagic.embers.rune.vigor.effect",
+                    String.format("%.1f", heal(power))));
+        }
+    }
+
+    /** Rune of Sundering (MV): hits do 6% x power more damage, twice that to armoured targets. */
+    public static final class Sundering implements SocketEffect {
+
+        public static double bonus(double power, boolean armoured) {
+            return 0.06 * power * (armoured ? 2 : 1);
+        }
+
+        @Override
+        public float attack(EntityPlayer p, ItemStack host, EntityLivingBase target, float damage, double power) {
+            return (float) (damage * (1 + bonus(power, target.getTotalArmorValue() > 0)));
+        }
+
+        @Override
+        public void tooltip(ItemStack host, double power, List<String> lines) {
+            lines.add(
+                "  " + StatCollector.translateToLocalFormatted(
+                    "valiermagic.embers.rune.sundering.effect",
+                    Math.round(100 * bonus(power, false)),
+                    Math.round(100 * bonus(power, true))));
+        }
+    }
+
     /** Rune of Warding: damage taken x (1 - 4% x power), at most 40% less. */
     public static final class Warding implements SocketEffect {
 

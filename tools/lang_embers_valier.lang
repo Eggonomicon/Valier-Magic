@@ -110,3 +110,20 @@ valiermagic.embers.codex.page.rune_scribe=Rune Scribe
 valiermagic.embers.codex.page.rune_scribe.title=Cut in Metal
 valiermagic.embers.codex.page.rune_scribe.desc=Runes are cut from GregTech plates with ember heat and starlight. Put two plates and a Rune Stencil into the Rune Scribe and feed it both energies. The plate's metal sets the rune's tier: steel LV, aluminium MV, stainless steel HV, titanium EV, tungstensteel IV. Mending mends wear with use, Haste speeds mining, Warding turns aside blows.
 valiermagic.embers.nei.both=%s ember, %s starlight
+
+# Batch 2 (MV)
+tile.valiermagic.starforge.name=Starforge
+item.valiermagic.rune_vigor.name=Rune of Vigor
+item.valiermagic.rune_sundering.name=Rune of Sundering
+valiermagic.embers.rune.vigor.effect=Vigor: a hit taken heals %s, once a second
+valiermagic.embers.rune.sundering.effect=Sundering: +%s%% damage, +%s%% to armoured foes
+valiermagic.embers.augment.caster_orb.tip=Caster Orb: right-click fires a %s-damage ember bolt for %s ember
+valiermagic.embers.jar.tip=Ember %s / %s
+valiermagic.embers.jar.filled=Mantle Jar: took %s ember (%s held)
+valiermagic.embers.codex.page.starforge=Starforge
+valiermagic.embers.codex.page.starforge.title=Fire and Frost of Stars
+valiermagic.embers.codex.page.starforge.desc=The Dawnstone Anvil can temper a tool no further than its second level. The Starforge heats the metal with ember and quenches it in starlight, tempering hosts to their third and fourth levels. Put a heat-full host in; it comes out tempered, ready for more sockets.
+valiermagic.embers.codex.note.starforge=A temper from level 2 costs 2000 ember and 100 starlight, from level 3 1.6 times that. Built at MV from Duskmetal, Aquamarine, an MV hull and circuits. The Tuned Socket Frame (aluminium, Duskmetal, an MV circuit) raises sockets to MV at the Socketing Table; a Socket Frame alone with a socketable one tier below it raises that socketable a tier and keeps its grade and crystal stats.
+valiermagic.embers.codex.note.jars=Right-click a Copper Cell, an Activator, a Starfire Hearth or an Ember Kindler with the jar to fill it; it holds 2000 ember.
+valiermagic.embers.codex.note.caster_orb=On Valier the bolt flies when you right-click the air with the augmented item (a swing at the air never reaches the server). Each bolt costs 40 ember from your Mantle Jars and hurts only creatures, never blocks.
+valiermagic.embers.nei.level=Level %s

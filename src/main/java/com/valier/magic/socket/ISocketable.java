@@ -25,6 +25,17 @@ public interface ISocketable {
         return stack.getItemDamage();
     }
 
+    /**
+     * This socketable at another tier, keeping its own NBT (the Socketing Table's tier-up with a Socket Frame). The
+     * default sets the damage value; items that keep their tier elsewhere (in NBT) override it.
+     */
+    default ItemStack withTier(ItemStack stack, int tier) {
+        ItemStack s = stack.copy();
+        s.stackSize = 1;
+        s.setItemDamage(tier);
+        return s;
+    }
+
     /** Multiplies its power (Sorcery crystals: 0.5 + size / 400). */
     default double quality(ItemStack stack) {
         return 1.0;

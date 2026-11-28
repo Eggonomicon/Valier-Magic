@@ -57,6 +57,18 @@ public final class SocketEvents {
         e.newSpeed = speed;
     }
 
+    /** Right-click in the air with a host in hand (the server fires this for the use-item packet). */
+    @SubscribeEvent
+    public void use(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {
+        if (e.action != net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.RIGHT_CLICK_AIR
+            || e.entityPlayer.worldObj.isRemote) return;
+        ItemStack held = e.entityPlayer.getCurrentEquippedItem();
+        if (!SocketHosts.hasHeat(held)) return;
+        long t0 = Cost.start();
+        for (SocketHosts.Active a : SocketHosts.effects(held)) a.effect.use(e.entityPlayer, held, a.power);
+        Cost.add("Sockets", t0);
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public void harvest(BlockEvent.HarvestDropsEvent e) {
         EntityPlayer p = e.harvester;

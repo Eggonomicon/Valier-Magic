@@ -38,6 +38,9 @@ public final class EmbersDevShots {
         DevClient.add(new HearthfireTooltip());
         DevClient.add(nei("embers-11-nei-rune-scribe.png", "valiermagic.rune_scribe"));
         DevClient.add(nei("embers-12-nei-socketing.png", "valiermagic.socketing"));
+        DevClient.add(new MvScene());
+        DevClient.add(new MvTooltip());
+        DevClient.add(nei("embers-15-nei-starforge.png", "valiermagic.starforge"));
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -254,6 +257,84 @@ public final class EmbersDevShots {
             p.inventory.setInventorySlotContents(0, pick);
             p.inventory.setInventorySlotContents(1, k.copy());
             p.inventory.setInventorySlotContents(2, new ItemStack(Content.runeWarding, 1, 1));
+            p.inventoryContainer.detectAndSendChanges();
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            if (t == 2) DevClient.creativeTab(mc, Content.TAB);
+            if (t >= 4) {
+                ScaledResolution r = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
+                int f = r.getScaleFactor();
+                int left = (r.getScaledWidth() - 195) / 2, top = (r.getScaledHeight() - 136) / 2;
+                DevClient.mouse(mc, (left + 9 + 8) * f, (top + 112 + 8) * f);
+            }
+            return t >= 30;
+        }
+    }
+
+    /** Batch 2 (MV): the Starforge fed by an Ember Prism, a Socketing Table, a Rune Scribe, a Copper Cell. */
+    static final class MvScene implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "embers-13-mv.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            w.setWorldTime(6000);
+            for (int dx = -4; dx <= 4; dx++) for (int dz = -2; dz <= 3; dz++)
+                set(w, x + dx, y - 1, z + dz, (dx + dz & 1) == 0 ? Content.archaicBricks : Content.caminiteBricks, 0);
+            set(w, x, y, z, Content.starforge, 0);
+            set(w, x + 1, y, z, Content.emberPrism, 0);
+            set(w, x + 1, y + 1, z, Content.receiver, 1);
+            set(w, x - 2, y, z, Content.socketingTable, 0);
+            set(w, x + 3, y, z + 2, Content.runeScribe, 0);
+            set(w, x - 3, y, z + 2, Content.copperCell, 0);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 2.2, z - 3.5, 0F, 30F);
+            return t >= 120 && mc.theWorld.getBlock(x, y, z) == Content.starforge;
+        }
+    }
+
+    /** A level-3 diamond sword with MV sockets: Caster Orb (MV), Rune of Sundering (MV), a tuned Kindled Crystal. */
+    static final class MvTooltip implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "embers-14-mv-tooltip.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            ItemStack sword = new ItemStack(Items.diamond_sword);
+            SocketHosts.enableHeat(sword);
+            for (int lv = 0; lv < 2; lv++) {
+                SocketHosts.addHeat(sword, SocketHosts.heatToTemper(lv));
+                SocketHosts.temper(sword);
+            }
+            SocketHosts.raiseSocket(sword, 2);
+            SocketHosts.raiseSocket(sword, 2);
+            SocketHosts.addHeat(sword, SocketHosts.heatToTemper(2));
+            SocketHosts.temper(sword);
+            SocketHosts.raiseSocket(sword, 2);
+            ItemStack k = com.valier.magic.sorcery.item.ItemRockCrystal.withProps(
+                new ItemStack(Content.kindledCrystal),
+                new com.valier.magic.sorcery.item.ItemRockCrystal.Props(360, 90, 70));
+            k = SocketHosts.withTier(k, 2);
+            SocketHosts.insert(sword, new ItemStack(Content.casterOrb, 1, 2));
+            SocketHosts.insert(sword, new ItemStack(Content.runeSundering, 1, 2));
+            SocketHosts.insert(sword, k);
+            SocketHosts.addHeat(sword, 600);
+            p.inventory.setInventorySlotContents(0, sword);
+            ItemStack jar = new ItemStack(Content.emberJar);
+            ((com.valier.magic.embers.item.ItemEmberJar) Content.emberJar).addEmber(jar, 1400, false);
+            p.inventory.setInventorySlotContents(1, jar);
+            p.inventory.setInventorySlotContents(2, new ItemStack(Content.socketFrame, 1, 2));
             p.inventoryContainer.detectAndSendChanges();
         }
 

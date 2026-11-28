@@ -73,6 +73,7 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `textures/blocks/embers/anvil_sides.png` | `textures/blocks/anvil_sides.png` | `a3b3a9f4b2287ca0` |
 | `textures/blocks/embers/anvil_top.png` | `textures/blocks/anvil_top.png` | `7a6b4116dee7fc3c` |
 | `models/block/embers/dawnstone_anvil.json` | `models/block/dawnstone_anvil.json (texture names rewritten)` | `c9d5207fd1cdef8f` |
+| `models/block/embers/starforge.json` | `models/block/heat_coil.json (texture names rewritten)` | `07c1603476e6fba0` |
 | `textures/blocks/embers/archaic_bricks.png` | `textures/blocks/archaic_bricks.png` | `0c6604caa54d73d7` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |
@@ -107,6 +108,8 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `textures/items/embers/blasting_core.png` | `textures/items/blasting_core.png` | `c6cdaf428fc5e7aa` |
 | `textures/items/embers/aspectus_dawnstone.png` | `textures/items/aspectus_dawnstone.png` | `10729695fa347b80` |
 | `textures/items/embers/archaic_circuit.png` | `textures/items/archaic_circuit.png` | `005aa5637ef83ced` |
+| `textures/items/embers/ember_jar.png` | `textures/items/ember_jar.png` | `c9b5ffbe23e49a8d` |
+| `textures/items/embers/caster_orb.png` | `textures/items/caster_orb.png` | `162a053b493a1452` |
 | `textures/entity/embers/golem.png` | `textures/entity/golem.png` | `af4c43fb097fb2e4` |
 | `textures/entity/embers/golem_eye.png` | `textures/entity/golem_eye.png` | `57a8044eebd29a15` |
 | `textures/entity/embers/particle_glow.png` | `textures/entity/particle_glow.png` | `b2047c09bbdff150` |

@@ -37,6 +37,8 @@ item.valiermagic.codex.name=Ancient Codex
 item.valiermagic.superheater.name=Superheater
 item.valiermagic.blasting_core.name=Blasting Core
 tile.valiermagic.dawnstone_anvil.name=Dawnstone Anvil
+item.valiermagic.caster_orb.name=Caster Orb
+item.valiermagic.ember_jar.name=Mantle Jar
 entity.valiermagic.ancient_golem.name=Ancient Golem
 valiermagic.embers.codex.page.ores=Ores
 valiermagic.embers.codex.page.ores.title=Raw Minerals
@@ -115,6 +117,14 @@ valiermagic.embers.codex.page.dawnstone_anvil=Dawnstone Anvil
 valiermagic.embers.codex.page.dawnstone_anvil.title=Repairs
 valiermagic.embers.codex.page.dawnstone_anvil.tags=Dawnstone;Anvil;Repair;Break;Damage;Hammer;
 valiermagic.embers.codex.page.dawnstone_anvil.desc=The resilience of Dawnstone lends itself well to use in and Anvil. The Dawnstone Anvil may be used to both repair items, or break down items into their component parts. Place a damaged item on the anvil, then its repair material, then give it a good couple whacks with the Tinker Hammer to repair it. Place the damaged item alone and give it some strong blows, and it will break apart into its component pieces.
+valiermagic.embers.codex.page.jars=Mantle Containers
+valiermagic.embers.codex.page.jars.title=Portable Ember
+valiermagic.embers.codex.page.jars.tags=Ember;Portable;Storage;Mantle;Cartridge;Jar;Battery;
+valiermagic.embers.codex.page.jars.desc=For field purposes, carrying around a Crystal Cell is simply impractical. With a bit of glass and Ember crystal, you have developed the Mantle Jar and Mantle Cartridge. Both can contain Ember, and can be charged at the Copper Charger. However, while Mantle Jars can be accessed by Ember-powered items anywhere in the inventory, Mantle Cartridges must be held in your hand to be used.
+valiermagic.embers.codex.page.caster_orb=Caster Orb
+valiermagic.embers.codex.page.caster_orb.title=Ember Launcher
+valiermagic.embers.codex.page.caster_orb.tags=Modifier;Augment;Tool;Weapon;Projectile;Missile;
+valiermagic.embers.codex.page.caster_orb.desc=The Caster Orb is a tool and weapon augment that creates projectiles of activated Ember. Whenever an item with this augment is swung, and sufficient Ember is accessible in the inventory, a small projectile of Ember will be fired forth. The size and damage of this projectile increase with modifier level.
 
 # Valier Magic text for the Embers school (tools/lang_embers_valier.lang)
 itemGroup.valiermagic.embers=Valier Magic: Embers
@@ -229,3 +239,20 @@ valiermagic.embers.codex.page.rune_scribe=Rune Scribe
 valiermagic.embers.codex.page.rune_scribe.title=Cut in Metal
 valiermagic.embers.codex.page.rune_scribe.desc=Runes are cut from GregTech plates with ember heat and starlight. Put two plates and a Rune Stencil into the Rune Scribe and feed it both energies. The plate's metal sets the rune's tier: steel LV, aluminium MV, stainless steel HV, titanium EV, tungstensteel IV. Mending mends wear with use, Haste speeds mining, Warding turns aside blows.
 valiermagic.embers.nei.both=%s ember, %s starlight
+
+# Batch 2 (MV)
+tile.valiermagic.starforge.name=Starforge
+item.valiermagic.rune_vigor.name=Rune of Vigor
+item.valiermagic.rune_sundering.name=Rune of Sundering
+valiermagic.embers.rune.vigor.effect=Vigor: a hit taken heals %s, once a second
+valiermagic.embers.rune.sundering.effect=Sundering: +%s%% damage, +%s%% to armoured foes
+valiermagic.embers.augment.caster_orb.tip=Caster Orb: right-click fires a %s-damage ember bolt for %s ember
+valiermagic.embers.jar.tip=Ember %s / %s
+valiermagic.embers.jar.filled=Mantle Jar: took %s ember (%s held)
+valiermagic.embers.codex.page.starforge=Starforge
+valiermagic.embers.codex.page.starforge.title=Fire and Frost of Stars
+valiermagic.embers.codex.page.starforge.desc=The Dawnstone Anvil can temper a tool no further than its second level. The Starforge heats the metal with ember and quenches it in starlight, tempering hosts to their third and fourth levels. Put a heat-full host in; it comes out tempered, ready for more sockets.
+valiermagic.embers.codex.note.starforge=A temper from level 2 costs 2000 ember and 100 starlight, from level 3 1.6 times that. Built at MV from Duskmetal, Aquamarine, an MV hull and circuits. The Tuned Socket Frame (aluminium, Duskmetal, an MV circuit) raises sockets to MV at the Socketing Table; a Socket Frame alone with a socketable one tier below it raises that socketable a tier and keeps its grade and crystal stats.
+valiermagic.embers.codex.note.jars=Right-click a Copper Cell, an Activator, a Starfire Hearth or an Ember Kindler with the jar to fill it; it holds 2000 ember.
+valiermagic.embers.codex.note.caster_orb=On Valier the bolt flies when you right-click the air with the augmented item (a swing at the air never reaches the server). Each bolt costs 40 ember from your Mantle Jars and hurts only creatures, never blocks.
+valiermagic.embers.nei.level=Level %s
