@@ -56,7 +56,7 @@ factor for crystals (0.5 to 1.5 from size). Steam is 1.0, LV 1.6, MV 2.6, HV 4.1
 | IV Resonant | HV | Socketing Table, HV upgrade | HV | 5 | HV circuit, stainless steel, Starmetal rod |
 | V Celestial | EV | Celestial Socketing Altar | EV | 6 | EV circuit, titanium, Sunsteel foil |
 | VI Astral | IV | Celestial Socketing Altar | IV | 6 | IV circuit, tungstensteel, Sunsteel |
-| VII and up | LuV+ | assembly line upgrades | that tier | 6 | that age's assembly-line parts |
+| VII and up | LuV+ | assembly line upgrades | that tier | 7 (LuV, ZPM), 8 (UV and up) | that age's assembly-line parts |
 
 **Families, from both schools:**
 
@@ -103,7 +103,7 @@ forged tools that need both arts.
   - machines of either art get a trim in their art's colour, Confluence machines get both.
 - **Each art needs the other from LV on:** every age's key item takes both energies or both arts' materials. Sorcery's
   altars already need Dawnstone; Embers' Starforge needs starlight; the Inferno Forge (HV) needs Starmetal.
-- **Naming pass:** names that read as two separate mods are changed once, in batch 3. Registry names stay the same,
+- **Naming pass:** names that read as two separate mods are changed once, in batch 4 (EV). Registry names stay the same,
   so worlds keep their blocks.
 
 ### Research map (Sorcery builds the framework, Embers its tab and triggers)
@@ -173,8 +173,38 @@ Construct, so these are the magic route rather than a copy:
   - tool NBT `ValierMagic.Tool {Parts, Broken}`;
   - `ToolTraits.register(id, effect)`: traits use the socket effect hooks, so a trait and a socketable share one code
     path.
-- **v1 (batch 3):** pickaxe, axe, shovel and sword, Steam to MV parts, the anvil, rune etching, folding, the three
+- **v1 (batch 4, EV):** pickaxe, axe, shovel and sword, Steam to EV parts (Sunsteel heads), the anvil, rune etching, folding, the three
   traits and Sorcery's starlit infusion. Hammers, armour from plates and bows come later.
+
+### GTNH quests (BetterQuesting)
+
+Valier Magic gets its own quest line in GTNH's quest book, built batch by batch with the content it covers.
+
+- **Shape:** one "Valier Magic" tab beside Novice and Adept Thaumaturgy. It runs in columns by GT age, with Ember quests
+  above, Starlight quests below and Confluence quests between. Later ages may split it into three tabs: Steam to MV,
+  HV to EV, and IV on.
+- **Tied to GTNH's own quests:** each age's first magic quest requires GTNH's milestone quest for that tier (Welcome to
+  Steam, Welcome to LV, Tier 2 (MV), up to Tier 8 (UV)), so the magic line never runs ahead of the main progression.
+  The first Ember quest also requires And So It Begins' early quest, as Novice Thaumaturgy does.
+- **Quests follow the research map:** first ember from a Bore, the Activator, an emitter network, the Melter and
+  Stamper, the Mixer and Dawnstone, the first starlight, the Luminous Table, the Socketing Table, Kindled Crystals, each
+  age's station and generator, the hybrid sets.
+- **Tasks and rewards in the GTNH style:** retrieval and crafting tasks on our items; rewards of GTNH loot bags of the
+  matching tier and coins, plus Valier Magic items (Ember Shards, Star Charts, a rune stencil). Quest text is literal
+  English with GTNH's colour per tier.
+- **Quests and research:** completing a quest lights the matching research (Sorcery's BQ-to-Codex bridge, optional
+  when BetterQuesting is loaded). The reverse needs no code, since a quest's task is the same item the research asks
+  for.
+- **Built and shipped:** a short spec per quest in the repo (`quests/`). A tool turns it into BetterQuesting's own
+  DefaultQuests files with fixed ids, so updates replace quests cleanly and keep players' progress.
+- **Tested on the test server:** it is installed into the test world, and a self-test checks that every quest is
+  there, every prerequisite (ours and GTNH's) resolves, every item exists, and a test player completes a quest.
+- **On Valier:** the main session backs up the world's quest database, runs the installer (it copies our line into
+  DefaultQuests and adds it to the tab order), then runs `/bq_admin default load`. Progress is kept per quest id.
+- **After a GTNH pack update,** which replaces DefaultQuests, the installer runs again before `default load`. That step
+  goes into the main session's upgrade checklist. Valier Magic logs a warning at start when its quest line is missing.
+- **Who:** Embers builds the spec, tools, installer and test, and writes the Ember and Confluence quests. Sorcery
+  writes the Starlight quests and the BQ-to-Codex bridge. Each batch adds its age's quests.
 
 ## Steam
 
@@ -236,6 +266,14 @@ levels.
 | Hybrid sets | sets | both | Forgefire (Fornax + heat augment), Starbore (Evorsio + Blasting Core: area mining follows GT veins), Emberward, Comet, Kindled Growth | socket tier IV |
 | Stainless runes | socketables (RUNE) | both | runes of Lumen and Tracking | stainless steel plates |
 | Starlight Generator Mk III | generator | Sorcery | 512 EU/t at full night | HV hull, HV circuit |
+| Socket tier IV (Resonant) | sockets | Embers | a tier-3 Socket Frame raises sockets to HV at the Socketing Table | HV circuit, stainless steel, Starmetal rod |
+| HV augments | socketables | Embers | augments raised to HV; new Resonating Bell (finds nearby ores), Winding Gears (jump and fall), Rocket Booster (dash) | HV assembler |
+| Ember Relay, Beam Splitter | transport | Embers | ember networks that bend and branch; the relay passes four times an emitter's burst (160) | stainless steel, Dawnstone |
+| Heat Coil, Geologic Separator | machines | Embers | the Heat Coil smelts with ember; the Separator takes the Melter's byproduct fluids, as GT's ore lines do | HV hull, HV circuit |
+| Ember Siphon | machine | Embers | pulls ember out of a Copper Cell network into items (jars, tools) | HV circuit |
+| Looking Glass, Star Charts | items | Sorcery | discovers tonight's constellations one look at a time; charts reveal one (Small Ruins drop them) | MV, glass lens |
+| Resonant crystal step, Starmetal lens | parts | Sorcery | crystal tier 2 to 3 at the altar; the HV laser engraver's lens | HV laser engraver |
+| Ember tab and Confluence tab | research | Embers, both | every Embers entry on the research map, with its triggers; the hybrids, the bridge and the HV sets on Confluence | the map |
 
 ## EV
 
@@ -251,21 +289,108 @@ gear and sockets.
 | Sunsteel armour and tools | equipment | both | best hosts so far; a full armour set with four matching hybrid sets gives a set-of-sets bonus | GT tool parts, Sunsteel |
 | Titanium runes | socketables (RUNE) | both | runes of Flight Step and Stillness | titanium plates |
 | Starlight Generator Mk IV | generator | Sorcery | 2048 EU/t at full night | EV hull, EV circuit |
+| Forged tools v1 | equipment | Embers (+ Sorcery infusion) | pickaxe, axe, shovel and sword from parts, Steam to EV materials, Sunsteel heads; starlit and attuned parts | the Dawnstone Anvil, the Stamper's part stamps |
+| Alchemy: Exchange Tablet and Alchemy Pedestals | multiblock | Embers | Embers' transmutation, fed ash of five aspects (iron, copper, lead, silver, Dawnstone); makes rare Embers parts, never GT materials | EV hull, Sunsteel |
+| Crystal Cell, Ember Injector | machines | Embers | a growing ember store (millions of ember); the injector grows Ember Crystals from clusters | EV circuit, Sunsteel |
+| Wildfire Core, Combustion Chamber, Catalytic Plug | parts | Embers | a stronger ember source; machine accelerators that burn fuel and catalyst for speed, with a cap and a running cost | EV parts |
+| Ashen cloak, leggings and boots | equipment | Embers | ember-proof armour, each a host with its own set | Sunsteel, ash |
+| Blazing Ray, Cinder Staff | weapons | Embers | ember weapons fed by Mantle Jars | Sunsteel |
+| EV augments | socketables | Embers | Eldritch Insignia (repels monsters), Intelligent Apparatus (more XP), Focal Lens (beam range), Shifting Scales (damage shield) | EV assembler |
+| Constellation mantles | equipment | Sorcery | a cape attuned to a constellation; a host for gems | Celestial Altar |
+| Confluence Codex, naming and art pass | identity | Embers (art together) | the one book; one look for both arts | the map |
 
-## IV and beyond
+## Every age stronger and broader
 
-From IV the schools follow GTNH into space and the assembly line: content gets rarer and bigger, and every step stays
-behind that age's circuits.
+The user's rule: the magic gets more powerful with each tier and brings more and more items and blocks, so the late
+game is as broad and deep as Thaumcraft and its add-ons. Each age from HV on brings at least ten new items and blocks
+across the two arts, and raises every measure below.
 
-| Age | Hybrid content | Gate |
-| --- | --- | --- |
-| IV | Celestial gateway (links to personal dimensions); nebula collectors (starlight in space dimensions, stronger there); tungstensteel runes; socket tier VI; Starlight Generator Mk V | IV hull and circuits, tungstensteel |
-| LuV | Dawn reactor (a late ember source); socket tier VII by assembly line; Sunsteel upgrades; generator Mk VI | assembly line, LuV circuits, HSS-G runes |
-| ZPM | Constellation forging (two attunements in one gem); starlit circuit parts for Valier Magic machines (never replacing GT circuits) | ZPM circuits, naquadah runes |
-| UV and up | Cosmic sets and final gems; ties to GTNH's endgame dimensions, where starlight is strongest | UV circuits, neutronium runes |
+| Age | Socket tier, sockets per host | Power factor (1.6^tier) | Top hybrid material (host, tool parts) | Starlight generator at full night | Ember network (relay burst, top store) |
+| --- | --- | --- | --- | --- | --- |
+| Steam | I, 2 | 1.0 | Dawnstone | none | 40 a burst, Copper Cell 24k |
+| LV | II, 3 | 1.6 | Dawnstone, steel | Mk I 32 EU/t | 40, 24k |
+| MV | III, 4 | 2.6 | Duskmetal | Mk II 128 EU/t | 40, Mantle Jar 2k on the player |
+| HV | IV, 5 | 4.1 | Duskmetal, stainless | Mk III 512 EU/t | relay 160, 24k cells chained |
+| EV | V, 6 | 6.6 | Sunsteel | Mk IV 2,048 EU/t | 640, Crystal Cell 1M+ |
+| IV | VI, 6 | 10.5 | Astralite (Starmetal, tungstensteel, liquid starlight) | Mk V 8,192 EU/t | 2,560, 4M |
+| LuV | VII, 7 | 16.8 | Dawnforged steel (Dawnstone, HSS-G) | Mk VI 32,768 EU/t | 10,240, 16M |
+| ZPM | VIII, 7 | 26.8 | Nova alloy (naquadah, Sunsteel) | Mk VII 131,072 EU/t | 40,960, 64M |
+| UV | IX, 8 | 42.9 | Eventide (neutronium, Astralite) | Mk VIII 524,288 EU/t | 163,840, 256M |
+| UHV+ | X+, 8 | 68.7+ | Cosmic alloys per age | one tier up per age | x4 per age |
 
-One rule holds throughout: magic may make GT machines or players faster only with a cap and a running cost in ember or
-starlight, never as a replacement for GT parts or circuits.
+- **Power:** socket tier and its 1.6^tier factor, a better hybrid material for hosts and forged-tool parts (higher host
+  tier, so more sockets), generators that follow GT's voltages, and ember networks that carry four times more each age.
+- **Machines get faster and bigger:** every Embers machine gets a tiered successor or a multiblock (Melter to Heat Coil
+  to the Inferno Forge's smeltery mode, cells to the Crystal Cell), and every Sorcery altar a higher tier.
+- **Balance:** magic may make GT machines or players faster only with a cap and a running cost in ember or starlight,
+  never as a replacement for GT parts or circuits. Each age's items need that age's GT parts.
+
+## IV
+
+IV opens the sky beyond the planet: starlight is stronger in space dimensions, and the gateway links the player's
+places.
+
+| Item | Kind | School | What it does | Gate |
+| --- | --- | --- | --- | --- |
+| Astralite | GT material | both | Starmetal + tungstensteel quenched in liquid starlight: IV hosts and tool heads | IV EBF, Lightwell |
+| Celestial Gateway | multiblock | Sorcery | links the player's own gateways (and Personal Spaces) | IV hull and circuits, Astralite |
+| Nebula collectors | collectors | both | starlight in space dimensions, stronger the further out | Galacticraft planets, IV hull |
+| Iridescent Altar | altar | Sorcery | Astral tier 4: the last altar step, with constellation-focused recipes | IV, Astralite |
+| Fountain | multiblock | Sorcery | a liquid-starlight fountain that augments a GT ore vein below it (more yield, never new ores) | IV hull, Astralite |
+| Ember Turbine | multiblock | Embers | ember to EU at IV scale, a GT dynamo hatch output | IV hull, Astralite turbine parts |
+| Archaic Geysers | world | Embers | ember vents in the Nether (retro-gen, guarded as all structures) that an Ember Siphon taps | worldgen |
+| Grandhammer, Tyrfing | weapons | Embers | great weapons: area strikes; armour-piercing on the strong; both hosts | Astralite |
+| Beam Cannon | machine | Embers | an ember beam turret against monsters (never players or blocks) | IV hull, Focal Lens |
+| Socket tier VI, tungstensteel runes | sockets, runes | both | Celestial Socketing Altar tier VI; runes of Sight and Anchoring | tungstensteel |
+| Starlight Generator Mk V | generator | Sorcery | 8,192 EU/t at full night | IV hull, IV circuit |
+| Forged-tool Astralite parts | equipment | Embers | Astralite heads and bindings with the "astral" trait (stronger under open sky) | Astralite |
+
+## LuV
+
+LuV brings the assembly line: the first sockets made by machine, the Dawn reactor and the observatory.
+
+| Item | Kind | School | What it does | Gate |
+| --- | --- | --- | --- | --- |
+| Dawnforged steel | GT material | both | Dawnstone + HSS-G, forged in the Astral Forge: LuV hosts and parts | Astral Forge, LuV EBF |
+| Dawn Reactor | multiblock | both | burns Ember Crystals in a starlight-cooled core: a late ember source at LuV scale | assembly line, LuV circuits |
+| Observatory | multiblock | Sorcery | finds every constellation of the night and tracks the minor ones; raises attunement strength | LuV hull, Dawnforged steel |
+| Spectral relays | transport | Sorcery | wireless starlight between relays in sight of each other | LuV circuit |
+| Celestial crystal cultivation | machine | Sorcery | grows celestial crystals, the LuV crystal step | Lightwell, LuV |
+| Socket tier VII | sockets | both | sockets raised by the assembly line, up to 7 per host | assembly line, HSS-G |
+| HSS-G runes | runes | both | runes of Phasing and Rebirth | HSS-G plates |
+| Ember Charger, Ember Cartridges | items | Embers | charges ember items fast; cartridges hold ten Mantle Jars' worth | LuV circuit |
+| LuV augments | socketables | Embers | Cinder Jet (flight bursts), Inflictor Gem (chooses the damage type taken) | assembly line |
+| Starlight Generator Mk VI | generator | Sorcery | 32,768 EU/t at full night | LuV hull, LuV circuit |
+| Forged-tool Dawnforged parts, hammer and excavator | equipment | Embers | 3x3 and 5x5 tool kinds with Dawnforged heads | Dawnforged steel |
+
+## ZPM
+
+ZPM is constellation forging: two attunements in one gem, and starlit parts for Valier Magic's own machines.
+
+| Item | Kind | School | What it does | Gate |
+| --- | --- | --- | --- | --- |
+| Nova alloy | GT material | both | naquadah + Sunsteel: ZPM hosts and parts | ZPM EBF |
+| Constellation forging | station | both | two constellations in one gem, at the Astral Forge's ZPM tier | ZPM circuits, Nova alloy |
+| Starlit circuit parts | parts | both | parts for Valier Magic machines only (never replacing GT circuits) | ZPM circuit assembler |
+| Ember Infusion Matrix | multiblock | Embers | infuses gear with ember traits at scale, the Embers alchemy's top machine | ZPM hull |
+| Perk constellations | progression | Sorcery | Astral-style perk tree: each attunement unlocks perks; ZPM raises the level cap | Observatory |
+| Socket tier VIII, naquadah runes | sockets, runes | both | runes of Storm and Stillwater | naquadah plates |
+| Starlight Generator Mk VII | generator | Sorcery | 131,072 EU/t at full night | ZPM hull, ZPM circuit |
+| Forged-tool Nova parts | equipment | Embers | Nova heads; a fourth part slot (an ember core) | Nova alloy |
+
+## UV and beyond
+
+From UV the schools follow GTNH to its endgame dimensions, where starlight is strongest, and every age after adds a
+material, a socket tier, a generator and a set.
+
+| Item | Kind | School | What it does | Gate |
+| --- | --- | --- | --- | --- |
+| Eventide | GT material | both | neutronium + Astralite: UV hosts and parts | UV EBF |
+| Starfire Reactor | multiblock | both | ember and starlight fused: UV-scale EU with a running cost of both | UV circuits, Eventide |
+| Cosmic sets and final gems | sets | both | sets of four across both arts; gems that grow with GTNH's endgame dimensions | UV, socket tier IX |
+| Socket tier IX, neutronium runes | sockets, runes | both | the last runes of the series | neutronium plates |
+| Starlight Generator Mk VIII | generator | Sorcery | 524,288 EU/t at full night | UV hull, UV circuit |
+| UHV and later | per age | both | a cosmic alloy, a socket tier, a generator tier, a set and a forged-tool head each; planned age by age | that age's GT parts |
 
 ## Who builds what, and in what order
 
@@ -289,19 +414,19 @@ dev-client screenshots before it is merged:
 1. **Steam and LV (done, main 5dd8911):** socket tiers I and II, sets registry, Socketing Table, Kindled Crystal and the Hearthfire set, Rune
    Scribe and three steel runes, Dawnstone Anvil, the bridge moved off Starmetal; Sorcery: crystal gems, Starlight
    Generator Mk I, Dawnstone-framed lens, Luminous Table NEI page.
-2. **MV:** Duskmetal, Starforge, socket tier III, aluminium runes, Ember Jar and Caster Orb; Sorcery: liquid starlight
-   and the Starmetal source, Starlight Crafting Altar, ember-charged lens, Mk II. Also WAILA for every block of both
-   arts, batch 1 included.
-3. **One mod (new):**
-   - the research map with all four tabs, every existing entry moved onto it;
-   - the Confluence Codex and the naming and art pass;
-   - Ember's triggers;
-   - forged tools v1;
-   - Sorcery: the map framework, the Starlight and Basics tabs, starlit infusion of parts.
-4. **HV:** Inferno Forge, socket tier IV, the hybrid sets, constellation-attuned parts; Sorcery: Attunement Altar,
-   constellation gems, rituals, Mk III.
-5. **EV:** Astral Forge and Sunsteel (together), Celestial Socketing Altar, Sunsteel gear and radiant parts; Sorcery:
-   Celestial Altar, Mk IV.
-6. **IV and beyond:** one batch per age, planned when EV lands.
+2. **MV (done, main 585e503):** Duskmetal, Starforge, socket tier III, aluminium runes, Ember Jar and Caster Orb;
+   Sorcery: liquid starlight and the Starmetal source, Starlight Crafting Altar, ember-charged lens, Mk II. Also WAILA
+   for every block of both arts, and Sorcery's research map framework with the Basics and Starlight tabs.
+3. **HV (next):** everything in the HV table:
+   - Embers: Inferno Forge, socket tier IV, HV augments, relays and splitter, Heat Coil and Geologic Separator, Ember
+     Siphon, stainless runes, the Ember and Confluence tabs with Ember's triggers, the hybrid sets;
+   - Sorcery: Looking Glass and Star Charts, the Resonant step, Attunement Altar, the 16 constellation gems, rituals,
+     Mk III;
+   - both: the Valier Magic quest line from Steam to HV.
+4. **EV (right after HV, the user's order):** everything in the EV table, with forged tools v1 (Steam to EV parts and
+   Sunsteel heads; Sorcery's starlit and attuned infusion), the Confluence Codex and the naming and art pass, and the EV
+   quests.
+5. **IV**, 6. **LuV**, 7. **ZPM**, 8. **UV**, 9. **UHV and beyond:** one batch per age, each with its table above, its
+   forged-tool material, its socket tier and its quests.
 
 The mod goes on Valier only when the user says so, as one tested jar, installed by the main session.

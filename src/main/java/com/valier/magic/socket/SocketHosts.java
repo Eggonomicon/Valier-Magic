@@ -365,8 +365,17 @@ public final class SocketHosts {
                     : i;
             if (slot < used.length) used[slot] = true;
         }
-        for (int i = 0; i < open; i++) if (!used[i] && socketTier(s, i) >= tier) return i;
-        return -1;
+        // best fit: the free socket of the lowest tier that holds it, so a Steam gem never takes an LV socket while a
+        // Steam one is free
+        int best = -1, bestTier = Integer.MAX_VALUE;
+        for (int i = 0; i < open; i++) {
+            int st = socketTier(s, i);
+            if (!used[i] && st >= tier && st < bestTier) {
+                best = i;
+                bestTier = st;
+            }
+        }
+        return best;
     }
 
     public static boolean hasFreeSlot(ItemStack s) {

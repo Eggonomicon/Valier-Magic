@@ -94,7 +94,7 @@ public final class EmbersDevShots {
             mc.thePlayer.inventory.currentItem = 8; // an empty hand
             if (sneak) net.minecraft.client.settings.KeyBinding
                 .setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), true);
-            DevClient.camera(mc, x + 0.5, y + 1.5, z - 1.5, 0F, 27F);
+            DevClient.camera(mc, x + 0.5, y + 1.6, z - 1.0, 0F, 50F);
             boolean seen = mc.theWorld.getBlock(x, y, z) == block();
             boolean aimed = mc.objectMouseOver != null && mc.objectMouseOver.blockX == x
                 && mc.objectMouseOver.blockY == y
