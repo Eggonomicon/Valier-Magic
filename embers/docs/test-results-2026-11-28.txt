@@ -1,0 +1,360 @@
+# Valier Magic self-test run 8, 2026-11-28 (test server, -Dvaliermagic.selftest=true, /vmagic selftest all)
+# core + embers at commit 04d3d70, Valier Sorcery 0.1.0-pre5, Valier Tweaks 2.4.0, GTNH 2.9.2
+09:20:13 RUN START all: [core.boot, core.retrogen, core.guard, core.gtbridge, core.ores, core.perf, embers.items, embers.bore, embers.activator, embers.transfer, embers.melter, embers.stamper, embers.mixer, embers.dial, embers.chain, embers.ruins, embers.golem, embers.energy, embers.vtpipes, embers.vtbarrels, embers.vtgrid, embers.perf, sorcery.sky, sorcery.items, sorcery.ores, sorcery.retrogen, sorcery.altar, sorcery.tome, sorcery.recipes, sorcery.perf]
+09:20:13 STEP core.boot
+09:20:13 PASS core.boot: valiermagic.cfg loaded
+09:20:13 PASS core.boot: retro-gen is on
+09:20:13 PASS core.boot: the Overworld gets retro-gen
+09:20:13 PASS core.boot: the Overworld is neither a Personal Space nor space
+09:20:13 PASS core.boot: test features registered (7 features)
+09:20:13 PASS core.boot: joined GregTech's world generation
+09:20:13 PASS core.boot: valiermagic.features is in GregTechAPI.sWorldgenList
+09:20:13 SUMMARY core.boot: 7 passed, 0 failed
+09:20:13 STEP core.retrogen
+09:20:13 PASS core.retrogen: 16 test chunks saved without markers and unloaded
+09:20:13 PASS core.retrogen: loading them again (no marker, populated) queued all 16 for retro-gen
+09:20:14 PASS core.retrogen: retro-gen finished the 16 chunks (tick 26)
+09:20:14 PASS core.retrogen: each feature ran exactly once in each chunk
+09:20:14 PASS core.retrogen: each chunk is marked with both features' versions
+09:20:14 PASS core.retrogen: retro-gen's writes are there
+09:20:14 PASS core.retrogen: retro-gen loaded no chunks (689 -> 689)
+09:20:14 PASS core.retrogen: queuing them again changes nothing
+09:20:15 PASS core.retrogen: neighbour chunk 608,604 is not loaded
+09:20:15 PASS core.retrogen: a reach-1 feature waits while a neighbour is unloaded
+09:20:15 PASS core.retrogen: ...and runs once the neighbour loads
+09:20:15 PASS core.retrogen: chunk 603,603 saved and unloaded
+09:20:15 PASS core.retrogen: its marker survived save, unload and reload
+09:20:15 PASS core.retrogen: a marked chunk is not queued when it loads
+09:20:15 PASS core.retrogen: after a version bump the chunk is queued again on load
+09:20:16 PASS core.retrogen: the bumped feature ran a second time
+09:20:16 PASS core.retrogen: the other feature did not run again
+09:20:16 PASS core.retrogen: the marker now says version 2
+09:20:16 SUMMARY core.retrogen: 18 passed, 0 failed
+09:20:16 STEP core.guard
+09:20:16 PASS core.guard: clean natural ground is OK (OK)
+09:20:16 PASS core.guard: planks in the margin are rejected (REJECT (player block minecraft:planks at 9965 80 9636))
+09:20:16 PASS core.guard: a chest in the footprint is rejected (REJECT (player block minecraft:chest at 9959 80 9639))
+09:20:16 PASS core.guard: a chunk players spent time in is rejected (REJECT (players spent 605 s in chunk 623,602))
+09:20:16 PASS core.guard: OK again after undoing all that (OK)
+09:20:16 PASS core.guard: ServerUtilities chunk claiming is on
+09:20:16 PASS core.guard: team vmagictest exists
+09:20:16 PASS core.guard: a claim 4 chunks away is rejected (REJECT (claimed land nearby))
+09:20:16 PASS core.guard: the placer rejects the candidate and builds nothing
+09:20:16 PASS core.guard: the rejection is recorded
+09:20:16 PASS core.guard: the claim is gone again
+09:20:16 PASS core.guard: a rejected candidate is never tried again, even once the claim is gone
+09:20:16 PASS core.guard: an undecided candidate on clean ground is placed
+09:20:16 PASS core.guard: ...and only once
+09:20:16 PASS core.guard: one candidate chunk per 8x8 region at chance 1 (1)
+09:20:16 PASS core.guard: candidates are the same every time
+09:20:17 PASS core.guard: retro-gen waits when a neighbour chunk is not loaded (WAIT (chunk 624,601 not loaded))
+09:20:17 PASS core.guard: ...and the check did not load it
+09:20:17 PASS core.guard: a chunk being generated now skips unloaded neighbours (OK)
+09:20:17 SUMMARY core.guard: 19 passed, 0 failed
+09:20:17 STEP core.gtbridge
+09:20:17 PASS core.gtbridge: chunk 31269,501 is new
+09:20:17 PASS core.gtbridge: the new chunk is populated
+09:20:17 PASS core.gtbridge: the feature ran once in the new chunk (1)
+09:20:17 PASS core.gtbridge: it ran inside GregTech's world generation
+09:20:17 PASS core.gtbridge: GregTech called the bridge (4 chunks)
+09:20:17 PASS core.gtbridge: the new chunk is marked
+09:20:17 PASS core.gtbridge: a new chunk is not queued for retro-gen
+09:20:17 SUMMARY core.gtbridge: 7 passed, 0 failed
+09:20:17 STEP core.ores
+09:20:17 PASS core.ores: copper ore goes into stone enclosed by stone
+09:20:17 PASS core.ores: GregTech reads it as copper ore
+09:20:17 PASS core.ores: not next to air when enclosed is asked
+09:20:17 PASS core.ores: next to air is allowed otherwise (small ore)
+09:20:17 PASS core.ores: never next to a player block
+09:20:17 PASS core.ores: never into a player block
+09:20:17 PASS core.ores: never into, or loading, an unloaded chunk
+09:20:17 SUMMARY core.ores: 7 passed, 0 failed
+09:20:17 STEP core.perf
+09:20:17 queued 256 chunks
+09:20:20 256 chunks in 68 ticks: 0.270 ms per working tick on average, 0.667 ms at most (budget 0.50 ms, 4 chunks a tick)
+09:20:20 PASS core.perf: every queued chunk was worked on once (256/256)
+09:20:20 PASS core.perf: average 0.270 ms per tick stays near the 0.50 ms budget
+09:20:20 PASS core.perf: worst tick 0.667 ms
+09:20:20 SUMMARY core.perf: 3 passed, 0 failed
+09:20:20 STEP embers.items
+09:20:20 PASS embers.items: 15 items registered
+09:20:20 PASS embers.items: every machine has a crafting recipe
+09:20:20 PASS embers.items: every big machine has an LV assembler recipe
+09:20:20 PASS embers.items: caminite blend smelts into a caminite brick
+09:20:20 PASS embers.items: shard 400, crystal 2400 ember
+09:20:20 PASS embers.items: the Melter knows GregTech's molten copper, gold, tin and iron
+09:20:20 PASS embers.items: copper ingot -> 144 mB molten copper (net.minecraftforge.fluids.FluidStack@3428c6a)
+09:20:20 PASS embers.items: copper nugget -> 16 mB
+09:20:20 PASS embers.items: every oreCopper item (14 stone variants) -> 288 mB
+09:20:20 PASS embers.items: aluminium is refused (GTNH needs the blast furnace)
+09:20:20 PASS embers.items: dirt doesn't melt
+09:20:20 PASS embers.items: bar stamp: 144 mB -> GregTech copper ingot
+09:20:20 PASS embers.items: plate stamp refuses 144 mB
+09:20:20 PASS embers.items: plate stamp: 216 mB -> GregTech copper plate
+09:20:20 PASS embers.items: flat stamp: crystal -> 6 shards
+09:20:20 PASS embers.items: mixer: bronze at the hand ratio (6 + 2 -> 6)
+09:20:20 NOTE molten.dawnstone is not registered yet (the Valier Magic material registrar adds Dawnstone); the Dawnstone recipe waits for it
+09:20:20 SUMMARY embers.items: 16 passed, 0 failed
+09:20:20 STEP embers.bore
+09:20:20 PASS embers.bore: a bore fits where its 3x3 is free
+09:20:20 PASS embers.bore: bores have their tile entities
+09:20:20 PASS embers.bore: placing a bore puts down its 8 edge blocks
+09:20:20 PASS embers.bore: no room, no bore
+09:20:31 deep bore made 3 crystals, 4 shards, 4 grit in 220 ticks (11 digs)
+09:20:31 PASS embers.bore: the bore at y 5 digs ember every 20 ticks at full density (11 digs)
+09:20:31 PASS embers.bore: it makes Ember Shards
+09:20:31 PASS embers.bore: it burnt one coal (1600 burn ticks at 3 a tick)
+09:20:31 PASS embers.bore: the bore at y 10 runs but digs nothing (above y 7)
+09:20:31 PASS embers.bore: breaking an edge breaks the bore
+09:20:31 PASS embers.bore: ...and all its edges
+09:20:31 PASS embers.bore: it drops itself and its contents (13 items)
+09:20:31 SUMMARY embers.bore: 11 passed, 0 failed
+09:20:31 STEP embers.activator
+09:20:31 PASS embers.activator: activator bottom and top tile entities
+09:20:31 PASS embers.activator: Ember Grit isn't activator fuel
+09:20:33 PASS embers.activator: one crystal -> 2400 ember (2400.0)
+09:20:38 PASS embers.activator: two shards -> +800 (3200.0)
+09:20:40 PASS embers.activator: a crystal waits while the top has no room for it
+09:20:40 SUMMARY embers.activator: 5 passed, 0 failed
+09:20:40 STEP embers.transfer
+09:20:40 PASS embers.transfer: the Tinker's Hammer links the emitter to the receptor
+09:20:43 PASS embers.transfer: the emitter pulls ember from the cell behind it (20.0)
+09:20:55 PASS embers.transfer: the receptor caught bursts (13, 500.0 ember)
+09:20:55 PASS embers.transfer: the receptor pushed ember into the cell it sits on (500.0)
+09:20:55 PASS embers.transfer: no ember lost or made: 5000.0 -> 5000.0
+09:20:58 PASS embers.transfer: no bursts without a redstone signal
+09:20:58 SUMMARY embers.transfer: 6 passed, 0 failed
+09:20:58 STEP embers.melter
+09:20:58 melting Copper Ore
+09:20:58 PASS embers.melter: the top takes a GregTech copper ore
+09:20:58 PASS embers.melter: ...but not aluminium
+09:21:09 PASS embers.melter: ore -> 288 mB GregTech molten copper (288 mB molten.copper)
+09:21:09 PASS embers.melter: it used 400.0 ember (400.0)
+09:21:09 PASS embers.melter: the ore is gone
+09:21:19 PASS embers.melter: an ingot adds 144 mB (432)
+09:21:19 PASS embers.melter: pipes can drain it from the top
+09:21:19 PASS embers.melter: nothing can be piped in
+09:21:21 PASS embers.melter: an ingot dropped onto the melter goes in
+09:21:21 SUMMARY embers.melter: 9 passed, 0 failed
+09:21:21 STEP embers.stamper
+09:21:21 PASS embers.stamper: stamper, stamp base and bin
+09:21:21 PASS embers.stamper: the stamper only takes stamps
+09:21:21 PASS embers.stamper: the stamp base takes 432 mB molten copper by pipe
+09:21:33 PASS embers.stamper: bar stamp: 432 mB -> 3 GregTech copper ingots in the bin (3xgt.metaitem.01@11035)
+09:21:33 PASS embers.stamper: each stamp used 160.0 ember
+09:21:41 PASS embers.stamper: plate stamp: 500 mB -> 2 GregTech copper plates, 68 mB left (2xgt.metaitem.01@17035, 68 mB)
+09:21:45 PASS embers.stamper: flat stamp: crystal -> 6 shards (6xitem.valierembers.shard_ember@0)
+09:21:45 SUMMARY embers.stamper: 7 passed, 0 failed
+09:21:45 STEP embers.mixer
+09:21:45 PASS embers.mixer: north tank takes 600 mB copper
+09:21:45 PASS embers.mixer: south tank takes 200 mB tin
+09:21:45 PASS embers.mixer: a side's tank won't take a second fluid
+09:21:51 PASS embers.mixer: 600 copper + 200 tin -> 600 bronze, the hand-mixing ratio (600)
+09:21:51 PASS embers.mixer: the inputs are used up
+09:21:51 PASS embers.mixer: 100 units used 400.0 ember
+09:21:51 NOTE Dawnstone mixing not tested: molten.dawnstone isn't registered yet (Valier Magic materials)
+09:21:51 SUMMARY embers.mixer: 6 passed, 0 failed
+09:21:51 STEP embers.dial
+09:21:51 PASS embers.dial: the dial reads the cell behind it
+09:21:51 PASS embers.dial: empty cell: comparator 0
+09:21:51 PASS embers.dial: half full: comparator 8
+09:21:51 PASS embers.dial: full: comparator 15
+09:21:51 SUMMARY embers.dial: 4 passed, 0 failed
+09:21:51 STEP embers.chain
+09:22:17 chain after 519 ticks: bore 51 digs, activator burnt 12, receptor got 840 ember, melter melted 2, stamper 2, bin 2xgt.metaitem.01@17035
+09:22:17 PASS embers.chain: the bore's ember was burnt in the activator
+09:22:17 PASS embers.chain: ember flew from the activator's emitter to the melter's receptor
+09:22:17 PASS embers.chain: the melter melted both ores with that ember
+09:22:17 PASS embers.chain: and the stamper made 2 copper plates from 576 mB (2xgt.metaitem.01@17035)
+09:22:17 SUMMARY embers.chain: 4 passed, 0 failed
+09:22:17 STEP embers.ruins
+09:22:17 PASS embers.ruins: Small Ruin feature registered as embers.small_ruin
+09:22:17 PASS embers.ruins: a torch beside the site stops the ruin
+09:22:17 PASS embers.ruins: on clean stone the ruin is placed
+09:22:17 PASS embers.ruins: 76 archaic bricks, as in Embers' layout (76)
+09:22:17 PASS embers.ruins: an archaic light on top
+09:22:17 PASS embers.ruins: an open chamber over an ashen floor
+09:22:17 PASS embers.ruins: one Ancient Golem guards it
+09:22:17 PASS embers.ruins: never twice
+09:22:17 PASS embers.ruins: about one candidate per 8x8 chunks at chance 0.35: 19 in 64x64 chunks (expect 22 +- 4)
+09:22:17 PASS embers.ruins: the feature itself, on flat land, places nothing and loads nothing (NOTHING)
+09:22:17 SUMMARY embers.ruins: 10 passed, 0 failed
+09:22:17 STEP embers.golem
+09:22:17 PASS embers.golem: golem: 40 health, 6 attack, no knockback, fireproof
+09:22:17 PASS embers.golem: it dies
+09:22:18 PASS embers.golem: it drops 4-11 Archaic Bricks (11)
+09:22:18 PASS embers.golem: and one Ancient Motive Core
+09:22:18 SUMMARY embers.golem: 4 passed, 0 failed
+09:22:18 STEP embers.energy
+09:22:20 PASS embers.energy: ember -> EU -> ember: the dynamo spent 640.0, the kindler made 320.0
+09:22:20 PASS embers.energy: every EU the dynamo sent arrived (2560 EU)
+09:22:20 PASS embers.energy: a round trip loses half: no free energy
+09:22:20 PASS embers.energy: at most 2 A of 32 V a tick
+09:22:20 PASS embers.energy: a GregTech LV hull takes the dynamo's power (640 EU stored, 640 sent)
+09:22:20 SUMMARY embers.energy: 5 passed, 0 failed
+09:22:20 STEP embers.vtpipes
+09:22:20 PASS embers.vtpipes: a Valier item pipe joins the Ember Bore (Pull) and a chest (Push)
+09:22:20 PASS embers.vtpipes: a Request face asks a bore (Provide) for 4 shards
+09:22:20 PASS embers.vtpipes: a pipe pushes crystals from a chest into the Ember Activator
+09:22:20 PASS embers.vtpipes: a Valier fluid pipe joins the Melter (Pull) and a Stamp Base (Push)
+09:22:28 PASS embers.vtpipes: Pull: all 5 crystals went from the bore to the chest (5)
+09:22:28 PASS embers.vtpipes: Request: exactly 4 shards came from the bore (4)
+09:22:28 PASS embers.vtpipes: Push: the activator got the chest's crystals and burnt them (4800.0 ember)
+09:22:28 PASS embers.vtpipes: molten copper flowed through a Valier fluid pipe (432 mB)
+09:22:28 SUMMARY embers.vtpipes: 8 passed, 0 failed
+09:22:28 STEP embers.vtbarrels
+09:22:28 PASS embers.vtbarrels: the controller's barrel is seeded with one copper ingot
+09:22:28 PASS embers.vtbarrels: a pipe pulls from a Bin and pushes into a Barrel Controller
+09:22:28 PASS embers.vtbarrels: a pipe pulls from a Bin and pushes into a Valier Barrel
+09:22:36 PASS embers.vtbarrels: the pipe emptied the first Bin (null)
+09:22:36 PASS embers.vtbarrels: 32 copper ingots went through the Barrel Controller into its barrel (barrel 33, controller view 33)
+09:22:36 PASS embers.vtbarrels: 40 Ember Shards went from a Bin into a barrel (40)
+09:22:36 SUMMARY embers.vtbarrels: 6 passed, 0 failed
+09:22:36 STEP embers.vtgrid
+09:22:40 PASS embers.vtgrid: a Valier Grid Plug takes EU from the Ember Dynamo (5120 EU)
+09:22:40 PASS embers.vtgrid: a Valier Grid Point powers the Ember Kindler (5056 EU, 632.0 ember)
+09:22:40 PASS embers.vtgrid: the grid makes no energy (5120 out, 5056 in)
+09:22:40 SUMMARY embers.vtgrid: 3 passed, 0 failed
+09:22:40 STEP embers.perf
+09:22:55 idle: 160 machines, 3.20 machine calls a tick
+09:22:55 PASS embers.perf: idle machines cost next to nothing: 3.20 calls a tick for 160 machines (bins and melter tops look for dropped items once a second)
+09:23:08 64 links + 160 idle: 0.1943 ms a tick on average, 1.008 ms worst over 201 ticks; /vmagic cost says 0.1829 ms (10 s); 716 bursts caught
+09:23:08 PASS embers.perf: all 64 links fire (716 bursts caught)
+09:23:08 PASS embers.perf: the machine loop averages 0.1943 ms a tick (well under 1 ms)
+09:23:08 PASS embers.perf: worst tick 1.008 ms
+09:23:08 SUMMARY embers.perf: 4 passed, 0 failed
+09:23:08 STEP sorcery.sky
+09:23:08 PASS sorcery.sky: 16 constellations: 5 major, 7 weak, 4 minor (5/7/4)
+09:23:08 PASS sorcery.sky: the same sky seed and night always give the same constellations
+09:23:08 PASS sorcery.sky: major constellations show every night
+09:23:08 PASS sorcery.sky: at least two weak constellations every night (200 nights)
+09:23:08 PASS sorcery.sky: weak constellations change from night to night (95 different skies in 200 nights)
+09:23:08 PASS sorcery.sky: minor constellations show exactly on their moon phases
+09:23:08 PASS sorcery.sky: another world (sky seed) has other nights
+09:23:08 PASS sorcery.sky: no starlight at noon (celestial angle 0)
+09:23:08 PASS sorcery.sky: full starlight at midnight
+09:23:08 PASS sorcery.sky: half at sunset (0.500)
+09:23:08 PASS sorcery.sky: full moon 1.0, new moon 0.65, half moon between
+09:23:08 PASS sorcery.sky: rain takes 60% off, thunder another 20%
+09:23:08 PASS sorcery.sky: higher is better: 0.3 low down, 1.0 from y 168
+09:23:08 PASS sorcery.sky: sky spread covers 0..1 (0.000..1.000)
+09:23:08 PASS sorcery.sky: sky spread is smooth: neighbours differ by at most 0.051
+09:23:08 PASS sorcery.sky: the Overworld has starlight
+09:23:08 PASS sorcery.sky: the Nether has none
+09:23:08 PASS sorcery.sky: the End has none (not in the config)
+09:23:08 space dimensions found: 40, personal dimensions found: 15
+09:23:08 PASS sorcery.sky: Galacticraft/GalaxySpace dimensions have starlight, stronger than the Overworld's (40 found)
+09:23:08 PASS sorcery.sky: Personal Space dimensions have starlight (15 found)
+09:23:08 PASS sorcery.sky: a world's sky seed is fixed and isn't its seed
+09:23:08 PASS sorcery.sky: each dimension has its own sky seed
+09:23:08 PASS sorcery.sky: starlight at midnight under open sky (0.859)
+09:23:08 PASS sorcery.sky: no starlight at noon
+09:23:08 PASS sorcery.sky: no starlight under a roof
+09:23:08 SUMMARY sorcery.sky: 25 passed, 0 failed
+09:23:08 STEP sorcery.items
+09:23:08 PASS sorcery.items: Rock Crystal properties survive NBT
+09:23:08 PASS sorcery.items: properties are clamped to their ranges
+09:23:08 PASS sorcery.items: freshly mined crystals: size 120..320, purity 25..85, cut 0..15
+09:23:08 PASS sorcery.items: a crystal without properties gets them in an inventory
+09:23:08 PASS sorcery.items: Rock Crystal ore drops one crystal with properties, even with Fortune
+09:23:08 PASS sorcery.items: Aquamarine sand ore drops 1 to 3 Aquamarine (1..3)
+09:23:08 PASS sorcery.items: a held wand finds Rock Crystal ore 4 blocks away
+09:23:08 PASS sorcery.items: but not from 60 blocks away
+09:23:08 PASS sorcery.items: scanning where nothing is loaded loads no chunk
+09:23:08 SUMMARY sorcery.items: 9 passed, 0 failed
+09:23:08 STEP sorcery.ores
+09:23:08 PASS sorcery.ores: solid stone can hold Rock Crystal
+09:23:08 PASS sorcery.ores: stone next to air can't (no ore in cave walls)
+09:23:08 PASS sorcery.ores: stone next to cobblestone can't (builds)
+09:23:08 PASS sorcery.ores: air can't
+09:23:08 crystal runs placed 314 ores, 314 found in the chunk
+09:23:08 PASS sorcery.ores: 300 crystal runs placed Rock Crystal (314)
+09:23:08 PASS sorcery.ores: no placed crystal touches air
+09:23:08 PASS sorcery.ores: every crystal stayed in the chunk's middle (it reads no other chunk)
+09:23:08 PASS sorcery.ores: sand under water can hold Aquamarine
+09:23:08 PASS sorcery.ores: sand beside water can
+09:23:08 PASS sorcery.ores: dry sand can't
+09:23:08 PASS sorcery.ores: sand over air can't (it would fall)
+09:23:08 PASS sorcery.ores: surface ores may go in an old chunk nobody has spent time in
+09:23:08 PASS sorcery.ores: but not in one players have spent time in (feature says REJECTED)
+09:23:08 PASS sorcery.ores: an unvisited old chunk isn't rejected
+09:23:08 claim check: team vcown, claimed seen true, blocked true, released true
+09:23:08 PASS sorcery.ores: and not in a claimed chunk (claimed one, checked, released)
+09:23:08 PASS sorcery.ores: the Overworld gets ores
+09:23:08 PASS sorcery.ores: both ore features run in the Overworld
+09:23:08 PASS sorcery.ores: the Nether and the End are in the ore dimensions
+09:23:08 SUMMARY sorcery.ores: 18 passed, 0 failed
+09:23:08 STEP sorcery.retrogen
+09:23:08 PASS sorcery.retrogen: sorcery.rock_crystal is a core feature, version 1
+09:23:08 PASS sorcery.retrogen: sorcery.aquamarine is a core feature, version 1
+09:23:08 PASS sorcery.retrogen: an old chunk without the markers needs both ores
+09:23:08 PASS sorcery.retrogen: the core's retro-gen did the chunk within 40 ticks
+09:23:08 PASS sorcery.retrogen: the chunk is marked with both ore versions
+09:23:08 PASS sorcery.retrogen: and no chunk was loaded for it (416 before and after)
+09:23:08 PASS sorcery.retrogen: a marked chunk no longer needs Rock Crystal
+09:23:08 PASS sorcery.retrogen: a second pass over the marked chunk changes nothing
+09:23:08 SUMMARY sorcery.retrogen: 8 passed, 0 failed
+09:23:08 STEP sorcery.altar
+09:23:08 PASS sorcery.altar: placing the block makes its tile
+09:23:08 PASS sorcery.altar: at midnight it gathers starlight (1.996 in 4 ticks)
+09:23:08 PASS sorcery.altar: at noon it gathers none
+09:23:08 PASS sorcery.altar: under a roof it gathers none
+09:23:08 PASS sorcery.altar: it holds at most 1000
+09:23:08 PASS sorcery.altar: the parchment recipe exists
+09:23:08 PASS sorcery.altar: the grid matches the parchment recipe
+09:23:08 PASS sorcery.altar: nothing yet one tick before the end
+09:23:08 PASS sorcery.altar: after 100 ticks: 4 Starlit Parchment
+09:23:08 PASS sorcery.altar: one of each input was used
+09:23:08 PASS sorcery.altar: and 200 starlight (300.000 left)
+09:23:08 PASS sorcery.altar: the first craft opened Basic Craft for its crafter
+09:23:08 PASS sorcery.altar: with too little starlight nothing is made
+09:23:08 PASS sorcery.altar: with the output slot full of something else nothing is made or used
+09:23:08 PASS sorcery.altar: an extra item in a corner breaks the pattern
+09:23:08 PASS sorcery.altar: starlight and the grid survive saving
+09:23:08 PASS sorcery.altar: a comparator reads its starlight
+09:23:08 PASS sorcery.altar: pipes take the output from below
+09:23:08 PASS sorcery.altar: pipes from the top or sides may top up cells that hold the same item
+09:23:08 PASS sorcery.altar: but never fill an empty cell, put in another item, or insert from below or into the output
+09:23:08 SUMMARY sorcery.altar: 20 passed, 0 failed
+09:23:08 STEP sorcery.tome
+09:23:08 PASS sorcery.tome: a new player knows nothing
+09:23:09 PASS sorcery.tome: opening the Astral Tome starts Discovery, nothing more
+09:23:09 PASS sorcery.tome: Discovery opens only once
+09:23:09 PASS sorcery.tome: Basic Craft opens after it
+09:23:09 PASS sorcery.tome: an earlier chapter never lowers it
+09:23:09 PASS sorcery.tome: the knowledge is in the player's save
+09:23:09 SUMMARY sorcery.tome: 6 passed, 0 failed
+09:23:09 STEP sorcery.recipes
+09:23:09 PASS sorcery.recipes: Astral Tome recipe
+09:23:09 PASS sorcery.recipes: Resonating Wand recipe
+09:23:09 PASS sorcery.recipes: Luminous Crafting Table recipe
+09:23:09 PASS sorcery.recipes: every marble shape has a recipe (6)
+09:23:09 PASS sorcery.recipes: every sooty marble shape has a recipe (7)
+09:23:09 PASS sorcery.recipes: marble stairs and slabs
+09:23:09 PASS sorcery.recipes: the Luminous Crafting Table needs an LV circuit and steel plates (the LV gate)
+09:23:09 PASS sorcery.recipes: ore dictionary has circuitBasic (5)
+09:23:09 PASS sorcery.recipes: ore dictionary has plateSteel (1)
+09:23:09 PASS sorcery.recipes: ore dictionary has stickSteel (1)
+09:23:09 PASS sorcery.recipes: ore dictionary has paneGlassColorless (1)
+09:23:09 PASS sorcery.recipes: ore dictionary has enderpearl (1)
+09:23:09 PASS sorcery.recipes: ore dictionary has gemAquamarine (1)
+09:23:09 PASS sorcery.recipes: ore dictionary has crystalRock (1)
+09:23:09 PASS sorcery.recipes: ore dictionary has blockMarbleBricks (1)
+09:23:09 PASS sorcery.recipes: marble is cut from GregTech Marble (gregtech:gt.blockstones:0)
+09:23:09 PASS sorcery.recipes: the macerator takes Rock Crystal ore
+09:23:09 PASS sorcery.recipes: the macerator takes Aquamarine sand ore
+09:23:09 PASS sorcery.recipes: 3 Luminous Crafting Table recipes
+09:23:09 PASS sorcery.recipes: table recipe glass_lens can be laid out from real items
+09:23:09 PASS sorcery.recipes: table recipe parchment can be laid out from real items
+09:23:09 PASS sorcery.recipes: table recipe runed_marble can be laid out from real items
+09:23:09 60772 crafting recipes in the game
+09:23:09 SUMMARY sorcery.recipes: 22 passed, 0 failed
+09:23:09 STEP sorcery.perf
+09:23:09 PASS sorcery.perf: 1,024 tables placed (1024)
+09:23:09 1,024 tables: 0.0400 ms a tick
+09:23:09 PASS sorcery.perf: 1,024 tables at night cost 0.040 ms a tick (limit 0.5)
+09:23:09 PASS sorcery.perf: and every one of them gathered starlight
+09:23:09 wand scan: 0.2820 ms
+09:23:09 PASS sorcery.perf: one Resonating Wand scan costs 0.282 ms (limit 1; once a second per holding player)
+09:23:09 SUMMARY sorcery.perf: 4 passed, 0 failed
+09:23:09 RUN DONE: 30 steps, 281 checks, 0 failed steps []
