@@ -1,0 +1,215 @@
+package com.valier.magic.sorcery.recipe;
+
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
+
+import com.valier.magic.sorcery.SorceryBlocks;
+import com.valier.magic.sorcery.SorceryItems;
+import com.valier.magic.sorcery.ValierSorcery;
+import com.valier.magic.sorcery.altar.AltarRecipe;
+import com.valier.magic.sorcery.altar.AltarRecipes;
+import com.valier.magic.sorcery.block.BlockMarble;
+import com.valier.magic.sorcery.item.ItemComponent;
+
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.registry.GameRegistry;
+
+/**
+ * Valier Sorcery's recipes, tuned for GTNH: Sorcery opens at LV, so the Luminous Crafting Table needs steel plates and
+ * an LV circuit. Marble is cut from GregTech's Marble. Ore processing is in GregTech's macerator.
+ */
+public final class SorceryRecipes {
+
+    private SorceryRecipes() {}
+
+    /** GregTech's Marble stone (gt.blockstones meta 0), or vanilla stone without GregTech (dev only). */
+    public static ItemStack gtMarble() {
+        Block b = Block.getBlockFromName("gregtech:gt.blockstones");
+        return b != null && b != Blocks.air ? new ItemStack(b, 1, 0) : new ItemStack(Blocks.stone);
+    }
+
+    static ItemStack marble(String variant, int n) {
+        return new ItemStack(SorceryBlocks.marble, n, SorceryBlocks.marble.meta(variant));
+    }
+
+    static ItemStack sooty(String variant, int n) {
+        return new ItemStack(SorceryBlocks.sootyMarble, n, SorceryBlocks.sootyMarble.meta(variant));
+    }
+
+    public static void registerCrafting() {
+        ItemStack gt = gtMarble();
+        Object aqua = "gemAquamarine",
+            crystal = new ItemStack(SorceryItems.rockCrystal, 1, OreDictionary.WILDCARD_VALUE);
+
+        // Tools of the Discovery chapter.
+        GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(SorceryItems.tome), Items.book, aqua));
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                new ItemStack(SorceryItems.wand),
+                " AE",
+                " RA",
+                "R  ",
+                'A',
+                aqua,
+                'E',
+                "enderpearl",
+                'R',
+                "stickSteel"));
+        // The Luminous Crafting Table: the LV gate.
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                new ItemStack(SorceryBlocks.luminousTable),
+                "ACA",
+                "PTP",
+                "MLM",
+                'A',
+                aqua,
+                'C',
+                crystal,
+                'P',
+                "plateSteel",
+                'T',
+                Blocks.crafting_table,
+                'M',
+                "blockMarbleBricks",
+                'L',
+                "circuitBasic"));
+
+        // Marble shapes from GregTech Marble.
+        GameRegistry.addRecipe(new ShapedOreRecipe(marble("bricks", 4), "MM", "MM", 'M', gt));
+        GameRegistry.addRecipe(new ShapedOreRecipe(marble("pillar", 2), "M", "M", 'M', gt));
+        GameRegistry.addRecipe(new ShapedOreRecipe(marble("arch", 3), "MMM", 'M', gt));
+        GameRegistry.addRecipe(new ShapedOreRecipe(marble("chiseled", 4), "BB", "BB", 'B', marble("bricks", 1)));
+        GameRegistry.addRecipe(new ShapedOreRecipe(marble("engraved", 5), " M ", "MMM", " M ", 'M', gt));
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(marble("runed", 3), "BCB", 'B', marble("bricks", 1), 'C', marble("chiseled", 1)));
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                new ItemStack(SorceryBlocks.marbleStairs, 4),
+                "B  ",
+                "BB ",
+                "BBB",
+                'B',
+                marble("bricks", 1)));
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(new ItemStack(SorceryBlocks.marbleSlab, 6), "BBB", 'B', marble("bricks", 1)));
+        // Sooty marble: marble with coal worked in, then the same shapes.
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                sooty("raw", 8),
+                "MMM",
+                "MCM",
+                "MMM",
+                'M',
+                gt,
+                'C',
+                new ItemStack(Items.coal, 1, OreDictionary.WILDCARD_VALUE)));
+        String[][] shapes = { { "bricks", "4" }, { "pillar", "2" }, { "arch", "3" }, { "engraved", "5" } };
+        ItemStack raw = sooty("raw", 1);
+        for (String[] s : shapes) {
+            int n = Integer.parseInt(s[1]);
+            if ("bricks".equals(s[0]))
+                GameRegistry.addRecipe(new ShapedOreRecipe(sooty("bricks", n), "MM", "MM", 'M', raw));
+            else if ("pillar".equals(s[0]))
+                GameRegistry.addRecipe(new ShapedOreRecipe(sooty("pillar", n), "M", "M", 'M', raw));
+            else if ("arch".equals(s[0]))
+                GameRegistry.addRecipe(new ShapedOreRecipe(sooty("arch", n), "MMM", 'M', raw));
+            else GameRegistry.addRecipe(new ShapedOreRecipe(sooty("engraved", n), " M ", "MMM", " M ", 'M', raw));
+        }
+        GameRegistry.addRecipe(new ShapedOreRecipe(sooty("chiseled", 4), "BB", "BB", 'B', sooty("bricks", 1)));
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(sooty("runed", 3), "BCB", 'B', sooty("bricks", 1), 'C', sooty("chiseled", 1)));
+
+        // The Luminous Crafting Table's own recipes (exact grids; cells left to right, top to bottom).
+        AltarRecipes.add(
+            new AltarRecipe(
+                "glass_lens",
+                ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                400,
+                200,
+                null,
+                "paneGlassColorless",
+                null,
+                "paneGlassColorless",
+                aqua,
+                "paneGlassColorless",
+                null,
+                "paneGlassColorless",
+                null));
+        AltarRecipes.add(
+            new AltarRecipe(
+                "parchment",
+                ItemComponent.make(ItemComponent.PARCHMENT, 4),
+                200,
+                100,
+                null,
+                new ItemStack(Items.paper),
+                null,
+                new ItemStack(Items.paper),
+                aqua,
+                new ItemStack(Items.paper),
+                null,
+                new ItemStack(Items.paper),
+                null));
+        AltarRecipes.add(
+            new AltarRecipe(
+                "runed_marble",
+                marble("runed", 4),
+                150,
+                80,
+                null,
+                marble("bricks", 1),
+                null,
+                marble("bricks", 1),
+                aqua,
+                marble("bricks", 1),
+                null,
+                marble("bricks", 1),
+                null));
+        ValierSorcery.LOG.info(
+            "Valier Sorcery: {} Luminous Crafting Table recipes",
+            AltarRecipes.all()
+                .size());
+    }
+
+    /** GregTech machine recipes: ores in the macerator. */
+    public static void registerMachines() {
+        if (!Loader.isModLoaded("gregtech")) return;
+        try {
+            Gt.register();
+        } catch (Throwable t) {
+            ValierSorcery.LOG.error("Valier Sorcery: couldn't add GregTech recipes", t);
+        }
+    }
+
+    /** Only touched with GregTech loaded. */
+    private static final class Gt {
+
+        static void register() {
+            gregtech.api.enums.GTValues.RA.stdBuilder()
+                .itemInputs(new ItemStack(SorceryBlocks.rockCrystalOre))
+                .itemOutputs(new ItemStack(SorceryItems.rockCrystal), new ItemStack(SorceryItems.rockCrystal))
+                .outputChances(10000, 2500)
+                .duration(400)
+                .eut(2)
+                .addTo(gregtech.api.recipe.RecipeMaps.maceratorRecipes);
+            gregtech.api.enums.GTValues.RA.stdBuilder()
+                .itemInputs(new ItemStack(SorceryBlocks.aquamarineOre))
+                .itemOutputs(ItemComponent.make(ItemComponent.AQUAMARINE, 2), new ItemStack(Blocks.sand))
+                .outputChances(10000, 5000)
+                .duration(200)
+                .eut(2)
+                .addTo(gregtech.api.recipe.RecipeMaps.maceratorRecipes);
+        }
+    }
+
+    /** The marble block's variant names, for the self-test. */
+    public static String[] marbleShapes() {
+        return BlockMarble.MARBLE.clone();
+    }
+}
