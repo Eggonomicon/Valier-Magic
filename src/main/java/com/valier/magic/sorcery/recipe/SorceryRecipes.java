@@ -171,6 +171,22 @@ public final class SorceryRecipes {
                 null,
                 marble("bricks", 1),
                 null));
+        // The Starlit Crystal (LV socket gem): a rock crystal set in Dawnstone, Valier Embers' metal.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "starlit_crystal",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(1),
+                500,
+                240,
+                null,
+                "circuitBasic",
+                null,
+                "plateDawnstone",
+                crystal,
+                "plateDawnstone",
+                null,
+                ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                null));
         ValierSorcery.LOG.info(
             "Valier Sorcery: {} Luminous Crafting Table recipes",
             AltarRecipes.all()

@@ -284,6 +284,16 @@ def resonating_wand(img, d):
     img.load()[11, 4] = (190, 250, 250, 255)
 
 
+def starlit_crystal(img, d):
+    d.ellipse([3, 3, 12, 12], outline=(166, 120, 60, 255))
+    d.ellipse([2, 2, 13, 13], outline=(120, 86, 40, 255))
+    d.polygon([(7, 3), (10, 7), (8, 12), (5, 8)], fill=(200, 222, 255, 255), outline=(110, 140, 220, 255))
+    px = img.load()
+    px[7, 5] = (255, 255, 255, 255)
+    for (x, y) in ((3, 4), (12, 11), (12, 4)):
+        px[x, y] = (240, 220, 140, 255)
+
+
 def astral_tome(img, d):
     d.rectangle([3, 2, 13, 14], fill=(36, 44, 112, 255), outline=(16, 18, 52, 255))
     d.rectangle([3, 2, 4, 14], fill=(24, 28, 80, 255))
@@ -412,7 +422,7 @@ def main():
     luminous_table()
     starlight_generator()
     for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'),
-                     (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome')):
+                     (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome'), (starlit_crystal, 'starlit_crystal')):
         item(fn, name)
     star()
     line()

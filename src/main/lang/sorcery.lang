@@ -78,3 +78,6 @@ valiersorcery.generator.status=Starlight %d / %d, the sky gives about %d EU/t no
 valiersorcery.tome.basic_craft.5=Further chapters are still being written: wells of liquid starlight, starmetal, crystals that carry light and altars that understand the constellations.
 valiersorcery.nei.starlight=Starlight: %d
 valiersorcery.nei.time=Time: %.1f s
+item.valiersorcery.starlit_crystal.name=Starlit Crystal
+valiersorcery.socket.starlit=Under the night sky: +%d%% mining speed, +%d%% damage
+valiersorcery.tome.basic_craft.6=A Starlit Crystal is a rock crystal set in Dawnstone. Socketed into a tool, weapon or armour piece, it quickens mining and strengthens blows while the night sky is open above you. A GregTech assembler raises it a tier: Starmetal plates at MV, stainless steel at HV.
