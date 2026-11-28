@@ -33,7 +33,7 @@ public class BlockLuminousTable extends BlockContainer {
         setStepSound(soundTypeStone);
         setHarvestLevel("pickaxe", 1);
         setLightLevel(0.3F);
-        setBlockName("valiermagic.luminous_table");
+        setBlockName("valiersorcery.luminous_table");
         setCreativeTab(SorceryItems.TAB);
     }
 

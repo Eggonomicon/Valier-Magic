@@ -75,6 +75,14 @@ final class CodexSelfTest extends SelfTestStep {
             Codex.research("t.g", "t.two", 4, 0, new ItemStack(Items.redstone), "t.g")
                 .requires("t.e")
                 .unlock(Unlock.gtTier(2)));
+        add(
+            Codex.research("t.h", "t.two", 6, 0, new ItemStack(Items.map), "t.h")
+                .requires("t.a")
+                .unlock(Unlock.quest("test.codex.quest")));
+        add(
+            Codex.research("t.i", "t.two", 8, 0, new ItemStack(Items.compass), "t.i")
+                .requires("t.a")
+                .unlock(Unlock.gtnhQuest(160)));
         Codex.index();
 
         Codex.login(p);
@@ -158,6 +166,23 @@ final class CodexSelfTest extends SelfTestStep {
         check(
             back.full && !ids.isEmpty() && back.ids.equals(ids),
             "the sync message round-trips (" + ids.size() + " ids)");
+
+        // BetterQuesting: our quests by key (UUIDv5, as the quest generator makes them), GTNH's by number.
+        check(
+            QuestBridge.questId("test.codex.quest")
+                .toString()
+                .equals("7dc9ae2c-d835-586d-a5e8-c4abc1bfe4c4"),
+            "a quest key's id is UUIDv5(URL namespace, valiermagic:quest:<key>), as Python's uuid5 makes it");
+        if (QuestBridge.registered) {
+            List<UUID> quests = new ArrayList<>();
+            quests.add(QuestBridge.questId("test.codex.quest"));
+            quests.add(new UUID(0L, 160L));
+            QuestBridge.completed(p, quests);
+            d = ResearchData.of(p).done;
+            check(
+                d.contains("t.h") && d.contains("t.i"),
+                "completing our quest test.codex.quest and GTNH's quest 160 (Tier 3) unlocked their research");
+        } else log("BetterQuesting isn't loaded: the quest bridge isn't checked");
 
         Codex.reset(p);
         d = ResearchData.of(p).done;

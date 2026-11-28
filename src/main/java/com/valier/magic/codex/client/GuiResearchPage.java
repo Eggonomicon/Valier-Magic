@@ -47,6 +47,7 @@ public class GuiResearchPage extends GuiScreen {
     final List<Leaf> leaves = new ArrayList<>();
     int spread, wantSpread, bx, by;
     NeiRecipeView recipe;
+    boolean recipeLooked;
     ItemStack hoveredStack;
 
     public GuiResearchPage(Research research, GuiScreen parent) {
@@ -300,7 +301,10 @@ public class GuiResearchPage extends GuiScreen {
         String name = out == null ? "?" : out.getDisplayName();
         fontRendererObj.drawString(name, bx + W / 2 - fontRendererObj.getStringWidth(name) / 2, y, TITLE);
         if (out == null) return;
-        if (recipe == null && Loader.isModLoaded("NotEnoughItems")) recipe = NeiRecipeView.of(out);
+        if (recipe == null && !recipeLooked && Loader.isModLoaded("NotEnoughItems")) {
+            recipeLooked = true; // asked once per spread
+            recipe = NeiRecipeView.of(out);
+        }
         boolean drawn = recipe != null && recipe.draw(this, bx + (W - 166) / 2, y + 18, mouseX, mouseY);
         if (!drawn) {
             GL11.glPushMatrix();
@@ -349,6 +353,7 @@ public class GuiResearchPage extends GuiScreen {
     void turn(int d) {
         spread = Math.max(0, Math.min(spreads() - 1, spread + d));
         recipe = null;
+        recipeLooked = false;
         mc.getSoundHandler()
             .playSound(
                 net.minecraft.client.audio.PositionedSoundRecord

@@ -136,6 +136,88 @@ public final class SorceryResearch {
                 Page.note(t("sorcery.ember_lens.note")),
                 Page.recipe(new ItemStack(SorceryBlocks.lens, 1, 1)));
 
+        // ---- Sorcery: the constellations, a wheel around the Looking Glass (MV)
+        r("sorcery.looking_glass", SORCERY, WHEEL_COL, WHEEL_ROW, new ItemStack(SorceryItems.lookingGlass)).round()
+            .requires("sorcery.observation", "basics.mv")
+            .unlock(Unlock.seen(new ItemStack(SorceryItems.lookingGlass)))
+            .pages(
+                Page.text(t("sorcery.looking_glass.1")),
+                Page.text("valiersorcery.tome.discovery.2"),
+                Page.recipe(new ItemStack(SorceryItems.lookingGlass)));
+        int n = com.valier.magic.sorcery.sky.Constellations.ALL.size();
+        for (com.valier.magic.sorcery.sky.Constellation c : com.valier.magic.sorcery.sky.Constellations.ALL) {
+            int[] cell = wheel(c.index, n);
+            String id = com.valier.magic.sorcery.sky.Discovery.id(c);
+            Research rc = Codex
+                .research(
+                    id,
+                    SORCERY,
+                    cell[0],
+                    cell[1],
+                    com.valier.magic.sorcery.item.ItemConstellationPaper.of(c),
+                    "valiersorcery.constellation." + c.name)
+                .requires("sorcery.looking_glass")
+                .unlock(
+                    Unlock.event(id)
+                        .hint(
+                            "valiermagic.codex.hint.constellation." + c.kind.name()
+                                .toLowerCase()))
+                .pages(
+                    Page.text("valiermagic.research." + id + ".1"),
+                    Page.note(
+                        "valiermagic.codex.constellation." + c.kind.name()
+                            .toLowerCase()))
+                .hidden();
+            if (c.kind == com.valier.magic.sorcery.sky.Constellation.Kind.MAJOR) rc.round();
+        }
+
+        // ---- Sorcery: HV
+        r("sorcery.starmetal_lens", SORCERY, 14, -2, ItemComponent.make(ItemComponent.STARMETAL_LENS, 1))
+            .requires("sorcery.starmetal", "basics.hv")
+            .unlock(Unlock.seen(ItemComponent.make(ItemComponent.STARMETAL_LENS, 1)))
+            .pages(
+                Page.text(t("sorcery.starmetal_lens.1")),
+                Page.recipe(ItemComponent.make(ItemComponent.STARMETAL_LENS, 1)));
+        r("sorcery.resonant_crystal", SORCERY, 16, 0, new ItemStack(SorceryItems.starlitCrystal, 1, 3))
+            .requires("sorcery.altar", "sorcery.starmetal_lens", "sorcery.starlit_crystal")
+            .unlock(Unlock.seen(new ItemStack(SorceryItems.starlitCrystal, 1, 3)))
+            .pages(
+                Page.text(t("sorcery.resonant_crystal.1")),
+                Page.recipe(new ItemStack(SorceryItems.starlitCrystal, 1, 3)));
+        r("sorcery.generator3", SORCERY, 14, 2, new ItemStack(SorceryBlocks.starlightGenerator, 1, 2))
+            .requires("sorcery.generator2", "sorcery.starmetal_lens")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.starlightGenerator, 1, 2)))
+            .pages(
+                Page.text(t("sorcery.generator3.1")),
+                Page.recipe(new ItemStack(SorceryBlocks.starlightGenerator, 1, 2)));
+
+        r("sorcery.attunement", SORCERY, 18, 0, new ItemStack(SorceryBlocks.attunementAltar)).round()
+            .requires("sorcery.resonant_crystal", "sorcery.looking_glass")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.attunementAltar)))
+            .pages(
+                Page.text(t("sorcery.attunement.1")),
+                Page.text(t("sorcery.attunement.2")),
+                Page.note(t("sorcery.attunement.note")),
+                Page.recipe(new ItemStack(SorceryBlocks.attunementAltar)));
+        r("sorcery.constellation_gems", SORCERY, 20, 0, new ItemStack(SorceryItems.gems[0], 1, 3))
+            .requires("sorcery.attunement")
+            .unlock(
+                Unlock.event("sorcery.attuned")
+                    .hint("valiermagic.codex.hint.sorcery.attuned"))
+            .pages(
+                Page.text(t("sorcery.constellation_gems.1")),
+                Page.text(t("sorcery.constellation_gems.2")),
+                Page.recipe(new ItemStack(SorceryItems.gems[10], 1, 3)));
+
+        r("sorcery.rituals", SORCERY, 20, 2, new ItemStack(SorceryBlocks.ritualPedestal)).round()
+            .requires("sorcery.constellation_gems")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.ritualPedestal)))
+            .pages(
+                Page.text(t("sorcery.rituals.1")),
+                Page.text(t("sorcery.rituals.2")),
+                Page.note(t("sorcery.rituals.note")),
+                Page.recipe(new ItemStack(SorceryBlocks.ritualPedestal)));
+
         // The old Astral Tome chapters.
         Codex.migration("sorcery.knowledge", (player, data) -> {
             int tier = Knowledge.tier(player);
@@ -149,6 +231,16 @@ public final class SorceryResearch {
                 data.done.add("sorcery.basic_craft");
             }
         });
+    }
+
+    /** The Looking Glass in the middle of the constellation wheel, above the rest of the Sorcery tab. */
+    static final int WHEEL_COL = 6, WHEEL_ROW = -10;
+
+    /** Constellation {@code i} of {@code n} on a circle of radius 4.5 cells around the Looking Glass. */
+    static int[] wheel(int i, int n) {
+        double a = 2 * Math.PI * i / n - Math.PI / 2;
+        return new int[] { WHEEL_COL + (int) Math.round(4.5 * Math.cos(a)),
+            WHEEL_ROW + (int) Math.round(4.5 * Math.sin(a)) };
     }
 
     static Research r(String id, String tab, int col, int row, ItemStack icon) {

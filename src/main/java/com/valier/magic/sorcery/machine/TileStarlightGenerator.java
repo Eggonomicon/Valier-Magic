@@ -61,6 +61,11 @@ public class TileStarlightGenerator extends TileEntity
         return VOLTS[tier()];
     }
 
+    /** Starlight its bank holds at its tier. */
+    public double capacity() {
+        return BANKS[tier()] * SorceryConfig.generatorBuffer / BANKS[0];
+    }
+
     @Override
     public boolean canUpdate() {
         return false; // the scheduler drives it
@@ -116,7 +121,7 @@ public class TileStarlightGenerator extends TileEntity
 
     @Override
     public int work(long now) {
-        double cap = BANKS[tier()] * SorceryConfig.generatorBuffer / BANKS[0];
+        double cap = capacity();
         if (bank.getMaxStarlight() != cap) bank.setMaxStarlight(cap);
         if (lastGatherAt < 0 || now - lastGatherAt >= 4) {
             gather(lastGatherAt < 0 ? 4 : (int) Math.min(40, now - lastGatherAt));

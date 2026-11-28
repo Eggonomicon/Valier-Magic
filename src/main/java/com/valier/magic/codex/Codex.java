@@ -62,6 +62,7 @@ public final class Codex {
             .getSide()
             .isClient()) com.valier.magic.codex.client.CodexClient.register();
         CodexSelfTest.register();
+        if (cpw.mods.fml.common.Loader.isModLoaded("betterquesting")) QuestBridge.register(); // quests unlock research
     }
 
     // ---- registering
@@ -104,6 +105,7 @@ public final class Codex {
             for (String need : r.requires) if (!RESEARCH.containsKey(need))
                 ValierMagic.LOG.warn("[Codex] {} needs unknown research {}", r.id, need);
         }
+        if (QuestBridge.registered) QuestBridge.index();
     }
 
     public static Research get(String id) {
@@ -137,6 +139,16 @@ public final class Codex {
     public static boolean knows(EntityPlayer player, String id) {
         if (player.worldObj != null && player.worldObj.isRemote) return knowsClient(id);
         return ResearchData.of(player).done.contains(id);
+    }
+
+    /**
+     * Server: whether research {@code id} is done or already unlocked and waiting on its requirements (so the thing
+     * that
+     * unlocks it, a discovery say, has happened for this player).
+     */
+    public static boolean unlocked(EntityPlayer player, String id) {
+        ResearchData d = ResearchData.of(player);
+        return d.done.contains(id) || d.pending.contains(id);
     }
 
     private static boolean knowsClient(String id) {

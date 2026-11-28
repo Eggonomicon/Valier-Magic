@@ -50,7 +50,7 @@ public final class GuiLuminousTable extends GuiContainer {
             net.minecraft.client.renderer.RenderHelper.disableStandardItemLighting();
             GL11.glDisable(GL11.GL_LIGHTING);
             GL11.glDisable(GL11.GL_DEPTH_TEST);
-            drawRect(sx, sy, sx + 16, sy + 16, 0x99C6C6C6);
+            drawRect(sx, sy, sx + 16, sy + 16, 0xB0C6C6C6);
             GL11.glEnable(GL11.GL_DEPTH_TEST);
             GL11.glColor4f(1F, 1F, 1F, 1F);
         }

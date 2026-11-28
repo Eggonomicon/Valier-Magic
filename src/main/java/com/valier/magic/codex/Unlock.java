@@ -82,6 +82,19 @@ public final class Unlock {
         return new Unlock(Kind.EVENT, null, null, key, 0);
     }
 
+    /**
+     * Completing Valier Magic's BetterQuesting quest {@code key} (the codex event {@code quest.<key>}, from
+     * {@link QuestBridge}).
+     */
+    public static Unlock quest(String key) {
+        return event("quest." + key);
+    }
+
+    /** Completing GTNH's own numbered quest {@code id} (e.g. 160, "Tier 3 (HV)"). */
+    public static Unlock gtnhQuest(int id) {
+        return event("quest.gtnh." + id);
+    }
+
     /** Done the moment its requirements are. */
     public static Unlock auto() {
         return new Unlock(Kind.AUTO, null, null, null, 0);

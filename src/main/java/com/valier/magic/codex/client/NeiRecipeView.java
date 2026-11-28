@@ -29,9 +29,14 @@ final class NeiRecipeView {
     }
 
     static NeiRecipeView of(ItemStack stack) {
-        try {
-            for (ICraftingHandler h : GuiCraftingRecipe.getCraftingHandlers("item", stack))
+        try { // each registered handler asked directly (NEI's classic way), the serial ones too
+            List<ICraftingHandler> all = new ArrayList<>(GuiCraftingRecipe.craftinghandlers);
+            all.addAll(GuiCraftingRecipe.serialCraftingHandlers);
+            for (ICraftingHandler base : all) {
+                ICraftingHandler h = base.getRecipeHandler("item", stack);
                 if (h != null && h.numRecipes() > 0) return new NeiRecipeView(h);
+            }
+            ValierMagic.LOG.info("[Codex] NEI knows no recipe for {}", stack);
         } catch (Throwable t) {
             ValierMagic.LOG.warn("[Codex] NEI has no recipe view for {}: {}", stack, t.toString());
         }
@@ -63,9 +68,8 @@ final class NeiRecipeView {
             List<PositionedStack> stacks = new ArrayList<>(handler.getIngredientStacks(0));
             List<PositionedStack> other = handler.getOtherStacks(0);
             if (other != null) stacks.addAll(other);
-            List<PositionedStack> results = handler.getResultStacks(0);
-            if (results != null) stacks.addAll(results);
-            else if (handler.getResultStack(0) != null) stacks.add(handler.getResultStack(0));
+            PositionedStack result = handler.getResultStack(0); // (getResultStacks is newer than some NEI builds)
+            if (result != null) stacks.add(result);
             for (PositionedStack ps : stacks) {
                 if (ps == null || ps.item == null) continue;
                 page.item(ps.item, ps.relx, ps.rely);

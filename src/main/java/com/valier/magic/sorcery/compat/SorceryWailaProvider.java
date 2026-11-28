@@ -37,10 +37,12 @@ public final class SorceryWailaProvider implements IWailaDataProvider {
         SorceryWailaProvider p = new SorceryWailaProvider();
         registrar.addConfig("Valier", OPTION, "option.valiermagic.sorcery", true);
         for (Class<?> c : new Class<?>[] { TileLuminousTable.class, TileStarlightGenerator.class, TileLightwell.class,
-            TileEmberLens.class }) registrar.registerNBTProvider(p, c);
+            TileEmberLens.class, com.valier.magic.sorcery.machine.TileAttunementAltar.class,
+            com.valier.magic.sorcery.machine.TileRitualPedestal.class }) registrar.registerNBTProvider(p, c);
         for (Class<?> c : new Class<?>[] { BlockLuminousTable.class, BlockStarlightGenerator.class,
-            BlockLightwell.class, BlockStarlightLens.class, BlockRockCrystalOre.class, BlockAquamarineOre.class })
-            registrar.registerBodyProvider(p, c);
+            BlockLightwell.class, BlockStarlightLens.class, BlockRockCrystalOre.class, BlockAquamarineOre.class,
+            com.valier.magic.sorcery.machine.BlockAttunementAltar.class,
+            com.valier.magic.sorcery.machine.BlockRitualPedestal.class }) registrar.registerBodyProvider(p, c);
     }
 
     @Override

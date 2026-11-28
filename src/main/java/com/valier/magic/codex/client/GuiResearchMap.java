@@ -48,9 +48,15 @@ public class GuiResearchMap extends GuiScreen {
     public GuiResearchMap(String tabId) {
         List<ResearchTab> tabs = Codex.tabs();
         String want = tabId != null ? tabId : ClientResearch.lastTab;
-        for (ResearchTab t : tabs) if (t.id.equals(want)) tab = t;
-        if (tab == null && !tabs.isEmpty()) tab = tabs.get(0);
-        if (tab != null) select(tab);
+        ResearchTab first = null;
+        for (ResearchTab t : tabs) if (t.id.equals(want)) first = t;
+        if (first == null && !tabs.isEmpty()) first = tabs.get(0);
+        if (first != null) select(first); // (tab is still null here, so no view is saved over the stored one)
+    }
+
+    /** Opens tab {@code tabId} centred on grid cell (col, row) at {@code zoom} next time (dev shots, links). */
+    public static void centerOn(String tabId, int col, int row, float zoom) {
+        VIEW.put(tabId, new float[] { col * CELL, row * CELL, zoom });
     }
 
     void select(ResearchTab t) {

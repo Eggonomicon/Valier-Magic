@@ -82,6 +82,21 @@ public final class SorceryRecipes {
 
         // Marble shapes from GregTech Marble.
         GameRegistry.addRecipe(new ShapedOreRecipe(marble("bricks", 4), "MM", "MM", 'M', gt));
+        // The Looking Glass (MV): Starmetal rods and plates holding a glass lens and an aquamarine eyepiece.
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                new ItemStack(SorceryItems.lookingGlass),
+                " PG",
+                " RP",
+                "A  ",
+                'G',
+                ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                'P',
+                "plateStarmetal",
+                'R',
+                "stickStarmetal",
+                'A',
+                aqua));
         GameRegistry.addRecipe(new ShapedOreRecipe(marble("pillar", 2), "M", "M", 'M', gt));
         GameRegistry.addRecipe(new ShapedOreRecipe(marble("arch", 3), "MMM", 'M', gt));
         GameRegistry.addRecipe(new ShapedOreRecipe(marble("chiseled", 4), "BB", "BB", 'B', marble("bricks", 1)));
@@ -242,6 +257,40 @@ public final class SorceryRecipes {
             ValierSorcery.LOG
                 .warn("No Ember Crystal (valiermagic:crystal_ember): the Ember-charged lens has no recipe");
         }
+        // The Resonant crystal step (HV, altar only): a tier-2 Starlit Crystal raised to tier 3 under a Starmetal lens,
+        // keeping its size, purity and cut (GregTech machines would lose them).
+        AltarRecipes.add(
+            new AltarRecipe(
+                "resonant_crystal",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(3),
+                2000,
+                600,
+                "plateStainlessSteel",
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                "plateStainlessSteel",
+                "circuitAdvanced",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(2),
+                "circuitAdvanced",
+                "plateStainlessSteel",
+                "plateDuskmetal",
+                "plateStainlessSteel").tier(2)
+                    .keepCrystal());
+        // The Ritual Pedestal (HV, altar only): marble pillars round a Starmetal lens, Duskmetal and advanced circuits.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "ritual_pedestal",
+                new ItemStack(SorceryBlocks.ritualPedestal),
+                3000,
+                600,
+                marble("pillar", 1),
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                marble("pillar", 1),
+                "plateDuskmetal",
+                "circuitAdvanced",
+                "plateDuskmetal",
+                marble("runed", 1),
+                "plateStainlessSteel",
+                marble("runed", 1)).tier(2));
         // The Starlit Crystal (LV socket gem): a rock crystal set in Dawnstone, Valier Embers' metal.
         AltarRecipes.add(
             new AltarRecipe(
@@ -276,6 +325,17 @@ public final class SorceryRecipes {
 
     /** Only touched with GregTech loaded. */
     private static final class Gt {
+
+        /** The first ore dictionary item for {@code name}, {@code n} of it; null if there is none. */
+        static ItemStack first(String name, int n) {
+            java.util.List<ItemStack> l = net.minecraftforge.oredict.OreDictionary.getOres(name);
+            if (l.isEmpty()) return null;
+            ItemStack s = l.get(0)
+                .copy();
+            if (s.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE) s.setItemDamage(0);
+            s.stackSize = n;
+            return s;
+        }
 
         static void register() {
             // Starmetal: iron dust bathed in liquid starlight (MV chemical bath); the EBF makes the ingots.
@@ -313,6 +373,60 @@ public final class SorceryRecipes {
                     .eut(120)
                     .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
             }
+            // Starlight Generator Mk III (HV): Mk II with an HV hull, advanced circuits, Duskmetal plates and a
+            // Starmetal
+            // lens.
+            ItemStack plateDusk = com.valier.magic.material.MagicMaterials
+                .get(com.valier.magic.material.MagicMaterial.DUSKMETAL, gregtech.api.enums.OrePrefixes.plate, 4);
+            ItemStack advanced = first("circuitAdvanced", 2);
+            if (plateDusk != null && advanced != null) gregtech.api.enums.GTValues.RA.stdBuilder()
+                .itemInputs(
+                    new ItemStack(SorceryBlocks.starlightGenerator, 1, 1),
+                    gregtech.api.enums.ItemList.Hull_HV.get(1),
+                    advanced,
+                    plateDusk,
+                    ItemComponent.make(ItemComponent.STARMETAL_LENS, 1))
+                .itemOutputs(new ItemStack(SorceryBlocks.starlightGenerator, 1, 2))
+                .duration(30 * 20)
+                .eut(480)
+                .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
+            // The Attunement Altar (HV): a Starlight Crafting Altar with an HV hull, advanced circuits, Duskmetal
+            // plates
+            // and Valier Embers' Ember Receptor (ember heats the altar so an attunement holds).
+            net.minecraft.item.Item receptor = cpw.mods.fml.common.registry.GameRegistry
+                .findItem("valiermagic", "ember_receiver");
+            ItemStack dusk8 = com.valier.magic.material.MagicMaterials
+                .get(com.valier.magic.material.MagicMaterial.DUSKMETAL, gregtech.api.enums.OrePrefixes.plate, 8);
+            ItemStack advanced4 = first("circuitAdvanced", 4);
+            if (receptor != null && dusk8 != null && advanced4 != null) gregtech.api.enums.GTValues.RA.stdBuilder()
+                .itemInputs(
+                    new ItemStack(SorceryBlocks.starlightAltar),
+                    gregtech.api.enums.ItemList.Hull_HV.get(1),
+                    advanced4,
+                    dusk8,
+                    new ItemStack(receptor),
+                    ItemComponent.make(ItemComponent.STARMETAL_LENS, 1))
+                .itemOutputs(new ItemStack(SorceryBlocks.attunementAltar))
+                .duration(40 * 20)
+                .eut(480)
+                .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
+            else ValierSorcery.LOG
+                .warn("No Ember Receptor, Duskmetal plate or advanced circuit: the Attunement Altar has no recipe");
+            // The Starmetal Lens (HV): a glass lens and Starmetal plates in the laser engraver, under a diamond lens
+            // (not used up).
+            ItemStack plateStar2 = com.valier.magic.material.MagicMaterials
+                .get(com.valier.magic.material.MagicMaterial.STARMETAL, gregtech.api.enums.OrePrefixes.plate, 2);
+            ItemStack diamondLens = gregtech.api.util.GTOreDictUnificator
+                .get(gregtech.api.enums.OrePrefixes.lens, gregtech.api.enums.Materials.Diamond, 1);
+            if (plateStar2 != null && diamondLens != null) gregtech.api.enums.GTValues.RA.stdBuilder()
+                .itemInputs(
+                    ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                    plateStar2,
+                    gregtech.api.util.GTUtility.copyAmount(0, diamondLens))
+                .itemOutputs(ItemComponent.make(ItemComponent.STARMETAL_LENS, 1))
+                .duration(20 * 20)
+                .eut(480)
+                .addTo(gregtech.api.recipe.RecipeMaps.laserEngraverRecipes);
             // The Starlight Generator Mk I: an LV hull with a glass lens to the sky, Dawnstone (Valier Embers' metal)
             // around a rock crystal, basic circuits. LV, like the rest of Sorcery's start.
             net.minecraft.item.crafting.CraftingManager.getInstance()
