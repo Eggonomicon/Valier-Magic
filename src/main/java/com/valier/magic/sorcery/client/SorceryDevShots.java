@@ -48,6 +48,7 @@ public final class SorceryDevShots {
         DevClient.add(new CodexBasics());
         DevClient.add(new CodexConstellations());
         DevClient.add(new AttunementWaila());
+        DevClient.add(new RitualWaila());
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -65,7 +66,8 @@ public final class SorceryDevShots {
                 if (t == 2) DevClient.log(
                     "NEI " + com.valier.magic.sorcery.nei.AttunementNei.ID
                         + " opened: "
-                        + codechicken.nei.recipe.GuiCraftingRecipe.openRecipeGui(com.valier.magic.sorcery.nei.AttunementNei.ID));
+                        + codechicken.nei.recipe.GuiCraftingRecipe
+                            .openRecipeGui(com.valier.magic.sorcery.nei.AttunementNei.ID));
                 if (t == 10) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
                 return t >= 20;
             }
@@ -545,6 +547,43 @@ public final class SorceryDevShots {
         public void after(Minecraft mc) {
             net.minecraft.client.settings.KeyBinding.setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), false);
             mc.displayGuiScreen(null);
+        }
+    }
+
+    /** A Ritual Pedestal with an Aevitas gem among wheat at night, fed ember; WAILA on it. */
+    static final class RitualWaila implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-16-ritual-waila.png";
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 18000);
+            for (int dx = -3; dx <= 3; dx++) for (int dz = 1; dz <= 4; dz++) {
+                w.setBlock(x + dx, y - 1, z + dz, net.minecraft.init.Blocks.farmland, 7, 3);
+                w.setBlock(x + dx, y, z + dz, net.minecraft.init.Blocks.wheat, (dx + dz + 7) % 8, 3);
+            }
+            w.setBlock(x, y, z, SorceryBlocks.ritualPedestal);
+            com.valier.magic.sorcery.machine.TileRitualPedestal p = (com.valier.magic.sorcery.machine.TileRitualPedestal) w
+                .getTileEntity(x, y, z);
+            if (p == null) return;
+            p.setGem(new ItemStack(SorceryItems.gems[0], 1, 3), player);
+            p.addEmber(3000, false);
+            p.starlight.addStarlight(1500, false);
+            p.work(w.getTotalWorldTime());
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            lookAt(mc, x, y, z);
+            return t >= 50;
         }
     }
 }

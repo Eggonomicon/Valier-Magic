@@ -41,6 +41,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.constellations", () -> new Step(ConstellationTest::run));
         SelfTests.register("sorcery.attunement", () -> new Step(AttunementTest::run));
         SelfTests.register("sorcery.gems", () -> new Step(GemEffectTest::run));
+        SelfTests.register("sorcery.rituals", () -> new Step(RitualTest::run));
     }
 
     /** A step that does all its checks in {@link #begin()}. */

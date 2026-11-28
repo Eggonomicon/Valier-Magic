@@ -95,14 +95,28 @@ Credit and what came from where: `NOTICE-ASTRAL.txt`, `ASSETS-PROVENANCE-SORCERY
   - Rock Crystal ore deep in solid stone (crystals with size, purity and cut);
   - Aquamarine sand ore beside water;
   - marble shapes cut from GregTech Marble, and sooty marble.
-- **Tools and altar:**
+- **LV:**
   - Resonating Wand (nearby crystal ore shows through stone; hold right-click to see the starlight spread);
-  - Astral Tome (chapters open as you progress);
-  - Luminous Crafting Table: gathers starlight and crafts timed patterns. Pipes take the output from below and top up
-    pattern cells.
+  - Astral Tome (opens the codex research map on the Sorcery tab);
+  - Luminous Crafting Table: gathers starlight and crafts timed patterns. Pipes take the output from below and fill
+    pattern cells from the top and sides. The table spreads each item over its cells, and emptied cells remember
+    their item;
+  - Starlight Generator Mk I (32 V, 64 EU per starlight), Dawnstone-framed lens, Starlit Crystal (socket gem).
+- **MV:** liquid starlight and the Lightwell, Starmetal (chemical bath), Generator Mk II (128 V), Starlight Crafting
+  Altar (tier-2 recipes), Ember-charged lens (fed ember), Looking Glass (discovers tonight's constellations), Star
+  Charts.
+- **HV:**
+  - Generator Mk III (512 V) and the Starmetal Lens (laser engraver);
+  - the Resonant crystal step (keeps size, purity and cut);
+  - the Attunement Altar (ember-heated): attunes a Resonant crystal to a constellation in tonight's sky that you
+    know;
+  - 16 constellation gems (`sorcery.gem.<name>` socketables);
+  - the Ritual Pedestal: 8 rituals, paid with starlight, reach doubled by ember. The quarry respects claims.
+- **Integrations:** Valier pipes, barrels and Grid; WAILA for every block; NEI pages (table, altar, attunement); codex
+  research for everything, with constellation discovery as Astral's own route.
 - **Core pieces from the Sorcery side:**
-  - `material` (Dawnstone and Starmetal as GT materials);
+  - `material` (Dawnstone, Starmetal and Duskmetal as GT materials);
   - `energy.starlight` (IStarlightStorage / IStarlightHandler / StarlightApi);
-  - `codex` (later).
-- **Self-tests:** `/vmagic selftest sorcery.*` and `core.materials`.
+  - `codex` (the shared research map, see "The codex"), with the BetterQuesting bridge.
+- **Self-tests:** `/vmagic selftest sorcery.*`, `core.materials` and `core.codex`.
 - **Dev-client screenshots:** `docs/sorcery/screenshots`, taken by the core harness (`gradlew runClient -PvalierDevClient -PforceEnableMixins=true`; Sorcery's shots are in `sorcery/client/SorceryDevShots`).

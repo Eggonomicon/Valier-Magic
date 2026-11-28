@@ -90,6 +90,17 @@ public final class SorceryWaila {
             s.setString("Attuner", t.attunerName);
             ItemStack in = t.getStackInSlot(0);
             if (in != null) s.setString("Crystal", in.getDisplayName());
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileRitualPedestal) {
+            com.valier.magic.sorcery.machine.TileRitualPedestal t = (com.valier.magic.sorcery.machine.TileRitualPedestal) te;
+            com.valier.magic.sorcery.sky.Constellation c = t.constellation();
+            if (c != null) s.setString("Ritual", c.name);
+            s.setInteger("Radius", t.radius());
+            s.setBoolean("Active", t.active);
+            s.setDouble("Starlight", t.starlight.getStarlight());
+            s.setDouble("Max", t.starlight.getMaxStarlight());
+            s.setDouble("Ember", t.ember.getEmber());
+            s.setDouble("EmberMax", t.ember.getEmberCapacity());
+            s.setString("Owner", t.ownerName);
         } else if (te instanceof TileEmberLens) {
             TileEmberLens t = (TileEmberLens) te;
             s.setDouble("Ember", t.getEmber());
@@ -109,6 +120,7 @@ public final class SorceryWaila {
         else if (block == SorceryBlocks.lightwell) lightwell(tag, out, sneaking);
         else if (block == SorceryBlocks.lens) lens(meta, tag, out, sneaking);
         else if (block == SorceryBlocks.attunementAltar) attunement(tag, out, sneaking);
+        else if (block == SorceryBlocks.ritualPedestal) ritual(tag, out, sneaking);
         else if (block == SorceryBlocks.rockCrystalOre || block == SorceryBlocks.aquamarineOre) {
             if (sneaking) out.add(GREY + tr("valiersorcery.waila.ore_hint"));
         }
@@ -212,6 +224,29 @@ public final class SorceryWaila {
             out.add(GREY + tr("valiersorcery.waila.crystal", AQUA + t.getString("Crystal") + GREY));
         if (!t.getString("Attuner")
             .isEmpty()) out.add(GREY + tr("valiersorcery.waila.attuner", WHITE + t.getString("Attuner")));
+    }
+
+    static void ritual(NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (t == null) return;
+        if (!t.hasKey("Ritual")) {
+            out.add(YELLOW + tr("valiersorcery.ritual.empty"));
+            return;
+        }
+        out.add(
+            GREY + tr("valiersorcery.waila.ritual", AQUA + tr("valiersorcery.ritual." + t.getString("Ritual")) + GREY)
+                + " "
+                + (t.getBoolean("Active") ? EnumChatFormatting.GREEN + tr("valiersorcery.ritual.active")
+                    : YELLOW + tr("valiersorcery.ritual.resting")));
+        out.add(GREY + tr("valiersorcery.waila.radius", WHITE + t.getInteger("Radius") + GREY));
+        out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+        if (!sneaking) return;
+        out.add(
+            GOLD + tr(
+                "valiersorcery.waila.ember",
+                WHITE + whole(t.getDouble("Ember")) + GOLD,
+                whole(t.getDouble("EmberMax"))));
+        if (!t.getString("Owner")
+            .isEmpty()) out.add(GREY + tr("valiersorcery.waila.owner", WHITE + t.getString("Owner")));
     }
 
     static String starlight(double have, double max) {

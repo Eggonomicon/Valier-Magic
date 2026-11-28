@@ -275,6 +275,22 @@ public final class SorceryRecipes {
                 "plateDuskmetal",
                 "plateStainlessSteel").tier(2)
                     .keepCrystal());
+        // The Ritual Pedestal (HV, altar only): marble pillars round a Starmetal lens, Duskmetal and advanced circuits.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "ritual_pedestal",
+                new ItemStack(SorceryBlocks.ritualPedestal),
+                3000,
+                600,
+                marble("pillar", 1),
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                marble("pillar", 1),
+                "plateDuskmetal",
+                "circuitAdvanced",
+                "plateDuskmetal",
+                marble("runed", 1),
+                "plateStainlessSteel",
+                marble("runed", 1)).tier(2));
         // The Starlit Crystal (LV socket gem): a rock crystal set in Dawnstone, Valier Embers' metal.
         AltarRecipes.add(
             new AltarRecipe(

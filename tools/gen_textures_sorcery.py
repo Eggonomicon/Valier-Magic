@@ -362,6 +362,32 @@ def attunement_altar():
     save(bottom, 'blocks', 'attunement_altar_bottom.png')
 
 
+def ritual_pedestal():
+    """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
+    dusk = (96, 72, 120)
+    top = veined(MARBLE, shade(MARBLE, 0.82)[:3], 81)
+    d = ImageDraw.Draw(top)
+    d.ellipse([2, 2, 13, 13], fill=dusk + (255,), outline=shade(dusk, 0.6)[:3] + (255,))
+    d.ellipse([4, 4, 11, 11], fill=(18, 20, 56, 255), outline=(70, 80, 160, 255))
+    px = top.load()
+    for (x, y) in ((6, 6), (9, 7), (7, 9), (8, 8)):
+        px[x, y] = (220, 232, 255, 255)
+    save(top, 'blocks', 'ritual_pedestal_top.png')
+    side = veined(MARBLE, shade(MARBLE, 0.82)[:3], 82)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 2], fill=dusk + (255,))
+    ds.rectangle([0, 13, 15, 15], fill=shade(MARBLE, 0.7)[:3] + (255,))
+    for x in (3, 12):
+        ds.line([(x, 4), (x, 11)], fill=shade(MARBLE, 0.65)[:3] + (255,))
+    ds.line([(6, 6), (9, 6)], fill=(70, 90, 200, 255))
+    ds.line([(7, 8), (8, 8)], fill=(70, 90, 200, 255))
+    ds.line([(6, 10), (9, 10)], fill=(70, 90, 200, 255))
+    save(side, 'blocks', 'ritual_pedestal_side.png')
+    bottom = veined(MARBLE, shade(MARBLE, 0.82)[:3], 83)
+    bevel(bottom, shade(MARBLE, 0.9)[:3], shade(MARBLE, 0.6)[:3])
+    save(bottom, 'blocks', 'ritual_pedestal_bottom.png')
+
+
 def constellation_gems():
     """One gem per constellation: a faceted stone in the constellation's colour, a star at its heart, in a Duskmetal
     setting (colours read from Constellations.java)."""
@@ -627,6 +653,7 @@ def main():
     constellation_papers()
     constellation_gems()
     attunement_altar()
+    ritual_pedestal()
     star()
     line()
     table_gui()

@@ -42,6 +42,7 @@ public final class SorceryModule implements Module {
         ValierSorcery.NET.registerMessage(KnowledgeMessage.Handler.class, KnowledgeMessage.class, 2, Side.CLIENT);
         SkyEvents sky = new SkyEvents();
         MinecraftForge.EVENT_BUS.register(sky); // worlds unloading
+        MinecraftForge.EVENT_BUS.register(new com.valier.magic.sorcery.machine.BlockRitualPedestal.Spawns()); // lucerna
         FMLCommonHandler.instance()
             .bus()
             .register(sky); // logins, dimension changes, respawns

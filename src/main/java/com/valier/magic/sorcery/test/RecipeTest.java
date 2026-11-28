@@ -92,8 +92,8 @@ final class RecipeTest {
 
         check(
             AltarRecipes.all()
-                .size() == 9,
-            "9 Luminous Crafting Table and altar recipes");
+                .size() == 10,
+            "10 Luminous Crafting Table and altar recipes");
         for (AltarRecipe r : AltarRecipes.all()) {
             ItemStack[] grid = new ItemStack[9];
             boolean ok = true;

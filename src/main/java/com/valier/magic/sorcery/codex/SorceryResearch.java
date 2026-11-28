@@ -209,6 +209,15 @@ public final class SorceryResearch {
                 Page.text(t("sorcery.constellation_gems.2")),
                 Page.recipe(new ItemStack(SorceryItems.gems[10], 1, 3)));
 
+        r("sorcery.rituals", SORCERY, 20, 2, new ItemStack(SorceryBlocks.ritualPedestal)).round()
+            .requires("sorcery.constellation_gems")
+            .unlock(Unlock.seen(new ItemStack(SorceryBlocks.ritualPedestal)))
+            .pages(
+                Page.text(t("sorcery.rituals.1")),
+                Page.text(t("sorcery.rituals.2")),
+                Page.note(t("sorcery.rituals.note")),
+                Page.recipe(new ItemStack(SorceryBlocks.ritualPedestal)));
+
         // The old Astral Tome chapters.
         Codex.migration("sorcery.knowledge", (player, data) -> {
             int tier = Knowledge.tier(player);

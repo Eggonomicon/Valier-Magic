@@ -31,6 +31,7 @@ public final class SorceryBlocks {
     public static com.valier.magic.sorcery.machine.BlockStarlightLens lens;
     public static com.valier.magic.sorcery.machine.BlockLightwell lightwell;
     public static com.valier.magic.sorcery.machine.BlockAttunementAltar attunementAltar;
+    public static com.valier.magic.sorcery.machine.BlockRitualPedestal ritualPedestal;
 
     static void register() {
         rockCrystalOre = reg(new BlockRockCrystalOre(), "rock_crystal_ore");
@@ -68,6 +69,10 @@ public final class SorceryBlocks {
         GameRegistry.registerTileEntity(
             com.valier.magic.sorcery.machine.TileAttunementAltar.class,
             "valiermagic.attunement_altar");
+        ritualPedestal = reg(new com.valier.magic.sorcery.machine.BlockRitualPedestal(), "ritual_pedestal");
+        GameRegistry.registerTileEntity(
+            com.valier.magic.sorcery.machine.TileRitualPedestal.class,
+            "valiermagic.ritual_pedestal");
     }
 
     private static <B extends Block> B reg(B block, String name) {

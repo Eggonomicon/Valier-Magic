@@ -62,6 +62,7 @@ public final class Codex {
             .getSide()
             .isClient()) com.valier.magic.codex.client.CodexClient.register();
         CodexSelfTest.register();
+        if (cpw.mods.fml.common.Loader.isModLoaded("betterquesting")) QuestBridge.register(); // quests unlock research
     }
 
     // ---- registering
@@ -104,6 +105,7 @@ public final class Codex {
             for (String need : r.requires) if (!RESEARCH.containsKey(need))
                 ValierMagic.LOG.warn("[Codex] {} needs unknown research {}", r.id, need);
         }
+        if (QuestBridge.registered) QuestBridge.index();
     }
 
     public static Research get(String id) {
