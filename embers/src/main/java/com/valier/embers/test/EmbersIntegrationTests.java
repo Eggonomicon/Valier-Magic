@@ -250,6 +250,10 @@ public final class EmbersIntegrationTests {
             placed.add(new int[] { x0 + 2, 5, z0 });
             barrel1 = ValierTweaks.barrel(w, x0 + 3, 5, z0, 0, OWNER);
             placed.add(new int[] { x0 + 3, 5, z0 });
+            // the controller routes an item only to barrels that already hold it: seed one ingot
+            check(
+                ValierTweaks.seed(barrel1, GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1)) == 1,
+                "the controller's barrel is seeded with one copper ingot");
             check(
                 ValierTweaks.face(p1, ForgeDirection.WEST, "EXTRACT", null, 0)
                     && ValierTweaks.face(p1, ForgeDirection.EAST, "INSERT", null, 0),
@@ -275,8 +279,8 @@ public final class EmbersIntegrationTests {
             long inCtrl = ValierTweaks.count(ctrl, cu), inBarrel1 = ValierTweaks.count(barrel1, cu);
             check(bin1.getStackInSlot(0) == null, "the pipe emptied the first Bin (" + bin1.getStackInSlot(0) + ")");
             check(
-                inBarrel1 == 32,
-                "32 copper ingots are in the barrel behind the Barrel Controller (barrel " + inBarrel1
+                inBarrel1 == 33,
+                "32 copper ingots went through the Barrel Controller into its barrel (barrel " + inBarrel1
                     + ", controller view "
                     + inCtrl
                     + ")");

@@ -113,6 +113,16 @@ public final class ValierTweaks {
         throw new NoSuchFieldException(name);
     }
 
+    /**
+     * Puts items straight into a barrel (BigStorage.bigInsert). A Barrel Controller only routes an item to barrels that
+     * already hold it (unless its fill-empty setting is on), so a test seeds one first.
+     */
+    public static int seed(TileEntity barrel, ItemStack s) throws Exception {
+        return (Integer) barrel.getClass()
+            .getMethod("bigInsert", ItemStack.class, int.class)
+            .invoke(barrel, s, s.stackSize);
+    }
+
     public static TileEntity barrelController(World w, int x, int y, int z) {
         w.setBlock(x, y, z, block("barrel_controller"), 0, 3);
         return w.getTileEntity(x, y, z);
