@@ -143,14 +143,37 @@ public final class SorceryDevShots {
             player.inventory.addItemStackToInventory(
                 ItemRockCrystal
                     .withProps(new ItemStack(SorceryItems.rockCrystal), new ItemRockCrystal.Props(280, 72, 10)));
-            player.openGui(ValierMagic.instance, SorceryGui.TABLE, w, x, y, z);
+            // The menu is opened by a real right-click from the client once it has the block (see client()): opening
+            // it here, in the tick the table is placed, reaches the client before the block does, so it opens nothing.
         }
 
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             DevClient.camera(mc, x + 0.5, y + 1.6, z - 2.0, 0F, 35F);
-            if (t == 5) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
-            return t >= 30 && mc.currentScreen instanceof GuiLuminousTable;
+            boolean open = mc.currentScreen instanceof GuiLuminousTable;
+            boolean seen = mc.theWorld.getTileEntity(x, y, z) instanceof TileLuminousTable;
+            if (!open && t >= 10 && t % 20 == 10) {
+                DevClient.log(
+                    "table menu: client sees the table " + seen
+                        + ", screen "
+                        + mc.currentScreen
+                        + "; right-clicking it");
+                if (seen) {
+                    if (mc.currentScreen != null) mc.displayGuiScreen(null);
+                    mc.thePlayer.setSneaking(false);
+                    mc.playerController.onPlayerRightClick(
+                        mc.thePlayer,
+                        mc.theWorld,
+                        mc.thePlayer.getHeldItem(),
+                        x,
+                        y,
+                        z,
+                        1,
+                        net.minecraft.util.Vec3.createVectorHelper(x + 0.5, y + 1.0, z + 0.5));
+                }
+            }
+            if (open && t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+            return open && t >= 40;
         }
     }
 
