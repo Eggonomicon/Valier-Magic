@@ -1,0 +1,224 @@
+package com.valier.magic.embers.forged;
+
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraftforge.oredict.OreDictionary;
+
+/**
+ * Forged tools' own NBT and what happens to them: assembling from parts, swapping a part, wear, breaking and repair.
+ *
+ * <pre>
+ * NBT "ValierMagic.Tool" { Parts: [ {Kind, Material, Traits, Grade?, Worn?} x 3 ], Broken, Damage }
+ * </pre>
+ *
+ * Damage counts uses (a block 1, a hit 2; the sword the other way round, as vanilla). At the last use the tool is
+ * Broken: it stops working (hand speed, no harvest level, no damage bonus, its sockets and traits rest) but keeps its
+ * parts and sockets until the Dawnstone Anvil repairs it with plates or ingots of its head's material. Sockets stay
+ * under {@code ValierMagic.Sockets} as on any host.
+ */
+public final class ForgedTools {
+
+    private ForgedTools() {}
+
+    public static final String TAG = "ValierMagic.Tool", PARTS = "Parts", BROKEN = "Broken", DAMAGE = "Damage";
+
+    /** The four tool items by kind (pickaxe, axe, shovel, sword), set in preInit. */
+    public static final Item[] TOOLS = new Item[4];
+
+    public static boolean isTool(ItemStack s) {
+        return s != null && s.getItem() instanceof ItemForgedTool;
+    }
+
+    /** The tool's kind (0 pickaxe, 1 axe, 2 shovel, 3 sword), or -1. */
+    public static int kind(ItemStack s) {
+        return isTool(s) ? ((ItemForgedTool) s.getItem()).kind : -1;
+    }
+
+    public static NBTTagCompound tag(ItemStack s) {
+        if (!isTool(s) || !s.hasTagCompound()
+            || !s.getTagCompound()
+                .hasKey(TAG, 10))
+            return null;
+        return s.getTagCompound()
+            .getCompoundTag(TAG);
+    }
+
+    public static NBTTagList parts(ItemStack s) {
+        NBTTagCompound t = tag(s);
+        return t == null ? null : t.getTagList(PARTS, 10);
+    }
+
+    /** The tool's numbers, or null for a tool without a valid head. */
+    public static ToolStats stats(ItemStack s) {
+        NBTTagList p = parts(s);
+        return p == null ? null : ToolStats.of(kind(s), p);
+    }
+
+    public static boolean isBroken(ItemStack s) {
+        NBTTagCompound t = tag(s);
+        return t == null || t.getBoolean(BROKEN) || stats(s) == null;
+    }
+
+    public static int damage(ItemStack s) {
+        NBTTagCompound t = tag(s);
+        return t == null ? 0 : t.getInteger(DAMAGE);
+    }
+
+    public static int maxUses(ItemStack s) {
+        ToolStats st = stats(s);
+        return st == null ? 1 : st.maxUses;
+    }
+
+    // ---- assembling
+
+    /**
+     * A new tool from a head, a binding and a handle (our parts, or a GT ring and rod), or null if they don't make one.
+     * The parts keep their traits and folds; a worn part starts the tool that worn.
+     */
+    public static ItemStack assemble(ItemStack head, ItemStack binding, ItemStack handle) {
+        int k = ToolParts.kind(head);
+        if (!ToolParts.isHead(k) || !ToolParts.isPartItem(head)
+            || ToolParts.kind(binding) != ToolParts.BINDING
+            || ToolParts.kind(handle) != ToolParts.HANDLE) return null;
+        NBTTagList parts = new NBTTagList();
+        double worn = 0;
+        for (ItemStack p : new ItemStack[] { head, binding, handle }) {
+            NBTTagCompound e = ToolParts.toolEntry(p);
+            if (e == null) return null;
+            worn = Math.max(worn, e.getDouble(ToolParts.WORN));
+            e.removeTag(ToolParts.WORN);
+            parts.appendTag(e);
+        }
+        ItemStack tool = new ItemStack(TOOLS[k]);
+        NBTTagCompound t = new NBTTagCompound();
+        t.setTag(PARTS, parts);
+        t.setBoolean(BROKEN, false);
+        t.setInteger(DAMAGE, 0);
+        NBTTagCompound root = new NBTTagCompound();
+        root.setTag(TAG, t);
+        tool.setTagCompound(root);
+        ToolStats st = stats(tool);
+        if (st == null) return null;
+        t.setInteger(DAMAGE, (int) Math.min(st.maxUses - 1, Math.round(worn * st.maxUses)));
+        return tool;
+    }
+
+    /** A tool of the given materials (plain parts), or null. */
+    public static ItemStack make(int kind, String head, String binding, String handle) {
+        return assemble(
+            ToolParts.make(kind, head),
+            ToolParts.make(ToolParts.BINDING, binding),
+            ToolParts.make(ToolParts.HANDLE, handle));
+    }
+
+    /** The tool's part of a kind (a head for any head kind) as a part item, without wear; null if none. */
+    public static ItemStack part(ItemStack tool, int kind) {
+        NBTTagList parts = parts(tool);
+        if (parts == null) return null;
+        for (int i = 0; i < parts.tagCount(); i++) {
+            NBTTagCompound e = parts.getCompoundTagAt(i);
+            int k = e.getInteger(ToolParts.KIND);
+            if (k == kind || ToolParts.isHead(k) && ToolParts.isHead(kind)) return ToolParts.fromEntry(e);
+        }
+        return null;
+    }
+
+    /** Can {@code part} replace one of this tool's parts (a head of the tool's kind, a binding or a handle)? */
+    public static boolean canSwap(ItemStack tool, ItemStack part) {
+        int k = ToolParts.kind(part), tk = kind(tool);
+        if (tk < 0 || k < 0 || tag(tool) == null) return false;
+        if (ToolParts.isHead(k)) return k == tk && ToolParts.isPartItem(part);
+        return true;
+    }
+
+    /**
+     * Puts {@code newPart} (one of it) in place of the tool's part of that kind, in place, and returns the old part,
+     * worn by the share of uses the tool has spent (at least {@code wornMin}). The tool keeps the share of uses it had
+     * spent and stays broken if it was. Null if the part doesn't fit this tool.
+     */
+    public static ItemStack swap(ItemStack tool, ItemStack newPart) {
+        if (!canSwap(tool, newPart)) return null;
+        int k = ToolParts.kind(newPart);
+        NBTTagCompound t = tag(tool);
+        double spent = damage(tool) / (double) Math.max(1, maxUses(tool));
+        NBTTagCompound entry = ToolParts.toolEntry(newPart);
+        if (entry == null) return null;
+        double wornIn = entry.getDouble(ToolParts.WORN);
+        entry.removeTag(ToolParts.WORN);
+        NBTTagList old = t.getTagList(PARTS, 10);
+        NBTTagList parts = new NBTTagList();
+        ItemStack out = null;
+        for (int i = 0; i < old.tagCount(); i++) {
+            NBTTagCompound e = old.getCompoundTagAt(i);
+            int ek = e.getInteger(ToolParts.KIND);
+            if (out == null && (ek == k || ToolParts.isHead(ek) && ToolParts.isHead(k))) {
+                out = ToolParts.fromEntry(e);
+                out.getTagCompound()
+                    .setDouble(ToolParts.WORN, Math.min(1.0, Math.max(spent, ForgedConfig.wornMin)));
+                parts.appendTag(entry);
+            } else parts.appendTag(e.copy());
+        }
+        if (out == null) parts.appendTag(entry); // the tool lacked that part
+        t.setTag(PARTS, parts); // a new list: the stats are worked out again
+        int max = maxUses(tool);
+        boolean broken = t.getBoolean(BROKEN);
+        double nowSpent = Math.max(spent, wornIn);
+        t.setInteger(DAMAGE, broken ? max : (int) Math.min(max - 1, Math.round(nowSpent * max)));
+        return out;
+    }
+
+    // ---- wear, breaking, repair
+
+    /** Spends {@code n} uses; at the last one the tool breaks (it isn't destroyed). Creative players spend nothing. */
+    public static void use(ItemStack tool, int n, EntityLivingBase user) {
+        NBTTagCompound t = tag(tool);
+        if (t == null || n <= 0 || t.getBoolean(BROKEN)) return;
+        if (user != null && user.worldObj != null && user.worldObj.isRemote) return; // the server's count is synced
+        if (user instanceof EntityPlayer p && p.capabilities.isCreativeMode) return;
+        int max = maxUses(tool);
+        int d = Math.min(max, t.getInteger(DAMAGE) + n);
+        t.setInteger(DAMAGE, d);
+        if (d >= max) {
+            t.setBoolean(BROKEN, true);
+            if (user != null) user.worldObj.playSoundAtEntity(user, "random.break", 0.8f, 0.8f);
+        }
+    }
+
+    /** Plates and ingots of the head's material repair the tool. */
+    public static boolean isRepairMaterial(ItemStack tool, ItemStack s) {
+        ToolStats st = stats(tool);
+        if (st == null || s == null || s.getItem() == null) return false;
+        String plate = "plate" + st.head, ingot = "ingot" + st.head;
+        int[] ids;
+        try {
+            ids = OreDictionary.getOreIDs(s);
+        } catch (RuntimeException e) {
+            return false;
+        }
+        for (int id : ids) {
+            String n = OreDictionary.getOreName(id);
+            if (n.equals(plate) || n.equals(ingot)) return true;
+        }
+        return false;
+    }
+
+    public static boolean needsRepair(ItemStack tool) {
+        NBTTagCompound t = tag(tool);
+        return t != null && (t.getBoolean(BROKEN) || t.getInteger(DAMAGE) > 0);
+    }
+
+    /** One plate or ingot's worth of repair ({@code repairShare} of the uses); mends a broken tool. */
+    public static boolean repairOnce(ItemStack tool) {
+        if (!needsRepair(tool)) return false;
+        NBTTagCompound t = tag(tool);
+        int max = maxUses(tool);
+        int back = (int) Math.max(1, Math.round(max * ForgedConfig.repairShare));
+        t.setInteger(DAMAGE, Math.max(0, Math.min(max - 1, t.getInteger(DAMAGE)) - back));
+        t.setBoolean(BROKEN, false);
+        return true;
+    }
+}

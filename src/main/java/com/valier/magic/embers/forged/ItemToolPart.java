@@ -1,0 +1,136 @@
+package com.valier.magic.embers.forged;
+
+import java.util.List;
+
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.StatCollector;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/**
+ * {@code valiermagic:tool_part}: a forged tool's head, binding or handle (damage value = kind, see {@link ToolParts}),
+ * drawn as a grey shape tinted in its material's colour.
+ */
+public class ItemToolPart extends Item {
+
+    @SideOnly(Side.CLIENT)
+    private IIcon[] icons;
+
+    public ItemToolPart() {
+        setUnlocalizedName("valiermagic.tool_part");
+        setTextureName("valiermagic:embers/forged/part_head_pickaxe");
+        setHasSubtypes(true);
+        setMaxDamage(0);
+        setMaxStackSize(16);
+    }
+
+    @Override
+    public String getItemStackDisplayName(ItemStack s) {
+        int k = Math.max(0, Math.min(ToolParts.KINDS - 1, s.getItemDamage()));
+        String m = s.hasTagCompound() ? s.getTagCompound()
+            .getString(ToolParts.MATERIAL) : "";
+        String name = StatCollector.translateToLocalFormatted(
+            "item.valiermagic.tool_part." + ToolParts.KIND_NAMES[k] + ".of",
+            m.isEmpty() ? "?" : ForgedMaterials.displayName(m));
+        return ToolParts.grade(s) > 0
+            ? StatCollector.translateToLocalFormatted("valiermagic.embers.forged.folded_name", name, ToolParts.grade(s))
+            : name;
+    }
+
+    @Override
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public void addInformation(ItemStack s, EntityPlayer p, List lines, boolean adv) {
+        int k = ToolParts.kind(s);
+        String m = ToolParts.material(s);
+        if (k < 0 || m == null) {
+            lines.add(EnumChatFormatting.RED + StatCollector.translateToLocal("valiermagic.embers.forged.unknown"));
+            return;
+        }
+        ForgedMaterials.Stats st = ForgedMaterials.stats(m);
+        if (ToolParts.isHead(k)) {
+            lines.add(
+                EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
+                    "valiermagic.embers.forged.part.head",
+                    st.quality,
+                    String.format("%.1f", st.speed),
+                    st.durability));
+            if (ToolParts.grade(s) > 0) lines.add(
+                EnumChatFormatting.AQUA + StatCollector
+                    .translateToLocalFormatted("valiermagic.embers.forged.part.grade", ToolParts.grade(s)));
+        } else if (k == ToolParts.BINDING) lines.add(
+            EnumChatFormatting.GRAY
+                + StatCollector.translateToLocalFormatted("valiermagic.embers.forged.part.binding", st.durability / 4));
+        else lines.add(
+            EnumChatFormatting.GRAY
+                + StatCollector.translateToLocalFormatted("valiermagic.embers.forged.part.handle", st.durability));
+        traitLines(s, lines);
+        double worn = ToolParts.worn(s);
+        if (worn > 0) lines.add(
+            EnumChatFormatting.DARK_RED + StatCollector
+                .translateToLocalFormatted("valiermagic.embers.forged.part.worn", Math.round(worn * 100)));
+    }
+
+    /** The part's material traits and added traits, one line each. */
+    static void traitLines(ItemStack s, List<String> lines) {
+        String m = ToolParts.material(s);
+        for (ForgedMaterials.MaterialTrait mt : ForgedMaterials.traits(m)) lines.add(
+            EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted(
+                "valiermagic.embers.forged.part.material_trait",
+                ToolTraits.name(mt.id),
+                mt.level,
+                mt.scale < 1 ? StatCollector.translateToLocal("valiermagic.embers.forged.half") : ""));
+        NBTTagList own = ToolParts.traits(s);
+        for (int i = 0; i < own.tagCount(); i++) lines.add(
+            EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocalFormatted(
+                "valiermagic.embers.forged.part.trait",
+                ToolTraits.name(
+                    own.getCompoundTagAt(i)
+                        .getString(ToolParts.ID)),
+                own.getCompoundTagAt(i)
+                    .getInteger(ToolParts.LEVEL)));
+        int k = ToolParts.kind(s);
+        if (k >= 0) lines.add(
+            EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocalFormatted(
+                "valiermagic.embers.forged.part.slots",
+                own.tagCount(),
+                ToolTraits.maxTraits(k)));
+    }
+
+    @Override
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public void getSubItems(Item item, CreativeTabs tab, List list) {
+        for (int k = 0; k < ToolParts.KINDS; k++)
+            for (String m : ForgedMaterials.SAMPLES) if (ForgedMaterials.known(m)) list.add(ToolParts.make(k, m));
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void registerIcons(IIconRegister r) {
+        icons = new IIcon[ToolParts.KINDS];
+        for (int k = 0; k < ToolParts.KINDS; k++)
+            icons[k] = r.registerIcon("valiermagic:embers/forged/part_" + ToolParts.KIND_NAMES[k]);
+        itemIcon = icons[0];
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamage(int damage) {
+        return icons[Math.max(0, Math.min(ToolParts.KINDS - 1, damage))];
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public int getColorFromItemStack(ItemStack s, int pass) {
+        String m = s.hasTagCompound() ? s.getTagCompound()
+            .getString(ToolParts.MATERIAL) : "";
+        return m.isEmpty() ? 0xFFFFFF : ForgedMaterials.colour(m);
+    }
+}
