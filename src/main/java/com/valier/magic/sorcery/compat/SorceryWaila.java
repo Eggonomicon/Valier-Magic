@@ -55,7 +55,7 @@ public final class SorceryWaila {
             s.setInteger("Tier", t.tier());
             s.setLong("Volts", t.volts());
             s.setDouble("Starlight", t.bank.getStarlight());
-            s.setDouble("Max", t.bank.getMaxStarlight());
+            s.setDouble("Max", t.capacity());
             s.setDouble("Gather", t.lastGather);
             s.setLong("EuOut", t.euOut);
             s.setBoolean(
@@ -75,6 +75,21 @@ public final class SorceryWaila {
                 s.setString("Catalyst", c.getDisplayName());
                 s.setInteger("Count", c.stackSize);
             }
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileAttunementAltar) {
+            com.valier.magic.sorcery.machine.TileAttunementAltar t = (com.valier.magic.sorcery.machine.TileAttunementAltar) te;
+            com.valier.magic.sorcery.sky.Constellation c = t.target >= 0 && t.target < 16
+                ? com.valier.magic.sorcery.sky.Constellations.ALL.get(t.target)
+                : null;
+            if (c != null) s.setString("Target", c.name);
+            s.setInteger("Progress", t.progress);
+            s.setDouble("Ember", t.ember.getEmber());
+            s.setDouble("EmberMax", t.ember.getEmberCapacity());
+            s.setDouble("Starlight", t.starlight.getStarlight());
+            s.setDouble("Max", t.starlight.getMaxStarlight());
+            s.setString("Waiting", t.waiting);
+            s.setString("Attuner", t.attunerName);
+            ItemStack in = t.getStackInSlot(0);
+            if (in != null) s.setString("Crystal", in.getDisplayName());
         } else if (te instanceof TileEmberLens) {
             TileEmberLens t = (TileEmberLens) te;
             s.setDouble("Ember", t.getEmber());
@@ -93,6 +108,7 @@ public final class SorceryWaila {
         else if (block == SorceryBlocks.starlightGenerator) generator(tag, out, sneaking);
         else if (block == SorceryBlocks.lightwell) lightwell(tag, out, sneaking);
         else if (block == SorceryBlocks.lens) lens(meta, tag, out, sneaking);
+        else if (block == SorceryBlocks.attunementAltar) attunement(tag, out, sneaking);
         else if (block == SorceryBlocks.rockCrystalOre || block == SorceryBlocks.aquamarineOre) {
             if (sneaking) out.add(GREY + tr("valiersorcery.waila.ore_hint"));
         }
@@ -128,7 +144,7 @@ public final class SorceryWaila {
             GREY + tr(
                 "valiersorcery.waila.eu_total",
                 WHITE + String.format("%,d", t.getLong("EuOut")) + GREY,
-                SorceryConfig.euPerStarlight));
+                x(SorceryConfig.euPerStarlight)));
     }
 
     static void lightwell(NBTTagCompound t, List<String> out, boolean sneaking) {
@@ -169,6 +185,33 @@ public final class SorceryWaila {
                     x(Gathering.EMBER_DAY),
                     x(Gathering.EMBER_PER_TICK)));
         } else if (sneaking) out.add(GREY + tr("valiersorcery.waila.dawn_lens", x(Gathering.DAWN_LENS)));
+    }
+
+    static void attunement(NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (t == null) return;
+        String target = t.hasKey("Target") ? tr("valiersorcery.constellation." + t.getString("Target"))
+            : tr("valiersorcery.attunement.no_target");
+        out.add(GREY + tr("valiersorcery.waila.attuning", AQUA + target + GREY));
+        String w = t.getString("Waiting");
+        if (w.isEmpty())
+            out.add(
+                GREY + tr(
+                    "valiersorcery.waila.progress",
+                    WHITE
+                        + (100 * t.getInteger("Progress") / com.valier.magic.sorcery.machine.TileAttunementAltar.TICKS)
+                        + "%"));
+        else out.add(YELLOW + tr("valiersorcery.attunement.wait." + w));
+        out.add(
+            GOLD + tr(
+                "valiersorcery.waila.ember",
+                WHITE + whole(t.getDouble("Ember")) + GOLD,
+                whole(t.getDouble("EmberMax"))));
+        out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+        if (!sneaking) return;
+        if (t.hasKey("Crystal"))
+            out.add(GREY + tr("valiersorcery.waila.crystal", AQUA + t.getString("Crystal") + GREY));
+        if (!t.getString("Attuner")
+            .isEmpty()) out.add(GREY + tr("valiersorcery.waila.attuner", WHITE + t.getString("Attuner")));
     }
 
     static String starlight(double have, double max) {

@@ -23,7 +23,14 @@ public final class SorcerySockets {
     public static void register() {
         starlit = SocketTypes
             .register(new SocketType(STARLIT, SocketKind.GEM, SorceryItems.starlitCrystal, new StarlitCrystalEffect()));
-        ValierSorcery.LOG.info("Sorcery socketables registered: {}", STARLIT);
+        for (com.valier.magic.sorcery.sky.Constellation c : com.valier.magic.sorcery.sky.Constellations.ALL)
+            SocketTypes.register(
+                new SocketType(
+                    ItemConstellationGem.socketId(c),
+                    SocketKind.GEM,
+                    SorceryItems.gems[c.index],
+                    new ConstellationGemEffect(c)));
+        ValierSorcery.LOG.info("Sorcery socketables registered: {} and 16 constellation gems", STARLIT);
     }
 
     public static ItemStack crystal(int tier) {

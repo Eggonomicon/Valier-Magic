@@ -13,11 +13,11 @@ import com.valier.magic.sorcery.SorceryItems;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** Crafting parts: Aquamarine, Glass Lens, Starlit Parchment. */
+/** Crafting parts: Aquamarine, Glass Lens, Starlit Parchment, Starmetal Lens (HV, from the laser engraver). */
 public class ItemComponent extends Item {
 
-    public static final int AQUAMARINE = 0, GLASS_LENS = 1, PARCHMENT = 2;
-    static final String[] NAMES = { "aquamarine", "glass_lens", "parchment" };
+    public static final int AQUAMARINE = 0, GLASS_LENS = 1, PARCHMENT = 2, STARMETAL_LENS = 3;
+    static final String[] NAMES = { "aquamarine", "glass_lens", "parchment", "starmetal_lens" };
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;
 

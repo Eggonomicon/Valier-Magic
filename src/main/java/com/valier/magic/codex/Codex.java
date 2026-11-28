@@ -139,6 +139,16 @@ public final class Codex {
         return ResearchData.of(player).done.contains(id);
     }
 
+    /**
+     * Server: whether research {@code id} is done or already unlocked and waiting on its requirements (so the thing
+     * that
+     * unlocks it, a discovery say, has happened for this player).
+     */
+    public static boolean unlocked(EntityPlayer player, String id) {
+        ResearchData d = ResearchData.of(player);
+        return d.done.contains(id) || d.pending.contains(id);
+    }
+
     private static boolean knowsClient(String id) {
         return com.valier.magic.codex.client.ClientResearch.done.contains(id);
     }

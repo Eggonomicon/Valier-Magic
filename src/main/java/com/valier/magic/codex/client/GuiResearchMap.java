@@ -53,6 +53,11 @@ public class GuiResearchMap extends GuiScreen {
         if (tab != null) select(tab);
     }
 
+    /** Opens tab {@code tabId} centred on grid cell (col, row) at {@code zoom} next time (dev shots, links). */
+    public static void centerOn(String tabId, int col, int row, float zoom) {
+        VIEW.put(tabId, new float[] { col * CELL, row * CELL, zoom });
+    }
+
     void select(ResearchTab t) {
         if (tab != null) VIEW.put(tab.id, new float[] { scrollX, scrollY, zoom });
         tab = t;

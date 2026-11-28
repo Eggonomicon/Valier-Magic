@@ -330,6 +330,62 @@ def starlight_altar():
     save(bottom, 'blocks', 'starlight_altar_bottom.png')
 
 
+def attunement_altar():
+    """Dark Duskmetal round a deep-blue ring of sixteen stars (one per constellation), an ember-orange heart; brass
+    (Dawnstone) ember fins on the sides."""
+    dusk = (96, 72, 120)
+    top = veined(shade(MARBLE, 0.7)[:3], shade(MARBLE, 0.55)[:3], 71)
+    d = ImageDraw.Draw(top)
+    d.ellipse([1, 1, 14, 14], fill=(16, 18, 52, 255), outline=(70, 80, 160, 255))
+    px = top.load()
+    import math as _m
+    for k in range(16):
+        a = 2 * _m.pi * k / 16
+        px[int(round(7.5 + 5.6 * _m.cos(a))), int(round(7.5 + 5.6 * _m.sin(a)))] = (220, 232, 255, 255)
+    d.ellipse([6, 6, 9, 9], fill=(240, 140, 50, 255), outline=(255, 210, 120, 255))
+    bevel(top, dusk, shade(dusk, 0.6)[:3])
+    save(top, 'blocks', 'attunement_altar_top.png')
+    side = veined(shade(MARBLE, 0.7)[:3], shade(MARBLE, 0.55)[:3], 72)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 2], fill=dusk + (255,))
+    ds.rectangle([0, 13, 15, 15], fill=dusk + (255,))
+    for x in (3, 7, 11):
+        ds.rectangle([x, 4, x + 1, 11], fill=(166, 120, 60, 255))
+        ds.point([(x, 4)], fill=(240, 200, 120, 255))
+    ds.rectangle([5, 6, 6, 9], fill=(30, 36, 84, 255))
+    ds.rectangle([9, 6, 10, 9], fill=(30, 36, 84, 255))
+    side.load()[5, 7] = (200, 220, 255, 255)
+    side.load()[10, 8] = (240, 150, 60, 255)
+    save(side, 'blocks', 'attunement_altar_side.png')
+    bottom = veined(shade(MARBLE, 0.7)[:3], shade(MARBLE, 0.55)[:3], 73)
+    bevel(bottom, dusk, shade(dusk, 0.6)[:3])
+    save(bottom, 'blocks', 'attunement_altar_bottom.png')
+
+
+def constellation_gems():
+    """One gem per constellation: a faceted stone in the constellation's colour, a star at its heart, in a Duskmetal
+    setting (colours read from Constellations.java)."""
+    import re
+    src = open(os.path.join(ROOT, 'src', 'main', 'java', 'com', 'valier', 'magic', 'sorcery', 'sky', 'Constellations.java'),
+               encoding='utf-8').read()
+    found = re.findall(r'"(\w+)",\s*Kind\.\w+,\s*0x([0-9A-Fa-f]+),', src)
+    assert len(found) == 16, len(found)
+    for name, colour in found:
+        col = tuple(int(colour[i:i + 2], 16) for i in (0, 2, 4))
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.polygon([(8, 1), (14, 6), (12, 14), (4, 14), (2, 6)], fill=(96, 72, 120, 255))
+        d.polygon([(8, 2), (13, 6), (11, 13), (5, 13), (3, 6)], fill=col + (255,), outline=shade(col, 0.55)[:3] + (255,))
+        d.polygon([(8, 2), (10, 6), (6, 6)], fill=mix(col + (255,), (255, 255, 255, 255), 0.5))
+        d.line([(6, 6), (8, 12)], fill=shade(col, 0.75)[:3] + (255,))
+        d.line([(10, 6), (8, 12)], fill=mix(col + (255,), (255, 255, 255, 255), 0.25))
+        px = img.load()
+        px[8, 8] = (255, 255, 255, 255)
+        for (x, y) in ((7, 8), (9, 8), (8, 7), (8, 9)):
+            px[x, y] = mix(px[x, y], (255, 255, 255, 255), 0.6)
+        save(img, 'items', 'gem_' + name + '.png')
+
+
 # ---------------------------------------------------------------- items
 
 def item(draw_fn, name):
@@ -349,6 +405,49 @@ def glass_lens(img, d):
     d.ellipse([2, 2, 13, 13], fill=(200, 230, 255, 110), outline=(170, 150, 90, 255))
     d.ellipse([3, 3, 12, 12], outline=(220, 200, 130, 255))
     d.line([(5, 6), (7, 4)], fill=(255, 255, 255, 220))
+
+
+def starmetal_lens(img, d):
+    d.ellipse([2, 2, 13, 13], fill=(150, 170, 255, 130), outline=(52, 60, 160, 255))
+    d.ellipse([3, 3, 12, 12], outline=(110, 124, 230, 255))
+    d.point([(4, 8), (11, 8), (8, 4), (8, 11)], fill=(200, 210, 255, 255))
+    d.line([(5, 6), (7, 4)], fill=(255, 255, 255, 230))
+    d.point([(9, 9)], fill=(255, 255, 255, 255))
+
+
+def looking_glass(img, d):
+    # A short brass-and-Starmetal spyglass, eyepiece bottom left, lens top right.
+    d.line([(3, 12), (12, 3)], fill=(64, 72, 160, 255), width=3)
+    d.line([(3, 12), (7, 8)], fill=(170, 140, 70, 255), width=3)
+    d.line([(4, 13), (13, 4)], fill=(40, 46, 110, 255))
+    d.ellipse([10, 1, 14, 5], fill=(190, 225, 255, 230), outline=(110, 124, 230, 255))
+    d.point([(11, 2)], fill=(255, 255, 255, 255))
+    d.ellipse([1, 11, 4, 14], fill=(60, 190, 205, 255), outline=(20, 110, 140, 255))
+
+
+def constellation_papers():
+    """One star chart per constellation, its stars and lines read from Constellations.java (Valier's own patterns)."""
+    import re
+    src = open(os.path.join(ROOT, 'src', 'main', 'java', 'com', 'valier', 'magic', 'sorcery', 'sky', 'Constellations.java'),
+               encoding='utf-8').read()
+    pat = re.compile(r'"(\w+)",\s*Kind\.\w+,\s*0x([0-9A-Fa-f]+),.*?new int\[\]\s*\{([^}]*)\},\s*new int\[\]\s*\{([^}]*)\}', re.S)
+    found = pat.findall(src)
+    assert len(found) == 16, len(found)
+    out = os.path.join(ASSETS, 'items', 'sorcery')
+    for name, colour, stars, lines in found:
+        st = [int(v) for v in stars.split(',')]
+        ln = [int(v) for v in lines.split(',')]
+        col = tuple(int(colour[i:i + 2], 16) for i in (0, 2, 4))
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.polygon([(1, 2), (14, 1), (15, 14), (2, 15)], fill=(214, 198, 160, 255), outline=(140, 116, 78, 255))
+        d.rectangle([3, 3, 12, 12], fill=(30, 36, 76, 255))
+        pts = [(3.5 + st[i] * 8.5 / 30.0, 3.5 + st[i + 1] * 8.5 / 30.0) for i in range(0, len(st), 2)]
+        for a, b in zip(ln[0::2], ln[1::2]):
+            d.line([pts[a], pts[b]], fill=tuple(int(c * 0.6) for c in col) + (255,))
+        for (x, y) in pts:
+            d.point([(int(round(x)), int(round(y)))], fill=(255, 255, 255, 255))
+        img.save(os.path.join(out, 'constellation_' + name + '.png'))
 
 
 def parchment(img, d):
@@ -522,9 +621,12 @@ def main():
     liquid_starlight()
     lightwell()
     starlight_altar()
-    for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'),
+    for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'), (starmetal_lens, 'starmetal_lens'), (looking_glass, 'looking_glass'),
                      (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome'), (starlit_crystal, 'starlit_crystal'), (starlight_bucket, 'starlight_bucket')):
         item(fn, name)
+    constellation_papers()
+    constellation_gems()
+    attunement_altar()
     star()
     line()
     table_gui()

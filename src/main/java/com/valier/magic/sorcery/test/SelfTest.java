@@ -37,6 +37,10 @@ public final class SelfTest {
         SelfTests.register("sorcery.altar2", () -> new Step(AltarTwoTest::run));
         SelfTests.register("sorcery.valier", ValierPipesTest::new);
         SelfTests.register("sorcery.waila", () -> new Step(WailaTest::run));
+        SelfTests.register("sorcery.hv", () -> new Step(HvTest::run));
+        SelfTests.register("sorcery.constellations", () -> new Step(ConstellationTest::run));
+        SelfTests.register("sorcery.attunement", () -> new Step(AttunementTest::run));
+        SelfTests.register("sorcery.gems", () -> new Step(GemEffectTest::run));
     }
 
     /** A step that does all its checks in {@link #begin()}. */

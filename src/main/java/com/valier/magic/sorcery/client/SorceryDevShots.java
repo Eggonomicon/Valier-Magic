@@ -46,6 +46,30 @@ public final class SorceryDevShots {
         DevClient.add(new CodexMap());
         DevClient.add(new CodexPage());
         DevClient.add(new CodexBasics());
+        DevClient.add(new CodexConstellations());
+        DevClient.add(new AttunementWaila());
+        DevClient.add(new DevClient.Shot() {
+
+            @Override
+            public String file() {
+                return "sorcery-15-nei-attunement.png";
+            }
+
+            @Override
+            public boolean hideGui() {
+                return false;
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 2) DevClient.log(
+                    "NEI " + com.valier.magic.sorcery.nei.AttunementNei.ID
+                        + " opened: "
+                        + codechicken.nei.recipe.GuiCraftingRecipe.openRecipeGui(com.valier.magic.sorcery.nei.AttunementNei.ID));
+                if (t == 10) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+                return t >= 20;
+            }
+        });
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -171,6 +195,9 @@ public final class SorceryDevShots {
             w.setBlock(x - 2, y + 1, z - 4, SorceryBlocks.lens, 1, 3);
             w.setBlock(x, y, z - 4, SorceryBlocks.lightwell);
             w.setBlock(x + 2, y, z - 4, SorceryBlocks.starlightGenerator, 1, 3);
+            // HV: the Attunement Altar and the Mk III.
+            w.setBlock(x - 4, y, z - 4, SorceryBlocks.attunementAltar);
+            w.setBlock(x + 4, y, z - 4, SorceryBlocks.starlightGenerator, 2, 3);
         }
 
         @Override
@@ -268,9 +295,15 @@ public final class SorceryDevShots {
         }
     }
 
-    /** Looks at (x, y, z) from the north, close, HUD on. */
+    /**
+     * Looks at the middle of block (x, y, z) from the north, close, HUD on: the pitch is worked out from where the
+     * player's eye really is (the client player's posY is its eye height).
+     */
     static void lookAt(Minecraft mc, int x, int y, int z) {
         DevClient.camera(mc, x + 0.5, y + 1.75, z - 1.6, 0F, 40F);
+        double dy = (y + 0.5) - mc.thePlayer.posY, dz = (z + 0.5) - mc.thePlayer.posZ;
+        float pitch = (float) -(Math.atan2(dy, Math.abs(dz)) * 180.0 / Math.PI);
+        mc.thePlayer.rotationPitch = mc.thePlayer.prevRotationPitch = pitch;
     }
 
     /** A working Lightwell under the night sky; the player sneaks, so WAILA shows every line. */
@@ -433,6 +466,85 @@ public final class SorceryDevShots {
             if (t == 5) com.valier.magic.codex.client.CodexClient.open("basics");
             if (t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
             return t >= 30 && mc.currentScreen instanceof com.valier.magic.codex.client.GuiResearchMap;
+        }
+    }
+
+    /** The constellation wheel on the Sorcery tab: six constellations found, the rest hidden ("?"). */
+    static final class CodexConstellations implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-13-codex-constellations.png";
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            com.valier.magic.codex.Codex.force(player, "sorcery.looking_glass");
+            for (int i : new int[] { 0, 1, 3, 5, 10, 13 }) com.valier.magic.sorcery.sky.Discovery
+                .discover(player, com.valier.magic.sorcery.sky.Constellations.ALL.get(i));
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            if (t == 8) {
+                com.valier.magic.codex.client.GuiResearchMap.centerOn("sorcery", 6, -9, 0.9F);
+                com.valier.magic.codex.client.CodexClient.open("sorcery");
+            }
+            if (t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+            return t >= 36 && mc.currentScreen instanceof com.valier.magic.codex.client.GuiResearchMap;
+        }
+    }
+
+    /** An Attunement Altar at night with a Resonant crystal and ember, attuning; WAILA on it, sneaking. */
+    static final class AttunementWaila implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-14-attunement-waila.png";
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 18000);
+            com.valier.magic.codex.Codex.force(player, "sorcery.attunement");
+            for (com.valier.magic.sorcery.sky.Constellation c : com.valier.magic.sorcery.sky.Discovery.tonight(w))
+                com.valier.magic.sorcery.sky.Discovery.discover(player, c);
+            w.setBlock(x, y, z, SorceryBlocks.attunementAltar);
+            com.valier.magic.sorcery.machine.TileAttunementAltar a = (com.valier.magic.sorcery.machine.TileAttunementAltar) w
+                .getTileEntity(x, y, z);
+            if (a == null) return;
+            a.setInventorySlotContents(
+                0,
+                ItemRockCrystal.withProps(
+                    com.valier.magic.sorcery.socket.SorcerySockets.crystal(3),
+                    new ItemRockCrystal.Props(300, 75, 15)));
+            a.setAttuner(player);
+            a.addEmber(6000, false);
+            a.starlight.addStarlight(1500, false);
+            for (int i = 0; i < 25; i++) a.work(w.getTotalWorldTime());
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            lookAt(mc, x, y, z);
+            net.minecraft.client.settings.KeyBinding.setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), true);
+            return t >= 50;
+        }
+
+        @Override
+        public void after(Minecraft mc) {
+            net.minecraft.client.settings.KeyBinding.setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), false);
+            mc.displayGuiScreen(null);
         }
     }
 }

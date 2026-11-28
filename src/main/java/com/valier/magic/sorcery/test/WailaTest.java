@@ -95,7 +95,9 @@ final class WailaTest {
                 1,
                 placed);
             List<String> g2l = lines(SorceryBlocks.starlightGenerator, 1, g2, false);
-            check(has(g2l, "128") && has(g2l, "MV") && g2l.size() == 2, "Mk II generator: 128 EU/t MV " + g2l);
+            check(
+                has(g2l, "128") && has(g2l, "MV") && has(g2l, "8,000") && g2l.size() == 2,
+                "Mk II generator: 128 EU/t MV, its own 8,000 bank " + g2l);
 
             // The Lightwell with a crystal working.
             TileLightwell well = (TileLightwell) place(w, x, y, z + 2, SorceryBlocks.lightwell, 0, placed);
