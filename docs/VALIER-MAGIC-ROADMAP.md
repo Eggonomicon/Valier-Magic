@@ -76,7 +76,9 @@ energies. An emitter feeds it ember and any starlight store beside it gives star
   wear.
 - Opening or raising a socket takes that tier's parts plus both energies.
 - Pipes can fill the host and socketable slots and empty the output, so it automates like any machine.
-- The crafting grid keeps working for Steam-tier socketables only.
+- **Decided (28 Nov): Table only.** Above Steam tier, socketing and taking out work only at the Socketing Table, for
+  ember and starlight; the crafting grid handles Steam-tier socketables only, and a self-test checks it refuses
+  anything higher.
 
 ## Steam
 
