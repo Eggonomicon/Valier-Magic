@@ -11,9 +11,11 @@ checks. The combined Valier Magic will be GPLv3 (Valier Sorcery is GPLv3).
 | `config` | Embers session | `config/valiermagic.cfg` |
 | `energy.ember` | Embers session | `IEmberStorage`, `IEmberPacketTarget`, `EmberStorage` |
 | `client.model` | Embers session | 1.12 JSON element models drawn in 1.7.10 |
+| `perf` | Embers session | `MagicScheduler` (machines don't tick: one bounded loop a tick, workers sleep until woken) and `Cost` (`/vmagic cost`, and `/valier cost` once Valier Tweaks has a MAGIC part) |
+| `compat` | Embers session | `ValierTweaks`: reflection helpers to build Valier pipes, barrels and Grid blocks in self-tests (Valier Tweaks stays optional) |
 | `socket` | reserved | `ISocketable`, NBT `ValierMagic.Sockets` (see docs/VALIER-MAGIC-PROPOSAL.md) |
 | `codex`, `material`, `energy.starlight` | Sorcery session | journal framework, GT materials (Dawnstone, Starmetal), Starlight API |
 
-Commands: `/vmagic retrogen status|pause|resume`, `/vmagic features`, `/vmagic structures` (ops).
+Commands: `/vmagic retrogen status|pause|resume`, `/vmagic features`, `/vmagic structures`, `/vmagic cost` (ops).
 
 The plan for merging the schools: `docs/VALIER-MAGIC-PROPOSAL.md`.

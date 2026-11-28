@@ -46,3 +46,29 @@ says what was decided and why.
 8. **Linking UX:** as in 1.12: right-click the receptor with the Tinker's Hammer, then the emitter. Range is capped at
    32 blocks (Embers had no cap; bursts fade after ~30 blocks anyway).
 9. **Sounds:** one-shot only in this slice; machine loop sounds come later.
+
+## Performance and Valier integration (28 Nov, user's requirement)
+The user asked for performance like every Valier mod, and for Valier pipes, barrels and Grid to work with it.
+
+10. **No server ticking.**
+    - Every Embers tile entity returns `canUpdate() false` on the server.
+    - Machines are workers in the core's `MagicScheduler`: one loop at the end of each server tick, within
+      `performance.budgetMs` (1.0). Each machine says when it next has work (bore: every tick while fuelled;
+      activator: once per item; emitters: every 5 ticks; receptors: every 2 ticks while holding ember; melter and
+      mixer: steps of 10 and 5 ticks while working).
+    - Machines sleep when idle and wake on items, fluids or ember changing, a neighbour or redstone change, or a new
+      link.
+    - Only machines with moving parts or particles tick, and only on the client.
+11. **Measured, not guessed:** `/vmagic cost` shows time per part. The `embers.perf` self-test runs 64 firing
+    emitter-receptor links plus 160 idle machines and requires the loop to stay well under 1 ms a tick.
+    - Valier Tweaks' `/valier cost` gets the same numbers once its `ValierCost.Part` has a `MAGIC` entry (asked of the
+      main session).
+12. **Pipes, barrels:** machines use only `IInventory`/`ISidedInventory`/`IFluidHandler`, so Valier item and fluid
+    pipes, hoppers, barrels and Barrel Controllers work as with any block. Test steps `embers.vtpipes` and
+    `embers.vtbarrels` build them through reflection (`com.valier.magic.compat.ValierTweaks`). Valier Tweaks stays
+    optional.
+13. **GregTech power:** the **Ember Dynamo** (1 ember → 4 EU, 32 V, 2 A a tick) is an `IEnergyConnected` source, and
+    the **Ember Kindler** (8 EU → 1 ember, up to 128 EU a tick) is an `IEnergyConnected` sink.
+    - GT cables and machines and Valier Grid Plugs and Points connect to them; a round trip loses half.
+    - Recipes need LV parts (hull, motor or circuit, tin cable).
+    - Models: Embers' Wildfire Stirling (dynamo) and Copper Charger (kindler).

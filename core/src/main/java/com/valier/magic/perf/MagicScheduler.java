@@ -104,6 +104,15 @@ public final class MagicScheduler {
         schedule(w, k, 1);
     }
 
+    /** Runs the worker within {@code delay} ticks: keeps an earlier plan, otherwise brings it forward. Server only. */
+    public void soon(World w, Worker k, int delay) {
+        if (w == null || w.isRemote) return;
+        Queue q = queues.get(w);
+        Entry e = q == null ? null : q.all.get(k);
+        if (e != null && q.due.contains(e) && e.due <= tick + Math.max(1, delay)) return;
+        schedule(w, k, delay);
+    }
+
     public void remove(World w, Worker k) {
         Queue q = queues.get(w);
         if (q == null) return;

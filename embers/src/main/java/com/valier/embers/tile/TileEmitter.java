@@ -8,16 +8,20 @@ import net.minecraft.tileentity.TileEntity;
 import com.valier.embers.EmbersConfig;
 import com.valier.embers.ValierEmbers;
 import com.valier.embers.block.BlockFacing;
+import com.valier.embers.block.BlockModelBase;
 import com.valier.embers.entity.EntityEmberPacket;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberPacketTarget;
 import com.valier.magic.energy.ember.IEmberStorage;
+import com.valier.magic.perf.MagicScheduler;
 
 /**
  * Ember Emitter (Embers' TileEntityEmitter): every 5 ticks pulls {@code emitterPull} from the block behind it; once a
  * second, while powered by redstone, fires a burst of up to {@code emitterBurst} at its linked receptor (linked with
  * the
- * Tinker's Hammer), if the receptor isn't full.
+ * Tinker's Hammer), if the receptor isn't full. Sleeps when it is full and can't fire (a redstone or neighbour change,
+ * or
+ * a new link, wakes it); looks again only every second while its source is empty.
  */
 public class TileEmitter extends TileBase implements IEmberStorage {
 
@@ -25,6 +29,8 @@ public class TileEmitter extends TileBase implements IEmberStorage {
 
     public boolean hasTarget;
     public int tx, ty, tz;
+    private boolean powered, poweredKnown;
+    private long lastFire = -1000;
     private final int offset = new Random().nextInt(20);
     /** Self-tests: bursts fired. */
     public int bursts;
@@ -39,45 +45,61 @@ public class TileEmitter extends TileBase implements IEmberStorage {
         ty = y;
         tz = z;
         sync();
+        wake();
     }
 
     @Override
-    protected void serverTick() {
+    public void neighborChanged() {
+        poweredKnown = false;
+        wake();
+    }
+
+    @Override
+    protected int serverWork(long now) {
         int meta = getBlockMetadata();
-        if (ticks % 5 == 0 && ember.getEmber() < ember.getEmberCapacity()) {
+        if (!poweredKnown) {
+            powered = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord);
+            poweredKnown = true;
+        }
+        boolean pulled = false, sourceEmpty = true;
+        if (ember.getEmber() < ember.getEmberCapacity()) {
             int[] b = BlockFacing.behind(xCoord, yCoord, zCoord, meta);
             TileEntity src = worldObj.getTileEntity(b[0], b[1], b[2]);
             if (src instanceof IEmberStorage s && s.givesEmberTo(meta) && s.getEmber() > 0) {
+                sourceEmpty = false;
                 double got = s.removeEmber(
-                    Math.min(EmbersConfig.emitterPull, ember.getEmberCapacity() - ember.getEmber()),
+                    Math.min(
+                        EmbersConfig.emitterPull * Math.max(1, elapsed(now, 20) / 5),
+                        ember.getEmberCapacity() - ember.getEmber()),
                     false);
                 ember.addEmber(got, false);
-                if (got > 0) markDirty();
+                pulled = got > 0;
             }
         }
-        if ((ticks + offset) % 20 == 0 && hasTarget
+        boolean canFire = hasTarget && powered;
+        if (canFire && now - lastFire >= 20
+            && (now + offset) % 20 < 5
             && ember.getEmber() > EmbersConfig.emitterPull
-            && worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord)
             && worldObj.blockExists(tx, ty, tz)) {
             TileEntity t = worldObj.getTileEntity(tx, ty, tz);
             if (t instanceof IEmberPacketTarget target && target.wantsPacket()) {
                 double v = Math.min(EmbersConfig.emitterBurst, ember.getEmber());
                 ember.removeEmber(v, false);
-                int[] d = com.valier.embers.block.BlockModelBase.DIRS[meta % 6];
+                int[] d = BlockModelBase.DIRS[meta % 6];
                 double vy = d[1] != 0 ? 0.5 * d[1] : -0.01;
-                EntityEmberPacket p = new EntityEmberPacket(
-                    worldObj,
-                    xCoord + 0.5,
-                    yCoord + 0.5,
-                    zCoord + 0.5,
-                    0.5 * d[0],
-                    vy,
-                    0.5 * d[2],
-                    tx,
-                    ty,
-                    tz,
-                    v);
-                worldObj.spawnEntityInWorld(p);
+                worldObj.spawnEntityInWorld(
+                    new EntityEmberPacket(
+                        worldObj,
+                        xCoord + 0.5,
+                        yCoord + 0.5,
+                        zCoord + 0.5,
+                        0.5 * d[0],
+                        vy,
+                        0.5 * d[2],
+                        tx,
+                        ty,
+                        tz,
+                        v));
                 worldObj.playSoundEffect(
                     xCoord + 0.5,
                     yCoord + 0.5,
@@ -86,9 +108,13 @@ public class TileEmitter extends TileBase implements IEmberStorage {
                     1f,
                     1f);
                 bursts++;
-                markDirty();
+                lastFire = now;
             }
         }
+        if (pulled || canFire) markDirty();
+        boolean full = ember.getEmber() >= ember.getEmberCapacity();
+        if (!canFire && (full || sourceEmpty && ember.getEmber() <= 0)) return full ? MagicScheduler.SLEEP : 20;
+        return sourceEmpty && !canFire ? 20 : 5;
     }
 
     @Override

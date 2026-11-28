@@ -62,7 +62,7 @@ public final class Content {
     // blocks
     public static Block archaicBricks, archaicEdge, archaicLight, ashenTile, ashenBrick, caminiteBricks, mechCore,
         emberBore, mechEdge, activator, emitter, receiver, copperCell, emberDial, melter, stamper, stampBase, bin,
-        mixer;
+        mixer, emberDynamo, emberKindler;
 
     public static void register() {
         dustEmber = item(new ItemSimple("dust_ember"));
@@ -108,6 +108,8 @@ public final class Content {
         stampBase = block(new BlockStampBase(), null);
         bin = block(new BlockBin(), null);
         mixer = block(new BlockMixer(), ItemBlockTwoPart.class);
+        emberDynamo = block(new com.valier.embers.block.BlockEmberDynamo(), null);
+        emberKindler = block(new com.valier.embers.block.BlockEmberKindler(), null);
 
         tile(TileBore.class, "bore");
         tile(TileActivatorBottom.class, "activator_bottom");
@@ -122,6 +124,8 @@ public final class Content {
         tile(TileBin.class, "bin");
         tile(TileMixerBottom.class, "mixer_bottom");
         tile(TileMixerTop.class, "mixer_top");
+        tile(com.valier.embers.tile.TileEmberDynamo.class, "ember_dynamo");
+        tile(com.valier.embers.tile.TileEmberKindler.class, "ember_kindler");
     }
 
     private static Item item(Item item) {

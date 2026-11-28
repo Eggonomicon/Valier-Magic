@@ -78,6 +78,7 @@ public final class EmbersSelfTests {
         SelfTests.register("embers.chain", Chain::new);
         SelfTests.register("embers.ruins", Ruins::new);
         SelfTests.register("embers.golem", Golem::new);
+        EmbersIntegrationTests.register();
     }
 
     static Fluid molten(String metal) {
@@ -481,8 +482,9 @@ public final class EmbersSelfTests {
                     check(
                         top.fill(ForgeDirection.UP, new FluidStack(FluidRegistry.WATER, 100), true) == 0,
                         "nothing can be piped in");
-                    w.spawnEntityInWorld(
-                        new EntityItem(w, x0 + 0.5, 7.2, z0 + 0.5, gt(OrePrefixes.ingot, Materials.Tin)));
+                    EntityItem drop = new EntityItem(w, x0 + 0.5, 7.2, z0 + 0.5, gt(OrePrefixes.ingot, Materials.Tin));
+                    drop.motionX = drop.motionY = drop.motionZ = 0; // no random toss off the 1-block top
+                    w.spawnEntityInWorld(drop);
                     phase = 2;
                 }
                 case 2 -> {

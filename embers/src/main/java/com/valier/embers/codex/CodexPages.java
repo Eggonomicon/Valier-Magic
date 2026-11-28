@@ -9,8 +9,8 @@ public final class CodexPages {
 
     private CodexPages() {}
 
-    public static final String[][] CATEGORIES = {
-        { "world", "ores", "ancient_golem", "archaic_brick", "bore" }, { "mechanisms", "caminite", "hammer",
-            "activator", "emitters", "receivers", "copper_cell", "dials", "mechanical_core" },
+    public static final String[][] CATEGORIES = { { "world", "ores", "ancient_golem", "archaic_brick", "bore" },
+        { "mechanisms", "caminite", "hammer", "activator", "emitters", "receivers", "copper_cell", "dials",
+            "mechanical_core", "dynamo", "kindler" },
         { "metallurgy", "melter", "stamper", "bin", "mixer" }, { "valier", "credits" } };
 }

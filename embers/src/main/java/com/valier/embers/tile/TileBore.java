@@ -10,6 +10,7 @@ import net.minecraft.util.AxisAlignedBB;
 import com.valier.embers.Content;
 import com.valier.embers.EmbersConfig;
 import com.valier.embers.world.EmberDensity;
+import com.valier.magic.perf.MagicScheduler;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -18,7 +19,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Ember Bore (Embers' TileEntityEmberBore): burns {@code bore.fuelPerTick} furnace burn-ticks a tick; every
  * {@code bore.digTicks} ticks, at or below {@code bore.maxY}, a dig succeeds with the chance of the ember density at
  * its
- * x, z and yields one Ember Crystal, Shard or Grit (weights 20/60/20). Slots 0-7 are output, slot 8 is fuel.
+ * x, z and yields one Ember Crystal, Shard or Grit (weights 20/60/20). Slots 0-7 are output, slot 8 is fuel. It works
+ * every tick while it has fuel and sleeps without (fuel going in wakes it).
  */
 public class TileBore extends TileInventory {
 
@@ -44,8 +46,22 @@ public class TileBore extends TileInventory {
     }
 
     @Override
-    protected void serverTick() {
+    protected boolean clientTicks() {
+        return true;
+    }
+
+    @Override
+    protected int serverWork(long now) {
         boolean was = running;
+        int n = elapsed(now, 20); // normally 1; catches up if the scheduler's budget made it wait
+        for (int i = 0; i < n; i++) tickOnce();
+        if (running != was) sync();
+        boolean hasFuel = ticksFueled >= EmbersConfig.boreFuelPerTick
+            || slots[FUEL] != null && TileEntityFurnace.getItemBurnTime(slots[FUEL]) > 0;
+        return hasFuel ? 1 : MagicScheduler.SLEEP;
+    }
+
+    private void tickOnce() {
         running = false;
         digClock++;
         if (ticksFueled >= EmbersConfig.boreFuelPerTick) {
@@ -75,7 +91,6 @@ public class TileBore extends TileInventory {
                 }
             }
         }
-        if (running != was) sync();
     }
 
     private ItemStack roll() {
@@ -128,6 +143,7 @@ public class TileBore extends TileInventory {
     @Override
     protected void onSlotsChanged() {
         markDirty();
+        wake();
     }
 
     @Override

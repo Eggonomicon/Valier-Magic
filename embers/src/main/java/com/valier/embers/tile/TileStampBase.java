@@ -25,6 +25,24 @@ public class TileStampBase extends TileInventory implements IFluidHandler {
         return true;
     }
 
+    /** A Stamper two blocks away facing this base is told something changed. */
+    void wakeStampers() {
+        if (worldObj == null || worldObj.isRemote) return;
+        for (int s = 0; s < 6; s++) {
+            int[] d = com.valier.embers.block.BlockModelBase.DIRS[s];
+            int x = xCoord - 2 * d[0], y = yCoord - 2 * d[1], z = zCoord - 2 * d[2];
+            if (!worldObj.blockExists(x, y, z)) continue;
+            net.minecraft.tileentity.TileEntity te = worldObj.getTileEntity(x, y, z);
+            if (te instanceof TileStamper st && te.getBlockMetadata() % 6 == s) st.wake();
+        }
+    }
+
+    @Override
+    protected void onSlotsChanged() {
+        super.onSlotsChanged();
+        wakeStampers();
+    }
+
     @Override
     protected int[] handInsertSlots() {
         return new int[] { 0 };
@@ -53,7 +71,10 @@ public class TileStampBase extends TileInventory implements IFluidHandler {
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
         int n = tank.fill(resource, doFill);
-        if (n > 0 && doFill) syncSoon();
+        if (n > 0 && doFill) {
+            syncSoon();
+            wakeStampers();
+        }
         return n;
     }
 

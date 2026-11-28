@@ -71,6 +71,14 @@ public class BlockModelBase extends Block {
         return renderId;
     }
 
+    /** Tells the machine a neighbour changed (redstone, a new block): it wakes and refreshes what it caches. */
+    @Override
+    public void onNeighborBlockChange(World w, int x, int y, int z, Block neighbour) {
+        if (w.isRemote) return;
+        TileEntity te = w.getTileEntity(x, y, z);
+        if (te instanceof com.valier.embers.tile.TileBase b) b.neighborChanged();
+    }
+
     /** Tile entity for this metadata, or null. */
     protected TileEntity tile(int meta) {
         return null;

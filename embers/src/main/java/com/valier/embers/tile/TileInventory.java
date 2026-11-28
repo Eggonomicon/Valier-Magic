@@ -71,6 +71,7 @@ public abstract class TileInventory extends TileBase implements ISidedInventory 
     /** Called when slots change; syncs to clients (renderers show the items). */
     protected void onSlotsChanged() {
         syncSoon();
+        wake();
     }
 
     public void dropAll() {

@@ -45,6 +45,11 @@ public final class EmbersConfig {
     public static double mixerCapacity = 8000, mixerEmberPerTick = 4;
     public static int mixerTank = 8000;
 
+    // energy (GregTech EU)
+    public static double euPerEmber = 4, euPerEmberIn = 8;
+    public static long dynamoVolts = 32, dynamoAmps = 2, kindlerEuPerTick = 128;
+    public static double dynamoCapacity = 8000, kindlerCapacity = 8000;
+
     // world
     public static int ruinRegion = 8;
     public static double ruinChance = 0.35;
@@ -119,6 +124,19 @@ public final class EmbersConfig {
         mixerEmberPerTick = c.get(x, "emberPerTick", mixerEmberPerTick, "Upstream: 2.")
             .getDouble();
 
+        String en = "energy";
+        c.setCategoryComment(
+            en,
+            "Ember Dynamo (ember to GregTech EU) and Ember Kindler (EU to ember). A loop through both always loses energy.");
+        euPerEmber = c.get(en, "euPerEmber", euPerEmber, "EU the Dynamo makes from one ember.")
+            .getDouble();
+        euPerEmberIn = c
+            .get(en, "euPerEmberIn", euPerEmberIn, "EU the Kindler needs for one ember (keep above euPerEmber).")
+            .getDouble();
+        dynamoVolts = c.getInt("dynamoVolts", en, (int) dynamoVolts, 8, 2048, "Voltage the Dynamo sends at (32 = LV).");
+        dynamoAmps = c.getInt("dynamoAmps", en, (int) dynamoAmps, 1, 16, "Most amps a tick the Dynamo sends.");
+        kindlerEuPerTick = c
+            .getInt("kindlerEuPerTick", en, (int) kindlerEuPerTick, 1, 1 << 20, "Most EU a tick the Kindler takes.");
         String w = "world";
         ruinRegion = c
             .getInt("ruinRegionChunks", w, ruinRegion, 2, 64, "One Small Ruin candidate per this many chunks square.");

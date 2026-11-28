@@ -13,6 +13,7 @@ import com.valier.embers.net.EmbersNet;
 import com.valier.embers.recipe.StampingRecipes;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberStorage;
+import com.valier.magic.perf.MagicScheduler;
 
 /**
  * Stamper (Embers' TileEntityStamper): with a Stamp Base two blocks in front, a stamp inside and a matching recipe,
@@ -23,7 +24,7 @@ import com.valier.magic.energy.ember.IEmberStorage;
 public class TileStamper extends TileInventory implements IEmberStorage {
 
     public boolean powered, prevPowered;
-    private int clock;
+    private long clock; // scheduler tick of the last stamp, retract or first sight of a recipe
     /** Self-tests: stamps made. */
     public int stamped;
 
@@ -33,59 +34,79 @@ public class TileStamper extends TileInventory implements IEmberStorage {
     }
 
     @Override
-    public void updateEntity() {
-        prevPowered = powered;
-        super.updateEntity();
+    protected boolean clientTicks() {
+        return true; // the arm's animation
     }
 
     @Override
-    protected void serverTick() {
-        clock++;
+    protected void clientTick() {
+        prevPowered = powered;
+    }
+
+    @Override
+    protected void onEmberChanged() {
+        if (!powered) wake();
+    }
+
+    /**
+     * One stamp every {@code stamper.stampTime} ticks while a recipe matches; the arm goes back up
+     * {@code stamper.retractTime} ticks after each stamp. Sleeps while nothing matches (the stamp, the base's item or
+     * metal changing, or ember arriving, wakes it).
+     */
+    @Override
+    protected int serverWork(long now) {
         int meta = getBlockMetadata();
+        if (powered) {
+            long left = EmbersConfig.retractTime - (now - clock);
+            if (left > 0) return (int) left;
+            retract();
+            clock = now;
+            return EmbersConfig.stampTime;
+        }
         int[] b = BlockFacing.front(xCoord, yCoord, zCoord, meta, 2);
         TileEntity bt = worldObj.getTileEntity(b[0], b[1], b[2]);
-        if (!(bt instanceof TileStampBase base)) {
-            if (powered) retract();
-            return;
-        }
+        if (!(bt instanceof TileStampBase base)) return MagicScheduler.SLEEP;
         FluidStack fluid = base.tank.getFluid();
         StampingRecipes.Recipe r = StampingRecipes.find(slots[0], base.slots[0], fluid);
-        if (!powered && r != null && clock >= EmbersConfig.stampTime && ember.getEmber() >= EmbersConfig.stamperEmber) {
-            ember.removeEmber(EmbersConfig.stamperEmber, false);
-            powered = true;
-            clock = 0;
-            ItemStack out = r.output.copy();
-            if (r.consumesItem) {
-                base.slots[0].stackSize--;
-                if (base.slots[0].stackSize <= 0) base.slots[0] = null;
-            }
-            if (r.fluidAmount > 0) base.tank.drain(r.fluidAmount, true);
-            base.syncSoon();
-            int[] o = BlockFacing.front(xCoord, yCoord, zCoord, meta, 3);
-            TileEntity ot = worldObj.getTileEntity(o[0], o[1], o[2]);
-            if (ot instanceof TileBin bin) out = bin.insert(out, new int[] { 0 }, false);
-            if (out != null) {
-                int[] g = BlockFacing.front(xCoord, yCoord, zCoord, meta, 1);
-                EntityItem e = new EntityItem(worldObj, g[0] + 0.5, g[1] + 0.5, g[2] + 0.5, out);
-                e.motionX = e.motionY = e.motionZ = 0;
-                worldObj.spawnEntityInWorld(e);
-            }
-            stamped++;
-            worldObj.playSoundEffect(
-                xCoord + 0.5,
-                yCoord + 0.5,
-                zCoord + 0.5,
-                ValierEmbers.MODID + ":block.stamper.down",
-                1f,
-                1f);
-            EmbersNet.fx(worldObj, 2, b[0] + 0.5, b[1] + 1.0, b[2] + 0.5);
-            sync();
-        } else if (powered && clock >= EmbersConfig.retractTime) retract();
+        if (r == null) return MagicScheduler.SLEEP;
+        if (clock <= 0) clock = now; // first sight of a recipe: the stamp time starts
+        long left = EmbersConfig.stampTime - (now - clock);
+        if (left > 0) return (int) left;
+        if (ember.getEmber() < EmbersConfig.stamperEmber) return 20;
+        ember.removeEmber(EmbersConfig.stamperEmber, false);
+        powered = true;
+        clock = now;
+        ItemStack out = r.output.copy();
+        if (r.consumesItem) {
+            base.slots[0].stackSize--;
+            if (base.slots[0].stackSize <= 0) base.slots[0] = null;
+        }
+        if (r.fluidAmount > 0) base.tank.drain(r.fluidAmount, true);
+        base.syncSoon();
+        int[] o = BlockFacing.front(xCoord, yCoord, zCoord, meta, 3);
+        TileEntity ot = worldObj.getTileEntity(o[0], o[1], o[2]);
+        if (ot instanceof TileBin bin) out = bin.insert(out, new int[] { 0 }, false);
+        if (out != null) {
+            int[] g = BlockFacing.front(xCoord, yCoord, zCoord, meta, 1);
+            EntityItem e = new EntityItem(worldObj, g[0] + 0.5, g[1] + 0.5, g[2] + 0.5, out);
+            e.motionX = e.motionY = e.motionZ = 0;
+            worldObj.spawnEntityInWorld(e);
+        }
+        stamped++;
+        worldObj.playSoundEffect(
+            xCoord + 0.5,
+            yCoord + 0.5,
+            zCoord + 0.5,
+            ValierEmbers.MODID + ":block.stamper.down",
+            1f,
+            1f);
+        EmbersNet.fx(worldObj, 2, b[0] + 0.5, b[1] + 1.0, b[2] + 0.5);
+        sync();
+        return EmbersConfig.retractTime;
     }
 
     private void retract() {
         powered = false;
-        clock = 0;
         worldObj.playSoundEffect(
             xCoord + 0.5,
             yCoord + 0.5,
@@ -140,13 +161,13 @@ public class TileStamper extends TileInventory implements IEmberStorage {
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
         tag.setBoolean("Powered", powered);
-        tag.setInteger("Clock", clock);
+
     }
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         powered = tag.getBoolean("Powered");
-        clock = tag.getInteger("Clock");
+        clock = 0;
     }
 }

@@ -7,7 +7,10 @@ import com.valier.embers.ValierEmbers;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberStorage;
 
-/** Ember Activator top: holds the ember (16000); emitters on it pull from it. Glows while it holds ember. */
+/**
+ * Ember Activator top: holds the ember (16000); emitters on it pull from it. No server work at all; on the client it
+ * glows while it holds ember.
+ */
 public class TileActivatorTop extends TileBase implements IEmberStorage {
 
     private final Random rand = new Random();
@@ -19,6 +22,11 @@ public class TileActivatorTop extends TileBase implements IEmberStorage {
     @Override
     public boolean acceptsEmberFrom(int side) {
         return false;
+    }
+
+    @Override
+    protected boolean clientTicks() {
+        return true;
     }
 
     @Override

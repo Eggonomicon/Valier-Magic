@@ -7,10 +7,11 @@ import com.valier.embers.block.BlockFacing;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberPacketTarget;
 import com.valier.magic.energy.ember.IEmberStorage;
+import com.valier.magic.perf.MagicScheduler;
 
 /**
  * Ember Receptor (Embers' TileEntityReceiver): catches bursts (up to 2000 held; a burst that overflows loses the rest)
- * and every 2 ticks pushes {@code receptorPush} into the block it sits on.
+ * and pushes {@code receptorPush} every 2 ticks into the block it sits on. Sleeps while empty; a burst wakes it.
  */
 public class TileReceiver extends TileBase implements IEmberStorage, IEmberPacketTarget {
 
@@ -23,19 +24,19 @@ public class TileReceiver extends TileBase implements IEmberStorage, IEmberPacke
     }
 
     @Override
-    protected void serverTick() {
-        if (ticks % 2 != 0 || ember.getEmber() <= 0) return;
+    protected int serverWork(long now) {
+        if (ember.getEmber() <= 0) return MagicScheduler.SLEEP;
         int meta = getBlockMetadata();
         int[] b = BlockFacing.behind(xCoord, yCoord, zCoord, meta);
         TileEntity t = worldObj.getTileEntity(b[0], b[1], b[2]);
-        if (t instanceof IEmberStorage s && s.acceptsEmberFrom(meta)) {
-            double put = s.addEmber(Math.min(EmbersConfig.receptorPush, ember.getEmber()), false);
-            if (put > 0) {
-                ember.removeEmber(put, false);
-                t.markDirty();
-                markDirty();
-            }
-        }
+        if (!(t instanceof IEmberStorage s) || !s.acceptsEmberFrom(meta)) return 20;
+        double want = EmbersConfig.receptorPush * Math.max(1, elapsed(now, 20) / 2);
+        double put = s.addEmber(Math.min(want, ember.getEmber()), false);
+        if (put <= 0) return 20; // the block behind is full: look again in a second
+        ember.removeEmber(put, false);
+        t.markDirty();
+        markDirty();
+        return ember.getEmber() > 0 ? 2 : MagicScheduler.SLEEP;
     }
 
     @Override
@@ -44,6 +45,7 @@ public class TileReceiver extends TileBase implements IEmberStorage, IEmberPacke
         received += amount;
         double took = ember.addEmber(amount, false);
         markDirty();
+        wake();
         return took;
     }
 

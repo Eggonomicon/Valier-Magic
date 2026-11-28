@@ -13,9 +13,12 @@ public class TileBin extends TileInventory {
         super(1);
     }
 
+    /** Catches items dropped into it (every second, only while it has room); sleeps when full. */
     @Override
-    protected void serverTick() {
-        if (ticks % 4 != 0) return;
+    protected int serverWork(long now) {
+        ItemStack in = slots[0];
+        if (in != null && in.stackSize >= Math.min(getInventoryStackLimit(), in.getMaxStackSize()))
+            return com.valier.magic.perf.MagicScheduler.SLEEP;
         @SuppressWarnings("unchecked")
         List<EntityItem> items = worldObj.getEntitiesWithinAABB(
             EntityItem.class,
@@ -26,6 +29,7 @@ public class TileBin extends TileInventory {
             if (rest == null) e.setDead();
             else e.setEntityItemStack(rest);
         }
+        return 20;
     }
 
     @Override

@@ -15,6 +15,7 @@ import net.minecraftforge.fluids.IFluidHandler;
 
 import com.valier.embers.EmbersConfig;
 import com.valier.embers.recipe.MeltingRecipes;
+import com.valier.magic.perf.MagicScheduler;
 
 /**
  * Melter top: one item slot (right-click, hoppers, or items dropped onto it) and a 4000 mB tank of molten metal that
@@ -28,9 +29,12 @@ public class TileMelterTop extends TileInventory implements IFluidHandler {
         super(1);
     }
 
+    /** Picks up items dropped onto it (every second, only while its slot has room); sleeps when full. */
     @Override
-    protected void serverTick() {
-        if (ticks % 10 != 0) return;
+    protected int serverWork(long now) {
+        ItemStack in = slots[0];
+        if (in != null && in.stackSize >= Math.min(getInventoryStackLimit(), in.getMaxStackSize()))
+            return MagicScheduler.SLEEP;
         @SuppressWarnings("unchecked")
         List<EntityItem> items = worldObj.getEntitiesWithinAABB(
             EntityItem.class,
@@ -41,6 +45,13 @@ public class TileMelterTop extends TileInventory implements IFluidHandler {
             if (rest == null) e.setDead();
             else e.setEntityItemStack(rest);
         }
+        return 20;
+    }
+
+    @Override
+    protected void onSlotsChanged() {
+        super.onSlotsChanged();
+        wakeAt(xCoord, yCoord - 1, zCoord); // the bottom melts what is here
     }
 
     @Override
@@ -91,7 +102,10 @@ public class TileMelterTop extends TileInventory implements IFluidHandler {
     @Override
     public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
         FluidStack d = tank.drain(maxDrain, doDrain);
-        if (d != null && doDrain) syncSoon();
+        if (d != null && doDrain) {
+            syncSoon();
+            wakeAt(xCoord, yCoord - 1, zCoord); // room again: the bottom may melt
+        }
         return d;
     }
 

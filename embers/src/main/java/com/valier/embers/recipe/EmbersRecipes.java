@@ -203,6 +203,60 @@ public final class EmbersRecipes {
             'I',
             "plateIron");
 
+        // the LV links to GregTech power
+        shaped(
+            new ItemStack(Content.emberDynamo),
+            "PRP",
+            "MHM",
+            "PCP",
+            'P',
+            "plateBronze",
+            'R',
+            Content.receiver,
+            'M',
+            gregtech.api.enums.ItemList.Electric_Motor_LV.get(1),
+            'H',
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            'C',
+            "cableGt01Tin");
+        shaped(
+            new ItemStack(Content.emberKindler),
+            "PEP",
+            "CHC",
+            "PWP",
+            'P',
+            "plateBronze",
+            'E',
+            Content.emitter,
+            'C',
+            gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.LV)
+                .toString(),
+            'H',
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            'W',
+            "cableGt01Tin");
+        assembler(
+            new ItemStack(Content.emberDynamo),
+            20,
+            new ItemStack(Content.receiver),
+            gregtech.api.enums.ItemList.Electric_Motor_LV.get(2),
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            "plateBronze",
+            4,
+            "cableGt01Tin",
+            1);
+        assembler(
+            new ItemStack(Content.emberKindler),
+            20,
+            new ItemStack(Content.emitter),
+            gregtech.api.enums.ItemList.Hull_LV.get(1),
+            gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.LV)
+                .toString(),
+            2,
+            "plateBronze",
+            4,
+            "cableGt01Tin",
+            1);
         assembler(new ItemStack(Content.mechCore), 10, "plateIron", 4, "plateLead", 1, new ItemStack(Items.compass));
         assembler(
             new ItemStack(Content.emberBore),

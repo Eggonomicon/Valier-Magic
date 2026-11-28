@@ -27,6 +27,11 @@ public class TileMixerTop extends TileBase implements IEmberStorage, IFluidHandl
     }
 
     @Override
+    protected void onEmberChanged() {
+        wakeAt(xCoord, yCoord - 1, zCoord); // the bottom mixes with this ember
+    }
+
+    @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
         return 0;
     }
@@ -43,7 +48,10 @@ public class TileMixerTop extends TileBase implements IEmberStorage, IFluidHandl
     @Override
     public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
         FluidStack d = tank.drain(maxDrain, doDrain);
-        if (d != null && doDrain) syncSoon();
+        if (d != null && doDrain) {
+            syncSoon();
+            wakeAt(xCoord, yCoord - 1, zCoord); // room again
+        }
         return d;
     }
 

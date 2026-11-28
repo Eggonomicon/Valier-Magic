@@ -41,6 +41,8 @@ BLOCK_MODELS = {
     'bin': ('bin', None),
     'mech_core': ('mech_core', None),
     'archaic_edge': ('archaic_edge_straight', None),
+    'ember_dynamo': ('stirling', None),
+    'ember_kindler': ('charger', None),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png

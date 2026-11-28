@@ -54,6 +54,11 @@ Changes: model texture names rewritten for Minecraft 1.7.10, textures from other
 | `textures/blocks/archaic_tile.png` | `textures/blocks/archaic_tile.png` | `6e80020668c74641` |
 | `textures/blocks/mnemonic_off.png` | `textures/blocks/mnemonic_off.png` | `47df2e78c78c06b5` |
 | `models/block/archaic_edge.json` | `models/block/archaic_edge_straight.json (texture names rewritten)` | `eb38e80894bd8b32` |
+| `textures/blocks/stirling_top.png` | `textures/blocks/stirling_top.png` | `58dad116b8a6695d` |
+| `textures/blocks/stirling_side.png` | `textures/blocks/stirling_side.png` | `2d4e75110af86e76` |
+| `models/block/ember_dynamo.json` | `models/block/stirling.json (texture names rewritten)` | `f5444a4b56d6478d` |
+| `textures/blocks/dawn_stone_rim.png` | `textures/blocks/dawn_stone_rim.png` | `3c3c886f101e3c8c` |
+| `models/block/ember_kindler.json` | `models/block/charger.json (texture names rewritten)` | `0911cfba7813c62e` |
 | `textures/blocks/archaic_bricks.png` | `textures/blocks/archaic_bricks.png` | `0c6604caa54d73d7` |
 | `textures/blocks/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |

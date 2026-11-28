@@ -11,6 +11,7 @@ import net.minecraftforge.fluids.IFluidHandler;
 
 import com.valier.embers.EmbersConfig;
 import com.valier.embers.recipe.MixingRecipes;
+import com.valier.magic.perf.MagicScheduler;
 
 /**
  * Mixer Centrifuge bottom (Embers' TileEntityMixerBottom): four 8000 mB input tanks, one per side (north, south, west,
@@ -27,29 +28,47 @@ public class TileMixerBottom extends TileBase implements IFluidHandler {
         for (int i = 0; i < 4; i++) tanks[i] = new FluidTank(EmbersConfig.mixerTank);
     }
 
+    private boolean active;
+
+    /**
+     * Mixes one recipe unit per tick, in steps of up to 5 ticks while a recipe matches; sleeps otherwise (filling a
+     * tank, draining the output, or ember arriving at the top wakes it).
+     */
     @Override
-    protected void serverTick() {
+    protected int serverWork(long now) {
+        boolean was = active;
+        active = false;
         TileEntity t = worldObj.getTileEntity(xCoord, yCoord + 1, zCoord);
-        if (!(t instanceof TileMixerTop top)) return;
-        if (top.getEmber() < EmbersConfig.mixerEmberPerTick) return;
+        if (!(t instanceof TileMixerTop top)) return MagicScheduler.SLEEP;
         MixingRecipes.Recipe r = MixingRecipes.find(tanks);
-        if (r == null || top.tank.fill(r.output, false) < r.output.amount) return;
-        for (FluidStack need : r.inputs) {
-            int left = need.amount;
-            for (FluidTank tk : tanks) {
-                if (left <= 0) break;
-                if (tk.getFluid() != null && tk.getFluid()
-                    .isFluidEqual(need)) {
-                    FluidStack d = tk.drain(left, true);
-                    if (d != null) left -= d.amount;
+        if (r == null) return MagicScheduler.SLEEP;
+        int units = was ? elapsed(now, 5) : 1;
+        double rate = EmbersConfig.mixerEmberPerTick;
+        if (rate > 0) units = (int) Math.min(units, Math.floor(top.getEmber() / rate));
+        if (units <= 0) return 10; // waiting for ember
+        int done = 0;
+        for (; done < units; done++) {
+            if (MixingRecipes.find(tanks) != r || top.tank.fill(r.output, false) < r.output.amount) break;
+            for (FluidStack need : r.inputs) {
+                int left = need.amount;
+                for (FluidTank tk : tanks) {
+                    if (left <= 0) break;
+                    if (tk.getFluid() != null && tk.getFluid()
+                        .isFluidEqual(need)) {
+                        FluidStack d = tk.drain(left, true);
+                        if (d != null) left -= d.amount;
+                    }
                 }
             }
+            top.tank.fill(r.output.copy(), true);
+            mixed++;
         }
-        top.tank.fill(r.output.copy(), true);
-        top.removeEmber(EmbersConfig.mixerEmberPerTick, false);
-        mixed++;
+        if (done == 0) return MagicScheduler.SLEEP; // output full: draining it wakes us
+        top.removeEmber(done * rate, false);
+        active = true;
         syncSoon();
         top.syncSoon();
+        return 5;
     }
 
     private static int sideTank(ForgeDirection from) {
@@ -73,7 +92,10 @@ public class TileMixerBottom extends TileBase implements IFluidHandler {
             if (i < 0) return 0;
         }
         int n = tanks[i].fill(resource, doFill);
-        if (n > 0 && doFill) syncSoon();
+        if (n > 0 && doFill) {
+            syncSoon();
+            if (!active) wake();
+        }
         return n;
     }
 

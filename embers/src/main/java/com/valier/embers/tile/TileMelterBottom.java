@@ -12,11 +12,13 @@ import com.valier.embers.ValierEmbers;
 import com.valier.embers.recipe.MeltingRecipes;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberStorage;
+import com.valier.magic.perf.MagicScheduler;
 
 /**
  * Melter bottom (Embers' TileEntityFurnaceBottom): while the top holds a meltable item and there is room for the
  * result, uses {@code melter.emberPerTick} each tick; after {@code melter.ticksPerItem} ticks one item becomes molten
- * metal in the top's tank.
+ * metal in the top's tank. Works in steps of up to 10 ticks while melting; sleeps otherwise (the top's item or tank
+ * changing, or ember arriving, wakes it).
  */
 public class TileMelterBottom extends TileBase implements IEmberStorage {
 
@@ -31,32 +33,53 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
     }
 
     @Override
-    protected void serverTick() {
+    protected boolean clientTicks() {
+        return true;
+    }
+
+    @Override
+    protected void onEmberChanged() {
+        if (!working) wake();
+    }
+
+    @Override
+    protected int serverWork(long now) {
         boolean was = working;
+        int next = step(now, was);
+        if (working != was) sync();
+        return next;
+    }
+
+    private int step(long now, boolean was) {
         working = false;
         TileEntity t = worldObj.getTileEntity(xCoord, yCoord + 1, zCoord);
-        if (t instanceof TileMelterTop top && top.slots[0] != null) {
-            ItemStack in = top.slots[0];
-            FluidStack out = MeltingRecipes.get(in);
-            if (out != null && top.tank.fill(out, false) >= out.amount
-                && ember.getEmber() >= EmbersConfig.melterEmberPerTick) {
-                ember.removeEmber(EmbersConfig.melterEmberPerTick, false);
-                working = true;
-                if (++progress >= EmbersConfig.melterTime) {
-                    progress = 0;
-                    top.tank.fill(out, true);
-                    in.stackSize--;
-                    if (in.stackSize <= 0) top.slots[0] = null;
-                    melted++;
-                    top.syncSoon();
-                }
+        if (!(t instanceof TileMelterTop top) || top.slots[0] == null) {
+            if (progress > 0) {
+                progress = 0;
                 markDirty();
             }
-        } else if (progress > 0) {
-            progress = 0;
-            markDirty();
+            return MagicScheduler.SLEEP;
         }
-        if (working != was) sync();
+        ItemStack in = top.slots[0];
+        FluidStack out = MeltingRecipes.get(in);
+        if (out == null || top.tank.fill(out, false) < out.amount) return MagicScheduler.SLEEP;
+        double rate = EmbersConfig.melterEmberPerTick;
+        int k = Math.min(was ? elapsed(now, 10) : 1, EmbersConfig.melterTime - progress); // no head start after a sleep
+        if (rate > 0) k = (int) Math.min(k, Math.floor(ember.getEmber() / rate));
+        if (k <= 0) return 10; // waiting for ember (arriving ember wakes it sooner)
+        ember.removeEmber(k * rate, false);
+        progress += k;
+        working = true;
+        if (progress >= EmbersConfig.melterTime) {
+            progress = 0;
+            top.tank.fill(out, true);
+            in.stackSize--;
+            if (in.stackSize <= 0) top.slots[0] = null;
+            melted++;
+            top.syncSoon();
+        }
+        markDirty();
+        return Math.max(1, Math.min(10, EmbersConfig.melterTime - progress));
     }
 
     @Override
