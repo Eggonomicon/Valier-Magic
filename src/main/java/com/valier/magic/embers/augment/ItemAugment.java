@@ -18,13 +18,20 @@ import com.valier.magic.socket.SocketPower;
 public class ItemAugment extends ItemSimple implements ISocketable {
 
     /** Tiers shown in the creative tab and NEI: the ones with a recipe so far. */
-    public static final int CRAFTED_TIERS = 3;
+    public static int CRAFTED_TIERS = 4; // later ages raise it
 
     private final String socketId;
+    /** The lowest tier made (HV augments start at HV). */
+    public final int firstTier;
 
     public ItemAugment(String name, String socketId) {
+        this(name, socketId, 0);
+    }
+
+    public ItemAugment(String name, String socketId, int firstTier) {
         super(name);
         this.socketId = socketId;
+        this.firstTier = firstTier;
         setHasSubtypes(true);
         setMaxDamage(0);
         setMaxStackSize(16);
@@ -43,6 +50,6 @@ public class ItemAugment extends ItemSimple implements ISocketable {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (int t = 0; t < CRAFTED_TIERS; t++) list.add(new ItemStack(item, 1, t));
+        for (int t = firstTier; t < CRAFTED_TIERS; t++) list.add(new ItemStack(item, 1, t));
     }
 }

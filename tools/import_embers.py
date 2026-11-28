@@ -54,7 +54,16 @@ BLOCK_MODELS = {
     'socketing_table': ('alchemy_tablet', None),
     'rune_scribe': ('auto_hammer', None),
     'dawnstone_anvil': ('dawnstone_anvil', None),
-    'starforge': ('heat_coil', None),
+    'starforge': ('reaction_chamber', None),
+    # batch 3 (HV)
+    'heat_coil': ('heat_coil', None),
+    'inferno_forge': ('inferno_forge', None),
+    'inferno_edge_straight': ('inferno_forge_edge', None),
+    'inferno_edge_corner': ('inferno_forge_corner_top', None),
+    'ember_relay': ('ember_relay', None),
+    'beam_splitter': ('beam_splitter_down', None),
+    'ember_siphon': ('ember_siphon', None),
+    'geo_separator': ('geo_separator', None),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -69,6 +78,7 @@ ITEM_TEXTURES = [
     'plate_caminite_raw', 'brick_archaic', 'ancient_motive_core', 'tinker_hammer', 'codex', 'ember_meter',
     'stamp_bar', 'stamp_plate', 'stamp_flat', 'bar_stamp_raw', 'plate_stamp_raw', 'flat_stamp_raw', 'golems_eye',
     'superheater', 'blasting_core', 'aspectus_dawnstone', 'archaic_circuit', 'ember_jar', 'caster_orb',
+    'resonating_bell', 'winding_gears', 'rocket_booster', 'aspectus_iron',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',

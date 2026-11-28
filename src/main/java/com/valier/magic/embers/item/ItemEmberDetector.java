@@ -20,6 +20,7 @@ public class ItemEmberDetector extends ItemSimple {
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World w, EntityPlayer p) {
+        if (!w.isRemote) com.valier.magic.codex.Codex.event(p, "embers.gauge.used");
         if (!w.isRemote) p.addChatComponentMessage(
             new ChatComponentTranslation(
                 "valiermagic.embers.gauge.density",

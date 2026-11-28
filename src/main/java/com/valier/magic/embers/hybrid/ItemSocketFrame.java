@@ -16,7 +16,8 @@ import com.valier.magic.socket.SocketPower;
 public class ItemSocketFrame extends ItemSimple {
 
     /** Tiers with a recipe so far. */
-    public static final int[] CRAFTED = { 1, 2 };
+    public static final java.util.SortedSet<Integer> CRAFTED = new java.util.TreeSet<>(
+        java.util.Arrays.asList(1, 2, 3));
 
     public ItemSocketFrame() {
         super("socket_frame", "aspectus_dawnstone");

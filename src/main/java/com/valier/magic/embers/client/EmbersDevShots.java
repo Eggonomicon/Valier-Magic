@@ -27,6 +27,7 @@ public final class EmbersDevShots {
     private EmbersDevShots() {}
 
     public static void add() {
+        for (com.valier.magic.embers.EmbersTier t : com.valier.magic.embers.EmbersTier.loaded()) t.devShots();
         DevClient.add(new Machines());
         DevClient.add(screen("embers-2-codex.png", () -> new GuiCodex()));
         DevClient.add(screen("embers-3-codex-superheater.png", () -> new GuiCodex("superheater")));

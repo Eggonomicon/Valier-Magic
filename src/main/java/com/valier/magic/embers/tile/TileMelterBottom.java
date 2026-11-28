@@ -76,6 +76,7 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
         if (progress >= EmbersConfig.melterTime) {
             progress = 0;
             top.tank.fill(out, true);
+            com.valier.magic.embers.hv.TileGeoSeparator.melted(worldObj, top.xCoord, top.yCoord, top.zCoord, in);
             in.stackSize--;
             if (in.stackSize <= 0) top.slots[0] = null;
             melted++;
@@ -132,7 +133,7 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
         t.setInteger("Melted", melted);
         TileEntity te = worldObj.getTileEntity(xCoord, yCoord + 1, zCoord);
         if (te instanceof TileMelterTop top && top.slots[0] != null) {
-            t.setTag("In", stackTag(top.slots[0]));
+            t.setTag("Melt", stackTag(top.slots[0]));
             FluidStack out = MeltingRecipes.get(top.slots[0]);
             if (out != null && out.getFluid() != null) t.setString(
                 "F",
@@ -143,7 +144,7 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
 
     @Override
     public void wailaLines(NBTTagCompound t, List<String> tip, boolean sneaking) {
-        String in = stackName(t.getCompoundTag("In"));
+        String in = stackName(t.getCompoundTag("Melt"));
         net.minecraftforge.fluids.Fluid f = t.hasKey("F")
             ? net.minecraftforge.fluids.FluidRegistry.getFluid(t.getString("F"))
             : null;

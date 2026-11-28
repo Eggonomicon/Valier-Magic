@@ -73,7 +73,24 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `textures/blocks/embers/anvil_sides.png` | `textures/blocks/anvil_sides.png` | `a3b3a9f4b2287ca0` |
 | `textures/blocks/embers/anvil_top.png` | `textures/blocks/anvil_top.png` | `7a6b4116dee7fc3c` |
 | `models/block/embers/dawnstone_anvil.json` | `models/block/dawnstone_anvil.json (texture names rewritten)` | `c9d5207fd1cdef8f` |
-| `models/block/embers/starforge.json` | `models/block/heat_coil.json (texture names rewritten)` | `07c1603476e6fba0` |
+| `textures/blocks/embers/reaction_chamber_top.png` | `textures/blocks/reaction_chamber_top.png` | `ec3717e552424a5b` |
+| `textures/blocks/embers/reaction_chamber_side.png` | `textures/blocks/reaction_chamber_side.png` | `29e7568365da7f31` |
+| `models/block/embers/starforge.json` | `models/block/reaction_chamber.json (texture names rewritten)` | `4c5126e97811a841` |
+| `models/block/embers/heat_coil.json` | `models/block/heat_coil.json (texture names rewritten)` | `07c1603476e6fba0` |
+| `textures/blocks/embers/inferno_forge_solid.png` | `textures/blocks/inferno_forge_solid.png` | `8171c9cd129b364d` |
+| `textures/blocks/embers/copper_coil_side.png` | `textures/blocks/copper_coil_side.png` | `c1c5444069c2f01b` |
+| `models/block/embers/inferno_forge.json` | `models/block/inferno_forge.json (texture names rewritten)` | `8d39014a9a88927f` |
+| `textures/blocks/embers/inferno_forge_edge_top.png` | `textures/blocks/inferno_forge_edge_top.png` | `bd6e08efe2e799f6` |
+| `models/block/embers/inferno_edge_straight.json` | `models/block/inferno_forge_edge.json (texture names rewritten)` | `c0ffeeda61af0da1` |
+| `textures/blocks/embers/inferno_forge_edge_front.png` | `textures/blocks/inferno_forge_edge_front.png` | `207ab4a5186f84b8` |
+| `textures/blocks/embers/dawnstone_vent.png` | `textures/blocks/dawnstone_vent.png` | `e82afc29b444bb12` |
+| `models/block/embers/inferno_edge_corner.json` | `models/block/inferno_forge_corner_top.json (texture names rewritten)` | `93baebc590e3f94c` |
+| `models/block/embers/ember_relay.json` | `models/block/ember_relay.json (texture names rewritten)` | `d1c07de43484f187` |
+| `models/block/embers/beam_splitter.json` | `models/block/beam_splitter_down.json (texture names rewritten)` | `72c4b166f7a06acd` |
+| `textures/blocks/embers/siphon.png` | `textures/blocks/siphon.png` | `30efa27ae8577931` |
+| `models/block/embers/ember_siphon.json` | `models/block/ember_siphon.json (texture names rewritten)` | `f3948180c0df252d` |
+| `textures/blocks/embers/geologic_seperator_parts.png` | `textures/blocks/geologic_seperator_parts.png` | `74d361e8b147548c` |
+| `models/block/embers/geo_separator.json` | `models/block/geo_separator.json (texture names rewritten)` | `fa005cb3367be70d` |
 | `textures/blocks/embers/archaic_bricks.png` | `textures/blocks/archaic_bricks.png` | `0c6604caa54d73d7` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |
@@ -110,6 +127,11 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `textures/items/embers/archaic_circuit.png` | `textures/items/archaic_circuit.png` | `005aa5637ef83ced` |
 | `textures/items/embers/ember_jar.png` | `textures/items/ember_jar.png` | `c9b5ffbe23e49a8d` |
 | `textures/items/embers/caster_orb.png` | `textures/items/caster_orb.png` | `162a053b493a1452` |
+| `textures/items/embers/resonating_bell.png` | `textures/items/resonating_bell.png` | `82138e56bd5fc866` |
+| `textures/items/embers/winding_gears.png` | `textures/items/winding_gears.png` | `1d4c4e7d9ea40598` |
+| `textures/items/embers/winding_gears.png.mcmeta` | `textures/items/winding_gears.png.mcmeta` | `f3ef12476718e3e3` |
+| `textures/items/embers/rocket_booster.png` | `textures/items/rocket_booster.png` | `e59b484f1a57ce86` |
+| `textures/items/embers/aspectus_iron.png` | `textures/items/aspectus_iron.png` | `539b26f9372325ad` |
 | `textures/entity/embers/golem.png` | `textures/entity/golem.png` | `af4c43fb097fb2e4` |
 | `textures/entity/embers/golem_eye.png` | `textures/entity/golem_eye.png` | `57a8044eebd29a15` |
 | `textures/entity/embers/particle_glow.png` | `textures/entity/particle_glow.png` | `b2047c09bbdff150` |

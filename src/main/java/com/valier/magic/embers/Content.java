@@ -58,13 +58,14 @@ public final class Content {
     public static Item dustEmber, shardEmber, crystalEmber, blendCaminite, brickCaminite, plateCaminite,
         plateCaminiteRaw, brickArchaic, ancientMotiveCore, tinkerHammer, codex, emberDetector, stampBar, stampPlate,
         stampFlat, stampBarRaw, stampPlateRaw, stampFlatRaw, superheater, blastingCore, socketFrame, kindledCrystal,
-        runeMending, runeHaste, runeWarding, runeStencil, runeVigor, runeSundering, casterOrb, emberJar;
+        runeMending, runeHaste, runeWarding, runeStencil, runeVigor, runeSundering, casterOrb, emberJar, resonatingBell,
+        windingGears, rocketBooster, runeLumen, runeTracking;
 
     // blocks
     public static Block archaicBricks, archaicEdge, archaicLight, ashenTile, ashenBrick, caminiteBricks, mechCore,
         emberBore, mechEdge, activator, emitter, receiver, copperCell, emberDial, melter, stamper, stampBase, bin,
         mixer, emberDynamo, emberKindler, starfireHearth, emberPrism, socketingTable, runeScribe, dawnstoneAnvil,
-        starforge;
+        starforge, infernoForge, infernoEdge, heatCoil, emberRelay, beamSplitter, emberSiphon, geoSeparator;
 
     public static void register() {
         dustEmber = item(new ItemSimple("dust_ember"));
@@ -93,6 +94,17 @@ public final class Content {
         casterOrb = item(new com.valier.magic.embers.augment.ItemAugment("caster_orb", "embers.caster_orb"));
         emberJar = item(new com.valier.magic.embers.item.ItemEmberJar());
         com.valier.magic.embers.hybrid.HybridContent.registerTypes();
+        // batch 3 (HV)
+        resonatingBell = item(
+            new com.valier.magic.embers.augment.ItemAugment("resonating_bell", "embers.resonating_bell", 3));
+        windingGears = item(
+            new com.valier.magic.embers.augment.ItemAugment("winding_gears", "embers.winding_gears", 3));
+        rocketBooster = item(
+            new com.valier.magic.embers.augment.ItemAugment("rocket_booster", "embers.rocket_booster", 3));
+        runeLumen = item(new com.valier.magic.embers.hybrid.ItemRune("rune_lumen", "embers.rune_lumen", 0xFFF0A0));
+        runeTracking = item(
+            new com.valier.magic.embers.hybrid.ItemRune("rune_tracking", "embers.rune_tracking", 0xB070E0));
+        com.valier.magic.embers.hv.HvContent.registerTypes();
         stampBar = item(new ItemSimple("stamp_bar").setMaxStackSize(1));
         stampPlate = item(new ItemSimple("stamp_plate").setMaxStackSize(1));
         stampFlat = item(new ItemSimple("stamp_flat").setMaxStackSize(1));
@@ -163,6 +175,49 @@ public final class Content {
                 "plates",
                 com.valier.magic.embers.hybrid.TileStarforge::new),
             null);
+        // batch 3 (HV)
+        infernoForge = block(new com.valier.magic.embers.hv.BlockInfernoForge(), null);
+        infernoEdge = block(new com.valier.magic.embers.hv.BlockInfernoForge.Edge(), null);
+        heatCoil = block(
+            new com.valier.magic.embers.hybrid.BlockHybrid(
+                Material.iron,
+                "heat_coil",
+                "heat_coil",
+                "plates",
+                com.valier.magic.embers.hv.TileHeatCoil::new),
+            null);
+        emberRelay = block(
+            new com.valier.magic.embers.hybrid.BlockHybrid(
+                Material.iron,
+                "ember_relay",
+                "ember_relay",
+                "beam_splitter_plates",
+                com.valier.magic.embers.hv.TileEmberRelay::new),
+            null);
+        beamSplitter = block(
+            new com.valier.magic.embers.hybrid.BlockHybrid(
+                Material.iron,
+                "beam_splitter",
+                "beam_splitter",
+                "beam_splitter_center",
+                com.valier.magic.embers.hv.TileEmberRelay.Splitter::new),
+            null);
+        emberSiphon = block(
+            new com.valier.magic.embers.hybrid.BlockHybrid(
+                Material.iron,
+                "ember_siphon",
+                "ember_siphon",
+                "siphon",
+                com.valier.magic.embers.hv.TileEmberSiphon::new),
+            null);
+        geoSeparator = block(
+            new com.valier.magic.embers.hybrid.BlockHybrid(
+                Material.iron,
+                "geo_separator",
+                "geo_separator",
+                "plates",
+                com.valier.magic.embers.hv.TileGeoSeparator::new),
+            null);
 
         tile(TileBore.class, "bore");
         tile(TileActivatorBottom.class, "activator_bottom");
@@ -185,9 +240,16 @@ public final class Content {
         tile(com.valier.magic.embers.hybrid.TileRuneScribe.class, "rune_scribe");
         tile(com.valier.magic.embers.hybrid.TileDawnstoneAnvil.class, "dawnstone_anvil");
         tile(com.valier.magic.embers.hybrid.TileStarforge.class, "starforge");
+        tile(com.valier.magic.embers.hv.TileInfernoForge.class, "inferno_forge");
+        tile(com.valier.magic.embers.hv.TileHeatCoil.class, "heat_coil");
+        tile(com.valier.magic.embers.hv.TileEmberRelay.class, "ember_relay");
+        tile(com.valier.magic.embers.hv.TileEmberRelay.Splitter.class, "beam_splitter");
+        tile(com.valier.magic.embers.hv.TileEmberSiphon.class, "ember_siphon");
+        tile(com.valier.magic.embers.hv.TileGeoSeparator.class, "geo_separator");
     }
 
-    private static Item item(Item item) {
+    /** Registers an Embers item (name from its unlocalised name); tier packages register through these. */
+    public static Item item(Item item) {
         String name = item.getUnlocalizedName()
             .substring("item.valiermagic.".length());
         item.setCreativeTab(TAB);
@@ -195,7 +257,7 @@ public final class Content {
         return item;
     }
 
-    private static Block block(Block block, Class<? extends ItemBlock> itemBlock) {
+    public static Block block(Block block, Class<? extends ItemBlock> itemBlock) {
         String name = block.getUnlocalizedName()
             .substring("tile.valiermagic.".length());
         block.setCreativeTab(TAB);
@@ -204,7 +266,7 @@ public final class Content {
         return block;
     }
 
-    private static void tile(Class<? extends net.minecraft.tileentity.TileEntity> c, String name) {
+    public static void tile(Class<? extends net.minecraft.tileentity.TileEntity> c, String name) {
         GameRegistry.registerTileEntity(c, EmbersModule.DOMAIN + "." + name);
     }
 }

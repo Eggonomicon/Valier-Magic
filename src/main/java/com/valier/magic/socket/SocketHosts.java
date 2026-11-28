@@ -118,8 +118,39 @@ public final class SocketHosts {
             || i instanceof ItemArmor
             || i instanceof ItemBow
             || i instanceof ItemHoe) return true;
+        if (gtTool(i)) return true; // GregTech tools: hammers, wrenches, drills, saws ...
         Set<String> classes = i.getToolClasses(s);
         return classes != null && !classes.isEmpty();
+    }
+
+    // GregTech's tool class implements other mods' interfaces, so it is only reached by reflection (looked up once)
+    private static final Class<?> GT_TOOL;
+    private static final java.lang.reflect.Method GT_PRIMARY;
+
+    static {
+        Class<?> c = null;
+        java.lang.reflect.Method m = null;
+        try {
+            c = Class.forName("gregtech.api.items.MetaGeneratedTool");
+            m = c.getMethod("getPrimaryMaterial", ItemStack.class);
+        } catch (Throwable t) {
+            c = null;
+        }
+        GT_TOOL = c;
+        GT_PRIMARY = m;
+    }
+
+    private static boolean gtTool(Item i) {
+        return GT_TOOL != null && GT_TOOL.isInstance(i);
+    }
+
+    private static int gtToolQuality(ItemStack s) {
+        try {
+            Object m = GT_PRIMARY.invoke(null, s);
+            return m instanceof gregtech.api.enums.Materials mat ? mat.mToolQuality : 0;
+        } catch (ReflectiveOperationException e) {
+            return 0;
+        }
     }
 
     /** How good the host is (0 = wood/leather ... ), from its harvest level or armour. */
@@ -143,6 +174,7 @@ public final class SocketHosts {
         }
         Set<String> classes = i.getToolClasses(s);
         if (classes != null) for (String c : classes) t = Math.max(t, i.getHarvestLevel(s, c));
+        if (gtTool(i)) t = Math.max(t, gtToolQuality(s)); // GT tools: their head material's tool quality
         return Math.max(0, Math.min(10, t));
     }
 

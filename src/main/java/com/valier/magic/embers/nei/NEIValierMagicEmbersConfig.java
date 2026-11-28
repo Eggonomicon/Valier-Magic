@@ -16,6 +16,7 @@ public class NEIValierMagicEmbersConfig implements IConfigureNEI {
 
     @Override
     public void loadConfig() {
+        for (com.valier.magic.embers.EmbersTier t : com.valier.magic.embers.EmbersTier.loaded()) t.nei();
         register(new EmbersNeiHandlers.Melter(), new ItemStack(Content.melter));
         register(new EmbersNeiHandlers.Stamper(), new ItemStack(Content.stamper));
         register(new EmbersNeiHandlers.Mixer(), new ItemStack(Content.mixer));
@@ -23,6 +24,7 @@ public class NEIValierMagicEmbersConfig implements IConfigureNEI {
         register(new EmbersNeiHandlers.Kindling(), new ItemStack(Content.starfireHearth));
         register(new EmbersNeiHandlers.Socketing(), new ItemStack(Content.socketingTable));
         register(new EmbersNeiHandlers.Starforge(), new ItemStack(Content.starforge));
+        register(new EmbersNeiHandlers.InfernoForge(), new ItemStack(Content.infernoForge));
     }
 
     private static void register(EmbersNeiHandler h, ItemStack machine) {

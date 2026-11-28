@@ -168,7 +168,7 @@ public final class EmbersNeiHandlers {
                     "valiermagic.embers.nei.both",
                     (int) Math.round(com.valier.magic.embers.hybrid.TileRuneScribe.emberCost(tier)),
                     (int) Math.round(com.valier.magic.embers.hybrid.TileRuneScribe.starlightCost(tier)));
-                for (int r = 0; r < com.valier.magic.embers.hybrid.ItemRuneStencil.RUNES.length; r++) {
+                for (int r = 0; r < com.valier.magic.embers.hybrid.ItemRuneStencil.count(); r++) {
                     ItemStack stencil = new ItemStack(com.valier.magic.embers.Content.runeStencil, 1, r);
                     l.add(
                         new Cached(
@@ -239,7 +239,8 @@ public final class EmbersNeiHandlers {
             Object[][] parts = { { new ItemStack(com.valier.magic.embers.Content.socketFrame, 1, 1), 2.0 },
                 { new ItemStack(com.valier.magic.embers.Content.superheater, 1, 1), 1.0 },
                 { new ItemStack(com.valier.magic.embers.Content.kindledCrystal), 1.0 },
-                { new ItemStack(com.valier.magic.embers.Content.socketFrame, 1, 2), 2.0 } };
+                { new ItemStack(com.valier.magic.embers.Content.socketFrame, 1, 2), 2.0 },
+                { new ItemStack(com.valier.magic.embers.Content.socketFrame, 1, 3), 2.0 } };
             for (Object[] pt : parts) {
                 ItemStack part = (ItemStack) pt[0];
                 int tier = com.valier.magic.socket.SocketHosts.tierOf(part);
@@ -293,6 +294,52 @@ public final class EmbersNeiHandlers {
                             "valiermagic.embers.nei.both",
                             (int) Math.round(com.valier.magic.embers.hybrid.TileStarforge.emberCost(lv)),
                             (int) Math.round(com.valier.magic.embers.hybrid.TileStarforge.starlightCost(lv)))));
+            }
+            return l;
+        }
+    }
+
+    /** Inferno Forge (HV): a host from level 4 to 5 and 5 to 6, for ember and Ember Crystals. */
+    public static final class InfernoForge extends EmbersNeiHandler {
+
+        public InfernoForge() {}
+
+        @Override
+        String id() {
+            return "valiermagic.inferno_forge";
+        }
+
+        @Override
+        String nameKey() {
+            return "tile.valiermagic.inferno_forge.name";
+        }
+
+        @Override
+        List<Cached> all() {
+            List<Cached> l = new ArrayList<>();
+            for (int lv = com.valier.magic.embers.hv.TileInfernoForge.FIRST_LEVEL; lv
+                <= com.valier.magic.embers.hv.TileInfernoForge.LAST_LEVEL; lv++) {
+                ItemStack in = new ItemStack(net.minecraft.init.Items.diamond_pickaxe);
+                ItemStack out = in.copy();
+                in.setStackDisplayName(StatCollector.translateToLocalFormatted("valiermagic.embers.nei.level", lv));
+                out.setStackDisplayName(
+                    StatCollector.translateToLocalFormatted("valiermagic.embers.nei.level", lv + 1));
+                List<PositionedStack> ins = new ArrayList<>();
+                ins.add(new PositionedStack(in, 42, 24));
+                ins.add(
+                    new PositionedStack(
+                        new ItemStack(
+                            com.valier.magic.embers.Content.crystalEmber,
+                            com.valier.magic.embers.hv.TileInfernoForge.crystals(lv)),
+                        60,
+                        24));
+                l.add(
+                    new Cached(
+                        ins,
+                        new PositionedStack(out, 111, 24),
+                        ember(
+                            "valiermagic.embers.nei.ember",
+                            (int) Math.round(com.valier.magic.embers.hv.TileInfernoForge.emberCost(lv)))));
             }
             return l;
         }

@@ -59,6 +59,12 @@ public final class EmbersConfig {
     public static double socketEmber = 200, socketStarlight = 10, runeEmber = 300, runeStarlight = 15;
     public static double forgeEmber = 2000, forgeStarlight = 100, jarCapacity = 2000, casterEmber = 40;
 
+    // batch 3 (HV)
+    public static double infernoEmber = 8000, infernoCapacity = 32000, heatCoilEmber = 20, heatCoilCapacity = 8000;
+    public static int infernoTime = 200, heatCoilTime = 40;
+    public static double relayBurst = 160, siphonRate = 200, rocketEmber = 25;
+    public static int separatorAmount = 16, separatorTank = 1000;
+
     // world
     public static int ruinRegion = 8;
     public static double ruinChance = 0.35;
@@ -189,6 +195,32 @@ public final class EmbersConfig {
             .getDouble();
         casterEmber = c.get(so, "casterEmber", casterEmber, "Ember a Caster Orb bolt costs (from Mantle Jars).")
             .getDouble();
+        String hv = "embers.hv";
+        infernoEmber = c
+            .get(hv, "infernoEmber", infernoEmber, "Ember the Inferno Forge burns to temper from level 4 (x1.6 at 5).")
+            .getDouble();
+        infernoCapacity = c.get(hv, "infernoCapacity", infernoCapacity, "Ember the Inferno Forge holds.")
+            .getDouble();
+        infernoTime = c.getInt("infernoTime", hv, infernoTime, 20, 2400, "Ticks the Inferno Forge takes to temper.");
+        heatCoilEmber = c.get(hv, "heatCoilEmber", heatCoilEmber, "Ember the Heat Coil spends per item smelted.")
+            .getDouble();
+        heatCoilCapacity = c.get(hv, "heatCoilCapacity", heatCoilCapacity, "Ember the Heat Coil holds.")
+            .getDouble();
+        heatCoilTime = c.getInt("heatCoilTime", hv, heatCoilTime, 10, 400, "Ticks the Heat Coil takes per item.");
+        relayBurst = c.get(hv, "relayBurst", relayBurst, "Most ember an Ember Relay or Beam Splitter sends in a burst.")
+            .getDouble();
+        siphonRate = c.get(hv, "siphonRate", siphonRate, "Ember a second the Ember Siphon moves into an item.")
+            .getDouble();
+        rocketEmber = c.get(hv, "rocketEmber", rocketEmber, "Ember a Rocket Booster dash costs (from Mantle Jars).")
+            .getDouble();
+        separatorAmount = c.getInt(
+            "separatorAmount",
+            hv,
+            separatorAmount,
+            0,
+            144,
+            "mB of the byproduct the Geologic Separator catches per ore melted.");
+        separatorTank = c.getInt("separatorTank", hv, separatorTank, 144, 16000, "mB the Geologic Separator holds.");
         String w = "embers.world";
         ruinRegion = c
             .getInt("ruinRegionChunks", w, ruinRegion, 2, 64, "One Small Ruin candidate per this many chunks square.");

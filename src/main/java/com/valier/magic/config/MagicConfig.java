@@ -23,7 +23,7 @@ public final class MagicConfig {
     public static double perfBudgetMs = 1.0;
 
     // sockets
-    public static int socketHeatBase = 300, socketMaxSlots = 6, socketGradeXpBase = 400;
+    public static int socketHeatBase = 300, socketMaxSlots = 8, socketGradeXpBase = 400;
     public static double socketHeatGrowth = 1.6, socketTierStep = 1.6, socketGradeStep = 0.15, socketHostStep = 0.1;
 
     // structures
@@ -104,8 +104,13 @@ public final class MagicConfig {
         socketHeatBase = c.getInt("heatBase", so, 300, 1, 1000000, "Heat to temper a host from level 0 to 1.");
         socketHeatGrowth = round4(
             c.getFloat("heatGrowth", so, 1.6f, 1f, 10f, "Each level needs this many times more heat."));
-        socketMaxSlots = c
-            .getInt("maxSlots", so, 6, 1, 12, "Most sockets any host can have (a host's own limit is 1 + its tier).");
+        socketMaxSlots = c.getInt(
+            "maxSockets",
+            so,
+            8,
+            1,
+            12,
+            "Most sockets any host can have (a host's own limit is 1 + its tier; 8 from UV).");
         socketTierStep = round4(
             c.getFloat("tierStep", so, 1.6f, 1f, 4f, "Power factor per GregTech tier of a socketed item."));
         socketGradeStep = round4(
