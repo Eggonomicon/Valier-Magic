@@ -51,11 +51,26 @@ public class TileLuminousTable extends TileEntity
         crafterName = player.getCommandSenderName();
     }
 
+    /** Which recipes it may craft: 1 for the table, 2 for the Starlight Crafting Altar. */
+    public int tier() {
+        return 1;
+    }
+
+    /** Starlight it can hold. */
+    public double maxStarlight() {
+        return SorceryConfig.tableBuffer;
+    }
+
+    /** Its gathering, times what the sky gives. */
+    public double rateFactor() {
+        return SorceryConfig.tableRate;
+    }
+
     public AltarRecipe recipe() {
         if (dirty) {
             ItemStack[] grid = new ItemStack[9];
             System.arraycopy(slots, 0, grid, 0, 9);
-            AltarRecipe found = AltarRecipes.find(grid);
+            AltarRecipe found = AltarRecipes.find(grid, tier());
             if (found != recipe) progress = 0;
             recipe = found;
             dirty = false;
@@ -79,8 +94,8 @@ public class TileLuminousTable extends TileEntity
     public void gather(int ticks) {
         double s = com.valier.magic.sorcery.sky.Gathering
             .rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, ticks);
-        lastGather = (int) Math.round(s * SorceryConfig.tableRate * 1000);
-        starlight = Math.min(SorceryConfig.tableBuffer, starlight + s * SorceryConfig.tableRate * ticks);
+        lastGather = (int) Math.round(s * rateFactor() * 1000);
+        starlight = Math.min(maxStarlight(), starlight + s * rateFactor() * ticks);
     }
 
     private boolean roomFor(ItemStack out) {
@@ -146,12 +161,12 @@ public class TileLuminousTable extends TileEntity
 
         @Override
         public double getMaxStarlight() {
-            return SorceryConfig.tableBuffer;
+            return maxStarlight();
         }
 
         @Override
         public double addStarlight(double amount, boolean simulate) {
-            double ok = Math.max(0, Math.min(amount, SorceryConfig.tableBuffer - starlight));
+            double ok = Math.max(0, Math.min(amount, maxStarlight() - starlight));
             if (!simulate && ok > 0) {
                 starlight += ok;
                 markDirty();
@@ -172,7 +187,7 @@ public class TileLuminousTable extends TileEntity
     }
 
     public int comparator() {
-        return (int) Math.floor(starlight * 15 / SorceryConfig.tableBuffer);
+        return (int) Math.floor(starlight * 15 / maxStarlight());
     }
 
     // ---- saving

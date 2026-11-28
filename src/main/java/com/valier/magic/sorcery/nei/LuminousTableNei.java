@@ -24,7 +24,21 @@ import codechicken.nei.recipe.TemplateRecipeHandler;
  */
 public class LuminousTableNei extends TemplateRecipeHandler {
 
-    public static final String ID = "valiersorcery.luminous_table";
+    public static final String ID = "valiersorcery.luminous_table", ALTAR_ID = "valiersorcery.starlight_altar";
+
+    /** Which recipes this page lists: 1 = the table's, 2 = the Starlight Crafting Altar's own. */
+    final int tier;
+    final String id, nameKey;
+
+    public LuminousTableNei() {
+        this(1);
+    }
+
+    public LuminousTableNei(int tier) {
+        this.tier = tier;
+        this.id = tier == 1 ? ID : ALTAR_ID;
+        this.nameKey = tier == 1 ? "tile.valiersorcery.luminous_table.name" : "tile.valiersorcery.starlight_altar.name";
+    }
 
     final class Cached extends CachedRecipe {
 
@@ -59,12 +73,12 @@ public class LuminousTableNei extends TemplateRecipeHandler {
 
     @Override
     public String getRecipeName() {
-        return StatCollector.translateToLocal("tile.valiersorcery.luminous_table.name");
+        return StatCollector.translateToLocal(nameKey);
     }
 
     @Override
     public String getOverlayIdentifier() {
-        return ID;
+        return id;
     }
 
     @Override
@@ -74,13 +88,13 @@ public class LuminousTableNei extends TemplateRecipeHandler {
 
     @Override
     public void loadTransferRects() {
-        transferRects.add(new RecipeTransferRect(new Rectangle(68, 24, 22, 15), ID));
+        transferRects.add(new RecipeTransferRect(new Rectangle(68, 24, 22, 15), id));
     }
 
     @Override
     public void loadCraftingRecipes(String outputId, Object... results) {
-        if (ID.equals(outputId)) {
-            for (AltarRecipe r : AltarRecipes.all()) arecipes.add(new Cached(r));
+        if (id.equals(outputId)) {
+            for (AltarRecipe r : AltarRecipes.all()) if (r.tier == tier) arecipes.add(new Cached(r));
         } else {
             super.loadCraftingRecipes(outputId, results);
         }
@@ -89,13 +103,15 @@ public class LuminousTableNei extends TemplateRecipeHandler {
     @Override
     public void loadCraftingRecipes(ItemStack result) {
         for (AltarRecipe r : AltarRecipes.all()) {
-            if (NEIServerUtils.areStacksSameTypeCrafting(r.output(), result)) arecipes.add(new Cached(r));
+            if (r.tier == tier && NEIServerUtils.areStacksSameTypeCrafting(r.output(), result))
+                arecipes.add(new Cached(r));
         }
     }
 
     @Override
     public void loadUsageRecipes(ItemStack ingredient) {
         for (AltarRecipe r : AltarRecipes.all()) {
+            if (r.tier != tier) continue;
             Cached c = new Cached(r);
             if (c.contains(c.ins, ingredient)) arecipes.add(c);
         }

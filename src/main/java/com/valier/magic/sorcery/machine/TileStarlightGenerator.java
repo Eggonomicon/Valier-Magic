@@ -29,6 +29,9 @@ public class TileStarlightGenerator extends TileEntity
 
     /** Voltage per tier (meta): Mk I LV ... */
     public static final long[] VOLTS = { 32, 128, 512, 2048 };
+    /** Gathering (times a Luminous Table) and bank per tier. */
+    public static final double[] RATES = { 2.0, 6.0, 16.0, 40.0 };
+    public static final double[] BANKS = { 2000, 8000, 32000, 128000 };
 
     public final StarlightStorage bank = new StarlightStorage(SorceryConfig.generatorBuffer, Double.MAX_VALUE, 0) {
 
@@ -102,13 +105,17 @@ public class TileStarlightGenerator extends TileEntity
     /** Gathers {@code ticks} ticks' worth of starlight at once. */
     public void gather(int ticks) {
         double s = com.valier.magic.sorcery.sky.Gathering
-            .rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, ticks) * SorceryConfig.generatorRate;
+            .rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, ticks) * SorceryConfig.generatorRate
+            / RATES[0]
+            * RATES[tier()];
         lastGather = s;
         if (s > 0) bank.addStarlight(s * ticks, false);
     }
 
     @Override
     public int work(long now) {
+        double cap = BANKS[tier()] * SorceryConfig.generatorBuffer / BANKS[0];
+        if (bank.getMaxStarlight() != cap) bank.setMaxStarlight(cap);
         if (lastGatherAt < 0 || now - lastGatherAt >= 4) {
             gather(lastGatherAt < 0 ? 4 : (int) Math.min(40, now - lastGatherAt));
             lastGatherAt = now;

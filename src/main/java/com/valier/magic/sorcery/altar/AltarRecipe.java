@@ -17,6 +17,14 @@ public final class AltarRecipe {
     final ItemStack output;
     public final int starlight;
     public final int ticks;
+    /** 1 = Luminous Crafting Table (and up); 2 = Starlight Crafting Altar only. */
+    public int tier = 1;
+
+    public AltarRecipe tier(int t) {
+        tier = t;
+        return this;
+    }
+
     /** The result takes the Rock Crystal properties (size, purity, cut) of the crystal in the grid. */
     public boolean keepsCrystal;
 

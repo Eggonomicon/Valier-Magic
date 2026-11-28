@@ -29,6 +29,10 @@ public final class SorceryConfig {
     /** Starlight a Luminous Crafting Table gathers per tick at the best spot on a clear, full-moon midnight. */
     public static double tableRate = 1.0;
 
+    /** The Starlight Crafting Altar holds this much and gathers this many times what the sky gives. */
+    public static int altarBuffer = 4000;
+    public static double altarRate = 2.0;
+
     // generator
     /** EU per starlight in the Starlight Generator (between Valier Embers' Hearth, 32, and Prism, 128: no loop). */
     public static double euPerStarlight = 64;
@@ -94,6 +98,20 @@ public final class SorceryConfig {
                 "Starlight a Luminous Crafting Table gathers per tick at the best spot on a clear, full-moon midnight")
             .getDouble();
 
+        altarBuffer = c.getInt(
+            "altarBuffer",
+            "sorcery.altar",
+            4000,
+            100,
+            1000000,
+            "Starlight a Starlight Crafting Altar can hold");
+        altarRate = c
+            .get(
+                "sorcery.altar",
+                "altarRate",
+                2.0,
+                "A Starlight Crafting Altar gathers this many times what the sky gives")
+            .getDouble();
         euPerStarlight = c.get(
             "sorcery.generator",
             "euPerStarlight",

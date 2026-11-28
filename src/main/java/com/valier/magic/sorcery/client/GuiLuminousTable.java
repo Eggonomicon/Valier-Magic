@@ -6,7 +6,6 @@ import net.minecraft.util.StatCollector;
 
 import org.lwjgl.opengl.GL11;
 
-import com.valier.magic.sorcery.SorceryConfig;
 import com.valier.magic.sorcery.altar.ContainerLuminousTable;
 
 /** The Luminous Crafting Table's menu: grid, output, a starlight gauge, the craft's progress and the sky right now. */
@@ -33,7 +32,7 @@ public final class GuiLuminousTable extends GuiContainer {
         drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
         // Starlight gauge: 8 x 52 at (10, 17), filled from the bottom (fill art at 176, 0).
         int h = (int) Math
-            .round(52.0 * Math.min(menu.starlight, SorceryConfig.tableBuffer) / SorceryConfig.tableBuffer);
+            .round(52.0 * Math.min(menu.starlight, menu.table.maxStarlight()) / menu.table.maxStarlight());
         if (h > 0) drawTexturedModalRect(x + 10, y + 17 + 52 - h, 176, 52 - h, 8, h);
         // Progress arrow: 22 x 15 at (92, 35), filling left to right (art at 176, 52).
         if (menu.ticks > 0) {
@@ -44,8 +43,12 @@ public final class GuiLuminousTable extends GuiContainer {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        fontRendererObj
-            .drawString(StatCollector.translateToLocal("tile.valiersorcery.luminous_table.name"), 30, 5, 0x404060);
+        fontRendererObj.drawString(
+            menu.table.getBlockType()
+                .getLocalizedName(),
+            30,
+            5,
+            0x404060);
         fontRendererObj.drawString(StatCollector.translateToLocal("container.inventory"), 8, ySize - 94, 0x404060);
         String sky = StatCollector.translateToLocalFormatted("valiersorcery.table.sky", Math.round(menu.gather / 10.0));
         fontRendererObj.drawString(sky, 92, 58, menu.gather > 0 ? 0x3050A0 : 0x806060);
@@ -56,7 +59,7 @@ public final class GuiLuminousTable extends GuiContainer {
                 StatCollector.translateToLocalFormatted(
                     "valiersorcery.table.starlight",
                     menu.starlight,
-                    SorceryConfig.tableBuffer));
+                    (int) menu.table.maxStarlight()));
             drawHoveringText(tip, mx, my, fontRendererObj);
         }
     }

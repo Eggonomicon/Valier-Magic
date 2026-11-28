@@ -33,6 +33,7 @@ public final class SorceryModule implements Module {
     public void preInit(FMLPreInitializationEvent event, Configuration config) {
         SorceryConfig.load(config);
         ValierSorcery.proxy = makeProxy(event.getSide());
+        com.valier.magic.sorcery.fluid.SorceryFluids.register(); // liquid starlight: fluid, block, bucket
         SorceryBlocks.register();
         SorceryItems.register();
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework

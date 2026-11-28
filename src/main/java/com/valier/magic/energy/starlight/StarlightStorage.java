@@ -32,6 +32,11 @@ public class StarlightStorage implements IStarlightStorage {
         return capacity;
     }
 
+    public void setMaxStarlight(double max) {
+        capacity = max;
+        if (amount > capacity) amount = capacity;
+    }
+
     public void setStarlight(double v) {
         amount = Math.max(0, Math.min(capacity, v));
     }
