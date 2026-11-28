@@ -1,0 +1,198 @@
+package com.valier.magic.sorcery.compat;
+
+import java.util.List;
+
+import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.StatCollector;
+
+import com.valier.magic.sorcery.SorceryBlocks;
+import com.valier.magic.sorcery.SorceryConfig;
+import com.valier.magic.sorcery.altar.AltarRecipe;
+import com.valier.magic.sorcery.altar.TileLuminousTable;
+import com.valier.magic.sorcery.machine.TileEmberLens;
+import com.valier.magic.sorcery.machine.TileLightwell;
+import com.valier.magic.sorcery.machine.TileStarlightGenerator;
+import com.valier.magic.sorcery.sky.Gathering;
+
+/**
+ * What WAILA shows for Valier Sorcery's blocks. The server adds a block's state to the data WAILA asks for while a
+ * player looks at it ({@link #data}; only plain fields the server tick keeps up to date, as WAILA may ask from its own
+ * thread); the player's computer turns it into lines ({@link #lines}), with more while sneaking. No WAILA classes here,
+ * so self-tests call both halves without WAILA; {@code SorceryWailaProvider} hands them to WAILA.
+ */
+public final class SorceryWaila {
+
+    public static final String TAG = "ValierSorcery";
+    static final String GREY = EnumChatFormatting.GRAY.toString(), WHITE = EnumChatFormatting.WHITE.toString(),
+        AQUA = EnumChatFormatting.AQUA.toString(), GOLD = EnumChatFormatting.GOLD.toString(),
+        YELLOW = EnumChatFormatting.YELLOW.toString();
+
+    private SorceryWaila() {}
+
+    /** Server: the state of {@code te} for a player looking at it, under {@link #TAG}; null if it isn't ours. */
+    public static NBTTagCompound data(TileEntity te) {
+        NBTTagCompound s = new NBTTagCompound();
+        if (te instanceof TileLuminousTable) {
+            TileLuminousTable t = (TileLuminousTable) te;
+            s.setDouble("Starlight", t.starlight);
+            s.setDouble("Max", t.maxStarlight());
+            s.setInteger("Gather", t.lastGather);
+            AltarRecipe r = t.currentRecipe();
+            if (r != null) {
+                s.setString("Recipe", r.id);
+                ItemStack out = r.output();
+                if (out != null) s.setString("Makes", out.getDisplayName());
+                s.setInteger("Progress", t.progress);
+                s.setInteger("Ticks", r.ticks);
+                s.setDouble("Needs", r.starlight);
+            }
+        } else if (te instanceof TileStarlightGenerator) {
+            TileStarlightGenerator t = (TileStarlightGenerator) te;
+            s.setInteger("Tier", t.tier());
+            s.setLong("Volts", t.volts());
+            s.setDouble("Starlight", t.bank.getStarlight());
+            s.setDouble("Max", t.bank.getMaxStarlight());
+            s.setDouble("Gather", t.lastGather);
+            s.setLong("EuOut", t.euOut);
+            s.setBoolean(
+                "Sending",
+                t.lastSentAt >= 0 && te.getWorldObj() != null
+                    && te.getWorldObj()
+                        .getTotalWorldTime() - t.lastSentAt <= 40);
+        } else if (te instanceof TileLightwell) {
+            TileLightwell t = (TileLightwell) te;
+            s.setInteger("Fluid", t.tank.getFluidAmount());
+            s.setInteger("Charge", t.charge);
+            s.setDouble("Fed", t.fed.getStarlight());
+            s.setDouble("Gather", t.lastGather);
+            s.setLong("Made", t.made);
+            ItemStack c = t.getStackInSlot(0);
+            if (c != null) {
+                s.setString("Catalyst", c.getDisplayName());
+                s.setInteger("Count", c.stackSize);
+            }
+        } else if (te instanceof TileEmberLens) {
+            TileEmberLens t = (TileEmberLens) te;
+            s.setDouble("Ember", t.getEmber());
+            s.setDouble("Max", t.getEmberCapacity());
+        } else return null;
+        return s;
+    }
+
+    /**
+     * Player's computer: the lines for {@code block} (meta {@code meta}) from the server's {@code tag} (may be null
+     * when
+     * WAILA hasn't heard yet, or for blocks without a tile entity), added to {@code out}.
+     */
+    public static void lines(Block block, int meta, NBTTagCompound tag, List<String> out, boolean sneaking) {
+        if (block == SorceryBlocks.luminousTable || block == SorceryBlocks.starlightAltar) table(tag, out, sneaking);
+        else if (block == SorceryBlocks.starlightGenerator) generator(tag, out, sneaking);
+        else if (block == SorceryBlocks.lightwell) lightwell(tag, out, sneaking);
+        else if (block == SorceryBlocks.lens) lens(meta, tag, out, sneaking);
+        else if (block == SorceryBlocks.rockCrystalOre || block == SorceryBlocks.aquamarineOre) {
+            if (sneaking) out.add(GREY + tr("valiersorcery.waila.ore_hint"));
+        }
+    }
+
+    static void table(NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (t == null) return;
+        out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+        if (t.hasKey("Recipe")) {
+            int ticks = Math.max(1, t.getInteger("Ticks"));
+            boolean waiting = t.getDouble("Starlight") < t.getDouble("Needs");
+            out.add(
+                GREY + tr("valiersorcery.waila.crafting", AQUA + t.getString("Makes") + GREY)
+                    + " "
+                    + (waiting ? YELLOW + tr("valiersorcery.waila.needs", whole(t.getDouble("Needs")))
+                        : WHITE + (100 * t.getInteger("Progress") / ticks) + "%"));
+        } else out.add(GREY + tr("valiersorcery.waila.idle"));
+        if (sneaking) out.add(gathering(t.getInteger("Gather") / 1000.0));
+    }
+
+    static void generator(NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (t == null) return;
+        long v = t.getLong("Volts");
+        out.add(
+            GREY + tr("valiersorcery.waila.generator", WHITE + String.format("%,d", v) + GREY, volt(v))
+                + " "
+                + (t.getBoolean("Sending") ? EnumChatFormatting.GREEN + tr("valiersorcery.waila.sending")
+                    : YELLOW + tr("valiersorcery.waila.not_sending")));
+        out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+        if (!sneaking) return;
+        out.add(gathering(t.getDouble("Gather")));
+        out.add(
+            GREY + tr(
+                "valiersorcery.waila.eu_total",
+                WHITE + String.format("%,d", t.getLong("EuOut")) + GREY,
+                SorceryConfig.euPerStarlight));
+    }
+
+    static void lightwell(NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (t == null) return;
+        out.add(
+            GREY + tr(
+                "valiersorcery.waila.fluid",
+                WHITE + String.format("%,d", t.getInteger("Fluid")) + GREY,
+                String.format("%,d", TileLightwell.TANK)));
+        if (t.hasKey("Catalyst")) out.add(
+            GREY + tr(
+                "valiersorcery.waila.catalyst",
+                AQUA + t.getInteger("Count") + " " + t.getString("Catalyst") + GREY));
+        else if (t.getInteger("Charge") <= 0) out.add(YELLOW + tr("valiersorcery.waila.no_catalyst"));
+        if (t.getInteger("Charge") > 0) out
+            .add(GREY + tr("valiersorcery.waila.charge", WHITE + String.format("%,d", t.getInteger("Charge")) + GREY));
+        if (!sneaking) return;
+        out.add(gathering(t.getDouble("Gather")));
+        if (t.getDouble("Fed") >= 0.5) out.add(GREY + tr("valiersorcery.waila.fed", WHITE + whole(t.getDouble("Fed"))));
+        out.add(
+            GREY + tr(
+                "valiersorcery.waila.made",
+                WHITE + String.format("%,d", t.getLong("Made")) + GREY,
+                TileLightwell.MB_PER_STARLIGHT));
+    }
+
+    static void lens(int meta, NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (meta == 1) {
+            if (t != null) out.add(
+                GOLD + tr(
+                    "valiersorcery.waila.ember",
+                    WHITE + whole(t.getDouble("Ember")) + GOLD,
+                    whole(t.getDouble("Max"))));
+            if (sneaking) out.add(
+                GREY + tr(
+                    "valiersorcery.waila.ember_lens",
+                    x(Gathering.EMBER_LENS),
+                    x(Gathering.EMBER_DAY),
+                    x(Gathering.EMBER_PER_TICK)));
+        } else if (sneaking) out.add(GREY + tr("valiersorcery.waila.dawn_lens", x(Gathering.DAWN_LENS)));
+    }
+
+    static String starlight(double have, double max) {
+        return GREY + tr("valiersorcery.waila.starlight", AQUA + whole(have) + GREY, whole(max));
+    }
+
+    static String gathering(double perTick) {
+        return perTick <= 0 ? GREY + tr("valiersorcery.waila.no_sky")
+            : GREY + tr("valiersorcery.waila.gathering", WHITE + String.format("%.2f", perTick * 20) + GREY);
+    }
+
+    static String volt(long v) {
+        return v <= 32 ? "LV" : v <= 128 ? "MV" : v <= 512 ? "HV" : v <= 2048 ? "EV" : "IV";
+    }
+
+    static String whole(double d) {
+        return String.format("%,d", (long) Math.floor(d));
+    }
+
+    static String x(double d) {
+        return (d == Math.floor(d) ? String.valueOf((long) d) : String.valueOf(d));
+    }
+
+    static String tr(String key, Object... args) {
+        return StatCollector.translateToLocalFormatted(key, args);
+    }
+}

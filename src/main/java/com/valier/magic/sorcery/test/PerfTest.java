@@ -80,6 +80,42 @@ final class PerfTest {
             for (int i = 0; i < 16; i++) for (int k = 0; k < 16; k++)
                 w.setBlock(gx0 + i * 2, y, gz0 + k * 2, net.minecraft.init.Blocks.air, 0, 2);
 
+            // 256 Lightwells with an aquamarine each, at night, run as the scheduler would.
+            List<com.valier.magic.sorcery.machine.TileLightwell> wells = new ArrayList<>();
+            int wz0 = z0 + 110;
+            SelfTest.load(w, (x0 >> 4) - 1, (wz0 >> 4) - 1, (x0 >> 4) + 3, (wz0 >> 4) + 3);
+            for (int i = 0; i < 16; i++) for (int k = 0; k < 16; k++) {
+                w.setBlock(x0 + i * 2, y, wz0 + k * 2, SorceryBlocks.lightwell, 0, 2);
+                TileEntity te = w.getTileEntity(x0 + i * 2, y, wz0 + k * 2);
+                if (te instanceof com.valier.magic.sorcery.machine.TileLightwell) {
+                    com.valier.magic.sorcery.machine.TileLightwell lw = (com.valier.magic.sorcery.machine.TileLightwell) te;
+                    lw.setInventorySlotContents(
+                        0,
+                        com.valier.magic.sorcery.item.ItemComponent
+                            .make(com.valier.magic.sorcery.item.ItemComponent.AQUAMARINE, 16));
+                    wells.add(lw);
+                }
+            }
+            long[] wnext = new long[wells.size()];
+            long w0 = System.nanoTime();
+            for (int tt = 0; tt < 400; tt++) {
+                long now = w.getTotalWorldTime() + tt;
+                for (int i = 0; i < wells.size(); i++) if (wnext[i] <= now) {
+                    int r = wells.get(i)
+                        .work(now);
+                    wnext[i] = r < 0 ? Long.MAX_VALUE : now + r;
+                }
+            }
+            double wms = (System.nanoTime() - w0) / 1e6 / 400;
+            long wmade = 0;
+            for (com.valier.magic.sorcery.machine.TileLightwell lw : wells) wmade += lw.made;
+            log(String.format("256 Lightwells: %.4f ms a tick, %d mB made", wms, wmade));
+            check(
+                wells.size() == 256 && wms < 0.5 && wmade > 0,
+                String.format("256 Lightwells at night cost %.3f ms a tick (limit 0.5)", wms));
+            for (int i = 0; i < 16; i++) for (int k = 0; k < 16; k++)
+                w.setBlock(x0 + i * 2, y, wz0 + k * 2, net.minecraft.init.Blocks.air, 0, 2);
+
             long s2 = System.nanoTime();
             for (int i = 0; i < 20; i++) WandScanner.scan(w, x0 + 30, z0 + 30, 24, 40);
             double wand = (System.nanoTime() - s2) / 1e6 / 20;

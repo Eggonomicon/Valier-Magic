@@ -5,14 +5,16 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.ICrafting;
 import net.minecraft.inventory.Slot;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * The Luminous Crafting Table's menu: its grid, the output slot and the player's inventory. Starlight, progress and the
- * current sky gather rate go to the client as progress-bar values.
+ * The Luminous Crafting Table's menu: its grid, the output slot and the player's inventory. Starlight, progress, the
+ * current sky gather rate and the pattern remembered by emptied cells go to the client as progress-bar values. Clicking
+ * an emptied cell with an empty hand forgets what it held.
  */
 public class ContainerLuminousTable extends Container {
 
@@ -20,6 +22,9 @@ public class ContainerLuminousTable extends Container {
     private int sentStarlight = -1, sentProgress = -1, sentTicks = -1, sentGather = -1;
     @SideOnly(Side.CLIENT)
     public int starlight, progress, ticks, gather;
+    /** Remembered item id and damage per empty grid cell (0 id: none): sent on the server, shown on the client. */
+    public final int[] ghostId = new int[9], ghostMeta = new int[9];
+    private final int[] sentGhostId = new int[9], sentGhostMeta = new int[9];
 
     public ContainerLuminousTable(InventoryPlayer inv, TileLuminousTable table) {
         this.table = table;
@@ -58,6 +63,37 @@ public class ContainerLuminousTable extends Container {
         sentProgress = pr;
         sentTicks = t;
         sentGather = g;
+        for (int i = 0; i < 9; i++) {
+            ItemStack gh = table.ghost(i);
+            int id = gh == null ? 0 : Item.getIdFromItem(gh.getItem()), meta = gh == null ? 0 : gh.getItemDamage();
+            for (Object o : crafters) {
+                ICrafting c = (ICrafting) o;
+                if (meta != sentGhostMeta[i]) c.sendProgressBarUpdate(this, 20 + i, meta);
+                if (id != sentGhostId[i]) c.sendProgressBarUpdate(this, 10 + i, id);
+            }
+            sentGhostId[i] = id;
+            sentGhostMeta[i] = meta;
+        }
+    }
+
+    @Override
+    public ItemStack slotClick(int slotId, int button, int mode, EntityPlayer player) {
+        if (slotId >= 0 && slotId < 9 && mode == 0 && player.inventory.getItemStack() == null) {
+            Slot slot = (Slot) inventorySlots.get(slotId);
+            if (!slot.getHasStack()) { // forget what the emptied cell held
+                if (player.worldObj.isRemote) ghostId[slotId] = 0;
+                else table.clearGhost(slotId);
+                return null;
+            }
+        }
+        return super.slotClick(slotId, button, mode, player);
+    }
+
+    /** The remembered item for empty grid cell {@code i} (client), or null. */
+    public ItemStack ghost(int i) {
+        if (ghostId[i] == 0) return null;
+        Item item = Item.getItemById(ghostId[i]);
+        return item == null ? null : new ItemStack(item, 1, ghostMeta[i]);
     }
 
     @Override
@@ -68,6 +104,8 @@ public class ContainerLuminousTable extends Container {
         else if (id == 1) progress = value;
         else if (id == 2) ticks = value;
         else if (id == 3) gather = value;
+        else if (id >= 10 && id < 19) ghostId[id - 10] = value & 0xFFFF;
+        else if (id >= 20 && id < 29) ghostMeta[id - 20] = value & 0xFFFF;
     }
 
     @Override

@@ -41,6 +41,26 @@ JDK 25 as JAVA_HOME, and set `VERSION` for the jar version.
 (dev jars from the GTNH maven). It builds each school's scenes in a fresh flat world, saves screenshots to
 `run/client/screenshots/` and quits (`client.dev.DevClient`; schools add `Shot`s).
 
+## The codex (shared research map)
+Package `com.valier.magic.codex`, channel `vm_codex`. The look is shared between the schools: a deep starry blue for
+Sorcery, warm brass for Embers, blended on shared tabs. Textures come from `tools/gen_textures_codex.py`.
+- **Map:**
+  - Tabs: Basics, then one per school, then Confluence. Research sit at grid cells, joined to what they need by
+    lines (gold when done, blue when available, grey while locked).
+  - Drag to move, scroll to zoom; clicking known research opens its pages.
+  - Pages are a two-page book spread: wrapped text, notes, items, recipes drawn by NEI's handler, multiblock layers,
+    images.
+- **Registering:** `Codex.tab(...)`, then `Codex.research(id, tab, col, row, icon, titleKey)` with
+  `.requires(ids...)`, `.unlock(Unlock...)` and `.pages(Page...)`. Do it before loadComplete; `Codex.index()` runs
+  there.
+- **Unlocks:** `Unlock.crafted / pickedUp / seen` (an item or an ore name), `Unlock.gtTier(n)` (a circuit of that
+  tier), `Unlock.event(key)` and `Unlock.auto()`.
+  - Schools fire `Codex.event(player, key)` from their own mechanics, and `Codex.made(player, stack)` from machines
+    that know their player.
+  - An unlock fired before its requirements are done is remembered.
+- **Saved per player:** persisted player NBT `ValierMagic.Research`. `/vmagic research grant|revoke|list|reset
+  <player> [id|tab:<id>|all]` (ops).
+
 ## Tests
 Self-tests run on a test server started with `-Dvaliermagic.selftest=true`:
 

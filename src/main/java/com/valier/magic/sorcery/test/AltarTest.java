@@ -19,7 +19,6 @@ import com.valier.magic.sorcery.SorceryConfig;
 import com.valier.magic.sorcery.altar.AltarRecipe;
 import com.valier.magic.sorcery.altar.AltarRecipes;
 import com.valier.magic.sorcery.altar.TileLuminousTable;
-import com.valier.magic.sorcery.codex.Knowledge;
 import com.valier.magic.sorcery.item.ItemComponent;
 
 /**
@@ -74,7 +73,9 @@ final class AltarTest {
             AltarRecipe r = AltarRecipes.byId("parchment");
             check(r != null, "the parchment recipe exists");
             if (r == null) return;
-            Knowledge.reset(crafter);
+            crafter.getEntityData()
+                .removeTag(net.minecraft.entity.player.EntityPlayer.PERSISTED_NBT_TAG);
+            com.valier.magic.codex.Codex.force(crafter, "sorcery.luminous_table"); // what Basic Craft needs
             t.setCrafter(crafter);
             w.playerEntities.add(crafter); // the table finds its crafter among the world's players
             putParchment(t, 2);
@@ -98,8 +99,8 @@ final class AltarTest {
                 Math.abs(t.starlight - 300) < 1e-6,
                 "and " + r.starlight + " starlight (" + SkyTest.fmt(t.starlight) + " left)");
             check(
-                Knowledge.has(crafter, Knowledge.Tier.BASIC_CRAFT),
-                "the first craft opened Basic Craft for its crafter");
+                com.valier.magic.codex.Codex.knows(crafter, "sorcery.basic_craft"),
+                "the first craft unlocked the research Crafting by Starlight for its crafter");
 
             // Not enough starlight.
             t.setInventorySlotContents(TileLuminousTable.OUTPUT, null);

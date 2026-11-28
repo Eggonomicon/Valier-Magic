@@ -28,7 +28,12 @@ public final class AltarRecipes {
     }
 
     public static AltarRecipe find(ItemStack[] grid) {
-        for (AltarRecipe r : RECIPES) if (r.matches(grid)) return r;
+        return find(grid, Integer.MAX_VALUE);
+    }
+
+    /** The recipe the grid matches among those a gatherer of {@code tier} may craft. */
+    public static AltarRecipe find(ItemStack[] grid, int tier) {
+        for (AltarRecipe r : RECIPES) if (r.tier <= tier && r.matches(grid)) return r;
         return null;
     }
 }

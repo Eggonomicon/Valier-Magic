@@ -46,6 +46,15 @@ public class ItemResonatingWand extends Item {
     @Override
     public void onUsingTick(ItemStack stack, EntityPlayer player, int count) {
         if (player.worldObj.isRemote && count % 10 == 0) ValierSorcery.proxy.wandSpread(player);
+        if (!player.worldObj.isRemote && count % 20 == 0
+            && com.valier.magic.sorcery.sky.Gathering.rate(
+                player.worldObj,
+                com.valier.magic.sorcery.sky.SkyEvents.seed(player.worldObj),
+                (int) Math.floor(player.posX),
+                (int) Math.floor(player.posY) + 1,
+                (int) Math.floor(player.posZ),
+                1) > 0)
+            com.valier.magic.codex.Codex.event(player, "sorcery.observed"); // research: watching the night sky
     }
 
     @Override

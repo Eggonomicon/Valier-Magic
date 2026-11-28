@@ -44,10 +44,10 @@ final class GeneratorTest extends SelfTestStep {
     int x0, z0, y = 200;
     long time;
     boolean raining, thundering;
-    TileStarlightGenerator open, roofed, grid;
-    TileEntity hull1, hull2, hull3;
+    TileStarlightGenerator open, roofed, grid, mk2;
+    TileEntity hull1, hull2, hull3, hull4;
     final List<int[]> placed = new ArrayList<>();
-    double roofedStart, bankAtDay;
+    double roofedStart, bankAtDay, mk2Start;
     boolean gridSkip;
 
     @Override
@@ -79,6 +79,21 @@ final class GeneratorTest extends SelfTestStep {
         double removed = in == null ? 0 : in.removeStarlight(5, false);
         check(added == 100 && removed == 0, "it takes 100 starlight through the API and gives none back");
         roofedStart = roofed.bank.getStarlight();
+
+        // Mk II (MV) under a roof, its bank topped up, next to an MV hull.
+        put(x0 + 4, y, z0, SorceryBlocks.starlightGenerator);
+        w.setBlockMetadataWithNotify(x0 + 4, y, z0, 1, 3);
+        mk2 = (TileStarlightGenerator) w.getTileEntity(x0 + 4, y, z0);
+        put(x0 + 4, y + 2, z0, Blocks.stone);
+        put(x0 + 5, y - 1, z0, Blocks.stone);
+        ItemList.Hull_MV.get(1)
+            .tryPlaceItemIntoWorld(p, w, x0 + 5, y - 1, z0, 1, 0.5f, 1f, 0.5f);
+        placed.add(new int[] { x0 + 5, y, z0 });
+        hull4 = w.getTileEntity(x0 + 5, y, z0);
+        if (hull4 instanceof IGregTechTileEntity) ((IGregTechTileEntity) hull4).setFrontFacing(ForgeDirection.EAST);
+        mk2.getStarlightStorage(ForgeDirection.UP)
+            .addStarlight(200, false);
+        mk2Start = mk2.bank.getStarlight();
 
         if (!ValierTweaks.loaded()) {
             log("Valier Tweaks is not loaded: the Grid rig is skipped");
@@ -152,6 +167,16 @@ final class GeneratorTest extends SelfTestStep {
                     stored(hull3) > 0 || grid.euOut > 0,
                     "the Grid Point passes it on to a hull (" + stored(hull3) + " EU stored)");
             }
+            check(mk2.volts() == 128, "the Mk II sends 128 V (MV)");
+            double mk2Used = mk2Start - mk2.bank.getStarlight();
+            check(
+                mk2.euOut > 0 && mk2.euOut <= 128L * 101
+                    && Math.abs(mk2.euOut - mk2Used * SorceryConfig.euPerStarlight) < 1e-6,
+                String.format(
+                    "it pays 64 EU per starlight into an MV hull, one amp at most (%d EU for %.2f starlight, %d stored)",
+                    mk2.euOut,
+                    mk2Used,
+                    stored(hull4)));
             w.setWorldTime(6000); // noon from here
             bankAtDay = open.bank.getStarlight();
             return;

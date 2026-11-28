@@ -1,10 +1,15 @@
 package com.valier.magic.sorcery.machine;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IIcon;
@@ -32,8 +37,43 @@ public class BlockStarlightGenerator extends BlockContainer {
         setStepSound(soundTypeMetal);
         setHarvestLevel("pickaxe", 1);
         setLightLevel(0.25F);
-        setBlockName("valiersorcery.starlight_generator");
+        setBlockName("valiersorcery.starlight_generator.0");
         setCreativeTab(SorceryItems.TAB);
+    }
+
+    /** Tiers made so far: Mk I (LV) and Mk II (MV). */
+    public static final int TIERS = 2;
+
+    @Override
+    public int damageDropped(int meta) {
+        return meta;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public void getSubBlocks(Item item, CreativeTabs tab, List list) {
+        for (int i = 0; i < TIERS; i++) list.add(new ItemStack(item, 1, i));
+    }
+
+    /** The generator's item: its name carries the tier (Mk I, Mk II). */
+    public static class TierItem extends net.minecraft.item.ItemBlock {
+
+        public TierItem(net.minecraft.block.Block block) {
+            super(block);
+            setHasSubtypes(true);
+            setMaxDamage(0);
+        }
+
+        @Override
+        public int getMetadata(int damage) {
+            return damage;
+        }
+
+        @Override
+        public String getUnlocalizedName(ItemStack stack) {
+            return "tile.valiersorcery.starlight_generator." + Math.max(0, Math.min(TIERS - 1, stack.getItemDamage()));
+        }
     }
 
     @Override

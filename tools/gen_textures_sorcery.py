@@ -240,6 +240,96 @@ def starlight_generator():
     save(bottom, 'blocks', 'starlight_generator_bottom.png')
 
 
+
+def lenses():
+    """Thin lens discs: a ring (Dawnstone, or Dawnstone with ember-red inlays) round pale glass."""
+    for name, ring, glow in (('dawnstone_lens', (166, 120, 60), (200, 230, 255)), ('ember_lens', (166, 120, 60), (255, 150, 70))):
+        top = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(top)
+        d.ellipse([1, 1, 14, 14], fill=ring + (255,))
+        d.ellipse([3, 3, 12, 12], fill=(200, 225, 255, 120))
+        px = top.load()
+        px[5, 5] = (255, 255, 255, 230)
+        px[6, 5] = (255, 255, 255, 180)
+        if name == 'ember_lens':
+            for (x, y) in ((7, 1), (14, 7), (7, 14), (1, 7)):
+                px[x, y] = glow + (255,)
+        save(top, 'blocks', name + '_top.png')
+        side = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        ds = ImageDraw.Draw(side)
+        ds.rectangle([1, 13, 14, 15], fill=ring + (255,))
+        if name == 'ember_lens':
+            ds.line([(4, 14), (11, 14)], fill=glow + (255,))
+        save(side, 'blocks', name + '_side.png')
+
+
+
+def liquid_starlight():
+    """Deep blue liquid with drifting pale motes; the flow version streaked."""
+    for name, streak in (('liquid_starlight_still', False), ('liquid_starlight_flow', True)):
+        img = noise_img(16, (40, 70, 190), 0.18, 41 if not streak else 42)
+        px = img.load()
+        rnd = random.Random(43 if not streak else 44)
+        for _ in range(12):
+            x, y = rnd.randrange(16), rnd.randrange(16)
+            px[x, y] = (210, 230, 255, 255)
+            if streak:
+                px[x, (y + 1) % 16] = (150, 180, 255, 255)
+        save(img, 'blocks', name + '.png')
+
+
+def lightwell():
+    """A marble basin: rim on top round a pool of liquid starlight; marble sides with a blue band."""
+    top = veined(MARBLE, shade(MARBLE, 0.82)[:3], 51)
+    d = ImageDraw.Draw(top)
+    d.rectangle([3, 3, 12, 12], fill=(40, 70, 190, 255))
+    px = top.load()
+    for (x, y) in ((5, 5), (9, 6), (7, 9), (10, 10)):
+        px[x, y] = (210, 230, 255, 255)
+    bevel(top, (245, 243, 238), (150, 148, 142))
+    bevel(top, (30, 50, 140), (15, 25, 80), (3, 3, 12, 12))
+    save(top, 'blocks', 'lightwell_top.png')
+    side = veined(MARBLE, shade(MARBLE, 0.82)[:3], 52)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 6, 15, 8], fill=(60, 100, 210, 255))
+    ds.line([(0, 6), (15, 6)], fill=(150, 180, 255, 255))
+    bevel(side, (245, 243, 238), (150, 148, 142))
+    save(side, 'blocks', 'lightwell_side.png')
+    bottom = veined(MARBLE, shade(MARBLE, 0.82)[:3], 53)
+    bevel(bottom, (245, 243, 238), (150, 148, 142))
+    save(bottom, 'blocks', 'lightwell_bottom.png')
+
+
+
+def starlight_altar():
+    """The table grown up: a Duskmetal-edged marble top round a larger starfield, Duskmetal bands on the sides."""
+    dusk = (96, 72, 120)
+    top = veined(MARBLE, shade(MARBLE, 0.82)[:3], 61)
+    d = ImageDraw.Draw(top)
+    d.rectangle([2, 2, 13, 13], fill=(18, 20, 56, 255))
+    rnd = random.Random(62)
+    px = top.load()
+    for _ in range(14):
+        x, y = rnd.randrange(3, 13), rnd.randrange(3, 13)
+        px[x, y] = (210, 225, 255, 255)
+    for (x, y) in ((7, 7), (8, 8), (7, 8)):
+        px[x, y] = (255, 255, 255, 255)
+    bevel(top, dusk, shade(dusk, 0.6)[:3])
+    bevel(top, (70, 80, 160), (12, 14, 36), (2, 2, 13, 13))
+    save(top, 'blocks', 'starlight_altar_top.png')
+    side = veined(MARBLE, shade(MARBLE, 0.82)[:3], 63)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 2], fill=dusk + (255,))
+    ds.rectangle([0, 13, 15, 15], fill=dusk + (255,))
+    ds.rectangle([4, 5, 11, 10], fill=(30, 36, 84, 255))
+    side.load()[7, 7] = (200, 220, 255, 255)
+    side.load()[8, 8] = (160, 180, 255, 255)
+    save(side, 'blocks', 'starlight_altar_side.png')
+    bottom = veined(MARBLE, shade(MARBLE, 0.82)[:3], 64)
+    bevel(bottom, dusk, shade(dusk, 0.6)[:3])
+    save(bottom, 'blocks', 'starlight_altar_bottom.png')
+
+
 # ---------------------------------------------------------------- items
 
 def item(draw_fn, name):
@@ -292,6 +382,13 @@ def starlit_crystal(img, d):
     px[7, 5] = (255, 255, 255, 255)
     for (x, y) in ((3, 4), (12, 11), (12, 4)):
         px[x, y] = (240, 220, 140, 255)
+
+
+def starlight_bucket(img, d):
+    d.polygon([(3, 4), (12, 4), (11, 14), (4, 14)], fill=(170, 172, 180, 255), outline=(100, 102, 110, 255))
+    d.rectangle([4, 5, 11, 7], fill=(60, 100, 220, 255))
+    img.load()[6, 6] = (220, 235, 255, 255)
+    d.arc([3, 0, 12, 8], 180, 360, fill=(120, 122, 130, 255))
 
 
 def astral_tome(img, d):
@@ -421,8 +518,12 @@ def main():
     aquamarine_ore()
     luminous_table()
     starlight_generator()
+    lenses()
+    liquid_starlight()
+    lightwell()
+    starlight_altar()
     for fn, name in ((aquamarine, 'aquamarine'), (glass_lens, 'glass_lens'), (parchment, 'parchment'),
-                     (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome'), (starlit_crystal, 'starlit_crystal')):
+                     (rock_crystal, 'rock_crystal'), (resonating_wand, 'resonating_wand'), (astral_tome, 'astral_tome'), (starlit_crystal, 'starlit_crystal'), (starlight_bucket, 'starlight_bucket')):
         item(fn, name)
     star()
     line()

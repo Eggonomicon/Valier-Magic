@@ -20,6 +20,12 @@ public class NEIValierMagicSorceryConfig implements IConfigureNEI {
         API.registerRecipeHandler(table);
         API.registerUsageHandler(table);
         API.addRecipeCatalyst(new ItemStack(SorceryBlocks.luminousTable), table);
+        StarlightAltarNei altar = new StarlightAltarNei();
+        API.registerRecipeHandler(altar);
+        API.registerUsageHandler(altar);
+        API.addRecipeCatalyst(new ItemStack(SorceryBlocks.starlightAltar), altar);
+        API.addRecipeCatalyst(new ItemStack(SorceryBlocks.starlightAltar), table); // the altar makes the table's
+                                                                                   // recipes too
     }
 
     @Override

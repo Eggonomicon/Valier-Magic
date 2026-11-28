@@ -10,7 +10,6 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 
 import com.valier.magic.sorcery.SorceryConfig;
-import com.valier.magic.sorcery.codex.Knowledge;
 import com.valier.magic.sorcery.sky.SkyEvents;
 import com.valier.magic.sorcery.sky.Starlight;
 
@@ -35,6 +34,13 @@ public class TileLuminousTable extends TileEntity
     private static final int[] GRID = { 0, 1, 2, 3, 4, 5, 6, 7, 8 }, OUT = { OUTPUT };
 
     private final ItemStack[] slots = new ItemStack[10];
+    /**
+     * The pattern: what each grid cell was laid out with (one item), kept when crafting empties the cell, so pipes can
+     * fill it again. A player emptying a cell by hand, or clicking an emptied cell, forgets it.
+     */
+    private final ItemStack[] ghost = new ItemStack[9];
+    /** Something changed the grid: spread its items evenly over the cells of each kind before the next craft. */
+    private boolean spread = true;
     public double starlight;
     public int progress;
     /** What the sky gave at the last gather, per tick, x1000 (for the menu). */
@@ -51,11 +57,26 @@ public class TileLuminousTable extends TileEntity
         crafterName = player.getCommandSenderName();
     }
 
+    /** Which recipes it may craft: 1 for the table, 2 for the Starlight Crafting Altar. */
+    public int tier() {
+        return 1;
+    }
+
+    /** Starlight it can hold. */
+    public double maxStarlight() {
+        return SorceryConfig.tableBuffer;
+    }
+
+    /** Its gathering, times what the sky gives. */
+    public double rateFactor() {
+        return SorceryConfig.tableRate;
+    }
+
     public AltarRecipe recipe() {
         if (dirty) {
             ItemStack[] grid = new ItemStack[9];
             System.arraycopy(slots, 0, grid, 0, 9);
-            AltarRecipe found = AltarRecipes.find(grid);
+            AltarRecipe found = AltarRecipes.find(grid, tier());
             if (found != recipe) progress = 0;
             recipe = found;
             dirty = false;
@@ -63,9 +84,87 @@ public class TileLuminousTable extends TileEntity
         return recipe;
     }
 
+    /** The recipe as last worked out (no new lookup, so other threads such as WAILA's may read it). */
+    public AltarRecipe currentRecipe() {
+        return recipe;
+    }
+
+    /** What empty grid cell {@code i} remembers holding (null if nothing, or if the cell isn't empty). */
+    public ItemStack ghost(int i) {
+        return i >= 0 && i < 9 && slots[i] == null ? ghost[i] : null;
+    }
+
+    /** Forgets what empty grid cell {@code i} held (a player clicked it with an empty hand). */
+    public void clearGhost(int i) {
+        if (i >= 0 && i < 9 && slots[i] == null && ghost[i] != null) {
+            ghost[i] = null;
+            super.markDirty();
+        }
+    }
+
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        spread = true;
+    }
+
+    /**
+     * Spreads each kind of item in the grid evenly over the cells that hold it or remember it, so a pipe filling one
+     * cell feeds them all and they run out together (pipes fill the first cell that takes an item). Cells with a
+     * different item, or the same item with other NBT, are a different kind.
+     */
+    void spreadCells() {
+        boolean[] done = new boolean[9];
+        int[] group = new int[9];
+        for (int i = 0; i < 9; i++) {
+            ItemStack kind = slots[i] != null ? slots[i] : ghost[i];
+            if (done[i] || kind == null) continue;
+            int n = 0, total = 0;
+            for (int j = i; j < 9; j++) {
+                ItemStack k = slots[j] != null ? slots[j] : ghost[j];
+                if (done[j] || !same(kind, k)) continue;
+                done[j] = true;
+                group[n++] = j;
+                if (slots[j] != null) total += slots[j].stackSize;
+            }
+            if (n < 2 || total == 0) continue;
+            ItemStack model = kind.copy();
+            for (int g = 0; g < n; g++) {
+                int c = group[g], want = total / n + (g < total % n ? 1 : 0);
+                int have = slots[c] == null ? 0 : slots[c].stackSize;
+                if (want == have) continue;
+                if (want == 0) {
+                    ghost[c] = one(model);
+                    slots[c] = null;
+                } else {
+                    if (slots[c] == null) slots[c] = one(model);
+                    slots[c].stackSize = want;
+                }
+                dirty = true;
+            }
+        }
+    }
+
+    private static boolean same(ItemStack a, ItemStack b) {
+        return a != null && b != null
+            && a.getItem() == b.getItem()
+            && a.getItemDamage() == b.getItemDamage()
+            && ItemStack.areItemStackTagsEqual(a, b);
+    }
+
+    private static ItemStack one(ItemStack s) {
+        ItemStack o = s.copy();
+        o.stackSize = 1;
+        return o;
+    }
+
     @Override
     public void updateEntity() {
         if (worldObj == null || worldObj.isRemote) return;
+        if (spread) {
+            spread = false;
+            spreadCells();
+        }
         if (worldObj.getTotalWorldTime() % 4 == 0) gather(4);
         AltarRecipe r = recipe();
         if (r == null || starlight < r.starlight || !roomFor(r.output)) {
@@ -77,9 +176,10 @@ public class TileLuminousTable extends TileEntity
 
     /** Gathers {@code ticks} ticks' worth of starlight at once. */
     public void gather(int ticks) {
-        double s = Starlight.at(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord);
-        lastGather = (int) Math.round(s * SorceryConfig.tableRate * 1000);
-        starlight = Math.min(SorceryConfig.tableBuffer, starlight + s * SorceryConfig.tableRate * ticks);
+        double s = com.valier.magic.sorcery.sky.Gathering
+            .rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, ticks);
+        lastGather = (int) Math.round(s * rateFactor() * 1000);
+        starlight = Math.min(maxStarlight(), starlight + s * rateFactor() * ticks);
     }
 
     private boolean roomFor(ItemStack out) {
@@ -108,7 +208,11 @@ public class TileLuminousTable extends TileEntity
                     ? slots[i].getItem()
                         .getContainerItem(slots[i])
                     : null;
-            if (--slots[i].stackSize <= 0) slots[i] = container;
+            ItemStack was = slots[i];
+            if (--slots[i].stackSize <= 0) {
+                slots[i] = container;
+                if (container == null) ghost[i] = one(was); // pipes may fill it again
+            }
         }
         if (slots[OUTPUT] == null) slots[OUTPUT] = out;
         else slots[OUTPUT].stackSize += out.stackSize;
@@ -117,7 +221,10 @@ public class TileLuminousTable extends TileEntity
         dirty = true;
         markDirty();
         EntityPlayer p = crafterPlayer();
-        if (p != null) Knowledge.grant(p, Knowledge.Tier.BASIC_CRAFT);
+        if (p != null) { // research: the first craft by starlight, and what was made
+            com.valier.magic.codex.Codex.event(p, "sorcery.table.crafted");
+            com.valier.magic.codex.Codex.made(p, out);
+        }
     }
 
     private EntityPlayer crafterPlayer() {
@@ -145,12 +252,12 @@ public class TileLuminousTable extends TileEntity
 
         @Override
         public double getMaxStarlight() {
-            return SorceryConfig.tableBuffer;
+            return maxStarlight();
         }
 
         @Override
         public double addStarlight(double amount, boolean simulate) {
-            double ok = Math.max(0, Math.min(amount, SorceryConfig.tableBuffer - starlight));
+            double ok = Math.max(0, Math.min(amount, maxStarlight() - starlight));
             if (!simulate && ok > 0) {
                 starlight += ok;
                 markDirty();
@@ -171,7 +278,7 @@ public class TileLuminousTable extends TileEntity
     }
 
     public int comparator() {
-        return (int) Math.floor(starlight * 15 / SorceryConfig.tableBuffer);
+        return (int) Math.floor(starlight * 15 / maxStarlight());
     }
 
     // ---- saving
@@ -188,6 +295,15 @@ public class TileLuminousTable extends TileEntity
             items.appendTag(s);
         }
         tag.setTag("Items", items);
+        NBTTagList ghosts = new NBTTagList();
+        for (int i = 0; i < 9; i++) {
+            if (ghost[i] == null) continue;
+            NBTTagCompound s = new NBTTagCompound();
+            s.setByte("Slot", (byte) i);
+            ghost[i].writeToNBT(s);
+            ghosts.appendTag(s);
+        }
+        tag.setTag("Pattern", ghosts);
         tag.setDouble("Starlight", starlight);
         tag.setInteger("Progress", progress);
         if (crafter != null) {
@@ -205,6 +321,13 @@ public class TileLuminousTable extends TileEntity
             NBTTagCompound s = items.getCompoundTagAt(i);
             int slot = s.getByte("Slot") & 0xFF;
             if (slot < slots.length) slots[slot] = ItemStack.loadItemStackFromNBT(s);
+        }
+        java.util.Arrays.fill(ghost, null);
+        NBTTagList ghosts = tag.getTagList("Pattern", 10);
+        for (int i = 0; i < ghosts.tagCount(); i++) {
+            NBTTagCompound s = ghosts.getCompoundTagAt(i);
+            int slot = s.getByte("Slot") & 0xFF;
+            if (slot < 9) ghost[slot] = ItemStack.loadItemStackFromNBT(s);
         }
         starlight = tag.getDouble("Starlight");
         progress = tag.getInteger("Progress");
@@ -236,6 +359,7 @@ public class TileLuminousTable extends TileEntity
         if (slots[i].stackSize <= n) {
             out = slots[i];
             slots[i] = null;
+            if (i < 9) ghost[i] = null; // only players take from the grid (pipes take only the output)
         } else {
             out = slots[i].splitStack(n);
         }
@@ -248,7 +372,10 @@ public class TileLuminousTable extends TileEntity
     public ItemStack getStackInSlotOnClosing(int i) {
         ItemStack s = slots[i];
         slots[i] = null;
-        if (i < 9) dirty = true;
+        if (i < 9) {
+            dirty = true;
+            ghost[i] = null;
+        }
         return s;
     }
 
@@ -256,7 +383,10 @@ public class TileLuminousTable extends TileEntity
     public void setInventorySlotContents(int i, ItemStack s) {
         slots[i] = s;
         if (s != null && s.stackSize > getInventoryStackLimit()) s.stackSize = getInventoryStackLimit();
-        if (i < 9) dirty = true;
+        if (i < 9) {
+            dirty = true;
+            ghost[i] = s == null ? null : one(s);
+        }
         markDirty();
     }
 
@@ -298,13 +428,14 @@ public class TileLuminousTable extends TileEntity
     }
 
     /**
-     * Pipes and hoppers (top and sides) may only top up grid cells that already hold the same item: the player lays the
-     * pattern out once, automation keeps it filled. Empty cells stay empty, so the pattern can't be broken.
+     * Pipes and hoppers (top and sides) may only fill grid cells with the item the cell holds or remembers: the player
+     * lays the pattern out once, automation keeps it filled (the table then spreads each item over its cells). Cells
+     * the pattern leaves empty stay empty, so it can't be broken.
      */
     @Override
     public boolean canInsertItem(int slot, ItemStack s, int side) {
         if (side == 0 || slot >= 9 || s == null) return false;
-        ItemStack have = slots[slot];
+        ItemStack have = slots[slot] != null ? slots[slot] : ghost[slot];
         return have != null && have.getItem() == s.getItem()
             && have.getItemDamage() == s.getItemDamage()
             && ItemStack.areItemStackTagsEqual(have, s);

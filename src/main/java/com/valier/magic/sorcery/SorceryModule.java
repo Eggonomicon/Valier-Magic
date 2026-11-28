@@ -33,6 +33,7 @@ public final class SorceryModule implements Module {
     public void preInit(FMLPreInitializationEvent event, Configuration config) {
         SorceryConfig.load(config);
         ValierSorcery.proxy = makeProxy(event.getSide());
+        com.valier.magic.sorcery.fluid.SorceryFluids.register(); // liquid starlight: fluid, block, bucket
         SorceryBlocks.register();
         SorceryItems.register();
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework
@@ -57,6 +58,11 @@ public final class SorceryModule implements Module {
     public void init(FMLInitializationEvent event) {
         com.valier.magic.sorcery.recipe.SorceryRecipes.registerCrafting();
         ValierSorcery.proxy.init(event);
+        if (cpw.mods.fml.common.Loader.isModLoaded("Waila")) // what the blocks are doing (server data, players' lines)
+            cpw.mods.fml.common.event.FMLInterModComms.sendMessage(
+                "Waila",
+                "register",
+                "com.valier.magic.sorcery.compat.SorceryWailaProvider.callbackRegister");
     }
 
     @Override
@@ -65,6 +71,7 @@ public final class SorceryModule implements Module {
         if (cpw.mods.fml.common.Loader.isModLoaded("gregtech"))
             com.valier.magic.sorcery.socket.SorcerySockets.gregTechRecipes();
         com.valier.magic.sorcery.world.OreFeatures.resolveHosts();
+        com.valier.magic.sorcery.codex.SorceryResearch.register(); // the codex's Basics and Sorcery tabs
     }
 
     @Override

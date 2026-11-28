@@ -67,6 +67,17 @@ public final class Starlight {
         return v;
     }
 
+    /**
+     * A full night's starlight at the place without the night part (open sky, weather, dimension, height, spot), for an
+     * Ember-charged lens gathering by day. 0 where the dimension has none or the sky is covered.
+     */
+    public static double dayAt(World world, long skySeed, int x, int y, int z) {
+        if (!SkyDims.isStarlit(world.provider) || !world.canBlockSeeTheSky(x, y + 1, z)) return 0;
+        return weather(world.getRainStrength(1F), world.getWeightedThunderStrength(1F)) * SkyDims.factor(world.provider)
+            * height(y)
+            * spot(SkyNoise.spread(skySeed, x, z));
+    }
+
     /** Starlight reaching the block above (x, y, z), e.g. the top of a crafting table there. */
     public static double at(World world, long skySeed, int x, int y, int z) {
         if (!world.canBlockSeeTheSky(x, y + 1, z)) return 0;

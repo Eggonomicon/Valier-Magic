@@ -10,7 +10,6 @@ import com.valier.magic.energy.starlight.StarlightStorage;
 import com.valier.magic.perf.MagicScheduler;
 import com.valier.magic.sorcery.SorceryConfig;
 import com.valier.magic.sorcery.sky.SkyEvents;
-import com.valier.magic.sorcery.sky.Starlight;
 
 import gregtech.api.interfaces.tileentity.IEnergyConnected;
 
@@ -30,6 +29,9 @@ public class TileStarlightGenerator extends TileEntity
 
     /** Voltage per tier (meta): Mk I LV ... */
     public static final long[] VOLTS = { 32, 128, 512, 2048 };
+    /** Gathering (times a Luminous Table) and bank per tier. */
+    public static final double[] RATES = { 2.0, 6.0, 16.0, 40.0 };
+    public static final double[] BANKS = { 2000, 8000, 32000, 128000 };
 
     public final StarlightStorage bank = new StarlightStorage(SorceryConfig.generatorBuffer, Double.MAX_VALUE, 0) {
 
@@ -42,6 +44,8 @@ public class TileStarlightGenerator extends TileEntity
     };
     /** Self-tests and the status line: EU sent since placed (not saved), and starlight gathered at the last look. */
     public long euOut;
+    /** World time it last sent EU (for WAILA); -1 if never since loading. */
+    public long lastSentAt = -1;
     public double lastGather;
     /** World time of the last gather (-1: never); gathering counts the ticks since, so any wake-up time works. */
     private long lastGatherAt = -1;
@@ -102,14 +106,18 @@ public class TileStarlightGenerator extends TileEntity
 
     /** Gathers {@code ticks} ticks' worth of starlight at once. */
     public void gather(int ticks) {
-        double s = Starlight.at(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord)
-            * SorceryConfig.generatorRate;
+        double s = com.valier.magic.sorcery.sky.Gathering
+            .rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, ticks) * SorceryConfig.generatorRate
+            / RATES[0]
+            * RATES[tier()];
         lastGather = s;
         if (s > 0) bank.addStarlight(s * ticks, false);
     }
 
     @Override
     public int work(long now) {
+        double cap = BANKS[tier()] * SorceryConfig.generatorBuffer / BANKS[0];
+        if (bank.getMaxStarlight() != cap) bank.setMaxStarlight(cap);
         if (lastGatherAt < 0 || now - lastGatherAt >= 4) {
             gather(lastGatherAt < 0 ? 4 : (int) Math.min(40, now - lastGatherAt));
             lastGatherAt = now;
@@ -136,6 +144,7 @@ public class TileStarlightGenerator extends TileEntity
             if (sent > 0) {
                 bank.setStarlight(bank.getStarlight() - sent * perAmp);
                 euOut += sent * v;
+                lastSentAt = now;
                 markDirty();
                 return 1;
             }

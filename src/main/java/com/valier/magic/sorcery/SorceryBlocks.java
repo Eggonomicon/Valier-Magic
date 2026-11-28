@@ -26,7 +26,10 @@ public final class SorceryBlocks {
     public static BlockMarbleStairs marbleStairs;
     public static BlockMarbleSlab marbleSlab, marbleDoubleSlab;
     public static BlockLuminousTable luminousTable;
+    public static com.valier.magic.sorcery.altar.BlockStarlightAltar starlightAltar;
     public static com.valier.magic.sorcery.machine.BlockStarlightGenerator starlightGenerator;
+    public static com.valier.magic.sorcery.machine.BlockStarlightLens lens;
+    public static com.valier.magic.sorcery.machine.BlockLightwell lightwell;
 
     static void register() {
         rockCrystalOre = reg(new BlockRockCrystalOre(), "rock_crystal_ore");
@@ -43,10 +46,23 @@ public final class SorceryBlocks {
             .registerBlock(marbleDoubleSlab, SlabItem.class, "marble_double_slab", marbleSlab, marbleDoubleSlab, true);
         luminousTable = reg(new BlockLuminousTable(), "luminous_table");
         GameRegistry.registerTileEntity(TileLuminousTable.class, "valiermagic.luminous_table");
-        starlightGenerator = reg(new com.valier.magic.sorcery.machine.BlockStarlightGenerator(), "starlight_generator");
+        starlightGenerator = new com.valier.magic.sorcery.machine.BlockStarlightGenerator();
+        GameRegistry.registerBlock(
+            starlightGenerator,
+            com.valier.magic.sorcery.machine.BlockStarlightGenerator.TierItem.class,
+            "starlight_generator");
         GameRegistry.registerTileEntity(
             com.valier.magic.sorcery.machine.TileStarlightGenerator.class,
             "valiermagic.starlight_generator");
+        lens = new com.valier.magic.sorcery.machine.BlockStarlightLens();
+        GameRegistry
+            .registerBlock(lens, com.valier.magic.sorcery.machine.BlockStarlightLens.LensItem.class, "starlight_lens");
+        GameRegistry.registerTileEntity(com.valier.magic.sorcery.machine.TileEmberLens.class, "valiermagic.ember_lens");
+        lightwell = reg(new com.valier.magic.sorcery.machine.BlockLightwell(), "lightwell");
+        GameRegistry.registerTileEntity(com.valier.magic.sorcery.machine.TileLightwell.class, "valiermagic.lightwell");
+        starlightAltar = reg(new com.valier.magic.sorcery.altar.BlockStarlightAltar(), "starlight_altar");
+        GameRegistry
+            .registerTileEntity(com.valier.magic.sorcery.altar.TileStarlightAltar.class, "valiermagic.starlight_altar");
     }
 
     private static <B extends Block> B reg(B block, String name) {

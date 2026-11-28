@@ -171,6 +171,77 @@ public final class SorceryRecipes {
                 null,
                 marble("bricks", 1),
                 null));
+        // The Dawnstone-framed lens (LV): a glass lens in a Dawnstone ring; set on a gatherer for x1.25 starlight.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "dawnstone_lens",
+                new ItemStack(SorceryBlocks.lens, 1, 0),
+                300,
+                160,
+                null,
+                "plateDawnstone",
+                null,
+                "plateDawnstone",
+                ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                "plateDawnstone",
+                null,
+                "plateDawnstone",
+                null));
+        // The Lightwell (MV): marble and a glass lens around aquamarine, aluminium and a good circuit.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "lightwell",
+                new ItemStack(SorceryBlocks.lightwell),
+                600,
+                300,
+                marble("pillar", 1),
+                ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                marble("pillar", 1),
+                "plateAluminium",
+                aqua,
+                "plateAluminium",
+                marble("bricks", 1),
+                "circuitGood",
+                marble("bricks", 1)));
+        // The Starlight Crafting Altar (MV): the table set in Duskmetal and aluminium, with a bucket of liquid
+        // starlight.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "starlight_altar",
+                new ItemStack(SorceryBlocks.starlightAltar),
+                800,
+                400,
+                "plateDuskmetal",
+                "circuitGood",
+                "plateDuskmetal",
+                marble("pillar", 1),
+                new ItemStack(SorceryBlocks.luminousTable),
+                marble("pillar", 1),
+                "plateAluminium",
+                new ItemStack(com.valier.magic.sorcery.fluid.SorceryFluids.bucket),
+                "plateAluminium"));
+        // The Ember-charged lens (MV, altar only): a Dawnstone lens with Valier Embers' Ember Crystals and Duskmetal.
+        net.minecraft.item.Item emberCrystal = GameRegistry.findItem("valiermagic", "crystal_ember");
+        if (emberCrystal != null) {
+            AltarRecipes.add(
+                new AltarRecipe(
+                    "ember_lens",
+                    new ItemStack(SorceryBlocks.lens, 1, 1),
+                    1200,
+                    400,
+                    "plateDuskmetal",
+                    new ItemStack(emberCrystal),
+                    "plateDuskmetal",
+                    "circuitGood",
+                    new ItemStack(SorceryBlocks.lens, 1, 0),
+                    "circuitGood",
+                    "plateDuskmetal",
+                    new ItemStack(emberCrystal),
+                    "plateDuskmetal").tier(2));
+        } else {
+            ValierSorcery.LOG
+                .warn("No Ember Crystal (valiermagic:crystal_ember): the Ember-charged lens has no recipe");
+        }
         // The Starlit Crystal (LV socket gem): a rock crystal set in Dawnstone, Valier Embers' metal.
         AltarRecipes.add(
             new AltarRecipe(
@@ -207,6 +278,41 @@ public final class SorceryRecipes {
     private static final class Gt {
 
         static void register() {
+            // Starmetal: iron dust bathed in liquid starlight (MV chemical bath); the EBF makes the ingots.
+            ItemStack starmetal = com.valier.magic.material.MagicMaterials
+                .get(com.valier.magic.material.MagicMaterial.STARMETAL, gregtech.api.enums.OrePrefixes.dust, 1);
+            if (starmetal != null) {
+                gregtech.api.enums.GTValues.RA.stdBuilder()
+                    .itemInputs(
+                        gregtech.api.util.GTOreDictUnificator
+                            .get(gregtech.api.enums.OrePrefixes.dust, gregtech.api.enums.Materials.Iron, 1))
+                    .fluidInputs(com.valier.magic.sorcery.fluid.SorceryFluids.stack(250))
+                    .itemOutputs(starmetal)
+                    .duration(15 * 20)
+                    .eut(120)
+                    .addTo(gregtech.api.recipe.RecipeMaps.chemicalBathRecipes);
+            }
+            // Starlight Generator Mk II (MV): Mk I with an MV hull, good circuits and Starmetal plates.
+            ItemStack plateStarmetal = com.valier.magic.material.MagicMaterials
+                .get(com.valier.magic.material.MagicMaterial.STARMETAL, gregtech.api.enums.OrePrefixes.plate, 4);
+            ItemStack good = net.minecraftforge.oredict.OreDictionary.getOres("circuitGood")
+                .isEmpty() ? null
+                    : net.minecraftforge.oredict.OreDictionary.getOres("circuitGood")
+                        .get(0)
+                        .copy();
+            if (plateStarmetal != null && good != null) {
+                good.stackSize = 2;
+                gregtech.api.enums.GTValues.RA.stdBuilder()
+                    .itemInputs(
+                        new ItemStack(SorceryBlocks.starlightGenerator, 1, 0),
+                        gregtech.api.enums.ItemList.Hull_MV.get(1),
+                        good,
+                        plateStarmetal)
+                    .itemOutputs(new ItemStack(SorceryBlocks.starlightGenerator, 1, 1))
+                    .duration(20 * 20)
+                    .eut(120)
+                    .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
+            }
             // The Starlight Generator Mk I: an LV hull with a glass lens to the sky, Dawnstone (Valier Embers' metal)
             // around a rock crystal, basic circuits. LV, like the rest of Sorcery's start.
             net.minecraft.item.crafting.CraftingManager.getInstance()

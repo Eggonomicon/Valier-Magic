@@ -5,9 +5,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-import com.valier.magic.sorcery.SorceryGui;
 import com.valier.magic.sorcery.SorceryItems;
-import com.valier.magic.sorcery.codex.Knowledge;
 
 /**
  * The Astral Tome: Valier Sorcery's journal. Opening it the first time starts the Discovery chapter; later chapters
@@ -24,8 +22,8 @@ public class ItemAstralTome extends Item {
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        if (!world.isRemote) Knowledge.grant(player, Knowledge.Tier.DISCOVERY);
-        else player.openGui(com.valier.magic.ValierMagic.instance, SorceryGui.TOME, world, 0, 0, 0);
+        if (!world.isRemote) com.valier.magic.codex.Codex.unlock(player, "sorcery.discovery");
+        else com.valier.magic.codex.client.CodexClient.open(com.valier.magic.sorcery.codex.SorceryResearch.SORCERY);
         return stack;
     }
 }
