@@ -34,6 +34,9 @@ public interface SocketEffect {
         return damage;
     }
 
+    /** The player right-clicks the air with the host in hand (server side; the Caster Orb fires here). */
+    default void use(EntityPlayer player, ItemStack host, double power) {}
+
     /** Multiplies the heat the host gains from use (Kindled crystals, the Hearthfire set). */
     default double heatMultiplier(ItemStack host, double power) {
         return 1.0;

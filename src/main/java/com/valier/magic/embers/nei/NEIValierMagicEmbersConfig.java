@@ -22,6 +22,7 @@ public class NEIValierMagicEmbersConfig implements IConfigureNEI {
         register(new EmbersNeiHandlers.RuneScribe(), new ItemStack(Content.runeScribe));
         register(new EmbersNeiHandlers.Kindling(), new ItemStack(Content.starfireHearth));
         register(new EmbersNeiHandlers.Socketing(), new ItemStack(Content.socketingTable));
+        register(new EmbersNeiHandlers.Starforge(), new ItemStack(Content.starforge));
     }
 
     private static void register(EmbersNeiHandler h, ItemStack machine) {

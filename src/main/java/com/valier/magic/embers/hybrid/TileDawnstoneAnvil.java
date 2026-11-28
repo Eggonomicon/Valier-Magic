@@ -13,7 +13,8 @@ import com.valier.magic.socket.SocketHosts;
  * piece on it (right-click), then its material, and strike with the Tinker's Hammer:
  * <ul>
  * <li>with an Ancient Motive Core: the host learns to take heat;</li>
- * <li>with Ember Crystals, when its heat is full: tempered to the next level, for (level + 1) crystals.</li>
+ * <li>with Ember Crystals, when its heat is full: tempered to the next level, for (level + 1) crystals, up to level 2
+ * (the Starforge takes levels 3 and 4).</li>
  * </ul>
  * An empty hand takes the host back, then any material left. Pipes may fill both slots and take the host out once the
  * material is used up. It never ticks.
@@ -21,6 +22,8 @@ import com.valier.magic.socket.SocketHosts;
 public class TileDawnstoneAnvil extends TileInventory implements BlockHybrid.HandUse {
 
     public static final int HOST = 0, MATERIAL = 1;
+    /** The anvil tempers to level 2 at most; the Starforge (MV) goes on to levels 3 and 4. */
+    public static final int MAX_LEVEL = 2;
     /** Self-tests: strikes that did something. */
     public int prepared, tempered;
 
@@ -51,7 +54,8 @@ public class TileDawnstoneAnvil extends TileInventory implements BlockHybrid.Han
                 decrStackSize(MATERIAL, 1);
                 prepared++;
             }
-        } else if (mat.getItem() == Content.crystalEmber && SocketHosts.canTemper(host)
+        } else if (mat.getItem() == Content.crystalEmber && SocketHosts.level(host) < MAX_LEVEL
+            && SocketHosts.canTemper(host)
             && mat.stackSize >= crystalsToTemper(host)) {
                 int n = crystalsToTemper(host);
                 done = SocketHosts.temper(host);

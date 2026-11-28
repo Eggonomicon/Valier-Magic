@@ -8,8 +8,14 @@ import net.minecraft.world.World;
 
 import com.valier.magic.embers.EmbersModule;
 
-/** The Ancient Golem's ember bolt: flies straight (no gravity), 4 damage, gone after 3 seconds or on any hit. */
+/**
+ * An ember bolt (the Ancient Golem's, the Caster Orb's): flies straight (no gravity), {@link #damage} to a creature it
+ * hits, never harms blocks, gone after 3 seconds or on any hit.
+ */
 public class EntityEmberBolt extends EntityThrowable {
+
+    /** Damage on a hit (the golem's 4; the Caster Orb sets its own). */
+    public float damage = 4f;
 
     public EntityEmberBolt(World w) {
         super(w);
@@ -56,7 +62,7 @@ public class EntityEmberBolt extends EntityThrowable {
         if (hit.entityHit != null && hit.entityHit != getThrower()) hit.entityHit.attackEntityFrom(
             DamageSource.causeIndirectMagicDamage(this, getThrower())
                 .setFireDamage(),
-            4f);
+            damage);
         setDead();
     }
 }

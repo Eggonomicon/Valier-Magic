@@ -9,14 +9,16 @@ import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.energy.ember.IEmberStorage;
 import com.valier.magic.energy.starlight.IStarlightHandler;
 import com.valier.magic.energy.starlight.IStarlightStorage;
+import com.valier.magic.energy.starlight.StarlightApi;
 import com.valier.magic.energy.starlight.StarlightStorage;
 import com.valier.magic.perf.MagicScheduler;
 
 /**
  * Ember Prism: the Embers school's ember refined into the Sorcery school's starlight, at a loss. A receptor on top (or
  * any ember source pushing into it) fills it; every {@code energy.emberPerStarlightOut} ember becomes one starlight,
- * which Sorcery machines and the Starfire Hearth pull out on any side. It works only when ember arrives or starlight is
- * taken, and sleeps otherwise.
+ * which it pushes into neighbouring starlight stores that take it (a Starlight Generator, an altar) and which Sorcery
+ * machines and the Starfire Hearth may also pull out on any side. It works only when ember arrives, starlight is taken
+ * or a neighbour changes, and sleeps otherwise.
  */
 public class TileEmberPrism extends TileBase implements IEmberStorage, IStarlightHandler {
 
@@ -54,7 +56,28 @@ public class TileEmberPrism extends TileBase implements IEmberStorage, IStarligh
             starlightOut += make;
             syncSoon();
         }
-        return MagicScheduler.SLEEP;
+        // push into neighbouring starlight stores that take it (a Starlight Generator, an altar, a Hearth)
+        boolean pushed = false;
+        for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
+            if (starlight.getStarlight() <= 1e-9) break;
+            IStarlightStorage to = StarlightApi.storage(worldObj, xCoord, yCoord, zCoord, d);
+            if (to != null && to != starlight && StarlightApi.transfer(starlight, to, starlight.getStarlight()) > 0)
+                pushed = true;
+        }
+        if (pushed) {
+            pushedOut = true;
+            syncSoon();
+        }
+        // keep offering while something took starlight and some is left; otherwise sleep until ember or a taker comes
+        return pushed && starlight.getStarlight() > 1e-9 ? 20 : MagicScheduler.SLEEP;
+    }
+
+    /** Self-tests: starlight was pushed into a neighbour at least once. */
+    public boolean pushedOut;
+
+    @Override
+    public void neighborChanged() {
+        wake(); // a new neighbour may take starlight
     }
 
     public double getStarlight() {

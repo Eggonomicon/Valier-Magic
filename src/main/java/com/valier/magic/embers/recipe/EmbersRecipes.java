@@ -334,6 +334,7 @@ public final class EmbersRecipes {
         MixingRecipes.init();
         starmetalAugments();
         bridge();
+        mv();
         EmbersModule.LOG.info(
             "Valier Embers: Melter knows {} metals {}, Mixer {} recipes",
             MeltingRecipes.METALS.size(),
@@ -567,6 +568,122 @@ public final class EmbersRecipes {
             "plateDawnstone",
             'B',
             Content.caminiteBricks);
+    }
+
+    /**
+     * Batch 2 (MV): Starforge, Tuned Socket Frame, the MV rune stencils (Vigor, Sundering); and the Mantle Jar and
+     * Caster
+     * Orb (Steam/LV/MV like the other augments). postInit: Duskmetal's parts exist from BartWorks' postInit.
+     */
+    private static void mv() {
+        String mvCircuit = gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.MV)
+            .toString();
+        String lvCircuit = gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.LV)
+            .toString();
+        String dusk = net.minecraftforge.oredict.OreDictionary.getOres("plateDuskmetal")
+            .isEmpty() ? "plateDawnstone" : "plateDuskmetal";
+        if ("plateDawnstone".equals(dusk))
+            EmbersModule.LOG.warn("No Duskmetal plates: MV hybrids use Dawnstone instead");
+        shaped(
+            new ItemStack(Content.starforge),
+            "DCD",
+            "AHA",
+            "DwD",
+            'D',
+            dusk,
+            'C',
+            mvCircuit,
+            'A',
+            "gemAquamarine",
+            'H',
+            gregtech.api.enums.ItemList.Hull_MV.get(1));
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                gregtech.api.enums.ItemList.Hull_MV.get(1),
+                new Object[] { dusk, 4 },
+                new Object[] { mvCircuit, 2 },
+                new Object[] { "gemAquamarine", 2 })
+            .itemOutputs(new ItemStack(Content.starforge))
+            .duration(20 * 20)
+            .eut(MV)
+            .addTo(RecipeMaps.assemblerRecipes);
+        // Tuned Socket Frame (MV): aluminium, Duskmetal, an MV circuit
+        GTValues.RA.stdBuilder()
+            .itemInputs(new Object[] { "plateAluminium", 2 }, new Object[] { dusk, 2 }, new Object[] { mvCircuit, 1 })
+            .itemOutputs(new ItemStack(Content.socketFrame, 1, 2))
+            .duration(10 * 20)
+            .eut(MV)
+            .addTo(RecipeMaps.assemblerRecipes);
+        shaped(
+            new ItemStack(Content.socketFrame, 1, 2),
+            "PDP",
+            "DCD",
+            "PhP",
+            'P',
+            "plateAluminium",
+            'D',
+            dusk,
+            'C',
+            mvCircuit);
+        // MV stencils: aluminium around the key
+        Object[][] mvStencils = { { 3, "dustGlowstone" }, { 4, new ItemStack(net.minecraft.init.Items.flint) } };
+        for (Object[] st : mvStencils) shaped(
+            new ItemStack(Content.runeStencil, 1, (Integer) st[0]),
+            "APA",
+            "SKS",
+            "APA",
+            'A',
+            "plateAluminium",
+            'P',
+            new ItemStack(net.minecraft.init.Items.paper),
+            'S',
+            Content.shardEmber,
+            'K',
+            st[1]);
+        // Mantle Jar and Caster Orb
+        shaped(
+            new ItemStack(Content.emberJar),
+            "GPG",
+            "GEG",
+            "GGG",
+            'G',
+            "blockGlass",
+            'P',
+            "plateCopper",
+            'E',
+            Content.crystalEmber);
+        shaped(
+            new ItemStack(Content.casterOrb, 1, 0),
+            "BEB",
+            "PSP",
+            "BhB",
+            'B',
+            "plateBronze",
+            'E',
+            Content.crystalEmber,
+            'P',
+            "plateCopper",
+            'S',
+            Content.emitter);
+        assembler(
+            new ItemStack(Content.casterOrb, 1, 1),
+            10,
+            new ItemStack(Content.casterOrb, 1, 0),
+            "plateSteel",
+            2,
+            lvCircuit,
+            1);
+        if (!net.minecraftforge.oredict.OreDictionary.getOres("plateStarmetal")
+            .isEmpty())
+            GTValues.RA.stdBuilder()
+                .itemInputs(
+                    new ItemStack(Content.casterOrb, 1, 1),
+                    new Object[] { "plateStarmetal", 2 },
+                    new Object[] { mvCircuit, 1 })
+                .itemOutputs(new ItemStack(Content.casterOrb, 1, 2))
+                .duration(15 * 20)
+                .eut(MV)
+                .addTo(RecipeMaps.assemblerRecipes);
     }
 
     private static void shaped(ItemStack out, Object... recipe) {

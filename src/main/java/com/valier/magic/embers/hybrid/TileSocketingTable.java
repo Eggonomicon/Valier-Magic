@@ -18,6 +18,8 @@ import com.valier.magic.socket.SocketTypes;
  * <li>Socket Frame of tier T: raises a socket below T to T; twice that cost.</li>
  * <li>With a redstone signal: takes the host's last socketed item out instead (half the cost of its tier), grade and
  * NBT kept.</li>
+ * <li>A socketable alone in slot 0 with a Socket Frame one tier above it: raised to the frame's tier, its own NBT
+ * kept (by hand).</li>
  * <li>The host goes to slot 2, a removed item to slot 3. Pipes put hosts and socketables in and take slots 2 and 3
  * out.</li>
  * </ul>
@@ -27,7 +29,7 @@ public class TileSocketingTable extends TileHybrid {
 
     public static final int HOST = 0, PART = 1, OUT = 2, REMOVED = 3;
     /** Self-tests: jobs done. */
-    public int socketed, raised, removed;
+    public int socketed, raised, removed, tuned;
 
     public TileSocketingTable() {
         super(4, 8000, 400);
@@ -43,6 +45,8 @@ public class TileSocketingTable extends TileHybrid {
 
     @Override
     protected int serverWork(long now) {
+        if (slots[HOST] != null && !SocketHosts.hasHeat(slots[HOST]) && SocketTypes.of(slots[HOST]) != null)
+            return tune();
         ItemStack host = slots[HOST];
         if (host == null || slots[OUT] != null || !SocketHosts.hasHeat(host)) return MagicScheduler.SLEEP;
         boolean unsocket = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord);
@@ -93,6 +97,26 @@ public class TileSocketingTable extends TileHybrid {
         return MagicScheduler.SLEEP;
     }
 
+    /**
+     * Tier-up: a socketable alone in slot 0 and a Socket Frame one tier above it in slot 1 = the socketable at the
+     * frame's tier, its own NBT (grade, crystal stats) kept; the frame's cost.
+     */
+    private int tune() {
+        ItemStack gem = slots[HOST], frame = slots[PART];
+        if (slots[OUT] != null || frame == null || !(frame.getItem() instanceof ItemSocketFrame))
+            return MagicScheduler.SLEEP;
+        int t = frame.getItemDamage();
+        if (SocketHosts.tierOf(gem) != t - 1) return MagicScheduler.SLEEP;
+        boolean neighbours = pullStarlight(starlightCost(t) * 2);
+        if (!pay(emberCost(t) * 2, starlightCost(t) * 2)) return neighbours ? 20 : MagicScheduler.SLEEP;
+        slots[OUT] = SocketHosts.withTier(gem, t);
+        decrStackSize(HOST, 1);
+        decrStackSize(PART, 1);
+        tuned++;
+        onSlotsChanged();
+        return MagicScheduler.SLEEP;
+    }
+
     static boolean canRaise(ItemStack host, int tier) {
         for (int i = 0; i < SocketHosts.slots(host); i++) if (SocketHosts.socketTier(host, i) < tier) return true;
         return false;
@@ -106,7 +130,8 @@ public class TileSocketingTable extends TileHybrid {
     // ---- hands and pipes
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack s) {
-        if (slot == HOST) return SocketHosts.hasHeat(s);
+        // slot 0 also takes a lone socketable by hand, for a tier-up with a frame
+        if (slot == HOST) return SocketHosts.hasHeat(s) || SocketTypes.of(s) != null;
         if (slot == PART) return s.getItem() instanceof ItemSocketFrame || SocketTypes.of(s) != null;
         return false;
     }
@@ -133,7 +158,8 @@ public class TileSocketingTable extends TileHybrid {
 
     @Override
     public boolean canInsertItem(int slot, ItemStack s, int side) {
-        return (slot == HOST || slot == PART) && isItemValidForSlot(slot, s);
+        if (slot == HOST) return SocketHosts.hasHeat(s); // pipes: hosts into slot 0, socketables and frames into slot 1
+        return slot == PART && isItemValidForSlot(slot, s);
     }
 
     @Override

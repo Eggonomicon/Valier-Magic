@@ -57,6 +57,7 @@ public final class EmbersConfig {
 
     // sockets and runes (both schools)
     public static double socketEmber = 200, socketStarlight = 10, runeEmber = 300, runeStarlight = 15;
+    public static double forgeEmber = 2000, forgeStarlight = 100, jarCapacity = 2000, casterEmber = 40;
 
     // world
     public static int ruinRegion = 8;
@@ -173,6 +174,20 @@ public final class EmbersConfig {
         runeEmber = c.get(so, "runeEmber", runeEmber, "Ember to cut a Steam-tier rune (x1.6 per tier).")
             .getDouble();
         runeStarlight = c.get(so, "runeStarlight", runeStarlight, "Starlight to cut a Steam-tier rune.")
+            .getDouble();
+        forgeEmber = c
+            .get(
+                so,
+                "forgeEmber",
+                forgeEmber,
+                "Ember the Starforge takes to temper a host from level 2 (x1.6 from level 3).")
+            .getDouble();
+        forgeStarlight = c
+            .get(so, "forgeStarlight", forgeStarlight, "Starlight the Starforge takes to temper from level 2.")
+            .getDouble();
+        jarCapacity = c.get(so, "jarCapacity", jarCapacity, "Ember a Mantle Jar holds.")
+            .getDouble();
+        casterEmber = c.get(so, "casterEmber", casterEmber, "Ember a Caster Orb bolt costs (from Mantle Jars).")
             .getDouble();
         String w = "embers.world";
         ruinRegion = c

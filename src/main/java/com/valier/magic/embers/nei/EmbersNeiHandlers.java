@@ -238,7 +238,8 @@ public final class EmbersNeiHandlers {
             ItemStack host = new ItemStack(net.minecraft.init.Items.iron_pickaxe);
             Object[][] parts = { { new ItemStack(com.valier.magic.embers.Content.socketFrame, 1, 1), 2.0 },
                 { new ItemStack(com.valier.magic.embers.Content.superheater, 1, 1), 1.0 },
-                { new ItemStack(com.valier.magic.embers.Content.kindledCrystal), 1.0 } };
+                { new ItemStack(com.valier.magic.embers.Content.kindledCrystal), 1.0 },
+                { new ItemStack(com.valier.magic.embers.Content.socketFrame, 1, 2), 2.0 } };
             for (Object[] pt : parts) {
                 ItemStack part = (ItemStack) pt[0];
                 int tier = com.valier.magic.socket.SocketHosts.tierOf(part);
@@ -254,6 +255,44 @@ public final class EmbersNeiHandlers {
                             (int) Math.round(com.valier.magic.embers.hybrid.TileSocketingTable.emberCost(tier) * f),
                             (int) Math
                                 .round(com.valier.magic.embers.hybrid.TileSocketingTable.starlightCost(tier) * f))));
+            }
+            return l;
+        }
+    }
+
+    /** Starforge: a heat-full host tempered from level 2 to 3 and 3 to 4, with the costs. */
+    public static final class Starforge extends EmbersNeiHandler {
+
+        public Starforge() {}
+
+        @Override
+        String id() {
+            return "valiermagic.starforge";
+        }
+
+        @Override
+        String nameKey() {
+            return "tile.valiermagic.starforge.name";
+        }
+
+        @Override
+        List<Cached> all() {
+            List<Cached> l = new ArrayList<>();
+            for (int lv = com.valier.magic.embers.hybrid.TileStarforge.FIRST_LEVEL; lv
+                <= com.valier.magic.embers.hybrid.TileStarforge.LAST_LEVEL; lv++) {
+                ItemStack in = new ItemStack(net.minecraft.init.Items.diamond_pickaxe);
+                ItemStack out = in.copy();
+                in.setStackDisplayName(StatCollector.translateToLocalFormatted("valiermagic.embers.nei.level", lv));
+                out.setStackDisplayName(
+                    StatCollector.translateToLocalFormatted("valiermagic.embers.nei.level", lv + 1));
+                l.add(
+                    new Cached(
+                        java.util.Collections.singletonList(new PositionedStack(in, 51, 24)),
+                        new PositionedStack(out, 111, 24),
+                        ember(
+                            "valiermagic.embers.nei.both",
+                            (int) Math.round(com.valier.magic.embers.hybrid.TileStarforge.emberCost(lv)),
+                            (int) Math.round(com.valier.magic.embers.hybrid.TileStarforge.starlightCost(lv)))));
             }
             return l;
         }

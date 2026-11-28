@@ -58,12 +58,13 @@ public final class Content {
     public static Item dustEmber, shardEmber, crystalEmber, blendCaminite, brickCaminite, plateCaminite,
         plateCaminiteRaw, brickArchaic, ancientMotiveCore, tinkerHammer, codex, emberDetector, stampBar, stampPlate,
         stampFlat, stampBarRaw, stampPlateRaw, stampFlatRaw, superheater, blastingCore, socketFrame, kindledCrystal,
-        runeMending, runeHaste, runeWarding, runeStencil;
+        runeMending, runeHaste, runeWarding, runeStencil, runeVigor, runeSundering, casterOrb, emberJar;
 
     // blocks
     public static Block archaicBricks, archaicEdge, archaicLight, ashenTile, ashenBrick, caminiteBricks, mechCore,
         emberBore, mechEdge, activator, emitter, receiver, copperCell, emberDial, melter, stamper, stampBase, bin,
-        mixer, emberDynamo, emberKindler, starfireHearth, emberPrism, socketingTable, runeScribe, dawnstoneAnvil;
+        mixer, emberDynamo, emberKindler, starfireHearth, emberPrism, socketingTable, runeScribe, dawnstoneAnvil,
+        starforge;
 
     public static void register() {
         dustEmber = item(new ItemSimple("dust_ember"));
@@ -86,6 +87,11 @@ public final class Content {
         runeWarding = item(
             new com.valier.magic.embers.hybrid.ItemRune("rune_warding", "embers.rune_warding", 0x6090F0));
         runeStencil = item(new com.valier.magic.embers.hybrid.ItemRuneStencil());
+        runeVigor = item(new com.valier.magic.embers.hybrid.ItemRune("rune_vigor", "embers.rune_vigor", 0xE05050));
+        runeSundering = item(
+            new com.valier.magic.embers.hybrid.ItemRune("rune_sundering", "embers.rune_sundering", 0xC0C0C0));
+        casterOrb = item(new com.valier.magic.embers.augment.ItemAugment("caster_orb", "embers.caster_orb"));
+        emberJar = item(new com.valier.magic.embers.item.ItemEmberJar());
         com.valier.magic.embers.hybrid.HybridContent.registerTypes();
         stampBar = item(new ItemSimple("stamp_bar").setMaxStackSize(1));
         stampPlate = item(new ItemSimple("stamp_plate").setMaxStackSize(1));
@@ -149,6 +155,14 @@ public final class Content {
                 "anvil_sides",
                 com.valier.magic.embers.hybrid.TileDawnstoneAnvil::new),
             null);
+        starforge = block(
+            new com.valier.magic.embers.hybrid.BlockHybrid(
+                Material.iron,
+                "starforge",
+                "starforge",
+                "plates",
+                com.valier.magic.embers.hybrid.TileStarforge::new),
+            null);
 
         tile(TileBore.class, "bore");
         tile(TileActivatorBottom.class, "activator_bottom");
@@ -170,6 +184,7 @@ public final class Content {
         tile(com.valier.magic.embers.hybrid.TileSocketingTable.class, "socketing_table");
         tile(com.valier.magic.embers.hybrid.TileRuneScribe.class, "rune_scribe");
         tile(com.valier.magic.embers.hybrid.TileDawnstoneAnvil.class, "dawnstone_anvil");
+        tile(com.valier.magic.embers.hybrid.TileStarforge.class, "starforge");
     }
 
     private static Item item(Item item) {
