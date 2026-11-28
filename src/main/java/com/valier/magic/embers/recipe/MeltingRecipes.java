@@ -36,7 +36,10 @@ public final class MeltingRecipes {
         CACHE.clear();
         for (String n : ORE_METALS) add(n);
         for (String n : ALLOYS) add(n);
-        Fluid dawn = FluidRegistry.getFluid("molten.dawnstone");
+        // Dawnstone: the core's GT material (a BartWorks Werkstoff, its fluid made in BartWorks' postInit)
+        FluidStack dawnstone = com.valier.magic.material.MagicMaterials
+            .molten(com.valier.magic.material.MagicMaterial.DAWNSTONE, 1);
+        Fluid dawn = dawnstone != null ? dawnstone.getFluid() : FluidRegistry.getFluid("molten.dawnstone");
         if (dawn != null) METALS.put("Dawnstone", dawn);
     }
 
@@ -101,6 +104,19 @@ public final class MeltingRecipes {
             return amount > 0 ? new FluidStack(fl, amount) : null;
         }
         return null;
+    }
+
+    /** NEI: every melt, as {ore dictionary name, molten metal for one}. */
+    public static java.util.List<Object[]> listing() {
+        java.util.List<Object[]> l = new java.util.ArrayList<>();
+        String[] prefixes = { "ore", "ingot", "dust", "plate", "crushed", "nugget", "block" };
+        for (String metal : METALS.keySet()) for (String p : prefixes) {
+            String name = p + metal;
+            FluidStack f = byName(name);
+            if (f != null && !OreDictionary.getOres(name)
+                .isEmpty()) l.add(new Object[] { name, f });
+        }
+        return l;
     }
 
     private static boolean isOreMetal(String metal) {

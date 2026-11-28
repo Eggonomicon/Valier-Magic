@@ -27,8 +27,15 @@ public class GuiCodex extends GuiScreen {
         "valiermagic",
         "textures/gui/embers/codex_normal.png");
     private String open; // entry id, or null for the contents
-    private int scroll;
+    private int scroll, indexScroll;
     private final List<int[]> hits = new ArrayList<>(); // x0, y0, x1, y1, category, entry
+
+    public GuiCodex() {}
+
+    /** Opened on one entry (the dev client's screenshots). */
+    public GuiCodex(String entry) {
+        open = entry;
+    }
 
     @Override
     public void initGui() {
@@ -62,24 +69,36 @@ public class GuiCodex extends GuiScreen {
         if (open == null) {
             int ly = y + 24;
             centered(StatCollector.translateToLocal("item.valiermagic.codex.name"), x + 96, ly, 0xFFC860);
-            ly += 16;
+            // rows: {category, entry} (entry 0 = the category's heading, -1 = a gap), 19 shown, scrolled by the wheel
+            List<int[]> rows = new ArrayList<>();
             for (int c = 0; c < CodexPages.CATEGORIES.length; c++) {
-                String[] cat = CodexPages.CATEGORIES[c];
-                fontRendererObj.drawString(
-                    StatCollector.translateToLocal("valiermagic.embers.codex.category." + cat[0]),
-                    x + 24,
-                    ly,
-                    0xE09040);
-                ly += 11;
-                for (int i = 1; i < cat.length; i++) {
-                    String t = title(cat[i]);
-                    boolean over = mx >= x + 32 && mx < x + 170 && my >= ly && my < ly + 10;
-                    fontRendererObj.drawString(t, x + 32, ly, over ? 0xFFFFFF : 0xC8B090);
-                    hits.add(new int[] { x + 32, ly, x + 170, ly + 10, c, i });
-                    ly += 10;
-                }
-                ly += 4;
+                if (c > 0) rows.add(new int[] { c, -1 });
+                for (int i = 0; i < CodexPages.CATEGORIES[c].length; i++) rows.add(new int[] { c, i });
             }
+            int per = 19;
+            indexScroll = Math.max(0, Math.min(indexScroll, Math.max(0, rows.size() - per)));
+            ly = y + 40;
+            for (int r = indexScroll; r < rows.size() && r < indexScroll + per; r++, ly += 10) {
+                int c = rows.get(r)[0], i = rows.get(r)[1];
+                if (i < 0) continue;
+                String[] cat = CodexPages.CATEGORIES[c];
+                if (i == 0) {
+                    fontRendererObj.drawString(
+                        StatCollector.translateToLocal("valiermagic.embers.codex.category." + cat[0]),
+                        x + 24,
+                        ly,
+                        0xE09040);
+                    continue;
+                }
+                boolean over = mx >= x + 32 && mx < x + 170 && my >= ly && my < ly + 10;
+                fontRendererObj.drawString(title(cat[i]), x + 32, ly, over ? 0xFFFFFF : 0xC8B090);
+                hits.add(new int[] { x + 32, ly, x + 170, ly + 10, c, i });
+            }
+            if (rows.size() > per) centered(
+                (indexScroll + 1) + "-" + Math.min(rows.size(), indexScroll + per) + " / " + rows.size() + "  (scroll)",
+                x + 96,
+                y + 236,
+                0x806040);
         } else {
             centered(title(open), x + 96, y + 20, 0xFFC860);
             List<String> lines = new ArrayList<>();
@@ -143,5 +162,6 @@ public class GuiCodex extends GuiScreen {
         super.handleMouseInput();
         int d = org.lwjgl.input.Mouse.getEventDWheel();
         if (d != 0 && open != null) scroll += d > 0 ? -3 : 3;
+        else if (d != 0) indexScroll += d > 0 ? -3 : 3;
     }
 }

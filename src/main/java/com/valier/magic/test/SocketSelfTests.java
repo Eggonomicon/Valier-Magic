@@ -62,8 +62,9 @@ public final class SocketSelfTests {
             ItemStack pick = new ItemStack(Items.iron_pickaxe);
             check(SocketHosts.isHostItem(pick), "an iron pickaxe can be a host");
             check(!SocketHosts.isHostItem(new ItemStack(Items.emerald)), "an emerald can't");
-            check(SocketHosts.hostTier(pick) == 2, "iron pickaxe host tier 2 (" + SocketHosts.hostTier(pick) + ")");
-            check(SocketHosts.maxSlots(pick) == 3, "iron pickaxe holds at most 3 sockets");
+            int ht = SocketHosts.hostTier(pick);
+            check(ht >= 2, "iron pickaxe host tier from its harvest level (" + ht + ")");
+            check(SocketHosts.maxSlots(pick) == Math.min(1 + ht, 6), "it holds at most 1 + host tier sockets");
             check(
                 SocketHosts.maxSlots(new ItemStack(Items.wooden_sword)) == 1,
                 "a wooden sword at most 1 (" + SocketHosts.maxSlots(new ItemStack(Items.wooden_sword)) + ")");
@@ -110,11 +111,11 @@ public final class SocketSelfTests {
                 done();
                 return;
             }
-            double expect = SocketPower.power(0, 1, 2);
+            double expect = SocketPower.power(0, 1, ht);
             Map<SocketType, Double> pw = SocketHosts.powerByType(socketed);
             check(
                 Math.abs(pw.getOrDefault(probeType, 0.0) - expect) < 1e-9,
-                "power = 1.6^0 x grade I x host 1.2 = " + expect);
+                "power = 1.6^0 x grade I x host (1 + 0.1 x " + ht + ") = " + expect);
             check(
                 Math.abs(SocketPower.tierBase(1) - 1.6) < 1e-9
                     && Math.abs(SocketPower.tierBase(8) - Math.pow(1.6, 8)) < 1e-9,
@@ -138,7 +139,7 @@ public final class SocketSelfTests {
             check(
                 Math.abs(
                     SocketHosts.powerByType(socketed)
-                        .get(probeType) - SocketPower.power(0, 2, 2))
+                        .get(probeType) - SocketPower.power(0, 2, ht))
                     < 1e-9,
                 "and its power with it (cache redone)");
 

@@ -36,6 +36,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         BlockModelBase.renderId = RenderingRegistry.getNextAvailableRenderId();
+        if (com.valier.magic.client.dev.DevClient.ENABLED) EmbersDevShots.add();
         for (Object o : GameData.getBlockRegistry()) {
             if (o instanceof BlockModelBase b)
                 for (String m : b.models()) JsonModels.get(EmbersModule.DOMAIN, EmbersModule.MODELS + m);

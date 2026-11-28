@@ -23,7 +23,7 @@ public final class EmbersRecipes {
     private EmbersRecipes() {}
 
     private static final long BITS = GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.BUFFERED;
-    private static final int LV = 30;
+    private static final int LV = 30, MV = 120;
 
     public static void crafting() {
         GTModHandler.addShapelessCraftingRecipe(
@@ -332,6 +332,7 @@ public final class EmbersRecipes {
     public static void machines() {
         MeltingRecipes.init();
         MixingRecipes.init();
+        starmetalAugments();
         EmbersModule.LOG.info(
             "Valier Embers: Melter knows {} metals {}, Mixer {} recipes",
             MeltingRecipes.METALS.size(),
@@ -386,6 +387,27 @@ public final class EmbersRecipes {
             lvCircuit,
             1);
         com.valier.magic.embers.augment.Augments.hostRecipes();
+    }
+
+    /**
+     * The Sorcery school's Starmetal in Embers: augments go from LV to MV in an MV assembler with Starmetal plates, so
+     * Embers' MV gear needs starlight work. postInit: BartWorks makes Starmetal's parts in its own postInit.
+     */
+    private static void starmetalAugments() {
+        String plate = "plateStarmetal";
+        if (net.minecraftforge.oredict.OreDictionary.getOres(plate)
+            .isEmpty()) {
+            EmbersModule.LOG.warn("No Starmetal plates: the MV augment recipes are left out");
+            return;
+        }
+        String mvCircuit = gregtech.api.enums.OrePrefixes.circuit.get(gregtech.api.enums.Materials.MV)
+            .toString();
+        for (Item aug : new Item[] { Content.superheater, Content.blastingCore }) GTValues.RA.stdBuilder()
+            .itemInputs(new ItemStack(aug, 1, 1), new Object[] { plate, 2 }, new Object[] { mvCircuit, 1 })
+            .itemOutputs(new ItemStack(aug, 1, 2))
+            .duration(15 * 20)
+            .eut(MV)
+            .addTo(RecipeMaps.assemblerRecipes);
     }
 
     private static void shaped(ItemStack out, Object... recipe) {

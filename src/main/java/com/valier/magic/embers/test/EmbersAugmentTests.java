@@ -85,6 +85,19 @@ final class EmbersAugmentTests {
                     lvBlast = true;
             }
             check(lv && lvBlast, "LV assembler raises both augments to LV");
+            boolean mv = false;
+            for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) {
+                if (r.mOutputs.length == 0 || r.mOutputs[0] == null
+                    || r.mOutputs[0].getItem() != Content.superheater
+                    || r.mOutputs[0].getItemDamage() != 2) continue;
+                for (ItemStack in : r.mInputs)
+                    if (in != null && net.minecraftforge.oredict.OreDictionary.getOreIDs(in).length > 0
+                        && java.util.Arrays.stream(net.minecraftforge.oredict.OreDictionary.getOreIDs(in))
+                            .mapToObj(net.minecraftforge.oredict.OreDictionary::getOreName)
+                            .anyMatch("plateStarmetal"::equals))
+                        mv = r.mEUt <= 128;
+            }
+            check(mv, "MV assembler raises the Superheater to MV with Starmetal plates (Sorcery's metal in Embers)");
 
             // hosts through the grid
             ItemStack pick = new ItemStack(Items.iron_pickaxe);
@@ -125,7 +138,8 @@ final class EmbersAugmentTests {
             double pw = SocketHosts.powerByType(shPick)
                 .get(Augments.superheater);
             check(
-                Math.abs(pw - SocketPower.power(2, 1, 2)) < 1e-9 && SuperheaterEffect.cookChance(pw) == 1.0,
+                Math.abs(pw - SocketPower.power(2, 1, SocketHosts.hostTier(shPick))) < 1e-9
+                    && SuperheaterEffect.cookChance(pw) == 1.0,
                 String.format("power %.2f, cooks every drop", pw));
             FakePlayer p = player("EmbersAugments");
             p.setPosition(x0, 4, z0);

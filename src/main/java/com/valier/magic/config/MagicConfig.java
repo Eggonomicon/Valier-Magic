@@ -31,6 +31,11 @@ public final class MagicConfig {
     public static long structureMaxInhabitedTicks = 12000;
     public static int structureMargin = 3;
 
+    /** Config floats as clean doubles (1.6f is 1.600000023...). */
+    static double round4(float f) {
+        return Math.round(f * 10000.0) / 10000.0;
+    }
+
     public static void load(File file) {
         config = new Configuration(file);
         Configuration c = config;
@@ -97,14 +102,22 @@ public final class MagicConfig {
             "Equipment sockets: a host takes heat with use and is tempered to open sockets; socketed augments, gems and "
                 + "runes get power = 1.6^tier x grade x host (see docs/VALIER-MAGIC-PROPOSAL.md).");
         socketHeatBase = c.getInt("heatBase", so, 300, 1, 1000000, "Heat to temper a host from level 0 to 1.");
-        socketHeatGrowth = c.getFloat("heatGrowth", so, 1.6f, 1f, 10f, "Each level needs this many times more heat.");
+        socketHeatGrowth = round4(
+            c.getFloat("heatGrowth", so, 1.6f, 1f, 10f, "Each level needs this many times more heat."));
         socketMaxSlots = c
             .getInt("maxSlots", so, 6, 1, 12, "Most sockets any host can have (a host's own limit is 1 + its tier).");
-        socketTierStep = c.getFloat("tierStep", so, 1.6f, 1f, 4f, "Power factor per GregTech tier of a socketed item.");
-        socketGradeStep = c
-            .getFloat("gradeStep", so, 0.15f, 0f, 2f, "Extra power per grade above I (grades grow with use).");
-        socketHostStep = c
-            .getFloat("hostStep", so, 0.1f, 0f, 2f, "Extra power per tier of the host (its tool or armour material).");
+        socketTierStep = round4(
+            c.getFloat("tierStep", so, 1.6f, 1f, 4f, "Power factor per GregTech tier of a socketed item."));
+        socketGradeStep = round4(
+            c.getFloat("gradeStep", so, 0.15f, 0f, 2f, "Extra power per grade above I (grades grow with use)."));
+        socketHostStep = round4(
+            c.getFloat(
+                "hostStep",
+                so,
+                0.1f,
+                0f,
+                2f,
+                "Extra power per tier of the host (its tool or armour material)."));
         socketGradeXpBase = c
             .getInt("gradeXpBase", so, 400, 1, 1000000, "Use needed for grade II (III 3x, IV 7x, V 15x).");
         if (c.hasChanged()) c.save();

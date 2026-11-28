@@ -72,3 +72,28 @@ The user asked for performance like every Valier mod, and for Valier pipes, barr
     - GT cables and machines and Valier Grid Plugs and Points connect to them; a round trip loses half.
     - Recipes need LV parts (hull, motor or circuit, tin cable).
     - Models: Embers' Wildfire Stirling (dynamo) and Copper Charger (kindler).
+
+## One mod, sockets and augments (28 Nov, merge into Valier Magic)
+14. **One jar.** Embers is the `embers` school (`com.valier.magic.embers`) of the single `valiermagic` mod.
+    - Its names are `valiermagic:<name>`, its assets sit in `embers/` folders, and its config lives in
+      `valiermagic.cfg` under `embers.*`.
+    - Nothing is on Valier yet, so no old-name remapping is needed.
+15. **Augments on the core socket framework**, kept close to Embers' own heat system:
+    - **Taking heat:** a tool, weapon or armour piece learns to take heat from an Ancient Motive Core, as in Embers.
+    - **Heat:** it fills with use (a block mined, a hit dealt, a hit taken).
+    - **Tempering:** a full host is tempered with (level + 1) Ember Crystals. Each level opens a socket, up to
+      1 + the host's tier.
+    - **For now:** these are crafting-grid recipes until the Dawnstone Anvil and Inferno Forge exist; the stations
+      will write the same NBT.
+    - **Unsocketing:** a GregTech hammer takes an augment out, and it keeps its grade.
+16. **Augment power follows GT tiers:** power = 1.6^tier x grade (I-V, grown with use) x host quality.
+    - Augments are made at Steam, then raised in GT assemblers: LV with steel plates and an LV circuit, MV with
+      Sorcery's Starmetal plates and an MV circuit. Embers' MV gear therefore needs starlight work.
+    - **Superheater:** cooks drops at a 50% x power chance. A furnace gives one ingot per ore, so GT ore processing
+      stays the better yield. Hits burn.
+    - **Blasting Core:** blasts monsters around a hit target, or blows back attackers when worn. It never breaks
+      blocks and never hurts players or animals, so it is safe in claims. Embers' area mining waits for a claim-aware
+      helper.
+    - Embers' augments use ember from the inventory; ours don't yet, since there are no ember jars or cartridges.
+17. **NEI:** the Melter, Stamper and Mixer each have a recipe page. They show GregTech's fluid display items, so a
+    click on molten metal leads into GT's own recipes, and each machine is its page's catalyst.

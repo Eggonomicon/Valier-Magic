@@ -11,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.valier.magic.config.MagicConfig;
+import com.valier.magic.material.MagicMaterials;
 import com.valier.magic.perf.Cost;
 import com.valier.magic.perf.MagicScheduler;
 import com.valier.magic.socket.SocketEvents;
@@ -27,6 +28,7 @@ import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
@@ -56,7 +58,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = "Valier Magic",
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gregtech;after:serverutilities;after:NotEnoughItems;after:GalacticraftCore;after:personalspace")
+    dependencies = "required-after:gregtech;after:bartworks;after:serverutilities;after:NotEnoughItems;after:GalacticraftCore;after:personalspace")
 public class ValierMagic {
 
     public static final String MODID = "valiermagic";
@@ -138,8 +140,7 @@ public class ValierMagic {
                 .register(SelfTests.TICKER);
             CoreSelfTests.register();
         }
-        // Dawnstone and Starmetal as GT materials: BartWorks builds Werkstoffs in its own init, so preInit is in time.
-        com.valier.magic.material.MagicMaterials.preInit();
+        MagicMaterials.preInit(); // Dawnstone and Starmetal as GT materials (BartWorks Werkstoffs)
         proxy.preInit(event);
         loadModules();
         for (Module m : modules) m.preInit(event, MagicConfig.config);
@@ -164,10 +165,10 @@ public class ValierMagic {
         for (Module m : modules) m.postInit(event);
     }
 
+    /** Every mod's recipes exist: Dawnstone comes out of the alloy smelter (Embers' Mixer and GT's LV mixer only). */
     @Mod.EventHandler
-    public void loadComplete(cpw.mods.fml.common.event.FMLLoadCompleteEvent event) {
-        // Every mod's recipes exist now: take Dawnstone out of the alloy smelter (LV mixer only).
-        com.valier.magic.material.MagicMaterials.afterRecipes();
+    public void loadComplete(FMLLoadCompleteEvent event) {
+        MagicMaterials.afterRecipes();
     }
 
     @Mod.EventHandler

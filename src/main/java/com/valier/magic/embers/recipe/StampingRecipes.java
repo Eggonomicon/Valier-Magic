@@ -58,6 +58,24 @@ public final class StampingRecipes {
         return out == null ? null : new Recipe(out, need, false);
     }
 
+    /** NEI: every stamping, as {stamp, molten metal or null, item input or null, output}. */
+    public static List<Object[]> listing() {
+        List<Object[]> l = new java.util.ArrayList<>();
+        for (String metal : MeltingRecipes.METALS.keySet()) {
+            FluidStack f = new FluidStack(MeltingRecipes.METALS.get(metal), 1000);
+            for (net.minecraft.item.Item stamp : new net.minecraft.item.Item[] { Content.stampBar,
+                Content.stampPlate }) {
+                Recipe r = find(new ItemStack(stamp), null, f);
+                if (r != null) l.add(
+                    new Object[] { new ItemStack(stamp), new FluidStack(f.getFluid(), r.fluidAmount), null, r.output });
+            }
+        }
+        l.add(
+            new Object[] { new ItemStack(Content.stampFlat), null, new ItemStack(Content.crystalEmber),
+                new ItemStack(Content.shardEmber, 6) });
+        return l;
+    }
+
     /** GregTech's item for prefix + metal, or the first ore dictionary entry (for Dawnstone). */
     static ItemStack output(String prefix, String metal) {
         Materials m = Materials.get(metal);

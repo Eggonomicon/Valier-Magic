@@ -6,6 +6,11 @@ import com.valier.magic.CommonProxy;
 public class ClientProxy extends CommonProxy {
 
     @Override
+    public void preInit(cpw.mods.fml.common.event.FMLPreInitializationEvent event) {
+        if (com.valier.magic.client.dev.DevClient.ENABLED) com.valier.magic.client.dev.DevClient.register();
+    }
+
+    @Override
     public boolean isClient() {
         return true;
     }

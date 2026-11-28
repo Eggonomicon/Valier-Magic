@@ -66,3 +66,18 @@ tasks.named("jar", Jar) {
         include("LICENSE", "LICENSE-EMBERS.txt", "NOTICE-ASTRAL.txt")
     }
 }
+
+// 3. `gradlew runClient -PvalierDevClient -PforceEnableMixins=true`: a real client with GregTech (the pack's own GT
+//    version, as a deobfuscated dev jar from the GTNH maven, with what it needs), which builds each school's scenes in
+//    a fresh flat world, saves screenshots to run/client/screenshots/ and quits (client.dev.DevClient).
+if (project.hasProperty("valierDevClient")) {
+    dependencies {
+        runtimeOnlyNonPublishable("com.github.GTNewHorizons:GT5-Unofficial:5.09.54.277:dev")
+        // the pack's versions where GT's own POM is older than what its mod info asks for
+        runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.11.58:dev")
+    }
+    tasks.named("runClient") {
+        systemProperty("valiermagic.devclient", "true")
+        args("--width", "1280", "--height", "720")
+    }
+}
