@@ -211,7 +211,13 @@ public class TileRitualPedestal extends TileEntity
                             Block b = w.getBlock(x, y, z);
                             if (!(b instanceof BlockCrops) || w.getBlockMetadata(x, y, z) < 7) continue;
                             ArrayList<ItemStack> drops = b.getDrops(w, x, y, z, 7, 0);
-                            if (!drops.isEmpty()) drops.get(0).stackSize--; // the seed for replanting
+                            for (ItemStack d : drops) if (d.getItem() instanceof net.minecraftforge.common.IPlantable) { // one
+                                                                                                                         // seed
+                                                                                                                         // sows
+                                                                                                                         // again
+                                d.stackSize--;
+                                break;
+                            }
                             w.setBlockMetadataWithNotify(x, y, z, 0, 3);
                             for (ItemStack d : drops) if (d.stackSize > 0) store(d);
                             done++;

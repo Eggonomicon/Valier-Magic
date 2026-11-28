@@ -302,6 +302,8 @@ public final class SorceryDevShots {
      * player's eye really is (the client player's posY is its eye height).
      */
     static void lookAt(Minecraft mc, int x, int y, int z) {
+        mc.ingameGUI.getChatGUI()
+            .clearChatMessages(); // earlier shots' chat lines out of the picture
         DevClient.camera(mc, x + 0.5, y + 1.75, z - 1.6, 0F, 40F);
         double dy = (y + 0.5) - mc.thePlayer.posY, dz = (z + 0.5) - mc.thePlayer.posZ;
         float pitch = (float) -(Math.atan2(dy, Math.abs(dz)) * 180.0 / Math.PI);
@@ -494,6 +496,8 @@ public final class SorceryDevShots {
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             if (t == 8) {
+                mc.ingameGUI.getChatGUI()
+                    .clearChatMessages();
                 com.valier.magic.codex.client.GuiResearchMap.centerOn("sorcery", 6, -9, 0.9F);
                 com.valier.magic.codex.client.CodexClient.open("sorcery");
             }

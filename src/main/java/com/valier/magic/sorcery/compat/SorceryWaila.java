@@ -77,8 +77,9 @@ public final class SorceryWaila {
             }
         } else if (te instanceof com.valier.magic.sorcery.machine.TileAttunementAltar) {
             com.valier.magic.sorcery.machine.TileAttunementAltar t = (com.valier.magic.sorcery.machine.TileAttunementAltar) te;
-            com.valier.magic.sorcery.sky.Constellation c = t.target >= 0 && t.target < 16
-                ? com.valier.magic.sorcery.sky.Constellations.ALL.get(t.target)
+            int ci = t.target >= 0 ? t.target : t.working;
+            com.valier.magic.sorcery.sky.Constellation c = ci >= 0 && ci < 16
+                ? com.valier.magic.sorcery.sky.Constellations.ALL.get(ci)
                 : null;
             if (c != null) s.setString("Target", c.name);
             s.setInteger("Progress", t.progress);

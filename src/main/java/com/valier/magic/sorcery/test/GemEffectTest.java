@@ -53,13 +53,18 @@ final class GemEffectTest {
         FakePlayer p = FakePlayerFactory
             .get(w, new GameProfile(UUID.fromString("5e1f7e57-0000-4000-8000-0000000006e3"), "vsorcery_gemtester"));
         p.setPositionAndRotation(x + 0.5, y, z + 0.5, 0F, 0F);
+        // A connection that only queues packets: real block breaks and potion effects send updates to the player.
+        new net.minecraft.network.NetHandlerPlayServer(
+            net.minecraft.server.MinecraftServer.getServer(),
+            new net.minecraft.network.NetworkManager(false),
+            p);
         ItemStack host = new ItemStack(Items.diamond_pickaxe);
         p.inventory.mainInventory[p.inventory.currentItem] = host;
         List<net.minecraft.entity.Entity> spawned = new ArrayList<>();
         double pw = 4;
         try {
             check(
-                effect("armara").defend(p, host, DamageSource.generic, 10F, pw) < 9F,
+                effect("armara").defend(p, host, DamageSource.cactus, 10F, pw) < 9F,
                 "armara turns part of a blow aside");
             check(
                 Math.abs(effect("discidia").attack(p, host, null, 10F, pw) - 12F) < 1e-4,
@@ -148,6 +153,7 @@ final class GemEffectTest {
             for (net.minecraft.entity.Entity e : spawned) e.setDead();
             for (Object o : w.getEntitiesWithinAABB(EntityXPOrb.class, box(x, y, z, 6))) ((EntityXPOrb) o).setDead();
             p.clearActivePotions();
+            p.playerNetServerHandler = null;
             p.inventory.mainInventory[p.inventory.currentItem] = null;
             for (int dx = -6; dx <= 6; dx++) for (int dz = -6; dz <= 14; dz++)
                 for (int yy = y - 1; yy <= y + 4; yy++) w.setBlockToAir(x + dx, yy, z + dz);

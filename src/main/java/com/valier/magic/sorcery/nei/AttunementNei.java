@@ -114,22 +114,23 @@ public class AttunementNei extends TemplateRecipeHandler {
     @Override
     public void drawExtras(int recipe) {
         Cached r = (Cached) arecipes.get(recipe);
-        GuiDraw.drawString(
-            StatCollector.translateToLocal(
-                "valiersorcery.paper.kind." + r.c.kind.name()
-                    .toLowerCase()),
-            2,
-            40,
-            0x404060,
-            false);
+        String kind = r.c.kind.name()
+            .toLowerCase();
+        GuiDraw.drawString(StatCollector.translateToLocal("valiersorcery.nei.kind." + kind), 2, 38, 0x404060, false);
         GuiDraw.drawString(
             StatCollector.translateToLocalFormatted(
                 "valiersorcery.nei.attunement",
                 (int) TileAttunementAltar.EMBER_COST,
-                (int) TileAttunementAltar.STARLIGHT_COST,
-                TileAttunementAltar.TICKS / 20),
+                (int) TileAttunementAltar.STARLIGHT_COST),
             2,
-            50,
+            48,
+            0x404060,
+            false);
+        GuiDraw.drawString(
+            StatCollector
+                .translateToLocalFormatted("valiersorcery.nei.attunement_time", TileAttunementAltar.TICKS / 20),
+            2,
+            58,
             0x404060,
             false);
     }

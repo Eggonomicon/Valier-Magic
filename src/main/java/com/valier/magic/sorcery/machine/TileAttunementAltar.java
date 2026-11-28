@@ -57,6 +57,8 @@ public class TileAttunementAltar extends TileEntity
     };
     /** Constellation index being attuned to; -1 for the first one in tonight's sky that the attuner knows. */
     public int target = -1;
+    /** The constellation it last worked toward (the target, or the one it chose); -1 if none. For WAILA. */
+    public int working = -1;
     public int progress;
     public UUID attuner;
     public String attunerName = "";
@@ -124,6 +126,7 @@ public class TileAttunementAltar extends TileEntity
             return MagicScheduler.SLEEP; // woken by a crystal put in or the output taken
         }
         Constellation c = constellation();
+        working = c == null ? -1 : c.index;
         String why = "";
         if (Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 1) <= 0) why = "day";
         else if (c == null) why = "unknown";
