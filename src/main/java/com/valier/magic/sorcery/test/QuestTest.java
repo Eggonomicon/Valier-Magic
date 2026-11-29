@@ -68,9 +68,12 @@ final class QuestTest {
             for (String k : KEYS) {
                 Object q = get.invoke(db, id(k));
                 if (q == null) continue;
-                for (Object r : (UUID[]) q.getClass()
+                Object req = q.getClass()
                     .getMethod("getRequirements")
-                    .invoke(q)) if (get.invoke(db, r) == null) unresolved++;
+                    .invoke(q); // a Set<UUID> in this BetterQuesting, an array in older ones
+                Iterable<?> reqs = req instanceof Iterable ? (Iterable<?>) req
+                    : java.util.Arrays.asList((Object[]) req);
+                for (Object r : reqs) if (get.invoke(db, r) == null) unresolved++;
             }
             check(unresolved == 0, "every prerequisite resolves, GTNH's tier quests too (" + unresolved + " missing)");
 
