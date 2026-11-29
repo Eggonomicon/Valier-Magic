@@ -352,10 +352,36 @@ public class ItemForgedTool extends Item implements ISocketHost {
 
     /** Starlight in it: a starlit material or a Sorcery infusion (any sorcery.* trait). */
     static boolean starlit(ItemStack s) {
+        return glintColour(s) >= 0;
+    }
+
+    /**
+     * The glint's colour: the strongest sorcery.* trait's (a constellation's colour for an attuned part,
+     * sorcery.gem.<name>; white, so the sprite's cold blue shows, for starlight); -1 with none.
+     */
+    static int glintColour(ItemStack s) {
         ToolStats st = ForgedTools.stats(s);
-        if (st == null) return false;
-        for (String id : st.traits.keySet()) if (id.startsWith("sorcery.")) return true;
-        return false;
+        if (st == null) return -1;
+        String best = null;
+        double power = -1;
+        for (java.util.Map.Entry<String, Double> e : st.traits.entrySet()) if (e.getKey()
+            .startsWith("sorcery.") && e.getValue() > power) {
+                best = e.getKey();
+                power = e.getValue();
+            }
+        return best == null ? -1 : traitColour(best);
+    }
+
+    /** A sorcery.* trait's glint colour. */
+    static int traitColour(String id) {
+        if (id.startsWith("sorcery.gem.")) {
+            try {
+                com.valier.magic.sorcery.sky.Constellation c = com.valier.magic.sorcery.sky.Constellations
+                    .byName(id.substring("sorcery.gem.".length()));
+                if (c != null) return c.colour;
+            } catch (Throwable ignored) {} // Sorcery's half not in this build
+        }
+        return 0xFFFFFF;
     }
 
     /** Eternal tools shimmer (the enchantment glint over the head). */
@@ -368,6 +394,7 @@ public class ItemForgedTool extends Item implements ISocketHost {
     @Override
     @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack s, int pass) {
+        if (pass == 6) return Math.max(0, glintColour(s)); // the glint takes its trait's colour
         if (pass > 2) return 0xFFFFFF; // overlays keep their own colours
         ToolStats st = ForgedTools.stats(s);
         if (st == null) return 0xFFFFFF;

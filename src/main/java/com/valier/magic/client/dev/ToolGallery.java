@@ -62,12 +62,20 @@ public final class ToolGallery {
                 ItemStack r3 = ForgedTools
                     .withReinforcement(ForgedTools.withReinforcement(ForgedTools.withReinforcement(base, 1), 2), 3);
                 if (r3 != null) {
-                    row.add(r3);
+                    row.add(socketed(r3.copy(), 3));
                     ItemStack eternal = ForgedTools.withEternal(r3);
                     if (eternal != null) row.add(eternal);
                 }
-                ItemStack starlit = ForgedTools.make(head, ForgedMaterials.known("Starmetal") ? "Starmetal" : m, m, m);
-                if (starlit != null) row.add(starlit);
+                // starlight-infused and attuned heads (Sorcery's traits): the glint, cold blue and Discidia red
+                for (String trait : new String[] { "sorcery.starlit", "sorcery.gem.discidia" }) {
+                    ItemStack h = com.valier.magic.embers.forged.ToolTraits.with(ToolParts.make(head, m), trait, 4);
+                    ItemStack t = h == null ? null
+                        : ForgedTools.assemble(
+                            h,
+                            ToolParts.make(ToolParts.BINDING, m),
+                            ToolParts.make(ToolParts.HANDLE, "Steel"));
+                    if (t != null) row.add(t);
+                }
             }
             rows.add(row);
         }
@@ -80,6 +88,18 @@ public final class ToolGallery {
         }
         rows.add(parts);
         return rows;
+    }
+
+    /** The tool tempered to {@code n} sockets, each holding a Superheater (so its socket pips show). */
+    static ItemStack socketed(ItemStack t, int n) {
+        com.valier.magic.socket.SocketHosts.enableHeat(t);
+        for (int lv = 0; lv < n; lv++) {
+            com.valier.magic.socket.SocketHosts.addHeat(t, com.valier.magic.socket.SocketHosts.heatToTemper(lv));
+            com.valier.magic.socket.SocketHosts.temper(t);
+        }
+        for (int i = 0; i < n; i++)
+            com.valier.magic.socket.SocketHosts.insert(t, new ItemStack(com.valier.magic.embers.Content.superheater));
+        return t;
     }
 
     static final class Gallery extends GuiScreen {
@@ -96,8 +116,12 @@ public final class ToolGallery {
         public void drawScreen(int mouseX, int mouseY, float partial) {
             if (rows == null) rows = rows();
             drawRect(0, 0, width, height, 0xFF24222C);
-            int scale = 2, cell = 16 * scale + 6;
-            int y = 8;
+            int cols = 1;
+            for (List<ItemStack> row : rows) cols = Math.max(cols, row.size());
+            // as big as fits: every column and row on the screen, the caption below
+            float scale = Math.min((width - 16) / (cols * 19F), (height - 24) / (rows.size() * 19F));
+            int cell = (int) (19 * scale);
+            int y = 6;
             for (List<ItemStack> row : rows) {
                 int x = 8;
                 for (ItemStack s : row) {
@@ -115,7 +139,7 @@ public final class ToolGallery {
             }
             GL11.glDisable(GL11.GL_LIGHTING);
             fontRendererObj.drawStringWithShadow(
-                "Forged tools: metals, then broken, Reinforced III, Eternal, starlit; the parts",
+                "Metals; broken; Reinforced III + 3 sockets; Eternal; starlit; attuned. Parts below.",
                 8,
                 height - 12,
                 0xC8C0B0);
@@ -151,7 +175,8 @@ public final class ToolGallery {
                     for (int l = 1; l <= 3 && r != null; l++) r = ForgedTools.withReinforcement(r, l);
                     ItemStack e = r == null ? null : ForgedTools.withEternal(r);
                     mc.thePlayer.inventory.currentItem = 0;
-                    mc.thePlayer.inventory.mainInventory[0] = e != null ? e : s;
+                    mc.thePlayer.inventory.mainInventory[0] = r != null ? socketed(r.copy(), 3) : s;
+                    mc.thePlayer.inventory.mainInventory[1] = e; // the Eternal one beside it, shimmering
                     framesAt = DevClient.frames;
                 }
                 DevClient.camera(mc, x + 0.5, y + 1.6, z - 3, 0F, 20F);
@@ -161,6 +186,7 @@ public final class ToolGallery {
             @Override
             public void after(Minecraft mc) {
                 mc.thePlayer.inventory.mainInventory[0] = null;
+                mc.thePlayer.inventory.mainInventory[1] = null;
                 DevClient.Shot.super.after(mc);
             }
         };

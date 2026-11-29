@@ -172,7 +172,7 @@ public class ItemToolPart extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack s, int pass) {
-        if (pass > 0) return 0xFFFFFF; // the starlit glint keeps its colour
+        if (pass > 0) return Math.max(0, glintColour(s)); // the glint takes its trait's colour
         String m = s.hasTagCompound() ? s.getTagCompound()
             .getString(ToolParts.MATERIAL) : "";
         return m.isEmpty() ? 0xFFFFFF : ForgedMaterials.colour(m);
@@ -203,12 +203,29 @@ public class ItemToolPart extends Item {
     }
 
     static boolean starlit(ItemStack s) {
+        return glintColour(s) >= 0;
+    }
+
+    /** The glint's colour from the part's strongest sorcery.* trait (added or its material's); -1 with none. */
+    static int glintColour(ItemStack s) {
+        String best = null;
+        int level = -1;
         net.minecraft.nbt.NBTTagList own = ToolParts.traits(s);
-        for (int i = 0; i < own.tagCount(); i++) if (own.getCompoundTagAt(i)
-            .getString(ToolParts.ID)
-            .startsWith("sorcery.")) return true;
+        for (int i = 0; i < own.tagCount(); i++) {
+            String id = own.getCompoundTagAt(i)
+                .getString(ToolParts.ID);
+            int lv = own.getCompoundTagAt(i)
+                .getInteger(ToolParts.LEVEL);
+            if (id.startsWith("sorcery.") && lv > level) {
+                best = id;
+                level = lv;
+            }
+        }
         for (ForgedMaterials.MaterialTrait mt : ForgedMaterials.traits(ToolParts.material(s)))
-            if (mt.id.startsWith("sorcery.")) return true;
-        return false;
+            if (mt.id.startsWith("sorcery.") && mt.level > level) {
+                best = mt.id;
+                level = mt.level;
+            }
+        return best == null ? -1 : ItemForgedTool.traitColour(best);
     }
 }
