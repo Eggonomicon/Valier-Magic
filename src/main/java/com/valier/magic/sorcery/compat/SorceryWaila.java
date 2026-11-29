@@ -187,8 +187,11 @@ public final class SorceryWaila {
         if (t == null) return;
         out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
         if (t.hasKey("Pillars") && !t.getBoolean("Pillars")) out.add(YELLOW + tr("valiersorcery.waila.pillars"));
-        if (t.hasKey("Ember"))
-            out.add(GREY + tr("valiersorcery.waila.ember", WHITE + whole(t.getDouble("Ember")) + GREY));
+        if (t.hasKey("Ember")) out.add(
+            GREY + tr(
+                "valiersorcery.waila.ember",
+                WHITE + whole(t.getDouble("Ember")) + GREY,
+                whole(com.valier.magic.sorcery.altar.EternalCraft.EMBER)));
         if (t.hasKey("Eternal")) {
             int ticks = Math.max(1, t.getInteger("Ticks"));
             String wait = t.getString("Eternal");

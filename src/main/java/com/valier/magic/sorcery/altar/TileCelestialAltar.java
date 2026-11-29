@@ -68,17 +68,18 @@ public class TileCelestialAltar extends TileLuminousTable
         }
         double sl = EternalCraft.STARLIGHT / (double) EternalCraft.TICKS,
             em = EternalCraft.EMBER / (double) EternalCraft.TICKS;
-        if (starlight < sl) {
+        // (a hair of slack: 1,200 steps of a third leave float dust, and the last step must still fit)
+        if (starlight + 1e-6 < sl) {
             eternalWaiting = "starlight";
             return true;
         }
-        if (ember.getEmber() < em) {
+        if (ember.getEmber() + 1e-6 < em) {
             eternalWaiting = "ember";
             return true;
         }
         eternalWaiting = "";
-        starlight -= sl;
-        ember.setEmber(ember.getEmber() - em);
+        starlight = Math.max(0, starlight - sl);
+        ember.setEmber(Math.max(0, ember.getEmber() - em));
         if (++progress >= EternalCraft.TICKS) finishEternal(grid);
         else if (progress % 20 == 0) markDirty();
         return true;
