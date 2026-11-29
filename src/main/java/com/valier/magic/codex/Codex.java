@@ -155,7 +155,17 @@ public final class Codex {
         return com.valier.magic.codex.client.ClientResearch.done.contains(id);
     }
 
+    /**
+     * Screenshots and wiki shots only: research shown in a chosen state whatever the player knows (id -> state). Empty
+     * in play; set through {@code CodexClient.showAs} and cleared with {@code CodexClient.clearShown}.
+     */
+    public static final java.util.Map<String, State> SHOWN = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static State state(java.util.Set<String> done, Research r) {
+        if (!SHOWN.isEmpty()) {
+            State shown = SHOWN.get(r.id);
+            if (shown != null) return shown;
+        }
         if (done.contains(r.id)) return State.DONE;
         return requirementsDone(done, r) ? State.AVAILABLE : State.LOCKED;
     }
