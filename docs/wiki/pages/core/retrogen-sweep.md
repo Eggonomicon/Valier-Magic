@@ -1,0 +1,73 @@
+---
+title: Retro-gen and the sweep (server operators)
+school: core
+ages: [steam]
+systems: [world]
+items: []
+shots: []
+---
+Valier Magic adds ores (Rock Crystal, Aquamarine) and structures (Small Ruins, Archaic Geysers) to the world. New land
+gets them as it is generated. Land that already existed when the mod was installed gets them through **retro-gen**,
+once per chunk and feature version. A marker in each chunk's save (`Level.ValierMagic`) records what it already has.
+
+## On its own: as players load the land
+
+By default retro-gen only works on chunks that are loaded anyway, as players travel. It never loads a chunk itself,
+and it spends at most 0.5 ms a tick on it (`retrogen.budgetMs`, 4 chunks a tick). Land nobody visits stays as it was.
+
+## The sweep: all the old land, once
+
+`/vmagic retrogen sweep` fills in all the already-generated land without waiting for visitors. Ops and the console can
+run it.
+
+| Command | What it does |
+|---|---|
+| `/vmagic retrogen sweep` or `sweep all` | Queues every retro-gen dimension not swept yet and starts. |
+| `/vmagic retrogen sweep <dim>` | Queues one dimension (for example `-1`, the Nether). A dimension already done gets a new, quick pass that only loads chunks still missing a marker. |
+| `/vmagic retrogen sweep status` | Done / total chunks per dimension, chunks that needed a feature, features placed and refused by the guards, rate and time left, memory. |
+| `/vmagic retrogen sweep pause` / `resume` | Holds the sweep (its chunks are unloaded) and carries on. |
+| `/vmagic retrogen sweep stop` | Ends it. Each dimension keeps its place; a later `sweep` carries on from there. |
+
+### How it works
+
+- **Finding chunks:** it reads the region files' headers on disk. It never generates a chunk.
+- **Order:** it walks each dimension's regions in a fixed order, a tile of 8 x 8 chunks at a time.
+- **Reading before loading:** for each tile it reads every chunk's save straight from disk.
+  - Chunks that already have every marker are skipped without loading.
+  - So are chunks that were never populated, and chunks whose save can't be read (the game would replace an
+    unreadable chunk with a new one).
+- **Working a tile:** the chunks that still need a feature are loaded, with their neighbours, because a structure
+  checks a few blocks around itself.
+  - The normal retro-gen works them, with all its guards: nothing in or within 4 chunks of a ServerUtilities claim,
+    nothing next to land players have spent more than 10 minutes in, nothing near player blocks or tile entities, and
+    never in a Personal Space.
+  - Then the tile's chunks are unloaded, which saves them.
+  - At most a few tiles' chunks (a few hundred) are loaded at once, so memory stays flat.
+- **Health:**
+  - Its own work is held to 4 ms a tick (`retrogen_sweep.budgetMs`).
+  - It waits 5 s at a time while the server's mean tick is over 40 ms (`maxMeanTickMs`).
+  - On an empty server retro-gen may use up to 3 ms and 16 chunks a tick for it (`retrogenBudgetMs`,
+    `retrogenChunksPerTick`).
+- **Players online:** by default it keeps going more slowly, with 1 ms a tick (`budgetWithPlayersMs`) and retro-gen's
+  normal 0.5 ms. Chunks near a player are never unloaded by the sweep. With `whenPlayersOnline = pause` it waits until
+  the server is empty.
+- **Restarts:** progress is saved with the world (`data/valiermagic_sweep.dat`). After a restart it carries on by
+  itself from the tile it was on.
+- **Finished dimensions:** a finished dimension stays finished. If a new Valier Magic version raises a feature's
+  version (a ruin is redesigned, say), `sweep` sees it and does that dimension again, loading only the chunks that
+  still lack the new marker.
+
+### When to run it
+
+- **After installing or updating Valier Magic,** once the server is up and working normally.
+- **When the server is quiet:** it runs at any time, but goes fastest with nobody online.
+- **First, make a backup.** The sweep only places what retro-gen would place when players visit, but it does so
+  everywhere at once.
+- **Keep an eye on it at the start:** use `/vmagic retrogen sweep status`. On a copy of Valier's world it looked at
+  about RATE chunks a second with nobody online, and the server's mean tick stayed at MEAN ms (worst WORST ms).
+- **Expect it to take a while:** a large pregenerated Overworld (several million chunks) takes many hours. It carries
+  on over restarts until it is done.
+- **Dimensions:** the Nether and End are small and finish quickly. Space dimensions have retro-gen on, but no Valier
+  Magic feature belongs there today, so they are marked done at once.
+
+Retro-gen and the sweep are configured in `config/valiermagic.cfg`, categories `retrogen` and `retrogen_sweep`.

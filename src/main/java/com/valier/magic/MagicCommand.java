@@ -14,13 +14,15 @@ import com.valier.magic.worldgen.RetroGen;
 import com.valier.magic.worldgen.StructureRecords;
 
 /**
- * {@code /vmagic retrogen status|pause|resume}, {@code /vmagic features}, {@code /vmagic structures} and, on a test
+ * {@code /vmagic retrogen status|pause|resume}, {@code /vmagic retrogen sweep [dim|all|status|pause|resume|stop]}
+ * ({@link com.valier.magic.worldgen.RetroSweep}), {@code /vmagic features}, {@code /vmagic structures} and, on a test
  * server started with {@code -Dvaliermagic.selftest=true}, {@code /vmagic selftest <step|prefix*|all>}. Ops and the
  * console only.
  */
 public class MagicCommand extends CommandBase {
 
-    private static final String USAGE = "/vmagic retrogen status|pause|resume | features | structures | cost | research"
+    private static final String USAGE = "/vmagic retrogen status|pause|resume"
+        + " | retrogen sweep [dim|all] | retrogen sweep status|pause|resume|stop | features | structures | cost | research"
         + " | quests status|check|install"
         + (SelfTests.ENABLED ? " | selftest <step|prefix*|all>" : "");
 
@@ -52,6 +54,17 @@ public class MagicCommand extends CommandBase {
         switch (args[0]) {
             case "retrogen" -> {
                 String sub = args.length > 1 ? args[1] : "status";
+                if ("sweep".equals(sub)) {
+                    String what = args.length > 2 ? args[2] : null;
+                    List<String> lines;
+                    if ("status".equals(what)) lines = com.valier.magic.worldgen.RetroSweep.INSTANCE.status();
+                    else if ("pause".equals(what)) lines = com.valier.magic.worldgen.RetroSweep.INSTANCE.pause(true);
+                    else if ("resume".equals(what)) lines = com.valier.magic.worldgen.RetroSweep.INSTANCE.pause(false);
+                    else if ("stop".equals(what)) lines = com.valier.magic.worldgen.RetroSweep.INSTANCE.stop();
+                    else lines = com.valier.magic.worldgen.RetroSweep.INSTANCE.start(what);
+                    for (String line : lines) say(sender, line);
+                    return;
+                }
                 if ("pause".equals(sub)) RetroGen.INSTANCE.paused = true;
                 else if ("resume".equals(sub)) RetroGen.INSTANCE.paused = false;
                 else if (!"status".equals(sub)) throw new WrongUsageException(USAGE);

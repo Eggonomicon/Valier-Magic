@@ -126,6 +126,9 @@ public class ValierMagic {
         MinecraftForge.EVENT_BUS.register(RetroGen.INSTANCE);
         FMLCommonHandler.instance()
             .bus()
+            .register(com.valier.magic.worldgen.RetroSweep.INSTANCE); // /vmagic retrogen sweep
+        FMLCommonHandler.instance()
+            .bus()
             .register(MagicScheduler.INSTANCE);
         MinecraftForge.EVENT_BUS.register(MagicScheduler.INSTANCE);
         FMLCommonHandler.instance()
@@ -187,6 +190,7 @@ public class ValierMagic {
 
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
+        com.valier.magic.worldgen.RetroSweep.INSTANCE.serverStarted(); // a sweep that was running carries on
         // BetterQuesting has loaded its database by now: check our quest line on the next tick
         if (Loader.isModLoaded("betterquesting"))
             com.valier.magic.compat.quests.QuestAutoInstall.INSTANCE.request("server start");
@@ -194,6 +198,7 @@ public class ValierMagic {
 
     @Mod.EventHandler
     public void serverStopped(FMLServerStoppedEvent event) {
+        com.valier.magic.worldgen.RetroSweep.INSTANCE.serverStopped();
         RetroGen.INSTANCE.clear();
         ChunkMarkers.INSTANCE.clear();
         MagicScheduler.INSTANCE.clear();

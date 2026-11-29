@@ -75,6 +75,20 @@ public final class WorldUtil {
         return n.contains("galacticraft") || n.contains("galaxyspace") || n.contains("micdoodle");
     }
 
+    /** {@link #retrogenAllowed(World)} for a dimension that may not be loaded, from its provider. */
+    public static boolean retrogenAllowed(int dim, net.minecraft.world.WorldProvider p) {
+        String n = p.getClass()
+            .getName()
+            .toLowerCase(Locale.ROOT);
+        if (n.contains("personalspace")) return false;
+        boolean space = n.contains("galacticraft") || n.contains("galaxyspace") || n.contains("micdoodle");
+        for (String s : MagicConfig.retrogenDimensions) {
+            String t = s.trim();
+            if ("space".equalsIgnoreCase(t) ? space : t.equals(String.valueOf(dim))) return true;
+        }
+        return false;
+    }
+
     /** Retro-gen dimensions from the core config (never Personal Spaces). */
     public static boolean retrogenAllowed(World w) {
         if (isPersonalSpace(w)) return false;

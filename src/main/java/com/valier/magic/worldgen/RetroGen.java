@@ -33,6 +33,18 @@ public final class RetroGen {
 
     public volatile boolean paused;
 
+    /** Raised by {@link RetroSweep} while it runs on an empty server (0 = the config's own budget). */
+    private volatile double boostMs;
+    private volatile int boostChunks;
+
+    /**
+     * {@link RetroSweep}: a bigger budget for retro-gen while it feeds it on an empty server; (0, 0) for the config's.
+     */
+    public void boost(double ms, int chunks) {
+        boostMs = ms;
+        boostChunks = chunks;
+    }
+
     private final Map<World, Queue> queues = new WeakHashMap<>();
 
     long offered, processed, dropped, waits, ticksWorked, totalNanos, maxTickNanos;
@@ -94,7 +106,8 @@ public final class RetroGen {
         tickCount++;
         if (paused || !MagicConfig.retrogenEnabled || queues.isEmpty()) return;
         long start = System.nanoTime();
-        long budget = (long) (MagicConfig.retrogenBudgetMs * 1_000_000L);
+        long budget = (long) (Math.max(MagicConfig.retrogenBudgetMs, boostMs) * 1_000_000L);
+        int maxChunks = Math.max(MagicConfig.retrogenMaxChunksPerTick, boostChunks);
         int worked = 0, scanned = 0;
         boolean any = false;
         for (WorldServer w : DimensionManager.getWorlds()) {
@@ -102,7 +115,7 @@ public final class RetroGen {
             if (q == null || q.order.isEmpty()) continue;
             int n = q.order.size();
             for (int i = 0; i < n; i++) {
-                if (worked >= MagicConfig.retrogenMaxChunksPerTick || scanned >= MagicConfig.retrogenScanPerTick
+                if (worked >= maxChunks || scanned >= Math.max(MagicConfig.retrogenScanPerTick, boostChunks * 16)
                     || System.nanoTime() - start > budget) break;
                 Long key = q.order.poll();
                 if (key == null) break;

@@ -88,6 +88,8 @@ public final class LiveCopyTests {
         SelfTests.register("live.thrones", () -> new SelfTest.Step(LiveCopyTests::thrones));
         SelfTests.register("live.sweep", () -> new Sweep(false));
         SelfTests.register("live.recheck", () -> new Sweep(true));
+        SelfTests.register("live.retrosweep", () -> new SweepCommand(false));
+        SelfTests.register("live.retrosweep2", () -> new SweepCommand(true));
     }
 
     static void check(boolean ok, String what) {
@@ -1141,6 +1143,273 @@ public final class LiveCopyTests {
                 for (String l : lines) w.println(l);
             }
             log("sweep record: " + lines.size() + " chunks in " + f.getName());
+        }
+    }
+
+    // ---------------------------------------------------------------- live.retrosweep and live.retrosweep2
+
+    /**
+     * {@code /vmagic retrogen sweep} on the copy. First boot ({@code live.retrosweep}): sweeps the Nether to the end
+     * and the Overworld for {@code -Dvaliermagic.livecopy.sweepMinutes} (default 12) minutes, then leaves it running so
+     * the restart has something to resume. Every finished tile's chunks are checked for Valier Magic ores before they
+     * unload (none may be in a claimed or lived-in chunk). Tick times, heap and loaded chunks are sampled throughout.
+     * Second boot ({@code live.retrosweep2}): the sweep picked up again by itself, from where it was, and moves on.
+     */
+    static final class SweepCommand extends SelfTestStep {
+
+        final boolean resume;
+        final Ticks ticks = new Ticks();
+        long startMs, heapStart, heapMin = Long.MAX_VALUE, heapMax, overworldStart;
+        int loadedStart, loadedMax, heldMax, oreInClaimed, oreInLived, chunksChecked, claimedChunks, livedChunks,
+            crystal, aqua;
+        final List<String> problems = new ArrayList<>();
+        final int minutes = Integer.getInteger("valiermagic.livecopy.sweepMinutes", 12);
+
+        SweepCommand(boolean resume) {
+            this.resume = resume;
+        }
+
+        @Override
+        public int timeoutTicks() {
+            return 20 * 60 * (minutes + 60);
+        }
+
+        static long heap() {
+            return java.lang.management.ManagementFactory.getMemoryMXBean()
+                .getHeapMemoryUsage()
+                .getUsed();
+        }
+
+        static int loadedChunks() {
+            int n = 0;
+            for (WorldServer w : DimensionManager.getWorlds()) n += w.theChunkProviderServer.getLoadedChunkCount();
+            return n;
+        }
+
+        @Override
+        public void begin() {
+            if (!onCopy()) {
+                done();
+                return;
+            }
+            com.valier.magic.worldgen.RetroSweep sweep = com.valier.magic.worldgen.RetroSweep.INSTANCE;
+            startMs = System.currentTimeMillis();
+            heapStart = heap();
+            loadedStart = loadedChunks();
+            log(
+                String.format(
+                    "start: heap %,d MB used, %,d chunks loaded in %d dimensions",
+                    heapStart >> 20,
+                    loadedStart,
+                    DimensionManager.getWorlds().length));
+            for (String l : sweep.status()) log("status: " + l);
+            if (resume) {
+                com.valier.magic.worldgen.SweepData.Dim ow = sweep.dimState(0);
+                overworldStart = ow == null ? 0 : ow.examined;
+                check(sweep.running(), "the sweep picked up again by itself after the restart");
+                check(
+                    ow != null && ow.state == com.valier.magic.worldgen.SweepData.RUNNING
+                        && ow.started
+                        && ow.examined > 0,
+                    "the Overworld carries on from region "
+                        + (ow == null ? "?" : ow.rx + "," + ow.rz + " tile " + ow.tile)
+                        + " with "
+                        + (ow == null ? 0 : ow.examined)
+                        + " chunks already looked at");
+                com.valier.magic.worldgen.SweepData.Dim nether = sweep.dimState(-1);
+                check(
+                    nether != null && nether.state == com.valier.magic.worldgen.SweepData.DONE,
+                    "the Nether stays done");
+            } else {
+                for (String l : sweep.start("-1")) log("start: " + l);
+                for (String l : sweep.start("0")) log("start: " + l);
+            }
+            com.valier.magic.worldgen.RetroSweep.tileListener = this::checkTile;
+        }
+
+        /** A finished tile's chunks, still loaded: any Valier Magic ore must be outside claims and lived-in land. */
+        void checkTile(WorldServer w, List<Long> keys) {
+            Block cb = SorceryBlocks.rockCrystalOre, ab = SorceryBlocks.aquamarineOre;
+            int lo = Math.max(0, Math.min(SorceryConfig.crystalMinY, SorceryConfig.aquamarineMinY) - 1) >> 4;
+            int hi = Math.min(255, Math.max(SorceryConfig.crystalMaxY, SorceryConfig.aquamarineMaxY) + 1) >> 4;
+            for (long k : keys) {
+                int cx = WorldUtil.keyX(k), cz = WorldUtil.keyZ(k);
+                Chunk c = WorldUtil.chunkIfLoaded(w, cx, cz);
+                if (c == null) continue;
+                chunksChecked++;
+                boolean claimed = Su.claimed(w.provider.dimensionId, cx, cz);
+                boolean lived = c.inhabitedTime > SorceryConfig.maxInhabitedTicks;
+                if (claimed) claimedChunks++;
+                if (lived) livedChunks++;
+                int n = 0;
+                ExtendedBlockStorage[] st = c.getBlockStorageArray();
+                for (int sy = lo; sy <= hi; sy++) {
+                    ExtendedBlockStorage s = st[sy];
+                    if (s == null || s.isEmpty()) continue;
+                    for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++) {
+                        Block b = s.getBlockByExtId(x, y, z);
+                        if (b == cb) {
+                            crystal++;
+                            n++;
+                        } else if (b == ab) {
+                            aqua++;
+                            n++;
+                        }
+                    }
+                }
+                if (n > 0 && (claimed || lived)) {
+                    if (claimed) oreInClaimed += n;
+                    if (lived) oreInLived += n;
+                    if (problems.size() < 20) problems.add(
+                        "dim " + w.provider.dimensionId
+                            + " chunk "
+                            + cx
+                            + ","
+                            + cz
+                            + (claimed ? " (claimed)" : " (lived in)")
+                            + ": "
+                            + n
+                            + " ores");
+                }
+            }
+        }
+
+        @Override
+        public void tick(int t) {
+            MinecraftServer server = MinecraftServer.getServer();
+            if (t > 1) ticks.add(server.tickTimeArray[(server.getTickCounter() + 99) % 100]);
+            com.valier.magic.worldgen.RetroSweep sweep = com.valier.magic.worldgen.RetroSweep.INSTANCE;
+            heldMax = Math.max(heldMax, sweep.held());
+            if (t % 600 == 0) { // every 30 s
+                long h = heap();
+                heapMin = Math.min(heapMin, h);
+                heapMax = Math.max(heapMax, h);
+                int loaded = loadedChunks();
+                loadedMax = Math.max(loadedMax, loaded);
+                log(
+                    String.format(
+                        "t=%d s: heap %,d MB, %,d chunks loaded, the sweep holds %d; %s",
+                        t / 20,
+                        h >> 20,
+                        loaded,
+                        sweep.held(),
+                        ticks.describe()));
+            }
+            if (t % 2400 == 0) for (String l : sweep.status()) log("status: " + l);
+            com.valier.magic.worldgen.SweepData.Dim nether = sweep.dimState(-1), ow = sweep.dimState(0);
+            boolean netherDone = nether != null && nether.state == com.valier.magic.worldgen.SweepData.DONE;
+            int wantMinutes = resume ? Integer.getInteger("valiermagic.livecopy.resumeMinutes", 3) : minutes;
+            boolean enough = (System.currentTimeMillis() - startMs) / 60000.0 >= wantMinutes;
+            if ((netherDone || resume) && enough) {
+                finish(sweep, nether, ow);
+                done();
+            }
+        }
+
+        void finish(com.valier.magic.worldgen.RetroSweep sweep, com.valier.magic.worldgen.SweepData.Dim nether,
+            com.valier.magic.worldgen.SweepData.Dim ow) {
+            com.valier.magic.worldgen.RetroSweep.tileListener = null;
+            for (String l : sweep.status()) log("status: " + l);
+            long heapEnd = heap();
+            int loadedEnd = loadedChunks();
+            log(
+                String.format(
+                    "memory: heap %,d MB at the start, %,d MB at the end (%,d to %,d MB in the 30 s samples); chunks loaded %,d at the start, %,d at the end, %,d at most; the sweep held %d at most",
+                    heapStart >> 20,
+                    heapEnd >> 20,
+                    heapMin == Long.MAX_VALUE ? 0 : heapMin >> 20,
+                    heapMax >> 20,
+                    loadedStart,
+                    loadedEnd,
+                    loadedMax,
+                    heldMax));
+            log("ticks while the sweep ran (everything the server did): " + ticks.describe());
+            log(
+                String.format(
+                    "checked %,d finished chunks: %,d claimed, %,d lived-in; Rock Crystal %d, Aquamarine %d; ores in claimed chunks %d, in lived-in chunks %d",
+                    chunksChecked,
+                    claimedChunks,
+                    livedChunks,
+                    crystal,
+                    aqua,
+                    oreInClaimed,
+                    oreInLived));
+            for (String p : problems) log("problem: " + p);
+            Map<Integer, Set<Long>> claims = Su.claims();
+            int placed = 0, near = 0;
+            for (WorldServer w : DimensionManager.getWorlds()) for (StructureRecords.Rec r : StructureRecords.get(w)
+                .all()) {
+                    if (r.time < startMs || r.state != StructureRecords.PLACED) continue;
+                    placed++;
+                    int best = Integer.MAX_VALUE;
+                    for (long k : claims.getOrDefault(w.provider.dimensionId, Collections.emptySet())) best = Math
+                        .min(best, Math.max(Math.abs(WorldUtil.keyX(k) - r.cx), Math.abs(WorldUtil.keyZ(k) - r.cz)));
+                    log(
+                        "structure " + r.feature
+                            + " placed in dim "
+                            + w.provider.dimensionId
+                            + " at "
+                            + r.x
+                            + " "
+                            + r.y
+                            + " "
+                            + r.z
+                            + ", nearest claim "
+                            + (best == Integer.MAX_VALUE ? "none" : best + " chunks"));
+                    if (best <= MagicConfig.structureClaimRadius) near++;
+                }
+            if (!resume) {
+                check(
+                    nether != null && nether.state == com.valier.magic.worldgen.SweepData.DONE && nether.examined > 0,
+                    "the Nether was swept to the end: " + (nether == null ? "?"
+                        : nether.examined + " chunks, "
+                            + nether.needed
+                            + " needed a feature, "
+                            + nether.worked
+                            + " finished, "
+                            + nether.waiting
+                            + " waiting at the edge"));
+                check(
+                    nether != null && nether.waiting <= Math.max(20, nether.needed / 50),
+                    "few Nether chunks were left waiting at the edge of the land");
+                check(
+                    ow != null && ow.examined > 0 && ow.state == com.valier.magic.worldgen.SweepData.RUNNING,
+                    "the Overworld is part-swept and still running for the restart: " + (ow == null ? 0 : ow.examined)
+                        + " chunks");
+            } else {
+                check(
+                    ow != null && ow.examined > overworldStart,
+                    "after the restart the Overworld moved on: " + overworldStart
+                        + " -> "
+                        + (ow == null ? 0 : ow.examined)
+                        + " chunks");
+                for (String l : sweep.stop()) log("stop: " + l);
+                check(!sweep.running(), "sweep stop stops it");
+            }
+            check(
+                oreInClaimed == 0,
+                "no Valier Magic ore in a claimed chunk among the " + chunksChecked
+                    + " swept ("
+                    + claimedChunks
+                    + " claimed)");
+            check(oreInLived == 0, "no Valier Magic ore in a lived-in chunk among them (" + livedChunks + " lived-in)");
+            check(
+                near == 0,
+                "no structure within " + MagicConfig.structureClaimRadius
+                    + " chunks of a claim ("
+                    + placed
+                    + " placed)");
+            check(
+                ticks.n > 0 && ticks.sum / 1e6 / ticks.n < 50,
+                "the server held 20 ticks a second during the sweep: " + ticks.describe());
+            int bound = 5 * (com.valier.magic.worldgen.RetroSweep.TILE + 2)
+                * (com.valier.magic.worldgen.RetroSweep.TILE + 2);
+            check(heldMax <= bound, "the sweep never held more than a few tiles' chunks (" + heldMax + ")");
+        }
+
+        @Override
+        public void cleanup() {
+            com.valier.magic.worldgen.RetroSweep.tileListener = null;
         }
     }
 }
