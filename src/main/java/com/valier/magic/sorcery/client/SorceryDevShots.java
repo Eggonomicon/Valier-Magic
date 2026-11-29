@@ -795,10 +795,11 @@ public final class SorceryDevShots {
             for (int dx = -6; dx <= 6; dx++) {
                 net.minecraft.tileentity.TileEntity te = cw.getTileEntity(x + dx, y, z);
                 if (te instanceof com.valier.magic.sorcery.machine.TileStarlightGenerator g) g.clientState = lit | work;
-                if (te instanceof com.valier.magic.sorcery.machine.TileAstralGateway g) g.clientState = com.valier.magic.sorcery.machine.StarModel
-                    .withConstellation(lit | work, dx < -4 ? 2 : 9);
-                if (te instanceof com.valier.magic.sorcery.machine.TileCelestialEngine e) e.clientState = com.valier.magic.sorcery.machine.StarModel
-                    .withLevel(lit | work, 0.8);
+                if (te instanceof com.valier.magic.sorcery.machine.TileAstralGateway g)
+                    g.clientState = com.valier.magic.sorcery.machine.StarModel
+                        .withConstellation(lit | work, dx < -4 ? 2 : 9);
+                if (te instanceof com.valier.magic.sorcery.machine.TileCelestialEngine e)
+                    e.clientState = com.valier.magic.sorcery.machine.StarModel.withLevel(lit | work, 0.8);
                 if (te instanceof com.valier.magic.sorcery.machine.TileSkyField f) f.clientState = lit | work;
             }
             return t >= 50;
