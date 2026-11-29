@@ -77,6 +77,16 @@ BLOCK_MODELS = {
     'astral_edge_straight': ('field_chart_edge', None),
     'astral_edge_corner': ('field_chart_corner', None),
     'celestial_socketing_altar': ('knowledge_table', None),
+    # UHV (Embers): the Ember Singularity and the Dawn Reactor Mk II, each a centre and two edge shapes
+    'ember_singularity': ('mech_core', {'0': 'embers:blocks/archaic_edge', '1': 'embers:blocks/crystal_center_top',
+                                        'particle': 'embers:blocks/crystal_center_top'}),
+    'singularity_edge_straight': ('advanced_edge', {'4': 'embers:blocks/archaic_bricks'}),
+    'singularity_edge_corner': ('advanced_corner', {'3': 'embers:blocks/archaic_bricks'}),
+    'dawn_reactor_mk2': ('boiler_base', {'detail': 'embers:blocks/ashen_brick', 'particle': 'embers:blocks/ashen_brick'}),
+    'dawn_reactor_edge_straight': ('inferno_forge_edge', {'front': 'embers:blocks/ashen_brick',
+                                                           'particle': 'embers:blocks/ashen_brick'}),
+    'dawn_reactor_edge_corner': ('inferno_forge_corner_top', {'dawnstone_main': 'embers:blocks/ashen_brick',
+                                                              'particle': 'embers:blocks/ashen_brick'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png

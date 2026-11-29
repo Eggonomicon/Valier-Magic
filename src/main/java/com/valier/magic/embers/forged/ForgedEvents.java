@@ -108,6 +108,6 @@ public final class ForgedEvents {
         ItemStack s = e.pickedUp == null ? null : e.pickedUp.getEntityItem();
         if (!ToolParts.isPartItem(s) || e.player.worldObj.isRemote) return;
         int k = ToolParts.kind(s);
-        if (k >= 0) Codex.event(e.player, "embers.tool.part." + ToolParts.KIND_NAMES[k]);
+        if (k >= 0) Codex.event(e.player, "embers.tool.part." + ToolParts.kindName(k));
     }
 }

@@ -26,7 +26,8 @@ import com.valier.magic.socket.SocketEffect;
  * <li><b>Host tier</b> (sockets): (2 x head quality + binding quality + handle quality) / 4, rounded down, + folds; so
  * a weak handle costs sockets and folding opens more.</li>
  * <li><b>Traits:</b> each part's material traits (the head at full strength, binding and handle at half) and the traits
- * added to each part; the same trait from several parts adds up, as sockets of one type do.</li>
+ * added to each part; the same trait from several parts adds up, as sockets of one type do. A core
+ * ({@link ToolParts.Core}, later ages) adds its own trait in full and its material's at half.</li>
  * </ul>
  * Parsed once per tool parts list (the list object changes whenever the parts do), like socket hosts.
  */
@@ -132,6 +133,14 @@ public final class ToolStats {
         addTraits(traits, head, 1.0, hostTier);
         if (binding != null) addTraits(traits, binding, 0.5, hostTier);
         if (handle != null) addTraits(traits, handle, 0.5, hostTier);
+        // cores (later ages' extra parts): the core's own trait in full, its material's and added traits as a binding's
+        for (int i = 0; i < parts.tagCount(); i++) {
+            NBTTagCompound p = parts.getCompoundTagAt(i);
+            ToolParts.Core core = ToolParts.core(p.getInteger(ToolParts.KIND));
+            if (core == null) continue;
+            traits.merge(core.traitId, ToolTraits.power(core.level, hostTier), Double::sum);
+            addTraits(traits, p, 0.5, hostTier);
+        }
         List<Active> actives = new ArrayList<>();
         for (Map.Entry<String, Double> e : traits.entrySet()) {
             SocketEffect eff = ToolTraits.effect(e.getKey());

@@ -67,7 +67,7 @@ public final class ToolParts {
             int k = s.hasTagCompound() && s.getTagCompound()
                 .hasKey(KIND) ? s.getTagCompound()
                     .getInteger(KIND) : s.getItemDamage();
-            return k >= 0 && k < KINDS && material(s) != null ? k : -1;
+            return (k >= 0 && k < KINDS || isCore(k)) && material(s) != null ? k : -1;
         }
         String[] gt = gtPart(s);
         return gt == null ? -1 : Integer.parseInt(gt[0]);
@@ -130,9 +130,64 @@ public final class ToolParts {
     /** A part item back from a tool's entry. */
     static ItemStack fromEntry(NBTTagCompound e) {
         int k = e.getInteger(KIND);
-        ItemStack s = new ItemStack(item, 1, Math.max(0, Math.min(KINDS - 1, k)));
+        ItemStack s = new ItemStack(item, 1, isCore(k) ? k : Math.max(0, Math.min(KINDS - 1, k)));
         s.setTagCompound((NBTTagCompound) e.copy());
         return s;
+    }
+
+    // ---- cores: part kinds beyond the three a tool is built from (later ages)
+
+    /**
+     * A core kind: a part fitted into a finished forged tool at the Dawnstone Anvil (through the swap path, which adds
+     * a part the tool lacks), one of each kind, on the same {@code tool_part} item with damage value = its kind. A core
+     * carries its own trait ({@link #traitId} at {@link #level}, at full strength in the tool) besides its material's
+     * (at half, as a binding's). Kinds are {@link #KINDS} or more: UHV's starlight core is 7 (6 is left for ZPM's ember
+     * core). Registered in preInit by the age that adds it.
+     */
+    public static final class Core {
+
+        public final int kind;
+        public final String name, traitId;
+        public final int level;
+
+        Core(int kind, String name, String traitId, int level) {
+            this.kind = kind;
+            this.name = name;
+            this.traitId = traitId;
+            this.level = level;
+        }
+    }
+
+    private static final Map<Integer, Core> CORES = new java.util.TreeMap<>();
+
+    /** Registers a core kind (lang {@code item.valiermagic.tool_part.<name>.of}, icon {@code part_<name>}). */
+    public static synchronized Core addCore(int kind, String name, String traitId, int level) {
+        if (kind < KINDS || CORES.containsKey(kind))
+            throw new IllegalArgumentException("tool part core kind " + kind + " is taken");
+        Core c = new Core(kind, name, traitId, level);
+        CORES.put(kind, c);
+        return c;
+    }
+
+    /** The core of this kind, or null (not a core). */
+    public static Core core(int kind) {
+        return CORES.get(kind);
+    }
+
+    public static boolean isCore(int kind) {
+        return CORES.containsKey(kind);
+    }
+
+    /** The registered cores, by kind. */
+    public static java.util.Collection<Core> cores() {
+        return java.util.Collections.unmodifiableCollection(CORES.values());
+    }
+
+    /** The kind's name: {@link #KIND_NAMES} for the cast kinds, the core's name for a core ("?" otherwise). */
+    public static String kindName(int kind) {
+        if (kind >= 0 && kind < KINDS) return KIND_NAMES[kind];
+        Core c = CORES.get(kind);
+        return c == null ? "?" : c.name;
     }
 
     // ---- GregTech rods and rings, by ore dictionary name (looked up once per item and damage value)

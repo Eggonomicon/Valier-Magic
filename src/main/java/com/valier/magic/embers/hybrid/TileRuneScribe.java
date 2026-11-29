@@ -36,7 +36,11 @@ public class TileRuneScribe extends TileHybrid {
     public int cut;
 
     public TileRuneScribe() {
-        super(3, 8000, 400);
+        // room for the dearest rune of the highest tier with a plate (UHV: about 20,600 ember and 1,030 starlight)
+        super(
+            3,
+            Math.max(8000, Math.ceil(emberCost(ItemRune.maxTier) * 1.25)),
+            Math.max(400, Math.ceil(starlightCost(ItemRune.maxTier) * 1.25)));
     }
 
     /** The rune tier a plate makes, or -1. */

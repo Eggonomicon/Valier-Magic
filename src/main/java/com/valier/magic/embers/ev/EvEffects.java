@@ -139,7 +139,7 @@ public final class EvEffects {
         @Override
         public void use(EntityPlayer p, ItemStack host, double power) {
             if (host != null && host.getItem() instanceof ItemBlazingRay) return; // the ray uses the lens itself
-            if (!ready(last, p, 20)) return;
+            if (!ready(last, p, com.valier.magic.socket.SocketCooldowns.scaled(host, 20))) return;
             if (!EmberItems.take(p, EvConfig.focalEmber, false)) return;
             EvBeam.Hit hit = EvBeam.trace(p, range(power));
             fired++;
@@ -252,7 +252,7 @@ public final class EvEffects {
         public void tick(EntityPlayer p, ItemStack host, boolean worn, double power) {
             // the server keeps a player's fall distance (its motion comes from the client)
             if (!worn || p.onGround || p.isInWater() || p.capabilities.isFlying || p.fallDistance < 2.5f) return;
-            if (!ready(last, p, EvConfig.flightCooldown)) return;
+            if (!ready(last, p, com.valier.magic.socket.SocketCooldowns.scaled(host, EvConfig.flightCooldown))) return;
             p.motionY = lift(power);
             p.fallDistance = 0;
             p.velocityChanged = true; // the new motion goes to the player's client

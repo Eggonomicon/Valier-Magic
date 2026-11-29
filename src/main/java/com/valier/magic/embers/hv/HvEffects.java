@@ -73,7 +73,7 @@ public final class HvEffects {
 
         @Override
         public void use(EntityPlayer p, ItemStack host, double power) {
-            if (!ready(last, p, 60)) return;
+            if (!ready(last, p, com.valier.magic.socket.SocketCooldowns.scaled(host, 60))) return;
             int r = radius(power), px = (int) Math.floor(p.posX), py = (int) Math.floor(p.posY),
                 pz = (int) Math.floor(p.posZ);
             World w = p.worldObj;
@@ -160,7 +160,7 @@ public final class HvEffects {
 
         @Override
         public void use(EntityPlayer p, ItemStack host, double power) {
-            if (!ready(last, p, 40)) return;
+            if (!ready(last, p, com.valier.magic.socket.SocketCooldowns.scaled(host, 40))) return;
             if (!EmberItems.take(p, EmbersConfig.rocketEmber, false)) return;
             Vec3 look = p.getLookVec();
             double s = speed(power);
