@@ -11,7 +11,10 @@ import net.minecraft.item.ItemStack;
  */
 public interface ISocketHost {
 
-    /** This host's tier, 0 (wood/leather) to 10. */
+    /**
+     * This host's tier, 0 (wood/leather) to {@link SocketPower#MAX_TIER} (hosts that don't decide their own stop at 10;
+     * the late ages' armour goes higher: UMV's Spacetime armour is 12).
+     */
     int hostTier(ItemStack stack);
 
     /** False while the host's socketed effects should do nothing (a broken forged tool); its sockets are kept. */
