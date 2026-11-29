@@ -8427,7 +8427,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Find the first stones of the art.\n\n1. Aquamarine: in sand next to water, at y 48 to 66.\n2. Rock Crystal: deep in solid stone, at y 2 to 8, sealed away from caves. Follow the wand's glow.\n3. Every crystal is different: size, purity and cut. Crystals don't stack.\n\n§9Codex:§r Crystal and Aquamarine\n§9Wiki:§r Rock Crystal, Aquamarine and Marble",
+     "desc:8": "Find the first stones of the art.\n\n1. Aquamarine: in sand next to water, at y 48 to 66.\n2. Rock Crystal: deep in solid rock (stone or deepslate), at y 2 to 8, sealed away from caves. Follow the wand's glow.\n3. Every crystal is different: size, purity and cut. Crystals don't stack.\n\n§9Codex:§r Crystal and Aquamarine\n§9Wiki:§r Rock Crystal, Aquamarine and Marble",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11071,5 +11071,5 @@
    }
   }
  ],
- "version": "b85afed0487bfd12"
+ "version": "05eb0d4c3a7996aa"
 }

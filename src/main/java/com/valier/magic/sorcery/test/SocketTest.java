@@ -48,6 +48,19 @@ final class SocketTest {
                 && ((ISocketable) mv.getItem()).gtTier(mv) == 2,
             "a tier-2 crystal reads as MV through the core");
         check("sorcery".equals(t == null ? null : t.school()), "its school is sorcery");
+        java.util.SortedSet<Integer> frames = com.valier.magic.embers.hybrid.ItemSocketFrame.CRAFTED;
+        int top = frames.isEmpty() ? 0 : frames.last();
+        java.util.List<ItemStack> shown = new java.util.ArrayList<>(), gems = new java.util.ArrayList<>();
+        SorceryItems.starlitCrystal.getSubItems(SorceryItems.starlitCrystal, null, shown);
+        SorceryItems.gems[0].getSubItems(SorceryItems.gems[0], null, gems);
+        check(
+            top > 0 && shown.get(shown.size() - 1)
+                .getItemDamage() == Math.max(4, top)
+                && gems.get(gems.size() - 1)
+                    .getItemDamage() == Math.max(4, top),
+            "NEI lists Starlit Crystals and constellation gems up to the highest Socket Frame ("
+                + com.valier.magic.socket.SocketPower.tierName(top)
+                + "), the tiers a frame can tune them to");
 
         WorldServer w = DimensionManager.getWorld(0);
         int cx = SelfTest.CX + 56, cz = SelfTest.CZ;

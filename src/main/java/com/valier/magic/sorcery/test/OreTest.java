@@ -46,6 +46,20 @@ final class OreTest {
         check(!OreFeatures.canHoldCrystal(w, ix, 5, iz), "stone next to cobblestone can't (builds)");
         w.setBlock(ix + 1, 5, iz, Blocks.stone);
         check(!OreFeatures.canHoldCrystal(w, ix, 20, iz), "air can't");
+        Block deep = Block.getBlockFromName("etfuturum:deepslate");
+        if (deep != null && deep != Blocks.air) {
+            // GTNH 2.9 worlds have Et Futurum's deepslate at y 2..8 (93% of it in a sample of Valier's own land)
+            fill(w, ix - 1, 2, iz - 1, ix + 1, 4, iz + 1, deep);
+            check(
+                OreFeatures.canHoldCrystal(w, ix, 3, iz),
+                "deepslate can hold Rock Crystal (it fills y 2..8 in GTNH worlds)");
+            Block bricks = Block.getBlockFromName("etfuturum:deepslate_bricks");
+            if (bricks != null && bricks != Blocks.air) {
+                w.setBlock(ix, 4, iz, bricks, 0, 2);
+                check(!OreFeatures.canHoldCrystal(w, ix, 3, iz), "deepslate beside deepslate bricks can't (a build)");
+            }
+            fill(w, ix - 1, 2, iz - 1, ix + 1, 4, iz + 1, Blocks.stone);
+        } else log("SKIP deepslate check: Et Futurum isn't loaded");
 
         int chance = SorceryConfig.crystalChance, minY = SorceryConfig.crystalMinY, maxY = SorceryConfig.crystalMaxY;
         int placed = 0;
@@ -95,16 +109,20 @@ final class OreTest {
         Chunk c = w.getChunkFromChunkCoords(cx, cz);
         long inhabited = c.inhabitedTime;
         c.inhabitedTime = 0;
-        boolean open = SorceryFeatures.surfaceAllowed(w, cx, cz);
+        boolean open = SorceryFeatures.retroAllowed(w, cx, cz);
         c.inhabitedTime = SorceryConfig.maxInhabitedTicks + 1;
-        boolean visited = SorceryFeatures.surfaceAllowed(w, cx, cz);
+        boolean visited = SorceryFeatures.retroAllowed(w, cx, cz);
         c.inhabitedTime = 0;
         com.valier.magic.worldgen.Feature.Result r = SorceryFeatures.aquamarine
             .generate(w, cx, cz, new Random(1), true);
         c.inhabitedTime = SorceryConfig.maxInhabitedTicks + 1;
         com.valier.magic.worldgen.Feature.Result rv = SorceryFeatures.aquamarine
             .generate(w, cx, cz, new Random(1), true);
+        com.valier.magic.worldgen.Feature.Result rc = SorceryFeatures.crystal.generate(w, cx, cz, new Random(1), true);
         c.inhabitedTime = inhabited;
+        check(
+            rc == com.valier.magic.worldgen.Feature.Result.REJECTED,
+            "Rock Crystal keeps out of old chunks players have spent time in too (a stone build looks natural)");
         check(open, "surface ores may go in an old chunk nobody has spent time in");
         check(
             !visited && rv == com.valier.magic.worldgen.Feature.Result.REJECTED,
@@ -171,7 +189,7 @@ final class OreTest {
             Chunk c = w.getChunkFromChunkCoords(cx, cz);
             long inhabited = c.inhabitedTime;
             c.inhabitedTime = 0;
-            boolean blocked = !SorceryFeatures.surfaceAllowed(w, cx, cz);
+            boolean blocked = !SorceryFeatures.retroAllowed(w, cx, cz);
             c.inhabitedTime = inhabited;
             if (!wasClaimed) {
                 serverutils.data.ClaimedChunks.instance.removeChunk(pos);

@@ -53,6 +53,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.quests", () -> new Step(QuestTest::run));
         SelfTests.register("sorcery.eternal", () -> new Step(EternalTest::run));
         SelfTests.register("sorcery.tiles", () -> new Step(TileMappingTest::run));
+        LiveCopyTests.register(); // live.*: only with -Dvaliermagic.livecopy=true, on a copy of Valier's world
     }
 
     /** A step that does all its checks in {@link #begin()}. */

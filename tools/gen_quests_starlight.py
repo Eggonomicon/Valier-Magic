@@ -79,7 +79,7 @@ Q = [
      crafting(item("resonating_wand")), [], ["discovery"]),
     ("crystals", "lv", 2, "Crystal and Aquamarine", "Find the first stones of the art.",
      ["Aquamarine: in sand next to water, at y 48 to 66.",
-      "Rock Crystal: deep in solid stone, at y 2 to 8, sealed away from caves. Follow the wand's glow.",
+      "Rock Crystal: deep in solid rock (stone or deepslate), at y 2 to 8, sealed away from caves. Follow the wand's glow.",
       "Every crystal is different: size, purity and cut. Crystals don't stack."],
      "Crystal and Aquamarine", "Rock Crystal, Aquamarine and Marble", item("rock_crystal"),
      retrieval(item("rock_crystal"), item("sorcery_component", 0, ore="gemAquamarine")), [], ["wand"]),
