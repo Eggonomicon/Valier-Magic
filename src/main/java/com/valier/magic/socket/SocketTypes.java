@@ -37,6 +37,75 @@ public final class SocketTypes {
         return BY_ITEM.get(stack.getItem());
     }
 
+    // ---- multi-constellation gems (the user's choice: each constellation at 70% with two, 60% with three)
+
+    /** Item NBT key: the extra gem type ids a multi-constellation gem also carries (a list of strings). */
+    public static final String EXTRA = "ValierMagic.Extra";
+    /** The most constellations one gem carries (UXV's Constellation Forge Prime makes four). */
+    public static final int MAX_CONSTELLATIONS = 4;
+
+    /**
+     * Each constellation's share of a gem's power when it carries {@code n}: all of it alone, {@code share2} (0.7) with
+     * two, {@code share3} (0.6) with three, {@code share4} (0.5) with four.
+     */
+    public static double share(int n) {
+        if (n <= 1) return 1.0;
+        if (n == 2) return com.valier.magic.config.MagicConfig.socketShare2;
+        if (n == 3) return com.valier.magic.config.MagicConfig.socketShare3;
+        return com.valier.magic.config.MagicConfig.socketShare4;
+    }
+
+    /** The extra types a socketable also carries, in order (known gem types only, no repeats); empty for most. */
+    public static java.util.List<SocketType> extras(ItemStack stack) {
+        java.util.List<SocketType> out = new java.util.ArrayList<>();
+        SocketType primary = of(stack);
+        if (primary == null || !stack.hasTagCompound()
+            || !stack.getTagCompound()
+                .hasKey(EXTRA, 9))
+            return out;
+        net.minecraft.nbt.NBTTagList l = stack.getTagCompound()
+            .getTagList(EXTRA, 8);
+        for (int i = 0; i < l.tagCount() && out.size() < MAX_CONSTELLATIONS - 1; i++) {
+            SocketType t = BY_ID.get(l.getStringTagAt(i));
+            if (t != null && t != primary && t.kind == SocketKind.GEM && !out.contains(t)) out.add(t);
+        }
+        return out;
+    }
+
+    /** Every type a socketable carries: its own first, then the extras. */
+    public static java.util.List<SocketType> typesOf(ItemStack stack) {
+        java.util.List<SocketType> out = new java.util.ArrayList<>();
+        SocketType primary = of(stack);
+        if (primary == null) return out;
+        out.add(primary);
+        out.addAll(extras(stack));
+        return out;
+    }
+
+    /**
+     * A copy of this gem (one of it) also carrying {@code ids} (constellation forging); null unless it and every id are
+     * gem types, none repeats, and the total stays within {@link #MAX_CONSTELLATIONS}.
+     */
+    public static ItemStack withExtras(ItemStack gem, String... ids) {
+        SocketType primary = of(gem);
+        if (primary == null || primary.kind != SocketKind.GEM || ids == null || ids.length == 0) return null;
+        java.util.List<SocketType> all = typesOf(gem);
+        for (String id : ids) {
+            SocketType t = BY_ID.get(id);
+            if (t == null || t.kind != SocketKind.GEM || all.contains(t)) return null;
+            all.add(t);
+        }
+        if (all.size() > MAX_CONSTELLATIONS) return null;
+        ItemStack out = gem.copy();
+        out.stackSize = 1;
+        if (!out.hasTagCompound()) out.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
+        net.minecraft.nbt.NBTTagList l = new net.minecraft.nbt.NBTTagList();
+        for (int i = 1; i < all.size(); i++) l.appendTag(new net.minecraft.nbt.NBTTagString(all.get(i).id));
+        out.getTagCompound()
+            .setTag(EXTRA, l);
+        return out;
+    }
+
     public static Collection<SocketType> all() {
         return Collections.unmodifiableCollection(BY_ID.values());
     }

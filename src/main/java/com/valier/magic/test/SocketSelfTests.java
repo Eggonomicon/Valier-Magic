@@ -65,21 +65,90 @@ public final class SocketSelfTests {
         }
     }
 
-    static final Probe PROBE = new Probe(), PROBE2 = new Probe(), SET_BONUS = new Probe();
-    static SocketType probeType, probe2Type;
-    static SocketSet testSet;
+    static final Probe PROBE = new Probe(), PROBE2 = new Probe(), SET_BONUS = new Probe(), PROBE3 = new Probe(),
+        PROBE4 = new Probe(), SET_BONUS2 = new Probe();
+    static SocketType probeType, probe2Type, probe3Type, probe4Type;
+    static SocketSet testSet, testSet2;
 
     public static void register() {
         probeType = SocketTypes.register(new SocketType("core.test_gem", SocketKind.RUNE, Items.emerald, PROBE));
         probe2Type = SocketTypes.register(new SocketType("core.test_gem2", SocketKind.GEM, Items.diamond, PROBE2));
         testSet = SocketSets.register(new SocketSet("core.test_set", SET_BONUS, "core.test_gem", "core.test_gem2"));
+        // gems for the multi-constellation checks, and a set of two of them
+        probe3Type = SocketTypes.register(new SocketType("core.test_gem3", SocketKind.GEM, Items.ghast_tear, PROBE3));
+        probe4Type = SocketTypes.register(new SocketType("core.test_gem4", SocketKind.GEM, Items.magma_cream, PROBE4));
+        testSet2 = SocketSets.register(new SocketSet("core.test_set2", SET_BONUS2, "core.test_gem2", "core.test_gem3"));
         SelfTests.register("core.sockets", Sockets::new);
     }
 
     static final class Sockets extends SelfTestStep {
 
+        /** A host (iron pickaxe, level 1, one Steam socket) with {@code gem} in it. */
+        static ItemStack hostWith(ItemStack gem) {
+            ItemStack host = new ItemStack(Items.iron_pickaxe);
+            SocketHosts.enableHeat(host);
+            SocketHosts.addHeat(host, SocketHosts.heatToTemper(0));
+            SocketHosts.temper(host);
+            SocketHosts.insert(host, gem);
+            return host;
+        }
+
+        static boolean close(Double a, double b) {
+            return a != null && Math.abs(a - b) < 1e-9;
+        }
+
+        /** Multi-constellation gems (user decision 2): 70% each with two constellations, 60% each with three. */
+        void multiGems() {
+            ItemStack plainGem = new ItemStack(Items.diamond);
+            ItemStack two = SocketTypes.withExtras(plainGem, "core.test_gem3");
+            check(
+                two != null && SocketTypes.typesOf(two)
+                    .size() == 2
+                    && SocketTypes.typesOf(plainGem)
+                        .size() == 1,
+                "constellation forging: a gem also carrying a second constellation (the first gem unchanged)");
+            check(
+                SocketTypes.withExtras(plainGem, "core.test_gem2") == null
+                    && SocketTypes.withExtras(plainGem, "core.test_gem") == null
+                    && SocketTypes.withExtras(new ItemStack(Items.emerald), "core.test_gem3") == null,
+                "no constellation twice, and gems only (a rune neither carries one nor is carried)");
+            ItemStack three = two == null ? null : SocketTypes.withExtras(two, "core.test_gem4");
+            check(
+                three != null && SocketTypes.typesOf(three)
+                    .size() == 3,
+                "a third constellation (the Nova Crucible's gems)");
+            check(
+                SocketTypes.share(1) == 1.0 && Math.abs(SocketTypes.share(2) - 0.7) < 1e-4
+                    && Math.abs(SocketTypes.share(3) - 0.6) < 1e-4,
+                "shares: all of it alone, 70% each with two, 60% each with three");
+            Double plain = SocketHosts.powerByType(hostWith(plainGem))
+                .get(probe2Type);
+            Map<SocketType, Double> p2 = two == null ? java.util.Collections.emptyMap()
+                : SocketHosts.powerByType(hostWith(two));
+            Map<SocketType, Double> p3 = three == null ? java.util.Collections.emptyMap()
+                : SocketHosts.powerByType(hostWith(three));
+            check(
+                plain != null && close(p2.get(probe2Type), 0.7 * plain) && close(p2.get(probe3Type), 0.7 * plain),
+                "in a host a two-constellation gem works as both at 70% each (" + p2.values() + " of " + plain + ")");
+            check(
+                plain != null && close(p3.get(probe2Type), 0.6 * plain)
+                    && close(p3.get(probe3Type), 0.6 * plain)
+                    && close(p3.get(probe4Type), 0.6 * plain),
+                "a three-constellation gem as all three at 60% each (" + p3.values() + ")");
+            ItemStack host = two == null ? null : hostWith(two);
+            boolean wakes = false;
+            if (host != null) for (SocketHosts.Active a : SocketHosts.effects(host)) wakes |= a.set == testSet2;
+            check(wakes, "one two-constellation gem wakes the set of its two constellations");
+            ItemStack back = host == null ? null : SocketHosts.removeLast(host);
+            check(
+                back != null && SocketTypes.typesOf(back)
+                    .size() == 2,
+                "taken out again, it still carries both");
+        }
+
         @Override
         public void begin() {
+            multiGems();
             // hosts
             ItemStack pick = new ItemStack(Items.iron_pickaxe);
             check(SocketHosts.isHostItem(pick), "an iron pickaxe can be a host");
