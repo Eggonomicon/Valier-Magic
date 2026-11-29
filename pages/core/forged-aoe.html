@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Forged Hammer and Excavator — Valier Magic</title>
+<link rel="stylesheet" href="../../style.css"></head><body>
+<header><a class="brand" href="../../index.html">Valier Magic</a><nav><a href="../../index.html">Home</a><a href="../../guides.html">Guides</a><a href="../../schools.html">By school</a><a href="../../ages.html">By age</a><a href="../../systems.html">By system</a><a href="../../items.html">All items</a><a href="../../research.html">Research</a><a href="../../quests.html">Quests</a></nav>
+<input id="q" placeholder="Search" aria-label="Search"><div id="hits"></div></header>
+<main><h1>Forged Hammer and Excavator</h1>
+<div class="tags"><a href="../../schools.html#core"><span>Core</span></a><a href="../../ages.html#luv"><span>LuV</span></a><a href="../../systems.html#forged-tools"><span>Forged tools</span></a></div>
+<p>Two LuV forged tools: the hammer breaks the 3x3 around the block you hit, the excavator digs the 5x5, in the plane of the face you strike.</p>
+<h3 id="how-to-build-it">How to build it</h3>
+<p>Their heads come from a GregTech assembler only (there is no part stamp for them), at the metal's voltage:</p>
+<ul><li>Hammer head: 6 plates, 2 rods, Programmed Circuit 6, 30 s.</li><li>Excavator head: 4 plates, 2 rods, Programmed Circuit 7, 25 s.</li></ul>
+<p>At LuV the metal is Dawnforged steel (30,720 EU/t; HSS-G while Dawnforged steel isn't in the pack). Later metals make them too: Starforged Infinity (UEV), SpaceTime Astralite (UMV), Starmatter Eventide and Confluent Magmatter (UXV).</p>
+<p>Assemble them as any <a href="../../pages/core/forged-tools.html">forged tool</a>: the head on the Dawnstone Anvil, a binding and a handle beside it, one strike.</p>
+<h3 id="how-to-use-it">How to use it</h3>
+<ol><li>Mine as usual: the hammer is a pickaxe, the excavator a shovel.</li><li>The blocks around the one you break, in the plane of the face you hit, break with it. They break as if you broke them: claims and protection hold, and drops, wear and traits work as usual.</li><li>Sneak to break a single block.</li></ol>
+<p>An extra block only breaks if the tool works on it, its harvest level is no higher than the tool's, and it is no harder than 1.5 times the block you hit, plus 1. Bedrock never breaks.</p>
+<h3 id="energy-and-limits">Energy and limits</h3>
+<ul><li>Hammer: radius 1, up to 8 extra blocks (<code>embers.luv</code> <code>hammerRadius</code>, 0 to 2).</li><li>Excavator: radius 2, at most 24 extra blocks (<code>excavatorRadius</code> 0 to 3, <code>excavatorMax</code> 0 to 48).</li><li>Hardness rule: <code>aoeHardness</code> 1.5.</li><li>Every block costs a use, and both swing at a third of a pickaxe's speed, so they never beat GregTech's own tools of the metal. Otherwise their numbers follow the forged rules, held to the GT hard hammer; <a href="../../pages/core/folding.html">folding</a> works on their heads.</li><li>An all-Dawnforged hammer: harvest level 6, speed 4.3, 35,840 uses, host tier 6.</li></ul>
+<h3 id="tips">Tips</h3>
+<ul><li>Dawnforged parts carry kindling 7 and a half radiant; an all-Dawnforged tool smelts every drop that can be smelted.</li><li><a href="../../pages/core/reinforcing.html">Reinforce</a> them: with a use per block, they gain the most from it.</li><li>At UEV, a Starforged Infinity hammer head forged with a Reawakened Motive Core takes the reach of the Confluence: the hammer also breaks up to 16 blocks of the outer ring of the 5x5, for 1,000 ember each from your jars (the Grandhammer of the Confluence).</li></ul>
+<div class="shots"><figure><a href="../../images/wiki-item-forged_hammer_0.webp"><img src="../../images/wiki-item-forged_hammer_0.webp" alt="" loading="lazy"></a></figure><figure><a href="../../images/wiki-item-forged_excavator_0.webp"><img src="../../images/wiki-item-forged_excavator_0.webp" alt="" loading="lazy"></a></figure><figure><a href="../../images/wiki-codex-page-embers.dawnforged_tools.webp"><img src="../../images/wiki-codex-page-embers.dawnforged_tools.webp" alt="" loading="lazy"></a></figure></div>
+<h2>Items and recipes</h2><div class="card item"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="48" height="48"><div><strong>Forged Starforged Infinity Hammer</strong> <small><code>valiermagic:forged_hammer:0</code></small><div class="tip">Head Starforged Infinity, binding Starforged Infinity, handle Starforged Infinity
+Harvest level 10, speed 7.7, uses 573440 / 573440
+Socket host tier 10 (from its parts)
+Starforged x439.80
+  Unhindered: up to x5.0 of the mining speed lost in the air or under water given back, 25% more damage
+
++11.05 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="48" height="48"><div><strong>Forged Dawnforged Steel Hammer</strong> <small><code>valiermagic:forged_hammer:0</code></small><div class="tip">Head Dawnforged Steel, binding Dawnforged Steel, handle Dawnforged Steel
+Harvest level 6, speed 4.3, uses 35840 / 35840
+Socket host tier 6 (from its parts)
+Kindling x53.69
+  100% of drops come out smelted; hits singe
+Radiant x26.84
+  Under the day sky: +161% mining speed; +13.4 damage to the undead, which burn</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="48" height="48"><div><strong>Forged SpaceTime Astralite Hammer</strong> <small><code>valiermagic:forged_hammer:0</code></small><div class="tip">Head SpaceTime Astralite, binding SpaceTime Astralite, handle SpaceTime Astralite
+Harvest level 12, speed 9.4, uses 2293760 / 2293760
+Socket host tier 10 (from its parts)
+Starborn x1125.90
+  Under the stars (an open night sky, or no sky at all): up to 60% faster mining; under the day sky 30%
+
++12.75 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="48" height="48"><div><strong>Forged Starmatter Eventide Hammer</strong> <small><code>valiermagic:forged_hammer:0</code></small><div class="tip">Head Starmatter Eventide, binding Starmatter Eventide, handle Starmatter Eventide
+Harvest level 13, speed 10.2, uses 4587520 / 4587520
+Socket host tier 10 (from its parts)
+Starmatter x1801.44
+  Up to 40% more damage against strong foes (in full at 200 health)
+
++13.6 Attack Damage</div></div></div>
+<h3>Recipes</h3><div class="card"><strong>Assembler</strong> (UXV, 503316480 EU/t, 300.0 s)<br><span class="ing"> 10 × Confluent Magmatter Plate</span>, <span class="ing"> 3 × Confluent Magmatter Rod</span>, <span class="ing"> Confluent Magmatter Ring</span>, <span class="ing"><img class="icon" src="../../icons/eternal_spark_0.png" alt="" width="32" height="32"> 2 × Eternal Spark</span>, <span class="ing"><img class="icon" src="../../icons/stellar_heart_0.png" alt="" width="32" height="32"> 2 × Stellar Heart</span>, <span class="ing"> 4 × Cosmic Mainframe</span>, <span class="ing"> 0 × Programmed Circuit 13</span> → <span class="ing"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="32" height="32"> The Last Hammer</span></div>
+<div class="card item"><img class="icon" src="../../icons/forged_excavator_0.png" alt="" width="48" height="48"><div><strong>Forged Starforged Infinity Excavator</strong> <small><code>valiermagic:forged_excavator:0</code></small><div class="tip">Head Starforged Infinity, binding Starforged Infinity, handle Starforged Infinity
+Harvest level 10, speed 7.7, uses 573440 / 573440
+Socket host tier 10 (from its parts)
+Starforged x439.80
+  Unhindered: up to x5.0 of the mining speed lost in the air or under water given back, 25% more damage
+
++9.35 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_excavator_0.png" alt="" width="48" height="48"><div><strong>Forged Dawnforged Steel Excavator</strong> <small><code>valiermagic:forged_excavator:0</code></small><div class="tip">Head Dawnforged Steel, binding Dawnforged Steel, handle Dawnforged Steel
+Harvest level 6, speed 4.3, uses 35840 / 35840
+Socket host tier 6 (from its parts)
+Kindling x53.69
+  100% of drops come out smelted; hits singe
+Radiant x26.84
+  Under the day sky: +161% mining speed; +13.4 damage to the undead, which burn</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_excavator_0.png" alt="" width="48" height="48"><div><strong>Forged SpaceTime Astralite Excavator</strong> <small><code>valiermagic:forged_excavator:0</code></small><div class="tip">Head SpaceTime Astralite, binding SpaceTime Astralite, handle SpaceTime Astralite
+Harvest level 12, speed 9.4, uses 2293760 / 2293760
+Socket host tier 10 (from its parts)
+Starborn x1125.90
+  Under the stars (an open night sky, or no sky at all): up to 60% faster mining; under the day sky 30%
+
++11.05 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_excavator_0.png" alt="" width="48" height="48"><div><strong>Forged Starmatter Eventide Excavator</strong> <small><code>valiermagic:forged_excavator:0</code></small><div class="tip">Head Starmatter Eventide, binding Starmatter Eventide, handle Starmatter Eventide
+Harvest level 13, speed 10.2, uses 4587520 / 4587520
+Socket host tier 10 (from its parts)
+Starmatter x1801.44
+  Up to 40% more damage against strong foes (in full at 200 health)
+
++11.9 Attack Damage</div></div></div>
+<div class="card"><strong>Codex: Dawnforged Tools: the Hammer and the Excavator</strong> <small>(Ember tab)</small><p>Dawnforged steel, Dawnstone folded into HSS-G, takes the forged tools into LuV: heads of it for the pickaxe, axe, shovel and sword, and two new kinds. The hammer breaks the nine blocks around the face you strike, the excavator digs twenty-five. Both are assembled at the Dawnstone Anvil from a head, a binding and a handle, and both are socket hosts.</p></div>
+<h2>Quests</h2><ul><li><a href="../../quests.html#embers.luv.forged_hammer">Hammer and Excavator</a></li></ul></main><footer>Valier Magic for GT New Horizons 2.9.2. Embers art from Embers Rekindled (MIT); Astral Sorcery
+art and code under GPLv3.</footer>
+<script>var ROOT="../../";</script><script src="../../search.js"></script><script src="../../app.js"></script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Kindled Crystal — Valier Magic</title>
+<link rel="stylesheet" href="../../style.css"></head><body>
+<header><a class="brand" href="../../index.html">Valier Magic</a><nav><a href="../../index.html">Home</a><a href="../../guides.html">Guides</a><a href="../../schools.html">By school</a><a href="../../ages.html">By age</a><a href="../../systems.html">By system</a><a href="../../items.html">All items</a><a href="../../research.html">Research</a><a href="../../quests.html">Quests</a></nav>
+<input id="q" placeholder="Search" aria-label="Search"><div id="hits"></div></header>
+<main><h1>Kindled Crystal</h1>
+<div class="tags"><a href="../../schools.html#hybrid"><span>Both arts</span></a><a href="../../ages.html#lv"><span>LV</span></a><a href="../../systems.html#sockets"><span>Sockets</span></a><a href="../../systems.html#sets"><span>Sets</span></a></div>
+<p>A Kindled Crystal is a Sorcery Rock Crystal fired with ember: a socketable that makes its host gather heat faster and its blows burn.</p>
+<h3 id="how-to-make-it">How to make it</h3>
+<ol><li>Build a <a href="../../pages/hybrid/ember-starlight-bridge.html">Starfire Hearth</a> next to a starlight store.</li><li>Put a Rock Crystal into the Hearth (by hand or pipe).</li><li>Once the Hearth holds 1,000 ember of its own making (<code>embers.bridge.kindleEmber</code>), the crystal comes out kindled.</li></ol>
+<p>It keeps the Rock Crystal's size, purity and cut, and starts at LV.</p>
+<h3 id="how-to-use-it">How to use it</h3>
+<ol><li>Socket it into a prepared host with a free LV socket at the <a href="../../pages/hybrid/socketing-table.html">Socketing Table</a> (320 ember, 16 starlight).</li><li>Use the host as usual.</li></ol>
+<h3 id="what-the-crystal-s-stats-do">What the crystal's stats do</h3>
+<table><thead><tr><th>Stat</th><th>Effect</th></tr></thead><tbody><tr><td>Size</td><td>quality: 0.5 + size / 400, a multiplier on its power</td></tr><tr><td>Cut</td><td>growth: 0.75 + cut / 100, how fast it gains grades with use</td></tr><tr><td>Purity</td><td>the share of its growth it keeps when the host is tempered (purity / 100)</td></tr></tbody></table>
+<p>At each temper of its host the crystal loses 20% x (1 - purity / 100) of its growth: none at purity 100, a fifth at purity 0. Augments and runes lose nothing.</p>
+<h3 id="effect">Effect</h3>
+<ul><li>Heat from use x (1 + 0.15 x power).</li><li>Hits set the target alight for 1 + power seconds and do 0.3 x power more damage (not to fire-proof creatures).</li><li>Power: 1.6 to its tier, times its grade, times its quality, times the host's quality.</li></ul>
+<h3 id="sets">Sets</h3>
+<p><strong>Hearthfire</strong>: a Kindled Crystal with a Superheater on the same host: heat from use x1.5. <strong>Kindled Growth</strong> (HV): with a Pelotrum gem, a crop nearby may grow each second. See <a href="../../pages/core/sets.html">Sets</a>.</p>
+<h3 id="automation">Automation</h3>
+<p>The Hearth takes Rock Crystals by pipe and gives Kindled Crystals out by pipe. Its WAILA says "Kindling the crystal needs 1,000 ember" while it waits.</p>
+<h3 id="tips">Tips</h3>
+<ul><li>Pick big crystals: size is the strength. A Rock Crystal shows its size, purity and cut once you carry it, so compare a few before you kindle one.</li><li>A Socket Frame alone with the crystal at the Socketing Table tunes it up a tier, keeping its stats.</li></ul>
+<div class="shots"><figure><a href="../../images/wiki-item-kindled_crystal_0.webp"><img src="../../images/wiki-item-kindled_crystal_0.webp" alt="" loading="lazy"></a></figure><figure><a href="../../images/wiki-codex-page-confluence.kindled_crystal.webp"><img src="../../images/wiki-codex-page-confluence.kindled_crystal.webp" alt="" loading="lazy"></a></figure></div>
+<h2>Items and recipes</h2><div class="card item"><img class="icon" src="../../icons/kindled_crystal_0.png" alt="" width="48" height="48"><div><strong>Kindled Crystal (LV)</strong> <small><code>valiermagic:kindled_crystal:0</code></small><div class="tip">Size 120, purity 25, cut 0
+Gem, LV, grade I
+Power x1.28 (before the host)</div></div></div>
+<div class="card"><strong>Codex: Kindled Crystal</strong> <small>(Confluence tab)</small><p>A Rock Crystal put into a Starfire Hearth is fired with a thousand ember of its own making into a Kindled Crystal. It keeps the crystal&#x27;s size, purity and cut: size makes it strong, cut makes it grow, purity keeps its growth through tempering. Socketed, it makes the host gather heat faster and its blows burn.</p></div>
+<h2>Quests</h2><ul><li><a href="../../quests.html#embers.lv.kindled_crystal">Kindled Crystal</a></li></ul></main><footer>Valier Magic for GT New Horizons 2.9.2. Embers art from Embers Rekindled (MIT); Astral Sorcery
+art and code under GPLv3.</footer>
+<script>var ROOT="../../";</script><script src="../../search.js"></script><script src="../../app.js"></script></body></html>

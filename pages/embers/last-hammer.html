@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>The Last Hammer — Valier Magic</title>
+<link rel="stylesheet" href="../../style.css"></head><body>
+<header><a class="brand" href="../../index.html">Valier Magic</a><nav><a href="../../index.html">Home</a><a href="../../guides.html">Guides</a><a href="../../schools.html">By school</a><a href="../../ages.html">By age</a><a href="../../systems.html">By system</a><a href="../../items.html">All items</a><a href="../../research.html">Research</a><a href="../../quests.html">Quests</a></nav>
+<input id="q" placeholder="Search" aria-label="Search"><div id="hits"></div></header>
+<main><h1>The Last Hammer</h1>
+<div class="tags"><a href="../../schools.html#embers"><span>Embers</span></a><a href="../../ages.html#uev"><span>UEV</span></a><a href="../../ages.html#uxv"><span>UXV</span></a><a href="../../systems.html#forged-tools"><span>Forged tools</span></a></div>
+<p>The final forged tool: a Confluent Magmatter hammer with the confluence core fitted, which runs every other forged trait at once, capped.</p>
+<h3 id="how-to-build-it">How to build it</h3>
+<p>A UXV assembler makes it whole in 300 seconds: 10 Confluent Magmatter plates, 3 rods and a ring, 2 Eternal Sparks, 2 Stellar Hearts, 4 UXV circuits and programmed circuit 13. There is no Dawnstone Anvil step.</p>
+<p>The confluence core on its own comes from the same assembler in 60 seconds: 4 Confluent Magmatter plates, an Eternal Spark, a Stellar Heart, a UXV circuit and programmed circuit 14.</p>
+<p>The item cards below are forged hammers of other metals; the recipe card is the Last Hammer's.</p>
+<h3 id="how-to-use-it">How to use it</h3>
+<ol><li>Mine with it like any forged hammer: it breaks the 3x3 round the block you hit (<a href="../../pages/core/forged-aoe.html">Hammers and excavators</a>).</li><li>Fit a spare confluence core into another forged tool at the <a href="../../pages/hybrid/dawnstone-anvil.html">Dawnstone Anvil</a>, as a part the tool lacks (<a href="../../pages/core/forged-tools.html">Forged tools</a>).</li></ol>
+<h3 id="energy-and-limits">Energy and limits</h3>
+<ul><li>The core (part kind 13, trait level 14, <code>coreLevel</code>) carries every other registered forged trait: 13 in this build, among them kindling, radiant, starlit, astral, nova, nightfall, cosmic, starmatter and confluent.</li><li>Each runs at power 30 (<code>lastHammerTraitPower</code>), or at the core's own power if that is lower, so every trait's own caps hold.</li><li>Together they add at most +100% mining speed (<code>lastHammerSpeedCap</code>) and +100% damage (<code>lastHammerDamageCap</code>).</li><li>Traits that cost ember still take it from your jars.</li><li>A trait the tool already carries is not run twice.</li><li>Confluent Magmatter parts carry the confluent trait: +5% mining speed and damage for each other trait on the tool, at most +50% (<code>confluentStep</code>, <code>confluentCap</code>).</li><li>A plain Forged Confluent Magmatter Hammer has harvest level 13 and 4,587,520 uses.</li></ul>
+<p>Keys in <code>embers.uxv</code>. The traits themselves are on <a href="../../pages/core/forged-traits.html">Forged traits</a>.</p>
+<h3 id="before-it-the-grandhammer-of-the-confluence-uev">Before it: the Grandhammer of the Confluence (UEV)</h3>
+<p>A forged hammer whose Starforged Infinity head is forged in a UEV assembler with a Reawakened Motive Core (8 plates, 2 rods, the core and 2 UEV circuits). Set the head on a binding and handle at the Dawnstone Anvil.</p>
+<ul><li>Its reach trait also breaks the outer ring of the 5x5: up to 16 more blocks a swing (<code>grandhammerRing</code>), each paid with 1,000 ember from your jars (<code>grandhammerEmber</code>).</li><li>The ring follows the hammer's own rules: claims, harvest level and hardness. Sneak to break a single block.</li><li>Starforged Infinity parts also carry the starforged trait: up to all the speed lost in the air or under water given back, and up to +25% damage.</li></ul>
+<p>Keys in <code>embers.uev</code>.</p>
+<h3 id="tips">Tips</h3>
+<ul><li>Keep a <a href="../../pages/embers/endgame-jars.html">Starforged or Transcendent jar</a> on you: the Grandhammer's ring and some of the core's traits run on ember.</li><li>Without Confluent Magmatter in the pack, the core and the hammer fall back to GregTech's magmatter, then spacetime, infinity, cosmic neutronium or neutronium.</li><li>The Last Hammer is one of the eight UXV entries that open Ascension, the capstone of the Ember tab.</li></ul>
+<div class="shots"><figure><a href="../../images/wiki-codex-page-embers.last_hammer.webp"><img src="../../images/wiki-codex-page-embers.last_hammer.webp" alt="" loading="lazy"></a></figure><figure><a href="../../images/wiki-codex-page-embers.grandhammer.webp"><img src="../../images/wiki-codex-page-embers.grandhammer.webp" alt="" loading="lazy"></a></figure></div>
+<h2>Items and recipes</h2><div class="card item"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="48" height="48"><div><strong>Forged Starforged Infinity Hammer</strong> <small><code>valiermagic:forged_hammer:0</code></small><div class="tip">Head Starforged Infinity, binding Starforged Infinity, handle Starforged Infinity
+Harvest level 10, speed 7.7, uses 573440 / 573440
+Socket host tier 10 (from its parts)
+Starforged x439.80
+  Unhindered: up to x5.0 of the mining speed lost in the air or under water given back, 25% more damage
+
++11.05 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="48" height="48"><div><strong>Forged Dawnforged Steel Hammer</strong> <small><code>valiermagic:forged_hammer:0</code></small><div class="tip">Head Dawnforged Steel, binding Dawnforged Steel, handle Dawnforged Steel
+Harvest level 6, speed 4.3, uses 35840 / 35840
+Socket host tier 6 (from its parts)
+Kindling x53.69
+  100% of drops come out smelted; hits singe
+Radiant x26.84
+  Under the day sky: +161% mining speed; +13.4 damage to the undead, which burn</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="48" height="48"><div><strong>Forged SpaceTime Astralite Hammer</strong> <small><code>valiermagic:forged_hammer:0</code></small><div class="tip">Head SpaceTime Astralite, binding SpaceTime Astralite, handle SpaceTime Astralite
+Harvest level 12, speed 9.4, uses 2293760 / 2293760
+Socket host tier 10 (from its parts)
+Starborn x1125.90
+  Under the stars (an open night sky, or no sky at all): up to 60% faster mining; under the day sky 30%
+
++12.75 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="48" height="48"><div><strong>Forged Starmatter Eventide Hammer</strong> <small><code>valiermagic:forged_hammer:0</code></small><div class="tip">Head Starmatter Eventide, binding Starmatter Eventide, handle Starmatter Eventide
+Harvest level 13, speed 10.2, uses 4587520 / 4587520
+Socket host tier 10 (from its parts)
+Starmatter x1801.44
+  Up to 40% more damage against strong foes (in full at 200 health)
+
++13.6 Attack Damage</div></div></div>
+<h3>Recipes</h3><div class="card"><strong>Assembler</strong> (UXV, 503316480 EU/t, 300.0 s)<br><span class="ing"> 10 × Confluent Magmatter Plate</span>, <span class="ing"> 3 × Confluent Magmatter Rod</span>, <span class="ing"> Confluent Magmatter Ring</span>, <span class="ing"><img class="icon" src="../../icons/eternal_spark_0.png" alt="" width="32" height="32"> 2 × Eternal Spark</span>, <span class="ing"><img class="icon" src="../../icons/stellar_heart_0.png" alt="" width="32" height="32"> 2 × Stellar Heart</span>, <span class="ing"> 4 × Cosmic Mainframe</span>, <span class="ing"> 0 × Programmed Circuit 13</span> → <span class="ing"><img class="icon" src="../../icons/forged_hammer_0.png" alt="" width="32" height="32"> The Last Hammer</span></div>
+<div class="card"><strong>Codex: The Last Hammer</strong> <small>(Ember tab)</small><p>The final forged tool: a forged hammer of Confluent Magmatter, its head, binding and handle made whole round the confluence core. The core carries every forged trait there is (kindling and radiant, starlit, astral, nova, nightfall, cosmic, starmatter, confluent and any later), each at a capped strength, and it fits any other forged tool at the Dawnstone Anvil as a part the tool lacks.</p></div></main><footer>Valier Magic for GT New Horizons 2.9.2. Embers art from Embers Rekindled (MIT); Astral Sorcery
+art and code under GPLv3.</footer>
+<script>var ROOT="../../";</script><script src="../../search.js"></script><script src="../../app.js"></script></body></html>

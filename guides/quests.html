@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>The quest line — Valier Magic</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><a class="brand" href="../index.html">Valier Magic</a><nav><a href="../index.html">Home</a><a href="../guides.html">Guides</a><a href="../schools.html">By school</a><a href="../ages.html">By age</a><a href="../systems.html">By system</a><a href="../items.html">All items</a><a href="../research.html">Research</a><a href="../quests.html">Quests</a></nav>
+<input id="q" placeholder="Search" aria-label="Search"><div id="hits"></div></header>
+<main><h1>The quest line</h1>
+<div class="tags"><a href="../ages.html#steam"><span>Steam</span></a><a href="../ages.html#lv"><span>LV</span></a><a href="../systems.html#quests"><span>Quests</span></a><a href="../systems.html#research"><span>Research</span></a></div>
+<p>Valier Magic has its own chapter in GTNH's quest book. This guide explains how it is laid out, how its quests teach the mod, and how it stays in the book after a pack update.</p>
+<h3 id="where-to-find-it">Where to find it</h3>
+<p>Open the quest book and pick the <strong>Valier Magic</strong> tab, after Adept Thaumaturgy. Every quest of the line is listed on the <a href="../quests.html">Quests</a> page of this site too.</p>
+<h3 id="how-it-is-laid-out">How it is laid out</h3>
+<ul><li>Quests run in columns by GT age, from Steam on the left to UXV on the right.</li><li><strong>Ember</strong> and <strong>Confluence</strong> quests (the hybrids, sockets, forged tools) run along the top; <strong>Starlight</strong> quests along the bottom.</li><li>Each age's first quest needs GTNH's own tier quest (Welcome to Tier 0.5, Steam!; Welcome to Tier 1, LV; Tier 2 (MV); and so on), so the magic never runs ahead of the main progression. The first Ember quest also needs And So It Begins' early quest, as Novice Thaumaturgy does.</li><li>The order follows the real path: the first ember, the first starlight, the Socketing Table, the first forged tool, then each age's milestones. See <a href="../guides/gt-ages.html">Milestones by GT age</a>.</li></ul>
+<h3 id="how-a-quest-teaches">How a quest teaches</h3>
+<ol><li>Each quest opens with a one-line goal, then a few short steps: what to build, how, and why.</li><li>It names the Codex entry and the wiki page that go deeper.</li><li>Its task checks a real action: <strong>crafting</strong> for things you make by hand or in a machine, <strong>retrieval</strong> for things you find or build, and a <strong>checkbox</strong> only for quests you just read.</li><li>Rewards are GTNH's: loot bags of the quest's tier and Dark Wizard coins.</li></ol>
+<p>A quest's task is usually the same item its research in the <a href="../pages/hybrid/confluence-codex.html">Confluence Codex</a> asks for, so doing one tends to light the other.</p>
+<h3 id="your-progress-is-safe">Your progress is safe</h3>
+<p>Every quest has a fixed id made from its key (for example <code>embers.first_bore</code>), so updates to the mod replace quests in place and keep each player's progress.</p>
+<h3 id="after-a-pack-update-server-admins">After a pack update (server admins)</h3>
+<p>A GTNH pack update replaces the quest book's defaults, which used to remove the Valier Magic line. The mod now puts it back by itself:</p>
+<ol><li>At server start, after BetterQuesting loads its database, and again after <code>/bq_admin default load</code>, Valier Magic checks its own line and quests.</li><li>It adds or updates only its own quests and its own line (fixed ids). It never touches anyone else's quests or lines, and never anyone's progress; progress on its own quests that a reload emptied is given back.</li><li>When everything is already current it writes nothing.</li><li>Before any change it backs up the whole quest database to <code>&lt;world&gt;/betterquesting/backup/valiermagic-&lt;time&gt;/QuestDatabase.json</code>, keeps its 10 newest backups and logs what it did.</li></ol>
+<p>This is the config option <code>quests.autoInstall</code> in <code>config/valiermagic.cfg</code>, on by default. Nothing else is needed after an update.</p>
+<h3 id="commands-ops-and-the-console">Commands (ops and the console)</h3>
+<table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>/vmagic quests status</code></td><td>whether <code>quests.autoInstall</code> is on, and what the last run did</td></tr><tr><td><code>/vmagic quests check</code></td><td>a dry run: what it would add or update, without writing</td></tr><tr><td><code>/vmagic quests install</code></td><td>runs it now, also when <code>quests.autoInstall</code> is off</td></tr></tbody></table>
+<p>With <code>quests.autoInstall</code> off, install by hand with <code>/vmagic quests install</code>, or with the repo's <code>tools/install_quests.py</code> (it copies the line into DefaultQuests) followed by <code>/bq_admin default load</code>.</p>
+<h3 id="tips">Tips</h3>
+<ul><li>A quest that seems stuck usually waits for GTNH's tier quest of that age.</li><li><code>/vmagic quests check</code> is safe to run any time: it changes nothing.</li></ul></main><footer>Valier Magic for GT New Horizons 2.9.2. Embers art from Embers Rekindled (MIT); Astral Sorcery
+art and code under GPLv3.</footer>
+<script>var ROOT="../";</script><script src="../search.js"></script><script src="../app.js"></script></body></html>

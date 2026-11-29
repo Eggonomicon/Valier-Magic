@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Forged Tools — Valier Magic</title>
+<link rel="stylesheet" href="../../style.css"></head><body>
+<header><a class="brand" href="../../index.html">Valier Magic</a><nav><a href="../../index.html">Home</a><a href="../../guides.html">Guides</a><a href="../../schools.html">By school</a><a href="../../ages.html">By age</a><a href="../../systems.html">By system</a><a href="../../items.html">All items</a><a href="../../research.html">Research</a><a href="../../quests.html">Quests</a></nav>
+<input id="q" placeholder="Search" aria-label="Search"><div id="hits"></div></header>
+<main><h1>Forged Tools</h1>
+<div class="tags"><a href="../../schools.html#core"><span>Core</span></a><a href="../../ages.html#steam"><span>Steam</span></a><a href="../../ages.html#lv"><span>LV</span></a><a href="../../ages.html#mv"><span>MV</span></a><a href="../../ages.html#hv"><span>HV</span></a><a href="../../ages.html#ev"><span>EV</span></a><a href="../../systems.html#forged-tools"><span>Forged tools</span></a><a href="../../systems.html#sockets"><span>Sockets</span></a></div>
+<p>A forged pickaxe, axe, shovel or sword is built from a head, a binding and a handle at the Dawnstone Anvil. It is a socket host, carries the traits of its parts, and is never lost.</p>
+<h3 id="how-to-build-it">How to build it</h3>
+<ol><li>Make a head, a binding (or a GregTech ring) and a handle (or a GregTech rod): see <a href="../../pages/core/forged-parts.html">forged parts</a>.</li><li>Right-click the head onto the <a href="../../pages/hybrid/dawnstone-anvil.html">Dawnstone Anvil</a>, then the binding and the handle.</li><li>Strike once with the Tinker's Hammer.</li></ol>
+<p>The head decides the kind of tool. The LuV <a href="../../pages/core/forged-aoe.html">hammer and excavator</a> are built the same way.</p>
+<h3 id="what-its-numbers-are">What its numbers are</h3>
+<p>GregTech in this pack has no pickaxe, axe, shovel or sword, so each forged tool is held to the nearest GT tool of its head's metal: the pickaxe, shovel and sword to the hard hammer, the axe to the saw.</p>
+<ul><li><strong>Harvest level:</strong> the head metal's tool quality.</li><li><strong>Speed and damage:</strong> 85% of that GT tool with a plain head; <a href="../../pages/core/folding.html">folding</a> takes it to 100%, then 110%.</li><li><strong>Uses:</strong> the head's durability, times up to 1.5 for a handle as durable as the head, plus a quarter of the binding's durability. Never above the GT tool's uses (110% after four folds).</li><li><strong>Socket host tier:</strong> (2 x head quality + binding quality + handle quality) / 4, plus one for each of the first two folds. A weak handle costs sockets.</li></ul>
+<p>For example, an all-bronze pickaxe has harvest level 2, speed 3.8 and 336 uses; an all-steel one level 3, speed 3.8, 896 uses and host tier 3.</p>
+<p>A block costs 1 use and a hit 2; the sword the other way round. Blocks that break instantly cost nothing. Forged tools can't be enchanted at an enchanting table.</p>
+<h3 id="how-to-use-it">How to use it</h3>
+<ul><li><strong>Swap a part:</strong> put the tool on the anvil with a new head of the same kind, a binding or a handle, and strike. The old part comes back worn by the share of uses the tool had spent (at least 10%). The tool keeps its sockets, its reinforcement and how worn it was. A worn part starts any tool built with it that worn.</li><li><strong>Breaking:</strong> at its last use the tool breaks. It stops working (hand speed, no harvest level, traits and sockets rest) but keeps its parts and sockets.</li><li><strong>Repair:</strong> put it on the anvil with plates or ingots of its head's metal. Each strike uses one and gives back a quarter of its uses; a broken tool works again.</li><li><strong>Sockets:</strong> prepare and temper it on the anvil as any host (<a href="../../pages/core/sockets.html">sockets</a>).</li></ul>
+<h3 id="energy-and-limits">Energy and limits</h3>
+<p><code>embers.forged</code>: <code>plainFactor</code> 0.85, <code>ceiling</code> 1.1, <code>repairShare</code> 0.25, <code>wornMin</code> 0.1. Wear can be cut by <a href="../../pages/core/reinforcing.html">reinforcing</a>, up to Unbreakable.</p>
+<h3 id="automation">Automation</h3>
+<p>Each step is a strike of the Tinker's Hammer by hand. The anvil's WAILA names the next one (assemble, swap, repair) or what is missing.</p>
+<h3 id="tips">Tips</h3>
+<ul><li>The tooltip lists the parts (the head with its folds), any core, uses left, host tier and every trait's power.</li><li>The whole path: <a href="../../guides/forged-tools-to-unbreakable.html">forged tools to Unbreakable</a>.</li></ul>
+<div class="shots"><figure><a href="../../images/wiki-forged-gallery.webp"><img src="../../images/wiki-forged-gallery.webp" alt="" loading="lazy"></a></figure><figure><a href="../../images/wiki-forged-held.webp"><img src="../../images/wiki-forged-held.webp" alt="" loading="lazy"></a></figure><figure><a href="../../images/wiki-item-forged_pickaxe_0.webp"><img src="../../images/wiki-item-forged_pickaxe_0.webp" alt="" loading="lazy"></a></figure><figure><a href="../../images/wiki-item-forged_sword_0.webp"><img src="../../images/wiki-item-forged_sword_0.webp" alt="" loading="lazy"></a></figure><figure><a href="../../images/wiki-codex-page-confluence.forged_tools.webp"><img src="../../images/wiki-codex-page-confluence.forged_tools.webp" alt="" loading="lazy"></a></figure><figure><a href="../../images/wiki-codex-page-confluence.forged_repair.webp"><img src="../../images/wiki-codex-page-confluence.forged_repair.webp" alt="" loading="lazy"></a></figure></div>
+<h2>Items and recipes</h2><div class="card item"><img class="icon" src="../../icons/forged_pickaxe_0.png" alt="" width="48" height="48"><div><strong>Forged Bronze Pickaxe</strong> <small><code>valiermagic:forged_pickaxe:0</code></small><div class="tip">Head Bronze, binding Bronze, handle Bronze
+Harvest level 2, speed 3.8, uses 336 / 336
+Socket host tier 2 (from its parts)
+
++3.4 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_pickaxe_0.png" alt="" width="48" height="48"><div><strong>Forged Iron Pickaxe</strong> <small><code>valiermagic:forged_pickaxe:0</code></small><div class="tip">Head Iron, binding Iron, handle Iron
+Harvest level 2, speed 3.8, uses 448 / 448
+Socket host tier 2 (from its parts)
+
++3.4 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_pickaxe_0.png" alt="" width="48" height="48"><div><strong>Forged Dawnstone Pickaxe</strong> <small><code>valiermagic:forged_pickaxe:0</code></small><div class="tip">Head Dawnstone, binding Dawnstone, handle Dawnstone
+Harvest level 5, speed 3.6, uses 1523 / 1523
+Socket host tier 5 (from its parts)
+Kindling x3.00
+  45% of drops come out smelted; hits singe
+
++5.95 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_pickaxe_0.png" alt="" width="48" height="48"><div><strong>Forged Steel Pickaxe</strong> <small><code>valiermagic:forged_pickaxe:0</code></small><div class="tip">Head Steel, binding Steel, handle Steel
+Harvest level 3, speed 3.8, uses 896 / 896
+Socket host tier 3 (from its parts)
+
++4.25 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_axe_0.png" alt="" width="48" height="48"><div><strong>Forged Bronze Axe</strong> <small><code>valiermagic:forged_axe:0</code></small><div class="tip">Head Bronze, binding Bronze, handle Bronze
+Harvest level 2, speed 5.1, uses 336 / 336
+Socket host tier 2 (from its parts)
+
++3.188 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_axe_0.png" alt="" width="48" height="48"><div><strong>Forged Iron Axe</strong> <small><code>valiermagic:forged_axe:0</code></small><div class="tip">Head Iron, binding Iron, handle Iron
+Harvest level 2, speed 5.1, uses 448 / 448
+Socket host tier 2 (from its parts)
+
++3.188 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_axe_0.png" alt="" width="48" height="48"><div><strong>Forged Dawnstone Axe</strong> <small><code>valiermagic:forged_axe:0</code></small><div class="tip">Head Dawnstone, binding Dawnstone, handle Dawnstone
+Harvest level 5, speed 4.8, uses 1523 / 1523
+Socket host tier 5 (from its parts)
+Kindling x3.00
+  45% of drops come out smelted; hits singe
+
++5.738 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_axe_0.png" alt="" width="48" height="48"><div><strong>Forged Steel Axe</strong> <small><code>valiermagic:forged_axe:0</code></small><div class="tip">Head Steel, binding Steel, handle Steel
+Harvest level 3, speed 5.1, uses 896 / 896
+Socket host tier 3 (from its parts)
+
++4.037 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_shovel_0.png" alt="" width="48" height="48"><div><strong>Forged Bronze Shovel</strong> <small><code>valiermagic:forged_shovel:0</code></small><div class="tip">Head Bronze, binding Bronze, handle Bronze
+Harvest level 2, speed 3.8, uses 336 / 336
+Socket host tier 2 (from its parts)
+
++2.55 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_shovel_0.png" alt="" width="48" height="48"><div><strong>Forged Iron Shovel</strong> <small><code>valiermagic:forged_shovel:0</code></small><div class="tip">Head Iron, binding Iron, handle Iron
+Harvest level 2, speed 3.8, uses 448 / 448
+Socket host tier 2 (from its parts)
+
++2.55 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_shovel_0.png" alt="" width="48" height="48"><div><strong>Forged Dawnstone Shovel</strong> <small><code>valiermagic:forged_shovel:0</code></small><div class="tip">Head Dawnstone, binding Dawnstone, handle Dawnstone
+Harvest level 5, speed 3.6, uses 1523 / 1523
+Socket host tier 5 (from its parts)
+Kindling x3.00
+  45% of drops come out smelted; hits singe
+
++5.1 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_shovel_0.png" alt="" width="48" height="48"><div><strong>Forged Steel Shovel</strong> <small><code>valiermagic:forged_shovel:0</code></small><div class="tip">Head Steel, binding Steel, handle Steel
+Harvest level 3, speed 3.8, uses 896 / 896
+Socket host tier 3 (from its parts)
+
++3.4 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_sword_0.png" alt="" width="48" height="48"><div><strong>Forged Bronze Sword</strong> <small><code>valiermagic:forged_sword:0</code></small><div class="tip">Head Bronze, binding Bronze, handle Bronze
+Level 2, cuts webs at 2.5, uses 336 / 336
+Socket host tier 2 (from its parts)
+
++4.25 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_sword_0.png" alt="" width="48" height="48"><div><strong>Forged Iron Sword</strong> <small><code>valiermagic:forged_sword:0</code></small><div class="tip">Head Iron, binding Iron, handle Iron
+Level 2, cuts webs at 2.5, uses 448 / 448
+Socket host tier 2 (from its parts)
+
++4.25 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_sword_0.png" alt="" width="48" height="48"><div><strong>Forged Dawnstone Sword</strong> <small><code>valiermagic:forged_sword:0</code></small><div class="tip">Head Dawnstone, binding Dawnstone, handle Dawnstone
+Level 5, cuts webs at 2.4, uses 1523 / 1523
+Socket host tier 5 (from its parts)
+Kindling x3.00
+  45% of drops come out smelted; hits singe
+
++6.8 Attack Damage</div></div></div>
+<div class="card item"><img class="icon" src="../../icons/forged_sword_0.png" alt="" width="48" height="48"><div><strong>Forged Steel Sword</strong> <small><code>valiermagic:forged_sword:0</code></small><div class="tip">Head Steel, binding Steel, handle Steel
+Level 3, cuts webs at 2.5, uses 896 / 896
+Socket host tier 3 (from its parts)
+
++5.1 Attack Damage</div></div></div>
+<div class="card"><strong>Codex: Forged Tools</strong> <small>(Confluence tab)</small><p>Put a head on the Dawnstone Anvil with a binding and a handle beside it and strike once with the Tinker&#x27;s Hammer. A forged pickaxe, axe, shovel or sword never mines faster, lasts longer or hits harder than the GregTech tool of its head&#x27;s metal; folding the head brings it level with it. Its edge is elsewhere. Every forged tool is a socket host, and its host tier comes from all three parts, so a good handle and binding open more sockets than a stick and string. Its parts carry traits of ember and starlight, which run when it is used. The anvil prepares and tempers it as any other host.</p></div>
+<h2>Quests</h2><ul><li><a href="../../quests.html#embers.forged_tools">Forged Tools</a></li></ul></main><footer>Valier Magic for GT New Horizons 2.9.2. Embers art from Embers Rekindled (MIT); Astral Sorcery
+art and code under GPLv3.</footer>
+<script>var ROOT="../../";</script><script src="../../search.js"></script><script src="../../app.js"></script></body></html>

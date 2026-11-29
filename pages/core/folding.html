@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Folding — Valier Magic</title>
+<link rel="stylesheet" href="../../style.css"></head><body>
+<header><a class="brand" href="../../index.html">Valier Magic</a><nav><a href="../../index.html">Home</a><a href="../../guides.html">Guides</a><a href="../../schools.html">By school</a><a href="../../ages.html">By age</a><a href="../../systems.html">By system</a><a href="../../items.html">All items</a><a href="../../research.html">Research</a><a href="../../quests.html">Quests</a></nav>
+<input id="q" placeholder="Search" aria-label="Search"><div id="hits"></div></header>
+<main><h1>Folding</h1>
+<div class="tags"><a href="../../schools.html#core"><span>Core</span></a><a href="../../ages.html#mv"><span>MV</span></a><a href="../../systems.html#forged-tools"><span>Forged tools</span></a></div>
+<p>Folding a head at the Starforge raises it one grade. A plain head gives 85% of the nearest GregTech tool, two folds match it, four folds reach 110%.</p>
+<h3 id="how-to-use-it">How to use it</h3>
+<ol><li>Put a forged head (any kind, hammer and excavator heads too) in the <a href="../../pages/hybrid/starforge.html">Starforge</a>'s host slot, by hand or pipe.</li><li>Keep the Starforge fed with ember and starlight. It folds the head once and moves it to its output slot.</li><li>Take it out and put it back for the next fold, up to four.</li><li>Build the head into a tool, or <a href="../../pages/core/forged-tools.html">swap</a> it into one you have.</li></ol>
+<p>A folded head is named "(folded x2)" and so on; a tool's tooltip shows its head as "Steel +2".</p>
+<h3 id="what-each-fold-gives">What each fold gives</h3>
+<p>Percentages are of the GregTech tool of the head's metal (the hard hammer for pickaxe, shovel, sword and the LuV tools, the saw for the axe).</p>
+<table><thead><tr><th>Folds</th><th>Speed and damage</th><th>Uses (+10% a fold) capped at</th><th>Host tier</th></tr></thead><tbody><tr><td>0</td><td>85%</td><td>100%</td><td>from the parts</td></tr><tr><td>1</td><td>92.5%</td><td>100%</td><td>+1</td></tr><tr><td>2</td><td>100%</td><td>100%</td><td>+2</td></tr><tr><td>3</td><td>105%</td><td>105%</td><td>+2</td></tr><tr><td>4</td><td>110%</td><td>110%</td><td>+2</td></tr></tbody></table>
+<p>An all-steel forged pickaxe, worked out from those rules (the plain one matches its tooltip):</p>
+<table><thead><tr><th>Folds</th><th>Speed</th><th>Damage</th><th>Uses</th><th>Host tier</th></tr></thead><tbody><tr><td>0</td><td>3.8</td><td>4.25</td><td>896</td><td>3</td></tr><tr><td>2</td><td>4.5</td><td>5.0</td><td>1,024</td><td>5</td></tr><tr><td>4</td><td>4.95</td><td>5.5</td><td>1,126</td><td>5</td></tr></tbody></table>
+<h3 id="energy-and-limits">Energy and limits</h3>
+<p>Each fold costs 1.6 times the last, from <code>embers.sockets</code> <code>forgeEmber</code> (2,000) and <code>forgeStarlight</code> (100):</p>
+<table><thead><tr><th>Fold</th><th>Ember</th><th>Starlight</th></tr></thead><tbody><tr><td>1st</td><td>2,000</td><td>100</td></tr><tr><td>2nd</td><td>3,200</td><td>160</td></tr><tr><td>3rd</td><td>5,120</td><td>256</td></tr><tr><td>4th</td><td>8,192</td><td>410</td></tr></tbody></table>
+<p>In <code>embers.forged</code>, <code>maxFolds</code> (0 to 4, default 4) sets how far a head can go; <code>plainFactor</code> (0.85) and <code>ceiling</code> (1.1) set the two ends.</p>
+<h3 id="automation">Automation</h3>
+<p>Pipes put heads in and take folded ones out, as with tempering. The Starforge only starts a fold while its output slot is empty. Its WAILA shows "Next: fold" with the head and the grade it will reach.</p>
+<h3 id="tips">Tips</h3>
+<ul><li>The first two folds raise the host tier: more sockets, and every trait in the tool grows stronger. The third and fourth add speed, damage and uses only.</li><li>Folds stay with the head through every swap.</li><li>Only folding lifts a tool's base numbers past the GT tool. Traits and <a href="../../pages/core/reinforcing.html">reinforcing</a> work on top of them.</li></ul>
+<div class="shots"><figure><a href="../../images/wiki-codex-page-confluence.part_folding.webp"><img src="../../images/wiki-codex-page-confluence.part_folding.webp" alt="" loading="lazy"></a></figure></div>
+<div class="card"><strong>Codex: Folding</strong> <small>(Confluence tab)</small><p>Put a head in the Starforge. With its ember and starlight it folds the metal, raising the head one grade: more speed and damage and a tenth more uses. A plain head gives 85% of the GregTech tool of its metal; a head folded twice is level with it, and four folds take it to 110%, the most forging can reach. The first two grades also raise the tool&#x27;s host tier by one each, so a folded head opens another socket; the third and fourth add speed, damage and uses only. Each fold costs 1.6 times the last.</p></div></main><footer>Valier Magic for GT New Horizons 2.9.2. Embers art from Embers Rekindled (MIT); Astral Sorcery
+art and code under GPLv3.</footer>
+<script>var ROOT="../../";</script><script src="../../search.js"></script><script src="../../app.js"></script></body></html>
