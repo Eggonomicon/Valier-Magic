@@ -21,7 +21,27 @@ import cpw.mods.fml.relauncher.SideOnly;
  * The Astral Gateway block. Whoever places it owns it. Right-click with a Star Chart: tune it to that constellation.
  * Right-click with an empty hand: step to the next of your gateways tuned the same (sneaking: see its state).
  */
-public class BlockAstralGateway extends BlockContainer {
+public class BlockAstralGateway extends BlockContainer implements com.valier.magic.sorcery.machine.StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return meta == 1 ? "world_gate" : "astral_gateway";
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.sorcery.machine.StarModel.renderType();
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
     @SideOnly(Side.CLIENT)
     private IIcon top, side, worldTop, worldSide;

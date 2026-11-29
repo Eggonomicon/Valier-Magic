@@ -103,7 +103,45 @@ public abstract class TileStarlightNode extends TileEntity implements MagicSched
                 }
             }
         }
+        syncState();
         return STEP;
+    }
+
+    /** Gathering from the sky right now (collectors and arrays). */
+    protected boolean gathering() {
+        return false;
+    }
+
+    protected int renderState() {
+        return (store.getStarlight() >= 1 ? StarModel.LIT : 0) | (gathering() ? StarModel.WORKING : 0)
+            | (lastSent > 0 ? StarModel.SENDING : 0);
+    }
+
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state from the server ({@link com.valier.magic.sorcery.machine.StarModel} bits). */
+    public int clientState;
+    private final int[] sentState = { -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return StarModel.packet(this, renderState());
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = StarModel.read(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        StarModel.sync(this, renderState(), sentState);
     }
 
     /** Looks for starlight users in reach (from the tile entities of the chunks the reach touches). */

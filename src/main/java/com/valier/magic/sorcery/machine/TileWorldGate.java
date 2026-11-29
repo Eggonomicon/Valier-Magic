@@ -16,6 +16,11 @@ import net.minecraftforge.common.DimensionManager;
  */
 public class TileWorldGate extends TileAstralGateway {
 
+    @Override
+    protected double jumpCost() {
+        return WORLD_JUMP_COST;
+    }
+
     public static final double WORLD_JUMP_COST = 8000;
 
     @Override

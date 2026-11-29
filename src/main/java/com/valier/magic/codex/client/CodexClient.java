@@ -43,6 +43,52 @@ public final class CodexClient {
             .displayGuiScreen(new GuiResearchMap(tabId));
     }
 
+    // ---- openers for screenshots and the wiki (Embers' DevShots.codex uses these)
+
+    /** Opens the map on {@code tabId}, centred on the cell (col, row) at {@code zoom} (1 = normal). */
+    public static void openAt(String tabId, int col, int row, float zoom) {
+        GuiResearchMap.centerOn(tabId, col, row, zoom);
+        open(tabId);
+    }
+
+    /** Opens the map centred on a research, at normal zoom; false if there is no such research. */
+    public static boolean openAt(String researchId) {
+        Research r = com.valier.magic.codex.Codex.get(researchId);
+        if (r == null) return false;
+        openAt(r.tab.id, r.col, r.row, 1F);
+        return true;
+    }
+
+    /**
+     * Opens a research's pages at two-page spread {@code spread} (0 = the first), over its tab's map (Escape goes back
+     * to the map); false if there is no such research.
+     */
+    public static boolean openPage(String researchId, int spread) {
+        Research r = com.valier.magic.codex.Codex.get(researchId);
+        if (r == null) return false;
+        GuiResearchPage page = new GuiResearchPage(r, new GuiResearchMap(r.tab.id));
+        Minecraft.getMinecraft()
+            .displayGuiScreen(page);
+        if (spread > 0) page.showSpread(spread);
+        return true;
+    }
+
+    /** Shows research in a state for a shot (done, available or locked), whatever the player knows. */
+    public static void showAs(com.valier.magic.codex.Codex.State state, String... researchIds) {
+        for (String id : researchIds) com.valier.magic.codex.Codex.SHOWN.put(id, state);
+    }
+
+    /** Shows every research of a tab in a state (e.g. all done, for a full map shot). */
+    public static void showTabAs(String tabId, com.valier.magic.codex.Codex.State state) {
+        for (Research r : com.valier.magic.codex.Codex.inTab(tabId))
+            com.valier.magic.codex.Codex.SHOWN.put(r.id, state);
+    }
+
+    /** Back to what the player really knows. */
+    public static void clearShown() {
+        com.valier.magic.codex.Codex.SHOWN.clear();
+    }
+
     @SubscribeEvent
     public void tick(TickEvent.ClientTickEvent e) {
         if (e.phase == TickEvent.Phase.END) ClientResearch.drain();

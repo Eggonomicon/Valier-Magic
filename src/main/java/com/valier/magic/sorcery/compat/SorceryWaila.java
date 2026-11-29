@@ -41,10 +41,22 @@ public final class SorceryWaila {
             s.setDouble("Starlight", t.starlight);
             s.setDouble("Max", t.maxStarlight());
             s.setInteger("Gather", t.lastGather);
-            if (t instanceof com.valier.magic.sorcery.altar.TileCelestialAltar)
-                s.setBoolean("Pillars", ((com.valier.magic.sorcery.altar.TileCelestialAltar) t).pillarsSeen());
+            com.valier.magic.sorcery.altar.TileCelestialAltar ca = t instanceof com.valier.magic.sorcery.altar.TileCelestialAltar
+                ? (com.valier.magic.sorcery.altar.TileCelestialAltar) t
+                : null;
+            if (ca != null) {
+                s.setBoolean("Pillars", ca.pillarsSeen());
+                if (ca.ember.getEmber() > 0 || ca.eternal) s.setDouble("Ember", ca.ember.getEmber());
+            }
             AltarRecipe r = t.currentRecipe();
-            if (r != null) {
+            if (ca != null && ca.eternal) {
+                ItemStack tool = ca.getStackInSlot(com.valier.magic.sorcery.altar.EternalCraft.TOOL);
+                s.setString("Recipe", "eternal");
+                s.setString("Makes", tool == null ? "" : tool.getDisplayName());
+                s.setInteger("Progress", t.progress);
+                s.setInteger("Ticks", com.valier.magic.sorcery.altar.EternalCraft.TICKS);
+                s.setString("Eternal", ca.eternalWaiting);
+            } else if (r != null) {
                 s.setString("Recipe", r.id);
                 ItemStack out = r.output();
                 if (out != null) s.setString("Makes", out.getDisplayName());
@@ -175,7 +187,20 @@ public final class SorceryWaila {
         if (t == null) return;
         out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
         if (t.hasKey("Pillars") && !t.getBoolean("Pillars")) out.add(YELLOW + tr("valiersorcery.waila.pillars"));
-        if (t.hasKey("Recipe")) {
+        if (t.hasKey("Ember")) out.add(
+            GREY + tr(
+                "valiersorcery.waila.ember",
+                WHITE + whole(t.getDouble("Ember")) + GREY,
+                whole(com.valier.magic.sorcery.altar.EternalCraft.EMBER)));
+        if (t.hasKey("Eternal")) {
+            int ticks = Math.max(1, t.getInteger("Ticks"));
+            String wait = t.getString("Eternal");
+            out.add(
+                GREY + tr("valiersorcery.waila.eternal", AQUA + t.getString("Makes") + GREY)
+                    + " "
+                    + (wait.isEmpty() ? WHITE + (100 * t.getInteger("Progress") / ticks) + "%"
+                        : YELLOW + tr("valiersorcery.eternal.wait." + wait)));
+        } else if (t.hasKey("Recipe")) {
             int ticks = Math.max(1, t.getInteger("Ticks"));
             boolean waiting = t.getDouble("Starlight") < t.getDouble("Needs");
             out.add(

@@ -13,9 +13,16 @@ import com.valier.magic.sorcery.SorceryBlocks;
  * each corner two blocks out (x and z +-2), two Marble Pillars capped with a block of Starmetal. Without them it
  * gathers nothing and crafts nothing. The pillars are looked at every five seconds.
  */
-public class TileCelestialAltar extends TileLuminousTable {
+public class TileCelestialAltar extends TileLuminousTable
+    implements com.valier.magic.energy.ember.IEmberStorage, com.valier.magic.energy.ember.IEmberPacketTarget {
 
     public static final double BUFFER = 16000, RATE = 4.0;
+    /** Ember for the Eternal step (emitters feed it; nothing takes it out). */
+    public final com.valier.magic.energy.ember.EmberStorage ember = new com.valier.magic.energy.ember.EmberStorage(
+        EternalCraft.EMBER);
+    /** The Eternal step: whether it has the grid, and what it waits for ("" while it works). */
+    public boolean eternal;
+    public String eternalWaiting = "";
     private boolean pillars;
     private long checkedAt = Long.MIN_VALUE / 2; // (not MIN_VALUE: now - MIN_VALUE overflows)
 
@@ -39,10 +46,127 @@ public class TileCelestialAltar extends TileLuminousTable {
         return "valiersorcery.celestial_altar";
     }
 
+    // ---- Eternal: a Reinforced III forged tool becomes unbreakable (EternalCraft)
+
+    @Override
+    protected boolean craftSpecial() {
+        ItemStack[] grid = new ItemStack[9];
+        for (int i = 0; i < 9; i++) grid[i] = getStackInSlot(i);
+        if (!EternalCraft.matches(grid)) {
+            if (eternal) {
+                eternal = false;
+                eternalWaiting = "";
+                progress = 0;
+            }
+            return false;
+        }
+        if (!eternal) progress = 0;
+        eternal = true;
+        if (getStackInSlot(OUTPUT) != null) {
+            eternalWaiting = "output";
+            return true;
+        }
+        double sl = EternalCraft.STARLIGHT / (double) EternalCraft.TICKS,
+            em = EternalCraft.EMBER / (double) EternalCraft.TICKS;
+        // (a hair of slack: 1,200 steps of a third leave float dust, and the last step must still fit)
+        if (starlight + 1e-6 < sl) {
+            eternalWaiting = "starlight";
+            return true;
+        }
+        if (ember.getEmber() + 1e-6 < em) {
+            eternalWaiting = "ember";
+            return true;
+        }
+        eternalWaiting = "";
+        starlight = Math.max(0, starlight - sl);
+        ember.setEmber(Math.max(0, ember.getEmber() - em));
+        if (++progress >= EternalCraft.TICKS) finishEternal(grid);
+        else if (progress % 20 == 0) markDirty();
+        return true;
+    }
+
+    private void finishEternal(ItemStack[] grid) {
+        ItemStack out = com.valier.magic.embers.forged.ForgedTools.withEternal(grid[EternalCraft.TOOL]);
+        if (out == null) return;
+        for (int i = 0; i < 9; i++) {
+            if (i == EternalCraft.TOOL) setInventorySlotContents(i, null);
+            else decrStackSize(i, 1);
+        }
+        setInventorySlotContents(OUTPUT, out);
+        progress = 0;
+        eternal = false;
+        markDirty();
+        net.minecraft.entity.player.EntityPlayer p = crafterPlayer();
+        if (p != null) {
+            com.valier.magic.codex.Codex.event(p, "sorcery.part.eternal");
+            com.valier.magic.codex.Codex.made(p, out);
+        }
+    }
+
+    @Override
+    public double getEmber() {
+        return ember.getEmber();
+    }
+
+    @Override
+    public double getEmberCapacity() {
+        return ember.getEmberCapacity();
+    }
+
+    @Override
+    public double addEmber(double amount, boolean simulate) {
+        double ok = ember.addEmber(amount, simulate);
+        if (!simulate && ok > 0) markDirty();
+        return ok;
+    }
+
+    @Override
+    public double removeEmber(double amount, boolean simulate) {
+        return 0;
+    }
+
+    @Override
+    public boolean givesEmberTo(int side) {
+        return false;
+    }
+
+    @Override
+    public double receivePacket(double amount) {
+        return addEmber(amount, false);
+    }
+
+    @Override
+    public boolean wantsPacket() {
+        return !ember.isFull();
+    }
+
+    @Override
+    public void writeToNBT(net.minecraft.nbt.NBTTagCompound tag) {
+        super.writeToNBT(tag);
+        ember.writeToNBT(tag, "Ember");
+    }
+
+    @Override
+    public void readFromNBT(net.minecraft.nbt.NBTTagCompound tag) {
+        super.readFromNBT(tag);
+        ember.readFromNBT(tag, "Ember");
+    }
+
+    @Override
+    protected int renderState() {
+        int s = super.renderState() | (eternal && eternalWaiting.isEmpty()
+            ? com.valier.magic.sorcery.machine.StarModel.WORKING | com.valier.magic.sorcery.machine.StarModel.SPECIAL
+            : 0);
+        return hasPillars() ? s : s & ~com.valier.magic.sorcery.machine.StarModel.WORKING;
+    }
+
     @Override
     public void updateEntity() {
         if (worldObj == null || worldObj.isRemote) return;
-        if (!hasPillars()) return; // nothing without its pillars
+        if (!hasPillars()) {
+            syncState();
+            return; // nothing without its pillars
+        }
         super.updateEntity();
     }
 

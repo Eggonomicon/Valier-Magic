@@ -28,6 +28,7 @@ public final class SorceryResearch {
     private SorceryResearch() {}
 
     public static void register() {
+        recipeNotes();
         Codex.tab(BASICS, new ItemStack(SorceryItems.tome), "valiermagic.codex.tab.basics", School.SHARED, 0);
         Codex.tab(
             SORCERY,
@@ -294,6 +295,7 @@ public final class SorceryResearch {
                 Page.text(t("sorcery.crystal_pool.1")),
                 Page.note(t("sorcery.crystal_pool.note")),
                 Page.recipe(new ItemStack(SorceryBlocks.luvMachine, 1, 0)));
+        eternal();
         r(
             "sorcery.starlit_infusion",
             SORCERY,
@@ -433,6 +435,53 @@ public final class SorceryResearch {
         double a = 2 * Math.PI * i / n - Math.PI / 2;
         return new int[] { WHEEL_COL + (int) Math.round(4.5 * Math.cos(a)),
             WHEEL_ROW + (int) Math.round(4.5 * Math.sin(a)) };
+    }
+
+    /** Eternal Tools (UV): the Celestial altar's Eternal step, after the Ember art's reinforcement. */
+    static void eternal() {
+        ItemStack tool = com.valier.magic.embers.forged.ForgedTools.make(0, "Titanium", "Titanium", "Titanium");
+        for (int lvl = 1; tool != null && lvl <= com.valier.magic.embers.forged.ForgedTools.MAX_REINFORCED; lvl++)
+            tool = com.valier.magic.embers.forged.ForgedTools.withReinforcement(tool, lvl);
+        ItemStack done = tool == null ? null : com.valier.magic.embers.forged.ForgedTools.withEternal(tool);
+        ItemStack[] grid = com.valier.magic.sorcery.altar.EternalCraft.lay(tool);
+        Research res = r(
+            "sorcery.eternal_tools",
+            SORCERY,
+            32,
+            -2,
+            done != null ? done : new ItemStack(SorceryBlocks.celestialAltar))
+                .requires("sorcery.celestial_altar", "confluence.part_reinforcing", "basics.uv");
+        java.util.List<Page> pages = new java.util.ArrayList<>();
+        pages.add(Page.text(t("sorcery.eternal_tools.1")));
+        if (grid != null) {
+            java.util.Map<Character, ItemStack> legend = new java.util.HashMap<>();
+            legend.put('C', grid[0]);
+            legend.put('F', grid[1]);
+            legend.put('P', grid[3]);
+            if (grid[4] != null) legend.put('T', grid[4]);
+            pages.add(
+                Page.multiblock(t("sorcery.eternal_tools.grid"), new String[][] { { "CFC", "PTP", "CFC" } }, legend));
+        }
+        pages.add(Page.text(t("sorcery.eternal_tools.2")));
+        pages.add(Page.note(t("sorcery.eternal_tools.note")));
+        res.pages(pages.toArray(new Page[0]));
+    }
+
+    /** The codex's recipe pages: an altar recipe's starlight and time, and the Eternal step's costs. */
+    static void recipeNotes() {
+        Codex.recipeNote(result -> {
+            for (com.valier.magic.sorcery.altar.AltarRecipe r : com.valier.magic.sorcery.altar.AltarRecipes.all()) {
+                ItemStack o = r.output();
+                if (o == null || result == null
+                    || o.getItem() != result.getItem()
+                    || o.getItemDamage() != result.getItemDamage()) continue;
+                return net.minecraft.util.StatCollector.translateToLocalFormatted(
+                    "valiermagic.codex.note.altar",
+                    String.format("%,d", r.starlight),
+                    r.ticks / 20);
+            }
+            return null;
+        });
     }
 
     static Research r(String id, String tab, int col, int row, ItemStack icon) {

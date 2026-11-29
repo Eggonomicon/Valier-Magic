@@ -267,3 +267,7 @@ valiersorcery.throne.status=Throne of Stars: %s; reach %d blocks; ember %d
 valiersorcery.field.cold=cold (it needs ember)
 valiersorcery.pool.part=Liquid starlight %d / %d mB; %s: starlit %d of %d
 valiersorcery.waila.starlit_level=Starlit: level %s of %s
+valiersorcery.waila.eternal=Making Eternal: %s
+valiersorcery.eternal.wait.output=waiting for the output to be taken
+valiersorcery.eternal.wait.starlight=needs starlight (feed it from a collector)
+valiersorcery.eternal.wait.ember=needs ember (feed it from an emitter)

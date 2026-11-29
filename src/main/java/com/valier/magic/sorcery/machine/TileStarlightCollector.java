@@ -15,6 +15,11 @@ public class TileStarlightCollector extends TileStarlightNode {
     /** What the sky gave at the last gather, per tick (WAILA). */
     public double lastGather;
 
+    @Override
+    protected boolean gathering() {
+        return lastGather > 0;
+    }
+
     public TileStarlightCollector() {
         super(CAPACITY);
     }

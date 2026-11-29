@@ -38,7 +38,27 @@ import cpw.mods.fml.relauncher.SideOnly;
  * takes
  * a bucket of liquid starlight by hand.
  */
-public class BlockEndgameMachine extends BlockContainer {
+public class BlockEndgameMachine extends BlockContainer implements com.valier.magic.sorcery.machine.StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return meta == 2 ? "throne_of_stars" : meta == 1 ? "firmament_ward" : "celestial_engine";
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.sorcery.machine.StarModel.renderType();
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
     public static final int ENGINE = 0, WARD = 1, THRONE = 2;
     static final String[] NAMES = { "celestial_engine", "firmament_ward", "throne_of_stars" };

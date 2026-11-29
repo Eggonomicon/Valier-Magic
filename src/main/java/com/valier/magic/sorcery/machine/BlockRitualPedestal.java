@@ -27,7 +27,27 @@ import cpw.mods.fml.relauncher.SideOnly;
  * The Ritual Pedestal block. Right-click with a constellation gem: it is set on the pedestal (one at a time) and you
  * own the ritual. Right-click with an empty hand: take the gem back (sneaking: see what the ritual is doing).
  */
-public class BlockRitualPedestal extends BlockContainer {
+public class BlockRitualPedestal extends BlockContainer implements com.valier.magic.sorcery.machine.StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return "ritual_pedestal";
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.sorcery.machine.StarModel.renderType();
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
     @SideOnly(Side.CLIENT)
     private IIcon top, side, bottom;

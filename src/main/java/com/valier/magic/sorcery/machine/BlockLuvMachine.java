@@ -35,7 +35,27 @@ import cpw.mods.fml.relauncher.SideOnly;
  * sneaking with an empty hand takes the charts.</li>
  * </ul>
  */
-public class BlockLuvMachine extends BlockContainer {
+public class BlockLuvMachine extends BlockContainer implements com.valier.magic.sorcery.machine.StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return meta == 1 ? "observatory" : "crystal_pool";
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.sorcery.machine.StarModel.renderType();
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
     public static final int POOL = 0, OBSERVATORY = 1;
     static final String[] NAMES = { "crystal_pool", "observatory" };

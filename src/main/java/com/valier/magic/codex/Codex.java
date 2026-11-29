@@ -155,7 +155,38 @@ public final class Codex {
         return com.valier.magic.codex.client.ClientResearch.done.contains(id);
     }
 
+    /**
+     * Screenshots and wiki shots only: research shown in a chosen state whatever the player knows (id -> state). Empty
+     * in play; set through {@code CodexClient.showAs} and cleared with {@code CodexClient.clearShown}.
+     */
+    public static final java.util.Map<String, State> SHOWN = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Notes the schools give for recipes on the codex's recipe pages (a starlight cost, say). */
+    private static final List<java.util.function.Function<net.minecraft.item.ItemStack, String>> RECIPE_NOTES = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Adds a source of recipe notes: given the result, a short line, or null when it has nothing to say. */
+    public static void recipeNote(java.util.function.Function<net.minecraft.item.ItemStack, String> note) {
+        RECIPE_NOTES.add(note);
+    }
+
+    /** The first note any school has for a recipe making {@code result}, or null. */
+    public static String recipeNote(net.minecraft.item.ItemStack result) {
+        for (java.util.function.Function<net.minecraft.item.ItemStack, String> f : RECIPE_NOTES) {
+            try {
+                String n = f.apply(result);
+                if (n != null) return n;
+            } catch (Throwable t) {
+                // a school's note failing never breaks the page
+            }
+        }
+        return null;
+    }
+
     public static State state(java.util.Set<String> done, Research r) {
+        if (!SHOWN.isEmpty()) {
+            State shown = SHOWN.get(r.id);
+            if (shown != null) return shown;
+        }
         if (done.contains(r.id)) return State.DONE;
         return requirementsDone(done, r) ? State.AVAILABLE : State.LOCKED;
     }

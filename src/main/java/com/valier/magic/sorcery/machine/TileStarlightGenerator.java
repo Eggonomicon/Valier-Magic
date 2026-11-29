@@ -27,6 +27,47 @@ import gregtech.api.interfaces.tileentity.IEnergyConnected;
 public class TileStarlightGenerator extends TileEntity
     implements MagicScheduler.Worker, IEnergyConnected, IStarlightHandler {
 
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state and the item the renderer shows, from the server. */
+    public int clientState;
+    public net.minecraft.item.ItemStack clientItem;
+    private final int[] sentState = { -1, -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState(), null);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), null, sentState);
+    }
+
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        syncState();
+    }
+
+    protected int renderState() {
+        return (bank.getStarlight() >= 1 ? com.valier.magic.sorcery.machine.StarModel.LIT : 0)
+            | ((worldObj != null && lastSentAt >= 0 && worldObj.getTotalWorldTime() - lastSentAt < 60)
+                ? com.valier.magic.sorcery.machine.StarModel.WORKING
+                : 0);
+    }
+
     /** Per Mk (meta 0 = Mk I, LV ... 12 = Mk XIII, UXV, the last tier): GregTech's voltages, 32 x 4^meta. */
     public static final long[] VOLTS = new long[13];
     /** Sky gathering per Mk: Mk I-IV as before, then x4 a tier, so a Mk keeps pace with its voltage. */
@@ -134,6 +175,12 @@ public class TileStarlightGenerator extends TileEntity
 
     @Override
     public int work(long now) {
+        int next = workStep(now);
+        syncState();
+        return next;
+    }
+
+    int workStep(long now) {
         double cap = capacity();
         if (bank.getMaxStarlight() != cap) bank.setMaxStarlight(cap);
         if (lastGatherAt < 0 || now - lastGatherAt >= 4) {

@@ -96,6 +96,9 @@ public final class SorceryBlocks {
         GameRegistry.registerTileEntity(
             com.valier.magic.sorcery.machine.TileStarlightRelay.class,
             "valiermagic.starlight_relay");
+        GameRegistry.registerTileEntity( // (was missing: arrays didn't save)
+            com.valier.magic.sorcery.machine.TileCelestialArray.class,
+            "valiermagic.celestial_array");
         luvMachine = new com.valier.magic.sorcery.machine.BlockLuvMachine();
         GameRegistry.registerBlock(
             luvMachine,

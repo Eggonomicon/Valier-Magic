@@ -36,6 +36,52 @@ import com.valier.magic.sorcery.sky.SkyEvents;
 public class TileLightwell extends TileEntity
     implements MagicScheduler.Worker, IFluidHandler, ISidedInventory, IStarlightHandler {
 
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state and the item the renderer shows, from the server. */
+    public int clientState;
+    public net.minecraft.item.ItemStack clientItem;
+    private final int[] sentState = { -1, -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState(), renderItem());
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+        clientItem = com.valier.magic.sorcery.machine.StarModel.readItem(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), renderItem(), sentState);
+    }
+
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        syncState();
+    }
+
+    protected int renderState() {
+        int s = (catalyst != null ? com.valier.magic.sorcery.machine.StarModel.LIT : 0)
+            | (catalyst != null && tank.getFluidAmount() < TANK ? com.valier.magic.sorcery.machine.StarModel.WORKING
+                : 0);
+        return com.valier.magic.sorcery.machine.StarModel.withLevel(s, tank.getFluidAmount() / (double) TANK);
+    }
+
+    protected net.minecraft.item.ItemStack renderItem() {
+        return catalyst;
+    }
+
     public static final int TANK = 8000, MB_PER_STARLIGHT = 20;
     private static final int[] SLOT = { 0 };
 
@@ -108,6 +154,12 @@ public class TileLightwell extends TileEntity
 
     @Override
     public int work(long now) {
+        int next = workStep(now);
+        syncState();
+        return next;
+    }
+
+    int workStep(long now) {
         if (charge <= 0 && catalyst != null) { // start the next catalyst
             charge = chargeOf(catalyst);
             if (--catalyst.stackSize <= 0) catalyst = null;

@@ -29,6 +29,13 @@ public class ClientProxy extends CommonProxy {
     public static volatile boolean starlit;
     public static volatile float skyFactor = 1F;
 
+    /** Every Starlight model (models/block/sorcery), loaded in preInit so their textures are stitched. */
+    static final String[] MODELS = { "luminous_table", "starlight_altar", "celestial_altar", "dawnstone_lens",
+        "ember_lens", "starlight_collector", "starlight_relay", "celestial_array", "attunement_altar", "astral_nexus",
+        "ritual_pedestal", "lightwell", "crystal_pool", "observatory", "starlight_generator_1", "starlight_generator_2",
+        "starlight_generator_3", "starlight_generator_4", "astral_gateway", "world_gate", "celestial_engine",
+        "firmament_ward", "throne_of_stars" };
+
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         ClientEvents events = new ClientEvents();
@@ -36,6 +43,27 @@ public class ClientProxy extends CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(events); // client ticks (expiring the wand's finds)
+        // The machines' 3D models and their live parts (crystals, glow, beams, constellations).
+        int model = cpw.mods.fml.client.registry.RenderingRegistry.getNextAvailableRenderId();
+        com.valier.magic.sorcery.machine.StarModel.renderId = model;
+        cpw.mods.fml.client.registry.RenderingRegistry.registerBlockHandler(new StarModelRenderer(model));
+        for (String m : MODELS) com.valier.magic.client.model.JsonModels.get("valiermagic", "sorcery/" + m); // stitched
+        StarlightTESR tesr = new StarlightTESR();
+        cpw.mods.fml.client.registry.ClientRegistry
+            .bindTileEntitySpecialRenderer(com.valier.magic.sorcery.altar.TileLuminousTable.class, tesr);
+        cpw.mods.fml.client.registry.ClientRegistry
+            .bindTileEntitySpecialRenderer(com.valier.magic.sorcery.machine.TileStarlightNode.class, tesr);
+        for (Class<? extends net.minecraft.tileentity.TileEntity> c : java.util.Arrays.asList(
+            com.valier.magic.sorcery.machine.TileAttunementAltar.class,
+            com.valier.magic.sorcery.machine.TileRitualPedestal.class,
+            com.valier.magic.sorcery.machine.TileLightwell.class,
+            com.valier.magic.sorcery.machine.TileCrystalPool.class,
+            com.valier.magic.sorcery.machine.TileObservatory.class,
+            com.valier.magic.sorcery.machine.TileStarlightGenerator.class,
+            com.valier.magic.sorcery.machine.TileAstralGateway.class,
+            com.valier.magic.sorcery.machine.TileCelestialEngine.class,
+            com.valier.magic.sorcery.machine.TileSkyField.class))
+            cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(c, tesr);
         if (com.valier.magic.client.dev.DevClient.ENABLED) SorceryDevShots.add(); // the core harness takes Sorcery's
                                                                                   // shots
     }

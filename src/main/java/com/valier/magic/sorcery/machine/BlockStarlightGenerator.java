@@ -25,7 +25,28 @@ import cpw.mods.fml.relauncher.SideOnly;
  * The Starlight Generator Mk I (LV). Right-click with an empty hand: how much starlight it holds, what the sky gives
  * now and how much EU it has sent.
  */
-public class BlockStarlightGenerator extends BlockContainer {
+public class BlockStarlightGenerator extends BlockContainer
+    implements com.valier.magic.sorcery.machine.StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return "starlight_generator_" + (meta < 3 ? 1 : meta < 6 ? 2 : meta < 9 ? 3 : 4);
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.sorcery.machine.StarModel.renderType();
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
     @SideOnly(Side.CLIENT)
     private IIcon top, side, bottom;

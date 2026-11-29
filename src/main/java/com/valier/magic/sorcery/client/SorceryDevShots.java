@@ -51,11 +51,21 @@ public final class SorceryDevShots {
         DevClient.add(new RitualWaila());
         DevClient.add(new LateAges());
         DevClient.add(new CodexLate());
+        if (com.valier.magic.client.dev.DevShots.WIKI) wiki();
+        DevClient.add(new MachinesA());
+        DevClient.add(new MachinesB());
+        DevClient.add(new MachinesC(false));
+        DevClient.add(new Compare());
+        DevClient.add(new MachinesC(true));
+        DevClient.add(new CodexShot("sorcery-19-codex-entry.png", "sorcery.attunement", 0, null));
+        DevClient.add(new CodexShot("sorcery-20-codex-eternal.png", "sorcery.eternal_tools", 0, null));
+        DevClient.add(new CodexShot("sorcery-21-codex-recipe.png", "sorcery.starmetal_lens", 0, null));
+        DevClient.add(new CodexShot("sorcery-22-codex-search.png", null, 0, "altar"));
         DevClient.add(new DevClient.Shot() {
 
             @Override
             public String file() {
-                return "sorcery-15-nei-attunement.png";
+                return n("sorcery-15-nei-attunement.png", "wiki-sorcery-nei-attunement.png");
             }
 
             @Override
@@ -78,7 +88,7 @@ public final class SorceryDevShots {
 
             @Override
             public String file() {
-                return "sorcery-7-nei-altar.png";
+                return n("sorcery-7-nei-altar.png", "wiki-sorcery-nei-starlight-altar.png");
             }
 
             @Override
@@ -101,7 +111,7 @@ public final class SorceryDevShots {
 
             @Override
             public String file() {
-                return "sorcery-6-nei-table.png";
+                return n("sorcery-6-nei-table.png", "wiki-sorcery-nei-luminous-table.png");
             }
 
             @Override
@@ -130,7 +140,7 @@ public final class SorceryDevShots {
 
             @Override
             public String file() {
-                return "sorcery-5-creative-tab.png";
+                return n("sorcery-5-creative-tab.png", "wiki-sorcery-creative-tab.png");
             }
 
             @Override
@@ -140,6 +150,176 @@ public final class SorceryDevShots {
                 return t >= 20;
             }
         });
+    }
+
+    /** A shot's file: its classic name, or its wiki name ({@code wiki-sorcery-<page>}) with -PvalierWiki. */
+    static String n(String classic, String wiki) {
+        return com.valier.magic.client.dev.DevShots.WIKI ? wiki : classic;
+    }
+
+    /**
+     * The wiki's Starlight shots that the shared set ({@code DevShots.registerWiki}: every block's first subtype, every
+     * item card, every codex tab and page, every quest) doesn't make: later subtypes, scenes, infused and Eternal tool
+     * cards, the Eternal grid; and the altar recipes for the data dump.
+     */
+    static void wiki() {
+        DevClient.add(new CelestialScene()); // scenes first: the block shots move the player away
+        DevClient.add(new EternalMenu());
+        Object[][] blocks = { { "wiki-sorcery-ember-lens.png", SorceryBlocks.lens, 1 },
+            { "wiki-sorcery-generator-mk4.png", SorceryBlocks.starlightGenerator, 3 },
+            { "wiki-sorcery-relay.png", SorceryBlocks.starlightNode, 1 },
+            { "wiki-sorcery-celestial-array.png", SorceryBlocks.starlightNode, 2 },
+            { "wiki-sorcery-observatory.png", SorceryBlocks.luvMachine, 1 },
+            { "wiki-sorcery-astral-nexus.png", SorceryBlocks.attunementAltar, 1 },
+            { "wiki-sorcery-gate-of-worlds.png", SorceryBlocks.astralGateway, 1 },
+            { "wiki-sorcery-firmament-ward.png", SorceryBlocks.endgame, 1 },
+            { "wiki-sorcery-throne-of-stars.png", SorceryBlocks.endgame, 2 } };
+        for (Object[] b : blocks) DevClient.add(
+            com.valier.magic.client.dev.DevShots
+                .block((String) b[0], (net.minecraft.block.Block) b[1], (Integer) b[2]));
+        DevClient.add(
+            com.valier.magic.client.dev.DevShots.tooltip(
+                "wiki-sorcery-rock-crystal-tooltip.png",
+                () -> ItemRockCrystal
+                    .withProps(new ItemStack(SorceryItems.rockCrystal), new ItemRockCrystal.Props(312, 81, 40))));
+        DevClient.add(
+            com.valier.magic.client.dev.DevShots.tooltip(
+                "wiki-sorcery-gem-tooltip.png",
+                () -> SorceryItems.gems[1].make(3, new ItemRockCrystal.Props(360, 90, 60))));
+        DevClient.add(com.valier.magic.client.dev.DevShots.tooltip("wiki-sorcery-infused-tooltip.png", () -> {
+            ItemStack head = com.valier.magic.embers.forged.ToolParts
+                .make(com.valier.magic.embers.forged.ToolParts.HEAD_PICKAXE, "Titanium");
+            ItemStack attuned = com.valier.magic.sorcery.socket.SorceryTraits.attune(
+                head,
+                com.valier.magic.sorcery.sky.Constellations.byName("evorsio"),
+                com.valier.magic.sorcery.socket.SorceryTraits.ALTAR_LEVEL);
+            return attuned != null ? attuned : head;
+        }));
+        DevClient.add(com.valier.magic.client.dev.DevShots.tooltip("wiki-sorcery-starlit-tooltip.png", () -> {
+            ItemStack binding = com.valier.magic.embers.forged.ToolParts
+                .make(com.valier.magic.embers.forged.ToolParts.BINDING, "Steel");
+            ItemStack soaked = binding;
+            for (int i = 0; i < 6; i++) {
+                ItemStack next = com.valier.magic.sorcery.socket.SorceryTraits.soak(soaked);
+                if (next == null) break;
+                soaked = next;
+            }
+            return soaked;
+        }));
+        DevClient.add(com.valier.magic.client.dev.DevShots.tooltip("wiki-sorcery-eternal-tooltip.png", () -> {
+            ItemStack t = eternalReady();
+            ItemStack e = t == null ? null : com.valier.magic.embers.forged.ForgedTools.withEternal(t);
+            return e != null ? e : new ItemStack(SorceryBlocks.celestialAltar);
+        }));
+        com.valier.magic.client.dev.WikiDump.addRecipeSource("sorcery_altars", SorceryDevShots::altarRecipes);
+    }
+
+    /** A Titanium pickaxe at Reinforced III (ready for the Eternal step), or null. */
+    static ItemStack eternalReady() {
+        ItemStack t = com.valier.magic.embers.forged.ForgedTools.make(0, "Titanium", "Titanium", "Titanium");
+        for (int lvl = 1; t != null && lvl <= com.valier.magic.embers.forged.ForgedTools.MAX_REINFORCED; lvl++)
+            t = com.valier.magic.embers.forged.ForgedTools.withReinforcement(t, lvl);
+        return t;
+    }
+
+    /** The table and altar recipes (tier 1 table, 2 Starlight altar, 3 Celestial altar) and the Eternal grid. */
+    static java.util.List<java.util.Map<String, Object>> altarRecipes() {
+        java.util.List<java.util.Map<String, Object>> out = new java.util.ArrayList<>();
+        String[] machine = { "", "Luminous Crafting Table", "Starlight Crafting Altar", "Celestial Crafting Altar" };
+        for (com.valier.magic.sorcery.altar.AltarRecipe r : com.valier.magic.sorcery.altar.AltarRecipes.all()) {
+            java.util.Map<String, Object> m = new java.util.LinkedHashMap<>();
+            m.put("id", "sorcery." + r.id);
+            m.put("machine", machine[Math.max(1, Math.min(3, r.tier))]);
+            m.put("starlight", r.starlight);
+            m.put("seconds", r.ticks / 20.0);
+            java.util.List<Object> grid = new java.util.ArrayList<>();
+            for (int i = 0; i < 9; i++) {
+                Object c = r.cell(i);
+                grid.add(c instanceof ItemStack ? com.valier.magic.client.dev.WikiDump.item((ItemStack) c) : c);
+            }
+            m.put("grid", grid);
+            m.put("output", com.valier.magic.client.dev.WikiDump.item(r.output()));
+            if (r.keepsCrystal) m.put("note", "keeps the crystal's size, purity and cut");
+            out.add(m);
+        }
+        java.util.Map<String, Object> e = new java.util.LinkedHashMap<>();
+        e.put("id", "sorcery.eternal");
+        e.put("machine", "Celestial Crafting Altar");
+        e.put("starlight", com.valier.magic.sorcery.altar.EternalCraft.STARLIGHT);
+        e.put("ember", com.valier.magic.sorcery.altar.EternalCraft.EMBER);
+        e.put("seconds", com.valier.magic.sorcery.altar.EternalCraft.TICKS / 20.0);
+        java.util.List<Object> grid = new java.util.ArrayList<>();
+        for (int i = 0; i < 9; i++) {
+            boolean corner = i == 0 || i == 2 || i == 6 || i == 8, field = i == 1 || i == 7, plate = i == 3 || i == 5;
+            grid.add(
+                corner ? com.valier.magic.sorcery.altar.EternalCraft.CIRCUIT
+                    : plate ? com.valier.magic.sorcery.altar.EternalCraft.plate()
+                        : field
+                            ? (Object) com.valier.magic.client.dev.WikiDump
+                                .item(com.valier.magic.sorcery.altar.EternalCraft.fieldGenerator())
+                            : "a Reinforced III forged tool");
+        }
+        e.put("grid", grid);
+        e.put(
+            "note",
+            "the tool comes out Eternal (unbreakable) and mended; drawn a little each tick, the altar is fed while it works");
+        out.add(e);
+        return out;
+    }
+
+    /** The Celestial altar in its four pillars, at dusk. */
+    static final class CelestialScene implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "wiki-sorcery-celestial-altar-scene.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 12500);
+            w.setBlock(x, y, z, SorceryBlocks.celestialAltar);
+            ItemStack star = com.valier.magic.material.MagicMaterials
+                .get(com.valier.magic.material.MagicMaterial.STARMETAL, gregtech.api.enums.OrePrefixes.block, 1);
+            net.minecraft.block.Block cap = star == null ? net.minecraft.init.Blocks.gold_block
+                : net.minecraft.block.Block.getBlockFromItem(star.getItem());
+            int capMeta = star == null ? 0 : star.getItemDamage();
+            int pillar = SorceryBlocks.marble.meta("pillar");
+            for (int dx = -2; dx <= 2; dx += 4) for (int dz = -2; dz <= 2; dz += 4) {
+                w.setBlock(x + dx, y, z + dz, SorceryBlocks.marble, pillar, 3);
+                w.setBlock(x + dx, y + 1, z + dz, SorceryBlocks.marble, pillar, 3);
+                w.setBlock(x + dx, y + 2, z + dz, cap, capMeta, 3);
+            }
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5 - 4.5, y + 3.5, z + 0.5 - 5.5, -40F, 25F);
+            return t >= 40;
+        }
+    }
+
+    /** The Celestial altar's menu with the Eternal grid laid around a Reinforced III pickaxe, part way through. */
+    static final class EternalMenu extends TableMenu {
+
+        @Override
+        public String file() {
+            return "wiki-sorcery-eternal-grid.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 18000);
+            w.setBlock(x, y, z, SorceryBlocks.celestialAltar);
+            if (!(w.getTileEntity(x, y, z) instanceof com.valier.magic.sorcery.altar.TileCelestialAltar)) return;
+            com.valier.magic.sorcery.altar.TileCelestialAltar a = (com.valier.magic.sorcery.altar.TileCelestialAltar) w
+                .getTileEntity(x, y, z);
+            a.setCrafter(player);
+            ItemStack[] grid = com.valier.magic.sorcery.altar.EternalCraft.lay(eternalReady());
+            if (grid != null) for (int i = 0; i < 9; i++) a.setInventorySlotContents(i, grid[i]);
+            a.starlight = 9200;
+            a.addEmber(11000, false);
+        }
     }
 
     static void clearSky(WorldServer w, long time) {
@@ -155,7 +335,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-1-night-sky.png";
+            return n("sorcery-1-night-sky.png", "wiki-sorcery-night-sky.png");
         }
 
         @Override
@@ -177,7 +357,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-2-blocks.png";
+            return n("sorcery-2-blocks.png", "wiki-sorcery-blocks.png");
         }
 
         @Override
@@ -216,7 +396,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-3-table-menu.png";
+            return n("sorcery-3-table-menu.png", "wiki-sorcery-luminous-table-gui.png");
         }
 
         @Override
@@ -281,7 +461,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-8-table-pattern.png";
+            return n("sorcery-8-table-pattern.png", "wiki-sorcery-luminous-table-pattern.png");
         }
 
         @Override
@@ -317,7 +497,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-9-waila-lightwell.png";
+            return n("sorcery-9-waila-lightwell.png", "wiki-sorcery-lightwell-waila.png");
         }
 
         @Override
@@ -359,7 +539,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-10-waila-table.png";
+            return n("sorcery-10-waila-table.png", "wiki-sorcery-luminous-table-waila.png");
         }
 
         @Override
@@ -393,7 +573,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-4-codex-map.png";
+            return n("sorcery-4-codex-map.png", "wiki-sorcery-codex-map.png");
         }
 
         @Override
@@ -412,6 +592,8 @@ public final class SorceryDevShots {
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             boolean open = mc.currentScreen instanceof com.valier.magic.codex.client.GuiResearchMap;
             if (!open && t >= 5 && com.valier.magic.codex.client.ClientResearch.done.contains("sorcery.basic_craft")) {
+                // the start of the tree (the tab's middle is empty sky now that it runs to UXV)
+                com.valier.magic.codex.client.GuiResearchMap.centerOn("sorcery", 5, 0, 1F);
                 com.valier.magic.codex.client.CodexClient.open("sorcery");
                 DevClient.log(
                     "codex: map opened, " + com.valier.magic.codex.client.ClientResearch.done.size()
@@ -422,12 +604,277 @@ public final class SorceryDevShots {
         }
     }
 
+    /**
+     * A codex screen with every Starlight research shown as known: a research's pages at a spread, or (research null)
+     * the map with a search typed in.
+     */
+    static final class CodexShot implements DevClient.Shot {
+
+        final String file, research, query;
+        final int spread;
+
+        CodexShot(String file, String research, int spread, String query) {
+            this.file = file;
+            this.research = research;
+            this.spread = spread;
+            this.query = query;
+        }
+
+        @Override
+        public String file() {
+            return file;
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            if (t == 5) {
+                mc.ingameGUI.getChatGUI()
+                    .clearChatMessages();
+                com.valier.magic.codex.client.CodexClient.showTabAs("sorcery", com.valier.magic.codex.Codex.State.DONE);
+                com.valier.magic.codex.client.CodexClient.showTabAs("basics", com.valier.magic.codex.Codex.State.DONE);
+                if (research != null) com.valier.magic.codex.client.CodexClient.openPage(research, spread);
+                else {
+                    com.valier.magic.codex.client.GuiResearchMap.presetSearch(query);
+                    com.valier.magic.codex.client.GuiResearchMap.centerOn("sorcery", 12, 0, 0.8F);
+                    com.valier.magic.codex.client.CodexClient.open("sorcery");
+                }
+            }
+            if (t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+            return t >= 30 && mc.currentScreen != null;
+        }
+
+        @Override
+        public void after(Minecraft mc) {
+            mc.displayGuiScreen(null);
+            com.valier.magic.codex.client.CodexClient.clearShown();
+            com.valier.magic.codex.client.GuiResearchMap.presetSearch("");
+        }
+    }
+
+    /**
+     * The reworked machines, batch (a), at night: the three crafting altars (the Celestial one working, its
+     * constellation in the air), both lenses, and the network's Collector, Relay and Celestial Array, all holding
+     * starlight.
+     */
+    static final class MachinesA implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return n("sorcery-23-machines-a.png", "wiki-sorcery-machines-a.png");
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 12600);
+            w.setBlock(x - 5, y, z, SorceryBlocks.luminousTable);
+            w.setBlock(x - 3, y, z, SorceryBlocks.starlightAltar);
+            w.setBlock(x - 1, y, z, SorceryBlocks.celestialAltar);
+            w.setBlock(x + 1, y, z, SorceryBlocks.lens, 0, 3);
+            w.setBlock(x + 2, y, z, SorceryBlocks.lens, 1, 3);
+            w.setBlock(x + 4, y, z, SorceryBlocks.starlightNode, 0, 3);
+            w.setBlock(x + 5, y, z, SorceryBlocks.starlightNode, 1, 3);
+            w.setBlock(x + 7, y, z, SorceryBlocks.starlightNode, 2, 3);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 1.0, y + 1.9, z - 4.6, 0F, 16F);
+            int lit = com.valier.magic.sorcery.machine.StarModel.LIT,
+                work = com.valier.magic.sorcery.machine.StarModel.WORKING;
+            int[][] at = { { -5, lit }, { -3, lit }, { -1, lit | work }, { 4, lit | work }, { 5, lit },
+                { 7, lit | work } };
+            for (int[] a : at) {
+                net.minecraft.tileentity.TileEntity te = mc.theWorld.getTileEntity(x + a[0], y, z);
+                if (te instanceof TileLuminousTable) ((TileLuminousTable) te).clientState = a[1];
+                if (te instanceof com.valier.magic.sorcery.machine.TileStarlightNode)
+                    ((com.valier.magic.sorcery.machine.TileStarlightNode) te).clientState = a[1];
+            }
+            return t >= 50;
+        }
+    }
+
+    /**
+     * The reworked machines, batch (b), at dusk: the Attunement Altar attuning a Resonant crystal (its constellation
+     * overhead), the Astral Nexus with its ring of sixteen stars, a working Ritual Pedestal with its gem, a Lightwell
+     * and a Crystal Pool full of liquid starlight, and a working Observatory.
+     */
+    static final class MachinesB implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return n("sorcery-24-machines-b.png", "wiki-sorcery-machines-b.png");
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 12600);
+            w.setBlock(x - 5, y, z, SorceryBlocks.attunementAltar, 0, 3);
+            w.setBlock(x - 3, y, z, SorceryBlocks.attunementAltar, 1, 3);
+            w.setBlock(x - 1, y, z, SorceryBlocks.ritualPedestal);
+            w.setBlock(x + 1, y, z, SorceryBlocks.lightwell);
+            w.setBlock(x + 3, y, z, SorceryBlocks.luvMachine, 0, 3);
+            w.setBlock(x + 5, y, z, SorceryBlocks.luvMachine, 1, 3);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.0, y + 1.9, z - 4.6, 0F, 16F);
+            int lit = com.valier.magic.sorcery.machine.StarModel.LIT,
+                work = com.valier.magic.sorcery.machine.StarModel.WORKING;
+            net.minecraft.world.World cw = mc.theWorld;
+            if (cw.getTileEntity(x - 5, y, z) instanceof com.valier.magic.sorcery.machine.TileAttunementAltar a) {
+                a.clientState = com.valier.magic.sorcery.machine.StarModel.withConstellation(lit | work, 1);
+                a.clientItem = new ItemStack(SorceryItems.starlitCrystal, 1, 3);
+            }
+            if (cw.getTileEntity(x - 3, y, z) instanceof com.valier.magic.sorcery.machine.TileAttunementAltar a) {
+                a.clientState = lit;
+                a.clientItem = ItemComponentTool.part();
+            }
+            if (cw.getTileEntity(x - 1, y, z) instanceof com.valier.magic.sorcery.machine.TileRitualPedestal p) {
+                p.clientState = com.valier.magic.sorcery.machine.StarModel.withConstellation(lit | work, 0);
+                p.clientItem = new ItemStack(SorceryItems.gems[0], 1, 3);
+            }
+            if (cw.getTileEntity(x + 1, y, z) instanceof com.valier.magic.sorcery.machine.TileLightwell l) {
+                l.clientState = com.valier.magic.sorcery.machine.StarModel.withLevel(lit | work, 0.7);
+                l.clientItem = new ItemStack(SorceryItems.rockCrystal);
+            }
+            if (cw.getTileEntity(x + 3, y, z) instanceof com.valier.magic.sorcery.machine.TileCrystalPool p) {
+                p.clientState = com.valier.magic.sorcery.machine.StarModel.withLevel(lit | work, 0.85);
+                p.clientItem = new ItemStack(SorceryItems.gems[4], 1, 3);
+            }
+            if (cw.getTileEntity(x + 5, y, z) instanceof com.valier.magic.sorcery.machine.TileObservatory o)
+                o.clientState = lit | work;
+            return t >= 50;
+        }
+    }
+
+    /**
+     * The reworked machines, batch (c), at dusk: the generator line's four grades (Mk I, IV, VII, X and XIII, sending),
+     * or the gateways (tuned, charged) with the Celestial Engine, the Firmament Ward and the Throne of Stars.
+     */
+    static final class MachinesC implements DevClient.Shot {
+
+        final boolean endgame;
+
+        MachinesC(boolean endgame) {
+            this.endgame = endgame;
+        }
+
+        @Override
+        public String file() {
+            return endgame ? n("sorcery-26-machines-endgame.png", "wiki-sorcery-machines-endgame.png")
+                : n("sorcery-25-generators.png", "wiki-sorcery-generators-line.png");
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 12600);
+            if (!endgame) {
+                int[] metas = { 0, 3, 6, 9, 12 };
+                for (int i = 0; i < metas.length; i++)
+                    w.setBlock(x - 4 + 2 * i, y, z, SorceryBlocks.starlightGenerator, metas[i], 3);
+            } else {
+                w.setBlock(x - 5, y, z, SorceryBlocks.astralGateway, 0, 3);
+                w.setBlock(x - 3, y, z, SorceryBlocks.astralGateway, 1, 3);
+                w.setBlock(x - 0, y, z, SorceryBlocks.endgame, 0, 3);
+                w.setBlock(x + 2, y, z, SorceryBlocks.endgame, 1, 3);
+                w.setBlock(x + 4, y, z, SorceryBlocks.endgame, 2, 3);
+            }
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.0, y + 2.0, z - 4.8, 0F, 17F);
+            int lit = com.valier.magic.sorcery.machine.StarModel.LIT,
+                work = com.valier.magic.sorcery.machine.StarModel.WORKING;
+            net.minecraft.world.World cw = mc.theWorld;
+            for (int dx = -6; dx <= 6; dx++) {
+                net.minecraft.tileentity.TileEntity te = cw.getTileEntity(x + dx, y, z);
+                if (te instanceof com.valier.magic.sorcery.machine.TileStarlightGenerator g) g.clientState = lit | work;
+                if (te instanceof com.valier.magic.sorcery.machine.TileAstralGateway g)
+                    g.clientState = com.valier.magic.sorcery.machine.StarModel
+                        .withConstellation(lit | work, dx < -4 ? 2 : 9);
+                if (te instanceof com.valier.magic.sorcery.machine.TileCelestialEngine e)
+                    e.clientState = com.valier.magic.sorcery.machine.StarModel.withLevel(lit | work, 0.8);
+                if (te instanceof com.valier.magic.sorcery.machine.TileSkyField f) f.clientState = lit | work;
+            }
+            return t >= 50;
+        }
+    }
+
+    /**
+     * Quality check: the Starlight machines in daylight between GregTech's machine casings and Thaumcraft's devices
+     * (arcane worktable, crucible, infusion matrix and pedestal, alembic), as the user compares them.
+     */
+    static final class Compare implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-27-compare.png";
+        }
+
+        static void put(WorldServer w, int x, int y, int z, String mod, String name, int meta) {
+            net.minecraft.block.Block b = cpw.mods.fml.common.registry.GameRegistry.findBlock(mod, name);
+            if (b != null) w.setBlock(x, y, z, b, meta, 3);
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 4000);
+            // back row: GregTech's machine casings and Valier Embers' machines (Thaumcraft isn't in the dev client)
+            put(w, x - 6, y, z + 2, "gregtech", "gt.blockcasings", 1);
+            put(w, x - 5, y, z + 2, "gregtech", "gt.blockcasings", 3);
+            put(w, x - 4, y, z + 2, "gregtech", "gt.blockcasings2", 0);
+            put(w, x - 2, y, z + 2, "valiermagic", "dawnstone_anvil", 0);
+            put(w, x - 0, y, z + 2, "valiermagic", "socketing_table", 0);
+            put(w, x + 2, y, z + 2, "valiermagic", "alchemy_pedestal", 0);
+            put(w, x + 4, y, z + 2, "valiermagic", "ember_emitter", 0);
+            put(w, x + 6, y, z + 2, "valiermagic", "starforge", 0);
+            // front row: Starlight
+            w.setBlock(x - 5, y, z, SorceryBlocks.luminousTable);
+            w.setBlock(x - 3, y, z, SorceryBlocks.starlightAltar);
+            w.setBlock(x - 1, y, z, SorceryBlocks.attunementAltar, 0, 3);
+            w.setBlock(x + 1, y, z, SorceryBlocks.ritualPedestal);
+            w.setBlock(x + 3, y, z, SorceryBlocks.starlightNode, 0, 3);
+            w.setBlock(x + 5, y, z, SorceryBlocks.starlightGenerator, 3, 3);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 2.4, z - 5.2, 0F, 22F);
+            for (int dx = -6; dx <= 6; dx++) {
+                net.minecraft.tileentity.TileEntity te = mc.theWorld.getTileEntity(x + dx, y, z);
+                if (te instanceof TileLuminousTable l) l.clientState = com.valier.magic.sorcery.machine.StarModel.LIT;
+                if (te instanceof com.valier.magic.sorcery.machine.TileStarlightNode nd)
+                    nd.clientState = com.valier.magic.sorcery.machine.StarModel.LIT;
+                if (te instanceof com.valier.magic.sorcery.machine.TileStarlightGenerator g)
+                    g.clientState = com.valier.magic.sorcery.machine.StarModel.LIT;
+            }
+            return t >= 50;
+        }
+    }
+
+    /** A forged pickaxe head for the Nexus to hold in the shot. */
+    static final class ItemComponentTool {
+
+        static ItemStack part() {
+            ItemStack h = com.valier.magic.embers.forged.ToolParts
+                .make(com.valier.magic.embers.forged.ToolParts.HEAD_PICKAXE, "Titanium");
+            return h != null ? h : new ItemStack(SorceryItems.starlitCrystal, 1, 4);
+        }
+    }
+
     /** A research's pages: the Luminous Crafting Table, turned to its recipe (drawn by NEI's handler). */
     static final class CodexPage implements DevClient.Shot {
 
         @Override
         public String file() {
-            return "sorcery-11-codex-page.png";
+            return n("sorcery-11-codex-page.png", "wiki-sorcery-codex-page.png");
         }
 
         @Override
@@ -459,7 +906,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-12-codex-basics.png";
+            return n("sorcery-12-codex-basics.png", "wiki-sorcery-codex-basics.png");
         }
 
         @Override
@@ -480,7 +927,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-13-codex-constellations.png";
+            return n("sorcery-13-codex-constellations.png", "wiki-sorcery-codex-constellations.png");
         }
 
         @Override
@@ -513,7 +960,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-14-attunement-waila.png";
+            return n("sorcery-14-attunement-waila.png", "wiki-sorcery-attunement-waila.png");
         }
 
         @Override
@@ -561,7 +1008,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-16-ritual-waila.png";
+            return n("sorcery-16-ritual-waila.png", "wiki-sorcery-ritual-waila.png");
         }
 
         @Override
@@ -598,7 +1045,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-17-late-ages.png";
+            return n("sorcery-17-late-ages.png", "wiki-sorcery-late-ages.png");
         }
 
         @Override
@@ -631,7 +1078,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-18-codex-late.png";
+            return n("sorcery-18-codex-late.png", "wiki-sorcery-codex-late.png");
         }
 
         @Override

@@ -61,6 +61,55 @@ import com.valier.magic.sorcery.socket.ItemConstellationGem;
 public class TileRitualPedestal extends TileEntity
     implements MagicScheduler.Worker, IStarlightHandler, IEmberStorage, IEmberPacketTarget {
 
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state and the item the renderer shows, from the server. */
+    public int clientState;
+    public net.minecraft.item.ItemStack clientItem;
+    private final int[] sentState = { -1, -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState(), renderItem());
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+        clientItem = com.valier.magic.sorcery.machine.StarModel.readItem(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), renderItem(), sentState);
+    }
+
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        syncState();
+    }
+
+    protected int renderState() {
+        int s = (gem != null && starlight.getStarlight() >= 1 ? com.valier.magic.sorcery.machine.StarModel.LIT : 0)
+            | (active ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0);
+        if (gem != null && gem.getItem() instanceof com.valier.magic.sorcery.socket.ItemConstellationGem)
+            s = com.valier.magic.sorcery.machine.StarModel.withConstellation(
+                s,
+                ((com.valier.magic.sorcery.socket.ItemConstellationGem) gem.getItem()).constellation.index);
+        return s;
+    }
+
+    protected net.minecraft.item.ItemStack renderItem() {
+        return gem;
+    }
+
     public static final double STARLIGHT_PER_SECOND = 2, EMBER_PER_SECOND = 10;
     public static final int STEP = 20;
     /** Pedestals with a working lucerna ritual (checked when hostile creatures spawn). */
@@ -169,6 +218,12 @@ public class TileRitualPedestal extends TileEntity
 
     @Override
     public int work(long now) {
+        int next = workStep(now);
+        syncState();
+        return next;
+    }
+
+    int workStep(long now) {
         Constellation c = constellation();
         if (c == null) {
             active = false;

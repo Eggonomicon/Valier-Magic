@@ -1,0 +1,73 @@
+Valier Magic full self-test run s40 (origin/main 3762f15 minus two check fixes), test server, 2026-11-28
+vmagic selftest all after bq_admin default load; then s41 re-ran the two fixed checks.
+
+SUMMARY core.boot: 9 passed, 0 failed
+SUMMARY core.retrogen: 18 passed, 0 failed
+SUMMARY core.guard: 19 passed, 0 failed
+SUMMARY core.gtbridge: 7 passed, 0 failed
+SUMMARY core.ores: 7 passed, 0 failed
+SUMMARY core.perf: 3 passed, 0 failed
+SUMMARY core.quests: 7 passed, 0 failed
+SUMMARY core.sockets: 51 passed, 0 failed
+SUMMARY core.materials: 138 passed, 0 failed
+SUMMARY core.codex: 22 passed, 0 failed
+SUMMARY embers.items: 17 passed, 0 failed
+SUMMARY embers.bore: 11 passed, 0 failed
+SUMMARY embers.activator: 5 passed, 0 failed
+SUMMARY embers.transfer: 6 passed, 0 failed
+SUMMARY embers.melter: 9 passed, 0 failed
+SUMMARY embers.stamper: 7 passed, 0 failed
+SUMMARY embers.mixer: 7 passed, 0 failed
+SUMMARY embers.dial: 4 passed, 0 failed
+SUMMARY embers.chain: 4 passed, 0 failed
+SUMMARY embers.ruins: 10 passed, 0 failed
+SUMMARY embers.golem: 4 passed, 0 failed
+SUMMARY embers.energy: 5 passed, 0 failed
+SUMMARY embers.vtpipes: 8 passed, 0 failed
+SUMMARY embers.vtbarrels: 6 passed, 0 failed
+SUMMARY embers.vtgrid: 3 passed, 0 failed
+SUMMARY embers.perf: 4 passed, 0 failed
+SUMMARY embers.augments: 20 passed, 0 failed
+SUMMARY embers.bridge: 11 passed, 0 failed
+SUMMARY embers.hybrids: 23 passed, 0 failed
+SUMMARY embers.mv: 23 passed, 0 failed
+SUMMARY embers.waila: 38 passed, 0 failed
+SUMMARY embers.hv: 31 passed, 0 failed
+SUMMARY embers.ev.machines: 33 passed, 0 failed
+SUMMARY embers.ev.gear: 28 passed, 0 failed
+SUMMARY embers.forged: 58 passed, 0 failed
+SUMMARY embers.confluence: 9 passed, 0 failed
+SUMMARY sorcery.sky: 25 passed, 0 failed
+SUMMARY sorcery.items: 9 passed, 0 failed
+SUMMARY sorcery.ores: 18 passed, 0 failed
+SUMMARY sorcery.retrogen: 8 passed, 0 failed
+SUMMARY sorcery.altar: 22 passed, 0 failed
+SUMMARY sorcery.tome: 7 passed, 0 failed
+SUMMARY sorcery.recipes: 59 passed, 0 failed
+SUMMARY sorcery.perf: 6 passed, 0 failed
+SUMMARY sorcery.generator: 14 passed, 0 failed
+SUMMARY sorcery.sockets: 14 passed, 0 failed
+SUMMARY sorcery.lens: 9 passed, 0 failed
+SUMMARY sorcery.lightwell: 12 passed, 0 failed
+SUMMARY sorcery.altar2: 7 passed, 0 failed
+SUMMARY sorcery.valier: 6 passed, 0 failed
+SUMMARY sorcery.waila: 11 passed, 0 failed
+SUMMARY sorcery.hv: 10 passed, 0 failed
+SUMMARY sorcery.constellations: 12 passed, 0 failed
+SUMMARY sorcery.attunement: 15 passed, 0 failed
+SUMMARY sorcery.gems: 17 passed, 0 failed
+SUMMARY sorcery.rituals: 17 passed, 0 failed
+SUMMARY sorcery.celestial: 14 passed, 0 failed
+SUMMARY sorcery.generators: 4 passed, 0 failed
+SUMMARY sorcery.network: 11 passed, 0 failed
+SUMMARY sorcery.luv: 14 passed, 0 failed
+SUMMARY sorcery.zpm: 10 passed, 1 failed [Armara at level 10: a quarter less damage taken (10.0 -> 7.0)]
+SUMMARY sorcery.uv: 13 passed, 0 failed
+SUMMARY sorcery.endgame: 17 passed, 0 failed
+SUMMARY sorcery.infusion: 18 passed, 0 failed
+SUMMARY sorcery.quests: 2 passed, 1 failed [reading the quest database failed: java.lang.ClassCastException: class java.util.HashSet cannot be cast to class [Ljava.util.UUID; (java.util.HashSet and [Ljava.util.UUID; are in module java.base of loader 'bootstrap')]
+
+s41 (3762f15):
+SUMMARY sorcery.zpm: 11 passed, 0 failed
+SUMMARY sorcery.quests: 4 passed, 0 failed
+SUMMARY core.quests: 7 passed, 0 failed

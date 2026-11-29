@@ -29,13 +29,26 @@ final class NeiRecipeView {
     }
 
     static NeiRecipeView of(ItemStack stack) {
+        return of(stack, null);
+    }
+
+    /** The first recipe for {@code stack} whose type name contains {@code type} (any type if null or none matches). */
+    static NeiRecipeView of(ItemStack stack, String type) {
         try { // each registered handler asked directly (NEI's classic way), the serial ones too
             List<ICraftingHandler> all = new ArrayList<>(GuiCraftingRecipe.craftinghandlers);
             all.addAll(GuiCraftingRecipe.serialCraftingHandlers);
+            ICraftingHandler any = null;
+            String want = type == null ? null : type.toLowerCase(java.util.Locale.ROOT);
             for (ICraftingHandler base : all) {
                 ICraftingHandler h = base.getRecipeHandler("item", stack);
-                if (h != null && h.numRecipes() > 0) return new NeiRecipeView(h);
+                if (h == null || h.numRecipes() <= 0) continue;
+                if (want == null) return new NeiRecipeView(h);
+                String name = h.getRecipeName();
+                if (name != null && name.toLowerCase(java.util.Locale.ROOT)
+                    .contains(want)) return new NeiRecipeView(h);
+                if (any == null) any = h;
             }
+            if (any != null) return new NeiRecipeView(any);
             ValierMagic.LOG.info("[Codex] NEI knows no recipe for {}", stack);
         } catch (Throwable t) {
             ValierMagic.LOG.warn("[Codex] NEI has no recipe view for {}: {}", stack, t.toString());
@@ -45,6 +58,44 @@ final class NeiRecipeView {
 
     static void open(ItemStack stack) {
         GuiCraftingRecipe.openRecipeGui("item", stack);
+    }
+
+    /** A recipe item and its place in the handler's own layout (x, y of its 16 x 16 icon). */
+    static final class Slot {
+
+        final ItemStack item;
+        final int x, y;
+
+        Slot(ItemStack item, int x, int y) {
+            this.item = item;
+            this.x = x;
+            this.y = y;
+        }
+    }
+
+    /** The recipe type's name as NEI shows it ("Shaped Crafting", "Luminous Crafting Table", "Assembler"...). */
+    String name() {
+        try {
+            return handler.getRecipeName();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** Recipe 0's ingredients and other stacks (not the result), as they are now (ore names cycle). */
+    List<Slot> inputs() {
+        List<Slot> out = new ArrayList<>();
+        if (broken) return out;
+        try {
+            List<PositionedStack> stacks = new ArrayList<>(handler.getIngredientStacks(0));
+            List<PositionedStack> other = handler.getOtherStacks(0);
+            if (other != null) stacks.addAll(other);
+            for (PositionedStack ps : stacks)
+                if (ps != null && ps.item != null) out.add(new Slot(ps.item, ps.relx, ps.rely));
+        } catch (Throwable t) {
+            broken = true;
+        }
+        return out;
     }
 
     void tick() {

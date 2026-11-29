@@ -18,7 +18,7 @@ import cpw.mods.fml.common.Loader;
 
 /**
  * {@code vmagic selftest sorcery.quests}: the Starlight chapter (quests/starlight.json, installed with
- * tools/install_quests.py and /bq_admin default load) as BetterQuesting holds it. All 24 quests are there under their
+ * tools/install_quests.py and /bq_admin default load) as BetterQuesting holds it. All 31 quests are there under their
  * fixed ids, every prerequisite resolves (GTNH's tier quests too), and each age's first quest rewards that age's GTNH
  * loot bag tier (LV 4 ... UV 43, UHV 44, more UHV bags above) and Dark Wizard coins, as GTNH's own tier quests do.
  * Without BetterQuesting, or with the line not installed, it notes so and checks nothing more.
@@ -27,9 +27,10 @@ final class QuestTest {
 
     private QuestTest() {}
 
-    static final String[] KEYS = { "discovery", "crystals", "table", "generator1", "lightwell", "starmetal",
-        "looking_glass", "altar", "attunement", "gem", "ritual", "celestial_altar", "generator4", "network", "pool",
-        "observatory", "sigil", "gateway", "array", "world_gate", "nexus", "engine", "ward", "throne" };
+    static final String[] KEYS = { "discovery", "wand", "crystals", "table", "starlit_crystal", "generator1",
+        "lightwell", "starmetal", "looking_glass", "altar", "ember_lens", "attunement", "resonant", "gem", "ritual",
+        "part_attunement", "celestial_altar", "generator4", "network", "pool", "observatory", "starlit_infusion",
+        "sigil", "gateway", "eternal", "array", "world_gate", "nexus", "engine", "ward", "throne" };
 
     /** Each age's first quest: key, loot bag tier, bags, coin, coins (as tools/gen_quests_starlight.py gives). */
     static final Object[][] FIRSTS = { { "discovery", 4, 1, "dreamcraft:CoinDarkWizard", 10 },
@@ -62,7 +63,9 @@ final class QuestTest {
                     "NOTE the Starlight chapter isn't installed on this server (tools/install_quests.py <server>, then /bq_admin default load)");
                 return;
             }
-            check(found == KEYS.length, "every Starlight quest is in the quest database (" + found + "/24)");
+            check(
+                found == KEYS.length,
+                "every Starlight quest is in the quest database (" + found + "/" + KEYS.length + ")");
 
             int unresolved = 0;
             for (String k : KEYS) {

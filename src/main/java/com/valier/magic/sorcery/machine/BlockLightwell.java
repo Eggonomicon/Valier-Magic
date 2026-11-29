@@ -25,7 +25,27 @@ import cpw.mods.fml.relauncher.SideOnly;
  * The Lightwell block. Right-click with a rock crystal or aquamarine: one goes in. With an empty bucket: a bucket of
  * liquid starlight, if it holds 1000 mB. With an empty hand: what it holds.
  */
-public class BlockLightwell extends BlockContainer {
+public class BlockLightwell extends BlockContainer implements com.valier.magic.sorcery.machine.StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return "lightwell";
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.sorcery.machine.StarModel.renderType();
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
     @SideOnly(Side.CLIENT)
     private IIcon top, side, bottom;
