@@ -505,30 +505,46 @@
       "y:3": 264
      },
      "60:10": {
+      "questIDHigh:4": 1994142329312336309,
+      "questIDLow:4": -6918896080762181351,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 264,
+      "y:3": 300
+     },
+     "61:10": {
       "questIDHigh:4": 6271888862611005030,
       "questIDLow:4": -4979966729219461811,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 264,
-      "y:3": 312
+      "x:3": 216,
+      "y:3": 336
      },
-     "61:10": {
+     "62:10": {
       "questIDHigh:4": 1178471383336507854,
       "questIDLow:4": -5419239035889700597,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 216,
-      "y:3": 360
+      "x:3": 264,
+      "y:3": 372
      },
-     "62:10": {
+     "63:10": {
+      "questIDHigh:4": 6893319655609816449,
+      "questIDLow:4": -6841357503609291543,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 216,
+      "y:3": 408
+     },
+     "64:10": {
       "questIDHigh:4": -7885529925521614187,
       "questIDLow:4": -5224078846194247611,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 264,
-      "y:3": 408
+      "y:3": 444
      },
-     "63:10": {
+     "65:10": {
       "questIDHigh:4": -1489406847160790640,
       "questIDLow:4": -5375751381128939491,
       "sizeX:3": 24,
@@ -536,31 +552,39 @@
       "x:3": 408,
       "y:3": 264
      },
-     "64:10": {
+     "66:10": {
       "questIDHigh:4": -8666388854530485079,
       "questIDLow:4": -8026224793885093941,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 456,
-      "y:3": 312
+      "y:3": 300
      },
-     "65:10": {
+     "67:10": {
       "questIDHigh:4": 6371467879468455531,
       "questIDLow:4": -8738072102286056236,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 408,
-      "y:3": 360
+      "y:3": 336
      },
-     "66:10": {
+     "68:10": {
       "questIDHigh:4": -76342482317387813,
       "questIDLow:4": -7702202473918583097,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 456,
+      "y:3": 372
+     },
+     "69:10": {
+      "questIDHigh:4": -469576542892893645,
+      "questIDLow:4": -8446728889054321991,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 408,
       "y:3": 408
      },
-     "67:10": {
+     "70:10": {
       "questIDHigh:4": -5686793276680283339,
       "questIDLow:4": -8150100047282820925,
       "sizeX:3": 24,
@@ -568,23 +592,39 @@
       "x:3": 600,
       "y:3": 264
      },
-     "68:10": {
+     "71:10": {
+      "questIDHigh:4": -175726626214096589,
+      "questIDLow:4": -6416813549983862366,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 648,
+      "y:3": 300
+     },
+     "72:10": {
       "questIDHigh:4": 3855192714079654081,
       "questIDLow:4": -8207716083040565757,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 648,
-      "y:3": 312
+      "x:3": 600,
+      "y:3": 336
      },
-     "69:10": {
+     "73:10": {
       "questIDHigh:4": 42839230506621146,
       "questIDLow:4": -7544435351482525461,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 600,
-      "y:3": 360
+      "x:3": 648,
+      "y:3": 372
      },
-     "70:10": {
+     "74:10": {
+      "questIDHigh:4": -6120482791069428500,
+      "questIDLow:4": -5276747211583375736,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 600,
+      "y:3": 408
+     },
+     "75:10": {
       "questIDHigh:4": -8582588790292849229,
       "questIDLow:4": -7464370902575952100,
       "sizeX:3": 24,
@@ -592,15 +632,15 @@
       "x:3": 792,
       "y:3": 264
      },
-     "71:10": {
+     "76:10": {
       "questIDHigh:4": 3909735904888575573,
       "questIDLow:4": -8584006788072099235,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 840,
-      "y:3": 312
+      "y:3": 300
      },
-     "72:10": {
+     "77:10": {
       "questIDHigh:4": 3149248438044745681,
       "questIDLow:4": -5195546011669239623,
       "sizeX:3": 24,
@@ -608,7 +648,7 @@
       "x:3": 984,
       "y:3": 264
      },
-     "73:10": {
+     "78:10": {
       "questIDHigh:4": -1338888900889585195,
       "questIDLow:4": -5309955533478314941,
       "sizeX:3": 24,
@@ -616,15 +656,23 @@
       "x:3": 1176,
       "y:3": 264
      },
-     "74:10": {
+     "79:10": {
       "questIDHigh:4": 5747288336601864259,
       "questIDLow:4": -5207729054456389155,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 1224,
-      "y:3": 312
+      "y:3": 300
      },
-     "75:10": {
+     "80:10": {
+      "questIDHigh:4": 4452998413120131722,
+      "questIDLow:4": -8499099139397187492,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1176,
+      "y:3": 336
+     },
+     "81:10": {
       "questIDHigh:4": 3530187893238488745,
       "questIDLow:4": -8113452326748951223,
       "sizeX:3": 24,
@@ -632,7 +680,7 @@
       "x:3": 1368,
       "y:3": 264
      },
-     "76:10": {
+     "82:10": {
       "questIDHigh:4": 6493600246107953609,
       "questIDLow:4": -7120396037199002287,
       "sizeX:3": 24,
@@ -640,7 +688,15 @@
       "x:3": 1560,
       "y:3": 264
      },
-     "77:10": {
+     "83:10": {
+      "questIDHigh:4": -4371666643179710930,
+      "questIDLow:4": -5285587185108946004,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1608,
+      "y:3": 300
+     },
+     "84:10": {
       "questIDHigh:4": 26688122411114309,
       "questIDLow:4": -7309649358034241870,
       "sizeX:3": 24,
@@ -648,7 +704,7 @@
       "x:3": 1752,
       "y:3": 264
      },
-     "78:10": {
+     "85:10": {
       "questIDHigh:4": 3277842321854582796,
       "questIDLow:4": -6973386194106750066,
       "sizeX:3": 24,
@@ -656,7 +712,7 @@
       "x:3": 1944,
       "y:3": 264
      },
-     "79:10": {
+     "86:10": {
       "questIDHigh:4": 5115455707697861921,
       "questIDLow:4": -8570724965454351168,
       "sizeX:3": 24,
@@ -664,7 +720,7 @@
       "x:3": 2136,
       "y:3": 264
      },
-     "80:10": {
+     "87:10": {
       "questIDHigh:4": -5597989378822877008,
       "questIDLow:4": -5910377597998128589,
       "sizeX:3": 24,
@@ -672,15 +728,15 @@
       "x:3": 2328,
       "y:3": 264
      },
-     "81:10": {
+     "88:10": {
       "questIDHigh:4": 6084105487222986524,
       "questIDLow:4": -8273959866081519500,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 2376,
-      "y:3": 312
+      "y:3": 300
      },
-     "82:10": {
+     "89:10": {
       "questIDHigh:4": 8164897942608697084,
       "questIDLow:4": -8558577871728262942,
       "sizeX:3": 24,
@@ -7473,7 +7529,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The Astral Tome opens the codex's Starlight tab: the night sky, starlight and the constellations.\n[note]Hold it and right-click.[/note]",
+     "desc:8": "Open the Valier Codex on its Starlight tab.\n\n1. Craft an Astral Tome: a book and an aquamarine.\n2. Right-click it. The codex opens on the Starlight tab: gold research is known, blue can be learned next.\n3. Research is learned by doing. Keep the codex at hand and watch it fill in.\n\n§9Codex:§r Discovery\n§9Wiki:§r Your first starlight",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -7543,13 +7599,13 @@
    },
    "tasks:9": {
     "0:10": {
-     "autoConsume:1": 0,
-     "consume:1": 0,
-     "groupDetect:1": 0,
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
      "ignoreNBT:1": 1,
      "index:3": 0,
      "partialMatch:1": 1,
-     "requireOnlyOneItem:1": 0,
      "requiredItems:9": {
       "0:10": {
        "Count:3": 1,
@@ -7558,7 +7614,7 @@
        "id:8": "valiermagic:astral_tome"
       }
      },
-     "taskID:8": "bq_standard:retrieval"
+     "taskID:8": "bq_standard:crafting"
     }
    }
   },
@@ -7581,7 +7637,89 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Find a Rock Crystal deep in solid stone, and Aquamarine in the sand beside water.",
+     "desc:8": "Craft the wand that finds crystal and good ground.\n\n1. Craft a Resonating Wand: steel rods, aquamarine and an ender pearl.\n2. Hold it: Rock Crystal ore within 24 blocks shows through the rock.\n3. On a clear night, right-click under the open sky: the motes show how strongly starlight falls here.\n\n§9Codex:§r The Resonating Wand\n§9Wiki:§r Starlight and the night sky",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:resonating_wand"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lThe Resonating Wand",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 1994142329312336309,
+   "questIDLow:4": -6918896080762181351,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:resonating_wand"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1994142329312336309,
+     "questIDLow:4": -6918896080762181351
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Find the first stones of the art.\n\n1. Aquamarine: in sand next to water, at y 48 to 66.\n2. Rock Crystal: deep in solid stone, at y 2 to 8, sealed away from caves. Follow the wand's glow.\n3. Every crystal is different: size, purity and cut. Crystals don't stack.\n\n§9Codex:§r Crystal and Aquamarine\n§9Wiki:§r Rock Crystal, Aquamarine and Marble",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -7669,7 +7807,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Build a Luminous Crafting Table under the open sky. It gathers starlight and crafts while it has enough.",
+     "desc:8": "Build the first altar under the open sky.\n\n1. Craft it: a crafting table, a rock crystal, aquamarine, steel plates, marble bricks and an LV circuit.\n2. Place it where the wand shows strong starlight, under the open sky. Higher ground helps.\n3. At night it fills with starlight, up to 1,000. WAILA shows how much it holds.\n\n§9Codex:§r The Luminous Crafting Table\n§9Wiki:§r Luminous Crafting Table",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -7727,6 +7865,88 @@
    },
    "tasks:9": {
     "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:luminous_table"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1178471383336507854,
+     "questIDLow:4": -5419239035889700597
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Craft your first recipe by starlight: a Starlit Crystal.\n\n1. Lay a Rock Crystal in the table's grid as NEI's Luminous Crafting Table page shows.\n2. Once the table holds the recipe's starlight it crafts over time into the output slot.\n3. The table remembers the pattern: pipes can refill the cells crafting empties.\n\n§9Codex:§r Crafting by Starlight\n§9Wiki:§r Luminous Crafting Table",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiermagic:starlit_crystal"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lCrafting by Starlight",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 6893319655609816449,
+   "questIDLow:4": -6841357503609291543,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
      "autoConsume:1": 0,
      "consume:1": 0,
      "groupDetect:1": 0,
@@ -7737,9 +7957,9 @@
      "requiredItems:9": {
       "0:10": {
        "Count:3": 1,
-       "Damage:2": 0,
+       "Damage:2": 1,
        "OreDict:8": "",
-       "id:8": "valiermagic:luminous_table"
+       "id:8": "valiermagic:starlit_crystal"
       }
      },
      "taskID:8": "bq_standard:retrieval"
@@ -7765,7 +7985,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Turn starlight into GregTech power at night: 64 EU for each starlight.",
+     "desc:8": "Turn starlight into GregTech power.\n\n1. Build a Starlight Generator Mk I under the open sky.\n2. It gathers twice what a table does and pays 64 EU per starlight, at most 32 EU/t (one amp of LV).\n3. Put a machine or a cable beside it. It works at night: bank power for the day.\n\n§9Codex:§r Starlight Generator\n§9Wiki:§r Starlight Generators (Mk I to Mk XIII)",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -7851,7 +8071,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Liquid starlight from a crystal and the night sky.",
+     "desc:8": "Make liquid starlight.\n\n1. Build a Lightwell under the open sky and give it a catalyst: a Rock Crystal or an Aquamarine.\n2. Starlight turns the catalyst's charge into liquid starlight, 20 mB per starlight, into an 8,000 mB tank.\n3. Take the fluid from any side with pipes or a bucket.\n\n§9Codex:§r The Lightwell\n§9Wiki:§r Lightwell and liquid starlight",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -7953,7 +8173,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Bathe iron dust in liquid starlight in a chemical bath, then smelt it in an electric blast furnace.",
+     "desc:8": "Make star-touched iron.\n\n1. Bathe iron dust in liquid starlight in a chemical bath: Starmetal dust.\n2. Smelt the dust in an MV electric blast furnace (1,800 K): Starmetal ingots.\n\n§9Codex:§r Starmetal\n§9Wiki:§r Starmetal",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8035,7 +8255,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Hold it up to the open night sky: one of tonight's constellations, each time you look.",
+     "desc:8": "Learn your first constellation.\n\n1. Craft a Looking Glass: a glass lens and an aquamarine eyepiece in Starmetal.\n2. On a clear night, hold it up to the open sky for a moment: you learn one of tonight's constellations.\n3. Look again on other nights. The five great ones are up every night; others come and go.\n\n§9Codex:§r The Looking Glass\n§9Wiki:§r Constellations",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8093,13 +8313,13 @@
    },
    "tasks:9": {
     "0:10": {
-     "autoConsume:1": 0,
-     "consume:1": 0,
-     "groupDetect:1": 0,
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
      "ignoreNBT:1": 1,
      "index:3": 0,
      "partialMatch:1": 1,
-     "requireOnlyOneItem:1": 0,
      "requiredItems:9": {
       "0:10": {
        "Count:3": 1,
@@ -8108,7 +8328,7 @@
        "id:8": "valiermagic:looking_glass"
       }
      },
-     "taskID:8": "bq_standard:retrieval"
+     "taskID:8": "bq_standard:crafting"
     }
    }
   },
@@ -8131,7 +8351,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The table grown up: four times the starlight, twice the gathering, and its own recipes.",
+     "desc:8": "Raise the table to the second altar.\n\n1. Build a Starlight Crafting Altar: four times the table's starlight (4,000) and twice its gathering.\n2. It makes every table recipe and its own: NEI's Starlight Crafting Altar page lists them.\n\n§9Codex:§r The Starlight Crafting Altar\n§9Wiki:§r Starlight Crafting Altar",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8199,6 +8419,88 @@
     "0:10": {
      "questIDHigh:4": -76342482317387813,
      "questIDLow:4": -7702202473918583097
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Let the forge feed the sky.\n\n1. Make an Ember-charged lens on the altar and set it above a table or generator.\n2. Feed it ember from an emitter (the Ember art): x2 starlight at night, and a little by day.\n3. Without ember it still works as a Dawnstone lens (x1.25).\n\n§9Codex:§r The Ember-charged Lens\n§9Wiki:§r Lenses",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiermagic:starlight_lens"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lThe Ember-charged Lens",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -469576542892893645,
+   "questIDLow:4": -8446728889054321991,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiermagic:starlight_lens"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -76342482317387813,
+     "questIDLow:4": -7702202473918583097
     },
     "1:10": {
      "questIDHigh:4": 0,
@@ -8217,7 +8519,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Attune a Resonant crystal to a constellation in tonight's sky. It needs ember to stay warm.",
+     "desc:8": "Build the altar where the forge and the sky meet.\n\n1. Build an Attunement Altar under the open night sky.\n2. Feed it ember from an emitter: it needs 4,000 ember and 2,000 starlight for each attunement.\n3. Next: a Resonant crystal to lay on it.\n\n§9Codex:§r The Attunement Altar\n§9Wiki:§r Attunement Altar and Astral Nexus",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8319,7 +8621,89 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Attune your first gem and socket it at the Socketing Table.",
+     "desc:8": "Raise a crystal the constellations will answer to.\n\n1. Engrave a Starmetal lens in an HV laser engraver.\n2. On the Starlight Crafting Altar, a tier-2 Starlit Crystal under the Starmetal lens, in stainless steel and Duskmetal with advanced circuits, becomes a Resonant (tier 3) crystal.\n3. The altar keeps the crystal's size, purity and cut: they carry into the gem.\n\n§9Codex:§r Resonant Crystals\n§9Wiki:§r Rock Crystal, Aquamarine and Marble",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 3,
+      "OreDict:8": "",
+      "id:8": "valiermagic:starlit_crystal"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lResonant Crystals",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -175726626214096589,
+   "questIDLow:4": -6416813549983862366,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiermagic:starlit_crystal"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -175726626214096589,
+     "questIDLow:4": -6416813549983862366
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Attune your first gem.\n\n1. Lay the Resonant crystal on the Attunement Altar at night. It turns to a constellation you know in tonight's sky; sneak-right-click with an empty hand to choose another.\n2. A minute later the gem is ready. Keep the altar fed with ember or it slips back.\n3. Socket the gem at the Socketing Table. Each constellation has its own gift.\n\n§9Codex:§r Constellation Gems\n§9Wiki:§r Constellation gems",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8369,13 +8753,37 @@
      "ignoreNBT:1": 1,
      "index:3": 0,
      "partialMatch:1": 1,
-     "requireOnlyOneItem:1": 0,
+     "requireOnlyOneItem:1": 1,
      "requiredItems:9": {
       "0:10": {
        "Count:3": 1,
        "Damage:2": 3,
-       "OreDict:8": "gemConstellation",
+       "OreDict:8": "",
+       "id:8": "valiermagic:gem_aevitas"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
        "id:8": "valiermagic:gem_armara"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiermagic:gem_discidia"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiermagic:gem_evorsio"
+      },
+      "4:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiermagic:gem_vicio"
       }
      },
      "taskID:8": "bq_standard:retrieval"
@@ -8401,7 +8809,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Set a gem on a Ritual Pedestal and let its constellation work the land around it.",
+     "desc:8": "Let a constellation work the land.\n\n1. Build a Ritual Pedestal under the open sky and set a gem on it.\n2. It works its ritual once a second for 2 starlight: Growth, Harvest, the Furnace, the Quarry and more.\n3. Feed it ember to double its reach. Put a chest beside it for what it gathers.\n\n§9Codex:§r Rituals\n§9Wiki:§r Ritual Pedestal and rituals",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8467,6 +8875,74 @@
   {
    "preRequisites:9": {
     "0:10": {
+     "questIDHigh:4": 3855192714079654081,
+     "questIDLow:4": -8207716083040565757
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Lay a constellation into a forged tool part.\n\n1. Lay a forged head, binding or handle on the Attunement Altar instead of a crystal.\n2. It takes the altar's constellation as a trait that acts like that gem, at level 4.\n3. A head holds one such trait, a binding two. Assemble the tool at the Dawnstone Anvil.\n\n§9Codex:§r Attuned Parts\n§9Wiki:§r Part infusion: attuned and starlit tool parts",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:attunement_altar"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lAttuned Parts",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -6120482791069428500,
+   "questIDLow:4": -5276747211583375736,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
      "questIDHigh:4": 42839230506621146,
      "questIDLow:4": -7544435351482525461
     },
@@ -8487,7 +8963,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The third altar, standing inside its four pillars.",
+     "desc:8": "Raise the third altar inside its pillars.\n\n1. Build the Celestial Crafting Altar.\n2. At each corner, two blocks out, stack two Marble Pillars and cap them with a block of Starmetal.\n3. Inside its pillars it holds 16,000 starlight and gathers four times what a table does.\n\n§9Codex:§r The Celestial Crafting Altar\n§9Wiki:§r Celestial Crafting Altar",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8589,7 +9065,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "2,048 volts from the sky.",
+     "desc:8": "Build the EV generator.\n\n1. Make the Mk IV from the Mk III with an EV hull, data circuits, titanium and two Starmetal lenses.\n2. It sends 2,048 V at one amp and gathers twenty times the Mk I's sky.\n\n§9Codex:§r Starlight Generator Mk IV\n§9Wiki:§r Starlight Generators (Mk I to Mk XIII)",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8675,7 +9151,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A Starlight Collector on the roof feeds the workshop below.",
+     "desc:8": "Bring starlight indoors.\n\n1. Put a Starlight Collector on your roof, under the open sky: it gathers 100 times a table.\n2. Once a second it shares with every starlight user within 8 blocks, even under a roof.\n3. Relays pass it on, 8 blocks at a time. The light flows one way: sky, relays, work.\n\n§9Codex:§r The Starlight Network\n§9Wiki:§r Starlight Network: Collector, Relay, Celestial Array",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8781,7 +9257,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Grow a crystal past what the ground allows.",
+     "desc:8": "Grow a crystal past what the ground allows.\n\n1. Build a Crystal Growth Pool and fill it with liquid starlight.\n2. Lay in a crystal or a gem: each minute it drinks 250 mB and grows, twice as fast under the night sky.\n3. It grows to size 800, twice the ground's: a full-grown gem is two and a half times as strong.\n\n§9Codex:§r The Crystal Growth Pool\n§9Wiki:§r Crystal Growth Pool",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8883,7 +9359,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Every constellation in tonight's sky at once, and Star Charts for your team.",
+     "desc:8": "See the whole night sky at once.\n\n1. Build an Observatory and use it under the open night sky: every constellation in tonight's sky is yours.\n2. Feed it paper: it draws Star Charts of tonight's constellations, one every 30 seconds of night.\n\n§9Codex:§r The Observatory\n§9Wiki:§r Observatory",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -8949,6 +9425,74 @@
   {
    "preRequisites:9": {
     "0:10": {
+     "questIDHigh:4": -1338888900889585195,
+     "questIDLow:4": -5309955533478314941
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Soak starlight into a forged tool part.\n\n1. Lay a forged part in the Crystal Growth Pool instead of a crystal.\n2. Each 250 mB of liquid starlight soaks one starlit level into it, up to 6.\n3. A starlit tool mines faster and strikes harder by night.\n\n§9Codex:§r Starlit Infusion\n§9Wiki:§r Part infusion: attuned and starlit tool parts",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:luv_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lStarlit Infusion",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 4452998413120131722,
+   "questIDLow:4": -8499099139397187492,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
      "questIDHigh:4": 5747288336601864259,
      "questIDLow:4": -5207729054456389155
     },
@@ -8969,7 +9513,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Attune yourself to a great constellation with the Astral Sigil.",
+     "desc:8": "Attune yourself to a great constellation.\n\n1. Use the Astral Sigil at night: you attune to the next great constellation in tonight's sky.\n2. Each minute under the open night sky deepens it, up to level 10. Sneak-use the Sigil to see how deep.\n3. Aevitas mends, Armara shields, Discidia sharpens, Evorsio quickens the pick, Vicio the feet.\n\n§9Codex:§r Attunement of the Self\n§9Wiki:§r Astral Sigil: attunement of the self",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9075,7 +9619,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Step from gateway to gateway under the open sky.",
+     "desc:8": "Step from gateway to gateway.\n\n1. Build two Astral Gateways and tune both with a Star Chart of the same constellation.\n2. Step onto one under the open sky and use it: you arrive at the next of your gateways, for 2,000 starlight.\n3. Only your own gateways link. Keep the space above the far one clear.\n\n§9Codex:§r The Astral Gateway\n§9Wiki:§r Astral Gateway and Gate of Worlds",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9177,7 +9721,75 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Eight collectors' worth, sixteen blocks of reach.",
+     "desc:8": "Make a forged tool unbreakable.\n\n1. Weave a forged tool to Reinforced III at the Dawnstone Anvil (the Ember art's Reinforcing Mesh).\n2. On the Celestial altar, lay it in the middle, ringed by four UV circuits, two UV Field Generators and two Eventide plates.\n3. Feed the altar 32,000 starlight and 16,000 ember while it works. The tool comes out Eternal and mended, and stays unbreakable through any part swap.\n\n§9Codex:§r Eternal Tools\n§9Wiki:§r Eternal tools (unbreakable)",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:celestial_altar"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§3§lEternal Tools",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -4371666643179710930,
+   "questIDLow:4": -5285587185108946004,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 6493600246107953609,
+     "questIDLow:4": -7120396037199002287
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Eight collectors' worth, sixteen blocks of reach.\n\n1. Join two Starlight Collectors round a celestial crystal in Neutronium.\n2. The Array gathers 800 times a table and shares with every starlight user within 16 blocks.\n\n§9Codex:§r The Celestial Array\n§9Wiki:§r Starlight Network: Collector, Relay, Celestial Array",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9279,7 +9891,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Gateways that cross into every world.",
+     "desc:8": "Gateways that cross into every world.\n\n1. Bind two Astral Gateways round a Celestial Array into a Gate of Worlds.\n2. It links with every gate of yours tuned to the same constellation in any world, for 8,000 starlight.\n3. It needs the open sky on the side you leave from.\n\n§9Codex:§r The Gate of Worlds\n§9Wiki:§r Astral Gateway and Gate of Worlds",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9381,7 +9993,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Attune to any constellation you know, by day or night.",
+     "desc:8": "Attune to any constellation, day or night.\n\n1. Build the Astral Nexus: an Attunement Altar that holds all sixteen constellations at once.\n2. It attunes to any constellation you know, by day or night, under a roof or not, four times as fast.\n3. Feed it starlight from the network and twice the ember.\n\n§9Codex:§r The Astral Nexus\n§9Wiki:§r Attunement Altar and Astral Nexus",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9483,7 +10095,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "UMV power from liquid starlight.",
+     "desc:8": "Burn liquid starlight for UMV power.\n\n1. Build a Celestial Engine and pipe liquid starlight into it.\n2. It burns 100 mB a tick, day and night, and sends one amp of UMV to the machine beside it.\n\n§9Codex:§r The Celestial Engine\n§9Wiki:§r Celestial Engine",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9585,7 +10197,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A night sky of your own, by day and underground.",
+     "desc:8": "A night sky of your own.\n\n1. Build a Firmament Ward and keep it warm with ember (50 a second).\n2. Every gatherer within 24 blocks drinks as under a full night sky: by day, under a roof, underground.\n\n§9Codex:§r The Firmament Ward\n§9Wiki:§r Firmament Ward",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9667,7 +10279,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The end of the sky-craft, at the last age. One per team.",
+     "desc:8": "The end of the sky-craft, at the last age.\n\n1. Raise the Throne of Stars and keep it lit with ember. Each team may raise one.\n2. Within 32 blocks every gatherer drinks twice as much, and every player carries all five great gifts at level 10.\n\n§9Codex:§r The Throne of Stars\n§9Wiki:§r Throne of Stars",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9751,5 +10363,5 @@
    }
   }
  ],
- "version": "8f53ca5feb2fa0ec"
+ "version": "886817a3d36c6dc1"
 }

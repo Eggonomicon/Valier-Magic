@@ -4,7 +4,7 @@
     {
       "key": "starlight.discovery",
       "name": "§2§lDiscovery",
-      "desc": "The Astral Tome opens the codex's Starlight tab: the night sky, starlight and the constellations.\n[note]Hold it and right-click.[/note]",
+      "desc": "Open the Valier Codex on its Starlight tab.\n\n1. Craft an Astral Tome: a book and an aquamarine.\n2. Right-click it. The codex opens on the Starlight tab: gold research is known, blue can be learned next.\n3. Research is learned by doing. Keep the codex at hand and watch it fill in.\n\n§9Codex:§r Discovery\n§9Wiki:§r Your first starlight",
       "icon": {
         "id": "valiermagic:astral_tome",
         "damage": 0
@@ -16,15 +16,14 @@
       ],
       "tasks": [
         {
-          "type": "retrieval",
+          "type": "crafting",
           "items": [
             {
               "id": "valiermagic:astral_tome",
               "damage": 0,
               "count": 1
             }
-          ],
-          "consume": false
+          ]
         }
       ],
       "rewards": [
@@ -53,17 +52,46 @@
       "visibility": "NORMAL"
     },
     {
+      "key": "starlight.wand",
+      "name": "§2§lThe Resonating Wand",
+      "desc": "Craft the wand that finds crystal and good ground.\n\n1. Craft a Resonating Wand: steel rods, aquamarine and an ender pearl.\n2. Hold it: Rock Crystal ore within 24 blocks shows through the rock.\n3. On a clear night, right-click under the open sky: the motes show how strongly starlight falls here.\n\n§9Codex:§r The Resonating Wand\n§9Wiki:§r Starlight and the night sky",
+      "icon": {
+        "id": "valiermagic:resonating_wand",
+        "damage": 0
+      },
+      "x": 264,
+      "y": 300,
+      "requires": [
+        "starlight.discovery"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiermagic:resonating_wand",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
       "key": "starlight.crystals",
       "name": "§2§lCrystal and Aquamarine",
-      "desc": "Find a Rock Crystal deep in solid stone, and Aquamarine in the sand beside water.",
+      "desc": "Find the first stones of the art.\n\n1. Aquamarine: in sand next to water, at y 48 to 66.\n2. Rock Crystal: deep in solid stone, at y 2 to 8, sealed away from caves. Follow the wand's glow.\n3. Every crystal is different: size, purity and cut. Crystals don't stack.\n\n§9Codex:§r Crystal and Aquamarine\n§9Wiki:§r Rock Crystal, Aquamarine and Marble",
       "icon": {
         "id": "valiermagic:rock_crystal",
         "damage": 0
       },
-      "x": 264,
-      "y": 312,
+      "x": 216,
+      "y": 336,
       "requires": [
-        "starlight.discovery"
+        "starlight.wand"
       ],
       "tasks": [
         {
@@ -91,27 +119,26 @@
     {
       "key": "starlight.table",
       "name": "§2§lThe Luminous Crafting Table",
-      "desc": "Build a Luminous Crafting Table under the open sky. It gathers starlight and crafts while it has enough.",
+      "desc": "Build the first altar under the open sky.\n\n1. Craft it: a crafting table, a rock crystal, aquamarine, steel plates, marble bricks and an LV circuit.\n2. Place it where the wand shows strong starlight, under the open sky. Higher ground helps.\n3. At night it fills with starlight, up to 1,000. WAILA shows how much it holds.\n\n§9Codex:§r The Luminous Crafting Table\n§9Wiki:§r Luminous Crafting Table",
       "icon": {
         "id": "valiermagic:luminous_table",
         "damage": 0
       },
-      "x": 216,
-      "y": 360,
+      "x": 264,
+      "y": 372,
       "requires": [
         "starlight.crystals"
       ],
       "tasks": [
         {
-          "type": "retrieval",
+          "type": "crafting",
           "items": [
             {
               "id": "valiermagic:luminous_table",
               "damage": 0,
               "count": 1
             }
-          ],
-          "consume": false
+          ]
         }
       ],
       "rewards": [
@@ -130,15 +157,45 @@
       "visibility": "CHAIN"
     },
     {
+      "key": "starlight.starlit_crystal",
+      "name": "§2§lCrafting by Starlight",
+      "desc": "Craft your first recipe by starlight: a Starlit Crystal.\n\n1. Lay a Rock Crystal in the table's grid as NEI's Luminous Crafting Table page shows.\n2. Once the table holds the recipe's starlight it crafts over time into the output slot.\n3. The table remembers the pattern: pipes can refill the cells crafting empties.\n\n§9Codex:§r Crafting by Starlight\n§9Wiki:§r Luminous Crafting Table",
+      "icon": {
+        "id": "valiermagic:starlit_crystal",
+        "damage": 1
+      },
+      "x": 216,
+      "y": 408,
+      "requires": [
+        "starlight.table"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starlit_crystal",
+              "damage": 1,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
       "key": "starlight.generator1",
       "name": "§2§lStarlight Generator",
-      "desc": "Turn starlight into GregTech power at night: 64 EU for each starlight.",
+      "desc": "Turn starlight into GregTech power.\n\n1. Build a Starlight Generator Mk I under the open sky.\n2. It gathers twice what a table does and pays 64 EU per starlight, at most 32 EU/t (one amp of LV).\n3. Put a machine or a cable beside it. It works at night: bank power for the day.\n\n§9Codex:§r Starlight Generator\n§9Wiki:§r Starlight Generators (Mk I to Mk XIII)",
       "icon": {
         "id": "valiermagic:starlight_generator",
         "damage": 0
       },
       "x": 264,
-      "y": 408,
+      "y": 444,
       "requires": [
         "starlight.table"
       ],
@@ -162,7 +219,7 @@
     {
       "key": "starlight.lightwell",
       "name": "§6§lThe Lightwell",
-      "desc": "Liquid starlight from a crystal and the night sky.",
+      "desc": "Make liquid starlight.\n\n1. Build a Lightwell under the open sky and give it a catalyst: a Rock Crystal or an Aquamarine.\n2. Starlight turns the catalyst's charge into liquid starlight, 20 mB per starlight, into an 8,000 mB tank.\n3. Take the fluid from any side with pipes or a bucket.\n\n§9Codex:§r The Lightwell\n§9Wiki:§r Lightwell and liquid starlight",
       "icon": {
         "id": "valiermagic:lightwell",
         "damage": 0
@@ -209,13 +266,13 @@
     {
       "key": "starlight.starmetal",
       "name": "§6§lStarmetal",
-      "desc": "Bathe iron dust in liquid starlight in a chemical bath, then smelt it in an electric blast furnace.",
+      "desc": "Make star-touched iron.\n\n1. Bathe iron dust in liquid starlight in a chemical bath: Starmetal dust.\n2. Smelt the dust in an MV electric blast furnace (1,800 K): Starmetal ingots.\n\n§9Codex:§r Starmetal\n§9Wiki:§r Starmetal",
       "icon": {
         "id": "valiermagic:starlight_generator",
         "damage": 1
       },
       "x": 456,
-      "y": 312,
+      "y": 300,
       "requires": [
         "starlight.lightwell"
       ],
@@ -240,27 +297,26 @@
     {
       "key": "starlight.looking_glass",
       "name": "§6§lThe Looking Glass",
-      "desc": "Hold it up to the open night sky: one of tonight's constellations, each time you look.",
+      "desc": "Learn your first constellation.\n\n1. Craft a Looking Glass: a glass lens and an aquamarine eyepiece in Starmetal.\n2. On a clear night, hold it up to the open sky for a moment: you learn one of tonight's constellations.\n3. Look again on other nights. The five great ones are up every night; others come and go.\n\n§9Codex:§r The Looking Glass\n§9Wiki:§r Constellations",
       "icon": {
         "id": "valiermagic:looking_glass",
         "damage": 0
       },
       "x": 408,
-      "y": 360,
+      "y": 336,
       "requires": [
         "starlight.starmetal"
       ],
       "tasks": [
         {
-          "type": "retrieval",
+          "type": "crafting",
           "items": [
             {
               "id": "valiermagic:looking_glass",
               "damage": 0,
               "count": 1
             }
-          ],
-          "consume": false
+          ]
         }
       ],
       "rewards": [
@@ -281,13 +337,13 @@
     {
       "key": "starlight.altar",
       "name": "§6§lThe Starlight Crafting Altar",
-      "desc": "The table grown up: four times the starlight, twice the gathering, and its own recipes.",
+      "desc": "Raise the table to the second altar.\n\n1. Build a Starlight Crafting Altar: four times the table's starlight (4,000) and twice its gathering.\n2. It makes every table recipe and its own: NEI's Starlight Crafting Altar page lists them.\n\n§9Codex:§r The Starlight Crafting Altar\n§9Wiki:§r Starlight Crafting Altar",
       "icon": {
         "id": "valiermagic:starlight_altar",
         "damage": 0
       },
       "x": 456,
-      "y": 408,
+      "y": 372,
       "requires": [
         "starlight.starmetal"
       ],
@@ -309,9 +365,39 @@
       "visibility": "CHAIN"
     },
     {
+      "key": "starlight.ember_lens",
+      "name": "§6§lThe Ember-charged Lens",
+      "desc": "Let the forge feed the sky.\n\n1. Make an Ember-charged lens on the altar and set it above a table or generator.\n2. Feed it ember from an emitter (the Ember art): x2 starlight at night, and a little by day.\n3. Without ember it still works as a Dawnstone lens (x1.25).\n\n§9Codex:§r The Ember-charged Lens\n§9Wiki:§r Lenses",
+      "icon": {
+        "id": "valiermagic:starlight_lens",
+        "damage": 1
+      },
+      "x": 408,
+      "y": 408,
+      "requires": [
+        "starlight.altar"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starlight_lens",
+              "damage": 1,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
       "key": "starlight.attunement",
       "name": "§5§lThe Attunement Altar",
-      "desc": "Attune a Resonant crystal to a constellation in tonight's sky. It needs ember to stay warm.",
+      "desc": "Build the altar where the forge and the sky meet.\n\n1. Build an Attunement Altar under the open night sky.\n2. Feed it ember from an emitter: it needs 4,000 ember and 2,000 starlight for each attunement.\n3. Next: a Resonant crystal to lay on it.\n\n§9Codex:§r The Attunement Altar\n§9Wiki:§r Attunement Altar and Astral Nexus",
       "icon": {
         "id": "valiermagic:attunement_altar",
         "damage": 0
@@ -356,15 +442,15 @@
       "visibility": "NORMAL"
     },
     {
-      "key": "starlight.gem",
-      "name": "§5§lA Constellation Gem",
-      "desc": "Attune your first gem and socket it at the Socketing Table.",
+      "key": "starlight.resonant",
+      "name": "§5§lResonant Crystals",
+      "desc": "Raise a crystal the constellations will answer to.\n\n1. Engrave a Starmetal lens in an HV laser engraver.\n2. On the Starlight Crafting Altar, a tier-2 Starlit Crystal under the Starmetal lens, in stainless steel and Duskmetal with advanced circuits, becomes a Resonant (tier 3) crystal.\n3. The altar keeps the crystal's size, purity and cut: they carry into the gem.\n\n§9Codex:§r Resonant Crystals\n§9Wiki:§r Rock Crystal, Aquamarine and Marble",
       "icon": {
-        "id": "valiermagic:gem_armara",
+        "id": "valiermagic:starlit_crystal",
         "damage": 3
       },
       "x": 648,
-      "y": 312,
+      "y": 300,
       "requires": [
         "starlight.attunement"
       ],
@@ -373,10 +459,9 @@
           "type": "retrieval",
           "items": [
             {
-              "id": "valiermagic:gem_armara",
+              "id": "valiermagic:starlit_crystal",
               "damage": 3,
-              "count": 1,
-              "ore": "gemConstellation"
+              "count": 1
             }
           ],
           "consume": false
@@ -387,15 +472,66 @@
       "visibility": "CHAIN"
     },
     {
+      "key": "starlight.gem",
+      "name": "§5§lA Constellation Gem",
+      "desc": "Attune your first gem.\n\n1. Lay the Resonant crystal on the Attunement Altar at night. It turns to a constellation you know in tonight's sky; sneak-right-click with an empty hand to choose another.\n2. A minute later the gem is ready. Keep the altar fed with ember or it slips back.\n3. Socket the gem at the Socketing Table. Each constellation has its own gift.\n\n§9Codex:§r Constellation Gems\n§9Wiki:§r Constellation gems",
+      "icon": {
+        "id": "valiermagic:gem_armara",
+        "damage": 3
+      },
+      "x": 600,
+      "y": 336,
+      "requires": [
+        "starlight.resonant"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:gem_aevitas",
+              "damage": 3,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:gem_armara",
+              "damage": 3,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:gem_discidia",
+              "damage": 3,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:gem_evorsio",
+              "damage": 3,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:gem_vicio",
+              "damage": 3,
+              "count": 1
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
       "key": "starlight.ritual",
       "name": "§5§lRituals",
-      "desc": "Set a gem on a Ritual Pedestal and let its constellation work the land around it.",
+      "desc": "Let a constellation work the land.\n\n1. Build a Ritual Pedestal under the open sky and set a gem on it.\n2. It works its ritual once a second for 2 starlight: Growth, Harvest, the Furnace, the Quarry and more.\n3. Feed it ember to double its reach. Put a chest beside it for what it gathers.\n\n§9Codex:§r Rituals\n§9Wiki:§r Ritual Pedestal and rituals",
       "icon": {
         "id": "valiermagic:ritual_pedestal",
         "damage": 0
       },
-      "x": 600,
-      "y": 360,
+      "x": 648,
+      "y": 372,
       "requires": [
         "starlight.gem"
       ],
@@ -417,9 +553,32 @@
       "visibility": "CHAIN"
     },
     {
+      "key": "starlight.part_attunement",
+      "name": "§5§lAttuned Parts",
+      "desc": "Lay a constellation into a forged tool part.\n\n1. Lay a forged head, binding or handle on the Attunement Altar instead of a crystal.\n2. It takes the altar's constellation as a trait that acts like that gem, at level 4.\n3. A head holds one such trait, a binding two. Assemble the tool at the Dawnstone Anvil.\n\n§9Codex:§r Attuned Parts\n§9Wiki:§r Part infusion: attuned and starlit tool parts",
+      "icon": {
+        "id": "valiermagic:attunement_altar",
+        "damage": 0
+      },
+      "x": 600,
+      "y": 408,
+      "requires": [
+        "starlight.gem"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox",
+          "items": []
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
       "key": "starlight.celestial_altar",
       "name": "§1§lThe Celestial Crafting Altar",
-      "desc": "The third altar, standing inside its four pillars.",
+      "desc": "Raise the third altar inside its pillars.\n\n1. Build the Celestial Crafting Altar.\n2. At each corner, two blocks out, stack two Marble Pillars and cap them with a block of Starmetal.\n3. Inside its pillars it holds 16,000 starlight and gathers four times what a table does.\n\n§9Codex:§r The Celestial Crafting Altar\n§9Wiki:§r Celestial Crafting Altar",
       "icon": {
         "id": "valiermagic:celestial_altar",
         "damage": 0
@@ -466,13 +625,13 @@
     {
       "key": "starlight.generator4",
       "name": "§1§lStarlight Generator Mk IV",
-      "desc": "2,048 volts from the sky.",
+      "desc": "Build the EV generator.\n\n1. Make the Mk IV from the Mk III with an EV hull, data circuits, titanium and two Starmetal lenses.\n2. It sends 2,048 V at one amp and gathers twenty times the Mk I's sky.\n\n§9Codex:§r Starlight Generator Mk IV\n§9Wiki:§r Starlight Generators (Mk I to Mk XIII)",
       "icon": {
         "id": "valiermagic:starlight_generator",
         "damage": 3
       },
       "x": 840,
-      "y": 312,
+      "y": 300,
       "requires": [
         "starlight.celestial_altar"
       ],
@@ -496,7 +655,7 @@
     {
       "key": "starlight.network",
       "name": "§9§lThe Starlight Network",
-      "desc": "A Starlight Collector on the roof feeds the workshop below.",
+      "desc": "Bring starlight indoors.\n\n1. Put a Starlight Collector on your roof, under the open sky: it gathers 100 times a table.\n2. Once a second it shares with every starlight user within 8 blocks, even under a roof.\n3. Relays pass it on, 8 blocks at a time. The light flows one way: sky, relays, work.\n\n§9Codex:§r The Starlight Network\n§9Wiki:§r Starlight Network: Collector, Relay, Celestial Array",
       "icon": {
         "id": "valiermagic:starlight_node",
         "damage": 0
@@ -543,7 +702,7 @@
     {
       "key": "starlight.pool",
       "name": "§d§lThe Crystal Growth Pool",
-      "desc": "Grow a crystal past what the ground allows.",
+      "desc": "Grow a crystal past what the ground allows.\n\n1. Build a Crystal Growth Pool and fill it with liquid starlight.\n2. Lay in a crystal or a gem: each minute it drinks 250 mB and grows, twice as fast under the night sky.\n3. It grows to size 800, twice the ground's: a full-grown gem is two and a half times as strong.\n\n§9Codex:§r The Crystal Growth Pool\n§9Wiki:§r Crystal Growth Pool",
       "icon": {
         "id": "valiermagic:luv_machine",
         "damage": 0
@@ -590,13 +749,13 @@
     {
       "key": "starlight.observatory",
       "name": "§d§lThe Observatory",
-      "desc": "Every constellation in tonight's sky at once, and Star Charts for your team.",
+      "desc": "See the whole night sky at once.\n\n1. Build an Observatory and use it under the open night sky: every constellation in tonight's sky is yours.\n2. Feed it paper: it draws Star Charts of tonight's constellations, one every 30 seconds of night.\n\n§9Codex:§r The Observatory\n§9Wiki:§r Observatory",
       "icon": {
         "id": "valiermagic:luv_machine",
         "damage": 1
       },
       "x": 1224,
-      "y": 312,
+      "y": 300,
       "requires": [
         "starlight.network"
       ],
@@ -618,9 +777,32 @@
       "visibility": "CHAIN"
     },
     {
+      "key": "starlight.starlit_infusion",
+      "name": "§d§lStarlit Infusion",
+      "desc": "Soak starlight into a forged tool part.\n\n1. Lay a forged part in the Crystal Growth Pool instead of a crystal.\n2. Each 250 mB of liquid starlight soaks one starlit level into it, up to 6.\n3. A starlit tool mines faster and strikes harder by night.\n\n§9Codex:§r Starlit Infusion\n§9Wiki:§r Part infusion: attuned and starlit tool parts",
+      "icon": {
+        "id": "valiermagic:luv_machine",
+        "damage": 0
+      },
+      "x": 1176,
+      "y": 336,
+      "requires": [
+        "starlight.pool"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox",
+          "items": []
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
       "key": "starlight.sigil",
       "name": "§c§lAttunement of the Self",
-      "desc": "Attune yourself to a great constellation with the Astral Sigil.",
+      "desc": "Attune yourself to a great constellation.\n\n1. Use the Astral Sigil at night: you attune to the next great constellation in tonight's sky.\n2. Each minute under the open night sky deepens it, up to level 10. Sneak-use the Sigil to see how deep.\n3. Aevitas mends, Armara shields, Discidia sharpens, Evorsio quickens the pick, Vicio the feet.\n\n§9Codex:§r Attunement of the Self\n§9Wiki:§r Astral Sigil: attunement of the self",
       "icon": {
         "id": "valiermagic:astral_sigil",
         "damage": 0
@@ -667,7 +849,7 @@
     {
       "key": "starlight.gateway",
       "name": "§3§lThe Astral Gateway",
-      "desc": "Step from gateway to gateway under the open sky.",
+      "desc": "Step from gateway to gateway.\n\n1. Build two Astral Gateways and tune both with a Star Chart of the same constellation.\n2. Step onto one under the open sky and use it: you arrive at the next of your gateways, for 2,000 starlight.\n3. Only your own gateways link. Keep the space above the far one clear.\n\n§9Codex:§r The Astral Gateway\n§9Wiki:§r Astral Gateway and Gate of Worlds",
       "icon": {
         "id": "valiermagic:astral_gateway",
         "damage": 0
@@ -712,9 +894,32 @@
       "visibility": "NORMAL"
     },
     {
+      "key": "starlight.eternal",
+      "name": "§3§lEternal Tools",
+      "desc": "Make a forged tool unbreakable.\n\n1. Weave a forged tool to Reinforced III at the Dawnstone Anvil (the Ember art's Reinforcing Mesh).\n2. On the Celestial altar, lay it in the middle, ringed by four UV circuits, two UV Field Generators and two Eventide plates.\n3. Feed the altar 32,000 starlight and 16,000 ember while it works. The tool comes out Eternal and mended, and stays unbreakable through any part swap.\n\n§9Codex:§r Eternal Tools\n§9Wiki:§r Eternal tools (unbreakable)",
+      "icon": {
+        "id": "valiermagic:celestial_altar",
+        "damage": 0
+      },
+      "x": 1608,
+      "y": 300,
+      "requires": [
+        "starlight.gateway"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox",
+          "items": []
+        }
+      ],
+      "rewards": [],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
       "key": "starlight.array",
       "name": "§4§lThe Celestial Array",
-      "desc": "Eight collectors' worth, sixteen blocks of reach.",
+      "desc": "Eight collectors' worth, sixteen blocks of reach.\n\n1. Join two Starlight Collectors round a celestial crystal in Neutronium.\n2. The Array gathers 800 times a table and shares with every starlight user within 16 blocks.\n\n§9Codex:§r The Celestial Array\n§9Wiki:§r Starlight Network: Collector, Relay, Celestial Array",
       "icon": {
         "id": "valiermagic:starlight_node",
         "damage": 2
@@ -760,7 +965,7 @@
     {
       "key": "starlight.world_gate",
       "name": "§a§lThe Gate of Worlds",
-      "desc": "Gateways that cross into every world.",
+      "desc": "Gateways that cross into every world.\n\n1. Bind two Astral Gateways round a Celestial Array into a Gate of Worlds.\n2. It links with every gate of yours tuned to the same constellation in any world, for 8,000 starlight.\n3. It needs the open sky on the side you leave from.\n\n§9Codex:§r The Gate of Worlds\n§9Wiki:§r Astral Gateway and Gate of Worlds",
       "icon": {
         "id": "valiermagic:astral_gateway",
         "damage": 1
@@ -806,7 +1011,7 @@
     {
       "key": "starlight.nexus",
       "name": "§2§lThe Astral Nexus",
-      "desc": "Attune to any constellation you know, by day or night.",
+      "desc": "Attune to any constellation, day or night.\n\n1. Build the Astral Nexus: an Attunement Altar that holds all sixteen constellations at once.\n2. It attunes to any constellation you know, by day or night, under a roof or not, four times as fast.\n3. Feed it starlight from the network and twice the ember.\n\n§9Codex:§r The Astral Nexus\n§9Wiki:§r Attunement Altar and Astral Nexus",
       "icon": {
         "id": "valiermagic:attunement_altar",
         "damage": 1
@@ -852,7 +1057,7 @@
     {
       "key": "starlight.engine",
       "name": "§e§lThe Celestial Engine",
-      "desc": "UMV power from liquid starlight.",
+      "desc": "Burn liquid starlight for UMV power.\n\n1. Build a Celestial Engine and pipe liquid starlight into it.\n2. It burns 100 mB a tick, day and night, and sends one amp of UMV to the machine beside it.\n\n§9Codex:§r The Celestial Engine\n§9Wiki:§r Celestial Engine",
       "icon": {
         "id": "valiermagic:endgame_machine",
         "damage": 0
@@ -898,13 +1103,13 @@
     {
       "key": "starlight.ward",
       "name": "§e§lThe Firmament Ward",
-      "desc": "A night sky of your own, by day and underground.",
+      "desc": "A night sky of your own.\n\n1. Build a Firmament Ward and keep it warm with ember (50 a second).\n2. Every gatherer within 24 blocks drinks as under a full night sky: by day, under a roof, underground.\n\n§9Codex:§r The Firmament Ward\n§9Wiki:§r Firmament Ward",
       "icon": {
         "id": "valiermagic:endgame_machine",
         "damage": 1
       },
       "x": 2376,
-      "y": 312,
+      "y": 300,
       "requires": [
         "starlight.engine"
       ],
@@ -928,7 +1133,7 @@
     {
       "key": "starlight.throne",
       "name": "§b§lThe Throne of Stars",
-      "desc": "The end of the sky-craft, at the last age. One per team.",
+      "desc": "The end of the sky-craft, at the last age.\n\n1. Raise the Throne of Stars and keep it lit with ember. Each team may raise one.\n2. Within 32 blocks every gatherer drinks twice as much, and every player carries all five great gifts at level 10.\n\n§9Codex:§r The Throne of Stars\n§9Wiki:§r Throne of Stars",
       "icon": {
         "id": "valiermagic:endgame_machine",
         "damage": 2
