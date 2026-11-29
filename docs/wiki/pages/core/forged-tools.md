@@ -4,7 +4,7 @@ school: core
 ages: [steam, lv, mv, hv, ev]
 systems: [forged-tools, sockets]
 items: [valiermagic:forged_pickaxe, valiermagic:forged_axe, valiermagic:forged_shovel, valiermagic:forged_sword]
-shots: [wiki-item-forged_pickaxe_0.png, wiki-item-forged_sword_0.png, wiki-codex-page-confluence.forged_tools.png, wiki-codex-page-confluence.forged_repair.png]
+shots: [wiki-forged-gallery.png, wiki-forged-held.png, wiki-item-forged_pickaxe_0.png, wiki-item-forged_sword_0.png, wiki-codex-page-confluence.forged_tools.png, wiki-codex-page-confluence.forged_repair.png]
 codex: confluence.forged_tools
 quests: [embers.forged_tools]
 ---

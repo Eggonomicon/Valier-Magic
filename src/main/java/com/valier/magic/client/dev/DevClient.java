@@ -118,8 +118,11 @@ public final class DevClient {
                 .contains("mainmenu");
     }
 
+    /** {@code -Dvaliermagic.devclient.offset=N}: every scene N blocks further east (to test far-out scenes). */
+    private static final int OFFSET = Integer.getInteger("valiermagic.devclient.offset", 0);
+
     public static int sceneX(int index) {
-        return 64 + index * 48;
+        return OFFSET + 64 + index * 48;
     }
 
     public static final int SCENE_Y = 4, SCENE_Z = 0;

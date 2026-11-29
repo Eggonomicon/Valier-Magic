@@ -83,7 +83,12 @@ public final class DevShots {
                 // the camera looks along (yaw, pitch) at the block's centre
                 double fx = -Math.sin(ry) * Math.cos(rp), fy = -Math.sin(rp), fz = Math.cos(ry) * Math.cos(rp);
                 DevClient.camera(mc, cx - fx * d, cy - fy * d, cz - fz * d, yaw, pitch);
-                if (t == 0) framesAt = DevClient.frames;
+                // the block must have reached the client's world: after a long stretch of screen-only shots the scene
+                // never arrived once and 78 shots saved empty sky; now such a shot fails ("never got ready") instead
+                if (t == 0 || mc.theWorld == null || mc.theWorld.getBlock(x, y, z) != block) {
+                    framesAt = DevClient.frames;
+                    return false;
+                }
                 return t >= 40 && DevClient.frames - framesAt >= 20; // chunks drawn, not just ticks gone by
             }
         };
@@ -125,7 +130,22 @@ public final class DevShots {
 
     /** The Codex at a tab, with {@code done} the research shown as done (the rest available or locked from it). */
     public static DevClient.Shot codexMap(String file, String tabId, Collection<String> done) {
-        return withResearch(gui(file, () -> new GuiResearchMap(tabId), 6), done);
+        return withResearch(gui(file, () -> startOfTab(tabId), 6), done);
+    }
+
+    /**
+     * The tab opened on the start of its tree (its first columns, the middle of its rows) at the furthest zoom a
+     * player can use (0.5): a tab runs to a hundred columns, which no zoom fits on one screen.
+     */
+    static GuiResearchMap startOfTab(String tabId) {
+        int minC = Integer.MAX_VALUE, minR = Integer.MAX_VALUE, maxR = Integer.MIN_VALUE;
+        for (Research r : Codex.all()) if (r.tab != null && r.tab.id.equals(tabId)) {
+            minC = Math.min(minC, r.col);
+            minR = Math.min(minR, r.row);
+            maxR = Math.max(maxR, r.row);
+        }
+        if (minC != Integer.MAX_VALUE) GuiResearchMap.centerOn(tabId, minC + 6, (minR + maxR) / 2, 0.5F);
+        return new GuiResearchMap(tabId);
     }
 
     /** One research's page, everything done (so every page and its recipes show). */

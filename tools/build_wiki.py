@@ -54,6 +54,8 @@ def collect(run):
         im = Image.open(p).convert("RGB")
         if p.name.startswith("wiki-item-"):
             im = crop_card(im)
+        elif p.name.startswith("wiki-block-"):
+            im = crop_scene(im)
         im.save(img_out / (p.stem + ".webp"), "WEBP", quality=82, method=6)
         n += 1
     src = run / "valiermagic-wiki"
@@ -84,6 +86,36 @@ def crop_card(im):
         return im
     m = 12
     return im.crop((max(0, x0 - m), max(0, y0 - m), min(w, x1 + m), min(h, y1 + m)))
+
+
+def crop_scene(im, aspect=16 / 9, grow=1.8, least=360):
+    """A block placed on the flat dev world: crop a 16:9 box round what is neither grass nor sky (the block and what it
+    built), so a single block isn't a speck in a field. The horizon band (top third) is ignored: far mobs stand there."""
+    w, h = im.size
+    px = im.load()
+    xs, ys = [], []
+    for y in range(h // 3, h, 2):
+        for x in range(0, w, 2):
+            r, g, b = px[x, y]
+            grass = g >= r and g > b and r < 150 and g < 170
+            sky = b > r + 15 and b >= g
+            if not grass and not sky:
+                xs.append(x)
+                ys.append(y)
+    if len(xs) < 20:
+        return im
+    xs.sort()
+    ys.sort()
+    k = len(xs) // 100  # drop the outer 1% each side: stray pixels, the hotbar's edge
+    x0, x1, y0, y1 = xs[k], xs[-1 - k], ys[k], ys[-1 - k]
+    cw = max((x1 - x0) * grow, (y1 - y0) * grow * aspect, least * aspect)
+    cw = min(cw, w)
+    ch = min(cw / aspect, h)
+    cw = ch * aspect
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    left = min(max(0, cx - cw / 2), w - cw)
+    top = min(max(0, cy - ch / 2), h - ch)
+    return im.crop((int(left), int(top), int(left + cw), int(top + ch)))
 
 
 # ---------------------------------------------------------------- sources
@@ -259,7 +291,7 @@ td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 .grid{display:inline-grid;grid-template-columns:repeat(3,40px);gap:2px;margin-right:16px;vertical-align:middle}
 .grid div{width:40px;height:40px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;
 justify-content:center}.grid img{width:32px;height:32px;image-rendering:pixelated}.ing img{width:24px;height:24px;
-vertical-align:middle;image-rendering:pixelated}.list{columns:2}.list li{break-inside:avoid}code{background:var(--panel);
+vertical-align:middle;image-rendering:pixelated}.list{columns:2}.list li{break-inside:avoid}.research{list-style:none;padding:0;columns:1}.research li{margin:6px 0}.research summary{cursor:pointer;font-weight:600}.research .shots{margin:8px 0 14px}code{background:var(--panel);
 padding:1px 4px;border-radius:4px}blockquote{border-left:3px solid var(--ember);margin:0;padding:4px 14px;color:var(--dim)}
 footer{color:var(--dim);font-size:13px;text-align:center;padding:30px}
 """
@@ -522,9 +554,27 @@ class Site:
             out.append(f"<h2>{html.escape(tab)}</h2>")
             if (WIKI / shot).exists():
                 out.append(f'<p><img src="{root}{shot}" alt="" loading="lazy"></p>')
-            out.append("<ul class=list>" + "".join(f'<li id="{r["id"]}">{html.escape(r["title"])}</li>' for r in rs) +
-                       "</ul>")
+            items = []
+            for r in rs:
+                figs = self.research_spreads(r["id"], root)
+                title = html.escape(r["title"])
+                items.append(f'<li id="{r["id"]}"><details><summary>{title}</summary>{figs}</details></li>' if figs
+                             else f'<li id="{r["id"]}">{title}</li>')
+            out.append("<ul class=research>" + "".join(items) + "</ul>")
         return "".join(out)
+
+    def research_spreads(self, rid, root):
+        """Every spread of a research's Codex page, as the dev client shot them (<file>, <file>-2, ...)."""
+        first = WIKI / "images" / f"wiki-codex-page-{rid}.webp"
+        if not first.exists():
+            return ""
+        files = [first.name]
+        n = 2
+        while (WIKI / "images" / f"wiki-codex-page-{rid}-{n}.webp").exists():
+            files.append(f"wiki-codex-page-{rid}-{n}.webp")
+            n += 1
+        return '<div class="shots">' + "".join(
+            f'<figure><img src="{root}images/{f}" alt="" loading="lazy"></figure>' for f in files) + "</div>"
 
     def all_quests(self, root):
         out = []
@@ -579,7 +629,7 @@ td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 .grid div{width:40px;height:40px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;
 justify-content:center;overflow:hidden}.grid img{width:32px;height:32px;image-rendering:pixelated}
 .ing img{width:24px;height:24px;vertical-align:middle;image-rendering:pixelated}.list{columns:2;column-gap:28px}
-@media (max-width:640px){.list{columns:1}}.list li{break-inside:avoid}code{background:var(--panel);padding:1px 4px;border-radius:4px}
+@media (max-width:640px){.list{columns:1}}.list li{break-inside:avoid}.research{list-style:none;padding:0;columns:1}.research li{margin:6px 0}.research summary{cursor:pointer;font-weight:600}.research .shots{margin:8px 0 14px}code{background:var(--panel);padding:1px 4px;border-radius:4px}
 blockquote{border-left:3px solid var(--ember);margin:0;padding:4px 14px;color:var(--dim)}
 footer{color:var(--dim);font-size:13px;text-align:center;padding:30px 16px}a:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 """

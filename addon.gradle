@@ -88,6 +88,8 @@ if (project.hasProperty("valierDevClient")) {
         systemProperty("valiermagic.devclient", "true")
         // -PvalierShots=embers-16,embers-17 takes only those shots
         if (project.hasProperty("valierShots")) systemProperty("valiermagic.devclient.only", project.property("valierShots"))
+        // -PvalierSceneOffset=N: every scene N blocks further east (to test far-out scenes)
+        if (project.hasProperty("valierSceneOffset")) systemProperty("valiermagic.devclient.offset", project.property("valierSceneOffset"))
         // -PvalierWiki: every block, item, research and quest shot plus run/valiermagic-wiki/ (dump.json, icons)
         if (project.hasProperty("valierWiki")) systemProperty("valiermagic.wiki", "true")
         args("--width", "1280", "--height", "720")

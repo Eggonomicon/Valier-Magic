@@ -17,11 +17,43 @@ final class DevStubs {
 
     static void register() {
         if (!Loader.isModLoaded("enhancedlootbags"))
-            GameRegistry.registerItem(new LootBag(), "lootbag", "enhancedlootbags");
-        if (!Loader.isModLoaded("dreamcraft")) {
+            as("enhancedlootbags", () -> GameRegistry.registerItem(new LootBag(), "lootbag"));
+        if (!Loader.isModLoaded("dreamcraft")) as("dreamcraft", () -> {
             String[] coins = { "CoinDarkWizard", "CoinDarkWizardI", "CoinDarkWizardII", "CoinDarkWizardIII",
                 "CoinDarkWizardIV" };
-            for (int i = 0; i < coins.length; i++) GameRegistry.registerItem(new Coin(i), coins[i], "dreamcraft");
+            for (int i = 0; i < coins.length; i++) GameRegistry.registerItem(new Coin(i), coins[i]);
+        });
+    }
+
+    /**
+     * FML names an item after the mod being loaded and ignores registerItem's mod id (these came out as
+     * valiermagic:lootbag, so the quest pages still showed "Item Placeholder"): for a stand-in under another mod's
+     * name, a dummy container with that id is the active one for the moment.
+     */
+    static void as(String modId, Runnable register) {
+        Object controller = null, before = null;
+        java.lang.reflect.Field active = null;
+        try {
+            java.lang.reflect.Field f = Loader.class.getDeclaredField("modController");
+            f.setAccessible(true);
+            controller = f.get(Loader.instance());
+            active = controller.getClass()
+                .getDeclaredField("activeContainer");
+            active.setAccessible(true);
+            before = active.get(controller);
+            cpw.mods.fml.common.ModMetadata md = new cpw.mods.fml.common.ModMetadata();
+            md.modId = modId;
+            md.name = modId;
+            active.set(controller, new cpw.mods.fml.common.DummyModContainer(md));
+        } catch (Throwable t) {
+            active = null; // registered under our own id then: the page shows a placeholder, nothing worse
+        }
+        try {
+            register.run();
+        } finally {
+            if (active != null) try {
+                active.set(controller, before);
+            } catch (Throwable ignored) {}
         }
     }
 
