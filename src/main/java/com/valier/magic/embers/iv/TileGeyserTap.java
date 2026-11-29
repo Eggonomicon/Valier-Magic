@@ -75,14 +75,18 @@ public class TileGeyserTap extends TileBase implements IEmberStorage, IEmberLink
         }
         IEmberPacketTarget t = target();
         boolean sends = t != null && ember.getEmber() > 0;
-        if (sends && now - lastFire >= 20 && t.wantsPacket()) fire(now);
+        if (sends && now - lastFire >= 20 && t.wantsPacket()) fire(now, t);
         full = ember.getEmber() >= ember.getEmberCapacity() - 1e-9;
         if (g != null && !full) return 20;
         return sends ? 20 : MagicScheduler.SLEEP; // taking ember out, a link or a new neighbour wakes it
     }
 
-    private void fire(long now) {
+    private void fire(long now, IEmberPacketTarget t) {
         double v = Math.min(IvConfig.tapBurst, ember.getEmber());
+        // never more than the target has room for (a relay holds less than a burst): the rest would be lost
+        if (t instanceof com.valier.magic.energy.ember.IEmberStorage s)
+            v = Math.min(v, Math.max(0, s.getEmberCapacity() - s.getEmber()));
+        if (v <= 1e-9) return;
         ember.removeEmber(v, false);
         countOut(v);
         double dx = target[0] - xCoord, dy = target[1] - yCoord, dz = target[2] - zCoord,

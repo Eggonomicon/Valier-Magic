@@ -120,9 +120,9 @@ public final class IvRecipes {
             'E',
             Content.emitter);
 
-        // the Beam Cannon: an EV Focal Lens over an IV hull
+        // the Beam Cannon: an IV Focal Lens (raised in the IV assembler above) over an IV hull
         ItemStack lens = EvContent.focalLens == null ? new ItemStack(Items.ender_eye)
-            : new ItemStack(EvContent.focalLens, 1, 4);
+            : new ItemStack(EvContent.focalLens, 1, 5);
         EmbersRecipes.shaped(
             new ItemStack(IvContent.beamCannon),
             " L ",

@@ -157,6 +157,8 @@ public class ItemToolPart extends Item {
         }
         for (int k = 0; k < ToolParts.ALL_KINDS; k++) if (icons[k] == null) icons[k] = icons[0];
         itemIcon = icons[0];
+        glint = r.registerIcon("valiermagic:embers/forged/overlay_starlit");
+        blank = r.registerIcon("valiermagic:embers/forged/overlay_blank");
     }
 
     @Override
@@ -170,8 +172,43 @@ public class ItemToolPart extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack s, int pass) {
+        if (pass > 0) return 0xFFFFFF; // the starlit glint keeps its colour
         String m = s.hasTagCompound() ? s.getTagCompound()
             .getString(ToolParts.MATERIAL) : "";
         return m.isEmpty() ? 0xFFFFFF : ForgedMaterials.colour(m);
+    }
+
+    // ---- a second pass: a starry glint on parts with starlight in them (infused, or a starlit material)
+
+    @SideOnly(Side.CLIENT)
+    private IIcon glint, blank;
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean requiresMultipleRenderPasses() {
+        return true;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public int getRenderPasses(int meta) {
+        return 2;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(ItemStack s, int pass) {
+        if (pass == 0) return getIconFromDamage(s.getItemDamage());
+        return starlit(s) ? glint : blank;
+    }
+
+    static boolean starlit(ItemStack s) {
+        net.minecraft.nbt.NBTTagList own = ToolParts.traits(s);
+        for (int i = 0; i < own.tagCount(); i++) if (own.getCompoundTagAt(i)
+            .getString(ToolParts.ID)
+            .startsWith("sorcery.")) return true;
+        for (ForgedMaterials.MaterialTrait mt : ForgedMaterials.traits(ToolParts.material(s)))
+            if (mt.id.startsWith("sorcery.")) return true;
+        return false;
     }
 }

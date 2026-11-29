@@ -129,6 +129,22 @@
       "y:3": 144
      },
      "13:10": {
+      "questIDHigh:4": 2289930489321576248,
+      "questIDLow:4": -7249468305786957825,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 96,
+      "y:3": 192
+     },
+     "14:10": {
+      "questIDHigh:4": -921768213816322752,
+      "questIDLow:4": -8970934737963318667,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 192
+     },
+     "15:10": {
       "questIDHigh:4": 911036770132778454,
       "questIDLow:4": -8857610202973177118,
       "sizeX:3": 24,
@@ -136,7 +152,7 @@
       "x:3": 216,
       "y:3": 96
      },
-     "14:10": {
+     "16:10": {
       "questIDHigh:4": 6233399515372082594,
       "questIDLow:4": -8625645943069872328,
       "sizeX:3": 24,
@@ -144,7 +160,7 @@
       "x:3": 264,
       "y:3": 48
      },
-     "15:10": {
+     "17:10": {
       "questIDHigh:4": -6659541188567213519,
       "questIDLow:4": -9170032789570871443,
       "sizeX:3": 24,
@@ -152,7 +168,7 @@
       "x:3": 312,
       "y:3": 48
      },
-     "16:10": {
+     "18:10": {
       "questIDHigh:4": -7095080742099593626,
       "questIDLow:4": -6427536534722916844,
       "sizeX:3": 24,
@@ -160,7 +176,7 @@
       "x:3": 264,
       "y:3": 144
      },
-     "17:10": {
+     "19:10": {
       "questIDHigh:4": -4197370766789947248,
       "questIDLow:4": -7193833938179333137,
       "sizeX:3": 24,
@@ -168,7 +184,7 @@
       "x:3": 312,
       "y:3": 96
      },
-     "18:10": {
+     "20:10": {
       "questIDHigh:4": -1161465008844482305,
       "questIDLow:4": -5629335869507177257,
       "sizeX:3": 24,
@@ -176,7 +192,7 @@
       "x:3": 408,
       "y:3": 144
      },
-     "19:10": {
+     "21:10": {
       "questIDHigh:4": -925771516624940749,
       "questIDLow:4": -6270225368759106526,
       "sizeX:3": 24,
@@ -184,7 +200,7 @@
       "x:3": 456,
       "y:3": 144
      },
-     "20:10": {
+     "22:10": {
       "questIDHigh:4": -1484065068368701920,
       "questIDLow:4": -7115375809298327150,
       "sizeX:3": 24,
@@ -192,7 +208,7 @@
       "x:3": 456,
       "y:3": 96
      },
-     "21:10": {
+     "23:10": {
       "questIDHigh:4": 1943847076027916079,
       "questIDLow:4": -6744207207646466386,
       "sizeX:3": 24,
@@ -200,7 +216,23 @@
       "x:3": 504,
       "y:3": 96
      },
-     "22:10": {
+     "24:10": {
+      "questIDHigh:4": -2856713624979547873,
+      "questIDLow:4": -7151514321900298358,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 408,
+      "y:3": 192
+     },
+     "25:10": {
+      "questIDHigh:4": 8375915036863846902,
+      "questIDLow:4": -4787352561628015941,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 456,
+      "y:3": 192
+     },
+     "26:10": {
       "questIDHigh:4": 1478503748812757880,
       "questIDLow:4": -5798874804633309530,
       "sizeX:3": 24,
@@ -208,7 +240,7 @@
       "x:3": 576,
       "y:3": 144
      },
-     "23:10": {
+     "27:10": {
       "questIDHigh:4": -2364313761187997798,
       "questIDLow:4": -9030684524558067930,
       "sizeX:3": 24,
@@ -216,7 +248,23 @@
       "x:3": 624,
       "y:3": 144
      },
-     "24:10": {
+     "28:10": {
+      "questIDHigh:4": -5689765746852602769,
+      "questIDLow:4": -6321270278093326186,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 576,
+      "y:3": 96
+     },
+     "29:10": {
+      "questIDHigh:4": -1876123385982002845,
+      "questIDLow:4": -7465034448703517549,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 624,
+      "y:3": 96
+     },
+     "30:10": {
       "questIDHigh:4": 1648573513554221178,
       "questIDLow:4": -4746936539022007311,
       "sizeX:3": 24,
@@ -224,7 +272,7 @@
       "x:3": 720,
       "y:3": 0
      },
-     "25:10": {
+     "31:10": {
       "questIDHigh:4": 1832844540386956279,
       "questIDLow:4": -5291800225420595266,
       "sizeX:3": 24,
@@ -232,7 +280,7 @@
       "x:3": 768,
       "y:3": 0
      },
-     "26:10": {
+     "32:10": {
       "questIDHigh:4": -49764488242636600,
       "questIDLow:4": -9042501311784195461,
       "sizeX:3": 24,
@@ -240,15 +288,7 @@
       "x:3": 720,
       "y:3": 48
      },
-     "27:10": {
-      "questIDHigh:4": -921768213816322752,
-      "questIDLow:4": -8970934737963318667,
-      "sizeX:3": 24,
-      "sizeY:3": 24,
-      "x:3": 168,
-      "y:3": 96
-     },
-     "28:10": {
+     "33:10": {
       "questIDHigh:4": 8969828527100810273,
       "questIDLow:4": -5242343503177281601,
       "sizeX:3": 24,
@@ -256,7 +296,7 @@
       "x:3": 768,
       "y:3": 48
      },
-     "29:10": {
+     "34:10": {
       "questIDHigh:4": -2142541023194030519,
       "questIDLow:4": -7135563283077359615,
       "sizeX:3": 24,
@@ -264,7 +304,7 @@
       "x:3": 816,
       "y:3": 48
      },
-     "30:10": {
+     "35:10": {
       "questIDHigh:4": -6463585914351099999,
       "questIDLow:4": -9109456229138274722,
       "sizeX:3": 24,
@@ -272,7 +312,7 @@
       "x:3": 816,
       "y:3": 96
      },
-     "31:10": {
+     "36:10": {
       "questIDHigh:4": 653914847185297069,
       "questIDLow:4": -7208336529059172619,
       "sizeX:3": 24,
@@ -280,7 +320,7 @@
       "x:3": 864,
       "y:3": 0
      },
-     "32:10": {
+     "37:10": {
       "questIDHigh:4": 2596357694798779037,
       "questIDLow:4": -5576966111916014481,
       "sizeX:3": 24,
@@ -288,7 +328,7 @@
       "x:3": 912,
       "y:3": 0
      },
-     "33:10": {
+     "38:10": {
       "questIDHigh:4": 3840738670779259652,
       "questIDLow:4": -9196762784927922760,
       "sizeX:3": 24,
@@ -296,7 +336,7 @@
       "x:3": 960,
       "y:3": 0
      },
-     "34:10": {
+     "39:10": {
       "questIDHigh:4": -6940890249157847040,
       "questIDLow:4": -7613310709330689836,
       "sizeX:3": 24,
@@ -304,7 +344,7 @@
       "x:3": 864,
       "y:3": 96
      },
-     "35:10": {
+     "40:10": {
       "questIDHigh:4": 2089114986587709259,
       "questIDLow:4": -5508811154548296800,
       "sizeX:3": 24,
@@ -312,7 +352,7 @@
       "x:3": 1008,
       "y:3": 0
      },
-     "36:10": {
+     "41:10": {
       "questIDHigh:4": -4189497436860689217,
       "questIDLow:4": -8993856747382982410,
       "sizeX:3": 24,
@@ -320,7 +360,7 @@
       "x:3": 1056,
       "y:3": 0
      },
-     "37:10": {
+     "42:10": {
       "questIDHigh:4": -3843550461001313719,
       "questIDLow:4": -8028395644875230345,
       "sizeX:3": 24,
@@ -328,7 +368,7 @@
       "x:3": 1008,
       "y:3": 96
      },
-     "38:10": {
+     "43:10": {
       "questIDHigh:4": 8055829796240055679,
       "questIDLow:4": -7334941756787103344,
       "sizeX:3": 24,
@@ -336,7 +376,7 @@
       "x:3": 1152,
       "y:3": 0
      },
-     "39:10": {
+     "44:10": {
       "questIDHigh:4": -1419611820366737077,
       "questIDLow:4": -5761471554626271472,
       "sizeX:3": 24,
@@ -344,7 +384,7 @@
       "x:3": 1152,
       "y:3": 96
      },
-     "40:10": {
+     "45:10": {
       "questIDHigh:4": 6591725414191160178,
       "questIDLow:4": -8320473260552521497,
       "sizeX:3": 24,
@@ -352,7 +392,7 @@
       "x:3": 1296,
       "y:3": 0
      },
-     "41:10": {
+     "46:10": {
       "questIDHigh:4": -3520154678255266742,
       "questIDLow:4": -8318277905485990128,
       "sizeX:3": 24,
@@ -360,7 +400,7 @@
       "x:3": 1344,
       "y:3": 0
      },
-     "42:10": {
+     "47:10": {
       "questIDHigh:4": 4821823127696136901,
       "questIDLow:4": -8785555894451334284,
       "sizeX:3": 24,
@@ -368,7 +408,7 @@
       "x:3": 1296,
       "y:3": 96
      },
-     "43:10": {
+     "48:10": {
       "questIDHigh:4": -7681223427952189613,
       "questIDLow:4": -4773709720305020477,
       "sizeX:3": 24,
@@ -376,7 +416,7 @@
       "x:3": 1440,
       "y:3": 0
      },
-     "44:10": {
+     "49:10": {
       "questIDHigh:4": -2736110679580651220,
       "questIDLow:4": -6231521349130822477,
       "sizeX:3": 24,
@@ -384,7 +424,7 @@
       "x:3": 1488,
       "y:3": 0
      },
-     "45:10": {
+     "50:10": {
       "questIDHigh:4": -995897411045204419,
       "questIDLow:4": -7128491829342170290,
       "sizeX:3": 24,
@@ -392,7 +432,7 @@
       "x:3": 1440,
       "y:3": 96
      },
-     "46:10": {
+     "51:10": {
       "questIDHigh:4": 5542846188242621066,
       "questIDLow:4": -6919722706443346255,
       "sizeX:3": 24,
@@ -400,7 +440,7 @@
       "x:3": 1584,
       "y:3": 0
      },
-     "47:10": {
+     "52:10": {
       "questIDHigh:4": -2370436968755800403,
       "questIDLow:4": -5281378279280465939,
       "sizeX:3": 24,
@@ -408,7 +448,7 @@
       "x:3": 1632,
       "y:3": 0
      },
-     "48:10": {
+     "53:10": {
       "questIDHigh:4": -1678001123363431054,
       "questIDLow:4": -7707007737662352418,
       "sizeX:3": 24,
@@ -416,7 +456,7 @@
       "x:3": 1584,
       "y:3": 96
      },
-     "49:10": {
+     "54:10": {
       "questIDHigh:4": 8129448644736475091,
       "questIDLow:4": -5239490944005266244,
       "sizeX:3": 24,
@@ -424,7 +464,7 @@
       "x:3": 1728,
       "y:3": 0
      },
-     "50:10": {
+     "55:10": {
       "questIDHigh:4": -7673716379873092764,
       "questIDLow:4": -6230518800693848932,
       "sizeX:3": 24,
@@ -432,7 +472,7 @@
       "x:3": 1776,
       "y:3": 0
      },
-     "51:10": {
+     "56:10": {
       "questIDHigh:4": -5151603783151559602,
       "questIDLow:4": -8136533761725162059,
       "sizeX:3": 24,
@@ -440,7 +480,7 @@
       "x:3": 1728,
       "y:3": 96
      },
-     "52:10": {
+     "57:10": {
       "questIDHigh:4": -2878472449646241280,
       "questIDLow:4": -6311352807604473152,
       "sizeX:3": 24,
@@ -448,7 +488,7 @@
       "x:3": 1872,
       "y:3": 0
      },
-     "53:10": {
+     "58:10": {
       "questIDHigh:4": 2731107989717734924,
       "questIDLow:4": -5919632176395159408,
       "sizeX:3": 24,
@@ -456,7 +496,7 @@
       "x:3": 1920,
       "y:3": 0
      },
-     "54:10": {
+     "59:10": {
       "questIDHigh:4": -3134680261812133980,
       "questIDLow:4": -9137842197955117894,
       "sizeX:3": 24,
@@ -464,7 +504,7 @@
       "x:3": 1872,
       "y:3": 96
      },
-     "55:10": {
+     "60:10": {
       "questIDHigh:4": -4085705736373773154,
       "questIDLow:4": -8908382862891373171,
       "sizeX:3": 24,
@@ -472,7 +512,7 @@
       "x:3": 2016,
       "y:3": 0
      },
-     "56:10": {
+     "61:10": {
       "questIDHigh:4": -4460704506969173438,
       "questIDLow:4": -5110432605761666971,
       "sizeX:3": 24,
@@ -480,7 +520,7 @@
       "x:3": 2064,
       "y:3": 0
      },
-     "57:10": {
+     "62:10": {
       "questIDHigh:4": 5732273428110266961,
       "questIDLow:4": -7008805743124013385,
       "sizeX:3": 24,
@@ -488,7 +528,7 @@
       "x:3": 2016,
       "y:3": 96
      },
-     "58:10": {
+     "63:10": {
       "questIDHigh:4": -8881603377396819085,
       "questIDLow:4": -5823940425744075367,
       "sizeX:3": 24,
@@ -496,7 +536,7 @@
       "x:3": 2064,
       "y:3": 96
      },
-     "59:10": {
+     "64:10": {
       "questIDHigh:4": -4226285399747898677,
       "questIDLow:4": -6597954561767956559,
       "sizeX:3": 24,
@@ -504,7 +544,7 @@
       "x:3": 216,
       "y:3": 264
      },
-     "60:10": {
+     "65:10": {
       "questIDHigh:4": 1994142329312336309,
       "questIDLow:4": -6918896080762181351,
       "sizeX:3": 24,
@@ -512,7 +552,7 @@
       "x:3": 264,
       "y:3": 300
      },
-     "61:10": {
+     "66:10": {
       "questIDHigh:4": 6271888862611005030,
       "questIDLow:4": -4979966729219461811,
       "sizeX:3": 24,
@@ -520,7 +560,7 @@
       "x:3": 216,
       "y:3": 336
      },
-     "62:10": {
+     "67:10": {
       "questIDHigh:4": 1178471383336507854,
       "questIDLow:4": -5419239035889700597,
       "sizeX:3": 24,
@@ -528,7 +568,7 @@
       "x:3": 264,
       "y:3": 372
      },
-     "63:10": {
+     "68:10": {
       "questIDHigh:4": 6893319655609816449,
       "questIDLow:4": -6841357503609291543,
       "sizeX:3": 24,
@@ -536,7 +576,7 @@
       "x:3": 216,
       "y:3": 408
      },
-     "64:10": {
+     "69:10": {
       "questIDHigh:4": -7885529925521614187,
       "questIDLow:4": -5224078846194247611,
       "sizeX:3": 24,
@@ -544,7 +584,7 @@
       "x:3": 264,
       "y:3": 444
      },
-     "65:10": {
+     "70:10": {
       "questIDHigh:4": -1489406847160790640,
       "questIDLow:4": -5375751381128939491,
       "sizeX:3": 24,
@@ -552,7 +592,7 @@
       "x:3": 408,
       "y:3": 264
      },
-     "66:10": {
+     "71:10": {
       "questIDHigh:4": -8666388854530485079,
       "questIDLow:4": -8026224793885093941,
       "sizeX:3": 24,
@@ -560,7 +600,7 @@
       "x:3": 456,
       "y:3": 300
      },
-     "67:10": {
+     "72:10": {
       "questIDHigh:4": 6371467879468455531,
       "questIDLow:4": -8738072102286056236,
       "sizeX:3": 24,
@@ -568,7 +608,7 @@
       "x:3": 408,
       "y:3": 336
      },
-     "68:10": {
+     "73:10": {
       "questIDHigh:4": -76342482317387813,
       "questIDLow:4": -7702202473918583097,
       "sizeX:3": 24,
@@ -576,7 +616,7 @@
       "x:3": 456,
       "y:3": 372
      },
-     "69:10": {
+     "74:10": {
       "questIDHigh:4": -469576542892893645,
       "questIDLow:4": -8446728889054321991,
       "sizeX:3": 24,
@@ -584,7 +624,7 @@
       "x:3": 408,
       "y:3": 408
      },
-     "70:10": {
+     "75:10": {
       "questIDHigh:4": -5686793276680283339,
       "questIDLow:4": -8150100047282820925,
       "sizeX:3": 24,
@@ -592,7 +632,7 @@
       "x:3": 600,
       "y:3": 264
      },
-     "71:10": {
+     "76:10": {
       "questIDHigh:4": -175726626214096589,
       "questIDLow:4": -6416813549983862366,
       "sizeX:3": 24,
@@ -600,7 +640,7 @@
       "x:3": 648,
       "y:3": 300
      },
-     "72:10": {
+     "77:10": {
       "questIDHigh:4": 3855192714079654081,
       "questIDLow:4": -8207716083040565757,
       "sizeX:3": 24,
@@ -608,7 +648,7 @@
       "x:3": 600,
       "y:3": 336
      },
-     "73:10": {
+     "78:10": {
       "questIDHigh:4": 42839230506621146,
       "questIDLow:4": -7544435351482525461,
       "sizeX:3": 24,
@@ -616,7 +656,7 @@
       "x:3": 648,
       "y:3": 372
      },
-     "74:10": {
+     "79:10": {
       "questIDHigh:4": -6120482791069428500,
       "questIDLow:4": -5276747211583375736,
       "sizeX:3": 24,
@@ -624,7 +664,7 @@
       "x:3": 600,
       "y:3": 408
      },
-     "75:10": {
+     "80:10": {
       "questIDHigh:4": -8582588790292849229,
       "questIDLow:4": -7464370902575952100,
       "sizeX:3": 24,
@@ -632,7 +672,7 @@
       "x:3": 792,
       "y:3": 264
      },
-     "76:10": {
+     "81:10": {
       "questIDHigh:4": 3909735904888575573,
       "questIDLow:4": -8584006788072099235,
       "sizeX:3": 24,
@@ -640,7 +680,7 @@
       "x:3": 840,
       "y:3": 300
      },
-     "77:10": {
+     "82:10": {
       "questIDHigh:4": 3149248438044745681,
       "questIDLow:4": -5195546011669239623,
       "sizeX:3": 24,
@@ -648,7 +688,7 @@
       "x:3": 984,
       "y:3": 264
      },
-     "78:10": {
+     "83:10": {
       "questIDHigh:4": -1338888900889585195,
       "questIDLow:4": -5309955533478314941,
       "sizeX:3": 24,
@@ -656,7 +696,7 @@
       "x:3": 1176,
       "y:3": 264
      },
-     "79:10": {
+     "84:10": {
       "questIDHigh:4": 5747288336601864259,
       "questIDLow:4": -5207729054456389155,
       "sizeX:3": 24,
@@ -664,7 +704,7 @@
       "x:3": 1224,
       "y:3": 300
      },
-     "80:10": {
+     "85:10": {
       "questIDHigh:4": 4452998413120131722,
       "questIDLow:4": -8499099139397187492,
       "sizeX:3": 24,
@@ -672,7 +712,7 @@
       "x:3": 1176,
       "y:3": 336
      },
-     "81:10": {
+     "86:10": {
       "questIDHigh:4": 3530187893238488745,
       "questIDLow:4": -8113452326748951223,
       "sizeX:3": 24,
@@ -680,7 +720,7 @@
       "x:3": 1368,
       "y:3": 264
      },
-     "82:10": {
+     "87:10": {
       "questIDHigh:4": 6493600246107953609,
       "questIDLow:4": -7120396037199002287,
       "sizeX:3": 24,
@@ -688,7 +728,7 @@
       "x:3": 1560,
       "y:3": 264
      },
-     "83:10": {
+     "88:10": {
       "questIDHigh:4": -4371666643179710930,
       "questIDLow:4": -5285587185108946004,
       "sizeX:3": 24,
@@ -696,7 +736,7 @@
       "x:3": 1608,
       "y:3": 300
      },
-     "84:10": {
+     "89:10": {
       "questIDHigh:4": 26688122411114309,
       "questIDLow:4": -7309649358034241870,
       "sizeX:3": 24,
@@ -704,7 +744,7 @@
       "x:3": 1752,
       "y:3": 264
      },
-     "85:10": {
+     "90:10": {
       "questIDHigh:4": 3277842321854582796,
       "questIDLow:4": -6973386194106750066,
       "sizeX:3": 24,
@@ -712,7 +752,7 @@
       "x:3": 1944,
       "y:3": 264
      },
-     "86:10": {
+     "91:10": {
       "questIDHigh:4": 5115455707697861921,
       "questIDLow:4": -8570724965454351168,
       "sizeX:3": 24,
@@ -720,7 +760,7 @@
       "x:3": 2136,
       "y:3": 264
      },
-     "87:10": {
+     "92:10": {
       "questIDHigh:4": -5597989378822877008,
       "questIDLow:4": -5910377597998128589,
       "sizeX:3": 24,
@@ -728,7 +768,7 @@
       "x:3": 2328,
       "y:3": 264
      },
-     "88:10": {
+     "93:10": {
       "questIDHigh:4": 6084105487222986524,
       "questIDLow:4": -8273959866081519500,
       "sizeX:3": 24,
@@ -736,7 +776,7 @@
       "x:3": 2376,
       "y:3": 300
      },
-     "89:10": {
+     "94:10": {
       "questIDHigh:4": 8164897942608697084,
       "questIDLow:4": -8558577871728262942,
       "sizeX:3": 24,
@@ -772,7 +812,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Deep stone holds §6ember§r, the fire under the world. The Embers art of Valier Magic turns it into heat, molten metal and machines, and it opens in the Steam Age.\n\nThe §6Ancient Codex§r explains every Ember machine. Craft it from 2 Archaic Bricks and an Ancient Motive Core, both dropped by the Ancient Golems that guard Small Ruins deep underground.\n\n[note]You don't need the Codex to start: these quests walk you through the first machines.[/note]",
+     "desc:8": "§eGoal:§r Learn what the Embers art is and how the Codex teaches it.\n\n1. §6Ember§r is the fire under the world. Embers machines dig it out of the deep stone, send it along in bursts and spend it as heat on metal, machines and tools. The art opens in the Steam Age and grows with every GregTech tier.\n2. Your Codex (an §6Ancient Codex§r or an Astral Tome) shows every research on a map: gold is known, blue can be learned next. You learn by doing, so building what these quests ask fills it in.\n3. The Ancient Codex is crafted from 2 Archaic Bricks and an Ancient Motive Core, dropped by the Ancient Golems that guard Small Ruins deep underground. You don't need it to start: these quests walk you through the first machines.\n\nCodex: The Valier Codex\nWiki: Ancient Codex",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -867,7 +907,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Every Ember machine is built from §6Caminite§r. Mix 4 clay balls and a sand into 4 Caminite Blend, fire the blend into bricks, and set 4 bricks into a block of Caminite Bricks.\n\nValier makes 4 blend where Embers made 8, as GTNH halves cheap bulk recipes.",
+     "desc:8": "§eGoal:§r Make 4 blocks of Caminite Bricks, the stone every Ember machine is built from.\n\n1. Mix 4 clay balls and a sand in a crafting grid into 4 §6Caminite Blend§r (Valier makes 4 where Embers made 8, as GTNH halves cheap bulk recipes).\n2. Fire the blend in a furnace into Caminite Bricks.\n3. Set 4 bricks in a 2x2 grid for a block of §6Caminite Bricks§r. The Bore and the Copper Cell take 4 blocks each and the Dawnstone Anvil 3, and the Melter and Stamper want loose bricks, so make plenty.\n4. Press 4 blend in a 2x2 grid into a Raw Caminite Plate and fire it too: emitters, receptors, the Melter and the Superheater all take §6Caminite Plates§r.\n\nCodex: Caminite\nWiki: Caminite",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -938,13 +978,13 @@
    },
    "tasks:9": {
     "0:10": {
-     "autoConsume:1": 0,
-     "consume:1": 0,
-     "groupDetect:1": 0,
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
      "ignoreNBT:1": 1,
      "index:3": 0,
      "partialMatch:1": 1,
-     "requireOnlyOneItem:1": 0,
      "requiredItems:9": {
       "0:10": {
        "Count:3": 4,
@@ -953,7 +993,7 @@
        "id:8": "valiermagic:caminite_bricks"
       }
      },
-     "taskID:8": "bq_standard:retrieval"
+     "taskID:8": "bq_standard:crafting"
     }
    }
   },
@@ -976,7 +1016,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Ember Bore§r digs ember out of the deep stone. It only works at §6Y 7 or below§r, burns any furnace fuel (a coal lasts about 533 ticks) and tries a dig every 10 seconds, with a chance set by the ember density there.\n\nBuild it from Caminite Bricks, copper and iron plates and a Mechanical Core (iron and lead plates around a compass). Pipes or hoppers can take out what it digs.",
+     "desc:8": "§eGoal:§r Build an Ember Bore and set it digging near the bottom of the world.\n\n1. Craft a §6Mechanical Core§r (4 iron plates and a lead plate around a compass), then the §6Ember Bore§r: 4 Caminite Bricks, a copper plate, 3 iron plates and the core.\n2. Place it at §6Y 7 or below§r with room around it: it builds its own 3x3 frame and only digs that deep. Ember density there sets the chance of each dig, so read the Atmospheric Gauge first.\n3. Feed it any furnace fuel through a hopper or pipe (a coal lasts about 533 ticks) and take what it digs out the same way. It tries a dig every 10 seconds.\n\nCodex: Ember Bore\nWiki: Ember Bore",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -1085,7 +1125,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Each successful dig gives one piece: §6Ember Shards§r most of the time, §6Ember Crystals§r and §6Ember Grit§r a fifth of the time each.\n\nA Shard holds 400 ember and a Crystal 2400. Grit holds none of its own. Keep a few Crystals: tempering tools takes them later.",
+     "desc:8": "§eGoal:§r Collect one of each thing the Bore digs up.\n\n1. Each successful dig gives one piece: §6Ember Shards§r most of the time, §6Ember Crystals§r and §6Ember Grit§r a fifth of the time each.\n2. In the Activator a Shard burns into 400 ember and a Crystal into 2,400. Grit holds none of its own.\n3. Keep a stock of Crystals: tempering at the Dawnstone Anvil takes them (one for level 1, two for level 2), and so do the Superheater and the Mantle Jar. Shards go into Rune Stencils later.\n\nCodex: Ember Bore\nWiki: Ember Bore",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -1212,7 +1252,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Ember is not spread evenly, and the density drifts slowly over time. The §6Atmospheric Gauge§r reads it where you stand, so you can pick a good spot before you dig down for a Bore.\n\nCopper and iron plates around redstone dust.",
+     "desc:8": "§eGoal:§r Craft an Atmospheric Gauge and find a rich spot for your Bore.\n\n1. Craft it from copper and iron plates around redstone dust.\n2. Right-click with it to read the ember density where you stand. Density varies across the land and drifts slowly over time.\n3. Dig down and build your Bore where it reads high: the denser the ember, the more of its digs succeed.\n\nCodex: Ember Bore\nWiki: Ember Storage",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -1283,13 +1323,13 @@
    },
    "tasks:9": {
     "0:10": {
-     "autoConsume:1": 0,
-     "consume:1": 0,
-     "groupDetect:1": 0,
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
      "ignoreNBT:1": 1,
      "index:3": 0,
      "partialMatch:1": 1,
-     "requireOnlyOneItem:1": 0,
      "requiredItems:9": {
       "0:10": {
        "Count:3": 1,
@@ -1298,7 +1338,7 @@
        "id:8": "valiermagic:ember_detector"
       }
      },
-     "taskID:8": "bq_standard:retrieval"
+     "taskID:8": "bq_standard:crafting"
     }
    }
   },
@@ -1321,7 +1361,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Ember Activator§r turns Shards and Crystals into ember you can use. Feed them into the bottom by hand, hopper or pipe; every 2 seconds one burns into ember in the copper cage on top, which holds 16,000.\n\nEvery ember network starts here.",
+     "desc:8": "§eGoal:§r Build an Ember Activator and turn crystals into ember you can use.\n\n1. Craft it from 5 copper plates around a hammer, with iron plates and a furnace below.\n2. Feed Shards and Crystals into its bottom by hand, hopper or pipe. A pipe straight from the Bore keeps it going on its own.\n3. Every 2 seconds one burns into activated ember in the copper cage on top, which holds 16,000. Every ember network starts here.\n\nCodex: Ember Activator\nWiki: Ember Activator",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -1436,7 +1476,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Ember travels in bursts. An §6Ember Emitter§r pulls ember from the block behind it and, while it has a redstone signal, fires it at its linked §6Ember Receptor§r, which passes it into the block it sits on.\n\nLink them with the §6Tinker's Hammer§r: right-click the receptor first, then the emitter. Valier caps a link at 32 blocks.",
+     "desc:8": "§eGoal:§r Send ember from the Activator to another block with an emitter and a receptor.\n\n1. Craft a §6Tinker's Hammer§r (iron plates, a lead ingot and sticks), and 4 Emitters and 4 Receptors (copper rods or plates, iron plates and a Caminite Plate).\n2. Put an §6Ember Emitter§r on the Activator's cage: it pulls ember in and, while it has a redstone signal, fires it in bursts. Put an §6Ember Receptor§r on the block that should get it.\n3. Link the pair with the hammer: right-click the receptor first, then the emitter. A link reaches 32 blocks.\n\nCodex: Ember Transfer\nWiki: Ember Transport",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -1526,15 +1566,27 @@
        "Damage:2": 0,
        "OreDict:8": "",
        "id:8": "valiermagic:ember_receiver"
-      },
-      "2:10": {
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
        "Count:3": 1,
        "Damage:2": 0,
        "OreDict:8": "",
        "id:8": "valiermagic:tinker_hammer"
       }
      },
-     "taskID:8": "bq_standard:retrieval"
+     "taskID:8": "bq_standard:crafting"
     }
    }
   },
@@ -1557,7 +1609,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A §6Copper Cell§r stores 24,000 ember and takes it in and gives it out on every side. Put one between your Activator and your machines, so one load of Crystals keeps them busy for a while.\n\nA block of copper in Caminite Bricks and iron plates.",
+     "desc:8": "§eGoal:§r Build a Copper Cell to store ember between the Activator and your machines.\n\n1. Craft it from a block of copper inside Caminite Bricks and iron plates.\n2. It holds 24,000 ember. A receptor on it fills it; an emitter on it draws ember out to the next receptor.\n3. Put it between the Activator and your machines, so one load of Crystals keeps them busy for a while. A broken cell keeps its ember, and an Ember Dial on it shows how full it is.\n\nCodex: Copper Cell\nWiki: Ember Storage",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -1666,7 +1718,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Melter§r melts GregTech ores of every stone type, and ingots, dusts and plates, into GT molten metal, with ember for the heat.\n\n§eValier balance:§r an ore gives 288 mB, as much as a Steam Macerator's two crushed ores, for 400 ember. Aluminium won't melt: GTNH keeps it for the Electric Blast Furnace.",
+     "desc:8": "§eGoal:§r Build a Melter and melt your first ore into GregTech molten metal.\n\n1. Craft it from 4 loose Caminite Bricks, a Caminite Plate, copper and iron plates and a furnace. A receptor on its bottom block gives it ember.\n2. Put ores, ingots, dusts or plates into its top by hand or hopper. Each item costs 400 ember; an ore of any stone gives 288 mB, as much as a Steam Macerator's two crushed ores.\n3. Pipe the molten metal out of the top. It is GregTech's own, so GT pipes and the Fluid Solidifier take it too. Aluminium won't melt here: GTNH keeps it for the Electric Blast Furnace.\n\nCodex: Melter\nWiki: Melter",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -1775,7 +1827,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Stamper§r presses molten metal into shapes. Place it two blocks above a §6Stamp Base§r, put a stamp in it, give it ember and pipe molten metal into the base; a Bin under the base catches the results.\n\nStamps are Caminite Blend shapes fired in a furnace. §eValier balance:§r a bar takes 144 mB, a plate 216 mB (GT's Steam Age makes 2 plates from 3 ingots), and each press 160 ember.",
+     "desc:8": "§eGoal:§r Set up a Stamper and press molten metal into bars and plates.\n\n1. Shape a Bar Stamp and a Plate Stamp from Caminite Blend in a crafting grid and fire them in a furnace.\n2. Place a §6Stamp Base§r with a Bin under it, and hang the §6Stamper§r from a ceiling two blocks above it (one empty block between), facing down. Right-click the Stamper with a stamp and give it ember.\n3. Pipe molten metal from the Melter into the base. A bar takes 144 mB, a plate 216 mB (GT's Steam Age also makes 2 plates from 3 ingots), and each press 160 ember. The Bin catches what it makes.\n\nCodex: Stamper\nWiki: Stamper",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -1865,21 +1917,33 @@
        "Damage:2": 0,
        "OreDict:8": "",
        "id:8": "valiermagic:stamp_base"
-      },
-      "2:10": {
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
        "Count:3": 1,
        "Damage:2": 0,
        "OreDict:8": "",
        "id:8": "valiermagic:stamp_bar"
       },
-      "3:10": {
+      "1:10": {
        "Count:3": 1,
        "Damage:2": 0,
        "OreDict:8": "",
        "id:8": "valiermagic:stamp_plate"
       }
      },
-     "taskID:8": "bq_standard:retrieval"
+     "taskID:8": "bq_standard:crafting"
     }
    }
   },
@@ -1906,7 +1970,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Mixer Centrifuge§r mixes molten metals. Its key recipe is §6Dawnstone§r: equal molten copper and gold. Stamp it into ingots with the Bar Stamp.\n\nDawnstone is a real GregTech material, and in the Steam Age only the Mixer makes it (GT's own route is the LV mixer). It also mixes bronze at the hand-crafting ratio, 6 copper and 2 tin into 6.",
+     "desc:8": "§eGoal:§r Mix molten copper and gold into Dawnstone and stamp 4 ingots.\n\n1. Build the §6Mixer Centrifuge§r (iron plates, a copper plate and a Mechanical Core) and give its top block ember; it uses 4 ember a tick while it works.\n2. Each side of its bottom block is its own tank: pipe molten copper into one and molten gold into another, in equal amounts. Molten §6Dawnstone§r comes out of the top.\n3. Pipe it into the Stamp Base under the Bar Stamp. In the Steam Age only the Mixer makes Dawnstone (GT's own route is the LV mixer). It also mixes bronze, 6 copper and 2 tin into 6.\n\nCodex: Mixer Centrifuge\nWiki: Mixer Centrifuge",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -2021,7 +2085,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "On the §6Dawnstone Anvil§r a tool, weapon or armour piece becomes a host for augments. Put it on the anvil, add an §6Ancient Motive Core§r (an Ancient Golem drops one) and strike with the Tinker's Hammer: it learns to take heat.\n\nA host fills with heat as you use it. When it is full, temper it on the anvil with as many Ember Crystals as its next level; each level opens a socket, up to level 2 here.",
+     "desc:8": "§eGoal:§r Build the Dawnstone Anvil and prepare a tool to take heat.\n\n1. Craft the anvil from 3 Dawnstone plates (stamp them with the Plate Stamp) over Caminite Bricks, with a hammer.\n2. Find an §6Ancient Motive Core§r: the Ancient Golems that guard Small Ruins deep underground drop them.\n3. Right-click a tool, weapon or armour piece onto the anvil, then the core, and strike with the Tinker's Hammer: it learns to take heat, which it gathers as you mine, hit and get hit.\n4. When its heat is full, temper it on the anvil with Ember Crystals, one for level 1 and two for level 2. Each level opens a socket; the anvil stops at level 2.\n\nCodex: Heat\nWiki: Dawnstone Anvil",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -2098,21 +2162,33 @@
    },
    "tasks:9": {
     "0:10": {
-     "autoConsume:1": 0,
-     "consume:1": 0,
-     "groupDetect:1": 0,
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
      "ignoreNBT:1": 1,
      "index:3": 0,
      "partialMatch:1": 1,
-     "requireOnlyOneItem:1": 0,
      "requiredItems:9": {
       "0:10": {
        "Count:3": 1,
        "Damage:2": 0,
        "OreDict:8": "",
        "id:8": "valiermagic:dawnstone_anvil"
-      },
-      "1:10": {
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
        "Count:3": 1,
        "Damage:2": 0,
        "OreDict:8": "",
@@ -2142,7 +2218,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Augments go into a tempered host's sockets. The §6Superheater§r cooks the drops of what you mine with a chance of half its power, and makes your hits burn. A furnace gives one ingot per ore, so GregTech ore processing stays the better yield.\n\nSteam-tier augments are socketed in the crafting grid, and a GregTech hammer takes them out again, grade kept. Anything above Steam tier needs the Socketing Table.",
+     "desc:8": "§eGoal:§r Craft a Superheater and socket it into a tempered tool.\n\n1. Craft it from copper plates and Caminite Plates around an Ember Crystal, with a hammer.\n2. Put a tempered tool with a free socket and the augment together in a crafting grid: Steam augments socket by hand. A GregTech hammer takes the last augment out again, grade kept.\n3. It cooks the drops of what you mine with a chance of half its power, and your hits set targets alight. A furnace gives one ingot per ore, so GregTech ore processing stays the better yield.\n\nCodex: Superheater\nWiki: Augments",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -2213,19 +2289,273 @@
    },
    "tasks:9": {
     "0:10": {
-     "autoConsume:1": 0,
-     "consume:1": 0,
-     "groupDetect:1": 0,
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
      "ignoreNBT:1": 1,
      "index:3": 0,
      "partialMatch:1": 1,
-     "requireOnlyOneItem:1": 0,
      "requiredItems:9": {
       "0:10": {
        "Count:3": 1,
        "Damage:2": 0,
        "OreDict:8": "",
        "id:8": "valiermagic:superheater"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 7484125547980345525,
+     "questIDLow:4": -9110885466656525941
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Stamp the head of your first forged tool.\n\n1. Shape a part stamp from Caminite Blend for the head you want (pickaxe, axe, shovel or sword) and fire it in a furnace, as you did the Bar Stamp.\n2. Set it in the Stamper over molten metal from the Melter: a head takes two ingots' worth, a binding half of one, a handle one.\n3. A GregTech rod already is a handle and a GregTech ring a binding, of their own metal. The Melter takes only the soft metals: steel and better heads come from plates laid over the stamp in a GT assembler, which keeps the stamp.\n\nCodex: Forged Parts\nWiki: Forged Parts",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:tool_part"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lForged Parts",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 2289930489321576248,
+   "questIDLow:4": -7249468305786957825,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:tool_part"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiermagic:tool_part"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiermagic:tool_part"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiermagic:tool_part"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 2289930489321576248,
+     "questIDLow:4": -7249468305786957825
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Assemble a forged tool at the Dawnstone Anvil.\n\n1. Put a head on the Dawnstone Anvil with a binding and a handle beside it and strike once with the Tinker's Hammer.\n2. Alone it never beats the GregTech tool of its head's metal. Its edge is that it is a socket host whose tier comes from all three parts, so a good binding and handle open more sockets than a stick and string.\n3. When it breaks it keeps its parts and sockets: repair it on the anvil with plates or ingots of its head's metal (a quarter of its uses a strike), or strike a new part in and the old one comes back.\n\nCodex: Forged Tools\nWiki: Forged Tools",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:forged_pickaxe"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lForged Tools",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -921768213816322752,
+   "questIDLow:4": -8970934737963318667,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:forged_pickaxe"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:forged_axe"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:forged_shovel"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:forged_sword"
       }
      },
      "taskID:8": "bq_standard:retrieval"
@@ -2255,7 +2585,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Ember meets GregTech power. The §6Ember Dynamo§r turns 1 ember into 4 EU (32 V, up to 2 A); the §6Ember Kindler§r turns 8 EU into 1 ember, up to 128 EU a tick.\n\nBoth connect to GT cables and Valier Grid Plugs. A round trip loses half, so they move power between the arts; they don't make it.",
+     "desc:8": "§eGoal:§r Turn ember into GregTech power, and power back into ember.\n\n1. Build the §6Ember Dynamo§r (an LV hull, 2 LV motors, bronze plates, a receptor and a tin cable) and feed it from a receptor, or aim an emitter straight at it.\n2. It makes 4 EU from each ember, at 32 V and up to 2 A, into any GT cable, machine or Valier Grid Plug beside it.\n3. The §6Ember Kindler§r goes the other way: 8 EU of any voltage make 1 ember, up to 128 EU a tick, and emitters take it out. A round trip loses half, so they move power between the arts and never make it.\n\nCodex: Ember Dynamo\nWiki: Ember and EU",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -2370,7 +2700,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The bridge between the two arts. The §6Starfire Hearth§r burns 1 starlight into 8 ember; the §6Ember Prism§r condenses 32 ember into 1 starlight.\n\nStarlight comes from the Sorcery art, gathered under the night sky. The rates leave no free loop: the bridge carries energy, it doesn't make it. Both need Dawnstone plates and an LV circuit.",
+     "desc:8": "§eGoal:§r Build the bridge between ember and starlight.\n\n1. Both blocks take Dawnstone plates and an LV circuit, by hand with a wrench or in an LV assembler: the Hearth a Rock Crystal and 2 emitters, the Prism Aquamarine and 2 receptors.\n2. The §6Starfire Hearth§r draws starlight from a starlight store beside it and makes 8 ember from each; an emitter on it sends the ember on.\n3. The §6Ember Prism§r is filled by a receptor and turns every 32 ember into 1 starlight, which starlight devices draw from any side. The rates leave no free loop: the bridge carries energy, it doesn't make it.\n\nCodex: Starfire Hearth\nWiki: Ember-Starlight Bridge",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -2485,7 +2815,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Put a Sorcery §6Rock Crystal§r into a Starfire Hearth and it is fired with 1,000 of the hearth's ember into a §6Kindled Crystal§r, keeping the crystal's size, purity and cut.\n\nSocketed, it gives more heat from use and burning hits, scaled by the crystal's size. With a Superheater on the same host it completes the §6Hearthfire§r set: heat from use x1.5.",
+     "desc:8": "§eGoal:§r Fire a Rock Crystal into a Kindled Crystal in the Starfire Hearth.\n\n1. Put a Sorcery §6Rock Crystal§r into a working Starfire Hearth: it is fired with 1,000 of the hearth's ember.\n2. It keeps the crystal's size, purity and cut: size makes it strong, cut makes it grow, purity keeps its growth through tempering.\n3. Socket it into a host and it gathers heat faster and its blows burn. With a Superheater on the same host it completes the §6Hearthfire§r set: heat from use x1.5.\n\nCodex: Kindled Crystal\nWiki: Kindled Crystal",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -2604,7 +2934,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "From LV on, anything above Steam tier is socketed at the §6Socketing Table§r, and it costs both arts: 200 ember and 10 starlight, x1.6 per GT tier. An emitter feeds it ember; it takes starlight from a starlight store beside it (a Luminous Table or an Ember Prism), so you need the Sorcery art or the bridge too.\n\nA §6Fitted Socket Frame§r (LV) raises a socket to tier II. With a redstone signal the table takes the last socketed item out instead, grade kept.",
+     "desc:8": "§eGoal:§r Build the Socketing Table and make a Socket Frame (LV).\n\n1. Build the table (an LV hull, Dawnstone and steel plates, a Rock Crystal and LV circuits). A receptor on top feeds it ember; a starlight store beside it (a Luminous Table or an Ember Prism) gives starlight.\n2. Put the host in its first slot and a socketable or a frame in the second. Socketing costs 200 ember and 10 starlight, x1.6 for each GT tier (LV: 320 and 16); raising a socket with a frame costs twice that.\n3. The §6Socket Frame (LV)§r raises a socket to tier II, so it can hold LV socketables. With a redstone signal the table takes the last socketed item out instead, grade kept.\n\nCodex: Socketing Table\nWiki: Socketing Table",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -2725,7 +3055,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Rune Scribe§r cuts runes from GregTech plates: ember for the heat, starlight for the inscription. A Rune Stencil (kept) picks the rune, and the plate's metal sets its tier: steel makes LV runes.\n\nCut one steel rune: §aMending§r (mends the host as you use it), §eHaste§r (mining speed) or §9Warding§r (less damage taken).",
+     "desc:8": "§eGoal:§r Cut your first rune from steel plates at the Rune Scribe.\n\n1. Build the §6Rune Scribe§r (an LV hull, Dawnstone and steel plates, Aquamarine and LV circuits) and give it ember and starlight as you do the Socketing Table.\n2. Craft a §6Rune Stencil§r: paper and 2 Ember Shards around Aquamarine (Mending), redstone (Haste) or an iron plate (Warding). The stencil is kept.\n3. Put 2 steel plates and the stencil in. The plates' metal sets the tier: steel LV, aluminium MV, stainless steel HV. §aMending§r mends the host as you use it, §eHaste§r speeds mining, §9Warding§r turns blows aside.\n\nCodex: Rune Scribe\nWiki: Rune Scribe",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -2874,7 +3204,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The Dawnstone Anvil tempers hosts only to level 2. The §6Starforge§r takes them to levels 3 and 4, with ember for the heat and starlight for the quench; each level opens another socket.\n\nBuilt from an MV hull, MV circuits, Aquamarine and Duskmetal plates, the Dawnstone and Starmetal alloy. Pipes can feed it hosts and take them out.",
+     "desc:8": "§eGoal:§r Build the Starforge and temper a host past level 2.\n\n1. Build it from an MV hull, MV circuits, Duskmetal plates and Aquamarine, by hand with a wrench or in an MV assembler. A receptor gives it ember, a starlight store beside it starlight.\n2. A host reaches at most 2 levels more than its highest socket tier: raise a socket with the Socket Frame (LV) for level 3 and the Tuned Socket Frame (MV) for level 4. Its own tier caps it too: iron 3, diamond 4.\n3. Put the heat-full host in: it is heated with ember and quenched in starlight, to level 3, then 4, each level another socket. Level 2 to 3 costs 2,000 ember and 100 starlight, the next 1.6 times that. Pipes can feed it.\n\nCodex: Starforge\nWiki: Starforge",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -2983,7 +3313,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A §6Tuned Socket Frame§r raises a socket to tier III at the Socketing Table, so it can hold MV socketables. Raising a socket costs twice the socketing cost.\n\nAluminium and Duskmetal plates with an MV circuit, in an MV assembler or by hand with a hammer.",
+     "desc:8": "§eGoal:§r Make a Tuned Socket Frame and raise a socket to tier III.\n\n1. Make the §6Socket Frame (MV)§r from aluminium and Duskmetal plates and an MV circuit, in an MV assembler or by hand with a hammer.\n2. At the Socketing Table, host first and the frame second: the socket becomes tier III and can hold MV socketables. Raising a socket costs twice the socketing cost.\n3. With no host, a frame and a socketable one tier below it raise that socketable a tier instead, keeping its grade and crystal stats.\n\nCodex: Starforge\nWiki: Socket Frames",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -3092,7 +3422,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A §6Mantle Jar§r carries 2,000 ember. Right-click a Copper Cell, an Activator, a Starfire Hearth or an Ember Kindler with it to fill it.\n\nAugments that spend ember, like the Caster Orb, draw from any jar in your inventory.",
+     "desc:8": "§eGoal:§r Craft a Mantle Jar and carry ember with you.\n\n1. Craft it from glass, a copper plate and an Ember Crystal.\n2. Right-click a Copper Cell, an Activator, a Starfire Hearth or an Ember Kindler with it to fill it; it holds 2,000 ember.\n3. Keep it anywhere in your inventory: augments and weapons that spend ember, like the Caster Orb, draw from every jar you carry.\n\nCodex: Mantle Containers\nWiki: Mantle Jar",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -3163,13 +3493,13 @@
    },
    "tasks:9": {
     "0:10": {
-     "autoConsume:1": 0,
-     "consume:1": 0,
-     "groupDetect:1": 0,
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
      "ignoreNBT:1": 1,
      "index:3": 0,
      "partialMatch:1": 1,
-     "requireOnlyOneItem:1": 0,
      "requiredItems:9": {
       "0:10": {
        "Count:3": 1,
@@ -3178,7 +3508,7 @@
        "id:8": "valiermagic:ember_jar"
       }
      },
-     "taskID:8": "bq_standard:retrieval"
+     "taskID:8": "bq_standard:crafting"
     }
    }
   },
@@ -3201,7 +3531,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Socketed into a weapon, the §6Caster Orb§r fires a bolt of activated ember when you right-click the air: 2 + 2 x power damage, to creatures only, for 40 ember from your Mantle Jars.\n\nIt is made at Steam and raised a tier in GT assemblers: steel plates and an LV circuit for LV, Starmetal plates and an MV circuit for this MV orb.",
+     "desc:8": "§eGoal:§r Raise a Caster Orb to MV and fire ember from a weapon.\n\n1. Craft the Steam orb (bronze and copper plates, an Ember Crystal, an emitter, a hammer). Raise it in GT assemblers: 2 steel plates and an LV circuit for LV, 2 Starmetal plates and an MV circuit for MV.\n2. Socket it into a weapon at the Socketing Table. An MV orb needs a tier III socket, from the Tuned Socket Frame.\n3. Right-click the air with the weapon: a bolt of activated ember does 2 + 2 x power damage, to creatures only, for 40 ember from your Mantle Jars.\n\nCodex: Caster Orb\nWiki: Caster Orb",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -3294,6 +3624,262 @@
   {
    "preRequisites:9": {
     "0:10": {
+     "questIDHigh:4": -1161465008844482305,
+     "questIDLow:4": -5629335869507177257
+    },
+    "1:10": {
+     "questIDHigh:4": -921768213816322752,
+     "questIDLow:4": -8970934737963318667
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Fold a forged-tool head once in the Starforge.\n\n1. Put a head in the Starforge's host slot. With ember and starlight it folds the metal one grade and moves the head to its output; take it out to fold it again.\n2. A plain head gives 85% of the GregTech tool of its metal. Two folds bring it level, four take it to 110%, the most forging reaches; each fold costs 1.6 times the last.\n3. The first two folds also raise the tool's host tier by one each, so a folded head opens another socket. Strike it into your tool at the Dawnstone Anvil; the old head comes back.\n\nCodex: Folding\nWiki: Folding",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 3,
+      "OreDict:8": "",
+      "id:8": "valiermagic:tool_part"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lFold a Head",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2856713624979547873,
+   "questIDLow:4": -7151514321900298358,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 25,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 0,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:tool_part",
+       "tag:10": {
+        "Grade:3": 1
+       }
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiermagic:tool_part",
+       "tag:10": {
+        "Grade:3": 1
+       }
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiermagic:tool_part",
+       "tag:10": {
+        "Grade:3": 1
+       }
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiermagic:tool_part",
+       "tag:10": {
+        "Grade:3": 1
+       }
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 1148
+    },
+    "1:10": {
+     "questIDHigh:4": -921768213816322752,
+     "questIDLow:4": -8970934737963318667
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a Reinforcing Mesh I and weave it into a forged tool.\n\n1. Make a §6Reinforcing Mesh I§r in an MV assembler: 4 aluminium plates, 2 Duskmetal plates and an MV circuit.\n2. Put the forged tool on the Dawnstone Anvil with the mesh beside it and strike once with the Tinker's Hammer. Reinforced I cuts its wear by a quarter.\n3. It belongs to the tool, not to a part, so it stays when you swap parts. Mesh II (HV) and Mesh III (EV) take it to a half and three quarters, one level at a time; a Reinforced III tool can later be made Eternal, unbreakable.\n\nCodex: Reinforcing\nWiki: Reinforcing",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiermagic:reinforcing_mesh"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lReinforce a Tool",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8375915036863846902,
+   "questIDLow:4": -4787352561628015941,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 25,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiermagic:reinforcing_mesh"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
      "questIDHigh:4": 0,
      "questIDLow:4": 160
     },
@@ -3314,7 +3900,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Inferno Forge§r, a 3x3 multiblock, tempers hosts from level 4 to 5 and from 5 to 6, past the Starforge. A heat-full host and (level + 1) Ember Crystals go in, and it burns ember to temper it.\n\nAn HV hull and circuits wrapped in stainless steel and Starmetal plates, fed by an Ember Receptor.",
+     "desc:8": "§eGoal:§r Build the Inferno Forge and temper a host to levels 5 and 6.\n\n1. Build it from an HV hull, HV circuits, stainless steel and Starmetal plates and an Ember Receptor. Place it with room around it: it builds its own 3x3 hearth. Feed it ember from a receptor.\n2. Level 5 needs an HV socket (the Resonant Socket Frame) and a host tier of 4 or more (tungstensteel and better); level 6 an EV socket and a host tier of 5.\n3. Right-click a heat-full host and Ember Crystals in. Level 4 to 5 costs 8,000 ember and 5 crystals, level 5 to 6 1.6 times the ember and 6 crystals; each temper takes ten seconds.\n\nCodex: Inferno Forge\nWiki: Inferno Forge",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -3423,7 +4009,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A tier-3 §6Resonant Socket Frame§r raises a socket to tier IV at the Socketing Table, so it can hold HV socketables such as constellation gems and stainless runes.\n\nStainless steel plates, a Starmetal rod and an HV circuit, in an HV assembler or by hand with a hammer.",
+     "desc:8": "§eGoal:§r Make a Resonant Socket Frame and raise a socket to HV.\n\n1. Make the §6Socket Frame (HV)§r from stainless steel plates, a Starmetal rod and an HV circuit, in an HV assembler or by hand with a hammer.\n2. Raise a socket with it at the Socketing Table, for twice the socketing cost. The socket becomes tier IV and holds HV socketables, such as constellation gems and stainless runes.\n3. A host with an HV socket can grow past level 4 at the Inferno Forge.\n\nCodex: Resonant Socket Frame\nWiki: Socket Frames",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -3516,6 +4102,242 @@
   {
    "preRequisites:9": {
     "0:10": {
+     "questIDHigh:4": 1478503748812757880,
+     "questIDLow:4": -5798874804633309530
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Carry ember further with an Ember Relay.\n\n1. Craft a relay from an emitter, a receptor, a Dawnstone plate and stainless steel plates.\n2. A relay catches bursts and sends them on to its own target, four emitter bursts at a time, so many emitters can feed one long line. A §6Beam Splitter§r sends half of each burst to each of two targets.\n3. Link them with the Tinker's Hammer as you link an emitter; to set a relay as the target, strike it while sneaking.\n\nCodex: Relays and Splitters\nWiki: Ember Relays",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:ember_relay"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lEmber Relays",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5689765746852602769,
+   "questIDLow:4": -6321270278093326186,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:ember_relay"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:beam_splitter"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1478503748812757880,
+     "questIDLow:4": -5798874804633309530
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Build one of the HV ember machines: a Heat Coil, a Geologic Separator or an Ember Siphon.\n\n1. The §6Heat Coil§r smelts with ember instead of fuel: anything a furnace takes, one item every 2 seconds for 20 ember. It is no faster than a GT furnace, but it needs no power line.\n2. The §6Geologic Separator§r, set beside a Melter's top, catches 16 mB of the first GT byproduct of each ore that melts, for nothing more than the melting.\n3. The §6Ember Siphon§r fills the Mantle Jar or ember tool in its slot from the Copper Cells, Activators or Hearth beside it. Pipes can bring empty jars and take full ones away.\n\nCodex: Heat Coil\nWiki: HV Machines",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:heat_coil"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lHV Ember Machines",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1876123385982002845,
+   "questIDLow:4": -7465034448703517549,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:heat_coil"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:geo_separator"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:ember_siphon"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
      "questIDHigh:4": 0,
      "questIDLow:4": 176
     },
@@ -3536,7 +4358,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Astral Forge§r is a 3x3 hearth of ember under a chart of the sky. Feed it ember from a receptor and starlight from a store or the collector network beside it.\n\nIt forges the Celestial Core and a dearer route to Sunsteel.",
+     "desc:8": "§eGoal:§r Build the Astral Forge, a hearth of ember under a chart of the sky.\n\n1. Build it from an EV hull, Sunsteel and Starmetal plates, 2 Ember Receptors and EV circuits. It is 3x3, fed ember by a receptor and starlight by a store beside it or the collector network around it.\n2. Put a recipe's three inputs in: it takes them and both energies at once, and gives its work some seconds later.\n3. Forge a §6Celestial Core§r (8,000 ember, 400 starlight, 15 seconds) for the Celestial Socketing Altar. It also makes Sunsteel from Dawnstone, Starmetal and titanium, dearer than the blast furnace.\n\nCodex: Astral Forge\nWiki: Astral Forge",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -3645,7 +4467,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Sockets above EV are opened, filled and emptied only at the §6Celestial Socketing Altar§r, built around a Celestial Core from the Astral Forge.\n\nIt holds the much greater ember and starlight those sockets cost.",
+     "desc:8": "§eGoal:§r Build the Celestial Socketing Altar for the sockets past EV.\n\n1. Forge 4 Celestial Cores in the Astral Forge and build the altar from them, a Socketing Table, an EV hull, Sunsteel plates and an EV circuit.\n2. The Socketing Table works sockets up to EV. The sockets of the Celestial ages, IV and on, are opened, filled and emptied only at the altar, which holds the much greater ember and starlight they cost.\n3. Otherwise it works exactly as the table: host first, then a socketable or a frame; a redstone signal takes the last socketed item out.\n\nCodex: Celestial Socketing Altar\nWiki: Celestial Socketing Altar",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -3754,7 +4576,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The Ancient Codex and the Astral Tome were always two halves of one book. Open either and it becomes the §6Confluence Codex§r: every research of both arts on one map.",
+     "desc:8": "§eGoal:§r Open your Codex as the Confluence Codex.\n\n1. The Ancient Codex and the Astral Tome were always two halves of one book: open either and it becomes the §6Confluence Codex§r.\n2. It shows every research of both arts on one map, with the lines between them drawn. Gold is known, blue can be learned next, grey is still out of reach.\n3. Research is learned by doing: making and finding things, reaching a new GregTech age, and each art's own ways.\n\nCodex: Confluence Codex\nWiki: Confluence Codex",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -3834,120 +4656,6 @@
   {
    "preRequisites:9": {
     "0:10": {
-     "questIDHigh:4": 7484125547980345525,
-     "questIDLow:4": -9110885466656525941
-    }
-   },
-   "properties:10": {
-    "betterquesting:10": {
-     "autoClaim:1": 0,
-     "completion_animation:8": "default",
-     "completion_particle:8": "default",
-     "confetti_icon:10": {
-      "Count:3": 0,
-      "Damage:2": 0,
-      "OreDict:8": "",
-      "id:8": "minecraft:stick"
-     },
-     "countAsQuest:1": 1,
-     "desc:8": "Cast a head, a binding and a handle (stamps at the Stamper, or GT plates, rods and rings), then strike them together at the §6Dawnstone Anvil§r with the Tinker's Hammer.\n\nA forged tool is a socket host whose parts decide its tier; swap parts at the anvil, repair it there when it breaks.",
-     "globalShare:1": 1,
-     "icon:10": {
-      "Count:3": 1,
-      "Damage:2": 0,
-      "OreDict:8": "",
-      "id:8": "valiermagic:forged_pickaxe"
-     },
-     "isGlobal:1": 0,
-     "isMain:1": 0,
-     "isSilent:1": 0,
-     "lockedProgress:1": 0,
-     "name:8": "§c§lForged Tools",
-     "notification_duration:5": -1.0,
-     "notification_effect:3": -1,
-     "notification_fade_in:5": -1.0,
-     "notification_fade_out:5": -1.0,
-     "notification_icon_offset_y:3": -2147483648,
-     "notification_icon_scale:5": -1.0,
-     "notification_pos_x:3": -2147483648,
-     "notification_pos_y:3": -2147483648,
-     "notification_show_icon:8": "default",
-     "notification_style:8": "default",
-     "notification_subtitle:8": "",
-     "notification_subtitle_scale:5": -1.0,
-     "notification_title:8": "",
-     "notification_title_scale:5": -1.0,
-     "particle_count:3": -1,
-     "partySingleReward:1": 0,
-     "questLogic:8": "AND",
-     "repeatTime:3": -1,
-     "repeat_relative:1": 1,
-     "simultaneous:1": 0,
-     "snd_complete:8": "random.levelup",
-     "snd_update:8": "random.levelup",
-     "taskLogic:8": "AND",
-     "visibility:8": "NORMAL"
-    }
-   },
-   "questIDHigh:4": -921768213816322752,
-   "questIDLow:4": -8970934737963318667,
-   "rewards:9": {
-    "0:10": {
-     "ignoreDisabled:1": 0,
-     "index:3": 0,
-     "rewardID:8": "bq_standard:item",
-     "rewards:9": {
-      "0:10": {
-       "Count:3": 1,
-       "Damage:2": 2,
-       "OreDict:8": "",
-       "id:8": "enhancedlootbags:lootbag"
-      }
-     }
-    }
-   },
-   "tasks:9": {
-    "0:10": {
-     "autoConsume:1": 0,
-     "consume:1": 0,
-     "groupDetect:1": 0,
-     "ignoreNBT:1": 1,
-     "index:3": 0,
-     "partialMatch:1": 1,
-     "requireOnlyOneItem:1": 1,
-     "requiredItems:9": {
-      "0:10": {
-       "Count:3": 1,
-       "Damage:2": 0,
-       "OreDict:8": "",
-       "id:8": "valiermagic:forged_pickaxe"
-      },
-      "1:10": {
-       "Count:3": 1,
-       "Damage:2": 0,
-       "OreDict:8": "",
-       "id:8": "valiermagic:forged_axe"
-      },
-      "2:10": {
-       "Count:3": 1,
-       "Damage:2": 0,
-       "OreDict:8": "",
-       "id:8": "valiermagic:forged_shovel"
-      },
-      "3:10": {
-       "Count:3": 1,
-       "Damage:2": 0,
-       "OreDict:8": "",
-       "id:8": "valiermagic:forged_sword"
-      }
-     },
-     "taskID:8": "bq_standard:retrieval"
-    }
-   }
-  },
-  {
-   "preRequisites:9": {
-    "0:10": {
      "questIDHigh:4": 0,
      "questIDLow:4": 176
     },
@@ -3968,7 +4676,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Crystal Cell§r stores a million ember and grows with every Ember Crystal you feed it. The §6Ember Injector§r grows crystals from clusters for ember.",
+     "desc:8": "§eGoal:§r Build a Crystal Cell, a million-ember store that grows.\n\n1. Build it from 2 Copper Cells, an EV hull, Sunsteel plates and EV circuits.\n2. It holds 1,000,000 ember, plus 20,000 for each Ember Crystal you feed it, up to 50. Grow crystals from clusters in the §6Ember Injector§r: 6,000 ember each, more than an Activator gets back, so it makes crystals, never ember.\n3. Emitters pull from it and receptors push into it on every side. Broken, it keeps the crystals fed, not its ember.\n\nCodex: The Crystal Cell\nWiki: Crystal Cell",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4077,7 +4785,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Exchange Tablet§r and its §6Alchemy Pedestals§r work Embers' transmutation: aspect ash on the pedestals and ember make rare Embers parts (never GT materials).",
+     "desc:8": "§eGoal:§r Set up the Exchange Tablet and make a rare Embers part from Aspect Ash.\n\n1. Make Aspect Ash: two ash and a dust of iron, copper, lead, silver or Dawnstone with an Ember Shard give four.\n2. Set the 4 §6Alchemy Pedestals§r around the §6Exchange Tablet§r, no more than three blocks away on its level. Put ash on them and the centre item on the tablet, and feed it ember.\n3. The ash you set out chooses the work, and ash the work doesn't use stops it. It makes only rare Embers parts: Ashen Cloth, Archaic Bricks, an Ancient Motive Core, an Ember Crystal Cluster, a Wildfire Core.\n\nCodex: Alchemy: the Exchange Tablet\nWiki: Alchemy",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4192,7 +4900,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Blazing Ray§r and the §6Cinder Staff§r spend ember from your Mantle Jars: a long beam, or a blast around the target. Both are socket hosts, and never hurt players or blocks.",
+     "desc:8": "§eGoal:§r Make a Blazing Ray or a Cinder Staff.\n\n1. Both are fed by the Mantle Jars you carry, take a Wildfire Core from the Exchange Tablet, and are socket hosts.\n2. The §6Blazing Ray§r fires a beam at the first creature in your sight: 10 fire damage out to 24 blocks, 40 ember a shot. Its sockets' attack effects work on the beam.\n3. The §6Cinder Staff§r gathers a cinder while you hold it (a second for a full charge) and throws it up to 20 blocks, where it bursts over everything around. Neither ever harms a block or another player.\n\nCodex: The Blazing Ray and the Cinder Staff\nWiki: Ember Weapons",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4311,7 +5019,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Where the Ember Dynamo trickles low voltage, the §6Ember Turbine§r runs at IV. Place its centre with room around it and it builds its own three-by-three casing; feed it ember and it sends IV power out of the bottom of its centre.\n\nIts Astralite rotors are made in an IV assembler.",
+     "desc:8": "§eGoal:§r Build the Ember Turbine and make IV power from ember.\n\n1. Make 2 §6Astralite Turbine Rotors§r in an IV assembler (Astralite plates, a long rod, tungstensteel rings), then the turbine from an IV hull, the rotors, 2 Ember Dynamos and IV circuits.\n2. Place its centre with room around it: it builds its own 3x3 casing. Breaking any part takes the whole turbine down.\n3. Feed it ember from emitters, relays, receptors or a Geyser Tap. It makes 6 EU from each ember, in whole amps of 8,192 V, at most 2 a tick, out of the bottom of its centre.\n\nCodex: The Ember Turbine\nWiki: Ember Turbine",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4420,7 +5128,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Deep in the Nether, ember breathes out of the rock at §6Archaic Geysers§r, ringed with archaic brick by the old smiths. Set a §6Geyser Tap§r on one and siphons, emitters and cells draw that ember from its sides and top.",
+     "desc:8": "§eGoal:§r Find an Archaic Geyser in the Nether and tap it.\n\n1. Geysers are rare: about one in every few dozen Nether chunks, ringed with archaic brick, never near claims or anything built.\n2. Set a §6Geyser Tap§r on one. It draws the geyser's 1,200 to 2,400 ember a second and holds 24,000.\n3. Siphons, emitters and cells take ember from the tap's sides and top, or link it with the Tinker's Hammer to a turbine or relay for bursts of up to 2,560 a second. A broken geyser is spent.\n\nCodex: Archaic Geysers\nWiki: Archaic Geysers",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4529,7 +5237,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A Focal Lens on a turret, fed ember. The §6Beam Cannon§r burns the nearest monster in front of it that it can see; it never touches a player, a pet, a villager or a block, and a redstone signal stops it.",
+     "desc:8": "§eGoal:§r Guard your base with a Beam Cannon.\n\n1. Build it around an IV Focal Lens on an IV hull, and feed it ember.\n2. Set it on a block: it points away from that face and burns the nearest monster in front of it that it can see, 24 damage out to 16 blocks, 250 ember a shot, a shot a second.\n3. It never touches a player, a pet, a villager or a block, leaves bosses alone, and a redstone signal stops it. Its kills give no rare drops and no experience.\n\nCodex: The Beam Cannon\nWiki: Beam Cannon",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4642,7 +5350,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Two great weapons of Astralite, fed by your Mantle Jars. The §6Grandhammer§r's every blow strikes the ground around its target; §6Tyrfing§r finds the gaps in heavy armour.\n\nAstralite forged parts are astral too: under the open sky the tool works faster and hits harder.",
+     "desc:8": "§eGoal:§r Make the Grandhammer or Tyrfing, the great weapons of Astralite.\n\n1. Both are fed by your Mantle Jars, are socket hosts of tier 5, and are repaired with Astralite.\n2. The §6Grandhammer§r's blow strikes the ground round its target: 10 damage to up to 8 creatures in the 3x3, thrown back, for 60 ember.\n3. §6Tyrfing§r finds the gaps in heavy armour: against 10 armour or more it goes through, 5% harder for each point, for 50 ember. Neither ever harms another player or a block.\n\nCodex: The Grandhammer and Tyrfing\nWiki: IV Weapons",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4761,7 +5469,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "At LuV the Activator's fire burns hotter than it should, in a core kept cool by starlight. The §6Dawn Reactor§r stands nine blocks wide: feed it Ember Crystals and set a starlight store against any of its blocks.",
+     "desc:8": "§eGoal:§r Build the Dawn Reactor, a starlight-cooled ember source.\n\n1. Make it on the assembly line (researched from a Crystal Cell): an LuV hull, LuV circuits, Dawnforged steel and HSS-G plates, 2 Activators, Wildfire Cores and a Starfire Hearth. It stands nine blocks wide.\n2. Feed it Ember Crystals by hand or pipe and set a starlight store (an Ember Prism or a Sorcery store) against any of its blocks: a crystal gives 3,000 ember for 60 starlight of coolant. Without coolant it waits.\n3. It pushes ember into the cells and machines touching it, and emitters on any of its blocks draw from it.\n\nCodex: The Dawn Reactor\nWiki: Dawn Reactor",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4870,7 +5578,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Ember Charger§r fills four ember items at once, fifty times faster than the Siphon, from its own store and the stores beside it. The §6Ember Cartridge§r holds ten Mantle Jars' worth.",
+     "desc:8": "§eGoal:§r Charge your ember items quickly at the Ember Charger.\n\n1. Make the charger and an §6Ember Cartridge§r in the LuV assembler.\n2. The charger fills four ember items at once, up to 10,000 ember a second, from its own store (receptors and a Dawn Reactor push in) and the ember stores beside it.\n3. A Cartridge holds 20,000, ten Mantle Jars' worth, and everything that draws from your jars draws from it. Pipes put empty items in and take only full ones out.\n\nCodex: The Ember Charger and the Ember Cartridge\nWiki: Ember Charger",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4983,7 +5691,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Dawnforged steel takes the forged tools into LuV, with two new kinds: the §6forged hammer§r breaks the nine blocks around the face you strike, the §6forged excavator§r digs twenty-five. Both are assembled at the Dawnstone Anvil.",
+     "desc:8": "§eGoal:§r Forge a hammer or an excavator of Dawnforged steel.\n\n1. Make the head in the LuV assembler: 6 Dawnforged steel plates and 2 rods for a hammer head, 4 plates and 2 rods for an excavator head.\n2. Assemble it at the Dawnstone Anvil from the head, a binding and a handle, as any forged tool.\n3. The hammer breaks the 3x3 around the face you strike, the excavator the 5x5. Claims hold, harder blocks stay, and sneaking breaks just one.\n\nCodex: Dawnforged Tools: the Hammer and the Excavator\nWiki: Hammer and Excavator",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5102,7 +5810,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The last work of Embers' alchemy: the §6Ember Infusion Matrix§r writes a trait into forged gear. Put forged parts or a forged tool, a catalyst that chooses the trait, Aspect Ash and ember into it.",
+     "desc:8": "§eGoal:§r Build the Ember Infusion Matrix and write a trait into forged gear.\n\n1. Place its centre with room around it: it builds its own 3x3 edges. Pipes, receptors and accelerators reach it from above and below.\n2. Put in up to 4 forged parts (or a forged tool with an ember core), one catalyst that chooses the trait, Aspect Ash and ember. A rune gives its own trait; a plate of Dawnstone, Starmetal, Sunsteel or Nova alloy its metal's.\n3. What comes out is what went in, with the trait: 15 seconds a batch, 800 ember an item at level 1 and 1.6 times more a level, never above level 8.\n\nCodex: The Ember Infusion Matrix\nWiki: Infusion Matrix",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5215,7 +5923,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A forged tool's fourth part. Strike an §6Ember Core§r into a finished tool at the Dawnstone Anvil: it has one trait slot of its own, at full strength, filled at the Matrix or the Rune Scribe.",
+     "desc:8": "§eGoal:§r Fit an Ember Core into a forged tool as its fourth part.\n\n1. Make a Nova alloy core in a ZPM assembler: 4 Nova alloy plates, a Starlit Resonator, a Wildfire Core and a ZPM circuit.\n2. Strike it into a finished tool at the Dawnstone Anvil, as you swap any part; a second core swaps the first out.\n3. The core has one trait slot of its own at full strength, filled at the Matrix or the Rune Scribe, and gives its metal's traits at half. Speed, uses and host tier stay the tool's.\n\nCodex: The Ember Core\nWiki: Forged Traits",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5328,7 +6036,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "At UV the two arts are fused: the §6Starfire Reactor§r burns ember and starlight together into GregTech power at 524,288 volts. Place its centre and it raises its ring of eight edges; feed ember and starlight into any part.",
+     "desc:8": "§eGoal:§r Fuse ember and starlight into UV power with the Starfire Reactor.\n\n1. Make it in a UV assembler from a UV hull, a UV field generator, 2 Starfire Cores, an Ember Prism, Eventide and neutronium.\n2. Place its centre: it raises its ring of eight edges. Feed ember (receptors, emitters, bursts) and starlight (an Ember Prism or any starlight store touching the ring) into any part.\n3. Take the power from the top or bottom of the centre with a UV cable or machine: whole amps at 524,288 V, up to 2 a tick. It stops cleanly when either energy runs out, and is never cheaper than a Dynamo and a Generator.\n\nCodex: The Starfire Reactor\nWiki: Starfire Reactor",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5441,7 +6149,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Ember Charger Mk II§r fills the §6Grand Cartridge§r and every other ember item faster still, from its own store and the stores beside it.",
+     "desc:8": "§eGoal:§r Build the Ember Charger Mk II and charge everything you carry at once.\n\n1. Make it in a UV assembler from a UV hull, a Crystal Cell and a Starfire Core; the §6Grand Cartridge§r from eight Mantle Jars bound in Eventide and neutronium.\n2. Sneak-right-click it with an empty hand and, while you stay within four blocks, every ember item in your inventory fills at once. Or put one item in, by hand or pipe, and take it out full.\n3. It holds 2,000,000 ember and gives up to 40,000 a second. A Grand Cartridge holds as much as two hundred Mantle Jars.\n\nCodex: The Ember Charger Mk II\nWiki: Ember Charger Mk II",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5554,7 +6262,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Neutronium plates cut UV runes at the Rune Scribe. The §6Rune of Eclipse§r is the night's: after dark your blows land harder. The §6Rune of Nadir§r, worn, takes away fall damage.",
+     "desc:8": "§eGoal:§r Cut a UV rune from neutronium at the Rune Scribe.\n\n1. Craft its stencil: neutronium plates and paper round 2 Ember Shards and a Nether Star (Eclipse) or an Eye of Ender (Nadir).\n2. Cut it from neutronium plates at the Rune Scribe and socket it at the Celestial Socketing Altar, in a UV socket from the Eventide Frame.\n3. The §6Rune of Eclipse§r makes your blows harder after dark and, for 20 ember a second, you faster. The §6Rune of Nadir§r, worn, takes away fall damage and once lifts you back out of the void.\n\nCodex: Neutronium Runes\nWiki: Runes",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5673,7 +6381,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Sixteen Crystal Cells, pressed together round a UHV hull until they are one: the §6Ember Singularity§r holds a billion ember. Ember goes in and out on every block of it, as with any cell.",
+     "desc:8": "§eGoal:§r Press sixteen Crystal Cells into an Ember Singularity.\n\n1. Make it in a UHV assembler: a UHV hull, 16 Crystal Cells, 8 Cosmic Sunsteel and 8 cosmic neutronium plates, 4 UHV circuits.\n2. It holds 1,000,000,000 ember, in and out on every block: receptors push in, emitters pull out, bursts aimed at it land in it, up to 1,310,720 ember a second.\n3. Link it to a target with the Tinker's Hammer and give it a redstone signal, and it sends bursts of its own. Broken, it keeps its ember in its item.\n\nCodex: The Ember Singularity\nWiki: Ember Singularity",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5782,7 +6490,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The late ember source at UHV scale: the §6Dawn Reactor Mk II§r burns crystal clusters in a starlight-cooled core, far hotter than the first.",
+     "desc:8": "§eGoal:§r Build the Dawn Reactor Mk II, the late ember source.\n\n1. Make it in a UHV assembler: a UHV hull, 8 Wildfire Cores, 4 Celestial Cores, Cosmic Sunsteel and cosmic neutronium plates, 4 UHV circuits.\n2. Fill its nine fuel slots with Wildfire Cores (655,360 ember each) or Ember Crystal Clusters, by hand or pipe, and give it one starlight of coolant for every 256 ember. Without starlight it stops.\n3. Its ember goes into the stores beside it (a Singularity under it, a Crystal Cell) at up to 32,768 a tick, and emitters pull from it. It never takes ember in.\n\nCodex: The Dawn Reactor Mk II\nWiki: Dawn Reactor Mk II",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5895,7 +6603,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Cut from cosmic neutronium at the Rune Scribe. The §6Rune of Aeon§r slows time on its host, so its other effects come round sooner; the §6Rune of Hollow§r makes blows pass through armour.",
+     "desc:8": "§eGoal:§r Cut a UHV rune from cosmic neutronium.\n\n1. Craft its stencil from cosmic neutronium plates and paper round 2 Ember Shards and a clock (Aeon) or an ender pearl (Hollow).\n2. Cut it at the Rune Scribe (a UHV rune costs about 20,600 ember and 1,030 starlight) and socket it in a UHV socket from the Cosmic Frame.\n3. The §6Rune of Aeon§r halves its host's cooldowns; the §6Rune of Hollow§r makes your blows pass through half of the target's armour.\n\nCodex: Cosmic Runes\nWiki: Runes",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6014,7 +6722,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "An Ancient Motive Core reawakened over nine Starforged Frames: the §6Heart of the Forge§r makes a steady flood of ember while a Heartfire Catalyst burns in it, and never more than its cap.",
+     "desc:8": "§eGoal:§r Reawaken the Heart of the Forge.\n\n1. Make it in a UEV assembler: a UEV hull, a Reawakened Motive Core, a Dawn Reactor Mk II, Starforged Infinity and infinity plates, 4 UEV circuits.\n2. Lay a cradle of nine §6Starforged Frames§r, 3x3, and set the Heart over it: it wakes only on its cradle.\n3. Feed it Heartfire Catalysts. While one burns it makes 65,536 ember a tick, never more, into the stores beside it (a Singularity, a Crystal Cell), or as bursts to a target linked with the Tinker's Hammer.\n\nCodex: The Heart of the Forge\nWiki: Heart of the Forge",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6123,7 +6831,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A crown that takes a socket of every art. Worn with four hybrid sets awake on the rest of your armour, the §6Confluence Crown§r wakes too: lighter blows taken, harder blows dealt, for ember from your jars.",
+     "desc:8": "§eGoal:§r Wear the Confluence Crown and wake it with four hybrid sets.\n\n1. Make it in a UEV assembler: a Reawakened Motive Core, 4 Celestial Cores, Starforged Infinity and infinity plates, 2 UEV circuits.\n2. It is a socket host of tier 10 whose sockets take augments, runes and constellation gems alike.\n3. Wear it with four hybrid sets awake across your chest, legs and boots: blows you take are 20% lighter and your melee blows 20% harder, for 2,000 ember a second from your jars.\n\nCodex: The Confluence Crown\nWiki: Confluence Crown",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6236,7 +6944,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Infinity plates cut UEV runes at the Rune Scribe. The §6Rune of Genesis§r mends its host and regrows its heat; the §6Rune of Ending§r bites harder into foes near their end.",
+     "desc:8": "§eGoal:§r Cut a UEV rune from infinity.\n\n1. Craft its stencil from infinity plates and paper round 2 Ember Shards and an oak sapling (Genesis) or a wither skeleton skull (Ending).\n2. Cut it at the Rune Scribe and socket it in a UEV socket from the Infinity Frame.\n3. The §6Rune of Genesis§r mends its host and regrows its heat for ember from your jars; the §6Rune of Ending§r doubles your blows on foes below 30% of their health.\n\nCodex: Infinity Runes\nWiki: Runes",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6355,7 +7063,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Ember without wires, between worlds: a §6Lattice Node§r puts ember into your own shared pool or takes it out, in any dimension, as GregTech's wireless power does.",
+     "desc:8": "§eGoal:§r Send ember without beams through your Ember Lattice.\n\n1. Make Lattice Nodes in a UIV assembler: a UIV hull, 4 Lattice Shards, a Crystal Cell, Transcendent Sunsteel plates and 2 UIV circuits.\n2. A node puts what it is given into your lattice, shared with your GregTech team. Sneak-click another (or use the Lattice Tuner) and it takes ember out instead, anywhere, in any dimension, into the stores beside it.\n3. The lattice holds 16,000,000,000 ember and loses 2% of what goes in. Nodes never load chunks; the Tuner shows your lattice from anywhere.\n\nCodex: The Ember Lattice\nWiki: Ember Lattice",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6464,7 +7172,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Chrono Forge§r tempers hosts to their seventh and eighth levels, with Time Crystals, ember and starlight. Past that no host can go.",
+     "desc:8": "§eGoal:§r Temper a host to its seventh and eighth levels in the Chrono Forge.\n\n1. Make it in a UIV assembler: a UIV hull, an Inferno Forge, 4 Time Crystals, Transcendent Sunsteel and transcendent metal plates, 4 UIV circuits.\n2. Put in a heat-full host at level 6 or 7 and Time Crystals (1, then 2). Give it ember on any of its blocks and starlight from a store beside it.\n3. Level 6 to 7 costs 655,360 ember and 32,768 starlight, 7 to 8 1,048,576 and 52,429; ten seconds each. No host goes past eight sockets.\n\nCodex: The Chrono Forge\nWiki: Chrono Forge",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6577,7 +7285,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Transcendent metal cuts UIV runes. The §6Rune of Stillfall§r slows and roots what it strikes; the §6Rune of Kindling§r makes the host's other effects burn brighter while it is lit.",
+     "desc:8": "§eGoal:§r Cut a UIV rune from transcendent metal.\n\n1. Craft its stencil from transcendent metal plates and paper round 2 Ember Shards and packed ice (Stillfall) or a fire charge (Kindling).\n2. Cut it at the Rune Scribe and socket it in a UIV socket from the Transcendent Frame.\n3. The §6Rune of Stillfall§r slows, and now and then roots, what its host strikes; the §6Rune of Kindling§r, kept lit with 512 ember a second, makes every other effect on its host stronger.\n\nCodex: Transcendent Runes\nWiki: Runes",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6696,7 +7404,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The §6Rift Bore§r digs ember from the void between dimensions, at any height in any world, for GregTech power or a Spacetime Catalyst.",
+     "desc:8": "§eGoal:§r Open a Rift Bore and dig ember from the void between dimensions.\n\n1. Make it in a UMV assembler: a UMV hull, an Ember Bore, SpaceTime Astralite and spacetime plates, 4 UMV circuits.\n2. It works at any height in any dimension, always at the same pace. Pay it in GregTech power on any of its blocks (up to 4 amps of any voltage) or with Spacetime Catalysts.\n3. Each dig pours 10,485,760 ember into its store and on into the stores beside it or out through emitters. Every 4 digs it leaves a Void Ember Cell, which pipes take out.\n\nCodex: The Rift Bore\nWiki: Rift Bore",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6805,7 +7513,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Four pieces of §6Spacetime armour§r, each a host whose sockets make a set; all four sets awake together wake a fifth.",
+     "desc:8": "§eGoal:§r Make all four pieces of Spacetime Armour.\n\n1. Make each in a UMV assembler from a diamond helmet or the Ashen cloak, leggings or boots, SpaceTime Astralite plates, 8 Void Ember Cells from the Rift Bore and 2 UMV circuits.\n2. Each piece is a socket host of tier 12, up to 8 sockets once raised. Its own protection is only diamond's: its strength is what it holds.\n3. Give each piece a Spacetime set of five (Hindsight, Foresight, Interval, Continuum). With one awake in each, the four wake a fifth: Worldline.\n\nCodex: Spacetime Armour\nWiki: Spacetime Armour",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6936,7 +7644,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Spacetime cuts UMV runes. The §6Rune of Before§r turns a killing blow back to a moment earlier, once in a while; the §6Rune of After§r lands a share of each blow again.",
+     "desc:8": "§eGoal:§r Cut a UMV rune from spacetime.\n\n1. Craft its stencil from spacetime plates and paper round 2 Ember Shards and a book (Before) or an Eye of Ender (After).\n2. Cut it at the Rune Scribe and socket it in a UMV socket from the Spacetime Frame.\n3. The §6Rune of Before§r, worn, winds a killing blow back to your health of 5 seconds earlier, then rests two minutes; the §6Rune of After§r, in hand, lands 30% of each blow again a moment later.\n\nCodex: Spacetime Runes\nWiki: Runes",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -7055,7 +7763,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The last ember source: the §6Eternal Forge§r never runs dry and holds the Eternal Store. It asks only for its magmatter, once.",
+     "desc:8": "§eGoal:§r Bind the Eternal Forge, the ember source that never runs dry.\n\n1. Make it in a UXV assembler: a UXV hull, 4 Ember Singularities, 4 Eternal Sparks, Confluent Magmatter and magmatter plates, 4 UXV circuits. The magmatter is paid once; it needs no fuel ever after.\n2. It makes 1,048,576 ember a tick while its chunk is loaded, into the Eternal Store it holds, 256 Singularities' worth.\n3. It pushes ember into the stores beside it, fills the ember items in its two slots and gives to emitters on any of its blocks. Broken, it keeps its ember in its item.\n\nCodex: The Eternal Forge\nWiki: Eternal Forge",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -7164,7 +7872,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Ember and starlight fused at star scale: the §6Stellar Hearth§r burns both into GregTech power at UXV, a whole amp at a time.",
+     "desc:8": "§eGoal:§r Build the Stellar Hearth and burn ember and starlight into UXV power.\n\n1. Make it in a UXV assembler: a UXV hull, 2 Starfire Reactors, 4 Stellar Hearts, Starmatter Eventide and star matter plates, 4 UXV circuits.\n2. Give it ember on any of its blocks (an Eternal Forge beside it pushes in) and starlight from the stores touching it. It saves both until it can pay for a whole amp.\n3. It sends at most one amp of UXV a tick out of its centre's top and bottom. An amp costs 83,886,080 ember and 5,242,880 starlight: never the cheaper way.\n\nCodex: The Stellar Hearth\nWiki: Stellar Hearth",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -7277,7 +7985,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The last armour. Each piece of the §6Confluence Ascendant§r takes a socket of every family, and the four together wake every hybrid set there is.",
+     "desc:8": "§eGoal:§r Make the four pieces of the Confluence Ascendant and wake every hybrid set.\n\n1. Make each piece in a UXV assembler from Confluent Magmatter plates, an Eternal Spark, a Stellar Heart and 2 UXV circuits.\n2. Each comes with three sockets open at tier XIV, one per family: put an augment, a rune and a constellation gem in every piece.\n3. Worn as four, they wake every hybrid set there is, at half the pieces' mean socket power, even sets whose members you could never gather.\n\nCodex: The Confluence Ascendant\nWiki: Confluence Ascendant",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -7408,7 +8116,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Star matter and magmatter cut the last runes: §6Nova§r bursts over the foes around, §6Hearth§r mends you while the host is hot, §6Eternity§r keeps what the host's sockets have learned.",
+     "desc:8": "§eGoal:§r Cut one of the last runes from star matter or magmatter.\n\n1. Craft its stencil from star matter plates and paper round 2 Ember Shards and a Nether Star (Nova), a golden apple (Hearth) or a Bottle o' Enchanting (Eternity).\n2. Cut it at the Rune Scribe (about 135,000 ember and 6,800 starlight) and socket it in a tier XIV socket from the Starmatter Frame.\n3. §6Nova§r bursts over the foes around on your next blow, §6Hearth§r keeps you whole and fed while the host is hot, §6Eternity§r keeps what the host's socketables have grown through every tempering.\n\nCodex: Runes of the Last Tier\nWiki: Runes",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -10363,5 +11071,5 @@
    }
   }
  ],
- "version": "886817a3d36c6dc1"
+ "version": "b85afed0487bfd12"
 }

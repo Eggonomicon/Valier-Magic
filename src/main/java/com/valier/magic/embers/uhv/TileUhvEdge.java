@@ -2,6 +2,9 @@ package com.valier.magic.embers.uhv;
 
 import java.util.List;
 
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.ISidedInventory;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -20,7 +23,9 @@ import com.valier.magic.energy.starlight.IStarlightStorage;
  * receptor or an emitter on any block of the Singularity reaches its store.
  */
 public class TileUhvEdge extends TileBase
-    implements IEmberStorage, IEmberPacketTarget, IEmberLinkSource, IStarlightHandler {
+    implements IEmberStorage, IEmberPacketTarget, IEmberLinkSource, IStarlightHandler, ISidedInventory {
+
+    private static final int[] NO_SLOTS = new int[0];
 
     /** The centre's tile entity, or null (not loaded, or the edge is alone). */
     public TileBase centre() {
@@ -114,5 +119,91 @@ public class TileUhvEdge extends TileBase
         TileBase c = centre();
         if (c != null) c.wailaLines(t, tip, sneaking);
         else super.wailaLines(t, tip, sneaking);
+    }
+
+    // ---- items: the centre's slots and rules (a pipe on any block of the multiblock reaches the centre)
+    private ISidedInventory inv() {
+        return centre() instanceof ISidedInventory i ? i : null;
+    }
+
+    @Override
+    public int[] getAccessibleSlotsFromSide(int side) {
+        ISidedInventory c = inv();
+        return c == null ? NO_SLOTS : c.getAccessibleSlotsFromSide(side);
+    }
+
+    @Override
+    public boolean canInsertItem(int slot, ItemStack s, int side) {
+        ISidedInventory c = inv();
+        return c != null && c.canInsertItem(slot, s, side);
+    }
+
+    @Override
+    public boolean canExtractItem(int slot, ItemStack s, int side) {
+        ISidedInventory c = inv();
+        return c != null && c.canExtractItem(slot, s, side);
+    }
+
+    @Override
+    public int getSizeInventory() {
+        ISidedInventory c = inv();
+        return c == null ? 0 : c.getSizeInventory();
+    }
+
+    @Override
+    public ItemStack getStackInSlot(int i) {
+        ISidedInventory c = inv();
+        return c == null ? null : c.getStackInSlot(i);
+    }
+
+    @Override
+    public ItemStack decrStackSize(int i, int n) {
+        ISidedInventory c = inv();
+        return c == null ? null : c.decrStackSize(i, n);
+    }
+
+    @Override
+    public ItemStack getStackInSlotOnClosing(int i) {
+        return null;
+    }
+
+    @Override
+    public void setInventorySlotContents(int i, ItemStack s) {
+        ISidedInventory c = inv();
+        if (c != null) c.setInventorySlotContents(i, s);
+    }
+
+    @Override
+    public String getInventoryName() {
+        ISidedInventory c = inv();
+        return c == null ? "container.valiermagic.edge" : c.getInventoryName();
+    }
+
+    @Override
+    public boolean hasCustomInventoryName() {
+        return false;
+    }
+
+    @Override
+    public int getInventoryStackLimit() {
+        ISidedInventory c = inv();
+        return c == null ? 64 : c.getInventoryStackLimit();
+    }
+
+    @Override
+    public boolean isUseableByPlayer(EntityPlayer p) {
+        return p.getDistanceSq(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5) <= 64;
+    }
+
+    @Override
+    public void openInventory() {}
+
+    @Override
+    public void closeInventory() {}
+
+    @Override
+    public boolean isItemValidForSlot(int i, ItemStack s) {
+        ISidedInventory c = inv();
+        return c != null && c.isItemValidForSlot(i, s);
     }
 }

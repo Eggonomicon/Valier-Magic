@@ -19,10 +19,7 @@ final class QuestShots {
     static void register() {
         // edit mode shows every quest on the map, locked or not (an admin's view); switched off again at the end
         DevClient.add(command("", "/bq_admin edit"));
-        DevClient.add(DevShots.gui("wiki-quest-line.png", () -> {
-            selectLine();
-            return new betterquesting.client.gui2.GuiQuestLines(null);
-        }, 12));
+        DevClient.add(questLine("wiki-quest-line.png"));
         try (java.io.InputStream in = QuestShots.class.getResourceAsStream("/assets/valiermagic/quests/bundle.json")) {
             if (in == null) return;
             JsonObject root = new JsonParser()
@@ -43,6 +40,52 @@ final class QuestShots {
             DevClient.log("FAIL quest shots: " + e);
         }
         DevClient.add(command("", "/bq_admin edit"));
+    }
+
+    /** The book on our chapter, zoomed to show all of it (BetterQuesting's own fit-to-window). */
+    static DevClient.Shot questLine(String file) {
+        return new DevClient.Shot() {
+
+            int opened;
+            boolean fitted;
+
+            @Override
+            public String file() {
+                return file;
+            }
+
+            @Override
+            public boolean needsScene() {
+                return false;
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 0) {
+                    selectLine();
+                    mc.displayGuiScreen(new betterquesting.client.gui2.GuiQuestLines(null));
+                    DevClient.mouse(mc, 2, 2);
+                    opened = DevClient.frames;
+                    fitted = false;
+                }
+                if (!fitted && DevClient.frames - opened >= 3) {
+                    fitted = true;
+                    try {
+                        java.lang.reflect.Field f = betterquesting.client.gui2.GuiQuestLines.class
+                            .getDeclaredField("cvQuest");
+                        f.setAccessible(true);
+                        Object cv = f.get(mc.currentScreen);
+                        if (cv != null) cv.getClass()
+                            .getMethod("fitToWindow")
+                            .invoke(cv);
+                    } catch (Throwable e) {
+                        DevClient.log("couldn't fit the quest map: " + e);
+                    }
+                    opened = DevClient.frames;
+                }
+                return fitted && t >= 4 && DevClient.frames - opened >= 4;
+            }
+        };
     }
 
     /** A step that runs a chat command as the player and saves no picture. */

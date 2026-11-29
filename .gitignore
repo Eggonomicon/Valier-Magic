@@ -25,3 +25,6 @@ layout.json
 /saves/
 *.DS_Store
 .factorypath
+
+# the wiki site is generated (tools/build_wiki.py) from docs/wiki
+docs/wiki/site/

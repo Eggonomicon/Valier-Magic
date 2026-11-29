@@ -65,9 +65,12 @@ public class TileRiftBore extends TileInventory implements IEmberStorage, IEnerg
         ember = new EmberStorage(UmvConfig.riftBuffer);
     }
 
-    /** EU the bore buffers: four digs, and room for two UMV amps at least. */
+    /**
+     * EU the bore buffers: four digs, and room for two amps of the highest voltage it takes (UXV), so it takes power
+     * at any voltage up to the last tier.
+     */
     public static long euCapacity() {
-        return Math.max(4 * UmvConfig.euPerDig(), 2 * GTValues.V[UmvContent.TIER]);
+        return Math.max(4 * UmvConfig.euPerDig(), 2 * GTValues.V[Math.min(13, GTValues.V.length - 1)]);
     }
 
     public long getEu() {

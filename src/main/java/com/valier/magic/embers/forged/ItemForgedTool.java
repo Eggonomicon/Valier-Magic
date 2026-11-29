@@ -262,7 +262,15 @@ public class ItemForgedTool extends Item implements ISocketHost {
         }
     }
 
-    // ---- three tinted layers: handle, binding, head
+    // ---- the look, layered like a Tinkers tool: three parts tinted by their materials, then overlays
+
+    /** Passes: handle, binding, head (each tinted), core spark, Reinforced bands, socket pips, starlit glint. */
+    static final int PASSES = 7;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon brokenHead, blank, core, starlit;
+    @SideOnly(Side.CLIENT)
+    private IIcon[] reinforced, sockets;
 
     @Override
     @SideOnly(Side.CLIENT)
@@ -273,7 +281,7 @@ public class ItemForgedTool extends Item implements ISocketHost {
     @Override
     @SideOnly(Side.CLIENT)
     public int getRenderPasses(int meta) {
-        return 3;
+        return PASSES;
     }
 
     @Override
@@ -285,24 +293,82 @@ public class ItemForgedTool extends Item implements ISocketHost {
                 r.registerIcon(p + "sword_blade") }
             : new IIcon[] { r.registerIcon(p + "handle"), r.registerIcon(p + "binding"),
                 r.registerIcon(p + ICON[kind] + "_head") };
+        brokenHead = r.registerIcon(p + (kind == 3 ? "sword_blade" : ICON[kind] + "_head") + "_broken");
+        String o = "valiermagic:embers/forged/overlay_";
+        blank = r.registerIcon(o + "blank");
+        core = r.registerIcon(o + "core");
+        starlit = r.registerIcon(o + "starlit");
+        reinforced = new IIcon[3];
+        for (int i = 0; i < 3; i++) reinforced[i] = r.registerIcon(o + "reinforced_" + (i + 1));
+        sockets = new IIcon[8];
+        for (int i = 0; i < 8; i++) sockets[i] = r.registerIcon(o + "sockets_" + (i + 1));
         itemIcon = layers[2];
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamageForRenderPass(int meta, int pass) {
-        return layers[Math.max(0, Math.min(2, pass))];
+        return pass < 3 ? layers[Math.max(0, pass)] : blank;
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(ItemStack stack, int pass) {
-        return layers[Math.max(0, Math.min(2, pass))];
+        switch (pass) {
+            case 0:
+            case 1:
+                return layers[pass];
+            case 2:
+                return ForgedTools.isBroken(stack) ? brokenHead : layers[2];
+            case 3:
+                return hasCore(stack) ? core : blank;
+            case 4: {
+                int r = ForgedTools.reinforcement(stack);
+                return r > 0 ? reinforced[Math.min(3, r) - 1] : blank;
+            }
+            case 5: {
+                int n = com.valier.magic.socket.SocketHosts.gems(stack)
+                    .size();
+                return n > 0 ? sockets[Math.min(8, n) - 1] : blank;
+            }
+            case 6:
+                return starlit(stack) ? starlit : blank;
+            default:
+                return blank;
+        }
+    }
+
+    /** The tool carries a core (ZPM's ember core or a later age's). */
+    static boolean hasCore(ItemStack s) {
+        net.minecraft.nbt.NBTTagList parts = ForgedTools.parts(s);
+        if (parts == null) return false;
+        for (int i = 0; i < parts.tagCount(); i++) {
+            int k = parts.getCompoundTagAt(i)
+                .getInteger(ToolParts.KIND);
+            if (k == ToolParts.CORE || ToolParts.isCore(k)) return true;
+        }
+        return false;
+    }
+
+    /** Starlight in it: a starlit material or a Sorcery infusion (any sorcery.* trait). */
+    static boolean starlit(ItemStack s) {
+        ToolStats st = ForgedTools.stats(s);
+        if (st == null) return false;
+        for (String id : st.traits.keySet()) if (id.startsWith("sorcery.")) return true;
+        return false;
+    }
+
+    /** Eternal tools shimmer (the enchantment glint over the head). */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean hasEffect(ItemStack s, int pass) {
+        return pass == 2 && ForgedTools.isUnbreakable(s);
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack s, int pass) {
+        if (pass > 2) return 0xFFFFFF; // overlays keep their own colours
         ToolStats st = ForgedTools.stats(s);
         if (st == null) return 0xFFFFFF;
         String m = pass == 0 ? st.handle : pass == 1 ? st.binding : st.head;

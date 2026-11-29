@@ -46,7 +46,7 @@ public class TileHeartForge extends TileInventory implements IEmberStorage, IEmb
     /** Why it stopped last time ("" burning or idle): "cradle" (frames missing), "full" (store full). */
     private String stop = "";
     private int[] target;
-    private long lastBurst = Long.MIN_VALUE;
+    private long lastBurst = -20; // not Long.MIN_VALUE: now - lastBurst would overflow and the first burst never go
     /** Self-tests: ember made and pushed out, catalysts started, bursts sent. */
     public double made, pushed;
     public int catalysts, bursts;

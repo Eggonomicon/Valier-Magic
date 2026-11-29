@@ -10,6 +10,6 @@ valiermagic.socket.host=Level %s, heat %s/%s
 valiermagic.socket.host.ready=Level %s, heat %s/%s: ready to temper
 valiermagic.socket.host.max=Level %s (highest)
 valiermagic.socket.slots=Sockets %s/%s (most %s)
-valiermagic.socket.host.raise=Level %s: raise a socket at a Socketing Table to grow further
+valiermagic.socket.host.raise=Level %s: raise a socket to grow further (a Socketing Table up to EV, the Celestial Socketing Altar from IV)
 valiermagic.socket.set=Set: %s x%s
 valiermagic.socket.constellations=Constellations: %s (%d%% each)
