@@ -75,6 +75,7 @@ Valier Magic's own work under the GPLv3.
 | `src/main/lang/sorcery.lang` | The starlight school's names, tooltips and pages | Valier's own words (constellation names follow Astral Sorcery; see `NOTICE-ASTRAL.txt`) |
 | `src/main/lang/embers_codex.lang` | Embers Codex additions | Valier's own words |
 | `src/main/lang/embers_confluence.lang` | Confluence (both schools) names and research | Valier's own words |
+| `src/main/lang/confluence.lang` | Confluence Circles: names, messages, WAILA, NEI and the Confluence-tab research | Valier's own words |
 | `src/main/lang/embers_forged.lang` | Forged tools, parts and traits | Valier's own words |
 | `src/main/lang/embers_ev.lang` | Embers, EV age | Valier's own words |
 | `src/main/lang/embers_iv.lang` | Embers, IV age | Valier's own words |
@@ -359,5 +360,66 @@ Sorcery: the JSON block models.
 - `models/block/sorcery/starlight_relay.json`
 - `models/block/sorcery/throne_of_stars.json`
 - `models/block/sorcery/world_gate.json`
+
+### `tools/gen_textures_confluence.py` (57 files)
+Confluence Circles: every block, item and fluid texture (stone, inlays, joints, plinth, hatch, Quintessence, heartstones, sigils, foci).
+
+- `textures/blocks/confluence/confluence_hatch.png`
+- `textures/blocks/confluence/confluence_hatch_top.png`
+- `textures/blocks/confluence/confluence_stone_bottom.png`
+- `textures/blocks/confluence/confluence_stone_side.png`
+- `textures/blocks/confluence/confluence_stone_top.png`
+- `textures/blocks/confluence/ember_inlay.png`
+- `textures/blocks/confluence/ember_inlay_2.png`
+- `textures/blocks/confluence/focus_plinth.png`
+- `textures/blocks/confluence/focus_plinth_top.png`
+- `textures/blocks/confluence/joint_astralite.png`
+- `textures/blocks/confluence/joint_cosmic_sunsteel.png`
+- `textures/blocks/confluence/joint_nova.png`
+- `textures/blocks/confluence/joint_starmetal.png`
+- `textures/blocks/confluence/quintessence_cluster.png`
+- `textures/blocks/confluence/quintessence_flow.png`
+- `textures/blocks/confluence/quintessence_flow.png.mcmeta`
+- `textures/blocks/confluence/quintessence_still.png`
+- `textures/blocks/confluence/quintessence_still.png.mcmeta`
+- `textures/blocks/confluence/test_star_inlay.png`
+- `textures/items/confluence/cold_star_shard.png`
+- `textures/items/confluence/focus_biome.png`
+- `textures/items/confluence/focus_link.png`
+- `textures/items/confluence/focus_ore_seed.png`
+- `textures/items/confluence/focus_shaping.png`
+- `textures/items/confluence/focus_soul_lens.png`
+- `textures/items/confluence/heartstone_ev.png`
+- `textures/items/confluence/heartstone_hv.png`
+- `textures/items/confluence/heartstone_iv.png`
+- `textures/items/confluence/heartstone_luv.png`
+- `textures/items/confluence/heartstone_lv.png`
+- `textures/items/confluence/heartstone_mv.png`
+- `textures/items/confluence/heartstone_uev.png`
+- `textures/items/confluence/heartstone_uhv.png`
+- `textures/items/confluence/heartstone_uiv.png`
+- `textures/items/confluence/heartstone_umv.png`
+- `textures/items/confluence/heartstone_uv.png`
+- `textures/items/confluence/heartstone_uxv.png`
+- `textures/items/confluence/heartstone_zpm.png`
+- `textures/items/confluence/quintessence_bucket.png`
+- `textures/items/confluence/quintessence_crystal.png`
+- `textures/items/confluence/sigil_biome_shaping.png`
+- `textures/items/confluence/sigil_calling.png`
+- `textures/items/confluence/sigil_confluence_field.png`
+- `textures/items/confluence/sigil_confluence_link.png`
+- `textures/items/confluence/sigil_earthshaping.png`
+- `textures/items/confluence/sigil_eventide_watch.png`
+- `textures/items/confluence/sigil_fusion.png`
+- `textures/items/confluence/sigil_greening.png`
+- `textures/items/confluence/sigil_hearthward.png`
+- `textures/items/confluence/sigil_kindling.png`
+- `textures/items/confluence/sigil_lodestar.png`
+- `textures/items/confluence/sigil_ore_seeding.png`
+- `textures/items/confluence/sigil_sanctuary.png`
+- `textures/items/confluence/sigil_stillness.png`
+- `textures/items/confluence/sigil_tempering.png`
+- `textures/items/confluence/sigil_veinsight.png`
+- `textures/items/confluence/ward_focus.png`
 
 <!-- generated:end -->

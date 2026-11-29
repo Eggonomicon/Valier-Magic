@@ -76,6 +76,11 @@ public abstract class ConfluenceRite implements IRite {
         return true; // the sigil only selects the rite
     }
 
+    @Override
+    public boolean takesFoci() {
+        return false; // a sigil rite reads its foci and never takes them
+    }
+
     public ItemStack sigilStack() {
         return new ItemStack(ConfluenceContent.sigil, 1, sigil);
     }

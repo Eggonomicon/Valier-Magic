@@ -119,6 +119,8 @@ public class TileConfluenceStone extends TileBase
 
     @Override
     public void onChunkUnload() {
+        // the rite resumes when the chunk loads again; its event area (spawns, damage...) leaves with the stone
+        com.valier.magic.confluence.rite.AreaEffects.removeAt(worldObj, xCoord, yCoord, zCoord);
         CircleIndex.remove(this);
         super.onChunkUnload();
     }
@@ -359,7 +361,7 @@ public class TileConfluenceStone extends TileBase
         if (r.kind() != RiteKind.VIGIL && !timed) {
             // instant: take the centre and foci, then do it
             if (!r.keepsCentre()) centre = null;
-            takeFoci(1.0);
+            if (r.takesFoci()) takeFoci(1.0);
             r.begin(this);
             if (r.kind() == RiteKind.WORKING) r.finish(this);
             ownerAndCoven("confluence.rite." + r.id());
@@ -379,7 +381,7 @@ public class TileConfluenceStone extends TileBase
 
     private void finishWorking(IRite r) {
         if (!r.keepsCentre()) centre = null;
-        takeFoci(1.0);
+        if (r.takesFoci()) takeFoci(1.0);
         r.finish(this);
         ownerAndCoven("confluence.working.done");
         endRite(true);
@@ -412,7 +414,8 @@ public class TileConfluenceStone extends TileBase
     /** Mild failure: half the foci are lost (never the centre), the owner's team in the ring takes a little damage. */
     public void fizzle() {
         if (worldObj == null || worldObj.isRemote) return;
-        takeFoci(0.5);
+        IRite fr = active == null ? null : ConfluenceRites.get(active);
+        if (fr == null || fr.takesFoci()) takeFoci(0.5);
         boolean warded = false;
         for (ChunkCoordinates p : plinths()) {
             TileEntity te = worldObj.getTileEntity(p.posX, p.posY, p.posZ);

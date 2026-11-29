@@ -1,0 +1,1467 @@
+{
+  "line": "valiermagic_confluence",
+  "quests": [
+    {
+      "key": "confluence.meeting_stone",
+      "name": "§2§lThe Meeting Stone",
+      "desc": "§eGoal:§r Lay your first Confluence Circle: ring I round a Confluence Stone.\n\n1. Craft a Confluence Stone from archaic bricks, Dawnstone and steel plates, LV circuits and a Kindled Crystal.\n2. Lay ring I level with it: ember inlays and star inlays in eight alternating arcs, and a Focus Plinth at each quarter (north, east, south, west). The Codex page draws the ring.\n3. Craft the LV Heartstone and set it in the stone. Feed the stone ember from an emitter; star inlays under the night sky give it starlight.\n\nCodex: Confluence Circles",
+      "icon": {
+        "id": "valiermagic:confluence_stone",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 216,
+      "y": 0,
+      "requires": [
+        "gtnh:88",
+        "embers.lv.kindled_crystal"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:confluence_stone",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:focus_plinth",
+              "damage": 0,
+              "count": 4
+            },
+            {
+              "id": "valiermagic:ember_inlay",
+              "damage": 0,
+              "count": 4
+            },
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "valiermagic:quintessence_crystal",
+              "damage": 0,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "main": true
+    },
+    {
+      "key": "confluence.first_quintessence",
+      "name": "§2§lThe Fifth Essence",
+      "desc": "§eGoal:§r Fuse your first Quintessence.\n\n1. Craft the Sigil of Fusion and lay it on the stone, then sneak-use the stone with an empty hand.\n2. Each batch fuses 16 ember and 1 starlight into every mB: 144 mB at LV, into the stone's tank. The next batch begins by itself.\n3. Pipe it out and set 144 mB into a Quintessence Crystal in a GT Fluid Solidifier (Ball mold).\n\nCodex: Quintessence",
+      "icon": {
+        "id": "valiermagic:quintessence_crystal",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 264,
+      "y": 48,
+      "requires": [
+        "confluence.meeting_stone"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:quintessence_crystal",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.hearthward",
+      "name": "§2§lWards of the Hearth",
+      "desc": "§eGoal:§r Run your first Vigil.\n\n1. Craft the Sigil of Hearthward (no monsters spawn near the circle) or the Sigil of Tempering (socket hosts on the plinths fill with heat).\n2. Lay it on the stone and begin. A Vigil costs a little ember and starlight every second and stops when the circle runs dry. A redstone signal on the stone starts and stops it.\n\nCodex: Hearthward",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 1,
+        "count": 1
+      },
+      "x": 312,
+      "y": 0,
+      "requires": [
+        "confluence.meeting_stone"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 1
+            },
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 2
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.hatch",
+      "name": "§6§lThe Confluence Hatch",
+      "desc": "§eGoal:§r Let the circle run itself.\n\n1. Craft a Confluence Hatch and set it against the stone (beside or below it).\n2. Pipe a Working's items into it: when it holds them all and the stone is free, it lays them out and begins. Results come out of the hatch, and crystals put into it melt into the stone's tank.\n\nCodex: The Confluence Hatch",
+      "icon": {
+        "id": "valiermagic:confluence_hatch",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 408,
+      "y": 0,
+      "requires": [
+        "gtnh:1148",
+        "embers.mv.starforge",
+        "confluence.first_quintessence"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:confluence_hatch",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.heartstone_mv",
+      "name": "§6§lA Second Heart",
+      "desc": "§eGoal:§r Make the MV Heartstone by a Working.\n\n1. On the stone: an MV circuit. On the plinths: two aluminium plates and two Duskmetal plates.\n2. The Working takes ember, starlight and 200 mB of Quintessence, and runs for twenty seconds. If a focus is taken away meanwhile it fizzles: half its foci are lost and your team in the ring takes a little damage. A Ward Focus on a plinth takes the blow.\n\nCodex: MV Heartstone",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 1,
+        "count": 1
+      },
+      "x": 456,
+      "y": 48,
+      "requires": [
+        "confluence.first_quintessence"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.hearth_and_harvest",
+      "name": "§6§lHearth and Harvest",
+      "desc": "§eGoal:§r Run one of the MV Vigils.\n\n1. Greening: crops and saplings within reach grow about twice as fast.\n2. Lodestar: dropped items within reach drift into the stone or its hatch.\n3. Kindling: Embers machines within reach run a quarter faster (never GregTech machines).\n\nCodex: Greening",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 3,
+        "count": 1
+      },
+      "x": 504,
+      "y": 0,
+      "requires": [
+        "confluence.heartstone_mv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 3
+            },
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 4
+            },
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 5
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.ring_2",
+      "name": "§5§lRing II",
+      "desc": "§eGoal:§r Widen the circle to ring II and make the HV Heartstone.\n\n1. Lay a second band, 9 by 9, round ring I: more inlays, eight more plinths and eight Starmetal Ring Joints where the arcs meet.\n2. Make the HV Heartstone in your MV circle: an HV circuit, two stainless steel plates and two Starmetal plates.\n\nCodex: Ring II",
+      "icon": {
+        "id": "valiermagic:ring_joint",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 576,
+      "y": 0,
+      "requires": [
+        "gtnh:160",
+        "embers.hv.inferno_forge",
+        "confluence.heartstone_mv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ring_joint",
+              "damage": 0,
+              "count": 8
+            },
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.veinsight",
+      "name": "§5§lVeinsight",
+      "desc": "§eGoal:§r See the ore veins under your circle.\n\n1. Craft the Sigil of Veinsight and begin: a Binding is done once and paid once.\n2. The GregTech ore veins within four chunks are marked on the map of everyone of your team in the ring.\n\nCodex: Veinsight",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 6,
+        "count": 1
+      },
+      "x": 624,
+      "y": 48,
+      "requires": [
+        "confluence.ring_2"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.boss.cinder_warden",
+      "name": "§5§lThe Cinder Warden",
+      "desc": "§eGoal:§r Call and defeat The Cinder Warden.\n\n1. Lay its Calling focus, an Ancient Motive Core, at night, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Cinder Warden is an Ancient Golem overfed with ember. It slams the ground and leaves it burning.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Warden's Heart, a tradeable trophy that the EV heartstone needs.\n\nCodex: Summoned bosses",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 3
+      },
+      "x": 624,
+      "y": 96,
+      "requires": [
+        "confluence.ring_2"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:boss_trophy",
+              "damage": 0,
+              "ore": "trophyCinderWarden",
+              "pending": true
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.heartstone_ev",
+      "name": "§8§lThe Warden's Heart",
+      "desc": "§eGoal:§r Make the EV Heartstone.\n\n1. In your HV circle: an EV circuit on the stone; two titanium plates, two Sunsteel plates and the Warden's Heart on the plinths.\n2. With other magic mods in the pack, it also takes Thaumcraft's Void Metal plates; without them, twice the Quintessence.\n\nCodex: EV Heartstone",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 3,
+        "count": 1
+      },
+      "x": 720,
+      "y": 0,
+      "requires": [
+        "gtnh:176",
+        "embers.ev.astral_forge",
+        "confluence.boss.cinder_warden"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.link",
+      "name": "§8§lThe Confluence Link",
+      "desc": "§eGoal:§r Join two of your circles.\n\n1. Bind a Link Focus to another of your Confluence Stones and lay it on a plinth, with the Sigil of the Confluence Link on the stone.\n2. Items and fluids put into this stone appear at the other, in the same dimension (any dimension on a UV heartstone).\n\nCodex: The Confluence Link",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 7,
+        "count": 1
+      },
+      "x": 768,
+      "y": 48,
+      "requires": [
+        "confluence.heartstone_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 7
+            },
+            {
+              "id": "valiermagic:confluence_focus",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.boss.starfallen_knight",
+      "name": "§8§lThe Starfallen Knight",
+      "desc": "§eGoal:§r Call and defeat The Starfallen Knight.\n\n1. Lay its Calling focus, a Celestial crystal focus, under a full moon, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Starfallen Knight is a suit of armour moved by a fallen star. It blinks along starlight and is shielded at night.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Starfallen Crest, a tradeable trophy that the IV heartstone needs.\n\nCodex: Summoned bosses",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 4
+      },
+      "x": 768,
+      "y": 96,
+      "requires": [
+        "confluence.heartstone_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:boss_trophy",
+              "damage": 1,
+              "ore": "trophyStarfallenKnight",
+              "pending": true
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.ring_3",
+      "name": "§9§lRing III",
+      "desc": "§eGoal:§r Widen the circle to ring III and make the IV Heartstone.\n\n1. The third band, 13 by 13, takes Kindled Ember Inlays and second-grade star inlays, with Astralite Ring Joints.\n2. Make the IV Heartstone in your EV circle with the Starfallen Crest.\n\nCodex: Ring III",
+      "icon": {
+        "id": "valiermagic:ring_joint",
+        "damage": 1,
+        "count": 1
+      },
+      "x": 864,
+      "y": 0,
+      "requires": [
+        "gtnh:213",
+        "embers.iv.ember_turbine",
+        "confluence.boss.starfallen_knight"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ring_joint",
+              "damage": 1,
+              "count": 8
+            },
+            {
+              "id": "valiermagic:ember_inlay",
+              "damage": 1,
+              "count": 10
+            },
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.stillness",
+      "name": "§9§lStillness and the Calling",
+      "desc": "§eGoal:§r Run one of the IV Vigils.\n\n1. Stillness: monsters within reach move at half speed and cannot teleport.\n2. The Calling: seal a monster's kind in a Soul Lens and lay it on a plinth; the circle calls that kind near it, for mob farms. Never bosses, and only where you may build.\n\nCodex: Stillness",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 8,
+        "count": 1
+      },
+      "x": 912,
+      "y": 48,
+      "requires": [
+        "confluence.ring_3"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 8
+            },
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 15
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.boss.twin_lights",
+      "name": "§9§lThe Twin Lights",
+      "desc": "§eGoal:§r Call and defeat The Twin Lights.\n\n1. Lay its Calling focus, one ember focus and one star focus, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Twin Lights is two bosses, one of each art. Each heals while the other lives, so bring both down together.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Twin Heart, a tradeable trophy that the LuV heartstone needs.\n\nCodex: Summoned bosses",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 5
+      },
+      "x": 912,
+      "y": 96,
+      "requires": [
+        "confluence.ring_3"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:boss_trophy",
+              "damage": 2,
+              "ore": "trophyTwinLights",
+              "pending": true
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.heartstone_luv",
+      "name": "§d§lThe Twin Heart",
+      "desc": "§eGoal:§r Make the LuV Heartstone.\n\n1. In your IV circle: a LuV circuit, two HSS-G plates, two Dawnforged Steel plates and the Twin Heart.\n\nCodex: LuV Heartstone",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 5,
+        "count": 1
+      },
+      "x": 1008,
+      "y": 0,
+      "requires": [
+        "gtnh:1493",
+        "embers.luv.dawn_reactor",
+        "confluence.boss.twin_lights"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.sanctuary",
+      "name": "§d§lSanctuary and Earthshaping",
+      "desc": "§eGoal:§r Run one of the LuV Vigils.\n\n1. Sanctuary: your team regenerates and takes a fifth less damage within reach.\n2. Earthshaping: with a Shaping Focus, the circle levels the land within reach or fills it with blocks from the hatch, as you (claims apply).\n\nCodex: Sanctuary",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 9,
+        "count": 1
+      },
+      "x": 1056,
+      "y": 48,
+      "requires": [
+        "confluence.heartstone_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 9
+            },
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 10
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.boss.hollow_colossus",
+      "name": "§d§lThe Hollow Colossus",
+      "desc": "§eGoal:§r Call and defeat The Hollow Colossus.\n\n1. Lay its Calling focus, a broken automaton core, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Hollow Colossus is a giant automaton gone wrong: slow, with weak spots that open on its core.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Colossus Gear, a tradeable trophy that the ZPM heartstone needs.\n\nCodex: Summoned bosses",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 6
+      },
+      "x": 1056,
+      "y": 96,
+      "requires": [
+        "confluence.heartstone_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:boss_trophy",
+              "damage": 3,
+              "ore": "trophyHollowColossus",
+              "pending": true
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.ring_4",
+      "name": "§c§lRing IV",
+      "desc": "§eGoal:§r Widen the circle to ring IV and make the ZPM Heartstone.\n\n1. The fourth band, 17 by 17, with Nova Ring Joints.\n2. Make the ZPM Heartstone in your LuV circle with the Colossus Gear (and Ichorium plates with other magic mods in the pack).\n\nCodex: Ring IV",
+      "icon": {
+        "id": "valiermagic:ring_joint",
+        "damage": 2,
+        "count": 1
+      },
+      "x": 1152,
+      "y": 0,
+      "requires": [
+        "gtnh:2610",
+        "embers.zpm.infusion_matrix",
+        "confluence.boss.hollow_colossus"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ring_joint",
+              "damage": 2,
+              "count": 8
+            },
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 42
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.biome_shaping",
+      "name": "§c§lBiome Shaping",
+      "desc": "§eGoal:§r Change the land's biome.\n\n1. Bind a Biome Focus in the biome you want and lay it on a plinth, with the Sigil of Biome Shaping on the stone.\n2. The land within reach becomes that biome, column by column, wherever you may build.\n\nCodex: Biome Shaping",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 11,
+        "count": 1
+      },
+      "x": 1200,
+      "y": 48,
+      "requires": [
+        "confluence.ring_4"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.boss.dissonant",
+      "name": "§c§lThe Dissonant",
+      "desc": "§eGoal:§r Call and defeat The Dissonant.\n\n1. Lay its Calling focus, an unbalanced focus pair, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Dissonant is unbalanced magic. Its shield takes only the art it is not using.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Dissonant Shard, a tradeable trophy that the UV heartstone needs.\n\nCodex: Summoned bosses",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 7
+      },
+      "x": 1200,
+      "y": 96,
+      "requires": [
+        "confluence.ring_4"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:boss_trophy",
+              "damage": 4,
+              "ore": "trophyDissonant",
+              "pending": true
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 42
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.heartstone_uv",
+      "name": "§3§lThe Dissonant Shard",
+      "desc": "§eGoal:§r Make the UV Heartstone.\n\n1. In your ZPM circle: a UV circuit, two neutronium plates, two Eventide plates and the Dissonant Shard.\n\nCodex: UV Heartstone",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 7,
+        "count": 1
+      },
+      "x": 1296,
+      "y": 0,
+      "requires": [
+        "gtnh:2613",
+        "embers.uv.starfire_reactor",
+        "confluence.boss.dissonant"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 43
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.eventide",
+      "name": "§3§lThe Eventide Watch",
+      "desc": "§eGoal:§r Run one of the UV Vigils.\n\n1. The Eventide Watch: no monster spawns within 64 blocks.\n2. Ore Seeding: bind an Ore Seed Focus to an ore of a vein in this dimension; the circle grows that ore into stone within reach, always slower than a GregTech void miner.\n\nCodex: Eventide Watch",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 12,
+        "count": 1
+      },
+      "x": 1344,
+      "y": 48,
+      "requires": [
+        "confluence.heartstone_uv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 12
+            },
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 13
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.boss.starless",
+      "name": "§3§lThe Starless",
+      "desc": "§eGoal:§r Call and defeat The Starless.\n\n1. Lay its Calling focus, a Starmetal lens focus, on a moonless night, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Starless is a dark that eats starlight. Keep the arena lit.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Starless Core, a tradeable trophy that the UHV heartstone needs.\n\nCodex: Summoned bosses",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 8
+      },
+      "x": 1344,
+      "y": 96,
+      "requires": [
+        "confluence.heartstone_uv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:boss_trophy",
+              "damage": 5,
+              "ore": "trophyStarless",
+              "pending": true
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 43
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.grand_ring",
+      "name": "§4§lThe Grand Ring",
+      "desc": "§eGoal:§r Lay the Grand Ring and make the UHV Heartstone.\n\n1. The fifth band, 21 by 21, with Cosmic Sunsteel Ring Joints: the Grand Ring holds every heartstone there is.\n2. Make the UHV Heartstone in your UV circle with the Starless Core.\n\nCodex: The Grand Ring",
+      "icon": {
+        "id": "valiermagic:ring_joint",
+        "damage": 3,
+        "count": 1
+      },
+      "x": 1440,
+      "y": 0,
+      "requires": [
+        "gtnh:2616",
+        "embers.uhv.ember_singularity",
+        "confluence.boss.starless"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ring_joint",
+              "damage": 3,
+              "count": 8
+            },
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.field",
+      "name": "§4§lThe Confluence Field",
+      "desc": "§eGoal:§r Share one circle's stores with all of yours near it.\n\n1. Run the Confluence Field: every Confluence Stone of your team within 64 blocks draws on this one's ember, starlight and Quintessence when its own run short.\n\nCodex: The Confluence Field",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 14,
+        "count": 1
+      },
+      "x": 1488,
+      "y": 48,
+      "requires": [
+        "confluence.grand_ring"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_sigil",
+              "damage": 14
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.boss.aurora_serpent",
+      "name": "§4§lThe Aurora Serpent",
+      "desc": "§eGoal:§r Call and defeat The Aurora Serpent.\n\n1. Lay its Calling focus, an Aurora focus, under open sky, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Aurora Serpent is a sky wyrm. The fight is in the air.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Aurora Scale, a tradeable trophy that the UEV heartstone needs.\n\nCodex: Summoned bosses",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 9
+      },
+      "x": 1488,
+      "y": 96,
+      "requires": [
+        "confluence.grand_ring"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:boss_trophy",
+              "damage": 6,
+              "ore": "trophyAuroraSerpent",
+              "pending": true
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.heartstone_uev",
+      "name": "§5§lThe Aurora Scale",
+      "desc": "§eGoal:§r Make the UEV Heartstone.\n\n1. In your Grand Ring: a UEV circuit, two infinity plates, two Starforged Infinity plates and the Aurora Scale.\n\nCodex: UEV Heartstone",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 9,
+        "count": 1
+      },
+      "x": 1584,
+      "y": 0,
+      "requires": [
+        "gtnh:93d3c0dd-bba1-4ef2-b510-9a4f7c0f1902",
+        "embers.uev.heart_of_the_forge",
+        "confluence.boss.aurora_serpent"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.boss.forge_father",
+      "name": "§5§lThe Forge-Father",
+      "desc": "§eGoal:§r Call and defeat The Forge-Father.\n\n1. Lay its Calling focus, a Reawakened Motive Core, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Forge-Father is the spirit of the old dwarven smith-king of the Embers lore.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Forge-Father's Hammerhead, a tradeable trophy that the UIV heartstone needs.\n\nCodex: Summoned bosses",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 10
+      },
+      "x": 1632,
+      "y": 96,
+      "requires": [
+        "confluence.heartstone_uev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:boss_trophy",
+              "damage": 7,
+              "ore": "trophyForgeFather",
+              "pending": true
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.heartstone_uiv",
+      "name": "§9§lThe Hammerhead",
+      "desc": "§eGoal:§r Make the UIV Heartstone.\n\n1. In your Grand Ring: a UIV circuit, two transcendent metal plates, two Transcendent Sunsteel plates and the Forge-Father's Hammerhead.\n2. The UMV and UXV heartstones come from the guardians of the Confluence Realm (Valier Magic 1.5).\n\nCodex: UIV Heartstone",
+      "icon": {
+        "id": "valiermagic:heartstone",
+        "damage": 10,
+        "count": 1
+      },
+      "x": 1728,
+      "y": 0,
+      "requires": [
+        "gtnh:bbed58f9-e43e-4cbc-b0f9-61a2e4412754",
+        "embers.uiv.lattice_node",
+        "confluence.boss.forge_father"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:heartstone",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 20
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

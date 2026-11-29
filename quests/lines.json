@@ -7,6 +7,14 @@
       "icon": {"id": "valiermagic:crystal_ember", "damage": 0},
       "visibility": "UNLOCKED",
       "after": "Adept Thaumaturgy"
+    },
+    {
+      "key": "valiermagic_confluence",
+      "name": "Valier Magic: Confluence",
+      "desc": "Where the arts meet. Confluence Circles join ember and starlight in one place: rings round a Confluence Stone, the fused Quintessence, Workings and Vigils, and the bosses whose trophies open each age.",
+      "icon": {"id": "valiermagic:confluence_stone", "damage": 0},
+      "visibility": "UNLOCKED",
+      "after": "Valier Magic"
     }
   ]
 }

@@ -57,6 +57,15 @@ public interface IRite {
         return false;
     }
 
+    /**
+     * True if the rite takes the items on the plinths (when it finishes; half of them when it fizzles). Rites selected
+     * by a sigil that only read their foci (Fusion, Bindings that look, Vigils) say false, so nothing else on the
+     * plinths is ever taken.
+     */
+    default boolean takesFoci() {
+        return true;
+    }
+
     /** Workings: true to start again by itself when it finishes, while the circle can pay (the Fusion Working). */
     default boolean repeats() {
         return false;

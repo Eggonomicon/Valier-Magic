@@ -73,6 +73,12 @@ public final class AreaEffects {
         if (l != null) l.removeIf(a -> a.kind == k && a.x == x && a.y == y && a.z == z);
     }
 
+    /** Every area of the stone at (x, y, z) (its chunk unloads). */
+    public static void removeAt(World w, int x, int y, int z) {
+        List<Area> l = w == null ? null : AREAS.get(w);
+        if (l != null) l.removeIf(a -> a.x == x && a.y == y && a.z == z);
+    }
+
     /** The first area of this kind covering the point, or null. */
     public static Area at(World w, Kind k, double x, double y, double z) {
         List<Area> l = AREAS.get(w);
