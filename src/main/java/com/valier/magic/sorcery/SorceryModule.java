@@ -57,6 +57,7 @@ public final class SorceryModule implements Module {
             .bus()
             .register(new com.valier.magic.sorcery.item.WandScanner()); // held Resonating Wands, on player ticks
         com.valier.magic.sorcery.world.SorceryFeatures.register(); // the ores, run by the core (new and old chunks)
+        com.valier.magic.sorcery.confluence.SorceryConfluence.preInit(config); // 1.1: star inlays, sky rites, bosses
         if (com.valier.magic.test.SelfTests.ENABLED) com.valier.magic.sorcery.test.SelfTest.register(); // sorcery.*
         MagicGui.register(50, 99, new SorceryGui());
         ValierSorcery.proxy.preInit(event);
@@ -65,6 +66,7 @@ public final class SorceryModule implements Module {
     @Override
     public void init(FMLInitializationEvent event) {
         com.valier.magic.sorcery.recipe.SorceryRecipes.registerCrafting();
+        com.valier.magic.sorcery.confluence.SorceryConfluence.init();
         ValierSorcery.proxy.init(event);
         if (cpw.mods.fml.common.Loader.isModLoaded("Waila")) // what the blocks are doing (server data, players' lines)
             cpw.mods.fml.common.event.FMLInterModComms.sendMessage(
@@ -76,6 +78,7 @@ public final class SorceryModule implements Module {
     @Override
     public void postInit(FMLPostInitializationEvent event) {
         com.valier.magic.sorcery.recipe.SorceryRecipes.registerMachines(); // GregTech machine recipes
+        com.valier.magic.sorcery.confluence.SorceryConfluence.postInit(); // the Calling foci (GT assembler)
         if (cpw.mods.fml.common.Loader.isModLoaded("gregtech"))
             com.valier.magic.sorcery.socket.SorcerySockets.gregTechRecipes();
         com.valier.magic.sorcery.world.OreFeatures.resolveHosts();

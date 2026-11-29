@@ -23,7 +23,7 @@ public class MagicCommand extends CommandBase {
 
     private static final String USAGE = "/vmagic retrogen status|pause|resume"
         + " | retrogen sweep [dim|all] | retrogen sweep status|pause|resume|stop | features | structures | cost | research"
-        + " | quests status|check|install"
+        + " | quests status|check|install | rites weather|time on|off|default|status"
         + (SelfTests.ENABLED ? " | selftest <step|prefix*|all>" : "");
 
     @Override
@@ -87,6 +87,10 @@ public class MagicCommand extends CommandBase {
                 }
                 String sub = args.length > 1 ? args[1] : "status";
                 for (String line : com.valier.magic.compat.quests.QuestCommand.run(sub)) say(sender, line);
+            }
+            case "rites" -> { // the op switch for the weather and time rites (Sorcery's sky rites)
+                String[] rest = java.util.Arrays.copyOfRange(args, 1, args.length);
+                for (String line : com.valier.magic.sorcery.confluence.sky.SkyRites.command(rest)) say(sender, line);
             }
             case "selftest" -> {
                 if (!SelfTests.ENABLED || args.length < 2) throw new WrongUsageException(USAGE);

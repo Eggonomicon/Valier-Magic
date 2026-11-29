@@ -37,6 +37,7 @@ GENERATORS = {
     'gen_textures_codex.py': 'Core: the Codex screens (frame, widgets, book)',
     'gen_textures_sorcery.py': 'Sorcery: every block, item, GUI and sky texture of the starlight school',
     'gen_textures_sorcery_models.py': 'Sorcery: the textures its block models use',
+    'gen_textures_sorcery_confluence.py': 'Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses',
     'gen_models_sorcery.py': 'Sorcery: the JSON block models',
     'gen_textures_confluence.py': 'Confluence Circles: every block, item and fluid texture (stone, inlays, joints, '
                                   'plinth, hatch, Quintessence, heartstones, sigils, foci)',
