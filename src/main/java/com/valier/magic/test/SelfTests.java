@@ -59,14 +59,12 @@ public final class SelfTests {
             return;
         }
         List<String> ids = new ArrayList<>();
-        // a step, a prefix ("embers.*"), "all", or several of those separated by commas
-        for (String id : STEPS.keySet()) for (String part : spec.split(",")) {
+        // a step, a prefix ("embers.*"), "all", or several of those separated by commas: run in the order given, a
+        // step named twice runs twice (repeat a perf step to tell a one-off pause from a cost of ours)
+        for (String part : spec.split(",")) {
             String sp = part.trim();
-            if ("all".equals(sp) || id.equals(sp)
-                || sp.endsWith("*") && id.startsWith(sp.substring(0, sp.length() - 1))) {
-                ids.add(id);
-                break;
-            }
+            for (String id : STEPS.keySet()) if ("all".equals(sp) || id.equals(sp)
+                || sp.endsWith("*") && id.startsWith(sp.substring(0, sp.length() - 1))) ids.add(id);
         }
         if (ids.isEmpty()) {
             sender.addChatMessage(

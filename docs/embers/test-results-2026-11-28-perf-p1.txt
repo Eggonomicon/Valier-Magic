@@ -1,0 +1,26 @@
+Valier Magic perf check after s51's one-off spike (28 Nov 2026, 21:18, test server, VMagicWorld, ZGC 6 GB)
+
+Why: s51 (`vmagic selftest all`) failed embers.perf once on "worst tick 8.737 ms" (average 0.47 ms); its re-run
+passed at 1.28 ms worst. The log could not say whether the 8.7 ms was ours.
+
+What changed (built as 0.2.0-perf):
+- MagicScheduler records, per tick, the slowest single machine call and its class, the call count and, only while a
+  perf test asks (`detail`), the GC pause time inside the loop. The loop itself was already capped: the 1 ms budget is
+  checked before every call and what doesn't fit runs next tick.
+- embers.perf logs its worst tick's make-up (time, slowest call, calls, GC). A spike over 5 ms makes it measure a
+  second 200-tick window; it fails if that one is over 5 ms too, or if any single machine call takes 5 ms.
+- `/vmagic selftest a,b,a` runs the listed steps in that order, repeats included.
+
+Boot p1: `vmagic selftest embers.perf,embers.perf,embers.perf,core.perf` with -Xlog:gc*,safepoint.
+  run  average    worst tick  slowest call            calls  GC in that tick
+  1    0.195 ms   0.811 ms    0.428 ms TileEmitter    38     0 ms   (first run: JIT warm-up)
+  2    0.101 ms   0.503 ms    0.121 ms TileEmitter    64     0 ms
+  3    0.095 ms   0.477 ms    0.117 ms TileEmitter    64     0 ms
+  core.perf (retro-gen): average 0.281 ms, worst 1.603 ms.
+  GC log: ZGC pauses at most 0.023 ms, no allocation stalls; no safepoint over 0.3 ms during the perf windows (two of
+  ~1 ms, CleanClassLoaderDataMetaspaces, during boot).
+  4 steps, 18 checks, 0 failed.
+
+Reading: no machine call or GC pause comes near 8.7 ms, and no run repeats it. s51's spike was the server thread
+held up from outside the loop's work, most likely load on the machine (another session's build ran at the time, and the
+live server shares it). Next time the log names the slowest call and the GC time of the worst tick.

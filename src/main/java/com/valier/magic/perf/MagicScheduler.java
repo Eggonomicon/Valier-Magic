@@ -1,6 +1,10 @@
 package com.valier.magic.perf;
 
+import java.lang.management.GarbageCollectorMXBean;
+import java.lang.management.ManagementFactory;
+import java.util.ArrayList;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.WeakHashMap;
@@ -74,6 +78,19 @@ public final class MagicScheduler {
     private final Map<World, Queue> queues = new WeakHashMap<>();
     private long tick, seq;
     public long calls, lastTickNanos, maxTickNanos, slipped;
+    /**
+     * The last tick's slowest single machine call (ns) and that machine's class, and its number of calls: a long tick
+     * made of one slow call is our work; one made of many short calls is the budget's to cap.
+     */
+    public long lastWorstCallNanos;
+    public String lastWorstCall = "";
+    public int lastTickCalls;
+    /**
+     * Only while a perf self-test asks (off otherwise, so it costs a live server nothing): the garbage collector's
+     * pause time (ms, as the JVM counts it) that fell inside the last tick's loop.
+     */
+    public boolean detail;
+    public long lastTickGcMs;
 
     private MagicScheduler() {}
 
@@ -146,6 +163,10 @@ public final class MagicScheduler {
         tick++;
         if (queues.isEmpty()) return;
         long start = System.nanoTime(), budget = (long) (MagicConfig.perfBudgetMs * 1_000_000L);
+        long gc0 = detail ? gcPauseMs() : 0;
+        long worst = 0;
+        String worstName = "";
+        int n = 0;
         for (WorldServer w : DimensionManager.getWorlds()) {
             Queue q = queues.get(w);
             if (q == null) continue;
@@ -168,6 +189,13 @@ public final class MagicScheduler {
                     next = SLEEP;
                 }
                 calls++;
+                n++;
+                long took = System.nanoTime() - t0;
+                if (took > worst) {
+                    worst = took;
+                    worstName = en.w.getClass()
+                        .getSimpleName();
+                }
                 Cost.add(en.w.costPart(), t0);
                 if (next > 0) {
                     en.due = tick + next;
@@ -178,6 +206,29 @@ public final class MagicScheduler {
         }
         lastTickNanos = System.nanoTime() - start;
         if (lastTickNanos > maxTickNanos) maxTickNanos = lastTickNanos;
+        lastWorstCallNanos = worst;
+        lastWorstCall = worstName;
+        lastTickCalls = n;
+        lastTickGcMs = detail ? gcPauseMs() - gc0 : 0;
+    }
+
+    private static List<GarbageCollectorMXBean> pauseBeans;
+
+    /**
+     * The collectors' pause time so far (ms). ZGC and Shenandoah report their concurrent cycles apart from their
+     * pauses ("ZGC Minor Pauses"); only the pauses stop the server thread, so only they are counted when present.
+     */
+    static long gcPauseMs() {
+        if (pauseBeans == null) {
+            List<GarbageCollectorMXBean> all = ManagementFactory.getGarbageCollectorMXBeans(),
+                pauses = new ArrayList<>();
+            for (GarbageCollectorMXBean b : all) if (b.getName()
+                .contains("Pauses")) pauses.add(b);
+            pauseBeans = pauses.isEmpty() ? all : pauses;
+        }
+        long t = 0;
+        for (GarbageCollectorMXBean b : pauseBeans) t += Math.max(0, b.getCollectionTime());
+        return t;
     }
 
     @SubscribeEvent
