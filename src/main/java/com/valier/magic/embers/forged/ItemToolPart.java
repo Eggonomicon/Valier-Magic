@@ -34,7 +34,7 @@ public class ItemToolPart extends Item {
 
     @Override
     public String getItemStackDisplayName(ItemStack s) {
-        int k = Math.max(0, Math.min(ToolParts.KINDS - 1, s.getItemDamage()));
+        int k = Math.max(0, Math.min(ToolParts.ALL_KINDS - 1, s.getItemDamage()));
         String m = s.hasTagCompound() ? s.getTagCompound()
             .getString(ToolParts.MATERIAL) : "";
         String name = StatCollector.translateToLocalFormatted(
@@ -109,13 +109,17 @@ public class ItemToolPart extends Item {
     public void getSubItems(Item item, CreativeTabs tab, List list) {
         for (int k = 0; k < ToolParts.KINDS; k++)
             for (String m : ForgedMaterials.SAMPLES) if (ForgedMaterials.known(m)) list.add(ToolParts.make(k, m));
+        // the later ages' heads (hammer, excavator), only in the materials that make them
+        for (int k = ToolParts.KINDS; k < ToolParts.ALL_KINDS; k++) for (String m : ToolParts.EXTRA_HEAD_SAMPLES)
+            if (ForgedMaterials.known(m) && ForgedTools.TOOLS[ForgedTools.toolKind(k)] != null)
+                list.add(ToolParts.make(k, m));
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister r) {
-        icons = new IIcon[ToolParts.KINDS];
-        for (int k = 0; k < ToolParts.KINDS; k++)
+        icons = new IIcon[ToolParts.ALL_KINDS];
+        for (int k = 0; k < ToolParts.ALL_KINDS; k++)
             icons[k] = r.registerIcon("valiermagic:embers/forged/part_" + ToolParts.KIND_NAMES[k]);
         itemIcon = icons[0];
     }
@@ -123,7 +127,7 @@ public class ItemToolPart extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int damage) {
-        return icons[Math.max(0, Math.min(ToolParts.KINDS - 1, damage))];
+        return icons[Math.max(0, Math.min(ToolParts.ALL_KINDS - 1, damage))];
     }
 
     @Override

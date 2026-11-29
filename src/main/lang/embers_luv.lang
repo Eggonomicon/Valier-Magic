@@ -1,0 +1,76 @@
+# Valier Embers, the LuV age (com.valier.magic.embers.luv): names, tooltips, WAILA, NEI and the Ember-tab research.
+
+# ---- items
+item.valiermagic.ember_cartridge.name=Ember Cartridge
+item.valiermagic.cinder_jet.name=Cinder Jet
+item.valiermagic.inflictor_gem.name=Inflictor Gem
+item.valiermagic.rune_phasing.name=Rune of Phasing
+item.valiermagic.rune_rebirth.name=Rune of Rebirth
+item.valiermagic.forged_hammer.name=Forged Hammer
+item.valiermagic.forged_hammer.of=Forged %s Hammer
+item.valiermagic.forged_excavator.name=Forged Excavator
+item.valiermagic.forged_excavator.of=Forged %s Excavator
+item.valiermagic.tool_part.head_hammer.of=%s Hammer Head
+item.valiermagic.tool_part.head_excavator.of=%s Excavator Head
+valiermagic.embers.forged.kind.head_hammer=Hammer Head
+valiermagic.embers.forged.kind.head_excavator=Excavator Head
+
+# ---- blocks
+tile.valiermagic.dawn_reactor.name=Dawn Reactor
+tile.valiermagic.dawn_edge.name=Dawn Reactor
+tile.valiermagic.ember_charger.name=Ember Charger
+
+# ---- tooltips and messages
+valiermagic.embers.luv.cartridge.tip=Holds ten Mantle Jars' worth; fill it at an Ember Charger
+valiermagic.embers.luv.cinder_jet.tip=Cinder Jet: right-click the air for a burst of flight (lift %s), %s before you land, none above %s blocks, %s ember each
+valiermagic.embers.luv.inflictor.tip=Inflictor Gem: %s damage %s%% less (right-click the air with it in hand to choose)
+valiermagic.embers.luv.inflictor.chosen=Inflictor Gem: now resisting %s (%s%% less)
+valiermagic.embers.luv.damage.melee=melee
+valiermagic.embers.luv.damage.projectile=projectiles
+valiermagic.embers.luv.damage.fire=fire
+valiermagic.embers.luv.damage.explosion=explosions
+valiermagic.embers.luv.damage.magic=magic
+valiermagic.embers.luv.damage.fall=falls
+valiermagic.embers.luv.rune.phasing.effect=Phasing: after a heavy hit, %s s in which nothing hurts you (then it rests %s s)
+valiermagic.embers.luv.rune.rebirth.effect=Rebirth: once in %s minutes, a killing blow leaves you at one heart
+valiermagic.embers.luv.rebirth.saved=Your Rune of Rebirth flares: death turned away (ready again in %s minutes)
+
+# ---- NEI
+valiermagic.embers.luv.nei.reactor=%s ember for %s starlight coolant
+valiermagic.embers.luv.nei.charger=Up to %s ember a second
+valiermagic.embers.luv.nei.aoe=Forged Hammer and Excavator
+valiermagic.embers.luv.nei.strike=One strike of the Tinker's Hammer
+
+# ---- WAILA
+valiermagic.embers.waila.luv.reactor.burning=Burning %s: %s ember to come
+valiermagic.embers.waila.luv.reactor.full=Full: emitters and the stores around it must take ember
+valiermagic.embers.waila.luv.reactor.fuel=Idle: put Ember Crystals (or shards, Wildfire Cores) in
+valiermagic.embers.waila.luv.reactor.coolant=Waiting for coolant: %s starlight from a store beside it
+valiermagic.embers.waila.luv.reactor.next=Next: %s ember for %s starlight
+valiermagic.embers.waila.luv.reactor.coolant_held=Coolant: %s / %s starlight
+valiermagic.embers.waila.luv.reactor.rate=At most %s ember a tick; up to %s a tick into the stores around it
+valiermagic.embers.waila.luv.reactor.burnt=Burnt %s
+valiermagic.embers.waila.luv.reactor.stores=Around it: %s ember stores, %s starlight stores
+valiermagic.embers.waila.luv.charger.empty=Idle: put Mantle Jars or Ember Cartridges in
+valiermagic.embers.waila.luv.charger.items=Charging %s items (%s full): %s / %s ember
+valiermagic.embers.waila.luv.charger.rate=Up to %s ember a second, from its own store and the stores beside it
+valiermagic.embers.waila.luv.charger.charged=Charged %s ember
+
+# ---- research (Ember tab)
+valiermagic.embers.codex.page.dawn_reactor=The Dawn Reactor
+valiermagic.embers.codex.page.dawn_reactor.desc=At LuV the Activator's fire is made to burn hotter than it should, in a core kept cool by starlight. The Dawn Reactor stands nine blocks wide; feed it Ember Crystals by hand or pipe and set a starlight store against any of its blocks, an Ember Prism or a Sorcery store. Each crystal gives a quarter more ember than in an Activator, and much faster; emitters on any of its blocks draw from it and it pushes into the ember stores touching it.
+valiermagic.embers.codex.note.dawn_reactor=An Ember Crystal gives 3,000 ember for 60 starlight of coolant (a shard 500 for 10, a Wildfire Core 17,500 for 350), at most 320 ember a tick, into a store of 160,000; it pushes up to 640 a tick into cells and machines beside it, but never into a starlight store. Without coolant it waits. The extra ember is ten a starlight, and only as much as the crystals burnt allow; an Ember Prism needs 1,920 ember to make a crystal's coolant, so it never pays to feed it its own ember. Made on the assembly line: an LuV hull, LuV circuits, Dawnforged steel and HSS-G plates, two Activators, Wildfire Cores and a Starfire Hearth, researched from a Crystal Cell.
+valiermagic.embers.codex.page.socket_frame_vii=The Seventh Socket
+valiermagic.embers.codex.page.socket_frame_vii.desc=Socket tier VII is beyond the hand: its frame is made on the assembly line, of HSS-G and Dawnforged steel around an LuV circuit. At the Celestial Socketing Altar it raises a socket to LuV, so a host can hold LuV socketables, and with a socket that high a host of tier 6 or more opens a seventh socket.
+valiermagic.embers.codex.note.socket_frame_vii=Assembly line: an LuV circuit, 4 HSS-G plates, 2 Dawnforged steel plates and 2 Ember Crystals with soldering alloy, researched from the frame before it. Raising a socket costs about 6,700 ember and 340 starlight at the altar. Dawnforged tools are hosts of tier 6 and more.
+valiermagic.embers.codex.page.ember_charger=The Ember Charger and the Ember Cartridge
+valiermagic.embers.codex.page.ember_charger.desc=The Ember Siphon fills one jar slowly. The Ember Charger fills four ember items at once, fifty times faster, from its own store (receptors and a Dawn Reactor push into it) and from the ember stores beside it. The Ember Cartridge holds ten Mantle Jars' worth, and everything that draws ember from your jars draws from it too.
+valiermagic.embers.codex.note.ember_charger=Up to 10,000 ember a second in all; it holds 20,000 itself and only moves ember, it makes none. Pipes put empty items in and take only full ones out. A Cartridge holds 20,000. Both come from the LuV assembler.
+valiermagic.embers.codex.page.luv_augments=Augments of the LuV Age
+valiermagic.embers.codex.page.luv_augments.desc=At LuV every augment rises once more in the assembler, and two new ones come off the assembly line. The Cinder Jet throws you up on a burst of cinders when you right-click the air: a few bursts to clear a wall or slow a fall, never a way to fly. The Inflictor Gem, worn, hardens you against one kind of harm that you choose: right-click the air with the armour in hand to pick the next (melee, projectiles, fire, explosions, magic, falls).
+valiermagic.embers.codex.note.luv_augments=Cinder Jet: 60 ember a burst from your jars or cartridges, once a second, three bursts before you land again and none higher than 8 blocks above the ground (a little more with power, 12 at most). Inflictor Gem: 30% less of the chosen harm plus 1.5% a point of power, 75% at most. Raising an augment to LuV takes the IV one, 2 HSS-G plates, a Dawnforged plate and an LuV circuit.
+valiermagic.embers.codex.page.hssg_runes=HSS-G Runes
+valiermagic.embers.codex.page.hssg_runes.desc=Cut from HSS-G at the Rune Scribe, the LuV runes. The Rune of Phasing, worn, lets you slip half out of the world for a moment after a heavy blow, so the next ones pass through you; then it must rest. The Rune of Rebirth, worn, turns a killing blow away once in a long while and leaves you standing at one heart.
+valiermagic.embers.codex.page.dawnforged_tools=Dawnforged Tools: the Hammer and the Excavator
+valiermagic.embers.codex.page.dawnforged_tools.desc=Dawnforged steel, Dawnstone folded into HSS-G, takes the forged tools into LuV: heads of it for the pickaxe, axe, shovel and sword, and two new kinds. The hammer breaks the nine blocks around the face you strike, the excavator digs twenty-five. Both are assembled at the Dawnstone Anvil from a head, a binding and a handle, and both are socket hosts.
+valiermagic.embers.codex.note.dawnforged_tools=Heads from the LuV assembler: plates over a part stamp for the four old kinds; 6 plates and 2 rods for a hammer head, 4 plates and 2 rods for an excavator head. They swing at a third of a pickaxe's speed and every block costs a use, so they never beat GregTech's own tools of the metal. The extra blocks are broken as you: claims hold, bedrock and anything harder than the block you hit stay, and sneaking breaks just one. Dawnforged parts carry kindling and a half radiant trait.

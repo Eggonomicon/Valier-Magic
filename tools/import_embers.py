@@ -77,6 +77,11 @@ BLOCK_MODELS = {
     'astral_edge_straight': ('field_chart_edge', None),
     'astral_edge_corner': ('field_chart_corner', None),
     'celestial_socketing_altar': ('knowledge_table', None),
+    # batch 6 (LuV, Embers half)
+    'dawn_reactor': ('cinder_plinth', None),
+    'dawn_edge_straight': ('advanced_edge', None),
+    'dawn_edge_corner': ('advanced_corner', None),
+    'ember_charger': ('charger', {'4': 'embers:blocks/dawnstone_plate', 'particle': 'embers:blocks/dawnstone_plate'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -96,6 +101,8 @@ ITEM_TEXTURES = [
     'aspectus_copper', 'aspectus_lead', 'aspectus_silver', 'eldritch_insignia', 'intelligent_apparatus', 'focal_lens',
     'shifting_scales', 'wildfire_core', 'ashen_cloak_chest', 'ashen_cloak_legs', 'ashen_cloak_boots',
     'ember_crystal_cluster', 'ashen_cloth',
+    # batch 6 (LuV)
+    'ember_cartridge', 'jet_augment', 'inflictor_gem',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',

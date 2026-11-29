@@ -26,14 +26,33 @@ public final class ForgedTools {
 
     public static final String TAG = "ValierMagic.Tool", PARTS = "Parts", BROKEN = "Broken", DAMAGE = "Damage";
 
-    /** The four tool items by kind (pickaxe, axe, shovel, sword), set in preInit. */
-    public static final Item[] TOOLS = new Item[4];
+    /**
+     * The tool items by kind (0 pickaxe, 1 axe, 2 shovel, 3 sword: set in preInit by the forged age; 4 hammer, 5
+     * excavator: by the LuV age, null while it isn't in the build).
+     */
+    public static final Item[] TOOLS = new Item[6];
+
+    /** The tool kind a head kind makes (pickaxe ... sword the same; hammer head 4, excavator head 5), or -1. */
+    public static int toolKind(int headKind) {
+        if (headKind >= ToolParts.HEAD_PICKAXE && headKind <= ToolParts.HEAD_SWORD) return headKind;
+        if (headKind == ToolParts.HEAD_HAMMER) return 4;
+        if (headKind == ToolParts.HEAD_EXCAVATOR) return 5;
+        return -1;
+    }
+
+    /** The head kind a tool kind takes (the reverse of {@link #toolKind}), or -1. */
+    public static int headKind(int toolKind) {
+        if (toolKind >= 0 && toolKind <= 3) return toolKind;
+        if (toolKind == 4) return ToolParts.HEAD_HAMMER;
+        if (toolKind == 5) return ToolParts.HEAD_EXCAVATOR;
+        return -1;
+    }
 
     public static boolean isTool(ItemStack s) {
         return s != null && s.getItem() instanceof ItemForgedTool;
     }
 
-    /** The tool's kind (0 pickaxe, 1 axe, 2 shovel, 3 sword), or -1. */
+    /** The tool's kind (0 pickaxe, 1 axe, 2 shovel, 3 sword, 4 hammer, 5 excavator), or -1. */
     public static int kind(ItemStack s) {
         return isTool(s) ? ((ItemForgedTool) s.getItem()).kind : -1;
     }
@@ -93,7 +112,9 @@ public final class ForgedTools {
             e.removeTag(ToolParts.WORN);
             parts.appendTag(e);
         }
-        ItemStack tool = new ItemStack(TOOLS[k]);
+        int tk = toolKind(k);
+        if (tk < 0 || TOOLS[tk] == null) return null; // that tool's age isn't in this build
+        ItemStack tool = new ItemStack(TOOLS[tk]);
         NBTTagCompound t = new NBTTagCompound();
         t.setTag(PARTS, parts);
         t.setBoolean(BROKEN, false);
@@ -107,7 +128,7 @@ public final class ForgedTools {
         return tool;
     }
 
-    /** A tool of the given materials (plain parts), or null. */
+    /** A tool of the given materials (plain parts), or null; {@code kind} is the head kind. */
     public static ItemStack make(int kind, String head, String binding, String handle) {
         return assemble(
             ToolParts.make(kind, head),
@@ -131,7 +152,7 @@ public final class ForgedTools {
     public static boolean canSwap(ItemStack tool, ItemStack part) {
         int k = ToolParts.kind(part), tk = kind(tool);
         if (tk < 0 || k < 0 || tag(tool) == null) return false;
-        if (ToolParts.isHead(k)) return k == tk && ToolParts.isPartItem(part);
+        if (ToolParts.isHead(k)) return k == headKind(tk) && ToolParts.isPartItem(part);
         return true;
     }
 

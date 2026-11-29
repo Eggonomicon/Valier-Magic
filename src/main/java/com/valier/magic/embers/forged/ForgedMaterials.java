@@ -159,7 +159,13 @@ public final class ForgedMaterials {
         { "Dawnstone", 1 }, { "Steel", 1 }, { "Aluminium", 2 }, { "Starmetal", 2 }, { "Duskmetal", 2 },
         { "BlackSteel", 2 }, { "StainlessSteel", 3 }, { "Titanium", 4 }, { "Sunsteel", 4 } };
 
-    /** Sample materials for the creative tab and NEI, low to high. */
-    static final String[] SAMPLES = { "Copper", "Bronze", "Iron", "Dawnstone", "Steel", "Starmetal", "Duskmetal",
-        "StainlessSteel", "Titanium", "Sunsteel" };
+    /** Sample materials for the creative tab and NEI, low to high (later ages add theirs with {@link #addSample}). */
+    static final List<String> SAMPLES = new java.util.concurrent.CopyOnWriteArrayList<>(
+        new String[] { "Copper", "Bronze", "Iron", "Dawnstone", "Steel", "Starmetal", "Duskmetal", "StainlessSteel",
+            "Titanium", "Sunsteel" });
+
+    /** Lists a later age's material among the samples (creative tab, NEI). */
+    public static void addSample(String material) {
+        if (material != null && !SAMPLES.contains(material)) SAMPLES.add(material);
+    }
 }
