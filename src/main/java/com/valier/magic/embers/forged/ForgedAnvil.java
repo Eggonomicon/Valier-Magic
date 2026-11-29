@@ -12,9 +12,10 @@ import com.valier.magic.embers.hybrid.TileDawnstoneAnvil;
  * <ul>
  * <li><b>Assembling:</b> a head on the anvil (the host slot), a binding and a handle beside it (our parts, or a GT ring
  * and rod): one strike makes the tool. The first tool a player assembles fires {@code embers.tool.made}.</li>
- * <li><b>Swapping:</b> a forged tool and a new part (a head of the tool's kind, a binding or a handle): the part goes
- * in and the old one comes back worn (to the striker, else beside the tool, else on top of the anvil). The tool keeps
- * its sockets, its spent share of uses and its broken state.</li>
+ * <li><b>Swapping:</b> a forged tool and a new part (a head of the tool's kind, a binding, a handle or an ember core):
+ * the part goes in and the old one comes back worn (to the striker, else beside the tool, else on top of the anvil).
+ * The tool keeps its sockets, its spent share of uses and its broken state. An ember core also goes into a tool
+ * without one; then nothing comes back.</li>
  * <li><b>Repair:</b> a forged tool and plates or ingots of its head's material: each strike uses one and gives back a
  * quarter of its uses; a broken tool works again.</li>
  * </ul>
@@ -77,10 +78,11 @@ final class ForgedAnvil implements TileDawnstoneAnvil.Extension {
         if (!ForgedTools.isTool(host) || mat == null) return false;
         // swapping a part
         if (ToolParts.kind(mat) >= 0 && ForgedTools.canSwap(host, mat)) {
+            boolean had = ForgedTools.part(host, ToolParts.kind(mat)) != null;
             ItemStack old = ForgedTools.swap(host, mat);
-            if (old == null) return false;
-            anvil.decrStackSize(MATERIAL, 1);
-            giveBack(anvil, striker, old);
+            if (old == null && had) return false;
+            anvil.decrStackSize(MATERIAL, 1); // a part the tool lacked (an ember core) went in: nothing comes back
+            if (old != null) giveBack(anvil, striker, old);
             anvil.setInventorySlotContents(HOST, host); // syncs the changed tool
             swapped++;
             return true;

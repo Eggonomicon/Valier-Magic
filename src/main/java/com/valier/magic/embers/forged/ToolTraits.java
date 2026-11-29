@@ -88,7 +88,10 @@ public final class ToolTraits {
         return t != null ? StatCollector.translateToLocal(t.nameKey) : id;
     }
 
-    /** Traits a part can hold beyond its material's: a binding two (it adds a trait slot), any other part one. */
+    /**
+     * Traits a part can hold beyond its material's: a binding two (it adds a trait slot), any other part one (an ember
+     * core, {@link ToolParts#CORE}, too: its one slot runs at full strength).
+     */
     public static int maxTraits(int kind) {
         return kind == ToolParts.BINDING ? 2 : 1;
     }
@@ -140,7 +143,7 @@ public final class ToolTraits {
 
     /** Adds a trait to one of our part items in place (see {@link #with}); false if it didn't fit. */
     public static boolean add(ItemStack part, String id, int level) {
-        if (!ToolParts.isPartItem(part)) return false;
+        if (!ToolParts.isPartItem(part) && !ToolParts.isCoreItem(part)) return false;
         ItemStack p = with(part, id, level);
         if (p == null) return false;
         part.setTagCompound(p.getTagCompound());

@@ -206,6 +206,10 @@ public class ItemForgedTool extends Item implements ISocketHost {
                 ForgedMaterials.displayName(st.head) + (st.grade > 0 ? " +" + st.grade : ""),
                 st.binding == null ? "-" : ForgedMaterials.displayName(st.binding),
                 st.handle == null ? "-" : ForgedMaterials.displayName(st.handle)));
+        if (st.core != null) lines.add(
+            EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
+                "valiermagic.embers.forged.tool.core",
+                ForgedMaterials.displayName(st.core)));
         int max = st.maxUses, left = ForgedTools.isBroken(s) ? 0 : max - ForgedTools.damage(s);
         lines.add(
             EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(

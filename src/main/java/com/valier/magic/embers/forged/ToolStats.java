@@ -26,7 +26,9 @@ import com.valier.magic.socket.SocketEffect;
  * <li><b>Host tier</b> (sockets): (2 x head quality + binding quality + handle quality) / 4, rounded down, + folds; so
  * a weak handle costs sockets and folding opens more.</li>
  * <li><b>Traits:</b> each part's material traits (the head at full strength, binding and handle at half) and the traits
- * added to each part; the same trait from several parts adds up, as sockets of one type do.</li>
+ * added to each part; the same trait from several parts adds up, as sockets of one type do. An ember core (the fourth
+ * part, {@link ToolParts#CORE}) adds its material's traits at half and its own added trait in full; it changes no
+ * other number.</li>
  * </ul>
  * Parsed once per tool parts list (the list object changes whenever the parts do), like socket hosts.
  */
@@ -43,6 +45,8 @@ public final class ToolStats {
 
     public final int kind;
     public final String head, binding, handle;
+    /** The ember core's material, or null for a tool without a core. */
+    public final String core;
     public final int harvestLevel, maxUses, hostTier, grade;
     public final float speed, damage;
     /** Trait id -> total power, in the order found (head first). */
@@ -64,12 +68,13 @@ public final class ToolStats {
         }
     }
 
-    private ToolStats(int kind, String head, String binding, String handle, int harvestLevel, int maxUses, int hostTier,
-        int grade, float speed, float damage, Map<String, Double> traits, List<Active> actives) {
+    private ToolStats(int kind, String head, String binding, String handle, String core, int harvestLevel, int maxUses,
+        int hostTier, int grade, float speed, float damage, Map<String, Double> traits, List<Active> actives) {
         this.kind = kind;
         this.head = head;
         this.binding = binding;
         this.handle = handle;
+        this.core = core;
         this.harvestLevel = harvestLevel;
         this.maxUses = maxUses;
         this.hostTier = hostTier;
@@ -101,13 +106,14 @@ public final class ToolStats {
     }
 
     static ToolStats compute(int kind, NBTTagList parts) {
-        NBTTagCompound head = null, binding = null, handle = null;
+        NBTTagCompound head = null, binding = null, handle = null, core = null;
         for (int i = 0; i < parts.tagCount(); i++) {
             NBTTagCompound p = parts.getCompoundTagAt(i);
             int k = p.getInteger(ToolParts.KIND);
             if (ToolParts.isHead(k)) head = p;
             else if (k == ToolParts.BINDING) binding = p;
             else if (k == ToolParts.HANDLE) handle = p;
+            else if (k == ToolParts.CORE) core = p;
         }
         if (head == null) return null;
         ForgedMaterials.Stats h = ForgedMaterials.stats(head.getString(ToolParts.MATERIAL));
@@ -132,6 +138,9 @@ public final class ToolStats {
         addTraits(traits, head, 1.0, hostTier);
         if (binding != null) addTraits(traits, binding, 0.5, hostTier);
         if (handle != null) addTraits(traits, handle, 0.5, hostTier);
+        String coreMaterial = core == null ? null : core.getString(ToolParts.MATERIAL);
+        if (coreMaterial != null && !ForgedMaterials.known(coreMaterial)) coreMaterial = null;
+        if (coreMaterial != null) addTraits(traits, core, 0.5, hostTier);
         List<Active> actives = new ArrayList<>();
         for (Map.Entry<String, Double> e : traits.entrySet()) {
             SocketEffect eff = ToolTraits.effect(e.getKey());
@@ -142,6 +151,7 @@ public final class ToolStats {
             h.name,
             b == null ? null : b.name,
             ha == null ? null : ha.name,
+            coreMaterial,
             harvest,
             uses,
             hostTier,

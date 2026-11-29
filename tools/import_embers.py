@@ -84,6 +84,10 @@ BLOCK_MODELS = {
     'archaic_geyser': ('archaic_geysir', None),
     'geyser_tap': ('ember_funnel', None),
     'beam_cannon': (('beam_cannon_base', 'beam_cannon_gun'), None),
+    # ZPM (Embers): the Ember Infusion Matrix and its edges
+    'ember_infusion_matrix': ('cinder_plinth', None),
+    'matrix_edge_straight': ('advanced_edge', None),
+    'matrix_edge_corner': ('advanced_corner', None),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -105,6 +109,8 @@ ITEM_TEXTURES = [
     'ember_crystal_cluster', 'ashen_cloth',
     # batch 5 (IV)
     'tyrfing',
+    # ZPM (Embers): the ember core and the starlit parts (tinted)
+    'core_stone', 'spark_plug', 'crystal_lenses', 'glimmer_shard',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',
