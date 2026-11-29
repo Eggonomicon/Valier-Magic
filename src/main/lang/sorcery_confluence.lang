@@ -1,0 +1,54 @@
+# Valier Sorcery's side of the Confluence Circles (1.1): star inlays, sky rites, Callings and their bosses.
+
+tile.valiermagic.star_inlay.rock_crystal.name=Rock Crystal Star Inlay
+tile.valiermagic.star_inlay.starmetal.name=Starmetal Star Inlay
+
+item.valiermagic.focus.celestial_focus.name=Celestial Focus
+item.valiermagic.focus.celestial_focus.desc=Calls the Starfallen Knight (EV), under a full moon
+item.valiermagic.focus.ember_focus.name=Ember Focus
+item.valiermagic.focus.ember_focus.desc=With a Star Focus: calls the Twin Lights (IV)
+item.valiermagic.focus.star_focus.name=Star Focus
+item.valiermagic.focus.star_focus.desc=With an Ember Focus: calls the Twin Lights (IV)
+item.valiermagic.focus.broken_automaton_core.name=Broken Automaton Core
+item.valiermagic.focus.broken_automaton_core.desc=Calls the Hollow Colossus (LuV)
+item.valiermagic.focus.unbalanced_focus.name=Unbalanced Focus
+item.valiermagic.focus.unbalanced_focus.desc=Two of them call the Dissonant (ZPM)
+item.valiermagic.focus.starmetal_lens_focus.name=Starmetal Lens Focus
+item.valiermagic.focus.starmetal_lens_focus.desc=Calls the Starless (UV), on a moonless night
+item.valiermagic.focus.aurora_focus.name=Aurora Focus
+item.valiermagic.focus.aurora_focus.desc=Calls the Aurora Serpent (UHV), under open sky
+item.valiermagic.focus.reawakened_motive_core.name=Reawakened Motive Core
+item.valiermagic.focus.reawakened_motive_core.desc=Calls the Forge-Father (UEV)
+
+item.valiermagic.trophy.wardens_heart.name=Warden's Heart
+item.valiermagic.trophy.wardens_heart.desc=From the Cinder Warden. Needed for the EV heartstone.
+item.valiermagic.trophy.starfallen_crest.name=Starfallen Crest
+item.valiermagic.trophy.starfallen_crest.desc=From the Starfallen Knight. Needed for the IV heartstone.
+item.valiermagic.trophy.twin_heart.name=Twin Heart
+item.valiermagic.trophy.twin_heart.desc=From the Twin Lights. Needed for the LuV heartstone.
+item.valiermagic.trophy.colossus_gear.name=Colossus Gear
+item.valiermagic.trophy.colossus_gear.desc=From the Hollow Colossus. Needed for the ZPM heartstone.
+item.valiermagic.trophy.dissonant_shard.name=Dissonant Shard
+item.valiermagic.trophy.dissonant_shard.desc=From the Dissonant. Needed for the UV heartstone.
+item.valiermagic.trophy.starless_core.name=Starless Core
+item.valiermagic.trophy.starless_core.desc=From the Starless. Needed for the Grand Ring.
+item.valiermagic.trophy.aurora_scale.name=Aurora Scale
+item.valiermagic.trophy.aurora_scale.desc=From the Aurora Serpent. Needed for the UEV heartstone.
+item.valiermagic.trophy.forge_fathers_hammerhead.name=Forge-Father's Hammerhead
+item.valiermagic.trophy.forge_fathers_hammerhead.desc=From the Forge-Father. Needed for the Realm Gate.
+
+entity.valiermagic.boss_cinder_warden.name=Cinder Warden
+entity.valiermagic.boss_starfallen_knight.name=Starfallen Knight
+entity.valiermagic.boss_twin_light.name=Twin Light
+entity.valiermagic.boss_hollow_colossus.name=Hollow Colossus
+entity.valiermagic.boss_dissonant.name=The Dissonant
+entity.valiermagic.boss_starless.name=The Starless
+entity.valiermagic.boss_aurora_serpent.name=Aurora Serpent
+entity.valiermagic.boss_forge_father.name=The Forge-Father
+entity.valiermagic.boss_bolt.name=Boss Bolt
+entity.valiermagic.boss_test_dummy.name=Boss Test Dummy
+
+death.attack.valiermagic.ember=%1$s was burnt by %2$s's ember
+death.attack.valiermagic.ember.player=%1$s was burnt by %2$s's ember
+death.attack.valiermagic.star=%1$s was struck down by %2$s's starlight
+death.attack.valiermagic.star.player=%1$s was struck down by %2$s's starlight
