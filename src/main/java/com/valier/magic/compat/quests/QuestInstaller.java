@@ -68,7 +68,7 @@ public final class QuestInstaller {
 
         public final String why;
         public final boolean dryRun;
-        public int added, updated, unchanged, linesAdded, linesUpdated;
+        public int added, updated, unchanged, linesAdded, linesUpdated, progressRestored;
         public String version = "?", backup, error;
         public final List<String> notes = new ArrayList<>();
 
@@ -77,8 +77,11 @@ public final class QuestInstaller {
             this.dryRun = dryRun;
         }
 
+        /** Quests present whose progress a reload emptied, with kept progress to give back. */
+        public int restorable;
+
         public boolean changed() {
-            return added + updated + linesAdded + linesUpdated > 0;
+            return added + updated + linesAdded + linesUpdated + restorable > 0;
         }
 
         public String summary() {
@@ -88,7 +91,8 @@ public final class QuestInstaller {
                 + " updated, "
                 + unchanged
                 + " unchanged; line "
-                + (linesAdded > 0 ? "added" : linesUpdated > 0 ? "updated" : "unchanged");
+                + (linesAdded > 0 ? "added" : linesUpdated > 0 ? "updated" : "unchanged")
+                + (progressRestored > 0 ? "; players' progress given back on " + progressRestored + " quests" : "");
             return "Valier Magic quests (" + why
                 + ", bundle "
                 + version
@@ -101,6 +105,42 @@ public final class QuestInstaller {
 
     /** The last run (for {@code /vmagic quests status} and the self-test). */
     public static volatile Result last;
+
+    /** Backups of our own kept in a world (older ones of ours are deleted; nobody else's are touched). */
+    public static final int KEEP_BACKUPS = 10;
+
+    /**
+     * Players' progress on our quests, kept just before BetterQuesting's database is replaced with DefaultQuests (a
+     * pack update: {@code /bq_admin default load}, or GTNH's core mod reloading defaults at start), so the quests
+     * re-added afterwards keep it. Quest id to its progress NBT.
+     */
+    private static final Map<UUID, NBTTagCompound> STASH = new java.util.HashMap<>();
+
+    /**
+     * Keeps the progress of every quest of ours in the live database (call before the database is replaced). An
+     * empty database (ours already gone) keeps what was kept before.
+     */
+    public static synchronized int stashProgress() {
+        int n = 0;
+        try {
+            for (Entry e : readBundle().quests) {
+                IQuest q = QuestDatabase.INSTANCE.get(e.id);
+                if (q == null) continue;
+                NBTTagCompound p = q.writeProgressToNBT(new NBTTagCompound(), null);
+                if (p.hasNoTags()) continue;
+                STASH.put(e.id, p);
+                n++;
+            }
+        } catch (Throwable t) {
+            ValierMagic.LOG.error("Valier Magic quests: couldn't keep progress", t);
+        }
+        return n;
+    }
+
+    /** Quests whose progress is kept (self-test). */
+    public static synchronized int stashed() {
+        return STASH.size();
+    }
 
     /** One quest or line of the bundle, as NBT. */
     static final class Entry {
@@ -229,11 +269,32 @@ public final class QuestInstaller {
             r.updated = update.size();
             r.linesAdded = addLines.size();
             r.linesUpdated = updateLines.size();
-            if (dryRun || !r.changed()) return finish(r);
+            // quests of ours still there whose progress a reload emptied, while we kept it
+            List<UUID> restore = new ArrayList<>();
+            for (Entry e : b.quests) {
+                IQuest have = qdb.get(e.id);
+                if (have != null && STASH.containsKey(e.id)
+                    && have.writeProgressToNBT(new NBTTagCompound(), null)
+                        .hasNoTags())
+                    restore.add(e.id);
+            }
+            r.restorable = restore.size();
+            if (dryRun) return finish(r);
+            if (!r.changed()) {
+                STASH.clear(); // nothing was taken out: the kept progress isn't needed
+                return finish(r);
+            }
 
             r.backup = backup();
-            for (Entry e : add) qdb.createNew(e.id)
-                .readFromNBT(e.tag);
+            for (Entry e : add) {
+                IQuest q = qdb.createNew(e.id);
+                q.readFromNBT(e.tag);
+                NBTTagCompound kept = STASH.remove(e.id); // a pack update took it out: its progress comes back
+                if (kept != null) {
+                    q.readProgressFromNBT(kept, false);
+                    r.progressRestored++;
+                }
+            }
             for (Entry e : update) {
                 // the definition changes, every player's progress stays
                 IQuest q = qdb.get(e.id);
@@ -250,6 +311,12 @@ public final class QuestInstaller {
                 if (after >= 0) ldb.setOrderIndex(e.id, after + 1);
                 else r.notes.add("line \"" + e.after + "\" not found: ours goes last");
             }
+            for (UUID id : restore) {
+                qdb.get(id)
+                    .readProgressFromNBT(STASH.get(id), false);
+                r.progressRestored++;
+            }
+            STASH.clear(); // what wasn't given back stays where it is: nothing to bring back later
             SaveLoadHandler.INSTANCE.markDirty();
             MinecraftServer server = MinecraftServer.getServer();
             if (server != null && server.getCurrentPlayerCount() > 0) {
@@ -300,6 +367,21 @@ public final class QuestInstaller {
         try (Writer w = new OutputStreamWriter(Files.newOutputStream(out.toPath()), StandardCharsets.UTF_8)) {
             gson.toJson(json, w);
         }
+        prune(dir.getParentFile());
         return dir.getPath();
+    }
+
+    /** Deletes our own backups past the newest {@link #KEEP_BACKUPS} (folders named valiermagic-*, nothing else). */
+    static void prune(File backups) {
+        File[] ours = backups.listFiles(
+            f -> f.isDirectory() && f.getName()
+                .startsWith("valiermagic-"));
+        if (ours == null || ours.length <= KEEP_BACKUPS) return;
+        java.util.Arrays.sort(ours, java.util.Comparator.comparing(File::getName)); // the names sort by time
+        for (int i = 0; i < ours.length - KEEP_BACKUPS; i++) {
+            File[] files = ours[i].listFiles();
+            if (files != null) for (File f : files) f.delete();
+            ours[i].delete();
+        }
     }
 }

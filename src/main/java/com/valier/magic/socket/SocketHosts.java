@@ -99,11 +99,16 @@ public final class SocketHosts {
         final List<Socketed> gems;
         final Map<SocketType, Double> powerByType;
         final List<Active> actives;
+        /** Whether an effect here raises the others ({@link SocketBoosts.Amplifier}, UIV's Rune of Kindling). */
+        final boolean amplified;
 
         Parsed(List<Socketed> gems, Map<SocketType, Double> powerByType, List<Active> actives) {
             this.gems = gems;
             this.powerByType = powerByType;
             this.actives = actives;
+            boolean amp = false;
+            for (Active a : actives) amp |= a.effect instanceof SocketBoosts.Amplifier;
+            this.amplified = amp;
         }
     }
 
@@ -164,8 +169,8 @@ public final class SocketHosts {
     /** How good the host is (0 = wood/leather ... ), from its harvest level or armour. */
     public static int hostTier(ItemStack s) {
         Item i = s.getItem();
-        // an item that decides its own tier (forged tools: from their parts)
-        if (i instanceof ISocketHost h) return Math.max(0, Math.min(10, h.hostTier(s)));
+        // an item that decides its own tier (forged tools: from their parts; the late ages' armour up to UXV)
+        if (i instanceof ISocketHost h) return Math.max(0, Math.min(SocketPower.MAX_TIER, h.hostTier(s)));
         int t = 0;
         if (i instanceof ItemArmor a) {
             int total = 0;
@@ -389,11 +394,13 @@ public final class SocketHosts {
 
     /**
      * Every effect that runs for this host: its socketed types, then its active sets. None while an
-     * {@link ISocketHost} says its sockets rest (a broken forged tool); they stay socketed.
+     * {@link ISocketHost} says its sockets rest (a broken forged tool); they stay socketed. On a host with an
+     * {@link SocketBoosts.Amplifier} at work, the others' power is raised ({@link SocketBoosts}).
      */
     public static List<Active> effects(ItemStack s) {
         if (!socketsWork(s)) return Collections.emptyList();
-        return parsed(s).actives;
+        Parsed p = parsed(s);
+        return p.amplified ? SocketBoosts.apply(s, p.actives) : p.actives;
     }
 
     /** False only for an {@link ISocketHost} whose sockets rest now (a broken forged tool). */

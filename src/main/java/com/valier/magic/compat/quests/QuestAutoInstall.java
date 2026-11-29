@@ -47,8 +47,11 @@ public final class QuestAutoInstall {
     @SubscribeEvent
     public void databaseLoaded(DatabaseEvent.Load e) {
         if (FMLCommonHandler.instance()
-            .getEffectiveSide() == Side.SERVER && MinecraftServer.getServer() != null)
+            .getEffectiveSide() == Side.SERVER && MinecraftServer.getServer() != null) {
+            // GTNH's core mod may reload DefaultQuests right after this (a pack update): keep our quests' progress
+            QuestInstaller.stashProgress();
             request("BetterQuesting loaded its database");
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -56,7 +59,10 @@ public final class QuestAutoInstall {
         if (e.isCanceled() || e.command == null || e.parameters == null) return;
         if ("bq_admin".equals(e.command.getCommandName()) && e.parameters.length >= 2
             && "default".equalsIgnoreCase(e.parameters[0])
-            && "load".equalsIgnoreCase(e.parameters[1])) request("/bq_admin default load");
+            && "load".equalsIgnoreCase(e.parameters[1])) {
+            QuestInstaller.stashProgress(); // the command replaces the database next: keep our quests' progress
+            request("/bq_admin default load");
+        }
     }
 
     @SubscribeEvent

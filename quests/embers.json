@@ -2311,6 +2311,702 @@
           ]
         }
       ]
+    },
+    {
+      "key": "embers.uev.heart_of_the_forge",
+      "name": "§5§lHeart of the Forge",
+      "desc": "An Ancient Motive Core reawakened over nine Starforged Frames: the §6Heart of the Forge§r makes a steady flood of ember while a Heartfire Catalyst burns in it, and never more than its cap.",
+      "icon": {
+        "id": "valiermagic:heart_of_the_forge",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1584,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "gtnh:93d3c0dd-bba1-4ef2-b510-9a4f7c0f1902",
+        "embers.uhv.ember_singularity"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:heart_of_the_forge",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uev.confluence_crown",
+      "name": "§5§lThe Confluence Crown",
+      "desc": "A crown that takes a socket of every art. Worn with four hybrid sets awake on the rest of your armour, the §6Confluence Crown§r wakes too: lighter blows taken, harder blows dealt, for ember from your jars.",
+      "icon": {
+        "id": "valiermagic:confluence_crown",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1632,
+      "y": 0,
+      "requires": [
+        "embers.uev.heart_of_the_forge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:confluence_crown",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uev.infinity_runes",
+      "name": "§5§lRunes of Genesis and Ending",
+      "desc": "Infinity plates cut UEV runes at the Rune Scribe. The §6Rune of Genesis§r mends its host and regrows its heat; the §6Rune of Ending§r bites harder into foes near their end.",
+      "icon": {
+        "id": "valiermagic:rune_genesis",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1584,
+      "y": 96,
+      "requires": [
+        "gtnh:93d3c0dd-bba1-4ef2-b510-9a4f7c0f1902",
+        "embers.uhv.cosmic_runes"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rune_genesis",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:rune_ending",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uiv.lattice_node",
+      "name": "§9§lThe Ember Lattice",
+      "desc": "Ember without wires, between worlds: a §6Lattice Node§r puts ember into your own shared pool or takes it out, in any dimension, as GregTech's wireless power does.",
+      "icon": {
+        "id": "valiermagic:lattice_node",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1728,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "gtnh:bbed58f9-e43e-4cbc-b0f9-61a2e4412754",
+        "embers.uev.heart_of_the_forge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:lattice_node",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uiv.chrono_forge",
+      "name": "§9§lChrono Forge",
+      "desc": "The §6Chrono Forge§r tempers hosts to their seventh and eighth levels, with Time Crystals, ember and starlight. Past that no host can go.",
+      "icon": {
+        "id": "valiermagic:chrono_forge",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1776,
+      "y": 0,
+      "requires": [
+        "embers.uiv.lattice_node"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:chrono_forge",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uiv.transcendent_runes",
+      "name": "§9§lRunes of Stillfall and Kindling",
+      "desc": "Transcendent metal cuts UIV runes. The §6Rune of Stillfall§r slows and roots what it strikes; the §6Rune of Kindling§r makes the host's other effects burn brighter while it is lit.",
+      "icon": {
+        "id": "valiermagic:rune_stillfall",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1728,
+      "y": 96,
+      "requires": [
+        "gtnh:bbed58f9-e43e-4cbc-b0f9-61a2e4412754",
+        "embers.uev.infinity_runes"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rune_stillfall",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:rune_kindling",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.umv.rift_bore",
+      "name": "§c§lRift Bore",
+      "desc": "The §6Rift Bore§r digs ember from the void between dimensions, at any height in any world, for GregTech power or a Spacetime Catalyst.",
+      "icon": {
+        "id": "valiermagic:rift_bore",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1872,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "gtnh:8e55efaa-a808-43f0-ab85-adad5b480442",
+        "embers.uiv.lattice_node"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rift_bore",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.umv.spacetime_armour",
+      "name": "§c§lSpacetime Armour",
+      "desc": "Four pieces of §6Spacetime armour§r, each a host whose sockets make a set; all four sets awake together wake a fifth.",
+      "icon": {
+        "id": "valiermagic:spacetime_helm",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1920,
+      "y": 0,
+      "requires": [
+        "embers.umv.rift_bore"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:spacetime_helm",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:spacetime_coat",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:spacetime_greaves",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:spacetime_boots",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.umv.spacetime_runes",
+      "name": "§c§lRunes of Before and After",
+      "desc": "Spacetime cuts UMV runes. The §6Rune of Before§r turns a killing blow back to a moment earlier, once in a while; the §6Rune of After§r lands a share of each blow again.",
+      "icon": {
+        "id": "valiermagic:rune_before",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1872,
+      "y": 96,
+      "requires": [
+        "gtnh:8e55efaa-a808-43f0-ab85-adad5b480442",
+        "embers.uiv.transcendent_runes"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rune_before",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:rune_after",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uxv.eternal_forge",
+      "name": "§4§lThe Eternal Forge",
+      "desc": "The last ember source: the §6Eternal Forge§r never runs dry and holds the Eternal Store. It asks only for its magmatter, once.",
+      "icon": {
+        "id": "valiermagic:eternal_forge",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 2016,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26",
+        "embers.umv.rift_bore"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:eternal_forge",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uxv.stellar_hearth",
+      "name": "§4§lStellar Hearth",
+      "desc": "Ember and starlight fused at star scale: the §6Stellar Hearth§r burns both into GregTech power at UXV, a whole amp at a time.",
+      "icon": {
+        "id": "valiermagic:stellar_hearth",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 2064,
+      "y": 0,
+      "requires": [
+        "embers.uxv.eternal_forge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:stellar_hearth",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uxv.confluence_ascendant",
+      "name": "§4§lConfluence Ascendant",
+      "desc": "The last armour. Each piece of the §6Confluence Ascendant§r takes a socket of every family, and the four together wake every hybrid set there is.",
+      "icon": {
+        "id": "valiermagic:confluence_helm",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 2016,
+      "y": 96,
+      "requires": [
+        "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26",
+        "embers.umv.spacetime_armour"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:confluence_helm",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:confluence_chest",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:confluence_legs",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:confluence_boots",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uxv.last_runes",
+      "name": "§4§lRunes of Nova, Hearth and Eternity",
+      "desc": "Star matter and magmatter cut the last runes: §6Nova§r bursts over the foes around, §6Hearth§r mends you while the host is hot, §6Eternity§r keeps what the host's sockets have learned.",
+      "icon": {
+        "id": "valiermagic:rune_nova",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 2064,
+      "y": 96,
+      "requires": [
+        "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26",
+        "embers.umv.spacetime_runes"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rune_nova",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:rune_hearth",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:rune_eternity",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 32
+            }
+          ]
+        }
+      ]
     }
   ]
 }

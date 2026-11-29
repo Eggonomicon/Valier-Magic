@@ -108,6 +108,48 @@ BLOCK_MODELS = {
     'dawn_edge_straight': ('advanced_edge', None),
     'dawn_edge_corner': ('advanced_corner', None),
     'ember_charger': ('charger', {'4': 'embers:blocks/dawnstone_plate', 'particle': 'embers:blocks/dawnstone_plate'}),
+    # UEV (Embers): the Heart of the Forge, a centre and two edge shapes, archaic stone round crystal
+    'heart_of_the_forge': ('big_boiler_bottom', {'0': 'embers:blocks/archaic_tile', '2': 'embers:blocks/archaic_edge',
+                                                 'particle': 'embers:blocks/archaic_tile'}),
+    'heart_edge_straight': ('advanced_edge', {'2': 'embers:blocks/crystal_center_top',
+                                              '4': 'embers:blocks/archaic_tile'}),
+    'heart_edge_corner': ('advanced_corner', {'2': 'embers:blocks/crystal_center_top',
+                                              '3': 'embers:blocks/archaic_tile'}),
+    # UIV (Embers): the Lattice Node, and the Chrono Forge (an Inferno Forge in archaic stone, crystal and dawnstone)
+    'lattice_node': ('catalyzer', {'brick': 'embers:blocks/archaic_bricks', 'particle': 'embers:blocks/archaic_bricks'}),
+    'chrono_forge': ('inferno_forge', {'texture': 'embers:blocks/archaic_tile', 'coil': 'embers:blocks/crystal_center_top',
+                                       'copper_side': 'embers:blocks/dawnstone_plate',
+                                       'pipe': 'embers:blocks/dawnstone_bars',
+                                       'particle': 'embers:blocks/archaic_tile'}),
+    'chrono_edge_straight': ('inferno_forge_edge', {'front': 'embers:blocks/archaic_tile',
+                                                    'top': 'embers:blocks/archaic_edge',
+                                                    'coil': 'embers:blocks/dawnstone_plate',
+                                                    'coil_top': 'embers:blocks/crystal_center_top',
+                                                    'particle': 'embers:blocks/archaic_tile'}),
+    'chrono_edge_corner': ('inferno_forge_corner_top', {'dawnstone_main': 'embers:blocks/archaic_tile',
+                                                        'coil_top': 'embers:blocks/crystal_center_top',
+                                                        'coil_side': 'embers:blocks/dawnstone_plate',
+                                                        'particle': 'embers:blocks/archaic_tile'}),
+    # UMV (Embers): the Rift Bore, a centre and two edge shapes
+    'rift_bore': ('ember_bore_center', {'0': 'embers:blocks/archaic_bricks', '1': 'embers:blocks/archaic_edge',
+                                        'particle': 'embers:blocks/archaic_bricks'}),
+    'rift_edge_straight': ('mech_edge_straight', {'0': 'embers:blocks/archaic_bricks',
+                                                  '1': 'embers:blocks/archaic_edge',
+                                                  'particle': 'embers:blocks/archaic_bricks'}),
+    'rift_edge_corner': ('mech_edge_corner', {'0': 'embers:blocks/archaic_bricks', '1': 'embers:blocks/archaic_edge',
+                                              'particle': 'embers:blocks/archaic_bricks'}),
+    # UXV (Embers): the Eternal Forge and the Stellar Hearth, each a centre and two edge shapes
+    'eternal_forge': ('big_boiler_bottom', {'0': 'embers:blocks/dawnstone_plate', '2': 'embers:blocks/archaic_bricks',
+                                            'particle': 'embers:blocks/dawnstone_plate'}),
+    'eternal_edge_straight': ('inferno_forge_edge', {'front': 'embers:blocks/archaic_bricks',
+                                                      'particle': 'embers:blocks/archaic_bricks'}),
+    'eternal_edge_corner': ('inferno_forge_corner_bottom', {'brick': 'embers:blocks/archaic_bricks',
+                                                             'particle': 'embers:blocks/archaic_bricks'}),
+    'stellar_hearth': ('catalyzer', {'brick': 'embers:blocks/ashen_brick'}),
+    'hearth_edge_straight': ('advanced_edge', {'2': 'embers:blocks/crystal_material',
+                                               '4': 'embers:blocks/ashen_tile'}),
+    'hearth_edge_corner': ('advanced_corner', {'2': 'embers:blocks/crystal_material',
+                                               '3': 'embers:blocks/ashen_tile'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -135,6 +177,10 @@ ITEM_TEXTURES = [
     'ember_cartridge', 'glimmer_shard',
     # batch 6 (LuV)
     'ember_cartridge', 'jet_augment', 'inflictor_gem',
+    # UEV (Embers): the Confluence Crown, the UEV augments, the Heartfire Catalyst, the Reawakened Motive Core
+    'radiant_crown', 'flame_shield', 'explosion_charm', 'alchemic_seed', 'sigil_sun',
+    # UIV (Embers): Time Crystal, Lattice Tuner, Transcendent Ember Jar, Lattice Link, Chrono Charm, Lattice Shard
+    'fulgurite', 'eyepiece', 'mantle_bulb', 'ember_ring', 'glimmer_charm', 'alchemic_shard',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',

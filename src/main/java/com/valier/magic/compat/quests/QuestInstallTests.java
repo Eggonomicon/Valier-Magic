@@ -83,6 +83,9 @@ public final class QuestInstallTests extends SelfTestStep {
             .writeToNBT(new NBTTagCompound());
         qdb.get(gtnhQuest)
             .setComplete(FAKE, 1L);
+        qdb.get(first)
+            .setComplete(FAKE, 3L); // progress on one of ours, which the pack update takes out
+        int kept = QuestInstaller.stashProgress(); // what the hooks do before the database is replaced
         for (UUID id : ours) qdb.remove(id);
         for (UUID id : lines) ldb.remove(id);
         check(present() == 0 && linesPresent() == 0, "simulated pack update: Valier Magic's quests and line are gone");
@@ -110,6 +113,12 @@ public final class QuestInstallTests extends SelfTestStep {
                 && qdb.get(gtnhQuest)
                     .isComplete(FAKE),
             "every other quest (" + others + ") and line (" + otherLines + ") is as it was, progress too");
+        check(
+            kept >= 1 && re.progressRestored >= 1
+                && qdb.get(first)
+                    .isComplete(FAKE)
+                && QuestInstaller.stashed() == 0,
+            "a player's progress on a quest of ours comes back with it (" + re.progressRestored + " quests)");
 
         // an out-of-date quest of ours, with a player's progress
         IQuest q = qdb.get(first);

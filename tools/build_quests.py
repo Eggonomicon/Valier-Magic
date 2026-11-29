@@ -99,6 +99,18 @@ def legacy(n):
     return (0, n)
 
 
+def gtnh_ids_of(target):
+    """(high, low) of a GTNH prerequisite: "gtnh:N" (an old quest, UUID(0, N)) or "gtnh:<uuid>" (the newer
+    tiers, UEV on), else None."""
+    m = re.fullmatch(r"gtnh:(\d+)", target)
+    if m:
+        return legacy(int(m.group(1)))
+    m = re.fullmatch(r"gtnh:([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})", target)
+    if m:
+        return halves(uuid.UUID(m.group(1)))
+    return None
+
+
 def file_prefix(name):
     """GTNH's file-name prefix: formatting codes stripped, then the first 16 of [a-zA-Z0-9]."""
     plain = re.sub(r"(?i)§[0-9a-fk-or]", "", name)
@@ -193,15 +205,22 @@ def _name_from_args(expr, text):
     built above in the same file (`v = new X("name", ...)`)."""
     v = re.fullmatch(r"\s*(\w+)\s*(?:,\s*null\s*)?", expr)
     if v:
-        m = re.search(r"\b" + re.escape(v.group(1)) + r"\s*=\s*new\s+[\w.]+\s*\(", text)
+        m = re.search(r"\b" + re.escape(v.group(1)) + r"\s*=\s*new\s+([\w.]+)\s*\(", text)
         if m:
             depth, i = 1, m.end()
             while i < len(text) and depth:
                 depth += {"(": 1, ")": -1}.get(text[i], 0)
                 i += 1
-            lits = _literals(text[m.end():i - 1])
+            args = text[m.end():i - 1]
+            lits = _literals(args)
             if lits:
                 return lits[0], None
+            # built with no name of its own (new X()): the class says it
+            if not args.strip():
+                name, src = _name_from_class("new " + m.group(1) + "()")
+                if name is not None:
+                    return name, src
+            return _name_from_args("new " + m.group(1) + "(" + args + ")", text)
         return None, None
     m = re.search(r"new\s+([\w.]+)\s*\((.*)\)", expr, re.S)
     if not m:
@@ -455,7 +474,7 @@ def check_quest(q, where, problems, items_used):
 
 
 def requirement(entry):
-    """(target, type) from a requires entry: "key", "gtnh:N" or {"key": ..., "type": ...}."""
+    """(target, type) from a requires entry: "key", "gtnh:N", "gtnh:<uuid>" or {"key": ..., "type": ...}."""
     if isinstance(entry, dict):
         return entry.get("key"), entry.get("type", "normal")
     return entry, "normal"
@@ -486,11 +505,12 @@ def check_graph(lines, quests, problems, gtnh_ids):
             if target in seen:
                 problems.error(f"{q['_where']}: {target} required twice")
             seen.add(target)
-            m = re.fullmatch(r"gtnh:(\d+)", target)
-            if m:
-                n = int(m.group(1))
-                if gtnh_ids is not None and legacy(n) not in gtnh_ids:
+            ids = gtnh_ids_of(target)
+            if ids is not None:
+                if gtnh_ids is not None and ids not in gtnh_ids:
                     problems.error(f"{q['_where']}: {target} is not a quest in GTNH's DefaultQuests")
+            elif target.startswith("gtnh:"):
+                problems.error(f"{q['_where']}: {target} is neither gtnh:<number> nor gtnh:<uuid>")
             elif target == q.get("key"):
                 problems.error(f"{q['_where']}: requires itself")
             elif target not in by_key:
@@ -626,8 +646,8 @@ def bq_reward(r, index):
 
 def bq_prereq(entry):
     target, kind = requirement(entry)
-    m = re.fullmatch(r"gtnh:(\d+)", target)
-    high, low = legacy(int(m.group(1))) if m else halves(quest_uuid(target))
+    ids = gtnh_ids_of(target)
+    high, low = ids if ids is not None else halves(quest_uuid(target))
     out = {"questIDHigh:4": high, "questIDLow:4": low}
     if PREREQ_TYPES.get(kind) is not None:
         out["type:1"] = PREREQ_TYPES[kind]

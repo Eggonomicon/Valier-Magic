@@ -1,0 +1,73 @@
+# Valier Embers, the UMV age (com.valier.magic.embers.umv): names, tooltips, sets, traits, WAILA, NEI and the Ember-tab research.
+
+# ---- blocks and items
+tile.valiermagic.rift_bore.name=Rift Bore
+tile.valiermagic.rift_edge.name=Rift Bore
+item.valiermagic.rune_before.name=Rune of Before
+item.valiermagic.rune_after.name=Rune of After
+item.valiermagic.spacetime_catalyst.name=Spacetime Catalyst
+item.valiermagic.void_ember_cell.name=Void Ember Cell
+item.valiermagic.spacetime_helm.name=Spacetime Helm
+item.valiermagic.spacetime_coat.name=Spacetime Coat
+item.valiermagic.spacetime_greaves.name=Spacetime Greaves
+item.valiermagic.spacetime_boots.name=Spacetime Boots
+
+# ---- tooltips and messages
+valiermagic.embers.umv.armour.tip=A socket host of UMV's tier: one Spacetime set in each of the four pieces wakes Worldline
+valiermagic.embers.umv.armour.worldline=Worldline (all four sets worn): blows %s%% lighter, Regeneration %s
+valiermagic.embers.umv.armour.worldline.on=Worldline is awake: blows %s%% lighter, Regeneration %s
+valiermagic.embers.umv.cell.tip=Void ember, condensed by the Rift Bore: %s ember in an Ember Activator or a Dawn Reactor
+valiermagic.embers.umv.catalyst.tip=In a Rift Bore's catalyst slot it pays for %s digs instead of EU
+valiermagic.embers.umv.rune.before.effect=Before (worn): a death is wound back to your health of %s seconds before, at most %s%% of full health; then %s s to recover
+valiermagic.embers.umv.rune.after.effect=After: %s%% of every blow lands again %s ticks later
+valiermagic.embers.umv.before.rewound=The Rune of Before winds you back %s seconds (ready again in %s s)
+valiermagic.embers.umv.nei.eu=%s EU a dig: %s ember; a cell every %s digs
+valiermagic.embers.umv.nei.catalyst=One catalyst: %s digs of %s ember, no EU
+
+# ---- the Spacetime sets
+valiermagic.socket.set.embers.hindsight=Hindsight
+valiermagic.socket.set.embers.hindsight.tip=Hindsight (worn): %s%% of every blow taken is healed back %s s later
+valiermagic.socket.set.embers.foresight=Foresight
+valiermagic.socket.set.embers.foresight.tip=Foresight (worn): night vision; whatever strikes you takes %s%% of the blow back first
+valiermagic.socket.set.embers.interval=Interval
+valiermagic.socket.set.embers.interval.tip=Interval (worn): Speed %s and Haste %s, for %s ember a second from the ember you carry
+valiermagic.socket.set.embers.continuum=Continuum
+valiermagic.socket.set.embers.continuum.tip=Continuum (worn): Wither and Poison wear off; %s%% less fire and lava damage
+
+# ---- forged-tool trait
+valiermagic.tool_trait.embers.starborn=Starborn
+valiermagic.tool_trait.embers.starborn.tip=Under the stars (an open night sky, or no sky at all): up to %s%% faster mining; under the day sky %s%%
+
+# ---- WAILA
+valiermagic.embers.waila.umv.rift.digging=Digging the rift
+valiermagic.embers.waila.umv.rift.power=Stopped: no EU and no Spacetime Catalyst
+valiermagic.embers.waila.umv.rift.full=Stopped: its store is full and nothing beside it takes the ember fast enough
+valiermagic.embers.waila.umv.rift.idle=Idle
+valiermagic.embers.waila.umv.rift.anywhere=Digs at any height, in any dimension
+valiermagic.embers.waila.umv.rift.eu=EU: %s / %s (a dig costs %s), %s EU/t in
+valiermagic.embers.waila.umv.rift.catalyst=Catalyst: %s digs left
+valiermagic.embers.waila.umv.rift.dig=Each dig: %s ember; a Void Ember Cell every %s digs
+valiermagic.embers.waila.umv.rift.stores=Ember stores beside it: %s
+valiermagic.embers.waila.umv.rift.made=Digs: %s, ember made %s, cells %s
+
+# ---- research (Ember tab)
+valiermagic.embers.codex.page.rift_bore=The Rift Bore
+valiermagic.embers.codex.page.rift_bore.desc=An Ember Bore opened not onto the deep rock but onto the void between dimensions. It needs no depth and no ember density: it works at any height, in any dimension, always at the same pace. Each dig pours ember into its store, and from there into the ember stores beside any of its nine blocks (a Singularity under it) or out through emitters; every few digs the rift leaves a Void Ember Cell behind, which pipes take out. It is paid in GregTech power on any of its blocks, or with Spacetime Catalysts.
+valiermagic.embers.codex.note.rift_bore=A dig a second: 10,485,760 ember for 73,400,320 EU (7 EU an ember, more than the Ember Turbine makes back, so rift ember never pays for itself), about 3.7 million EU/t. It takes up to 4 amps a tick of any voltage while its EU buffer (293,601,280) has room. It holds 41,943,040 ember and pushes up to 1,048,576 a tick. A Void Ember Cell every 4 digs; a Spacetime Catalyst pays for 256 digs. Without power, or full with nowhere to put its ember, it sleeps. Made in a UMV assembler: a UMV hull, an Ember Bore, 8 SpaceTime Astralite plates, 4 spacetime plates and 4 UMV circuits. The Spacetime Catalyst: 4 Void Ember Cells, a spacetime plate and 2 SpaceTime Astralite plates.
+valiermagic.embers.codex.page.spacetime_armour=Spacetime Armour
+valiermagic.embers.codex.page.spacetime_armour.desc=Helm, coat, greaves and boots of SpaceTime Astralite over Void Ember Cells. Its own protection is only diamond's: each piece is a socket host of UMV's tier, so it opens every socket a host can have, and its strength is what it holds. Repaired with SpaceTime Astralite plates.
+valiermagic.embers.codex.note.spacetime_armour=Host tier 12: up to 8 sockets once raised. Made in a UMV assembler: a diamond helmet, the Ashen cloak, leggings or boots, with 5, 8, 7 or 4 SpaceTime Astralite plates, 8 Void Ember Cells and 2 UMV circuits.
+valiermagic.embers.codex.page.starborn=Starborn Parts
+valiermagic.embers.codex.page.starborn.desc=SpaceTime Astralite, Valier Sorcery's UMV alloy, makes forged heads, bindings and handles. Its parts carry the starborn trait: the tool digs faster under the stars, an open night sky or wherever there is no sky at all (the End, the void between worlds), and somewhat faster under the day sky. Under a roof or in the Nether it does nothing.
+valiermagic.embers.codex.note.starborn=Trait level 13: up to +60% mining speed under the stars, +30% by day. Its heads are made in a UMV assembler: the four tool heads over the part stamps, the hammer head from 6 plates and 2 rods, the excavator head from 4 plates and 2 rods.
+valiermagic.embers.codex.page.spacetime_frame=The Spacetime Frame
+valiermagic.embers.codex.page.spacetime_frame.desc=At UMV the Socket Frame is made of spacetime and SpaceTime Astralite round a UMV circuit. At the Celestial Socketing Altar it raises a socket to UMV, socket tier XIII, and so lets a host hold UMV socketables; alone with a UIV socketable it tunes it up to UMV.
+valiermagic.embers.codex.note.spacetime_frame=Made in a UMV assembler: 2 spacetime plates, a SpaceTime Astralite plate and a UMV circuit. Raising a socket costs about 112,600 ember and 5,630 starlight; the altar now holds that much. Every augment is raised to UMV in the same assembler.
+valiermagic.embers.codex.page.spacetime_runes=Spacetime Runes
+valiermagic.embers.codex.page.spacetime_runes.desc=Cut from spacetime plates at the Rune Scribe, the UMV runes. The Rune of Before remembers: worn, it keeps the last seconds of your health, and when a blow would kill you it winds you back to what you had then. The Rune of After answers: in hand, every blow you deal lands again a moment later, weaker.
+valiermagic.embers.codex.note.spacetime_runes=Before at UMV winds a death back to your health of 5 seconds before, at most 60% of full health, then needs two minutes (a Rune of Aeon on its host shortens that, as any cooldown); falling out of the world is never undone. After at UMV echoes 30% of a blow half a second later; the echo never echoes. A tier-12 rune costs about 84,400 ember and 4,220 starlight.
+valiermagic.embers.codex.page.set_of_sets=The Set of Sets
+valiermagic.embers.codex.page.set_of_sets.desc=Four Spacetime sets of five, each across both arts. Hindsight (Rune of Before, Rune of Mending, Rune of Vigor, Aevitas, Octans): a share of each wound heals back. Foresight (Rune of After, Rune of Sight, Focal Lens, Discidia, Lucerna): night vision, and attackers take part of their blow back. Interval (Winding Gears, Rocket Booster, Rune of Haste, Horologium, Vicio): swift hands and feet, for carried ember. Continuum (Rune of Aeon, Rune of Stillness, Eldritch Insignia, Ulteria, Alcara): wither and poison wear off, fire burns less. Wear the four Spacetime pieces with one set awake in each, and the four wake a fifth: Worldline.
+valiermagic.embers.codex.note.set_of_sets=At UMV power: Hindsight heals back 25% of a blow 2 seconds later; Foresight sends 30% back; Interval gives Speed II and Haste II for 64 ember a second; Continuum halves fire and lava. Worldline: every blow 15% lighter (once, however the pieces are set) and Regeneration I. Each piece needs five sockets for its set.
+valiermagic.embers.codex.page.umv_augments=Augments of the UMV Age
+valiermagic.embers.codex.page.umv_augments.desc=At UMV every augment rises a tier in the UMV assembler, on spacetime and SpaceTime Astralite round a UMV circuit: a UMV augment is about 281 times as strong as a Steam one, and every effect is capped below what that would give unchecked.

@@ -187,6 +187,7 @@ final class ForgedReinforceTests {
             check(says, "and its tooltip says Unbreakable");
 
             // mining as the player: real breaks, socket heat still grows
+            SocketHosts.enableHeat(pick); // as an Ancient Motive Core at the anvil does
             p.inventory.mainInventory[0] = pick;
             int heatBefore = SocketHosts.heat(pick), mined = 0;
             for (int i = 0; i < 20; i++) {
