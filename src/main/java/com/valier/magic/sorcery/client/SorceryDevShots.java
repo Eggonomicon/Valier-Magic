@@ -412,6 +412,8 @@ public final class SorceryDevShots {
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             boolean open = mc.currentScreen instanceof com.valier.magic.codex.client.GuiResearchMap;
             if (!open && t >= 5 && com.valier.magic.codex.client.ClientResearch.done.contains("sorcery.basic_craft")) {
+                // the start of the tree (the tab's middle is empty sky now that it runs to UXV)
+                com.valier.magic.codex.client.GuiResearchMap.centerOn("sorcery", 5, 0, 1F);
                 com.valier.magic.codex.client.CodexClient.open("sorcery");
                 DevClient.log(
                     "codex: map opened, " + com.valier.magic.codex.client.ClientResearch.done.size()
