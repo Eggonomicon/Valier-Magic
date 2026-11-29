@@ -824,24 +824,6 @@ def table_gui():
     return save(img, 'gui', 'luminous_table.png')
 
 
-def tome_gui():
-    img = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, 255, 191], 6, fill=(30, 36, 92, 255), outline=(12, 14, 40, 255))
-    for x0 in (6, 130):
-        d.rectangle([x0, 6, x0 + 119, 185], fill=(236, 228, 200, 255), outline=(180, 168, 130, 255))
-    d.line([(127, 6), (127, 185)], fill=(120, 110, 80, 255), width=3)
-    rnd = random.Random(9)
-    px = img.load()
-    for _ in range(500):
-        x, y = rnd.randrange(8, 248), rnd.randrange(8, 184)
-        if 6 < x < 126 or 130 < x < 250:
-            px[x, y] = shade(px[x, y], 0.96)
-    for (x, y) in ((118, 14), (240, 176), (20, 176)):
-        px[x, y] = (90, 120, 220, 255)
-    return save(img, 'gui', 'astral_tome.png')
-
-
 def preview(paths):
     tiles = [Image.open(p).convert('RGBA') for p in paths]
     scale, cols = 6, 10
@@ -883,7 +865,6 @@ def main():
     star()
     line()
     table_gui()
-    tome_gui()
     if '--preview' in sys.argv:
         blocks = sorted(os.path.join(ASSETS, 'blocks', 'sorcery', f) for f in os.listdir(os.path.join(ASSETS, 'blocks', 'sorcery')))
         items = sorted(os.path.join(ASSETS, 'items', 'sorcery', f) for f in os.listdir(os.path.join(ASSETS, 'items', 'sorcery')))

@@ -9,10 +9,13 @@ import com.valier.magic.sorcery.altar.TileLuminousTable;
 
 import cpw.mods.fml.common.network.IGuiHandler;
 
-/** Menu ids (Sorcery's range 50..99 in the one mod): 50 = Luminous Crafting Table, 51 = Astral Tome (client only). */
+/**
+ * Menu ids (Sorcery's range 50..99 in the one mod): 50 = Luminous Crafting Table. (51 was the Astral Tome's own screen;
+ * the Tome opens the Codex now.)
+ */
 public final class SorceryGui implements IGuiHandler {
 
-    public static final int TABLE = 50, TOME = 51;
+    public static final int TABLE = 50;
 
     @Override
     public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {

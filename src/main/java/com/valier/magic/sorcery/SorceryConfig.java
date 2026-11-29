@@ -54,7 +54,15 @@ public final class SorceryConfig {
     public static int aquamarineMinY = 48, aquamarineMaxY = 66;
     /** Blocks Rock Crystal may replace, as registry name or name:meta. */
     public static String[] crystalHosts = { "minecraft:stone", "gregtech:gt.blockgranites:0",
-        "gregtech:gt.blockgranites:8", "gregtech:gt.blockstones:0", "gregtech:gt.blockstones:8" };
+        "gregtech:gt.blockgranites:8", "gregtech:gt.blockstones:0", "gregtech:gt.blockstones:8", "etfuturum:deepslate",
+        "etfuturum:tuff" };
+    /**
+     * Hosts added to the built-in list since a config file may have been written: added to an older file's list once
+     * (2: Et Futurum's deepslate and tuff, which fill y 2..8 in GTNH 2.9 worlds, so Rock Crystal had almost nowhere to
+     * go).
+     */
+    static final int HOSTS_VERSION = 2;
+    static final String[] HOSTS_ADDED = { "etfuturum:deepslate", "etfuturum:tuff" };
     /** Aquamarine and other surface features skip chunks players have spent more than this many ticks in. */
     public static long maxInhabitedTicks = 12000;
 
@@ -153,6 +161,20 @@ public final class SorceryConfig {
             "sorcery.worldgen",
             crystalHosts,
             "Blocks Rock Crystal ore may replace (registry name, or name:meta). It is only placed where all six neighbours are natural stone, ore or bedrock");
+        net.minecraftforge.common.config.Property hv = c.get(
+            "sorcery.worldgen",
+            "crystalHostsVersion",
+            1,
+            "Which built-in host list this file has taken in (new built-in hosts are added to crystalHosts once); leave it alone");
+        if (hv.getInt() < HOSTS_VERSION) {
+            java.util.List<String> list = new java.util.ArrayList<>(java.util.Arrays.asList(crystalHosts));
+            for (String h : HOSTS_ADDED) if (!list.contains(h)) list.add(h);
+            crystalHosts = list.toArray(new String[0]);
+            c.getCategory("sorcery.worldgen")
+                .get("crystalHosts")
+                .set(crystalHosts);
+            hv.set(HOSTS_VERSION);
+        }
         aquamarineTries = c.getInt(
             "aquamarineTries",
             "sorcery.worldgen",

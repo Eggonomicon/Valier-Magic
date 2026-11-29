@@ -42,6 +42,7 @@ public final class SorceryFeatures {
 
         @Override
         public Result generate(World world, int cx, int cz, Random rand, boolean retro) {
+            if (retro && !retroAllowed(world, cx, cz)) return Result.REJECTED;
             return OreFeatures.rockCrystal(world, rand, cx, cz) > 0 ? Result.PLACED : Result.NOTHING;
         }
     }
@@ -59,16 +60,17 @@ public final class SorceryFeatures {
 
         @Override
         public Result generate(World world, int cx, int cz, Random rand, boolean retro) {
-            if (retro && !surfaceAllowed(world, cx, cz)) return Result.REJECTED;
+            if (retro && !retroAllowed(world, cx, cz)) return Result.REJECTED;
             return OreFeatures.aquamarine(world, rand, cx, cz) > 0 ? Result.PLACED : Result.NOTHING;
         }
     }
 
     /**
-     * Surface ores stay out of old chunks that are claimed or that players have spent more than
-     * {@link SorceryConfig#maxInhabitedTicks} in (their sand may be a build).
+     * Both ores stay out of old chunks that are claimed or that players have spent more than
+     * {@link SorceryConfig#maxInhabitedTicks} in: their sand may be a build, and their deep stone may be one too (a
+     * placed stone wall looks natural to the six-neighbour check). New chunks have no players' work to protect.
      */
-    public static boolean surfaceAllowed(World w, int cx, int cz) {
+    public static boolean retroAllowed(World w, int cx, int cz) {
         if (Claims.anyClaimed(w, cx, cz, cx, cz)) return false;
         Chunk c = w.getChunkFromChunkCoords(cx, cz);
         return c.inhabitedTime <= SorceryConfig.maxInhabitedTicks;

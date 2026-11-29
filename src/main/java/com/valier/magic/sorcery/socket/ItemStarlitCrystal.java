@@ -20,7 +20,7 @@ import com.valier.magic.sorcery.item.ItemRockCrystal;
  */
 public class ItemStarlitCrystal extends Item implements ISocketable {
 
-    /** Tiers with a recipe so far (shown in the creative tab and NEI): LV, MV, HV. */
+    /** Tiers made by its own recipes: LV to EV (Socket Frames tune it higher, see {@link #lastTier()}). */
     public static final int FIRST_TIER = 1, LAST_TIER = 4;
 
     public ItemStarlitCrystal() {
@@ -81,6 +81,15 @@ public class ItemStarlitCrystal extends Item implements ISocketable {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (int t = FIRST_TIER; t <= LAST_TIER; t++) list.add(new ItemStack(item, 1, t));
+        for (int t = FIRST_TIER; t <= lastTier(); t++) list.add(new ItemStack(item, 1, t));
+    }
+
+    /**
+     * The highest tier shown (creative tab, NEI): its own recipes' {@link #LAST_TIER}, or higher where a Socket Frame
+     * can tune it up at the Socketing Table or the Celestial Socketing Altar.
+     */
+    public static int lastTier() {
+        java.util.SortedSet<Integer> frames = com.valier.magic.embers.hybrid.ItemSocketFrame.CRAFTED;
+        return Math.max(LAST_TIER, frames.isEmpty() ? 0 : frames.last());
     }
 }

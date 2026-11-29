@@ -95,7 +95,6 @@ public class ClientProxy extends CommonProxy {
             if (te instanceof TileLuminousTable)
                 return new GuiLuminousTable(new ContainerLuminousTable(player.inventory, (TileLuminousTable) te));
         }
-        if (id == SorceryGui.TOME) return new GuiAstralTome();
         return null;
     }
 

@@ -66,6 +66,10 @@ public final class OreFeatures {
         return false;
     }
 
+    /** Name parts of building blocks made from rock. */
+    private static final String[] BUILT = { "cobble", "brick", "polished", "tile", "smooth", "chiseled", "cut_", "slab",
+        "stair", "wall", "pillar", "lamp", "casing", "machine" };
+
     /** Natural ground around a crystal: host stones, other natural rock and ores, bedrock, dirt, gravel. */
     static boolean natural(Block b, int meta) {
         if (isHost(b, meta) || b == Blocks.bedrock
@@ -73,7 +77,11 @@ public final class OreFeatures {
             || b == Blocks.dirt
             || b == Blocks.gravel) return true;
         if (b.getMaterial() != Material.rock) return false;
-        // Rock that people build with is not natural.
+        // Rock that people build with is not natural: vanilla's by block, other mods' (deepslate bricks, polished
+        // tuff, ...) by name.
+        String name = String.valueOf(Block.blockRegistry.getNameForObject(b))
+            .toLowerCase(java.util.Locale.ROOT);
+        for (String built : BUILT) if (name.contains(built)) return false;
         return b != Blocks.cobblestone && b != Blocks.stonebrick
             && b != Blocks.brick_block
             && b != Blocks.stone_slab

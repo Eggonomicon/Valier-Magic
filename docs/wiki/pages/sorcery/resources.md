@@ -12,9 +12,10 @@ The first materials of the Starlight art are found in the world, not made.
 
 ## Rock Crystal
 
-- **Where:** deep in solid stone, at y 2 to 8, in about one chunk in sixteen. The ore only forms where all six
-  neighbours are natural stone, so you won't see it in cave walls. The Resonating Wand highlights it within 24
-  blocks.
+- **Where:** deep in solid rock (stone, granite, or the deepslate and tuff at the bottom of GTNH worlds), at y 2 to
+  8, in about one chunk in sixteen. The ore only forms where all six neighbours are natural rock, so you won't see it
+  in cave walls. In land generated before Valier Magic arrived it skips claimed chunks and places players have spent
+  time in. The Resonating Wand highlights it within 24 blocks.
 - **Properties:** every crystal is different, with its own **size** (how much starlight it carries; up to 400 from
   the ground, 800 grown in a Crystal Growth Pool), **purity** (how little it loses, 0 to 100) and **cut** (how well
   it is shaped, 0 to 100). Crystals don't stack.
