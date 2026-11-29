@@ -31,6 +31,7 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
@@ -143,6 +144,8 @@ public class ValierMagic {
                 .register(SelfTests.TICKER);
             CoreSelfTests.register();
         }
+        // the mod adds its own BetterQuesting line when it is missing (after a pack update), if the config allows
+        if (Loader.isModLoaded("betterquesting")) com.valier.magic.compat.quests.QuestAutoInstall.register();
         MagicMaterials.preInit(); // Dawnstone and Starmetal as GT materials (BartWorks Werkstoffs)
         com.valier.magic.codex.Codex.preInit(); // the shared research map: channel, unlock events, toasts
         proxy.preInit(event);
@@ -180,6 +183,13 @@ public class ValierMagic {
     public void serverStarting(FMLServerStartingEvent event) {
         event.registerServerCommand(new MagicCommand());
         for (Module m : modules) m.serverStarting(event);
+    }
+
+    @Mod.EventHandler
+    public void serverStarted(FMLServerStartedEvent event) {
+        // BetterQuesting has loaded its database by now: check our quest line on the next tick
+        if (Loader.isModLoaded("betterquesting"))
+            com.valier.magic.compat.quests.QuestAutoInstall.INSTANCE.request("server start");
     }
 
     @Mod.EventHandler

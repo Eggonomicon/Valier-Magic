@@ -8,6 +8,9 @@ BetterQuesting 3.8.94-GTNH DefaultQuests files to build/quests/:
   QuestLinesOrder.add.txt                                 the order line(s) to insert into QuestLinesOrder.txt
   keys.json                                               quest key -> UUID
   manifest.json                                           what tools/install_quests.py needs
+  bundle.json                                             the whole line in BetterQuesting's live-database form, also
+                                                          written to src/main/resources/assets/valiermagic/quests/ so
+                                                          the mod can add its quest line itself at server start
 
 Ids are fixed: uuid5(NAMESPACE_URL, "valiermagic:quest:<key>") and "valiermagic:questline:<key>", so rebuilding never
 changes them and players keep their progress. With GTNH's own DefaultQuests as a reference (the test server's, found
@@ -21,6 +24,7 @@ Exits 1 on any error (nothing is written then); warnings (other mods' item ids, 
 
 import argparse
 import base64
+import hashlib
 import collections
 import json
 import re
@@ -35,6 +39,8 @@ QUESTS = REPO / "quests"
 OUT = REPO / "build" / "quests"
 SRC = REPO / "src" / "main" / "java" / "com" / "valier" / "magic"
 DEFAULT_REFERENCE = REPO.parent.parent / "test-server" / "config" / "betterquesting" / "DefaultQuests"
+RESOURCE_BUNDLE = REPO / "src" / "main" / "resources" / "assets" / "valiermagic" / "quests" / "bundle.json"
+BUNDLE_FORMAT = "valiermagic-quests-1"
 
 MODID = "valiermagic"
 FOREIGN_MODS = ("gregtech", "minecraft", "enhancedlootbags", "dreamcraft", "bartworks")
@@ -730,6 +736,7 @@ def build(lines, quests, out):
     if dq.exists():
         shutil.rmtree(dq)  # only what this script writes, so a stale quest never lingers
     written, keys, order, manifest = [], {}, [], {"lines": []}
+    bundle = {"format": BUNDLE_FORMAT, "lines": [], "quests": []}
     for key, ln in lines.items():
         high, low = halves(line_uuid(key))
         suffix = encode_id(high, low)
@@ -749,6 +756,11 @@ def build(lines, quests, out):
             write(dq / "Quests" / folder / fname, gson(bq_quest(q)), written)
             keys[q["key"]] = str(quest_uuid(q["key"]))
             quest_suffixes.append(qs)
+            bundle["quests"].append(bq_quest(q))
+        # the line as the live database holds it: its properties and ids, and its entries (positions)
+        live_line = bq_line(key, ln)
+        live_line["quests:9"] = bq_list([bq_entry(q) for q in quests if q["_line"] == key])
+        bundle["lines"].append({"key": key, "uuid": str(line_uuid(key)), "after": ln["after"], "line": live_line})
         order_line = f"{suffix}: {ln['name']}"
         order.append(order_line)
         manifest["lines"].append({
@@ -758,6 +770,12 @@ def build(lines, quests, out):
     write(out / "QuestLinesOrder.add.txt", "\n".join(order) + "\n", written)
     write(out / "keys.json", json.dumps(keys, indent=2) + "\n", written)
     write(out / "manifest.json", json.dumps(manifest, indent=2) + "\n", written)
+    body = json.dumps(_ordered({"lines": bundle["lines"], "quests": bundle["quests"]}), ensure_ascii=False,
+                      sort_keys=False, separators=(",", ":"))
+    bundle["version"] = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+    text = json.dumps(_ordered(bundle), indent=1, ensure_ascii=False) + "\n"
+    write(out / "bundle.json", text, written)
+    write(RESOURCE_BUNDLE, text, written)
     return written
 
 
