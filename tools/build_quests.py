@@ -181,6 +181,53 @@ def _name_from_class(expr):
     return None, src
 
 
+def _name_from_args(expr, text):
+    """Registry name for registrations _name_from_class can't read: `new X(args)` (the class's setUnlocalizedName or
+    setBlockName literal, or `"valiermagic." + NAMES[kind]` with an int argument, following `extends`), or a variable
+    built above in the same file (`v = new X("name", ...)`)."""
+    v = re.fullmatch(r"\s*(\w+)\s*(?:,\s*null\s*)?", expr)
+    if v:
+        m = re.search(r"\b" + re.escape(v.group(1)) + r"\s*=\s*new\s+[\w.]+\s*\(", text)
+        if m:
+            depth, i = 1, m.end()
+            while i < len(text) and depth:
+                depth += {"(": 1, ")": -1}.get(text[i], 0)
+                i += 1
+            lits = _literals(text[m.end():i - 1])
+            if lits:
+                return lits[0], None
+        return None, None
+    m = re.search(r"new\s+([\w.]+)\s*\((.*)\)", expr, re.S)
+    if not m:
+        return None, None
+    cls, arg = m.group(1), m.group(2).strip()
+    for _ in range(4):  # the class, then what it extends
+        src, simple = _class_source(cls)
+        if src is None:
+            return None, None
+        for setter in ("setUnlocalizedName", "setBlockName"):
+            for args in _calls(src, setter):
+                lits = _literals(args)
+                if len(lits) == 1 and "+" not in args:
+                    return lits[0], src
+                if re.search(r"\+\s*NAMES\s*\[", args):
+                    nm = re.search(r"String\[\]\s+NAMES\s*=\s*\{([^}]*)\}", src)
+                    names = _literals(nm.group(1)) if nm else []
+                    prefix = lits[0] if lits else ""
+                    if re.fullmatch(r"\d+", arg) and int(arg) < len(names):
+                        return prefix + names[int(arg)], src
+                    # new X(k) in a loop: for (int k = a; k < b; k++)
+                    loop = re.search(r"for\s*\(\s*int\s+" + re.escape(arg) + r"\s*=\s*(\d+)\s*;\s*" + re.escape(arg)
+                                     + r"\s*<\s*(\d+)\s*;", text)
+                    if loop:
+                        return [prefix + n for n in names[int(loop.group(1)):int(loop.group(2))]], src
+        ext = re.search(r"class\s+" + re.escape(simple) + r"\b[^{]*?\bextends\s+([\w.]+)", src)
+        if not ext:
+            return None, src
+        cls = ext.group(1)
+    return None, None
+
+
 def _crafted(src):
     """Damage values from a class's `int[] CRAFTED = { ... }` (the subtypes it makes), or None."""
     m = re.search(r"int\[\]\s+CRAFTED\s*=\s*\{([^}]*)\}", src or "")
@@ -214,11 +261,14 @@ def known_names(problems):
         # the ages' own packages register through Content.item(...) / Content.block(...)
         for kind in ("Content.item", "Content.block"):
             for args in _calls(text, kind):
-                if "new " not in args:
-                    continue
-                lits = _literals(args)
+                lits = _literals(args) if "new " in args else []
                 name, src = (lits[0], None) if lits else _name_from_class(args)
-                if name is not None:
+                if name is None:
+                    name, src = _name_from_args(args, text)
+                if isinstance(name, list):
+                    for n in name:
+                        names[n.replace(MODID + ".", "", 1)] = _crafted(src)
+                elif name is not None:
                     names[name.replace(MODID + ".", "", 1)] = _crafted(src)
         for call in ("GameRegistry.registerItem", "GameRegistry.registerBlock"):
             for args in _calls(text, call):
