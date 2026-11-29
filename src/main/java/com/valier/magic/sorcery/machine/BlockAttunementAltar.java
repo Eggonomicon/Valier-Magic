@@ -23,7 +23,27 @@ import cpw.mods.fml.relauncher.SideOnly;
  * attuner. Sneak-right-click with an empty hand: the next constellation in tonight's sky that you know becomes the
  * target. Right-click with an empty hand: take a finished gem, or see what it is doing.
  */
-public class BlockAttunementAltar extends BlockContainer {
+public class BlockAttunementAltar extends BlockContainer implements com.valier.magic.sorcery.machine.StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return meta == 1 ? "astral_nexus" : "attunement_altar";
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.sorcery.machine.StarModel.renderType();
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
     @SideOnly(Side.CLIENT)
     private IIcon top, side, bottom, nexusTop, nexusSide;

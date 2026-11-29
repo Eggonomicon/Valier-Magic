@@ -39,6 +39,51 @@ import com.valier.magic.sorcery.sky.SkyEvents;
 public class TileAttunementAltar extends TileEntity
     implements MagicScheduler.Worker, ISidedInventory, IStarlightHandler, IEmberStorage, IEmberPacketTarget {
 
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state and the item the renderer shows, from the server. */
+    public int clientState;
+    public net.minecraft.item.ItemStack clientItem;
+    private final int[] sentState = { -1, -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState(), renderItem());
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+        clientItem = com.valier.magic.sorcery.machine.StarModel.readItem(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), renderItem(), sentState);
+    }
+
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        syncState();
+    }
+
+    protected int renderState() {
+        int s = (starlight.getStarlight() >= 1 || ember.getEmber() >= 1 ? com.valier.magic.sorcery.machine.StarModel.LIT
+            : 0) | (progress > 0 && waiting.isEmpty() ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0);
+        return com.valier.magic.sorcery.machine.StarModel.withConstellation(s, working >= 0 ? working : target);
+    }
+
+    protected net.minecraft.item.ItemStack renderItem() {
+        return slots[INPUT] != null ? slots[INPUT] : slots[OUTPUT];
+    }
+
     public static final int INPUT = 0, OUTPUT = 1, TICKS = 1200, STEP = 20;
     /** Over a whole attunement: ember and starlight. */
     public static final double EMBER_COST = 4000, STARLIGHT_COST = 2000;
@@ -126,6 +171,12 @@ public class TileAttunementAltar extends TileEntity
 
     @Override
     public int work(long now) {
+        int next = workStep(now);
+        syncState();
+        return next;
+    }
+
+    int workStep(long now) {
         ItemStack in = slots[INPUT];
         if (!attunable(in) || slots[OUTPUT] != null) {
             waiting = in == null ? "no_crystal" : "output";

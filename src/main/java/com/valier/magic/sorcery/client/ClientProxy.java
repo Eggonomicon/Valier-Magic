@@ -31,7 +31,8 @@ public class ClientProxy extends CommonProxy {
 
     /** Every Starlight model (models/block/sorcery), loaded in preInit so their textures are stitched. */
     static final String[] MODELS = { "luminous_table", "starlight_altar", "celestial_altar", "dawnstone_lens",
-        "ember_lens", "starlight_collector", "starlight_relay", "celestial_array" };
+        "ember_lens", "starlight_collector", "starlight_relay", "celestial_array", "attunement_altar", "astral_nexus",
+        "ritual_pedestal", "lightwell", "crystal_pool", "observatory" };
 
     @Override
     public void preInit(FMLPreInitializationEvent event) {
@@ -50,6 +51,13 @@ public class ClientProxy extends CommonProxy {
             .bindTileEntitySpecialRenderer(com.valier.magic.sorcery.altar.TileLuminousTable.class, tesr);
         cpw.mods.fml.client.registry.ClientRegistry
             .bindTileEntitySpecialRenderer(com.valier.magic.sorcery.machine.TileStarlightNode.class, tesr);
+        for (Class<? extends net.minecraft.tileentity.TileEntity> c : java.util.Arrays.asList(
+            com.valier.magic.sorcery.machine.TileAttunementAltar.class,
+            com.valier.magic.sorcery.machine.TileRitualPedestal.class,
+            com.valier.magic.sorcery.machine.TileLightwell.class,
+            com.valier.magic.sorcery.machine.TileCrystalPool.class,
+            com.valier.magic.sorcery.machine.TileObservatory.class))
+            cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(c, tesr);
         if (com.valier.magic.client.dev.DevClient.ENABLED) SorceryDevShots.add(); // the core harness takes Sorcery's
                                                                                   // shots
     }

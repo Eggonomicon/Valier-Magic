@@ -31,6 +31,52 @@ import com.valier.magic.sorcery.sky.SkyEvents;
  */
 public class TileObservatory extends TileEntity implements MagicScheduler.Worker, IStarlightHandler, ISidedInventory {
 
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state and the item the renderer shows, from the server. */
+    public int clientState;
+    public net.minecraft.item.ItemStack clientItem;
+    private final int[] sentState = { -1, -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState(), renderItem());
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+        clientItem = com.valier.magic.sorcery.machine.StarModel.readItem(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), renderItem(), sentState);
+    }
+
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        syncState();
+    }
+
+    protected int renderState() {
+        return (starlight.getStarlight() >= 1 ? com.valier.magic.sorcery.machine.StarModel.LIT : 0)
+            | (slots[PAPER] != null && worldObj != null && seesSky()
+                ? com.valier.magic.sorcery.machine.StarModel.WORKING
+                : 0);
+    }
+
+    protected net.minecraft.item.ItemStack renderItem() {
+        return null;
+    }
+
     public static final int PAPER = 0, OUT = 1, CHART_TICKS = 600, STEP = 20;
     public static final double LOOK_COST = 1000, CHART_COST = 500;
     private static final int[] IN_SLOTS = { PAPER }, OUT_SLOTS = { OUT };
@@ -109,6 +155,12 @@ public class TileObservatory extends TileEntity implements MagicScheduler.Worker
 
     @Override
     public int work(long now) {
+        int next = workStep(now);
+        syncState();
+        return next;
+    }
+
+    int workStep(long now) {
         starlight.addStarlight(
             Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, STEP) * STEP,
             false);

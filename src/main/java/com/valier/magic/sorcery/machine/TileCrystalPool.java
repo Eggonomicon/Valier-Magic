@@ -33,6 +33,53 @@ import com.valier.magic.sorcery.socket.ItemConstellationGem;
  */
 public class TileCrystalPool extends TileEntity implements MagicScheduler.Worker, IFluidHandler, ISidedInventory {
 
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state and the item the renderer shows, from the server. */
+    public int clientState;
+    public net.minecraft.item.ItemStack clientItem;
+    private final int[] sentState = { -1, -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState(), renderItem());
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+        clientItem = com.valier.magic.sorcery.machine.StarModel.readItem(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), renderItem(), sentState);
+    }
+
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        syncState();
+    }
+
+    protected int renderState() {
+        int s = (tank.getFluidAmount() > 0 ? com.valier.magic.sorcery.machine.StarModel.LIT : 0)
+            | (growable(crystal) && !fullyGrown(crystal) && tank.getFluidAmount() >= MB_PER_CYCLE
+                ? com.valier.magic.sorcery.machine.StarModel.WORKING
+                : 0);
+        return com.valier.magic.sorcery.machine.StarModel.withLevel(s, tank.getFluidAmount() / (double) TANK);
+    }
+
+    protected net.minecraft.item.ItemStack renderItem() {
+        return crystal;
+    }
+
     public static final int TANK = 16000, CYCLE = 1200, MB_PER_CYCLE = 250, SIZE_STEP = 8, STEP = 20;
     private static final int[] SLOT = { 0 };
 
@@ -100,6 +147,12 @@ public class TileCrystalPool extends TileEntity implements MagicScheduler.Worker
 
     @Override
     public int work(long now) {
+        int next = workStep(now);
+        syncState();
+        return next;
+    }
+
+    int workStep(long now) {
         if (!growable(crystal) || fullyGrown(crystal) || tank.getFluidAmount() < MB_PER_CYCLE)
             return MagicScheduler.SLEEP;
         boolean sky = Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 1) > 0;

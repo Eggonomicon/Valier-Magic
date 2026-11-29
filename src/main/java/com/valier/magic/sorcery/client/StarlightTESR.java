@@ -43,6 +43,21 @@ public class StarlightTESR extends TileEntitySpecialRenderer {
         GL11.glTranslated(x + 0.5, y, z + 0.5);
         if (te instanceof TileLuminousTable) altar((TileLuminousTable) te, time);
         else if (te instanceof TileStarlightNode) node((TileStarlightNode) te, time);
+        else if (te instanceof com.valier.magic.sorcery.machine.TileAttunementAltar)
+            attunement((com.valier.magic.sorcery.machine.TileAttunementAltar) te, time);
+        else if (te instanceof com.valier.magic.sorcery.machine.TileRitualPedestal)
+            pedestal((com.valier.magic.sorcery.machine.TileRitualPedestal) te, time);
+        else if (te instanceof com.valier.magic.sorcery.machine.TileLightwell) {
+            com.valier.magic.sorcery.machine.TileLightwell w = (com.valier.magic.sorcery.machine.TileLightwell) te;
+            basin(w.clientState, w.clientItem, time, 2.5F / 16, 9F / 16, 2.5F / 16, 0.62F);
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileCrystalPool) {
+            com.valier.magic.sorcery.machine.TileCrystalPool p = (com.valier.magic.sorcery.machine.TileCrystalPool) te;
+            basin(p.clientState, p.clientItem, time, 2.5F / 16, 7F / 16, 1.5F / 16, 0.3F);
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileObservatory) {
+            int st = ((com.valier.magic.sorcery.machine.TileObservatory) te).clientState;
+            if ((st & StarModel.WORKING) != 0) glow(0, 0.66F, 0.47F, 0.7F, 0.7F, 0.85F, 1F, 0.5F);
+            else if ((st & StarModel.LIT) != 0) glow(0, 0.66F, 0.47F, 0.35F, 0.6F, 0.75F, 1F, 0.3F);
+        }
         GL11.glPopMatrix();
     }
 
@@ -122,6 +137,105 @@ public class StarlightTESR extends TileEntitySpecialRenderer {
             crystal(CRYSTAL, 0, cy, 0, 0.09F, spin, 0.9F, 0.95F, 1F, lit);
             if (lit) glow(0, cy, 0, 0.5F, 0.55F, 0.75F, 1F, (s & StarModel.SENDING) != 0 ? 0.45F : 0.25F);
         }
+    }
+
+    // ---- batch (b): attunement, rituals, the basins
+
+    void attunement(com.valier.magic.sorcery.machine.TileAttunementAltar a, float time) {
+        int s = a.clientState;
+        boolean lit = (s & StarModel.LIT) != 0, working = (s & StarModel.WORKING) != 0;
+        boolean nexus = a instanceof com.valier.magic.sorcery.machine.TileAstralNexus;
+        float bob = (float) Math.sin(time / 16.0) * 0.03F;
+        if (a.clientItem != null) {
+            item(a.clientItem, 0, 0.95F + bob, 0, time * (working ? 5F : 1.5F), 0.85F);
+            if (lit) glow(0, 1.0F + bob, 0, working ? 0.9F : 0.5F, 1F, 0.75F, 0.5F, working ? 0.5F : 0.25F);
+        }
+        int c = StarModel.constellation(s);
+        if (working && c >= 0) constellation(time, 1.7F, c);
+        if (nexus && lit) { // all sixteen constellations, a ring of small stars
+            for (int i = 0; i < 16; i++) {
+                double ang = Math.toRadians(time * 0.8 + i * 22.5);
+                Constellation k = Constellations.ALL.get(i);
+                glow(
+                    (float) Math.cos(ang) * 0.62F,
+                    1.25F,
+                    (float) Math.sin(ang) * 0.62F,
+                    0.16F,
+                    ((k.colour >> 16) & 255) / 255F,
+                    ((k.colour >> 8) & 255) / 255F,
+                    (k.colour & 255) / 255F,
+                    0.7F);
+            }
+        }
+    }
+
+    void pedestal(com.valier.magic.sorcery.machine.TileRitualPedestal p, float time) {
+        int s = p.clientState;
+        boolean lit = (s & StarModel.LIT) != 0, working = (s & StarModel.WORKING) != 0;
+        if (p.clientItem == null) return;
+        float bob = (float) Math.sin(time / 15.0) * 0.04F;
+        item(p.clientItem, 0, 1.0F + bob, 0, time * (working ? 3F : 1F), 1.0F);
+        int c = StarModel.constellation(s);
+        if (lit) glow(0, 1.05F + bob, 0, working ? 0.8F : 0.45F, 0.7F, 0.8F, 1F, working ? 0.45F : 0.22F);
+        if (working && c >= 0) {
+            GL11.glPushMatrix();
+            GL11.glScalef(0.75F, 0.75F, 0.75F);
+            constellation(time, 2.1F, c);
+            GL11.glPopMatrix();
+        }
+    }
+
+    /**
+     * A basin of liquid starlight: the surface at its fill level between y0 and y1, {@code inset} from the sides,
+     * glowing; the catalyst or crystal floats in it ({@code itemY} high).
+     */
+    void basin(int s, net.minecraft.item.ItemStack held, float time, float y0, float y1, float inset, float itemY) {
+        int level = StarModel.level(s);
+        boolean working = (s & StarModel.WORKING) != 0;
+        if (level > 0 && com.valier.magic.sorcery.fluid.SorceryFluids.liquidStarlight != null) {
+            net.minecraft.util.IIcon icon = com.valier.magic.sorcery.fluid.SorceryFluids.liquidStarlight.getStillIcon();
+            if (icon != null) {
+                bindTexture(net.minecraft.client.renderer.texture.TextureMap.locationBlocksTexture);
+                float h = y0 + (y1 - y0) * level / 15F, a = -0.5F + inset, b = 0.5F - inset;
+                GL11.glDisable(GL11.GL_LIGHTING);
+                GL11.glEnable(GL11.GL_BLEND);
+                GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+                float lx = OpenGlHelper.lastBrightnessX, ly = OpenGlHelper.lastBrightnessY;
+                OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240F, 240F);
+                Tessellator t = Tessellator.instance;
+                t.startDrawingQuads();
+                t.setColorRGBA_F(1F, 1F, 1F, 0.9F);
+                t.addVertexWithUV(a, h, b, icon.getMinU(), icon.getMaxV());
+                t.addVertexWithUV(b, h, b, icon.getMaxU(), icon.getMaxV());
+                t.addVertexWithUV(b, h, a, icon.getMaxU(), icon.getMinV());
+                t.addVertexWithUV(a, h, a, icon.getMinU(), icon.getMinV());
+                t.draw();
+                OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lx, ly);
+                GL11.glEnable(GL11.GL_LIGHTING);
+                if (working) glow(0, h + 0.05F, 0, 0.9F, 0.55F, 0.7F, 1F, 0.3F);
+            }
+        }
+        if (held != null) item(held, 0, itemY + (float) Math.sin(time / 20.0) * 0.02F, 0, time * 0.8F, 0.6F);
+    }
+
+    /** An item floating at (x, y, z), turned {@code angle} degrees, {@code scale} times its dropped size. */
+    void item(net.minecraft.item.ItemStack stack, float x, float y, float z, float angle, float scale) {
+        if (stack == null || stack.getItem() == null) return;
+        net.minecraft.entity.item.EntityItem e = new net.minecraft.entity.item.EntityItem(
+            net.minecraft.client.Minecraft.getMinecraft().theWorld,
+            0,
+            0,
+            0,
+            stack);
+        e.hoverStart = 0;
+        GL11.glPushMatrix();
+        GL11.glTranslatef(x, y - 0.15F * scale, z);
+        GL11.glRotatef(angle, 0, 1, 0);
+        GL11.glScalef(scale * 1.4F, scale * 1.4F, scale * 1.4F);
+        net.minecraft.client.renderer.entity.RenderItem.renderInFrame = true;
+        RenderManager.instance.renderEntityWithPosYaw(e, 0, 0, 0, 0F, 0F);
+        net.minecraft.client.renderer.entity.RenderItem.renderInFrame = false;
+        GL11.glPopMatrix();
     }
 
     // ---- drawing helpers

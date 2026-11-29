@@ -53,6 +53,7 @@ public final class SorceryDevShots {
         DevClient.add(new CodexLate());
         if (com.valier.magic.client.dev.DevShots.WIKI) wiki();
         DevClient.add(new MachinesA());
+        DevClient.add(new MachinesB());
         DevClient.add(new CodexShot("sorcery-19-codex-entry.png", "sorcery.attunement", 0, null));
         DevClient.add(new CodexShot("sorcery-20-codex-eternal.png", "sorcery.eternal_tools", 0, null));
         DevClient.add(new CodexShot("sorcery-21-codex-recipe.png", "sorcery.starmetal_lens", 0, null));
@@ -691,6 +692,71 @@ public final class SorceryDevShots {
                     ((com.valier.magic.sorcery.machine.TileStarlightNode) te).clientState = a[1];
             }
             return t >= 50;
+        }
+    }
+
+    /**
+     * The reworked machines, batch (b), at dusk: the Attunement Altar attuning a Resonant crystal (its constellation
+     * overhead), the Astral Nexus with its ring of sixteen stars, a working Ritual Pedestal with its gem, a Lightwell
+     * and a Crystal Pool full of liquid starlight, and a working Observatory.
+     */
+    static final class MachinesB implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return n("sorcery-24-machines-b.png", "wiki-sorcery-machines-b.png");
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 12600);
+            w.setBlock(x - 5, y, z, SorceryBlocks.attunementAltar, 0, 3);
+            w.setBlock(x - 3, y, z, SorceryBlocks.attunementAltar, 1, 3);
+            w.setBlock(x - 1, y, z, SorceryBlocks.ritualPedestal);
+            w.setBlock(x + 1, y, z, SorceryBlocks.lightwell);
+            w.setBlock(x + 3, y, z, SorceryBlocks.luvMachine, 0, 3);
+            w.setBlock(x + 5, y, z, SorceryBlocks.luvMachine, 1, 3);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.0, y + 1.9, z - 4.6, 0F, 16F);
+            int lit = com.valier.magic.sorcery.machine.StarModel.LIT,
+                work = com.valier.magic.sorcery.machine.StarModel.WORKING;
+            net.minecraft.world.World cw = mc.theWorld;
+            if (cw.getTileEntity(x - 5, y, z) instanceof com.valier.magic.sorcery.machine.TileAttunementAltar a) {
+                a.clientState = com.valier.magic.sorcery.machine.StarModel.withConstellation(lit | work, 1);
+                a.clientItem = new ItemStack(SorceryItems.starlitCrystal, 1, 3);
+            }
+            if (cw.getTileEntity(x - 3, y, z) instanceof com.valier.magic.sorcery.machine.TileAttunementAltar a) {
+                a.clientState = lit;
+                a.clientItem = ItemComponentTool.part();
+            }
+            if (cw.getTileEntity(x - 1, y, z) instanceof com.valier.magic.sorcery.machine.TileRitualPedestal p) {
+                p.clientState = com.valier.magic.sorcery.machine.StarModel.withConstellation(lit | work, 0);
+                p.clientItem = new ItemStack(SorceryItems.gems[0], 1, 3);
+            }
+            if (cw.getTileEntity(x + 1, y, z) instanceof com.valier.magic.sorcery.machine.TileLightwell l) {
+                l.clientState = com.valier.magic.sorcery.machine.StarModel.withLevel(lit | work, 0.7);
+                l.clientItem = new ItemStack(SorceryItems.rockCrystal);
+            }
+            if (cw.getTileEntity(x + 3, y, z) instanceof com.valier.magic.sorcery.machine.TileCrystalPool p) {
+                p.clientState = com.valier.magic.sorcery.machine.StarModel.withLevel(lit | work, 0.85);
+                p.clientItem = new ItemStack(SorceryItems.gems[4], 1, 3);
+            }
+            if (cw.getTileEntity(x + 5, y, z) instanceof com.valier.magic.sorcery.machine.TileObservatory o)
+                o.clientState = lit | work;
+            return t >= 50;
+        }
+    }
+
+    /** A forged pickaxe head for the Nexus to hold in the shot. */
+    static final class ItemComponentTool {
+
+        static ItemStack part() {
+            ItemStack h = com.valier.magic.embers.forged.ToolParts
+                .make(com.valier.magic.embers.forged.ToolParts.HEAD_PICKAXE, "Titanium");
+            return h != null ? h : new ItemStack(SorceryItems.starlitCrystal, 1, 4);
         }
     }
 

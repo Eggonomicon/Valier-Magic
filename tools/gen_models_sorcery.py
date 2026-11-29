@@ -140,4 +140,68 @@ write('celestial_array', M, [
     *corners(6, 11, 1, 'gold', 3),
     *corners(0, 5, 2, 'neut', 0),
 ])
+# ---- batch (b): attunement, rituals, liquid starlight, the LuV machines
+
+write('attunement_altar', M, [
+    box((0, 0, 0), (16, 2, 16), 'dark'),
+    box((2, 2, 2), (14, 9, 14), 'marble'),
+    box((1.5, 4, 6), (2, 7, 10), 'ember'), box((14, 4, 6), (14.5, 7, 10), 'ember'),
+    box((6, 4, 1.5), (10, 7, 2), 'ember'), box((6, 4, 14), (10, 7, 14.5), 'ember'),
+    *ring(3, 3.5, 1.5, 'copper', 0.5),
+    box((1, 9, 1), (15, 11, 15), 'brass'),
+    box((3, 11, 3), (13, 11.5, 13), 'inlay'),
+    *corners(11, 15, 1.5, 'brass', 1),
+    *corners(15, 15.5, 1.5, 'gold', 1),
+])
+
+write('astral_nexus', M, [
+    box((0, 0, 0), (16, 2, 16), 'neut'),
+    *ring(2, 3, 0.5, 'gold'),
+    box((2, 3, 2), (14, 9, 14), 'star'),
+    box((1.5, 4, 6), (2, 8, 10), 'ember'), box((14, 4, 6), (14.5, 8, 10), 'ember'),
+    box((6, 4, 1.5), (10, 8, 2), 'ember'), box((6, 4, 14), (10, 8, 14.5), 'ember'),
+    box((1, 9, 1), (15, 11, 15), 'gold'),
+    box((3, 11, 3), (13, 11.5, 13), 'cinlay'),
+    *corners(11, 16, 1.5, 'gold', 0.5),
+    *corners(16, 16.5, 1.5, 'star', 0.5),
+])
+
+write('ritual_pedestal', M, [
+    box((2, 0, 2), (14, 2, 14), 'dark'),
+    box((3, 2, 3), (13, 3, 13), 'marble'),
+    box((5, 3, 5), (11, 11, 11), 'marble'),
+    *ring(5, 6, 4.5, 'brass'), *ring(9, 10, 4.5, 'brass'),
+    box((3, 11, 3), (13, 13, 13), 'marble'),
+    *ring(13, 14, 3, 'brass'),
+    box((5, 13, 5), (11, 13.5, 11), 'inlay'),
+])
+
+write('lightwell', M, [
+    box((1, 0, 1), (15, 2, 15), 'dark'),
+    *ring(2, 9, 1, 'marble', 1.5),
+    *ring(9, 10, 0.5, 'brass', 1.5),
+    box((2.5, 2, 2.5), (13.5, 2.5, 13.5), 'inlay'),
+    *corners(2, 11, 2, 'brass', 0),
+    *corners(11, 11.5, 2, 'gold', 0),
+])
+
+write('crystal_pool', M, [
+    box((0, 0, 0), (16, 2, 16), 'dark'),
+    *ring(2, 7, 0, 'star', 1.5),
+    *ring(7, 8, 0, 'gold', 1.5),
+    box((1.5, 2, 1.5), (14.5, 2.5, 14.5), 'cinlay'),
+    *corners(7, 9, 2, 'gold', 0),
+])
+
+write('observatory', M, [
+    box((2, 0, 2), (14, 2, 14), 'dark'),
+    box((5, 2, 5), (11, 7, 11), 'star'),
+    *ring(6, 7, 4.5, 'gold'),
+    box((7, 7, 6), (9, 9, 10), 'brass'),
+    box((6.5, 9, 1.5), (9.5, 12, 14.5), 'brass'),
+    *ring(9, 12, 6.5, 'gold', 0.5)[:0],
+    box((6, 8.5, 14.5), (10, 12.5, 15.5), 'glass'),
+    box((7, 9.5, 0.5), (9, 11, 1.5), 'copper'),
+    box((6.3, 8.8, 4), (9.7, 12.2, 5), 'gold'), box((6.3, 8.8, 11), (9.7, 12.2, 12), 'gold'),
+])
 print('models ->', OUT)
