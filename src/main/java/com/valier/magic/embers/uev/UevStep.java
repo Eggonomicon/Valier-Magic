@@ -39,7 +39,8 @@ abstract class UevStep extends SelfTestStep {
     @Override
     public final void begin() throws Exception {
         w = TestArea.overworld();
-        TestArea.keepLoaded(w, cx - 1, cz - 1, cx + 1, cz + 1);
+        TestArea.keepLoaded(w, cx - 3, cz - 3, cx + 3, cz + 3); // ember packets only fly with every chunk within 32
+                                                                // blocks loaded
         x0 = (cx << 4) + 8;
         z0 = (cz << 4) + 8;
         TestArea.clear(w, x0 - 8, 4, z0 - 8, x0 + 7, 40, z0 + 7);
@@ -50,7 +51,8 @@ abstract class UevStep extends SelfTestStep {
 
     @Override
     public void tick(int t) throws Exception {
-        TestArea.keepLoaded(w, cx - 1, cz - 1, cx + 1, cz + 1);
+        TestArea.keepLoaded(w, cx - 3, cz - 3, cx + 3, cz + 3); // ember packets only fly with every chunk within 32
+                                                                // blocks loaded
         step(t);
     }
 

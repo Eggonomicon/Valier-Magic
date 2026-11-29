@@ -101,7 +101,12 @@ public final class QuestInstallTests extends SelfTestStep {
             "the line is back after Adept Thaumaturgy");
         File backup = re.backup == null ? null : new File(re.backup, "QuestDatabase.json");
         check(
-            backup != null && backup.length() > 1000 && backups() == backups + 1,
+            // the newest of ours (only the newest KEEP_BACKUPS stay, so the count needn't grow)
+            backup != null && backup.length() > 1000
+                && newestBackup().equals(
+                    backup.getParentFile()
+                        .getName())
+                && backups() <= QuestInstaller.KEEP_BACKUPS,
             "a timestamped backup of the quest database came first ("
                 + (backup == null ? "none" : backup.getPath() + ", " + backup.length() / 1024 + " KB")
                 + ")");
@@ -186,6 +191,15 @@ public final class QuestInstallTests extends SelfTestStep {
         int n = 0;
         for (UUID id : lines) if (QuestLineDatabase.INSTANCE.get(id) != null) n++;
         return n;
+    }
+
+    /** The newest of Valier Magic's backup folders in this world (names sort by time), or "". */
+    static String newestBackup() {
+        File dir = new File(DimensionManager.getCurrentSaveRootDirectory(), "betterquesting/backup");
+        String[] names = dir.list();
+        String best = "";
+        if (names != null) for (String s : names) if (s.startsWith("valiermagic-") && s.compareTo(best) > 0) best = s;
+        return best;
     }
 
     /** Valier Magic's backup folders in this world. */
