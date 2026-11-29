@@ -150,6 +150,9 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `models/block/embers/dawn_edge_straight.json` | `models/block/advanced_edge.json (texture names rewritten)` | `a23f7a069339949f` |
 | `models/block/embers/dawn_edge_corner.json` | `models/block/advanced_corner.json (texture names rewritten)` | `25033b49a1b9e2b7` |
 | `models/block/embers/ember_charger.json` | `models/block/charger.json (texture names rewritten)` | `0bc7984b10eb2cc6` |
+| `models/block/embers/rift_bore.json` | `models/block/ember_bore_center.json (texture names rewritten)` | `30b581315a4732f0` |
+| `models/block/embers/rift_edge_straight.json` | `models/block/mech_edge_straight.json (texture names rewritten)` | `9c009bc4a91240a5` |
+| `models/block/embers/rift_edge_corner.json` | `models/block/mech_edge_corner.json (texture names rewritten)` | `2bb92b06a35a8311` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |
 | `textures/blocks/embers/ashen_tile.png` | `textures/blocks/ashen_tile.png` | `45ced5825b646d3f` |

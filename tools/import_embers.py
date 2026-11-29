@@ -108,6 +108,14 @@ BLOCK_MODELS = {
     'dawn_edge_straight': ('advanced_edge', None),
     'dawn_edge_corner': ('advanced_corner', None),
     'ember_charger': ('charger', {'4': 'embers:blocks/dawnstone_plate', 'particle': 'embers:blocks/dawnstone_plate'}),
+    # UMV (Embers): the Rift Bore, a centre and two edge shapes
+    'rift_bore': ('ember_bore_center', {'0': 'embers:blocks/archaic_bricks', '1': 'embers:blocks/archaic_edge',
+                                        'particle': 'embers:blocks/archaic_bricks'}),
+    'rift_edge_straight': ('mech_edge_straight', {'0': 'embers:blocks/archaic_bricks',
+                                                  '1': 'embers:blocks/archaic_edge',
+                                                  'particle': 'embers:blocks/archaic_bricks'}),
+    'rift_edge_corner': ('mech_edge_corner', {'0': 'embers:blocks/archaic_bricks', '1': 'embers:blocks/archaic_edge',
+                                              'particle': 'embers:blocks/archaic_bricks'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png

@@ -157,8 +157,8 @@ public final class SocketHosts {
     /** How good the host is (0 = wood/leather ... ), from its harvest level or armour. */
     public static int hostTier(ItemStack s) {
         Item i = s.getItem();
-        // an item that decides its own tier (forged tools: from their parts)
-        if (i instanceof ISocketHost h) return Math.max(0, Math.min(10, h.hostTier(s)));
+        // an item that decides its own tier (forged tools: from their parts; the late ages' armour up to UXV)
+        if (i instanceof ISocketHost h) return Math.max(0, Math.min(SocketPower.MAX_TIER, h.hostTier(s)));
         int t = 0;
         if (i instanceof ItemArmor a) {
             int total = 0;
