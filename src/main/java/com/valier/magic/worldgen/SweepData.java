@@ -33,7 +33,7 @@ public class SweepData extends WorldSavedData {
         /** Chunks on disk (from the region headers; 0 until counted). */
         public long total;
         /** Chunks looked at (on disk, in finished tiles), those that still needed a feature, those finished now. */
-        public long examined, needed, worked, waiting, notPopulated, loads;
+        public long examined, needed, worked, waiting, timedOut, notPopulated, loads;
         /** Feature decisions in the swept chunks: placed, refused by the guards, nothing to place. */
         public long placed, rejected, empty;
         /** Running time in ms, and when it started and finished. */
@@ -45,7 +45,7 @@ public class SweepData extends WorldSavedData {
         void resetPass() {
             started = false;
             rx = rz = tile = 0;
-            examined = needed = worked = waiting = notPopulated = loads = placed = rejected = empty = 0;
+            examined = needed = worked = waiting = timedOut = notPopulated = loads = placed = rejected = empty = 0;
             activeMs = 0;
             startedAt = System.currentTimeMillis();
             finishedAt = 0;
@@ -60,6 +60,8 @@ public class SweepData extends WorldSavedData {
     public final Map<Integer, Dim> dims = new TreeMap<>();
     public final List<Integer> queue = new ArrayList<>();
     public boolean running, paused;
+    /** An op stopped it: the automatic start leaves it alone until an op starts it again. */
+    public boolean stoppedByOp;
 
     public SweepData(String name) {
         super(name);
@@ -84,6 +86,7 @@ public class SweepData extends WorldSavedData {
         queue.clear();
         running = tag.getBoolean("Running");
         paused = tag.getBoolean("Paused");
+        stoppedByOp = tag.getBoolean("StoppedByOp");
         for (int q : tag.getIntArray("Queue")) queue.add(q);
         NBTTagList l = tag.getTagList("Dims", 10);
         for (int i = 0; i < l.tagCount(); i++) {
@@ -99,6 +102,7 @@ public class SweepData extends WorldSavedData {
             d.needed = t.getLong("Needed");
             d.worked = t.getLong("Worked");
             d.waiting = t.getLong("Waiting");
+            d.timedOut = t.getLong("TimedOut");
             d.notPopulated = t.getLong("NotPopulated");
             d.loads = t.getLong("Loads");
             d.placed = t.getLong("Placed");
@@ -120,6 +124,7 @@ public class SweepData extends WorldSavedData {
     public void writeToNBT(NBTTagCompound tag) {
         tag.setBoolean("Running", running);
         tag.setBoolean("Paused", paused);
+        tag.setBoolean("StoppedByOp", stoppedByOp);
         int[] q = new int[queue.size()];
         for (int i = 0; i < q.length; i++) q[i] = queue.get(i);
         tag.setIntArray("Queue", q);
@@ -138,6 +143,7 @@ public class SweepData extends WorldSavedData {
             t.setLong("Needed", d.needed);
             t.setLong("Worked", d.worked);
             t.setLong("Waiting", d.waiting);
+            t.setLong("TimedOut", d.timedOut);
             t.setLong("NotPopulated", d.notPopulated);
             t.setLong("Loads", d.loads);
             t.setLong("Placed", d.placed);

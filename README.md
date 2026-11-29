@@ -40,12 +40,16 @@ every player need the same jar: Forge turns away a player whose Valier Magic ver
      at most). It never builds in or within 4 chunks of a ServerUtilities claim, next to land players have spent more
      than 10 minutes in, near any player block or tile entity, or in a Personal Space. Overworld, Nether, End and space
      dimensions only. `/vmagic retrogen status`, `pause` and `resume` (ops and console).
-   - **Retro-gen sweep** (`retrogen_sweep`): to fill in all the old land at once instead of as players visit it, run
-     `/vmagic retrogen sweep` (or `sweep <dim>`) once the server is up; `sweep status`, `pause`, `resume`, `stop`.
-     It finds the chunks from the region files (never generating one), loads only those still missing a marker a few
-     at a time with the same guards, saves and unloads them, waits while the mean tick is over 40 ms, goes slower
-     while players are online, and resumes by itself after a restart. Back up first; a big Overworld takes hours.
-     Details: `docs/wiki/pages/core/retrogen-sweep.md`.
+   - **Retro-gen sweep** (`retrogen_sweep.auto = whenEmpty`) fills in all the old land, not only what players visit.
+     - It starts by itself and runs only while nobody is online: a player joining stops it at once, and an empty
+       server starts it again, until every retro-gen dimension is done. That takes many nights for a large
+       pregenerated Overworld.
+     - It finds the chunks from the region files (never generating one), and loads only those still missing a marker,
+       a few at a time, with the same guards. It saves and unloads them, waits while the mean tick is over 40 ms, and
+       resumes after restarts.
+     - `/vmagic retrogen sweep status|pause|resume|stop`, and `sweep [dim|all]` to start it by hand. `auto = always`
+       also runs it with players on, more slowly; `off` leaves it to commands.
+     - Details: `docs/wiki/pages/core/retrogen-sweep.md`.
    - **Quests** (`quests.autoInstall`) are on. At start and after `/bq_admin default load`, the Valier Magic quest line
      is added to BetterQuesting when it is missing or out of date. Only Valier Magic's own quests change, never
      anyone's progress, and the quest database is backed up to `<world>/betterquesting/backup/valiermagic-<time>`

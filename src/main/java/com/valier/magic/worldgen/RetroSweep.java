@@ -78,6 +78,11 @@ public final class RetroSweep {
     private final Set<Long> loadedByUs = new HashSet<>();
     private final Set<Long> previous = new HashSet<>(); // the last tile's, unloaded once this one is loaded
     private long[] featureBefore = new long[0];
+    /** The next tile's chunks, read from disk while retro-gen works this one. */
+    private final Map<Long, Info> ahead = new HashMap<>();
+    private final List<Long> aheadKeys = new ArrayList<>();
+    private int aheadIndex, aheadRegion = -1, aheadTile = -1;
+    private long readNanos, readCount, loadNanos, loadCount, workTicks;
     private List<Feature> featureList = new ArrayList<>();
 
     // health and rate
@@ -88,6 +93,10 @@ public final class RetroSweep {
     private int secondAt, secondsFilled;
     private long examinedThisSecond;
     private double worstOwnMs;
+
+    /** Self-tests: stands in for the number of players online (null: the real count). */
+    public static volatile Integer playersOverride;
+    private long playerPauses;
 
     /** Self-tests: called with each finished tile's chunks (dimension, chunk keys) before they are unloaded. */
     public static java.util.function.BiConsumer<WorldServer, List<Long>> tileListener;
@@ -107,8 +116,45 @@ public final class RetroSweep {
         if (ow == null) return;
         data = SweepData.get(ow);
         resetRuntime();
+        if (autoOn() && MagicConfig.retrogenEnabled && !data.stoppedByOp && !data.paused) {
+            List<Integer> due = queueDue(data);
+            if (!due.isEmpty()) ValierMagic.LOG.info(
+                "Valier Magic retro-gen sweep (auto = {}): dimensions to do {}",
+                MagicConfig.sweepAuto,
+                data.queue);
+        }
         if (data.running) ValierMagic.LOG
             .info("Valier Magic retro-gen sweep resumes{}: dimensions {}", data.paused ? " (paused)" : "", data.queue);
+    }
+
+    /**
+     * Whether the sweep starts by itself. Never on a self-test server (its perf and retro-gen timing checks must not
+     * share the server with a sweep), except on a copy of Valier's world started with -Dvaliermagic.livecopy=true.
+     */
+    static boolean autoOn() {
+        if ("off".equalsIgnoreCase(MagicConfig.sweepAuto)) return false;
+        return !com.valier.magic.test.SelfTests.ENABLED || Boolean.getBoolean("valiermagic.livecopy");
+    }
+
+    /** Queues every retro-gen dimension not done for the current features; returns those newly queued. */
+    private List<Integer> queueDue(SweepData d) {
+        List<Integer> dims = new ArrayList<>();
+        String sig = globalSignature();
+        for (int id : sweepableDims()) {
+            SweepData.Dim sd = d.dim(id);
+            if (sd.state == SweepData.DONE && sd.signature.equals(sig)) continue;
+            if (d.queue.contains(id)) continue;
+            if (sd.state == SweepData.DONE || sd.state == SweepData.IDLE) {
+                sd.resetPass(); // a new pass: only chunks still lacking markers get loaded
+                sd.total = 0;
+            }
+            sd.state = SweepData.QUEUED;
+            d.queue.add(id);
+            dims.add(id);
+        }
+        if (!d.queue.isEmpty()) d.running = true;
+        d.markDirty();
+        return dims;
     }
 
     public void serverStopped() {
@@ -141,7 +187,7 @@ public final class RetroSweep {
         if (which == null || "all".equalsIgnoreCase(which)) {
             for (int id : sweepableDims()) {
                 SweepData.Dim sd = d.dim(id);
-                if (sd.state != SweepData.DONE || !sd.signature.equals(signatureFor(id))) dims.add(id);
+                if (sd.state != SweepData.DONE || !sd.signature.equals(globalSignature())) dims.add(id);
             }
             if (dims.isEmpty()) out.add("Every retro-gen dimension is swept already.");
         } else {
@@ -172,6 +218,7 @@ public final class RetroSweep {
         if (!d.queue.isEmpty()) {
             d.running = true;
             d.paused = false;
+            d.stoppedByOp = false;
         }
         d.markDirty();
         if (!dims.isEmpty())
@@ -208,6 +255,7 @@ public final class RetroSweep {
         d.queue.clear();
         d.running = false;
         d.paused = false;
+        d.stoppedByOp = true; // the automatic start leaves it alone until an op starts it again
         d.markDirty();
         releaseAll();
         resetRuntime();
@@ -234,10 +282,14 @@ public final class RetroSweep {
         }
         long t0 = System.nanoTime();
         MinecraftServer server = MinecraftServer.getServer();
-        boolean players = server.getCurrentPlayerCount() > 0;
-        if (players && "pause".equalsIgnoreCase(MagicConfig.sweepWhenPlayersOnline)) {
-            if (!"players online".equals(waitingFor)) releaseAll();
-            waitingFor = "players online";
+        int online = playersOverride != null ? playersOverride : server.getCurrentPlayerCount();
+        boolean players = online > 0;
+        if (players && !"always".equalsIgnoreCase(MagicConfig.sweepAuto)) {
+            if (!waitingFor.startsWith("waiting:")) {
+                releaseAll(); // its chunks go at once; the tile starts over when the server is empty again
+                playerPauses++;
+            }
+            waitingFor = "waiting: " + online + " player" + (online == 1 ? "" : "s") + " online";
             RetroGen.INSTANCE.boost(0, 0);
             return;
         }
@@ -310,7 +362,11 @@ public final class RetroSweep {
                     if (tileChunks.isEmpty()) beginTile(sd);
                     while (scanIndex < tileChunks.size() && System.nanoTime() < deadline) {
                         long k = tileChunks.get(scanIndex++);
-                        info.put(k, read(WorldUtil.keyX(k), WorldUtil.keyZ(k)));
+                        int cx = WorldUtil.keyX(k), cz = WorldUtil.keyZ(k);
+                        Info in = ahead.remove(k);
+                        if (in == null || WorldUtil.loaded(world, cx, cz)) in = read(cx, cz); // loaded since: ask the
+                                                                                              // world
+                        info.put(k, in);
                     }
                     if (scanIndex < tileChunks.size()) return;
                     planTile(sd);
@@ -328,7 +384,10 @@ public final class RetroSweep {
                         int cx = WorldUtil.keyX(k), cz = WorldUtil.keyZ(k);
                         boolean ours = previous.remove(k); // shared with the last tile: this one keeps it
                         if (!world.theChunkProviderServer.chunkExists(cx, cz)) {
+                            long l0 = System.nanoTime();
                             world.theChunkProviderServer.loadChunk(cx, cz);
+                            loadNanos += System.nanoTime() - l0;
+                            loadCount++;
                             loadedByUs.add(k);
                             sd.loads++;
                             n++;
@@ -352,7 +411,12 @@ public final class RetroSweep {
                         lastQueued = queued;
                         stall = 0;
                     } else stall++;
-                    if ((queued == 0 && phaseTicks >= 2) || stall > STALL_TICKS || phaseTicks > WORK_CAP) endTile(sd);
+                    workTicks++;
+                    if ((queued == 0 && phaseTicks >= 2) || stall > STALL_TICKS || phaseTicks > WORK_CAP) {
+                        endTile(sd);
+                        continue;
+                    }
+                    prefetch(sd, deadline);
                     return;
                 }
                 default -> {
@@ -390,7 +454,7 @@ public final class RetroSweep {
             dimId = id;
             featureList = new ArrayList<>();
             for (Feature f : Features.all()) if (f.allowedIn(w)) featureList.add(f);
-            signature = signatureFor(id);
+            signature = globalSignature();
             if (featureList.isEmpty()) { // nothing belongs here (space dimensions today)
                 sd.resetPass();
                 sd.state = SweepData.DONE;
@@ -453,6 +517,9 @@ public final class RetroSweep {
         int x0 = (int) (r[0] << 5) + tx * TILE, z0 = (int) (r[1] << 5) + tz * TILE;
         tileChunks.clear();
         info.clear();
+        if (aheadRegion != regionIndex || aheadTile != sd.tile) ahead.clear();
+        aheadKeys.clear();
+        aheadRegion = aheadTile = -1;
         for (int x = x0 - 1; x <= x0 + TILE; x++)
             for (int z = z0 - 1; z <= z0 + TILE; z++) tileChunks.add(WorldUtil.key(x, z));
         scanIndex = loadIndex = 0;
@@ -506,7 +573,8 @@ public final class RetroSweep {
                 && Features.pending(world, cx, cz, ChunkMarkers.INSTANCE.get(world, cx, cz))
                     .isEmpty())
                 sd.worked++;
-            else sd.waiting++; // its neighbours aren't all there (the edge of the land), or it timed out
+            else if (edge.contains(k)) sd.waiting++; // a neighbour is missing or unpopulated: the edge of the land
+            else sd.timedOut++; // retro-gen didn't finish it in time (it gets it when the chunk next loads)
         }
         for (int i = 0; i < featureList.size(); i++) {
             long[] now = Features.counts(featureList.get(i).id, true);
@@ -600,6 +668,42 @@ public final class RetroSweep {
 
     /** Whether a chunk exists, is populated and still needs a feature: from the world if loaded, else from disk. */
     private Info read(int cx, int cz) {
+        long r0 = System.nanoTime();
+        try {
+            return read0(cx, cz);
+        } finally {
+            readNanos += System.nanoTime() - r0;
+            readCount++;
+        }
+    }
+
+    /** While retro-gen works this tile: read the next tile's chunks from disk with the time left in the budget. */
+    private void prefetch(SweepData.Dim sd, long deadline) {
+        int nextTile = sd.tile + 1, nextRegion = regionIndex;
+        if (nextTile >= TILES_PER_SIDE * TILES_PER_SIDE) {
+            nextTile = 0;
+            nextRegion++;
+        }
+        if (nextRegion >= regions.size()) return;
+        if (aheadRegion != nextRegion || aheadTile != nextTile) {
+            ahead.clear();
+            aheadKeys.clear();
+            aheadRegion = nextRegion;
+            aheadTile = nextTile;
+            aheadIndex = 0;
+            long[] r = regions.get(nextRegion);
+            int x0 = (int) (r[0] << 5) + nextTile % TILES_PER_SIDE * TILE,
+                z0 = (int) (r[1] << 5) + nextTile / TILES_PER_SIDE * TILE;
+            for (int x = x0 - 1; x <= x0 + TILE; x++)
+                for (int z = z0 - 1; z <= z0 + TILE; z++) aheadKeys.add(WorldUtil.key(x, z));
+        }
+        while (aheadIndex < aheadKeys.size() && System.nanoTime() < deadline) {
+            long k = aheadKeys.get(aheadIndex++);
+            ahead.put(k, read(WorldUtil.keyX(k), WorldUtil.keyZ(k)));
+        }
+    }
+
+    private Info read0(int cx, int cz) {
         Info in = new Info();
         Chunk c = WorldUtil.chunkIfLoaded(world, cx, cz);
         if (c != null) {
@@ -752,11 +856,11 @@ public final class RetroSweep {
     }
 
     /** The features (and versions) that belong in a dimension, as a string; "" if it isn't loaded. */
-    static String signatureFor(int id) {
-        WorldServer w = DimensionManager.getWorld(id);
-        if (w == null) return INSTANCE.dimId == id ? INSTANCE.signature : "";
+    static String globalSignature() {
+        // every feature, whichever dimension it belongs in: a version change anywhere gives each dimension one more
+        // (quick) pass, which loads only the chunks still missing a marker
         StringBuilder b = new StringBuilder();
-        for (Feature f : Features.all()) if (f.allowedIn(w)) b.append(f.id)
+        for (Feature f : Features.all()) b.append(f.id)
             .append(':')
             .append(f.version())
             .append(';');
@@ -789,14 +893,15 @@ public final class RetroSweep {
         String state = !d.running ? "not running" : d.paused ? "paused" : "running";
         out.add(
             String.format(
-                "Valier Magic retro-gen sweep: %s%s; queue %s; mean tick %.1f ms; budget %.1f ms a tick (%.1f with players on); %d back-offs",
-                state,
+                "Valier Magic retro-gen sweep (auto = %s): %s%s; queue %s; mean tick %.1f ms; budget %.1f ms a tick; %d back-offs for a busy server, %d waits for players",
+                MagicConfig.sweepAuto,
+                state + (d.stoppedByOp && !d.running ? ", stopped by an op" : ""),
                 waitingFor.isEmpty() || !d.running ? "" : " (" + waitingFor + ")",
                 d.queue,
                 meanTickMs(s),
                 MagicConfig.sweepBudgetMs,
-                MagicConfig.sweepBudgetBusyMs,
-                backoffs));
+                backoffs,
+                playerPauses));
         Map<Integer, SweepData.Dim> shown = new LinkedHashMap<>(d.dims);
         for (int id : sweepableDims()) shown.computeIfAbsent(id, k -> new SweepData.Dim());
         for (Map.Entry<Integer, SweepData.Dim> e : shown.entrySet()) {
@@ -816,7 +921,7 @@ public final class RetroSweep {
             }
             out.add(
                 String.format(
-                    " dim %d: %s, %s%s; %,d needed a feature, %,d finished, %,d waiting at the edge of the land; features placed %,d, refused by the guards %,d%s",
+                    " dim %d: %s, %s%s; %,d needed a feature, %,d finished, %,d waiting at the edge of the land, %,d timed out; features placed %,d, refused by the guards %,d%s",
                     e.getKey(),
                     sd.stateName(),
                     progress,
@@ -824,6 +929,7 @@ public final class RetroSweep {
                     sd.needed,
                     sd.worked,
                     sd.waiting,
+                    sd.timedOut,
                     sd.placed,
                     sd.rejected,
                     sd.activeMs > 0 ? ", " + duration(sd.activeMs) + " of work" : ""));
@@ -838,15 +944,38 @@ public final class RetroSweep {
                 out.add(b.toString());
             }
         }
+        out.add(
+            String.format(
+                " work: %,d disk reads (%.2f ms each), %,d chunk loads (%.2f ms each), %,d ticks waiting for retro-gen",
+                readCount,
+                readCount == 0 ? 0 : readNanos / 1e6 / readCount,
+                loadCount,
+                loadCount == 0 ? 0 : loadNanos / 1e6 / loadCount,
+                workTicks));
         Runtime rt = Runtime.getRuntime();
         out.add(
             String.format(
-                " memory %,d MB of %,d MB; chunks the sweep holds loaded: %d; its worst tick %.1f ms",
+                " memory: %,d MB in use after the last garbage collection (%,d MB including garbage not yet collected) of %,d MB; chunks the sweep holds loaded: %d; its worst tick %.1f ms",
+                liveHeapAfterGc() >> 20,
                 (rt.totalMemory() - rt.freeMemory()) >> 20,
                 rt.maxMemory() >> 20,
                 loadedByUs.size() + previous.size(),
                 worstOwnMs));
         return out;
+    }
+
+    /**
+     * Heap still in use after the most recent garbage collection (summed over the heap pools), the honest measure of
+     * what is kept: with ZGC the plain "used" figure includes garbage that simply hasn't been collected yet.
+     */
+    public static long liveHeapAfterGc() {
+        long n = 0;
+        for (java.lang.management.MemoryPoolMXBean p : java.lang.management.ManagementFactory.getMemoryPoolMXBeans()) {
+            if (p.getType() != java.lang.management.MemoryType.HEAP) continue;
+            java.lang.management.MemoryUsage u = p.getCollectionUsage();
+            if (u != null) n += u.getUsed();
+        }
+        return n;
     }
 
     /** Self-tests: chunks the sweep holds loaded now. */

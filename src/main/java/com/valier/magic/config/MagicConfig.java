@@ -19,10 +19,11 @@ public final class MagicConfig {
     /** Dimension ids, plus "space" for Galacticraft/GalaxySpace planets. Personal Spaces are always excluded. */
     public static String[] retrogenDimensions = { "0", "-1", "1", "space" };
     // retro-gen sweep (/vmagic retrogen sweep)
-    public static double sweepBudgetMs = 4.0, sweepBudgetBusyMs = 1.0, sweepMaxMeanTickMs = 40.0,
+    public static double sweepBudgetMs = 15.0, sweepBudgetBusyMs = 2.0, sweepMaxMeanTickMs = 40.0,
         sweepRetrogenBudgetMs = 3.0;
-    public static int sweepMaxLoadsPerTick = 8, sweepRetrogenChunksPerTick = 16;
-    public static String sweepWhenPlayersOnline = "slow";
+    public static int sweepMaxLoadsPerTick = 32, sweepRetrogenChunksPerTick = 16;
+    /** off: by command only; whenEmpty: starts itself, runs only with nobody online; always: also with players on. */
+    public static String sweepAuto = "whenEmpty";
 
     // performance
     public static double perfBudgetMs = 1.0;
@@ -80,17 +81,17 @@ public final class MagicConfig {
         sweepBudgetMs = c.getFloat(
             "budgetMs",
             sw,
-            4.0f,
+            15.0f,
             0.5f,
             40f,
             "Milliseconds per server tick for the sweep's own work (reading chunk saves, loading chunks) while nobody is online.");
         sweepBudgetBusyMs = c.getFloat(
             "budgetWithPlayersMs",
             sw,
-            1.0f,
+            2.0f,
             0.1f,
             20f,
-            "The same while players are online (whenPlayersOnline = slow).");
+            "The same while players are online (only with auto = always).");
         sweepMaxMeanTickMs = c.getFloat(
             "maxMeanTickMs",
             sw,
@@ -112,13 +113,19 @@ public final class MagicConfig {
             1,
             256,
             "While the sweep runs and nobody is online, retro-gen may work this many chunks a tick.");
-        sweepMaxLoadsPerTick = c.getInt("maxLoadsPerTick", sw, 8, 1, 64, "Most chunks the sweep loads in one tick.");
-        sweepWhenPlayersOnline = c.getString(
-            "whenPlayersOnline",
+        sweepMaxLoadsPerTick = c.getInt("maxLoadsPerTick", sw, 32, 1, 256, "Most chunks the sweep loads in one tick.");
+        sweepAuto = c.getString(
+            "auto",
             sw,
-            "slow",
-            "slow: keep sweeping with budgetWithPlayersMs and retro-gen's own budget; pause: wait until the server is empty.",
-            new String[] { "slow", "pause" });
+            "whenEmpty",
+            "whenEmpty: the sweep starts by itself at server start for every retro-gen dimension not done yet, and runs only "
+                + "while nobody is online: it stops the moment a player joins (its chunks are unloaded) and carries on "
+                + "when the server is empty again, until every dimension is done. Players are never slowed by it. "
+                + "always: the same, but it also runs while players are online, with budgetWithPlayersMs and retro-gen's "
+                + "own budget. off: it never starts by itself; /vmagic retrogen sweep starts it, and it then runs only "
+                + "while nobody is online. In every mode ops can pause, resume or stop it; a stop holds (also over "
+                + "restarts) until an op starts it again.",
+            new String[] { "off", "whenEmpty", "always" });
         String pf = "performance";
         c.setCategoryComment(
             pf,

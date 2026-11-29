@@ -17,8 +17,19 @@ and it spends at most 0.5 ms a tick on it (`retrogen.budgetMs`, 4 chunks a tick)
 
 ## The sweep: all the old land, once
 
-`/vmagic retrogen sweep` fills in all the already-generated land without waiting for visitors. Ops and the console can
-run it.
+The sweep fills in all the already-generated land without waiting for visitors.
+
+- **By itself (the default, `retrogen_sweep.auto = whenEmpty`):** at server start it queues every retro-gen dimension
+  not done yet.
+  - It runs only while nobody is online. The moment a player joins it lets go of its chunks and waits; when the
+    server is empty again it carries on.
+  - So it works mostly at night, over as many nights and restarts as it needs, until every dimension is done.
+  - Players are never slowed down by it.
+- **Other `auto` settings:**
+  - `always`: it also runs with players online, at a smaller budget (`budgetWithPlayersMs`).
+  - `off`: it only starts by command, and then still runs only while the server is empty.
+- **Commands (ops and the console):** they work in every mode. A `stop` holds, over restarts too, until an op starts it
+  again.
 
 | Command | What it does |
 |---|---|
@@ -44,25 +55,25 @@ run it.
   - Then the tile's chunks are unloaded, which saves them.
   - At most a few tiles' chunks (a few hundred) are loaded at once, so memory stays flat.
 - **Health:**
-  - Its own work is held to 4 ms a tick (`retrogen_sweep.budgetMs`).
+  - Its own work is held to 15 ms a tick (`retrogen_sweep.budgetMs`), on an otherwise empty server.
   - It waits 5 s at a time while the server's mean tick is over 40 ms (`maxMeanTickMs`).
   - On an empty server retro-gen may use up to 3 ms and 16 chunks a tick for it (`retrogenBudgetMs`,
     `retrogenChunksPerTick`).
-- **Players online:** by default it keeps going more slowly, with 1 ms a tick (`budgetWithPlayersMs`) and retro-gen's
-  normal 0.5 ms. Chunks near a player are never unloaded by the sweep. With `whenPlayersOnline = pause` it waits until
-  the server is empty.
+- **Players online:** with `auto = whenEmpty` (the default) or `off`, it waits whenever anyone is online, so players
+  are never slowed by it. With `auto = always` it keeps going with 2 ms a tick (`budgetWithPlayersMs`) and retro-gen's
+  normal 0.5 ms. Chunks near a player are never unloaded by the sweep.
 - **Restarts:** progress is saved with the world (`data/valiermagic_sweep.dat`). After a restart it carries on by
   itself from the tile it was on.
 - **Finished dimensions:** a finished dimension stays finished. If a new Valier Magic version raises a feature's
   version (a ruin is redesigned, say), `sweep` sees it and does that dimension again, loading only the chunks that
   still lack the new marker.
 
-### When to run it
+### What to expect
 
-- **After installing or updating Valier Magic,** once the server is up and working normally.
-- **When the server is quiet:** it runs at any time, but goes fastest with nobody online.
-- **First, make a backup.** The sweep only places what retro-gen would place when players visit, but it does so
-  everywhere at once.
+- **It starts by itself** after installing or updating Valier Magic (with `auto = whenEmpty`). To hold it, use
+  `/vmagic retrogen sweep pause` or `stop`.
+- **Make a backup before installing.** The sweep only places what retro-gen would place when players visit, but it
+  does so everywhere.
 - **Keep an eye on it at the start:** use `/vmagic retrogen sweep status`. On a copy of Valier's world it looked at
   about RATE chunks a second with nobody online, and the server's mean tick stayed at MEAN ms (worst WORST ms).
 - **Expect it to take a while:** a large pregenerated Overworld (several million chunks) takes many hours. It carries

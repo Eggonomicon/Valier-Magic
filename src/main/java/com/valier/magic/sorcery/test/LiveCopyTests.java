@@ -1174,10 +1174,16 @@ public final class LiveCopyTests {
             return 20 * 60 * (minutes + 60);
         }
 
+        /** Heap in use after the last garbage collection (not the garbage ZGC hasn't collected yet). */
         static long heap() {
-            return java.lang.management.ManagementFactory.getMemoryMXBean()
-                .getHeapMemoryUsage()
-                .getUsed();
+            return com.valier.magic.worldgen.RetroSweep.liveHeapAfterGc();
+        }
+
+        static long gcCount() {
+            long n = 0;
+            for (java.lang.management.GarbageCollectorMXBean g : java.lang.management.ManagementFactory
+                .getGarbageCollectorMXBeans()) n += Math.max(0, g.getCollectionCount());
+            return n;
         }
 
         static int loadedChunks() {
@@ -1221,10 +1227,61 @@ public final class LiveCopyTests {
                     nether != null && nether.state == com.valier.magic.worldgen.SweepData.DONE,
                     "the Nether stays done");
             } else {
-                for (String l : sweep.start("-1")) log("start: " + l);
-                for (String l : sweep.start("0")) log("start: " + l);
+                boolean auto = !"off".equalsIgnoreCase(MagicConfig.sweepAuto);
+                if (auto) check(
+                    sweep.running() && sweep.dimState(-1) != null
+                        && sweep.dimState(-1).state != com.valier.magic.worldgen.SweepData.IDLE,
+                    "the sweep started by itself at server start (auto = " + MagicConfig.sweepAuto + ")");
+                if (!sweep.running()) for (String l : sweep.start(null)) log("start: " + l);
             }
             com.valier.magic.worldgen.RetroSweep.tileListener = this::checkTile;
+        }
+
+        /** Every 30 s: {seconds, heap after the last GC in MB}. */
+        final List<long[]> heapSamples = new ArrayList<>();
+        int pauseAt = -1, resumeAt = -1;
+        long examinedAtPause, examinedAtResume;
+        boolean pauseTested;
+
+        static long examinedAll(com.valier.magic.worldgen.RetroSweep sweep) {
+            long n = 0;
+            for (int id : com.valier.magic.worldgen.RetroSweep.sweepableDims()) {
+                com.valier.magic.worldgen.SweepData.Dim d = sweep.dimState(id);
+                if (d != null) n += d.examined;
+            }
+            return n;
+        }
+
+        /**
+         * Two minutes before the end: a player "joins" (the test stands in for the count). The sweep must let go of
+         * its chunks and stop moving, then carry on once the server is empty again.
+         */
+        void playerCheck(com.valier.magic.worldgen.RetroSweep sweep, int t) {
+            if (resume || pauseTested || "always".equalsIgnoreCase(MagicConfig.sweepAuto)) return;
+            double elapsed = (System.currentTimeMillis() - startMs) / 60000.0;
+            if (pauseAt < 0 && elapsed >= minutes - 2) {
+                com.valier.magic.worldgen.RetroSweep.playersOverride = 1;
+                pauseAt = t;
+                examinedAtPause = examinedAll(sweep);
+            } else if (pauseAt >= 0 && resumeAt < 0 && t == pauseAt + 200) {
+                long now = examinedAll(sweep);
+                check(
+                    sweep.held() == 0 && now == examinedAtPause,
+                    "a player joined: the sweep let go of its chunks at once and stopped (holds " + sweep.held()
+                        + ", looked at "
+                        + (now - examinedAtPause)
+                        + " chunks in the 10 s)");
+                com.valier.magic.worldgen.RetroSweep.playersOverride = null;
+                resumeAt = t;
+                examinedAtResume = now;
+            } else if (resumeAt >= 0 && t == resumeAt + 600) {
+                long now = examinedAll(sweep);
+                check(
+                    now > examinedAtResume,
+                    "the server emptied: the sweep carried on by itself (" + (now - examinedAtResume)
+                        + " chunks in 30 s)");
+                pauseTested = true;
+            }
         }
 
         /** A finished tile's chunks, still loaded: any Valier Magic ore must be outside claims and lived-in land. */
@@ -1286,15 +1343,24 @@ public final class LiveCopyTests {
                 heapMax = Math.max(heapMax, h);
                 int loaded = loadedChunks();
                 loadedMax = Math.max(loadedMax, loaded);
+                heapSamples.add(new long[] { t / 20, h >> 20 });
+                int markers = 0, queued = com.valier.magic.worldgen.RetroGen.INSTANCE.queuedTotal();
+                for (WorldServer w : DimensionManager.getWorlds())
+                    markers += com.valier.magic.worldgen.ChunkMarkers.INSTANCE.size(w);
                 log(
                     String.format(
-                        "t=%d s: heap %,d MB, %,d chunks loaded, the sweep holds %d; %s",
+                        "t=%d s: heap after the last GC %,d MB (%d GCs so far), %,d chunks loaded, the sweep holds %d, chunk markers kept %d, retro-gen queue %d, %d worlds; %s",
                         t / 20,
                         h >> 20,
+                        gcCount(),
                         loaded,
                         sweep.held(),
+                        markers,
+                        queued,
+                        DimensionManager.getWorlds().length,
                         ticks.describe()));
             }
+            playerCheck(sweep, t);
             if (t % 2400 == 0) for (String l : sweep.status()) log("status: " + l);
             com.valier.magic.worldgen.SweepData.Dim nether = sweep.dimState(-1), ow = sweep.dimState(0);
             boolean netherDone = nether != null && nether.state == com.valier.magic.worldgen.SweepData.DONE;
@@ -1314,7 +1380,7 @@ public final class LiveCopyTests {
             int loadedEnd = loadedChunks();
             log(
                 String.format(
-                    "memory: heap %,d MB at the start, %,d MB at the end (%,d to %,d MB in the 30 s samples); chunks loaded %,d at the start, %,d at the end, %,d at most; the sweep held %d at most",
+                    "memory (heap in use after the last garbage collection): %,d MB at the start, %,d MB at the end (%,d to %,d MB in the 30 s samples); chunks loaded %,d at the start, %,d at the end, %,d at most; the sweep held %d at most",
                     heapStart >> 20,
                     heapEnd >> 20,
                     heapMin == Long.MAX_VALUE ? 0 : heapMin >> 20,
@@ -1370,8 +1436,11 @@ public final class LiveCopyTests {
                             + nether.waiting
                             + " waiting at the edge"));
                 check(
-                    nether != null && nether.waiting <= Math.max(20, nether.needed / 50),
-                    "few Nether chunks were left waiting at the edge of the land");
+                    nether != null && nether.timedOut <= Math.max(5, nether.needed / 100),
+                    "retro-gen finished every Nether chunk it could: " + (nether == null ? "?"
+                        : nether.timedOut + " timed out; "
+                            + nether.waiting
+                            + " wait for land next to them that was never generated (they get it when it is)"));
                 check(
                     ow != null && ow.examined > 0 && ow.state == com.valier.magic.worldgen.SweepData.RUNNING,
                     "the Overworld is part-swept and still running for the restart: " + (ow == null ? 0 : ow.examined)
@@ -1405,11 +1474,71 @@ public final class LiveCopyTests {
             int bound = 5 * (com.valier.magic.worldgen.RetroSweep.TILE + 2)
                 * (com.valier.magic.worldgen.RetroSweep.TILE + 2);
             check(heldMax <= bound, "the sweep never held more than a few tiles' chunks (" + heldMax + ")");
+            if (!resume) {
+                check(pauseTested, "the player check ran (a join stops the sweep, an empty server starts it again)");
+                heapVerdict();
+            }
+        }
+
+        /**
+         * The heap after garbage collection over the run (from 5 minutes in, once the server has settled): no steady
+         * climb. A least-squares slope in MB per minute, and the last third's median against the first third's.
+         */
+        void heapVerdict() {
+            List<long[]> s = new ArrayList<>();
+            for (long[] x : heapSamples) if (x[0] >= 300 && x[1] > 0) s.add(x);
+            if (s.size() < 6) {
+                check(false, "enough heap samples for a verdict (" + s.size() + ")");
+                return;
+            }
+            double mx = 0, my = 0;
+            for (long[] x : s) {
+                mx += x[0] / 60.0;
+                my += x[1];
+            }
+            mx /= s.size();
+            my /= s.size();
+            double num = 0, den = 0;
+            for (long[] x : s) {
+                num += (x[0] / 60.0 - mx) * (x[1] - my);
+                den += (x[0] / 60.0 - mx) * (x[0] / 60.0 - mx);
+            }
+            double slope = den == 0 ? 0 : num / den;
+            int third = s.size() / 3;
+            long first = median(s.subList(0, third)), last = median(s.subList(s.size() - third, s.size()));
+            StringBuilder series = new StringBuilder();
+            for (long[] x : heapSamples) series.append(x[1])
+                .append(' ');
+            log(
+                "heap after GC, MB, every 30 s: " + series.toString()
+                    .trim());
+            log(
+                String.format(
+                    "heap after GC from 5 min on: first third median %,d MB, last third median %,d MB, trend %+.1f MB per minute over %.0f minutes",
+                    first,
+                    last,
+                    slope,
+                    (s.get(s.size() - 1)[0] - s.get(0)[0]) / 60.0));
+            check(
+                slope <= 10 && last <= first + 768,
+                String.format(
+                    "the heap that stays after garbage collection is flat over the sweep (%+.1f MB a minute; %,d -> %,d MB): the rise in plain heap use is garbage, not a leak",
+                    slope,
+                    first,
+                    last));
+        }
+
+        static long median(List<long[]> l) {
+            long[] v = new long[l.size()];
+            for (int i = 0; i < v.length; i++) v[i] = l.get(i)[1];
+            Arrays.sort(v);
+            return v.length == 0 ? 0 : v[v.length / 2];
         }
 
         @Override
         public void cleanup() {
             com.valier.magic.worldgen.RetroSweep.tileListener = null;
+            com.valier.magic.worldgen.RetroSweep.playersOverride = null;
         }
     }
 }
