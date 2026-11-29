@@ -50,7 +50,12 @@ def collect(run):
     img_out = WIKI / "images"
     img_out.mkdir(parents=True, exist_ok=True)
     n = 0
+    spreads = {}  # a research's Codex page spreads (<file>, <file>-2, ...): stacked into one image below
     for p in sorted(shots.glob("wiki-*.png")):
+        m = re.fullmatch(r"(wiki-codex-page-.+?)(?:-(\d+))?\.png", p.name)
+        if m:
+            spreads.setdefault(m.group(1), []).append((int(m.group(2) or 1), p))
+            continue
         im = Image.open(p).convert("RGB")
         if p.name.startswith("wiki-item-"):
             im = crop_card(im)
@@ -58,6 +63,18 @@ def collect(run):
             im = crop_scene(im)
         im.save(img_out / (p.stem + ".webp"), "WEBP", quality=82, method=6)
         n += 1
+    # one image per research, its spreads top to bottom (an Artifact holds at most 512 files)
+    for stem, parts in spreads.items():
+        ims = [Image.open(p).convert("RGB") for _, p in sorted(parts)]
+        gap = 6
+        w = max(i.width for i in ims)
+        sheet = Image.new("RGB", (w, sum(i.height for i in ims) + gap * (len(ims) - 1)), (24, 22, 30))
+        y = 0
+        for i in ims:
+            sheet.paste(i, (0, y))
+            y += i.height + gap
+        sheet.save(img_out / (stem + ".webp"), "WEBP", quality=80, method=6)
+        n += len(ims)
     src = run / "valiermagic-wiki"
     data = WIKI / "data"
     data.mkdir(parents=True, exist_ok=True)
