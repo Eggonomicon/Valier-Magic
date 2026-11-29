@@ -59,6 +59,11 @@ def marble(name, base, vein, seed):
             elif (x in (2, 13) and 2 <= y <= 13) or (y in (2, 13) and 2 <= x <= 13):
                 c = shade(c, 0.86 if (x == 2 or y == 2) else 1.06)  # the groove: shadowed above, lit below
             img.putpixel((x, y), c + (255,))
+    # a small four-point star cut into the middle of the panel (shadowed edge, lit edge)
+    for (x, y) in ((7, 5), (8, 5), (5, 7), (5, 8), (7, 6), (8, 6), (6, 7), (6, 8), (7, 7), (8, 7), (7, 8)):
+        img.putpixel((x, y), shade(img.getpixel((x, y))[:3], 0.84) + (255,))
+    for (x, y) in ((7, 10), (8, 10), (10, 7), (10, 8), (8, 9), (9, 8), (8, 8)):
+        img.putpixel((x, y), mix(img.getpixel((x, y))[:3], (255, 255, 255), 0.2) + (255,))
     save(img, name)
 
 
