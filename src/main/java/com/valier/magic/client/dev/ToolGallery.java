@@ -66,8 +66,16 @@ public final class ToolGallery {
                     ItemStack eternal = ForgedTools.withEternal(r3);
                     if (eternal != null) row.add(eternal);
                 }
-                ItemStack starlit = ForgedTools.make(head, ForgedMaterials.known("Starmetal") ? "Starmetal" : m, m, m);
-                if (starlit != null) row.add(starlit);
+                // starlight-infused and attuned heads (Sorcery's traits): the glint, cold blue and Discidia red
+                for (String trait : new String[] { "sorcery.starlit", "sorcery.gem.discidia" }) {
+                    ItemStack h = com.valier.magic.embers.forged.ToolTraits.with(ToolParts.make(head, m), trait, 4);
+                    ItemStack t = h == null ? null
+                        : ForgedTools.assemble(
+                            h,
+                            ToolParts.make(ToolParts.BINDING, m),
+                            ToolParts.make(ToolParts.HANDLE, "Steel"));
+                    if (t != null) row.add(t);
+                }
             }
             rows.add(row);
         }
@@ -131,7 +139,7 @@ public final class ToolGallery {
             }
             GL11.glDisable(GL11.GL_LIGHTING);
             fontRendererObj.drawStringWithShadow(
-                "Forged tools: metals (wooden handles), then broken, Reinforced III with 3 sockets, Eternal, starlit; the parts",
+                "Metals; broken; Reinforced III + 3 sockets; Eternal; starlit; attuned. Parts below.",
                 8,
                 height - 12,
                 0xC8C0B0);
