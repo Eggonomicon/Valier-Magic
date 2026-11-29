@@ -141,7 +141,8 @@ public final class ToolStats {
         String coreMaterial = core == null ? null : core.getString(ToolParts.MATERIAL);
         if (coreMaterial != null && !ForgedMaterials.known(coreMaterial)) coreMaterial = null;
         if (coreMaterial != null) addTraits(traits, core, 0.5, hostTier);
-        // later ages' cores (registered part kinds from 7, e.g. UHV's starlight core): own trait in full, material at half
+        // later ages' cores (registered part kinds from 7, e.g. UHV's starlight core): own trait in full, material at
+        // half
         for (int i = 0; i < parts.tagCount(); i++) {
             NBTTagCompound p = parts.getCompoundTagAt(i);
             ToolParts.Core lc = ToolParts.core(p.getInteger(ToolParts.KIND));
