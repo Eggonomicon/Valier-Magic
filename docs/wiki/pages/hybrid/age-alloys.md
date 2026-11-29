@@ -9,8 +9,8 @@ codex:
 quests: []
 ---
 From EV on, each GregTech age has one **hybrid alloy** of the two arts: real GregTech materials (BartWorks
-Werkstoffs, ids 31741 to 31751) with plates, rods, long rods, rings, frames, ingots, molten metal and GT tool heads
-(hammer, file, saw, drill). Each is a step up in tool quality, durability and speed, so the forged tools and GT tools
+Werkstoffs, ids 31741 to 31751) with plates, rods, long rods, rings, frames, ingots, molten metal and GT hammer and
+saw heads. Each is a step up in tool quality, durability and speed, so the forged tools and GT tools
 made from them climb with the ages. Their parts mix the arts' own metals (Dawnstone from the Ember art, Starmetal from
 the Starlight art) with the age's GregTech metal, and each age's alloy goes into the next.
 

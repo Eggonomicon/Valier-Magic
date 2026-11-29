@@ -186,10 +186,9 @@ public final class MagicMaterials {
                     .setSpeedOverride(m.toolSpeed());
                 gen.addPrefix(OrePrefixes.frameGt)
                     .addPrefix(OrePrefixes.stickLong)
-                    .addPrefix(OrePrefixes.toolHeadHammer) // (this GT has no pickaxe/axe/shovel/sword heads: plates
-                    .addPrefix(OrePrefixes.toolHeadFile) // and rods make Valier's forged-tool heads)
-                    .addPrefix(OrePrefixes.toolHeadSaw)
-                    .addPrefix(OrePrefixes.toolHeadDrill);
+                    .addPrefix(OrePrefixes.toolHeadHammer) // (BartWorks makes no file or drill heads: asking for
+                    .addPrefix(OrePrefixes.toolHeadSaw); // them only fills the log; plates and rods make the
+                                                         // forged-tool heads)
                 java.util.List<org.apache.commons.lang3.tuple.Pair<gregtech.api.interfaces.ISubTagContainer, Integer>> contents = new java.util.ArrayList<>();
                 for (String part : m.parts) {
                     String[] nameAmount = part.split(":");
