@@ -79,14 +79,17 @@ public class TileCrystalPool extends TileEntity implements MagicScheduler.Worker
         if (worldObj != null && !worldObj.isRemote) MagicScheduler.INSTANCE.wake(worldObj, this);
     }
 
-    /** A crystal the pool can grow. */
+    /** A crystal the pool can grow, or a forged-tool part it can soak starlit into. */
     public static boolean growable(ItemStack s) {
         return s != null && (s.getItem() == SorceryItems.rockCrystal || s.getItem() == SorceryItems.starlitCrystal
-            || s.getItem() instanceof ItemConstellationGem);
+            || s.getItem() instanceof ItemConstellationGem
+            || com.valier.magic.sorcery.socket.SorceryTraits.isPart(s));
     }
 
-    /** Whether {@code s} has grown as far as a pool grows anything. */
+    /** Whether {@code s} has grown as far as a pool grows anything (a part: soaked all the starlit it can take). */
     public static boolean fullyGrown(ItemStack s) {
+        if (com.valier.magic.sorcery.socket.SorceryTraits.isPart(s))
+            return !com.valier.magic.sorcery.socket.SorceryTraits.canSoak(s);
         ItemRockCrystal.Props p = ItemRockCrystal.get(s);
         return p != null && p.size >= ItemRockCrystal.CULTIVATED_MAX && p.purity >= 100 && p.cut >= 100;
     }
@@ -111,6 +114,15 @@ public class TileCrystalPool extends TileEntity implements MagicScheduler.Worker
 
     /** One growth step: drinks the liquid starlight and grows the crystal. */
     public void grow() {
+        if (com.valier.magic.sorcery.socket.SorceryTraits.isPart(crystal)) { // a tool part: one more starlit level
+            ItemStack soaked = com.valier.magic.sorcery.socket.SorceryTraits.soak(crystal);
+            if (soaked == null) return;
+            tank.drain(MB_PER_CYCLE, true);
+            crystal = soaked;
+            grown++;
+            markDirty();
+            return;
+        }
         ItemRockCrystal.Props p = ItemRockCrystal.get(crystal);
         if (p == null) p = new ItemRockCrystal.Props(200, 50, 0);
         tank.drain(MB_PER_CYCLE, true);

@@ -120,7 +120,9 @@ public final class SorceryWaila {
             com.valier.magic.sorcery.item.ItemRockCrystal.Props p = com.valier.magic.sorcery.item.ItemRockCrystal
                 .get(c);
             if (c != null) s.setString("Crystal", c.getDisplayName());
-            if (p != null) {
+            if (com.valier.magic.sorcery.socket.SorceryTraits.isPart(c))
+                s.setInteger("Starlit", com.valier.magic.sorcery.socket.SorceryTraits.starlit(c));
+            else if (p != null) {
                 s.setInteger("Size", p.size);
                 s.setInteger("Purity", p.purity);
                 s.setInteger("Cut", p.cut);
@@ -318,7 +320,12 @@ public final class SorceryWaila {
                 return;
             }
             out.add(GREY + tr("valiersorcery.waila.crystal", AQUA + t.getString("Crystal") + GREY));
-            out.add(
+            if (t.hasKey("Starlit")) out.add(
+                GREY + tr(
+                    "valiersorcery.waila.starlit_level",
+                    WHITE + t.getInteger("Starlit") + GREY,
+                    String.valueOf(com.valier.magic.sorcery.socket.SorceryTraits.POOL_MAX)));
+            else out.add(
                 GREY + tr(
                     "valiersorcery.waila.grown",
                     WHITE + t.getInteger("Size") + GREY,

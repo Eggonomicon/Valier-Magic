@@ -26,7 +26,8 @@ import mcp.mobius.waila.api.IWailaRegistrar;
 
 /**
  * Hands {@link SorceryWaila} to WAILA: server data for the tiles, body lines for the blocks (sneak for more). WAILA
- * option "Valier Magic: Starlight" turns it off. Uses no client-only classes (WAILA registers it on both sides). Only touched
+ * option "Valier Magic: Starlight" turns it off. Uses no client-only classes (WAILA registers it on both sides). Only
+ * touched
  * through WAILA's IMC, when WAILA is loaded.
  */
 public final class SorceryWailaProvider implements IWailaDataProvider {

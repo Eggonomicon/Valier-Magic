@@ -210,6 +210,19 @@ public final class SorceryResearch {
                 Page.text(t("sorcery.constellation_gems.2")),
                 Page.recipe(new ItemStack(SorceryItems.gems[10], 1, 3)));
 
+        r(
+            "sorcery.part_attunement",
+            SORCERY,
+            20,
+            -2,
+            com.valier.magic.embers.forged.ToolParts
+                .make(com.valier.magic.embers.forged.ToolParts.HEAD_PICKAXE, "Starmetal"))
+                    .requires("sorcery.constellation_gems", "confluence.material_traits")
+                    .pages(
+                        Page.text(t("sorcery.part_attunement.1")),
+                        Page.text(t("sorcery.part_attunement.2")),
+                        Page.note(t("sorcery.part_attunement.note")));
+
         r("sorcery.rituals", SORCERY, 20, 2, new ItemStack(SorceryBlocks.ritualPedestal)).round()
             .requires("sorcery.constellation_gems")
             .unlock(Unlock.seen(new ItemStack(SorceryBlocks.ritualPedestal)))
@@ -281,6 +294,15 @@ public final class SorceryResearch {
                 Page.text(t("sorcery.crystal_pool.1")),
                 Page.note(t("sorcery.crystal_pool.note")),
                 Page.recipe(new ItemStack(SorceryBlocks.luvMachine, 1, 0)));
+        r(
+            "sorcery.starlit_infusion",
+            SORCERY,
+            30,
+            -2,
+            com.valier.magic.embers.forged.ToolParts
+                .make(com.valier.magic.embers.forged.ToolParts.HEAD_SWORD, "Titanium"))
+                    .requires("sorcery.crystal_pool", "sorcery.part_attunement")
+                    .pages(Page.text(t("sorcery.starlit_infusion.1")), Page.note(t("sorcery.starlit_infusion.note")));
         r("sorcery.observatory", SORCERY, 28, 1, new ItemStack(SorceryBlocks.luvMachine, 1, 1)).round()
             .requires("sorcery.network", "sorcery.looking_glass", "basics.luv")
             .unlock(Unlock.seen(new ItemStack(SorceryBlocks.luvMachine, 1, 1)))

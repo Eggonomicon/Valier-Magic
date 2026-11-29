@@ -104,9 +104,15 @@ public class TileAttunementAltar extends TileEntity
         if (worldObj != null && !worldObj.isRemote) MagicScheduler.INSTANCE.wake(worldObj, this);
     }
 
-    /** A crystal it can attune: a Starlit Crystal of tier 3 (HV) or higher. */
+    /** What it can attune: a Starlit Crystal of tier 3 (HV) or higher, or a forged-tool part. */
     public static boolean attunable(ItemStack s) {
-        return s != null && s.getItem() == SorceryItems.starlitCrystal && s.getItemDamage() >= 3;
+        return s != null && (s.getItem() == SorceryItems.starlitCrystal && s.getItemDamage() >= 3
+            || com.valier.magic.sorcery.socket.SorceryTraits.isPart(s));
+    }
+
+    /** The level of the attuned trait it gives a tool part. */
+    protected int partLevel() {
+        return com.valier.magic.sorcery.socket.SorceryTraits.ALTAR_LEVEL;
     }
 
     /** The constellation it would attune to now: the target, or the first one in tonight's sky the attuner knows. */
@@ -134,6 +140,8 @@ public class TileAttunementAltar extends TileEntity
         else if (needsSky() && !Discovery.tonight(worldObj)
             .contains(c)) why = "not_tonight";
         else if (!knownByAttuner(c)) why = "unknown";
+        else if (com.valier.magic.sorcery.socket.SorceryTraits.isPart(in)
+            && com.valier.magic.sorcery.socket.SorceryTraits.attune(in, c, partLevel()) == null) why = "part_full";
         double stepEmber = EMBER_COST * STEP / TICKS * emberFactor() * speed(),
             stepStar = STARLIGHT_COST * STEP / TICKS * speed();
         if (why.isEmpty() && ember.getEmber() < stepEmber) why = "ember";
@@ -184,6 +192,10 @@ public class TileAttunementAltar extends TileEntity
     private boolean knownOffline;
 
     private void finish(Constellation c, ItemStack crystal) {
+        if (com.valier.magic.sorcery.socket.SorceryTraits.isPart(crystal)) {
+            finishPart(c, crystal);
+            return;
+        }
         ItemStack gem = SorceryItems.gems[c.index].make(crystal.getItemDamage(), ItemRockCrystal.get(crystal));
         if (--crystal.stackSize <= 0) slots[INPUT] = null;
         slots[OUTPUT] = gem;
@@ -193,6 +205,21 @@ public class TileAttunementAltar extends TileEntity
             Codex.event(p, "sorcery.attuned." + c.name);
             Codex.event(p, "sorcery.attuned");
             Codex.made(p, gem);
+        }
+    }
+
+    /** A tool part takes the constellation as a trait (the input was checked to have room). */
+    private void finishPart(Constellation c, ItemStack part) {
+        ItemStack out = com.valier.magic.sorcery.socket.SorceryTraits.attune(part, c, partLevel());
+        progress = 0;
+        if (out == null) return;
+        if (--part.stackSize <= 0) slots[INPUT] = null;
+        slots[OUTPUT] = out;
+        EntityPlayer p = attunerPlayer();
+        if (p != null) {
+            Codex.event(p, "sorcery.part.attuned." + c.name);
+            Codex.event(p, "sorcery.part.attuned");
+            Codex.made(p, out);
         }
     }
 

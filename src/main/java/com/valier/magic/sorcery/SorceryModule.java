@@ -37,6 +37,8 @@ public final class SorceryModule implements Module {
         SorceryBlocks.register();
         SorceryItems.register();
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework
+        com.valier.magic.sorcery.socket.SorceryTraits.register(); // starlit on forged tools (replaces the Ember art's
+                                                                  // fallback)
         ValierSorcery.NET.registerMessage(SkyMessage.Handler.class, SkyMessage.class, 0, Side.CLIENT);
         ValierSorcery.NET.registerMessage(WandMessage.Handler.class, WandMessage.class, 1, Side.CLIENT);
         ValierSorcery.NET.registerMessage(KnowledgeMessage.Handler.class, KnowledgeMessage.class, 2, Side.CLIENT);

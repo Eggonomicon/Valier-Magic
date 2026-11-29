@@ -22,13 +22,17 @@ public final class StarlitCrystalEffect implements SocketEffect {
     /** Per point of socket power, at full starlight. */
     public static final double MINING = 0.06, DAMAGE = 0.04;
 
-    /** 0..1: how strongly the night sky reaches the player now (sky part only, no spot or height). */
+    /**
+     * 0..2: how strongly the night sky reaches the player now (sky part only, no spot or height): up to 1 under the
+     * open
+     * night sky, a full 1 under a Firmament Ward (by day and underground too), doubled near a Throne of Stars.
+     */
     public static double strength(EntityPlayer p) {
         if (p == null || p.worldObj == null) return 0;
         int x = MathHelper.floor_double(p.posX), y = MathHelper.floor_double(p.posY),
             z = MathHelper.floor_double(p.posZ);
-        if (!p.worldObj.canBlockSeeTheSky(x, y + 1, z)) return 0;
-        return Math.min(1.0, Starlight.sky(p.worldObj));
+        double open = p.worldObj.canBlockSeeTheSky(x, y + 1, z) ? Math.min(1.0, Starlight.sky(p.worldObj)) : 0;
+        return Math.min(2.0, com.valier.magic.sorcery.sky.SkyFields.apply(p.worldObj, x, y, z, open));
     }
 
     @Override

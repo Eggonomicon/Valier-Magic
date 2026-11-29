@@ -84,6 +84,18 @@ public class BlockLuvMachine extends BlockContainer {
                 return true;
             }
             if (held != null) return false;
+            if (player.isSneaking() && com.valier.magic.sorcery.socket.SorceryTraits.isPart(p.crystal())) {
+                player.addChatMessage(
+                    new ChatComponentTranslation(
+                        "valiersorcery.pool.part",
+                        p.tank.getFluidAmount(),
+                        TileCrystalPool.TANK,
+                        p.crystal()
+                            .getDisplayName(),
+                        com.valier.magic.sorcery.socket.SorceryTraits.starlit(p.crystal()),
+                        com.valier.magic.sorcery.socket.SorceryTraits.POOL_MAX));
+                return true;
+            }
             if (player.isSneaking() || p.crystal() == null) {
                 ItemRockCrystal.Props c = ItemRockCrystal.get(p.crystal());
                 player.addChatMessage(

@@ -49,6 +49,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.zpm", () -> new Step(ZpmTest::run));
         SelfTests.register("sorcery.uv", () -> new Step(GatewayTest::run));
         SelfTests.register("sorcery.endgame", () -> new Step(EndgameTest::run));
+        SelfTests.register("sorcery.infusion", () -> new Step(InfusionTest::run));
     }
 
     /** A step that does all its checks in {@link #begin()}. */

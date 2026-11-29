@@ -43,6 +43,11 @@ public class TileAstralNexus extends TileAttunementAltar {
     }
 
     @Override
+    protected int partLevel() {
+        return com.valier.magic.sorcery.socket.SorceryTraits.NEXUS_LEVEL;
+    }
+
+    @Override
     protected double emberFactor() {
         return 2;
     }
