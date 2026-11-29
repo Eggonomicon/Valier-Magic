@@ -302,93 +302,262 @@ def trophies():
 
 # ---------------------------------------------------------------- bosses (entity textures)
 
-def golem_tex(name, base, hot, seed, metal=False):
-    """64 x 64 on the Ancient Golem model's UV layout: plating with glowing seams, eyes on the head's front."""
-    img = noise(64, 64, base, 0.22 if not metal else 0.12, seed)
-    cracks(img, hot, seed + 1, n=26, length=12)
+def box_faces(u, v, w, h, d):
+    """The six faces of a model box drawn at texture offset (u, v), as (x0, y0, x1, y1) rectangles (ModelBox's
+    layout: top and bottom above, then right, front, left and back in a row)."""
+    return {
+        'top': (u + d, v, u + d + w, v + d),
+        'bottom': (u + d + w, v, u + d + 2 * w, v + d),
+        'right': (u, v + d, u + d, v + d + h),
+        'front': (u + d, v + d, u + d + w, v + d + h),
+        'left': (u + d + w, v + d, u + 2 * d + w, v + d + h),
+        'back': (u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h),
+    }
+
+
+FACE_LIGHT = {'top': 1.18, 'front': 1.0, 'back': 0.86, 'right': 0.9, 'left': 0.9, 'bottom': 0.7}
+
+
+def paint_box(img, rnd, u, v, w, h, d, base, spread=0.14, grad=0.22, edge=0.25, alpha=255):
+    """Shades every face of a box: a light per face, a top-to-bottom gradient, noise, and lit/dark edges."""
     px = img.load()
-    if metal:  # rivets and plate lines
-        for y in range(0, 64, 8):
-            for x in range(64):
-                px[x, y] = shade(base, 0.6) + (255,)
-        for y in range(4, 64, 8):
-            for x in range(2, 64, 8):
-                px[x, y] = shade(base, 1.5) + (255,)
-    # head front face: (40, 40) to (48, 48) for the 8 x 8 x 8 head at (32, 32)
-    for ex in (42, 45):
-        glow_dot(px, ex + 0.5, 43.5, hot, 64, 64, 1.3)
-    # the chest (body2 front: 22..31, 6..14): a glowing core
-    glow_dot(px, 26.5, 10, hot, 64, 64, 2.6)
+    faces = box_faces(u, v, w, h, d)
+    for name, (x0, y0, x1, y1) in faces.items():
+        f = FACE_LIGHT[name]
+        hh = max(1, y1 - y0 - 1)
+        for y in range(y0, y1):
+            g = 1 + grad * (0.5 - (y - y0) / hh) if name not in ('top', 'bottom') else 1
+            for x in range(x0, x1):
+                c = shade(base, f * g * (1 + (rnd.random() - 0.5) * spread))
+                if y == y0 or x == x0:
+                    c = shade(c, 1 + edge)
+                elif y == y1 - 1 or x == x1 - 1:
+                    c = shade(c, 1 - edge)
+                px[x, y] = c + (alpha,)
+    return faces
+
+
+def glow_line(px, pts, rgb, w, h, core=1.0):
+    """A glowing seam: a hot core line with a soft halo."""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1
+        for i in range(n):
+            t = i / max(1, n - 1)
+            glow_dot(px, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, rgb, w, h, 1.6, 0.35)
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1
+        for i in range(n):
+            t = i / max(1, n - 1)
+            xi, yi = int(round(x0 + (x1 - x0) * t)), int(round(y0 + (y1 - y0) * t))
+            if 0 <= xi < w and 0 <= yi < h:
+                o = px[xi, yi]
+                px[xi, yi] = mix(o[:3], shade(rgb, 1.15), core) + (255,)
+
+
+def seams(px, rect, rgb, rnd, n, w, h):
+    """n glowing cracks wandering inside a face."""
+    x0, y0, x1, y1 = rect
+    if x1 - x0 < 3 or y1 - y0 < 3:
+        return
+    for _ in range(n):
+        x, y = rnd.uniform(x0 + 1, x1 - 1), rnd.uniform(y0 + 1, y1 - 1)
+        pts = [(x, y)]
+        a = rnd.uniform(0, 6.28)
+        for _ in range(rnd.randint(2, 4)):
+            a += rnd.uniform(-1.0, 1.0)
+            x = min(x1 - 1, max(x0, x + math.cos(a) * rnd.uniform(1.5, 3)))
+            y = min(y1 - 1, max(y0, y + math.sin(a) * rnd.uniform(1.5, 3)))
+            pts.append((x, y))
+        glow_line(px, pts, rgb, w, h, 0.85)
+
+
+# the Ancient Golem model's boxes (u, v, w, h, d), as Embers' ModelGolem lays them out
+GOLEM = {'leg': (0, 0, 4, 10, 4), 'belly': (16, 16, 8, 4, 4), 'chest': (16, 0, 9, 8, 6), 'arm': (48, 0, 4, 12, 4),
+         'fist': (0, 32, 5, 5, 5), 'head': (32, 32, 8, 8, 8)}
+
+
+def golem_tex(name, base, hot, seed, metal=False):
+    """64 x 64 on the golem model's layout. Stone: blocks with mortar and glowing magma seams. Metal: riveted plates
+    with panel lines and verdigris."""
+    rnd = random.Random(seed)
+    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    px = img.load()
+    for part, (u, v, w, h, d) in GOLEM.items():
+        faces = paint_box(img, rnd, u, v, w, h, d, base, spread=0.18 if not metal else 0.08)
+        for fname, (x0, y0, x1, y1) in faces.items():
+            if metal:  # panel lines every 4 px, rivets at the corners, a little verdigris
+                for y in range(y0 + 3, y1 - 1, 4):
+                    for x in range(x0, x1):
+                        px[x, y] = shade(base, 0.62) + (255,)
+                for (rx, ry) in ((x0 + 1, y0 + 1), (x1 - 2, y0 + 1), (x0 + 1, y1 - 2), (x1 - 2, y1 - 2)):
+                    if x0 <= rx < x1 and y0 <= ry < y1:
+                        px[rx, ry] = shade(base, 1.45) + (255,)
+                for _ in range((x1 - x0) * (y1 - y0) // 20):
+                    xx, yy = rnd.randrange(x0, x1), rnd.randrange(y0, y1)
+                    px[xx, yy] = mix(px[xx, yy][:3], (90, 160, 130), 0.5) + (255,)
+            else:  # stone blocks: a mortar line across every 4 px
+                for y in range(y0 + 3, y1 - 1, 4):
+                    for x in range(x0, x1):
+                        px[x, y] = shade(base, 0.55) + (255,)
+            if fname in ('front', 'back', 'left', 'right') and (x1 - x0) * (y1 - y0) >= 16:
+                seams(px, faces[fname], hot, rnd, 1 if part != 'chest' else 2, 64, 64)
+    hf = box_faces(*GOLEM['head'])['front']  # brow ridge and two eyes
+    for x in range(hf[0], hf[2]):
+        px[x, hf[1] + 2] = shade(base, 0.5) + (255,)
+    for ex in (hf[0] + 2, hf[0] + 5):
+        glow_dot(px, ex + 0.5, hf[1] + 4, hot, 64, 64, 1.5)
+        px[ex, hf[1] + 4] = shade(hot, 1.3) + (255,)
+    cf = box_faces(*GOLEM['chest'])['front']  # a core in a ring on the chest
+    cx, cy = (cf[0] + cf[2]) / 2 - 0.5, (cf[1] + cf[3]) / 2
+    for ang in range(0, 360, 20):
+        rx, ry = int(cx + math.cos(math.radians(ang)) * 2.6), int(cy + math.sin(math.radians(ang)) * 2.6)
+        px[rx, ry] = shade(base, 1.5 if metal else 0.45) + (255,)
+    glow_dot(px, cx, cy, hot, 64, 64, 2.2)
+    glow_dot(px, cx, cy, (255, 255, 230), 64, 64, 0.9)
     save(img, 'entity', name + '.png')
 
 
-def biped_tex(name, base, trim, eye, seed, translucent=False):
-    """64 x 32 on the vanilla biped UV layout: armour plates, a trim, a visor slit on the face."""
-    a = 200 if translucent else 255
-    img = noise(64, 32, base, 0.18, seed, alpha=a)
-    px = img.load()
-    # plate seams on body, arms and legs
-    for y in (20, 26):
-        for x in range(0, 56):
-            px[x, y] = shade(base, 0.55) + (a,)
-    for (x0, x1) in ((20, 28), (44, 48), (4, 8)):  # fronts of body, arm, leg
-        for x in range(x0, x1):
-            px[x, 16] = trim + (255,)
-            px[x, 31] = shade(trim, 0.7) + (255,)
-    # face (8..16, 8..16): a visor slit with eyes
-    for x in range(8, 16):
-        px[x, 11] = shade(base, 0.3) + (255,)
-    for ex in (10, 13):
-        glow_dot(px, ex + 0.5, 11.5, eye, 64, 32, 1.1)
-    # hat layer (32..64, 0..16) left clear except a crest line
-    for y in range(0, 16):
-        for x in range(32, 64):
+# the vanilla biped's boxes: head, body, right arm, right leg (the left ones mirror these)
+BIPED = {'head': (0, 0, 8, 8, 8), 'body': (16, 16, 8, 12, 4), 'arm': (40, 16, 4, 12, 4), 'leg': (0, 16, 4, 12, 4)}
+
+
+def clear_hat(px):
+    for x in range(32, 64):
+        for y in range(0, 16):
             px[x, y] = (0, 0, 0, 0)
-    for x in range(40, 48):
-        px[x, 8] = trim + (255,)
+
+
+def biped_tex(name, base, trim, eye, seed, translucent=False, style='plate'):
+    """64 x 32 on the biped layout, shaded face by face.
+    'plate': armour plates with a trim, a visor and a star on the chest (the Starfallen Knight).
+    'shade': a dark body with star-specks fading out and a hood (the Starless).
+    'smith': a dwarf smith: skin, a leather apron, a braided beard, ember-lit eyes (the Forge-Father)."""
+    rnd = random.Random(seed)
+    a = 215 if translucent else 255
+    img = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
+    px = img.load()
+    faces = {}
+    for part, (u, v, w, h, d) in BIPED.items():
+        faces[part] = paint_box(img, rnd, u, v, w, h, d, base, spread=0.12, alpha=a)
+    hf, bf = faces['head']['front'], faces['body']['front']
+    if style == 'plate':
+        for part in ('body', 'arm', 'leg'):  # plate bands with a trim at the top
+            for fname, (x0, y0, x1, y1) in faces[part].items():
+                if fname in ('top', 'bottom'):
+                    continue
+                for x in range(x0, x1):
+                    px[x, y0] = trim + (255,)
+                for y in range(y0 + 4, y1, 4):
+                    for x in range(x0, x1):
+                        px[x, y] = shade(base, 0.6) + (255,)
+        for x in range(hf[0] + 1, hf[2] - 1):  # the visor: a T slit with eyes behind it
+            px[x, hf[1] + 3] = (20, 22, 34, 255)
+        for y in range(hf[1] + 3, hf[3] - 1):
+            px[hf[0] + 3, y] = (20, 22, 34, 255)
+            px[hf[0] + 4, y] = (20, 22, 34, 255)
+        for ex in (hf[0] + 2, hf[0] + 5):
+            glow_dot(px, ex + 0.5, hf[1] + 3.5, eye, 64, 32, 1.1)
+        cx, cy = (bf[0] + bf[2]) / 2 - 0.5, bf[1] + 4  # a four-pointed star on the chest
+        for k in range(-2, 3):
+            px[int(cx + k), int(cy)] = trim + (255,)
+            px[int(cx), int(cy + k)] = trim + (255,)
+        glow_dot(px, cx, cy, eye, 64, 32, 1.3)
+        clear_hat(px)
+        for y in range(0, 8):  # a crest on the hat layer
+            px[44, y] = trim + (255,)
+    elif style == 'shade':
+        for part in faces:  # star-specks that fade toward the bottom
+            for fname, (x0, y0, x1, y1) in faces[part].items():
+                for _ in range(max(1, (x1 - x0) * (y1 - y0) // 14)):
+                    xx, yy = rnd.randrange(x0, x1), rnd.randrange(y0, y1)
+                    t = 1 - (yy - y0) / max(1, y1 - y0)
+                    px[xx, yy] = mix(px[xx, yy][:3], (170, 160, 240), 0.6 * t) + (a,)
+        for x in range(hf[0] + 1, hf[2] - 1):  # the hood's dark opening
+            for y in range(hf[1] + 2, hf[3]):
+                px[x, y] = (6, 4, 12, 255)
+        for ex in (hf[0] + 2, hf[0] + 5):
+            glow_dot(px, ex + 0.5, hf[1] + 4.5, eye, 64, 32, 1.0)
+        clear_hat(px)
+    elif style == 'smith':
+        skin, leather, beard = (196, 140, 106), (92, 58, 36), (150, 140, 130)
+        paint_box(img, rnd, *BIPED['head'], skin, spread=0.08)
+        paint_box(img, rnd, *BIPED['arm'], skin, spread=0.08)
+        for x in range(hf[0], hf[2]):  # hair and brow
+            px[x, hf[1]] = beard + (255,)
+            px[x, hf[1] + 2] = shade(skin, 0.7) + (255,)
+        for ex in (hf[0] + 2, hf[0] + 5):
+            px[ex, hf[1] + 3] = shade(eye, 1.2) + (255,)
+        for y in range(hf[1] + 5, hf[3]):  # the beard, in braids
+            for x in range(hf[0] + 1, hf[2] - 1):
+                px[x, y] = shade(beard, 0.85 + 0.25 * ((x + y) % 2)) + (255,)
+        for x in range(hf[0] + 2, hf[2] - 2):
+            px[x, hf[1] + 5] = (40, 30, 30, 255)  # the mouth line
+        for y in range(bf[1] + 2, bf[3]):  # the apron, with a hammer sigil
+            for x in range(bf[0] + 1, bf[2] - 1):
+                px[x, y] = shade(leather, 0.9 + 0.2 * rnd.random()) + (255,)
+        for x in range(bf[0], bf[2]):
+            px[x, bf[1] + 8] = trim + (255,)
+        cx = (bf[0] + bf[2]) // 2
+        for x in range(cx - 2, cx + 2):
+            px[x, bf[1] + 4] = trim + (255,)
+        for y in range(bf[1] + 4, bf[1] + 8):
+            px[cx - 1, y] = shade(trim, 0.8) + (255,)
+        seams(px, faces['leg']['front'], eye, rnd, 1, 64, 32)
+        clear_hat(px)
     save(img, 'entity', name + '.png')
 
 
 def orb_tex(name, core, shell, shard, seed):
-    """64 x 32 for ModelOrb: the core box at (0, 0) 10^3, the shell at (0, 20) 6^3, shards at (40, 0) and (40, 8)."""
+    """64 x 32 for ModelOrb: the core box (0, 0) 10^3 with facets and a burning centre, the shell (0, 20) 6^3, the
+    shards (40, 0) and (40, 8)."""
+    rnd = random.Random(seed)
     img = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
-    rect(img, (0, 0, 40, 20), core, 0.25, seed)
-    cracks(img, shade(core, 1.6), seed + 3, n=10, length=8, region=(0, 0, 40, 20))
-    rect(img, (0, 20, 24, 32), shell, 0.2, seed + 1)
-    rect(img, (40, 0, 52, 16), shard, 0.2, seed + 2, trim=shade(shard, 1.4))
     px = img.load()
-    for x in range(0, 40, 10):
-        glow_dot(px, x + 5, 15, (255, 255, 255), 64, 32, 1.4, 0.7)
+    faces = paint_box(img, rnd, 0, 0, 10, 10, 10, core, spread=0.12, grad=0.35)
+    for fname, (x0, y0, x1, y1) in faces.items():  # facets: a bevelled diagonal, a bright centre
+        for i in range(min(x1 - x0, y1 - y0)):
+            px[x0 + i, y0 + i] = shade(core, 1.35) + (255,)
+        glow_dot(px, (x0 + x1) / 2, (y0 + y1) / 2, shade(core, 1.8), 64, 32, 2.0, 0.8)
+    paint_box(img, rnd, 0, 20, 6, 6, 6, shell, spread=0.1)
+    for v in (0, 8):
+        paint_box(img, rnd, 40, v, 3, 6, 3, shard, spread=0.1, edge=0.4)
     save(img, 'entity', name + '.png')
 
 
 def serpent_tex():
-    """64 x 32 for the Aurora Serpent's head (skull at (0, 0), jaw at (32, 0), horns at (40, 16)) and its segments
-    (0, 16)."""
+    """64 x 32 for the Aurora Serpent: the skull (0, 0) 8x6x12, the jaw (32, 0) 6x2x10, the horns (40, 16) 2x2x8 and
+    the body segments (0, 16) 8^3; scales in aurora bands."""
+    rnd = random.Random(61)
     img = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
     px = img.load()
-    rnd = random.Random(61)
-    for y in range(32):
-        for x in range(64):
-            t = (x / 64 + y / 32) / 2
-            c = mix((90, 230, 180), (180, 110, 250), t)
-            if (x + 2 * y) % 5 == 0:
-                c = shade(c, 1.2)
-            px[x, y] = shade(c, 1 + (rnd.random() - 0.5) * 0.15) + (255,)
-    for x in range(40, 56):  # horns: pale
-        for y in range(16, 26):
-            px[x, y] = shade((230, 240, 255), 1 - (y - 16) / 30) + (255,)
-    for ex in (14, 22):  # eyes on the skull's front (12..20, 12..18)
-        glow_dot(px, ex, 14, (255, 255, 230), 64, 32, 1.2)
+
+    def aurora(x, y):
+        t = (math.sin(x * 0.25) + math.sin(y * 0.4 + x * 0.1)) * 0.25 + 0.5
+        return mix((70, 230, 170), (170, 100, 250), t)
+
+    for (u, v, w, h, d) in ((0, 0, 8, 6, 12), (32, 0, 6, 2, 10), (0, 16, 8, 8, 8)):
+        for fname, (x0, y0, x1, y1) in box_faces(u, v, w, h, d).items():
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    c = shade(aurora(x, y), FACE_LIGHT[fname] * (1 + (rnd.random() - 0.5) * 0.1))
+                    if (x + 2 * y) % 4 == 0:  # scale rows
+                        c = shade(c, 1.25)
+                    if (x - x0) % 3 == 2 and (y - y0) % 2 == 1:
+                        c = shade(c, 0.78)
+                    px[x, y] = c + (255,)
+    paint_box(img, rnd, 40, 16, 2, 2, 8, (225, 235, 255), spread=0.06, edge=0.3)
+    sf = box_faces(0, 0, 8, 6, 12)['front']
+    for ex in (sf[0] + 1, sf[2] - 2):
+        glow_dot(px, ex + 0.5, sf[1] + 1.5, (255, 255, 220), 64, 32, 1.3)
     save(img, 'entity', 'aurora_serpent.png')
 
 
 def bosses():
-    golem_tex('cinder_warden', (70, 40, 32), (255, 130, 30), 71)
-    golem_tex('hollow_colossus', (110, 96, 72), (120, 220, 255), 73, metal=True)
-    biped_tex('starfallen_knight', (150, 160, 190), (110, 150, 255), (180, 220, 255), 75)
-    biped_tex('starless', (20, 18, 30), (60, 50, 100), (140, 120, 220), 77, translucent=True)
-    biped_tex('forge_father', (96, 64, 44), (230, 150, 50), (255, 190, 80), 79)
+    golem_tex('cinder_warden', (66, 40, 34), (255, 120, 30), 71)
+    golem_tex('hollow_colossus', (128, 104, 70), (110, 210, 255), 73, metal=True)
+    biped_tex('starfallen_knight', (150, 160, 192), (210, 180, 90), (170, 210, 255), 75, style='plate')
+    biped_tex('starless', (16, 14, 26), (60, 50, 100), (150, 130, 235), 77, translucent=True, style='shade')
+    biped_tex('forge_father', (108, 72, 48), (230, 160, 60), (255, 170, 60), 79, style='smith')
     orb_tex('twin_ember', (230, 110, 30), (255, 200, 90), (180, 90, 40), 81)
     orb_tex('twin_star', (70, 110, 230), (190, 220, 255), (90, 100, 170), 83)
     orb_tex('dissonant', (140, 70, 170), (240, 140, 60), (90, 60, 130), 85)
