@@ -27,8 +27,8 @@ import com.valier.magic.socket.SocketEffect;
  * a weak handle costs sockets and folding opens more.</li>
  * <li><b>Traits:</b> each part's material traits (the head at full strength, binding and handle at half) and the traits
  * added to each part; the same trait from several parts adds up, as sockets of one type do. An ember core (the fourth
- * part, {@link ToolParts#CORE}) adds its material's traits at half and its own added trait in full; it changes no
- * other number.</li>
+ * part, {@link ToolParts#CORE}, ZPM) adds its material's traits at half and its own added trait in full; later ages'
+ * cores ({@link ToolParts.Core}, from part kind 7) add their own trait in full and their material's at half.</li>
  * </ul>
  * Parsed once per tool parts list (the list object changes whenever the parts do), like socket hosts.
  */
@@ -141,6 +141,14 @@ public final class ToolStats {
         String coreMaterial = core == null ? null : core.getString(ToolParts.MATERIAL);
         if (coreMaterial != null && !ForgedMaterials.known(coreMaterial)) coreMaterial = null;
         if (coreMaterial != null) addTraits(traits, core, 0.5, hostTier);
+        // later ages' cores (registered part kinds from 7, e.g. UHV's starlight core): own trait in full, material at half
+        for (int i = 0; i < parts.tagCount(); i++) {
+            NBTTagCompound p = parts.getCompoundTagAt(i);
+            ToolParts.Core lc = ToolParts.core(p.getInteger(ToolParts.KIND));
+            if (lc == null) continue;
+            traits.merge(lc.traitId, ToolTraits.power(lc.level, hostTier), Double::sum);
+            addTraits(traits, p, 0.5, hostTier);
+        }
         List<Active> actives = new ArrayList<>();
         for (Map.Entry<String, Double> e : traits.entrySet()) {
             SocketEffect eff = ToolTraits.effect(e.getKey());

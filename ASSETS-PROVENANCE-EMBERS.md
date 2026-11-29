@@ -139,7 +139,13 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `models/block/embers/starfire_edge_corner.json` | `models/block/advanced_corner.json (texture names rewritten)` | `360613ceb432d16f` |
 | `textures/blocks/embers/dawnstone_bars.png` | `textures/blocks/dawnstone_bars.png` | `3e9e3c56f41a6efe` |
 | `models/block/embers/ember_charger_mk2.json` | `models/block/charger.json (texture names rewritten)` | `ef7961b5776a6b41` |
+| `models/block/embers/ember_singularity.json` | `models/block/mech_core.json (texture names rewritten)` | `049adbc30a0ed2b3` |
 | `textures/blocks/embers/archaic_bricks.png` | `textures/blocks/archaic_bricks.png` | `0c6604caa54d73d7` |
+| `models/block/embers/singularity_edge_straight.json` | `models/block/advanced_edge.json (texture names rewritten)` | `2d5cdfb8636c73f5` |
+| `models/block/embers/singularity_edge_corner.json` | `models/block/advanced_corner.json (texture names rewritten)` | `381848fc5e2e54d9` |
+| `models/block/embers/dawn_reactor_mk2.json` | `models/block/boiler_base.json (texture names rewritten)` | `ac63659f3ca8750b` |
+| `models/block/embers/dawn_reactor_edge_straight.json` | `models/block/inferno_forge_edge.json (texture names rewritten)` | `07cc988b7ccc0147` |
+| `models/block/embers/dawn_reactor_edge_corner.json` | `models/block/inferno_forge_corner_top.json (texture names rewritten)` | `09b788ad4c9fde8b` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |
 | `textures/blocks/embers/ashen_tile.png` | `textures/blocks/ashen_tile.png` | `45ced5825b646d3f` |

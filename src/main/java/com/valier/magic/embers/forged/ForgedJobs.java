@@ -68,7 +68,7 @@ final class ForgedJobs {
     private static void partEvent(TileHybrid m, ItemStack part) {
         EntityPlayer p = m.ownerOnline();
         int k = ToolParts.kind(part);
-        if (p != null && k >= 0) Codex.event(p, "embers.tool.part." + ToolParts.KIND_NAMES[k]);
+        if (p != null && k >= 0) Codex.event(p, "embers.tool.part." + ToolParts.kindName(k));
     }
 
     static final class Etch implements TileHybrid.ExtraJob {
