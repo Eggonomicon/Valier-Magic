@@ -127,6 +127,12 @@ Credit and what came from where: `NOTICE-ASTRAL.txt`, `ASSETS-PROVENANCE-SORCERY
     underground);
   - UXV: the Throne of Stars, the endgame (one per world: doubled gathering, every great perk at its height).
   - The Starlight Generator line runs Mk I (LV) to Mk XIII (UXV) at GregTech's voltage of each age.
+- **Forged-tool infusion** (`sorcery/socket/SorceryTraits`, on Embers' `ToolTraits` API):
+  - `sorcery.starlit` (replaces Embers' fallback) works on Sorcery's sky: moon, weather and dimension, a Firmament
+    Ward's full sky, doubled near a Throne.
+  - The Attunement Altar attunes a forged part (or a GT rod or ring) to a constellation: trait `sorcery.gem.<name>`,
+    the gem's effect, level 4 (the Astral Nexus gives level 5).
+  - The Crystal Growth Pool soaks starlit into a part, one level per 250 mB, up to 6.
 - **Quests:** `quests/starlight.json` (from `tools/gen_quests_starlight.py`), the Starlight chapter for Valier Embers'
   quest generator; each age hangs off GTNH's own tier quest. Completed quests can unlock research (codex QuestBridge).
 - **Integrations:** Valier pipes, barrels and Grid; WAILA for every block; NEI pages (table, altar, attunement); codex
