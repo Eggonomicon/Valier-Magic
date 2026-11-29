@@ -191,9 +191,14 @@ public class TileHeartForge extends TileInventory implements IEmberStorage, IEmb
         return MagicScheduler.SLEEP; // no catalyst, no cradle, or nothing to put its ember into (ember out wakes it)
     }
 
-    /** Pushes ember into the stores beside it, at most {@code heartPush} a tick; returns what went. */
+    /**
+     * Pushes ember into the stores beside it, at most {@code heartPush} a tick; returns what went. While it is linked
+     * to a target that wants bursts it keeps half of what it holds back, so a big store beside it never starves the
+     * link (or an emitter pulling from an edge).
+     */
     double push(int ticks) {
-        double budget = Math.min(ember.getEmber(), UevConfig.heartPush * Math.max(1, ticks)), sent = 0;
+        double held = ember.getEmber(), keep = liveTarget() != null ? held / 2 : 0;
+        double budget = Math.min(held - keep, UevConfig.heartPush * Math.max(1, ticks)), sent = 0;
         if (budget <= 0) return 0;
         for (Object[] st : stores()) {
             if (budget - sent <= 1e-9) break;

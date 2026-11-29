@@ -47,6 +47,11 @@ public final class DevClient {
          */
         boolean client(Minecraft mc, int t, int x, int y, int z);
 
+        /** False for shots that only open a screen: no scene is built, no teleport wait. */
+        default boolean needsScene() {
+            return true;
+        }
+
         /** Hide the HUD and hand for this shot. */
         default boolean hideGui() {
             return true;
@@ -64,7 +69,8 @@ public final class DevClient {
     private static final String ONLY = System.getProperty("valiermagic.devclient.only", "");
 
     public static void add(Shot s) {
-        if (!ONLY.isEmpty()) {
+        if (!ONLY.isEmpty() && !s.file()
+            .isEmpty()) { // a shot that saves no file (the wiki dump) always runs
             boolean wanted = false;
             for (String p : ONLY.split(",")) wanted |= !p.trim()
                 .isEmpty() && s.file()
@@ -81,7 +87,15 @@ public final class DevClient {
             .register(d);
     }
 
-    private boolean launched, quitting, closing;
+    private boolean launched, quitting, closing, wikiAdded;
+    /** Frames drawn so far: a screen opened in a tick shows only once a frame has been drawn after it. */
+    public static volatile int frames;
+
+    @SubscribeEvent
+    public void renderTick(TickEvent.RenderTickEvent e) {
+        if (e.phase == TickEvent.Phase.END) frames++;
+    }
+
     private int index, ticks, shotTicks = -1, saved;
     /** Set by the server thread when shot {@link #index}'s scene is built. */
     private volatile int built = -1;
@@ -149,6 +163,10 @@ public final class DevClient {
         }
         if (!launched) {
             if (titleScreen(mc)) {
+                if (DevShots.WIKI && !wikiAdded) {
+                    wikiAdded = true;
+                    DevShots.registerWiki(); // everything is registered and the Codex indexed by now
+                }
                 launched = true;
                 mc.gameSettings.pauseOnLostFocus = false;
                 mc.gameSettings.showInventoryAchievementHint = false;
@@ -161,7 +179,7 @@ public final class DevClient {
             }
             return;
         }
-        if (++ticks > 20 * 60 * 6) {
+        if (++ticks > Math.max(20 * 60 * 6, SHOTS.size() * 20 * 8)) {
             log("timed out after " + saved + " screenshots");
             mc.shutdown();
             return;
@@ -176,6 +194,7 @@ public final class DevClient {
             return;
         }
         Shot s = SHOTS.get(index);
+        if (!s.needsScene()) built = index;
         if (built != index) {
             buildWanted = index;
             return;
@@ -194,7 +213,8 @@ public final class DevClient {
             ready = false;
             shotTicks = 10000;
         }
-        if (ready) {
+        if (ready && !s.file()
+            .isEmpty()) {
             ScreenShotHelper
                 .saveScreenshot(mc.mcDataDir, s.file(), mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
             log("shot " + s.file());
