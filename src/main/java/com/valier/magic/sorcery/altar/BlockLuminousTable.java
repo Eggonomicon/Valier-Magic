@@ -21,7 +21,46 @@ import cpw.mods.fml.relauncher.SideOnly;
  * The Luminous Crafting Table: Astral Sorcery's first altar. It gathers starlight at night under open sky and crafts
  * its recipes with it. Right-click opens its 3 x 3 grid.
  */
-public class BlockLuminousTable extends BlockContainer {
+public class BlockLuminousTable extends BlockContainer implements com.valier.magic.sorcery.machine.StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return "luminous_table";
+    }
+
+    // ---- drawn from its 3D model (StarModel)
+    /** Client: sparks of starlight rise from a working table (near players only; no server cost). */
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public void randomDisplayTick(net.minecraft.world.World w, int x, int y, int z, java.util.Random r) {
+        net.minecraft.tileentity.TileEntity te = w.getTileEntity(x, y, z);
+        if (!(te instanceof TileLuminousTable)) return;
+        int s = ((TileLuminousTable) te).clientState;
+        if ((s & com.valier.magic.sorcery.machine.StarModel.WORKING) == 0) return;
+        for (int i = 0; i < 3; i++) w.spawnParticle(
+            "fireworksSpark",
+            x + 0.2 + r.nextDouble() * 0.6,
+            y + 0.95,
+            z + 0.2 + r.nextDouble() * 0.6,
+            (r.nextDouble() - 0.5) * 0.02,
+            0.04 + r.nextDouble() * 0.03,
+            (r.nextDouble() - 0.5) * 0.02);
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.sorcery.machine.StarModel.renderType();
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
     @SideOnly(Side.CLIENT)
     private IIcon top, side, bottom;

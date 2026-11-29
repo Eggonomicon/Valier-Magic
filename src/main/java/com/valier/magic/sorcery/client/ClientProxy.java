@@ -29,6 +29,10 @@ public class ClientProxy extends CommonProxy {
     public static volatile boolean starlit;
     public static volatile float skyFactor = 1F;
 
+    /** Every Starlight model (models/block/sorcery), loaded in preInit so their textures are stitched. */
+    static final String[] MODELS = { "luminous_table", "starlight_altar", "celestial_altar", "dawnstone_lens",
+        "ember_lens", "starlight_collector", "starlight_relay", "celestial_array" };
+
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         ClientEvents events = new ClientEvents();
@@ -36,6 +40,16 @@ public class ClientProxy extends CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(events); // client ticks (expiring the wand's finds)
+        // The machines' 3D models and their live parts (crystals, glow, beams, constellations).
+        int model = cpw.mods.fml.client.registry.RenderingRegistry.getNextAvailableRenderId();
+        com.valier.magic.sorcery.machine.StarModel.renderId = model;
+        cpw.mods.fml.client.registry.RenderingRegistry.registerBlockHandler(new StarModelRenderer(model));
+        for (String m : MODELS) com.valier.magic.client.model.JsonModels.get("valiermagic", "sorcery/" + m); // stitched
+        StarlightTESR tesr = new StarlightTESR();
+        cpw.mods.fml.client.registry.ClientRegistry
+            .bindTileEntitySpecialRenderer(com.valier.magic.sorcery.altar.TileLuminousTable.class, tesr);
+        cpw.mods.fml.client.registry.ClientRegistry
+            .bindTileEntitySpecialRenderer(com.valier.magic.sorcery.machine.TileStarlightNode.class, tesr);
         if (com.valier.magic.client.dev.DevClient.ENABLED) SorceryDevShots.add(); // the core harness takes Sorcery's
                                                                                   // shots
     }

@@ -153,9 +153,20 @@ public class TileCelestialAltar extends TileLuminousTable
     }
 
     @Override
+    protected int renderState() {
+        int s = super.renderState() | (eternal && eternalWaiting.isEmpty()
+            ? com.valier.magic.sorcery.machine.StarModel.WORKING | com.valier.magic.sorcery.machine.StarModel.SPECIAL
+            : 0);
+        return hasPillars() ? s : s & ~com.valier.magic.sorcery.machine.StarModel.WORKING;
+    }
+
+    @Override
     public void updateEntity() {
         if (worldObj == null || worldObj.isRemote) return;
-        if (!hasPillars()) return; // nothing without its pillars
+        if (!hasPillars()) {
+            syncState();
+            return; // nothing without its pillars
+        }
         super.updateEntity();
     }
 

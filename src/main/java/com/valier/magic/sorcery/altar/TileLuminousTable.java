@@ -158,9 +158,43 @@ public class TileLuminousTable extends TileEntity
         return o;
     }
 
+    /** The render state: lit while it holds starlight, working while it crafts. */
+    protected int renderState() {
+        return (starlight >= 1 ? com.valier.magic.sorcery.machine.StarModel.LIT : 0)
+            | (progress > 0 ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0);
+    }
+
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state from the server ({@link com.valier.magic.sorcery.machine.StarModel} bits). */
+    public int clientState;
+    private final int[] sentState = { -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState());
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), sentState);
+    }
+
     @Override
     public void updateEntity() {
         if (worldObj == null || worldObj.isRemote) return;
+        syncState();
         if (spread) {
             spread = false;
             spreadCells();

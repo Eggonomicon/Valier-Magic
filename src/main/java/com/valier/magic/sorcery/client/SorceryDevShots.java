@@ -52,6 +52,7 @@ public final class SorceryDevShots {
         DevClient.add(new LateAges());
         DevClient.add(new CodexLate());
         if (com.valier.magic.client.dev.DevShots.WIKI) wiki();
+        DevClient.add(new MachinesA());
         DevClient.add(new CodexShot("sorcery-19-codex-entry.png", "sorcery.attunement", 0, null));
         DevClient.add(new CodexShot("sorcery-20-codex-eternal.png", "sorcery.eternal_tools", 0, null));
         DevClient.add(new CodexShot("sorcery-21-codex-recipe.png", "sorcery.starmetal_lens", 0, null));
@@ -648,6 +649,48 @@ public final class SorceryDevShots {
             mc.displayGuiScreen(null);
             com.valier.magic.codex.client.CodexClient.clearShown();
             com.valier.magic.codex.client.GuiResearchMap.presetSearch("");
+        }
+    }
+
+    /**
+     * The reworked machines, batch (a), at night: the three crafting altars (the Celestial one working, its
+     * constellation in the air), both lenses, and the network's Collector, Relay and Celestial Array, all holding
+     * starlight.
+     */
+    static final class MachinesA implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return n("sorcery-23-machines-a.png", "wiki-sorcery-machines-a.png");
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 12600);
+            w.setBlock(x - 5, y, z, SorceryBlocks.luminousTable);
+            w.setBlock(x - 3, y, z, SorceryBlocks.starlightAltar);
+            w.setBlock(x - 1, y, z, SorceryBlocks.celestialAltar);
+            w.setBlock(x + 1, y, z, SorceryBlocks.lens, 0, 3);
+            w.setBlock(x + 2, y, z, SorceryBlocks.lens, 1, 3);
+            w.setBlock(x + 4, y, z, SorceryBlocks.starlightNode, 0, 3);
+            w.setBlock(x + 5, y, z, SorceryBlocks.starlightNode, 1, 3);
+            w.setBlock(x + 7, y, z, SorceryBlocks.starlightNode, 2, 3);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 1.0, y + 1.9, z - 4.6, 0F, 16F);
+            int lit = com.valier.magic.sorcery.machine.StarModel.LIT,
+                work = com.valier.magic.sorcery.machine.StarModel.WORKING;
+            int[][] at = { { -5, lit }, { -3, lit }, { -1, lit | work }, { 4, lit | work }, { 5, lit },
+                { 7, lit | work } };
+            for (int[] a : at) {
+                net.minecraft.tileentity.TileEntity te = mc.theWorld.getTileEntity(x + a[0], y, z);
+                if (te instanceof TileLuminousTable) ((TileLuminousTable) te).clientState = a[1];
+                if (te instanceof com.valier.magic.sorcery.machine.TileStarlightNode)
+                    ((com.valier.magic.sorcery.machine.TileStarlightNode) te).clientState = a[1];
+            }
+            return t >= 50;
         }
     }
 

@@ -25,7 +25,22 @@ import cpw.mods.fml.relauncher.SideOnly;
  * The starlight network's blocks (IV): meta 0 the Starlight Collector, meta 1 the Starlight Relay. Right-click with an
  * empty hand: what it holds, gives and reaches.
  */
-public class BlockStarlightNode extends BlockContainer {
+public class BlockStarlightNode extends BlockContainer implements StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return meta == ARRAY ? "celestial_array" : meta == RELAY ? "starlight_relay" : "starlight_collector";
+    }
+
+    @Override
+    public int getRenderType() {
+        return StarModel.renderType();
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
     public static final int COLLECTOR = 0, RELAY = 1, ARRAY = 2;
     /** (meta 2, UHV: the Celestial Array.) */

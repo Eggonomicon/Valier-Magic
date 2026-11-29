@@ -11,6 +11,11 @@ import cpw.mods.fml.relauncher.SideOnly;
 /** The Celestial Crafting Altar block: the table's block with the third altar's tile and look. */
 public class BlockCelestialAltar extends BlockLuminousTable {
 
+    @Override
+    public String starModel(int meta) {
+        return "celestial_altar";
+    }
+
     @SideOnly(Side.CLIENT)
     private IIcon top, side, bottom;
 

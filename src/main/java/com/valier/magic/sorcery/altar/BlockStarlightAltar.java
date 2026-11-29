@@ -11,6 +11,11 @@ import cpw.mods.fml.relauncher.SideOnly;
 /** The Starlight Crafting Altar block: the Luminous Crafting Table's block with the altar's tile and look. */
 public class BlockStarlightAltar extends BlockLuminousTable {
 
+    @Override
+    public String starModel(int meta) {
+        return "starlight_altar";
+    }
+
     @SideOnly(Side.CLIENT)
     private IIcon top, side, bottom;
 

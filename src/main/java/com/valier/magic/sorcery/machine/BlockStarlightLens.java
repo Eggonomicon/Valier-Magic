@@ -24,7 +24,17 @@ import cpw.mods.fml.relauncher.SideOnly;
  * the sky through (no light opacity) and focus it ({@link com.valier.magic.sorcery.sky.Gathering}). Meta 0:
  * Dawnstone-framed lens (LV); meta 1: Ember-charged lens (MV), which holds ember ({@link TileEmberLens}).
  */
-public class BlockStarlightLens extends Block {
+public class BlockStarlightLens extends Block implements StarModel.Block {
+
+    @Override
+    public String starModel(int meta) {
+        return meta == 1 ? "ember_lens" : "dawnstone_lens";
+    }
+
+    @Override
+    public int getRenderType() {
+        return StarModel.renderType();
+    }
 
     public static final String[] NAMES = { "dawnstone_lens", "ember_lens" };
     @SideOnly(Side.CLIENT)
