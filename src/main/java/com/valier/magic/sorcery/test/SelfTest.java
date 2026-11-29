@@ -51,6 +51,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.endgame", () -> new Step(EndgameTest::run));
         SelfTests.register("sorcery.infusion", () -> new Step(InfusionTest::run));
         SelfTests.register("sorcery.quests", () -> new Step(QuestTest::run));
+        SelfTests.register("sorcery.eternal", () -> new Step(EternalTest::run));
     }
 
     /** A step that does all its checks in {@link #begin()}. */

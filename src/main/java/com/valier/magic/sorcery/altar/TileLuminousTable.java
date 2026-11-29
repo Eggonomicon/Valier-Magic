@@ -166,12 +166,21 @@ public class TileLuminousTable extends TileEntity
             spreadCells();
         }
         if (worldObj.getTotalWorldTime() % 4 == 0) gather(4);
+        if (craftSpecial()) return;
         AltarRecipe r = recipe();
         if (r == null || starlight < r.starlight || !roomFor(r.output)) {
             if (r == null) progress = 0;
             return;
         }
         if (++progress >= r.ticks) finish(r);
+    }
+
+    /**
+     * A craft outside the recipe list (the Celestial altar's Eternal step); true while it has the grid, so no recipe
+     * runs. Called each tick after gathering.
+     */
+    protected boolean craftSpecial() {
+        return false;
     }
 
     /** Gathers {@code ticks} ticks' worth of starlight at once. */
@@ -227,7 +236,7 @@ public class TileLuminousTable extends TileEntity
         }
     }
 
-    private EntityPlayer crafterPlayer() {
+    protected EntityPlayer crafterPlayer() {
         if (crafter == null || worldObj == null) return null;
         for (Object o : worldObj.playerEntities) {
             EntityPlayer p = (EntityPlayer) o;
