@@ -544,6 +544,162 @@ class Site:
         return "".join(out)
 
 
+# ---------------------------------------------------------------- one page (for an Artifact): every page a #route
+
+SPA_CSS = """
+:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#23201b;--dim:#6b655a;--line:#ddd5c6;--ember:#b4521c;--star:#2f5cb8;--brass:#8a6a22;
+--font:'Inter',system-ui,sans-serif;--head:'Space Grotesk','Inter',system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16151b;--panel:#1f1d27;--ink:#e9e4d8;--dim:#a8a294;
+--line:#34303f;--ember:#ff8a3d;--star:#86b6ff;--brass:#d8b45a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16151b;--panel:#1f1d27;--ink:#e9e4d8;--dim:#a8a294;--line:#34303f;--ember:#ff8a3d;
+--star:#86b6ff;--brass:#d8b45a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+a{color:var(--star)}h1,h2,h3{font-family:var(--head);text-wrap:balance}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line);
+padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+header .brand{font-family:var(--head);font-weight:700;color:var(--ember);text-decoration:none}
+header nav{display:flex;flex-wrap:wrap;gap:4px 12px}header nav a{text-decoration:none;color:var(--ink);font-size:15px}
+.search{position:relative;margin-left:auto;min-width:0}#q{padding:6px 10px;border-radius:6px;border:1px solid var(--line);
+background:var(--bg);color:var(--ink);width:min(260px,70vw)}#hits{position:absolute;right:0;top:36px;background:var(--panel);
+border:1px solid var(--line);border-radius:8px;width:min(420px,90vw);max-height:60vh;overflow:auto}
+#hits a{display:block;padding:6px 12px;text-decoration:none}#hits a:hover,#hits a:focus{background:var(--bg)}
+main{max-width:1040px;margin:0 auto;padding-block:24px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));
+padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{padding:2px 8px;border-radius:12px;background:var(--panel);
+border:1px solid var(--line);font-size:13px;color:var(--dim)}img{max-width:100%;border-radius:6px;height:auto}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.shots figure{margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;min-width:0}
+.item{display:flex;gap:14px;align-items:flex-start}.item img.icon{width:48px;height:48px;image-rendering:pixelated}
+.tip{color:var(--dim);font-size:14px;white-space:pre-line}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel)}
+.grid{display:inline-grid;grid-template-columns:repeat(3,40px);gap:2px;margin-right:12px;vertical-align:middle}
+.grid div{width:40px;height:40px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;
+justify-content:center;overflow:hidden}.grid img{width:32px;height:32px;image-rendering:pixelated}
+.ing img{width:24px;height:24px;vertical-align:middle;image-rendering:pixelated}.list{columns:2;column-gap:28px}
+@media (max-width:640px){.list{columns:1}}.list li{break-inside:avoid}code{background:var(--panel);padding:1px 4px;border-radius:4px}
+blockquote{border-left:3px solid var(--ember);margin:0;padding:4px 14px;color:var(--dim)}
+footer{color:var(--dim);font-size:13px;text-align:center;padding:30px 16px}a:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+"""
+
+SPA_JS = """
+(function(){
+var secs=document.querySelectorAll('main > section');
+function show(){var id=(location.hash||'#home').slice(1);var el=document.getElementById(id);if(!el||el.tagName!=='SECTION'){el=document.getElementById('home');}
+for(var i=0;i<secs.length;i++)secs[i].hidden=secs[i]!==el;window.scrollTo(0,0);document.title=(el.dataset.title||'Valier Magic')+' \\u2014 Valier Magic Wiki';}
+window.addEventListener('hashchange',show);show();
+var q=document.getElementById('q'),hits=document.getElementById('hits');
+q.addEventListener('input',function(){var s=q.value.toLowerCase().trim();hits.innerHTML='';
+if(s.length<2){hits.hidden=true;return}var n=0;
+for(var i=0;i<SEARCH.length&&n<14;i++){var e=SEARCH[i];if(e.t.toLowerCase().indexOf(s)>=0||e.k.indexOf(s)>=0){
+var a=document.createElement('a');a.href=e.u;a.textContent=e.t+(e.g?' \\u2014 '+e.g:'');a.addEventListener('click',function(){hits.hidden=true;q.value='';});hits.appendChild(a);n++}}
+hits.hidden=!n});})();
+"""
+
+
+def spa_route(u):
+    """A site link as a hash route, or None for an outside link."""
+    m = re.match(r"(?:\.\./)*/?pages/([a-z]+)/([^/.#]+)\.html", u)
+    if m:
+        return "#" + m.group(1) + "-" + m.group(2)
+    m = re.match(r"(?:\.\./)*/?guides/([^/.#]+)\.html", u)
+    if m:
+        return "#guide-" + m.group(1)
+    m = re.match(r"(?:\.\./)*/?(index|guides|schools|ages|systems|items|research|quests)\.html(#.*)?$", u)
+    if m:
+        return "#" + ("home" if m.group(1) == "index" else m.group(1))
+    return None
+
+
+class Spa(Site):
+    def build_spa(self, out):
+        out = Path(out)
+        if out.exists():
+            shutil.rmtree(out)
+        out.mkdir(parents=True)
+        sections = []
+
+        def section(sid, title, body):
+            sections.append((sid, title, body))
+
+        link = lambda u: spa_route(u) or u
+        for pg in self.pages:
+            meta = pg["meta"]
+            title = meta.get("title", pg["src"].stem)
+            sid = ("guide-" + pg["src"].stem) if pg["kind"] == "guide" else (pg["url"].split("/")[1] + "-" + pg["src"].stem)
+            parts = [self.tags(meta, ""), markdown(pg["body"], link), self.shots_html(as_list(meta.get("shots")), "")]
+            items = as_list(meta.get("items"))
+            if items:
+                parts.append("<h2>Items and recipes</h2>" + self.items_html(items, ""))
+            if meta.get("codex"):
+                parts.append(self.research_html(meta["codex"], ""))
+            parts.append(self.quest_html(as_list(meta.get("quests")), ""))
+            section(sid, title, "\n".join(p for p in parts if p))
+            self.search.append({"t": title, "u": "#" + sid, "g": "Guide" if pg["kind"] == "guide" else SCHOOLS.get(
+                meta.get("school"), ""), "k": re.sub(r"\s+", " ", pg["body"])[:400].lower()})
+        pages = [p for p in self.pages if p["kind"] == "page"]
+        guides = [p for p in self.pages if p["kind"] == "guide"]
+        home_src = WIKI / "home.md"
+        home_meta, home_body = read_source(home_src) if home_src.exists() else ({}, "")
+        section("home", home_meta.get("title", "Valier Magic"),
+                markdown(home_body, link) + "<h2>Guides</h2>" + self.listing(guides, ""))
+        section("guides", "Guides", self.listing(guides, ""))
+        section("schools", "By school", "".join(
+            f'<h2 id="s-{k}">{v}</h2>' + self.listing([p for p in pages if p["meta"].get("school") == k], "")
+            for k, v in SCHOOLS.items()))
+        section("ages", "By GregTech age", "".join(
+            f'<h2>{AGE_NAMES[a]}</h2>' + self.listing([p for p in self.pages if a in as_list(p["meta"].get("ages"))], "")
+            for a in AGES))
+        section("systems", "By system", "".join(
+            f'<h2>{v}</h2>' + self.listing([p for p in self.pages if k in as_list(p["meta"].get("systems"))], "")
+            for k, v in SYSTEMS.items() if any(k in as_list(p["meta"].get("systems")) for p in self.pages)))
+        section("items", "All items", '<div class="scroll">' + self.all_items("") + "</div>")
+        section("research", "Research: the Confluence Codex", self.all_research(""))
+        section("quests", "The Valier Magic quest line", self.all_quests(""))
+        for it_list in self.data.items.values():
+            it = it_list[0]
+            self.search.append({"t": it["name"], "u": "#items", "g": "Item", "k": " ".join(it.get("tooltip", []))[:200].lower()})
+        # links between pages become routes; only the images and icons the pages use are copied
+        used = set()
+
+        def fix(body):
+            body = re.sub(r'href="([^"]+)"', lambda m: 'href="' + (spa_route(m.group(1)) or m.group(1)) + '"', body)
+            for m in re.finditer(r'src="((?:images|icons)/[^"]+)"', body):
+                used.add(m.group(1))
+            body = re.sub(r'<table>', '<div class="scroll"><table>', body).replace('</table>', '</table></div>')
+            return body
+
+        html_sections = "\n".join(
+            f'<section id="{sid}" data-title="{html.escape(t)}"><h1>{html.escape(t)}</h1>\n{fix(b)}</section>'
+            for sid, t, b in sections)
+        nav = [("#home", "Home"), ("#guides", "Guides"), ("#schools", "By school"), ("#ages", "By age"),
+               ("#systems", "By system"), ("#items", "All items"), ("#research", "Research"), ("#quests", "Quests")]
+        page = f"""<title>Valier Magic Wiki</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>{SPA_CSS}</style>
+<header><a class="brand" href="#home">Valier Magic</a><nav>{"".join(f'<a href="{u}">{t}</a>' for u, t in nav)}</nav>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search the wiki"><div id="hits" hidden></div></div></header>
+<main>
+{html_sections}
+</main>
+<footer>Valier Magic for GT New Horizons 2.9.2 (Minecraft 1.7.10). Embers art from Embers Rekindled (MIT); Astral Sorcery
+art and code under GPLv3. Screenshots from the game.</footer>
+<script>var SEARCH={json.dumps(self.search, ensure_ascii=False)};</script>
+<script>{SPA_JS}</script>
+"""
+        (out / "index.html").write_text(page, encoding="utf-8")
+        for rel in sorted(used):
+            src = WIKI / rel
+            if src.exists():
+                (out / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, out / rel)
+        print(f"one-page site: {len(sections)} sections, {len(used)} images and icons, written to {out}")
+        return used
+
+
 def strip(s):
     return re.sub(r"§.", "", s or "")
 
@@ -551,12 +707,17 @@ def strip(s):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--collect", help="the dev client's run folder (run/client) to copy screenshots and data from")
+    ap.add_argument("--spa", help="also write the one-page build (for an Artifact) to this folder")
     args = ap.parse_args()
     if args.collect:
         collect(Path(args.collect))
     site = Site()
     site.load()
     site.build()
+    if args.spa:
+        spa = Spa()
+        spa.load()
+        spa.build_spa(args.spa)
     return 0
 
 
