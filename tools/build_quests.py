@@ -235,6 +235,12 @@ def _name_from_args(expr, text):
                 lits = _literals(args)
                 if len(lits) == 1 and "+" not in args:
                     return lits[0], src
+                # a boolean argument choosing the name: setUnlocalizedName(raw ? "a" : "b") with new X(true|false)
+                tern = re.fullmatch(r'\s*\w+\s*\?\s*"([^"]*)"\s*:\s*"([^"]*)"\s*', args)
+                if tern:
+                    if arg in ("true", "false"):
+                        return tern.group(1 if arg == "true" else 2), src
+                    return [tern.group(1), tern.group(2)], src
                 if re.search(r"\+\s*NAMES\s*\[", args):
                     nm = re.search(r"String\[\]\s+NAMES\s*=\s*\{([^}]*)\}", src)
                     names = _literals(nm.group(1)) if nm else []
