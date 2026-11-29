@@ -38,11 +38,12 @@ Ember, Starlight and Confluence tabs.
 
 ## Where to start
 
-1. [Getting started](/guides/getting-started.html): the book, the research map, the quest line and what to build first.
-2. [Your first ember](/guides/first-ember.html) in the Steam Age.
-3. [Your first starlight](/guides/first-starlight.html) at LV.
-4. [Socketing](/guides/socketing.html) as soon as you have a Dawnstone Anvil.
-5. The [quest line](/guides/quests.html) walks you through all of it in GTNH's quest book.
+1. [Install Valier Magic 1.0.0](/guides/install.html): the download, and what players and server operators do.
+2. [Getting started](/guides/getting-started.html): the book, the research map, the quest line and what to build first.
+3. [Your first ember](/guides/first-ember.html) in the Steam Age.
+4. [Your first starlight](/guides/first-starlight.html) at LV.
+5. [Socketing](/guides/socketing.html) as soon as you have a Dawnstone Anvil.
+6. The [quest line](/guides/quests.html) walks you through all of it in GTNH's quest book.
 
 ## How this site is organised
 
