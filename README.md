@@ -13,8 +13,9 @@ with two schools that feed each other.
   - One bounded machine loop a tick (`perf`), the Ember and Starlight APIs, GT materials (Dawnstone, Starmetal), the
     journal, sockets, the self-test runner and a JSON model renderer.
 
-Status: release **1.0.0** is prepared and waiting for approval. Nothing here is on Valier yet, and nothing is
-published.
+**Download:** [valiermagic.jar](https://github.com/Eggonomicon/Valier-Magic/releases/latest/download/valiermagic.jar)
+(always the newest release). **Wiki:** https://eggonomicon.github.io/Valier-Magic/ (every machine, guides, recipes,
+research and quests).
 
 ## Install
 
@@ -22,15 +23,15 @@ Valier Magic needs **GTNH 2.9.2** (Minecraft 1.7.10, Forge 10.13.4.1614). It add
 every player need the same jar: Forge turns away a player whose Valier Magic version differs from the server's.
 
 ### Players
-1. Get `valiermagic-1.0.0.jar` from the server's download link.
+1. Download [valiermagic.jar](https://github.com/Eggonomicon/Valier-Magic/releases/latest/download/valiermagic.jar).
 2. Put it in your GTNH instance's `mods` folder (next to the other mod jars) and start the game.
 3. In game, open the quest book: the **Valier Magic** chapter starts in the Steam Age with **The Ancient Codex** (two
-   Archaic Bricks around an Ancient Motive Core, both dropped by the Ancient Golem of a small ruin). The Codex is the research map for both schools; the Starlight side opens at
-   LV with the Astral Tome.
+   Archaic Bricks around an Ancient Motive Core, both dropped by the Ancient Golem of a small ruin). The Codex is the
+   research map for both schools; the Starlight side opens at LV with the Astral Tome.
 
 ### Server operators
 1. Stop the server and back up the world.
-2. Put `valiermagic-1.0.0.jar` in the server's `mods` folder. Optional mods it works with: ServerUtilities (claims keep
+2. Put the jar (`valiermagic.jar` from the download link above) in the server's `mods` folder. Optional mods it works with: ServerUtilities (claims keep
    structures away), BetterQuesting (the quest line), NEI and WAILA (recipe pages, block info), Galacticraft and
    GalaxySpace (starlight and retro-gen in space), Valier Tweaks (pipes, barrels, the Grid).
 3. Start the server. The first start writes `config/valiermagic.cfg`. The defaults are the ones meant for a live
@@ -132,6 +133,15 @@ Results are in `docs/`.
    files inside, the version in `mcmod.info`.
 3. `python -I tools/check_provenance.py`: every shipped file has a recorded origin.
 4. Run the self-tests on the test server with that same jar, then hand it over for installing.
+5. Publish it on the GitHub release as `valiermagic.jar`: the README's and the wiki's download link,
+   `releases/latest/download/valiermagic.jar`, finds it by that name.
+
+## Wiki (GitHub Pages)
+The wiki at https://eggonomicon.github.io/Valier-Magic/ is the `gh-pages` branch: the static site that
+`python -I tools/build_wiki.py` writes to `docs/wiki/site/` (not committed on main), at the branch root with a
+`.nojekyll`. Every link is relative, so it works under the `/Valier-Magic/` path. To update it, build from main, copy
+the site over the `gh-pages` branch in a separate clone and push. Sources: `docs/wiki/` (pages, guides, the dev client's
+data dump, screenshots and icons; `--collect run/client` refreshes those after a `-PvalierWiki` dev-client run).
 
 ## Branches
 - `main`: tested.

@@ -163,11 +163,18 @@ def as_list(v):
 
 # ---------------------------------------------------------------- Markdown (the subset the pages use)
 
+def md_link(u):
+    """A source link to another page's .md file (page-relative, as some pages write them) points at its built .html."""
+    if u.startswith(("http://", "https://", "mailto:")):
+        return u
+    return re.sub(r"\.md(?=$|#)", ".html", u)
+
+
 def inline(s, link):
     out = html.escape(s, quote=False)
     out = re.sub(r"`([^`]+)`", lambda m: "<code>" + m.group(1) + "</code>", out)
     out = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", lambda m: f'<img src="{link(m.group(2))}" alt="{m.group(1)}">', out)
-    out = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{link(m.group(2))}">{m.group(1)}</a>', out)
+    out = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{link(md_link(m.group(2)))}">{m.group(1)}</a>', out)
     out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
     out = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", out)
     return out
