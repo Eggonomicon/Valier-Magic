@@ -98,6 +98,7 @@ public final class EmbersModule implements Module {
         EmbersRecipes.machines(); // after GregTech has filled the ore dictionary and its fluids
         com.valier.magic.embers.codex.EmbersResearch.register(); // the research map's Ember and Confluence tabs
         for (EmbersTier t : EmbersTier.loaded()) t.postInit();
+        com.valier.magic.embers.codex.EmbersCodexPages.register(); // multiblocks, machine recipes, forged pages
         EmbersEntities.spawns();
         proxy.postInit(event);
     }

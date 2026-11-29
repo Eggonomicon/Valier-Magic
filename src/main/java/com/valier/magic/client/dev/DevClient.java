@@ -52,6 +52,11 @@ public final class DevClient {
             return true;
         }
 
+        /** True for shots that save their own pictures (several from one screen): DevClient saves nothing. */
+        default boolean savesItself() {
+            return false;
+        }
+
         /** Hide the HUD and hand for this shot. */
         default boolean hideGui() {
             return true;
@@ -216,8 +221,9 @@ public final class DevClient {
             ready = false;
             shotTicks = 10000;
         }
-        if (ready && !s.file()
-            .isEmpty()) {
+        if (ready && !s.savesItself()
+            && !s.file()
+                .isEmpty()) {
             ScreenShotHelper
                 .saveScreenshot(mc.mcDataDir, s.file(), mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
             log("shot " + s.file());

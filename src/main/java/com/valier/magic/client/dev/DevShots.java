@@ -130,7 +130,65 @@ public final class DevShots {
 
     /** One research's page, everything done (so every page and its recipes show). */
     public static DevClient.Shot codexPage(String file, Research r) {
-        return withResearch(gui(file, () -> new GuiResearchPage(r, null), 6), allResearch());
+        return withResearch(new DevClient.Shot() {
+
+            int opened, spread, spreads = -1;
+
+            @Override
+            public String file() {
+                return file;
+            }
+
+            @Override
+            public boolean needsScene() {
+                return false;
+            }
+
+            /** Every spread of the research: the first saved as {@code file}, the next as {@code <file>-2.png}, ... */
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 0) {
+                    com.valier.magic.codex.client.CodexClient.openPage(r.id, 0);
+                    DevClient.mouse(mc, 2, 2);
+                    opened = DevClient.frames;
+                    spread = 0;
+                    spreads = -1;
+                    return false;
+                }
+                if (DevClient.frames - opened < 6 || !(mc.currentScreen instanceof GuiResearchPage g)) return false;
+                if (spreads < 0) spreads = spreadsOf(g);
+                String name = spread == 0 ? file : file.replace(".png", "-" + (spread + 1) + ".png");
+                net.minecraft.util.ScreenShotHelper
+                    .saveScreenshot(mc.mcDataDir, name, mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
+                DevClient.log("shot " + name);
+                if (spread + 1 >= spreads) return true; // every spread saved
+                spread++;
+                g.showSpread(spread);
+                opened = DevClient.frames;
+                return false;
+            }
+
+            @Override
+            public boolean savesItself() {
+                return true;
+            }
+
+            @Override
+            public String toString() {
+                return file;
+            }
+        }, allResearch());
+    }
+
+    /** How many two-page spreads a research page has (GuiResearchPage keeps it package-private). */
+    static int spreadsOf(GuiResearchPage g) {
+        try {
+            java.lang.reflect.Method m = GuiResearchPage.class.getDeclaredMethod("spreads");
+            m.setAccessible(true);
+            return (Integer) m.invoke(g);
+        } catch (Throwable e) {
+            return 1;
+        }
     }
 
     /** Shows {@code done} as the player's research for this shot, then puts the player's own back. */
@@ -158,6 +216,11 @@ public final class DevShots {
                     ClientResearch.version++;
                 }
                 return inner.client(mc, t, x, y, z);
+            }
+
+            @Override
+            public boolean savesItself() {
+                return inner.savesItself();
             }
 
             @Override

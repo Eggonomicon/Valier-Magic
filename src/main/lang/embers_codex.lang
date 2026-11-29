@@ -1,0 +1,13 @@
+# The Ember side's Codex pages in the book look (embers/codex/EmbersCodexPages, embers/client/codex/ForgedPage)
+valiermagic.embers.codex.multiblock.edges=Place the centre: it raises its eight edges itself. Pipes, cables and emitters work on any of its nine blocks.
+valiermagic.embers.codex.multiblock.cradle=Nine Starforged Frames under it, then the centre on top: it raises its eight edges itself.
+valiermagic.embers.codex.forged.assemble.title=Assembly
+valiermagic.embers.codex.forged.assemble.text=One strike of the Tinker's Hammer at the Dawnstone Anvil.
+valiermagic.embers.codex.forged.assemble.note=Swap parts the same way.
+valiermagic.embers.codex.forged.fold.title=Folding
+valiermagic.embers.codex.forged.fold.text=The Starforge folds a head with ember and starlight.
+valiermagic.embers.codex.forged.fold.note=Each fold costs 1.6x the last.
+valiermagic.embers.codex.forged.reinforce.title=Reinforcing
+valiermagic.embers.codex.forged.reinforce.text=One strike at the Dawnstone Anvil for each Mesh, I to III.
+valiermagic.embers.codex.forged.reinforce.eternal=Eternal
+valiermagic.embers.codex.forged.reinforce.eternal_text=UV: starlight on the Celestial Crafting Altar.

@@ -55,6 +55,7 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(EntityEmberPacket.class, new RenderNothing());
         RenderingRegistry.registerEntityRenderingHandler(EntityEmberBolt.class, new RenderNothing());
         MinecraftForge.EVENT_BUS.register(new EmbersHud());
+        com.valier.magic.embers.client.codex.ForgedPage.register(); // the forged tools' Codex pages
     }
 
     @Override
