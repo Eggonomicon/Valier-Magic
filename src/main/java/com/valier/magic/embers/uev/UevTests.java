@@ -201,6 +201,14 @@ final class UevTests {
                 "PERF the Heart's frame count and neighbour scan cost " + String.format("%.2f", us) + " us");
             MagicScheduler.INSTANCE.remove(w, heart); // neighborChanged woke it: start clean below
 
+            // a pipe on an edge reaches the centre: the edge shows the Heart's catalyst slots and rules
+            TileUevEdge side = tile(hx + 1, 6, hz, TileUevEdge.class);
+            check(
+                side != null && side.getSizeInventory() == heart.getSizeInventory()
+                    && side.isItemValidForSlot(0, new ItemStack(UevContent.catalyst))
+                    && side.getAccessibleSlotsFromSide(2).length == heart.getAccessibleSlotsFromSide(2).length,
+                "an edge hands items on to the centre (a pipe on any block of the Heart reaches its catalyst slots)");
+
             // an emitter on the north edge
             put(hx, 7, hz - 1, Content.emitter, 1);
             emitter = tile(hx, 7, hz - 1, TileEmitter.class);

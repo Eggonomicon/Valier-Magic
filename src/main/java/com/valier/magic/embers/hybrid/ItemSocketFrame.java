@@ -10,7 +10,8 @@ import com.valier.magic.embers.item.ItemSimple;
 import com.valier.magic.socket.SocketPower;
 
 /**
- * Socket Frame: raises one socket of a host to the frame's GregTech tier (its damage value) at the Socketing Table.
+ * Socket Frame: raises one socket of a host to the frame's GregTech tier (its damage value) at the Socketing Table
+ * (up to EV) or the Celestial Socketing Altar (IV and up).
  * Batch 1 makes the LV frame ("Fitted"); later ages add their own, each from that age's GT parts.
  */
 public class ItemSocketFrame extends ItemSimple {
@@ -18,6 +19,9 @@ public class ItemSocketFrame extends ItemSimple {
     /** Tiers with a recipe so far. */
     public static final java.util.SortedSet<Integer> CRAFTED = new java.util.TreeSet<>(
         java.util.Arrays.asList(1, 2, 3));
+
+    /** The highest frame tier the Socketing Table works (as {@link TileSocketingTable#maxTier()}: EV). */
+    private static final int TABLE_MAX_TIER = 4;
 
     public ItemSocketFrame() {
         super("socket_frame", "aspectus_dawnstone");
@@ -40,9 +44,13 @@ public class ItemSocketFrame extends ItemSimple {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, net.minecraft.entity.player.EntityPlayer p, List lines, boolean adv) {
+        // the Socketing Table works up to EV (TileSocketingTable.maxTier()); IV and up only the Celestial Socketing
+        // Altar
+        int tier = s.getItemDamage();
         lines.add(
             net.minecraft.util.StatCollector.translateToLocalFormatted(
-                "valiermagic.embers.socket_frame.tip",
-                SocketPower.tierName(s.getItemDamage())));
+                tier > TABLE_MAX_TIER ? "valiermagic.embers.socket_frame.tip.altar"
+                    : "valiermagic.embers.socket_frame.tip",
+                SocketPower.tierName(tier)));
     }
 }
