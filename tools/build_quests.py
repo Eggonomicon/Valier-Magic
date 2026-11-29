@@ -211,6 +211,15 @@ def known_names(problems):
         if path == content or "test" in path.relative_to(SRC).parts:
             continue
         text = path.read_text(encoding="utf-8")
+        # the ages' own packages register through Content.item(...) / Content.block(...)
+        for kind in ("Content.item", "Content.block"):
+            for args in _calls(text, kind):
+                if "new " not in args:
+                    continue
+                lits = _literals(args)
+                name, src = (lits[0], None) if lits else _name_from_class(args)
+                if name is not None:
+                    names[name.replace(MODID + ".", "", 1)] = _crafted(src)
         for call in ("GameRegistry.registerItem", "GameRegistry.registerBlock"):
             for args in _calls(text, call):
                 lits = _literals(args)
