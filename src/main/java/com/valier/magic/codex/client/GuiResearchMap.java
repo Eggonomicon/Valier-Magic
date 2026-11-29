@@ -3,17 +3,20 @@ package com.valier.magic.codex.client;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 
+import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -23,27 +26,34 @@ import com.valier.magic.codex.Research;
 import com.valier.magic.codex.ResearchTab;
 
 /**
- * The research map. Tabs down the left; the map is dragged with the mouse and zoomed with the wheel. Research are
- * framed icons (round for key research) joined to what they need by constellation-style lines: gold when done,
- * starlight blue when they can be unlocked next, grey while locked (with a "?" for hidden research). Hovering shows
- * the title, the state and how to unlock it; clicking done research opens its pages.
+ * The research map, drawn in Valier's blend of the two arts: a brass and copper frame with ember-lit runes around the
+ * tab's night sky. A header inside the frame shows how much of the tab is learned and a Search box; the tabs run down
+ * both sides (the first half on the left, the rest on the right). The map is dragged with the mouse and zoomed with the
+ * wheel. Research sit in brass rings, or in a larger crystal-cut frame for the key ones, joined to what they need by
+ * curved constellation lines: gold and lit when done, starlight blue when they can be learned next, dim while locked
+ * (a "?" for hidden research). Search dims everything that doesn't match and marks the tabs that have matches.
+ * Hovering shows the title, the state and how to unlock it; clicking known research opens its pages.
  */
 public class GuiResearchMap extends GuiScreen {
 
     /** Map pixels per grid cell (at zoom 1). */
     static final int CELL = 32;
-    /** Where each tab was left (scroll x, y, zoom), for this session. */
+    /** Header height inside the frame. */
+    static final int HEADER = 14;
+    /** Where each tab was left (scroll x, y, zoom), for this session; and the last search. */
     static final Map<String, float[]> VIEW = new HashMap<>();
+    static String lastQuery = "";
 
     ResearchTab tab;
     List<Research> research = new ArrayList<>();
     float scrollX, scrollY, zoom = 1F;
-    int fx, fy, fw, fh, mx0, my0, mx1, my1;
+    int fx, fy, fw, fh, mx0, my0, mx1, my1, hy0;
     boolean dragging;
     int lastX, lastY;
     Research hovered;
     ResearchTab hoveredTab;
     int minX, minY, maxX, maxY;
+    GuiTextField search;
 
     public GuiResearchMap(String tabId) {
         List<ResearchTab> tabs = Codex.tabs();
@@ -57,6 +67,11 @@ public class GuiResearchMap extends GuiScreen {
     /** Opens tab {@code tabId} centred on grid cell (col, row) at {@code zoom} next time (dev shots, links). */
     public static void centerOn(String tabId, int col, int row, float zoom) {
         VIEW.put(tabId, new float[] { col * CELL, row * CELL, zoom });
+    }
+
+    /** Opens the next map with this search typed in (dev shots, links from elsewhere). */
+    public static void presetSearch(String query) {
+        lastQuery = query == null ? "" : query;
     }
 
     void select(ResearchTab t) {
@@ -87,14 +102,22 @@ public class GuiResearchMap extends GuiScreen {
 
     @Override
     public void initGui() {
-        fw = Math.min(width - 56, 400);
-        fh = Math.min(height - 34, 250);
-        fx = (width - fw) / 2 + 14;
-        fy = (height - fh) / 2 + 8;
-        mx0 = fx + 7;
-        my0 = fy + 7;
-        mx1 = fx + fw - 7;
-        my1 = fy + fh - 7;
+        fw = Math.min(width - 72, 420);
+        fh = Math.min(height - 24, 260);
+        fx = (width - fw) / 2;
+        fy = (height - fh) / 2;
+        hy0 = fy + 11;
+        mx0 = fx + 11;
+        my0 = hy0 + HEADER;
+        mx1 = fx + fw - 11;
+        my1 = fy + fh - 11;
+        Keyboard.enableRepeatEvents(true);
+        int sw = Math.min(110, (mx1 - mx0) / 3);
+        search = new GuiTextField(fontRendererObj, mx1 - sw - 2, hy0 + 3, sw, 9);
+        search.setEnableBackgroundDrawing(false);
+        search.setMaxStringLength(32);
+        search.setTextColor(0xF0E0C0);
+        search.setText(lastQuery);
     }
 
     @Override
@@ -105,6 +128,8 @@ public class GuiResearchMap extends GuiScreen {
     @Override
     public void onGuiClosed() {
         if (tab != null) VIEW.put(tab.id, new float[] { scrollX, scrollY, zoom });
+        if (search != null) lastQuery = search.getText();
+        Keyboard.enableRepeatEvents(false);
     }
 
     boolean inMap(int x, int y) {
@@ -118,6 +143,29 @@ public class GuiResearchMap extends GuiScreen {
 
     float sy(float y) {
         return (my0 + my1) / 2F + (y - scrollY) * zoom;
+    }
+
+    String query() {
+        return search == null ? ""
+            : search.getText()
+                .trim()
+                .toLowerCase(Locale.ROOT);
+    }
+
+    /** Whether research {@code r} matches the search (everything does while it is empty). */
+    boolean matches(Research r, String q) {
+        if (q.isEmpty()) return true;
+        if (r.hidden && Codex.state(ClientResearch.done, r) == Codex.State.LOCKED) return false;
+        if (StatCollector.translateToLocal(r.titleKey)
+            .toLowerCase(Locale.ROOT)
+            .contains(q)) return true;
+        try {
+            return r.icon != null && r.icon.getDisplayName()
+                .toLowerCase(Locale.ROOT)
+                .contains(q);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     @Override
@@ -144,6 +192,7 @@ public class GuiResearchMap extends GuiScreen {
         scrollX = Math.max(minX - margin, Math.min(maxX + margin, scrollX));
         scrollY = Math.max(minY - margin, Math.min(maxY + margin, scrollY));
         long now = Minecraft.getSystemTime();
+        String q = query();
 
         hovered = null;
         hoveredTab = null;
@@ -155,32 +204,60 @@ public class GuiResearchMap extends GuiScreen {
         GL11.glEnable(GL11.GL_SCISSOR_TEST);
         GL11.glScissor(mx0 * sf, mc.displayHeight - my1 * sf, (mx1 - mx0) * sf, (my1 - my0) * sf);
         drawBackground();
-        drawLinks(done, now);
-        drawNodes(done, now, mouseX, mouseY);
+        drawLinks(done, now, q);
+        drawNodes(done, now, mouseX, mouseY, q);
         GL11.glDisable(GL11.GL_SCISSOR_TEST);
 
-        // Frame, title, progress.
+        drawTabs(mouseX, mouseY, q);
+        // Frame with its ember runes.
         GL11.glColor4f(1, 1, 1, 1);
         GL11.glEnable(GL11.GL_BLEND);
         mc.getTextureManager()
             .bindTexture(MapStyle.WIDGETS);
         MapStyle.frame(fx, fy, fw, fh);
-        String title = StatCollector.translateToLocal(tab.titleKey);
-        drawCenteredString(fontRendererObj, title, fx + fw / 2, fy - 10, MapStyle.accent(tab.school));
-        int n = 0;
-        for (Research r : research) if (done.contains(r.id)) n++;
-        String count = n + " / " + research.size();
-        fontRendererObj
-            .drawStringWithShadow(count, mx1 - fontRendererObj.getStringWidth(count) - 3, my1 - 11, 0xC8B890);
-        drawTabs(mouseX, mouseY);
+        MapStyle.runes(fx, fy, fw, fh, now);
+        drawHeader(done, q);
 
         if (hovered != null) drawHoveringText(tooltip(hovered, done), mouseX, mouseY, fontRendererObj);
         else if (hoveredTab != null) {
             List<String> tip = new ArrayList<>();
             tip.add(StatCollector.translateToLocal(hoveredTab.titleKey));
+            if (!q.isEmpty()) {
+                int n = 0;
+                for (Research r : Codex.inTab(hoveredTab.id)) if (matches(r, q)) n++;
+                tip.add(
+                    EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("valiermagic.codex.matches", n));
+            }
             drawHoveringText(tip, mouseX, mouseY, fontRendererObj);
         }
         super.drawScreen(mouseX, mouseY, partial);
+    }
+
+    /** The header strip: learned out of total on the left, the tab's title in the middle, Search on the right. */
+    void drawHeader(java.util.Set<String> done, String q) {
+        Gui.drawRect(mx0, hy0, mx1, my0, 0xE0140C08);
+        Gui.drawRect(mx0, my0 - 1, mx1, my0, 0xFF8A6430);
+        int n = 0;
+        for (Research r : research) if (done.contains(r.id)) n++;
+        String count = StatCollector.translateToLocalFormatted("valiermagic.codex.learned", n, research.size());
+        fontRendererObj.drawStringWithShadow(count, mx0 + 4, hy0 + 3, 0xE8D8A8);
+        String title = StatCollector.translateToLocal(tab.titleKey);
+        int tw = fontRendererObj.getStringWidth(title);
+        int sx0 = search.xPosition - 4;
+        int room0 = mx0 + 8 + fontRendererObj.getStringWidth(count), mid = (mx0 + mx1) / 2;
+        if (mid - tw / 2 > room0 && mid + tw / 2 < sx0)
+            fontRendererObj.drawStringWithShadow(title, mid - tw / 2, hy0 + 3, MapStyle.accent(tab.school));
+        // the Search box: a dark inlay with a brass edge
+        Gui.drawRect(sx0, hy0 + 1, mx1 - 1, my0 - 2, 0xFF8A6430);
+        Gui.drawRect(sx0 + 1, hy0 + 2, mx1 - 2, my0 - 3, 0xFF0C0806);
+        if (search.getText()
+            .isEmpty() && !search.isFocused())
+            fontRendererObj.drawString(
+                StatCollector.translateToLocal("valiermagic.codex.search"),
+                search.xPosition,
+                search.yPosition,
+                0x806850);
+        search.drawTextBox();
     }
 
     /** The tab's background, tiled, moving at half the map's speed. */
@@ -195,39 +272,48 @@ public class GuiResearchMap extends GuiScreen {
         drawGradientRect(mx0, my1 - 12, mx1, my1, 0x00000000, 0x90000000);
     }
 
-    void drawLinks(java.util.Set<String> done, long now) {
+    void drawLinks(java.util.Set<String> done, long now, String q) {
         GL11.glDisable(GL11.GL_TEXTURE_2D);
         GL11.glEnable(GL11.GL_BLEND);
         GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
         GL11.glEnable(GL11.GL_LINE_SMOOTH);
         for (Research r : research) {
             Codex.State s = Codex.state(done, r);
+            boolean rMatch = matches(r, q);
             for (String id : r.requires()) {
                 Research p = Codex.get(id);
                 if (p == null) continue;
                 float x1 = sx(r.col * CELL), y1 = sy(r.row * CELL);
-                if (p.tab != r.tab) { // from another tab: a short stub up and to the left
-                    line(
-                        x1 - 18 * zoom,
-                        y1 - 18 * zoom,
+                float dim = rMatch ? 1F : 0.25F;
+                if (p.tab != r.tab) { // from another tab: a short curl in from the upper left
+                    curve(
+                        x1 - 22 * zoom,
+                        y1 - 14 * zoom,
+                        x1 - 6 * zoom,
+                        y1 - 20 * zoom,
                         x1,
                         y1,
                         MapStyle.colour(s),
-                        s == Codex.State.LOCKED ? 0.35F : 0.8F);
+                        (s == Codex.State.LOCKED ? 0.3F : 0.8F) * dim);
                     continue;
                 }
                 float x0 = sx(p.col * CELL), y0 = sy(p.row * CELL);
+                if (!matches(p, q)) dim = 0.25F;
                 int c = s == Codex.State.DONE ? MapStyle.DONE
                     : done.contains(p.id) ? MapStyle.AVAILABLE : MapStyle.LOCKED;
-                line(x0, y0, x1, y1, c, s == Codex.State.LOCKED ? 0.35F : 0.85F);
-                if (s == Codex.State.DONE || s == Codex.State.AVAILABLE && done.contains(p.id)) {
-                    // A spark running from the requirement to the research.
+                // A gentle bow, to one side or the other, so lines that share a node don't lie on top of each other.
+                float dx = x1 - x0, dy = y1 - y0;
+                float bow = (((r.id.hashCode() ^ p.id.hashCode()) & 1) == 0 ? 0.16F : -0.16F);
+                float cx = (x0 + x1) / 2 - dy * bow, cy = (y0 + y1) / 2 + dx * bow;
+                boolean lit = s == Codex.State.DONE || s == Codex.State.AVAILABLE && done.contains(p.id);
+                curve(x0, y0, cx, cy, x1, y1, c, (s == Codex.State.LOCKED ? 0.3F : 0.85F) * dim);
+                if (lit && dim == 1F) { // a spark running along the line, from the requirement to the research
                     float t = ((now + (r.id.hashCode() & 1023)) % 2400) / 2400F;
-                    float px = x0 + (x1 - x0) * t, py = y0 + (y1 - y0) * t;
+                    float[] pt = MapStyle.curve(x0, y0, cx, cy, x1, y1, t);
                     GL11.glPointSize(Math.max(2F, 3F * zoom));
-                    MapStyle.glColour(0xFFFFFF, 0.8F * (float) Math.sin(t * Math.PI));
+                    MapStyle.glColour(0xFFFFFF, 0.85F * (float) Math.sin(t * Math.PI));
                     GL11.glBegin(GL11.GL_POINTS);
-                    GL11.glVertex2f(px, py);
+                    GL11.glVertex2f(pt[0], pt[1]);
                     GL11.glEnd();
                 }
             }
@@ -237,27 +323,29 @@ public class GuiResearchMap extends GuiScreen {
         GL11.glColor4f(1, 1, 1, 1);
     }
 
-    void line(float x0, float y0, float x1, float y1, int rgb, float alpha) {
-        GL11.glLineWidth(Math.max(2F, 5F * zoom));
-        MapStyle.glColour(rgb, alpha * 0.22F);
-        GL11.glBegin(GL11.GL_LINES);
-        GL11.glVertex2f(x0, y0);
-        GL11.glVertex2f(x1, y1);
-        GL11.glEnd();
-        GL11.glLineWidth(Math.max(1F, 1.6F * zoom));
-        MapStyle.glColour(rgb, alpha);
-        GL11.glBegin(GL11.GL_LINES);
-        GL11.glVertex2f(x0, y0);
-        GL11.glVertex2f(x1, y1);
-        GL11.glEnd();
+    /** A glowing curve: a wide soft pass, then a thin bright one. */
+    void curve(float x0, float y0, float cx, float cy, float x1, float y1, int rgb, float alpha) {
+        int steps = 14;
+        for (int pass = 0; pass < 2; pass++) {
+            GL11.glLineWidth(pass == 0 ? Math.max(2F, 5F * zoom) : Math.max(1F, 1.6F * zoom));
+            MapStyle.glColour(rgb, pass == 0 ? alpha * 0.22F : alpha);
+            GL11.glBegin(GL11.GL_LINE_STRIP);
+            for (int i = 0; i <= steps; i++) {
+                float[] pt = MapStyle.curve(x0, y0, cx, cy, x1, y1, i / (float) steps);
+                GL11.glVertex2f(pt[0], pt[1]);
+            }
+            GL11.glEnd();
+        }
     }
 
-    void drawNodes(java.util.Set<String> done, long now, int mouseX, int mouseY) {
+    void drawNodes(java.util.Set<String> done, long now, int mouseX, int mouseY, String q) {
         float pulse = 0.55F + 0.45F * (float) Math.sin(now / 320.0);
         for (Research r : research) {
             Codex.State s = Codex.state(done, r);
             float cx = sx(r.col * CELL), cy = sy(r.row * CELL);
-            if (cx < mx0 - 20 || cx > mx1 + 20 || cy < my0 - 20 || cy > my1 + 20) continue;
+            if (cx < mx0 - 24 || cx > mx1 + 24 || cy < my0 - 24 || cy > my1 + 24) continue;
+            boolean match = matches(r, q);
+            int half = r.round ? 18 : 13;
             GL11.glPushMatrix();
             GL11.glTranslatef(cx, cy, 0);
             GL11.glScalef(zoom, zoom, 1);
@@ -265,13 +353,20 @@ public class GuiResearchMap extends GuiScreen {
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             mc.getTextureManager()
                 .bindTexture(MapStyle.WIDGETS);
-            if (s != Codex.State.LOCKED) { // glow: gold when done, a pulse of starlight when it can be unlocked
+            if (s != Codex.State.LOCKED && match) { // glow: gold when done, a pulse of starlight when learnable
                 MapStyle.glColour(MapStyle.colour(s), s == Codex.State.DONE ? 0.45F : 0.75F * pulse);
-                MapStyle.quad(-20, -20, 40, 40, 100, 0, 32, 32);
+                int g = half + 7;
+                MapStyle.quad(-g, -g, 2 * g, 2 * g, 100, 0, 32, 32);
+            }
+            if (!q.isEmpty() && match) { // a search hit: a bright ring
+                MapStyle.glColour(0xFFFFFF, 0.5F + 0.3F * pulse);
+                MapStyle.quad(-half - 5, -half - 5, 2 * half + 10, 2 * half + 10, 100, 0, 32, 32);
             }
             float shade = s == Codex.State.LOCKED ? 0.45F : 1F;
-            GL11.glColor4f(shade, shade, shade, 1F);
-            MapStyle.quad(-13, -13, 26, 26, r.round ? 74 : 48, 0, 26, 26);
+            float alpha = match ? 1F : 0.3F;
+            GL11.glColor4f(shade, shade, shade, alpha);
+            if (r.round) MapStyle.quad(-18, -18, 36, 36, 176, 0, 36, 36); // key research: the crystal-cut frame
+            else MapStyle.quad(-13, -13, 26, 26, 48, 0, 26, 26); // the brass ring
             GL11.glColor4f(1, 1, 1, 1);
             if (s == Codex.State.LOCKED && r.hidden) {
                 drawCenteredString(fontRendererObj, "?", 0, -4, 0x808090);
@@ -282,37 +377,55 @@ public class GuiResearchMap extends GuiScreen {
                 RenderHelper.disableStandardItemLighting();
                 GL11.glDisable(GL11.GL_LIGHTING);
                 GL11.glDisable(GL12.GL_RESCALE_NORMAL);
-                if (s == Codex.State.LOCKED) {
+                if (s == Codex.State.LOCKED || !match) {
                     GL11.glDisable(GL11.GL_DEPTH_TEST);
-                    Gui.drawRect(-9, -9, 9, 9, 0xA0101018);
+                    GL11.glEnable(GL11.GL_BLEND);
+                    Gui.drawRect(-9, -9, 9, 9, match ? 0xA0101018 : 0xC0101018);
                     GL11.glEnable(GL11.GL_DEPTH_TEST);
                 }
             }
             GL11.glPopMatrix();
-            if (inMap(mouseX, mouseY) && Math.abs(mouseX - cx) <= 13 * zoom && Math.abs(mouseY - cy) <= 13 * zoom)
+            if (inMap(mouseX, mouseY) && Math.abs(mouseX - cx) <= half * zoom && Math.abs(mouseY - cy) <= half * zoom)
                 hovered = r;
         }
         GL11.glColor4f(1, 1, 1, 1);
     }
 
-    void drawTabs(int mouseX, int mouseY) {
+    /** The tabs: the first half down the left side, the rest down the right. */
+    void drawTabs(int mouseX, int mouseY, String q) {
         List<ResearchTab> tabs = Codex.tabs();
+        int leftCount = (tabs.size() + 1) / 2;
         for (int i = 0; i < tabs.size(); i++) {
             ResearchTab t = tabs.get(i);
-            boolean chosen = t == tab;
-            int x = fx - (chosen ? 27 : 23), y = fy + 10 + i * 27;
+            boolean chosen = t == tab, right = i >= leftCount;
+            int row = right ? i - leftCount : i;
+            int x = right ? fx + fw - (chosen ? 2 : 6) : fx - (chosen ? 26 : 22), y = fy + 18 + row * 28;
             GL11.glColor4f(1, 1, 1, 1);
             GL11.glEnable(GL11.GL_BLEND);
             mc.getTextureManager()
                 .bindTexture(MapStyle.WIDGETS);
-            MapStyle.quad(x, y, 28, 24, chosen ? 28 : 0, 48, 28, 24);
-            Gui.drawRect(x + 2, y + 2, x + 4, y + 22, 0xFF000000 | MapStyle.accent(t.school));
+            MapStyle.quad(x, y, 28, 24, (right ? 56 : 0) + (chosen ? 28 : 0), 48, 28, 24);
+            int stripe = right ? x + 24 : x + 2;
+            Gui.drawRect(stripe, y + 2, stripe + 2, y + 22, 0xFF000000 | MapStyle.accent(t.school));
             if (t.icon != null) {
                 GL11.glEnable(GL12.GL_RESCALE_NORMAL);
                 RenderHelper.enableGUIStandardItemLighting();
-                itemRender.renderItemAndEffectIntoGUI(fontRendererObj, mc.getTextureManager(), t.icon, x + 7, y + 4);
+                itemRender.renderItemAndEffectIntoGUI(fontRendererObj, mc.getTextureManager(), t.icon, x + 6, y + 4);
                 RenderHelper.disableStandardItemLighting();
                 GL11.glDisable(GL11.GL_LIGHTING);
+            }
+            if (!q.isEmpty() && t != tab) { // a dot on tabs that have matches
+                boolean any = false;
+                for (Research r : Codex.inTab(t.id)) if (matches(r, q)) {
+                    any = true;
+                    break;
+                }
+                if (any) {
+                    GL11.glDisable(GL11.GL_DEPTH_TEST);
+                    int dx = right ? x + 20 : x + 4;
+                    Gui.drawRect(dx, y + 3, dx + 4, y + 7, 0xFFFFE080);
+                    GL11.glEnable(GL11.GL_DEPTH_TEST);
+                }
             }
             if (mouseX >= x && mouseX < x + 28 && mouseY >= y && mouseY < y + 24) hoveredTab = t;
         }
@@ -349,8 +462,37 @@ public class GuiResearchMap extends GuiScreen {
     }
 
     @Override
+    protected void keyTyped(char c, int key) {
+        if (key == Keyboard.KEY_ESCAPE) {
+            if (!search.getText()
+                .isEmpty()) {
+                search.setText("");
+                search.setFocused(false);
+            } else mc.displayGuiScreen(null);
+            return;
+        }
+        if (search.textboxKeyTyped(c, key)) return;
+        if (!search.isFocused() && c >= ' ' && c != 127) { // typing anywhere starts a search
+            search.setFocused(true);
+            search.textboxKeyTyped(c, key);
+            return;
+        }
+        super.keyTyped(c, key);
+    }
+
+    @Override
+    public void updateScreen() {
+        if (search != null) search.updateCursorCounter();
+    }
+
+    @Override
     protected void mouseClicked(int x, int y, int button) {
         super.mouseClicked(x, y, button);
+        search.mouseClicked(x, y, button);
+        if (button == 1 && x >= search.xPosition - 4 && x < mx1 && y >= hy0 && y < my0) { // right-click clears it
+            search.setText("");
+            return;
+        }
         if (button != 0) return;
         if (hoveredTab != null && hoveredTab != tab) {
             select(hoveredTab);

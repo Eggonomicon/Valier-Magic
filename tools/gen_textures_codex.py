@@ -101,21 +101,37 @@ def bevel_rect(d, box, outer, light, dark, width):
     d.rectangle(box, outline=outer)
 
 
+COPPER = (168, 96, 56)
+COPPER_DARK = (92, 48, 24)
+
+
 def widgets():
     img = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    # Frame 9-slice at (0, 0), 48 x 48, 16-pixel corners: brass band, dark inner lip, a star rivet in each corner.
-    bevel_rect(d, (0, 0, 47, 47), (40, 26, 10, 255), BRASS_LIGHT + (255,), BRASS_DARK + (255,), 5)
-    d.rectangle((5, 5, 42, 42), outline=(24, 16, 8, 255))
-    d.rectangle((6, 6, 41, 41), fill=(0, 0, 0, 0))
-    for cx, cy in ((7, 7), (40, 7), (7, 40), (40, 40)):
+    # Frame 9-slice at (0, 0), 48 x 48, 16-pixel corners, edges tiled: an outer dark line, a brass bevel, a copper
+    # channel (where the ember runes sit, drawn by the screen) and a thin inner brass lip.
+    d.rectangle((0, 0, 47, 47), fill=(30, 20, 10, 255))
+    bevel_rect(d, (1, 1, 46, 46), (30, 20, 10, 255), BRASS_LIGHT + (255,), BRASS_DARK + (255,), 3)
+    d.rectangle((4, 4, 43, 43), fill=COPPER_DARK + (255,))
+    for i in range(4, 10):  # the copper channel: darker toward its middle
+        t = abs(i - 6.5) / 3.5
+        c = mix(COPPER, COPPER_DARK, 1 - t)
+        d.rectangle((i, i, 47 - i, 47 - i), outline=c + (255,))
+    d.rectangle((10, 10, 37, 37), outline=BRASS_LIGHT + (255,))
+    d.rectangle((11, 11, 36, 36), outline=(24, 16, 8, 255))
+    d.rectangle((12, 12, 35, 35), fill=(0, 0, 0, 0))
+    for cx, cy in ((7, 7), (40, 7), (7, 40), (40, 40)):  # brass rosettes with a star rivet on the corners
+        d.ellipse((cx - 6, cy - 6, cx + 6, cy + 6), fill=BRASS + (255,), outline=BRASS_DARK + (255,))
         d.polygon([(cx, cy - 4), (cx + 1, cy - 1), (cx + 4, cy), (cx + 1, cy + 1), (cx, cy + 4), (cx - 1, cy + 1),
                    (cx - 4, cy), (cx - 1, cy - 1)], fill=BRASS_LIGHT + (255,))
         d.point((cx, cy), fill=(255, 255, 255, 255))
-    # Square node frame at (48, 0), 26 x 26.
-    bevel_rect(d, (48, 0, 73, 25), (30, 20, 8, 255), BRASS_LIGHT + (255,), BRASS_DARK + (255,), 3)
-    d.rectangle((51, 3, 70, 22), fill=(16, 14, 22, 235))
-    # Round node frame at (74, 0), 26 x 26.
+    # Brass ring node at (48, 0), 26 x 26: a copper rim inside brass, a dark well for the icon.
+    d.ellipse((48, 0, 73, 25), fill=(30, 20, 8, 255))
+    d.ellipse((49, 1, 72, 24), fill=BRASS + (255,))
+    d.ellipse((50, 2, 71, 23), outline=BRASS_LIGHT + (255,))
+    d.ellipse((52, 4, 69, 21), fill=COPPER_DARK + (255,))
+    d.ellipse((53, 5, 68, 20), fill=(16, 14, 22, 240))
+    # The older round frame at (74, 0) stays (other code may draw it).
     d.ellipse((74, 0, 99, 25), fill=(30, 20, 8, 255))
     d.ellipse((75, 1, 98, 24), fill=BRASS + (255,))
     d.ellipse((76, 2, 97, 23), outline=BRASS_LIGHT + (255,))
@@ -126,15 +142,44 @@ def widgets():
         d.ellipse((116 - r, 16 - r, 116 + r - 1, 16 + r - 1), fill=(255, 255, 255, a))
     # Star dot at (132, 0), 8 x 8.
     d.ellipse((133, 1, 138, 6), fill=(255, 255, 255, 90))
-    d.point((135, 3), fill=(255, 255, 255, 255))
-    d.point((136, 3), fill=(255, 255, 255, 255))
-    d.point((135, 4), fill=(255, 255, 255, 255))
-    d.point((136, 4), fill=(255, 255, 255, 255))
-    # Tabs at (0, 48): 28 x 24, plain and chosen (sticks out further, brighter).
+    for x, y in ((135, 3), (136, 3), (135, 4), (136, 4)):
+        d.point((x, y), fill=(255, 255, 255, 255))
+    # Major research frame at (176, 0), 36 x 36: a crystal-cut square with four brass spikes and starlight facets.
+    cx, cy = 193.5, 17.5
+    spikes = []
+    for k in range(8):
+        a = math.pi / 4 * k
+        r = 17.5 if k % 2 == 0 else 11.5
+        spikes.append((cx + r * math.cos(a - math.pi / 4), cy + r * math.sin(a - math.pi / 4)))
+    d.polygon(spikes, fill=BRASS_DARK + (255,), outline=(30, 20, 8, 255))
+    inner = [(cx + 0.82 * (x - cx), cy + 0.82 * (y - cy)) for x, y in spikes]
+    d.polygon(inner, fill=BRASS + (255,))
+    d.rectangle((183, 7, 204, 28), fill=(60, 70, 130, 255), outline=BRASS_LIGHT + (255,))
+    d.polygon([(184, 8), (203, 8), (193, 17)], fill=(84, 100, 170, 255))
+    d.polygon([(184, 27), (203, 27), (193, 18)], fill=(40, 48, 100, 255))
+    d.rectangle((186, 10, 201, 25), fill=(16, 14, 26, 240))
+    # Tabs at (0, 48): 28 x 24, plain and chosen; the right-side ones (mirrored) at (56, 48) and (84, 48).
     for i, (fill, edge) in enumerate((((54, 40, 30), BRASS_DARK), ((92, 70, 44), BRASS_LIGHT))):
         x = i * 28
         d.rounded_rectangle((x, 48, x + 27, 71), radius=4, fill=fill + (255,), outline=edge + (255,))
         d.line((x + 27, 49, x + 27, 70), fill=fill + (255,))
+        x = 56 + i * 28
+        d.rounded_rectangle((x, 48, x + 27, 71), radius=4, fill=fill + (255,), outline=edge + (255,))
+        d.line((x, 49, x, 70), fill=fill + (255,))
+    # Eight rune glyphs at (0, 96), 8 x 8 each, white (tinted ember when drawn): Valier's own marks.
+    glyphs = [
+        [(1, 1, 1, 6), (1, 1, 5, 1), (1, 4, 4, 4)],
+        [(3, 0, 3, 7), (0, 3, 6, 3), (1, 6, 5, 6)],
+        [(0, 6, 3, 1), (3, 1, 6, 6), (1, 4, 5, 4)],
+        [(1, 0, 1, 7), (5, 0, 5, 7), (1, 3, 5, 5)],
+        [(0, 1, 6, 1), (3, 1, 3, 6), (1, 6, 5, 6)],
+        [(1, 1, 5, 5), (5, 1, 1, 5), (3, 0, 3, 7)],
+        [(0, 3, 3, 0), (3, 0, 6, 3), (3, 0, 3, 7)],
+        [(1, 1, 5, 1), (5, 1, 5, 6), (1, 6, 5, 6), (1, 3, 3, 3)],
+    ]
+    for i, g in enumerate(glyphs):
+        for x0, y0, x1, y1 in g:
+            d.line((i * 8 + x0, 96 + y0, i * 8 + x1, 96 + y1), fill=(255, 255, 255, 255))
     img.save(os.path.join(OUT, 'widgets.png'))
 
 
@@ -165,14 +210,6 @@ def book():
     for cx, cy in ((4, 4), (251, 4), (4, 175), (251, 175)):
         d.ellipse((cx - 5, cy - 5, cx + 5, cy + 5), fill=BRASS + (255,), outline=BRASS_DARK + (255,))
         d.point((cx, cy), fill=BRASS_LIGHT + (255,))
-    # A starlight ribbon down from the top of the right page.
-    for y in range(0, 60):
-        for x in range(214, 222):
-            t = (x - 214) / 7
-            img.putpixel((x, y), mix(NIGHT, (70, 96, 180), 1 - abs(t - 0.5) * 2) + (255,))
-    d.polygon([(214, 60), (218, 55), (222, 60)], fill=(0, 0, 0, 0))
-    img.putpixel((218, 20), STAR + (255,))
-    img.putpixel((218, 34), STAR + (255,))
     # Arrows at (0, 184): next (18 x 10), previous, then their hover versions below; back (16 x 16) at (36, 184).
     for row, col in ((0, BRASS_DARK), (1, BRASS_LIGHT)):
         y = 184 + row * 12
@@ -184,6 +221,28 @@ def book():
         x = 36 + row * 16
         d.arc((x + 2, 186, x + 14, 198), 200, 520, fill=col + (255,), width=2)
         d.polygon([(x + 1, 190), (x + 6, 190), (x + 3, 194)], fill=col + (255,))
+    # A sunburst halo at (72, 184), 48 x 48, for a recipe's result: soft gold rays, drawn turning.
+    for k in range(16):
+        a = math.pi * 2 * k / 16
+        long = 23 if k % 2 == 0 else 16
+        x1, y1 = 96 + long * math.cos(a), 208 + long * math.sin(a)
+        xl, yl = 96 + 4 * math.cos(a + 0.18), 208 + 4 * math.sin(a + 0.18)
+        xr, yr = 96 + 4 * math.cos(a - 0.18), 208 + 4 * math.sin(a - 0.18)
+        d.polygon([(xl, yl), (x1, y1), (xr, yr)], fill=(255, 214, 120, 120 if k % 2 == 0 else 80))
+    for r in range(12, 0, -1):
+        d.ellipse((96 - r, 208 - r, 96 + r, 208 + r), fill=(255, 236, 180, int(140 * (1 - r / 12))))
+    d.ellipse((86, 198, 106, 218), outline=BRASS + (255,))
+    # Divider flourishes at (124, 184): a long one (96 x 8) and a short one (32 x 8) below it.
+    y = 188
+    d.line((126, y, 214, y), fill=BRASS_DARK + (255,))
+    d.polygon([(170, y - 3), (174, y), (170, y + 3), (166, y)], fill=BRASS_DARK + (255,))
+    for cx in (152, 188):
+        d.ellipse((cx - 2, y - 2, cx + 2, y + 2), outline=BRASS_DARK + (255,))
+    d.polygon([(124, y), (130, y - 2), (130, y + 2)], fill=BRASS_DARK + (255,))
+    d.polygon([(219, y), (213, y - 2), (213, y + 2)], fill=BRASS_DARK + (255,))
+    y = 198
+    d.line((126, y, 154, y), fill=BRASS_DARK + (255,))
+    d.polygon([(140, y - 3), (143, y), (140, y + 3), (137, y)], fill=BRASS_DARK + (255,))
     img.save(os.path.join(OUT, 'book.png'))
 
 

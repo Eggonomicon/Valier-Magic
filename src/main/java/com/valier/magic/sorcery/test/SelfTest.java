@@ -52,6 +52,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.infusion", () -> new Step(InfusionTest::run));
         SelfTests.register("sorcery.quests", () -> new Step(QuestTest::run));
         SelfTests.register("sorcery.eternal", () -> new Step(EternalTest::run));
+        SelfTests.register("sorcery.tiles", () -> new Step(TileMappingTest::run));
     }
 
     /** A step that does all its checks in {@link #begin()}. */

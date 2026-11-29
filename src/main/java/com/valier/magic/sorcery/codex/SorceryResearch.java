@@ -28,6 +28,7 @@ public final class SorceryResearch {
     private SorceryResearch() {}
 
     public static void register() {
+        recipeNotes();
         Codex.tab(BASICS, new ItemStack(SorceryItems.tome), "valiermagic.codex.tab.basics", School.SHARED, 0);
         Codex.tab(
             SORCERY,
@@ -464,6 +465,23 @@ public final class SorceryResearch {
         pages.add(Page.text(t("sorcery.eternal_tools.2")));
         pages.add(Page.note(t("sorcery.eternal_tools.note")));
         res.pages(pages.toArray(new Page[0]));
+    }
+
+    /** The codex's recipe pages: an altar recipe's starlight and time, and the Eternal step's costs. */
+    static void recipeNotes() {
+        Codex.recipeNote(result -> {
+            for (com.valier.magic.sorcery.altar.AltarRecipe r : com.valier.magic.sorcery.altar.AltarRecipes.all()) {
+                ItemStack o = r.output();
+                if (o == null || result == null
+                    || o.getItem() != result.getItem()
+                    || o.getItemDamage() != result.getItemDamage()) continue;
+                return net.minecraft.util.StatCollector.translateToLocalFormatted(
+                    "valiermagic.codex.note.altar",
+                    String.format("%,d", r.starlight),
+                    r.ticks / 20);
+            }
+            return null;
+        });
     }
 
     static Research r(String id, String tab, int col, int row, ItemStack icon) {

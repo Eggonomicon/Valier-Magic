@@ -56,17 +56,61 @@ final class MapStyle {
         t.draw();
     }
 
-    /** The brass frame (widgets 0,0 48 x 48, 16-pixel corners) around (x, y, w, h); the middle stays empty. */
+    /**
+     * The brass and copper frame (widgets 0,0 48 x 48, 16-pixel corners) around (x, y, w, h), its edges tiled so they
+     * keep their grain at any size; the middle stays empty.
+     */
     static void frame(int x, int y, int w, int h) {
         int c = 16;
         quad(x, y, c, c, 0, 0, c, c);
         quad(x + w - c, y, c, c, 32, 0, c, c);
         quad(x, y + h - c, c, c, 0, 32, c, c);
         quad(x + w - c, y + h - c, c, c, 32, 32, c, c);
-        quad(x + c, y, w - 2 * c, c, 16, 0, 16, c);
-        quad(x + c, y + h - c, w - 2 * c, c, 16, 32, 16, c);
-        quad(x, y + c, c, h - 2 * c, 0, 16, c, 16);
-        quad(x + w - c, y + c, c, h - 2 * c, 32, 16, c, 16);
+        for (int i = x + c; i < x + w - c; i += c) {
+            int n = Math.min(c, x + w - c - i);
+            quad(i, y, n, c, 16, 0, n, c);
+            quad(i, y + h - c, n, c, 16, 32, n, c);
+        }
+        for (int j = y + c; j < y + h - c; j += c) {
+            int n = Math.min(c, y + h - c - j);
+            quad(x, j, c, n, 0, 16, c, n);
+            quad(x + w - c, j, c, n, 32, 16, c, n);
+        }
+    }
+
+    /**
+     * Ember-lit runes carved along the frame's copper channel (7 pixels in from its outer edge): a glyph every 24
+     * pixels, each glowing in its own slow pulse. Bind {@link #WIDGETS} first.
+     */
+    static void runes(int x, int y, int w, int h, long now) {
+        GL11.glEnable(GL11.GL_BLEND);
+        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
+        int k = 0;
+        for (int i = x + 24; i < x + w - 28; i += 24, k++) {
+            rune(i, y + 3, k, now);
+            rune(i, y + h - 11, k + 3, now);
+        }
+        for (int j = y + 24; j < y + h - 28; j += 24, k++) {
+            rune(x + 3, j, k + 5, now);
+            rune(x + w - 11, j, k + 7, now);
+        }
+        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+        GL11.glColor4f(1, 1, 1, 1);
+    }
+
+    private static void rune(int x, int y, int k, long now) {
+        float glow = 0.45F + 0.4F * (float) Math.sin(now / 900.0 + k * 1.7);
+        glColour(EMBER_GLOW, glow);
+        int g = (k * 5 + 3) & 7;
+        quad(x, y, 8, 8, g * 8, 96, 8, 8);
+    }
+
+    static final int EMBER_GLOW = 0xFF9A3C;
+
+    /** Point t (0..1) of the quadratic curve p0 -> p1 bowed through control point c: {x, y}. */
+    static float[] curve(float x0, float y0, float cx, float cy, float x1, float y1, float t) {
+        float u = 1 - t;
+        return new float[] { u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1 };
     }
 
     /** What to do to unlock {@code r}, one line per unlock (shown while it is available). */

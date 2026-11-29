@@ -52,6 +52,10 @@ public final class SorceryDevShots {
         DevClient.add(new LateAges());
         DevClient.add(new CodexLate());
         if (com.valier.magic.client.dev.DevShots.WIKI) wiki();
+        DevClient.add(new CodexShot("sorcery-19-codex-entry.png", "sorcery.attunement", 0, null));
+        DevClient.add(new CodexShot("sorcery-20-codex-eternal.png", "sorcery.eternal_tools", 0, null));
+        DevClient.add(new CodexShot("sorcery-21-codex-recipe.png", "sorcery.starmetal_lens", 0, null));
+        DevClient.add(new CodexShot("sorcery-22-codex-search.png", null, 0, "altar"));
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -154,6 +158,8 @@ public final class SorceryDevShots {
      * cards, the Eternal grid; and the altar recipes for the data dump.
      */
     static void wiki() {
+        DevClient.add(new CelestialScene()); // scenes first: the block shots move the player away
+        DevClient.add(new EternalMenu());
         Object[][] blocks = { { "wiki-sorcery-ember-lens.png", SorceryBlocks.lens, 1 },
             { "wiki-sorcery-generator-mk4.png", SorceryBlocks.starlightGenerator, 3 },
             { "wiki-sorcery-relay.png", SorceryBlocks.starlightNode, 1 },
@@ -177,30 +183,29 @@ public final class SorceryDevShots {
                 () -> SorceryItems.gems[1].make(3, new ItemRockCrystal.Props(360, 90, 60))));
         DevClient.add(com.valier.magic.client.dev.DevShots.tooltip("wiki-sorcery-infused-tooltip.png", () -> {
             ItemStack head = com.valier.magic.embers.forged.ToolParts
-                .make(com.valier.magic.embers.forged.ToolParts.HEAD_PICKAXE, "Steel");
-            ItemStack binding = com.valier.magic.embers.forged.ToolParts
-                .make(com.valier.magic.embers.forged.ToolParts.BINDING, "Starmetal");
+                .make(com.valier.magic.embers.forged.ToolParts.HEAD_PICKAXE, "Titanium");
             ItemStack attuned = com.valier.magic.sorcery.socket.SorceryTraits.attune(
                 head,
                 com.valier.magic.sorcery.sky.Constellations.byName("evorsio"),
                 com.valier.magic.sorcery.socket.SorceryTraits.ALTAR_LEVEL);
+            return attuned != null ? attuned : head;
+        }));
+        DevClient.add(com.valier.magic.client.dev.DevShots.tooltip("wiki-sorcery-starlit-tooltip.png", () -> {
+            ItemStack binding = com.valier.magic.embers.forged.ToolParts
+                .make(com.valier.magic.embers.forged.ToolParts.BINDING, "Steel");
             ItemStack soaked = binding;
-            for (int i = 0; i < 4 && soaked != null; i++)
-                soaked = com.valier.magic.sorcery.socket.SorceryTraits.soak(soaked);
-            ItemStack tool = com.valier.magic.embers.forged.ForgedTools.assemble(
-                attuned != null ? attuned : head,
-                soaked != null ? soaked : binding,
-                com.valier.magic.embers.forged.ToolParts
-                    .make(com.valier.magic.embers.forged.ToolParts.HANDLE, "Steel"));
-            return tool != null ? tool : head;
+            for (int i = 0; i < 6; i++) {
+                ItemStack next = com.valier.magic.sorcery.socket.SorceryTraits.soak(soaked);
+                if (next == null) break;
+                soaked = next;
+            }
+            return soaked;
         }));
         DevClient.add(com.valier.magic.client.dev.DevShots.tooltip("wiki-sorcery-eternal-tooltip.png", () -> {
             ItemStack t = eternalReady();
             ItemStack e = t == null ? null : com.valier.magic.embers.forged.ForgedTools.withEternal(t);
             return e != null ? e : new ItemStack(SorceryBlocks.celestialAltar);
         }));
-        DevClient.add(new CelestialScene());
-        DevClient.add(new EternalMenu());
         com.valier.magic.client.dev.WikiDump.addRecipeSource("sorcery_altars", SorceryDevShots::altarRecipes);
     }
 
@@ -591,6 +596,58 @@ public final class SorceryDevShots {
             }
             if (t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
             return open && t >= 40;
+        }
+    }
+
+    /**
+     * A codex screen with every Starlight research shown as known: a research's pages at a spread, or (research null)
+     * the map with a search typed in.
+     */
+    static final class CodexShot implements DevClient.Shot {
+
+        final String file, research, query;
+        final int spread;
+
+        CodexShot(String file, String research, int spread, String query) {
+            this.file = file;
+            this.research = research;
+            this.spread = spread;
+            this.query = query;
+        }
+
+        @Override
+        public String file() {
+            return file;
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            if (t == 5) {
+                mc.ingameGUI.getChatGUI()
+                    .clearChatMessages();
+                com.valier.magic.codex.client.CodexClient.showTabAs("sorcery", com.valier.magic.codex.Codex.State.DONE);
+                com.valier.magic.codex.client.CodexClient.showTabAs("basics", com.valier.magic.codex.Codex.State.DONE);
+                if (research != null) com.valier.magic.codex.client.CodexClient.openPage(research, spread);
+                else {
+                    com.valier.magic.codex.client.GuiResearchMap.presetSearch(query);
+                    com.valier.magic.codex.client.GuiResearchMap.centerOn("sorcery", 12, 0, 0.8F);
+                    com.valier.magic.codex.client.CodexClient.open("sorcery");
+                }
+            }
+            if (t % 10 == 0) DevClient.mouse(mc, mc.displayWidth - 4, mc.displayHeight - 4);
+            return t >= 30 && mc.currentScreen != null;
+        }
+
+        @Override
+        public void after(Minecraft mc) {
+            mc.displayGuiScreen(null);
+            com.valier.magic.codex.client.CodexClient.clearShown();
+            com.valier.magic.codex.client.GuiResearchMap.presetSearch("");
         }
     }
 
