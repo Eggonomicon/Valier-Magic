@@ -142,3 +142,6 @@ Small Ruin sites (feature version 2), after Valier Sorcery's live-copy run found
 - Fresh RWG2_CONTINENTS world (seed 20261130): spawn generation placed 2 Small Ruins in new chunks, 0 rejected.
 - Flat test world: core.retrogen 18, core.gtbridge 7, core.guard 19, embers.ruins 10, embers.golem 4,
   embers.iv.machines 25 checks, 0 failed.
+
+Merged tree (embers 33cd569 = Sorcery's 1bdb7ca + the Small Ruin change), release jar 1.0.0, Valier Tweaks 2.4.0,
+vmagic selftest all: RUN DONE: 98 steps, 1686 checks, 0 failed steps []
