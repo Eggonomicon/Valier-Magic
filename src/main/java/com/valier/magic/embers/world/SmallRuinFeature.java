@@ -37,7 +37,7 @@ public class SmallRuinFeature extends Feature {
         { "       ", "       ", "  AAA  ", "  ALA  ", "  AAA  ", "       ", "       " } };
 
     public SmallRuinFeature() {
-        super(ID, 1);
+        super(ID, 2); // 2: the site search scans whole columns (version 1 found a site in too few real chunks)
     }
 
     @Override
@@ -49,22 +49,81 @@ public class SmallRuinFeature extends Feature {
     public Result generate(World w, int cx, int cz, Random rand, boolean retro) {
         if (!StructurePlacer.isCandidate(w, ID, cx, cz, EmbersConfig.ruinRegion, 1, EmbersConfig.ruinChance))
             return Result.NOTHING;
-        // a few tries for a stone spot next to a cave, Embers-style; the ruin's 7x7 stays inside this chunk
-        for (int attempt = 0; attempt < 12; attempt++) {
-            int x = (cx << 4) + 3 + rand.nextInt(10), z = (cz << 4) + 3 + rand.nextInt(10);
-            int top = w.getChunkFromChunkCoords(cx, cz)
-                .getHeightValue(x & 15, z & 15);
-            if (top < 20) continue;
-            int y = 8 + rand.nextInt(Math.max(1, Math.min(top - 12, 60) - 8));
-            if (!isStone(w, x, y, z) || !nearCave(w, x, y, z)) continue;
-            int bx = x - 3, by = y - 2, bz = z - 3;
-            return StructurePlacer
-                .place(w, ID, cx, cz, bx, by, bz, bx + 6, by + 5, bz + 6, retro, ww -> build(ww, bx, by, bz));
-        }
-        return Result.NOTHING;
+        int[] at = findSite(w, cx, cz, rand);
+        if (at == null) return Result.NOTHING;
+        int bx = at[0] - 3, by = at[1] - 2, bz = at[2] - 3; // the ruin's 7x7 stays inside this chunk
+        return StructurePlacer
+            .place(w, ID, cx, cz, bx, by, bz, bx + 6, by + 5, bz + 6, retro, ww -> build(ww, bx, by, bz));
     }
 
-    static boolean isStone(World w, int x, int y, int z) {
+    /**
+     * A site in chunk (cx, cz): {x, y, z, cave}, from y 8 up to 12 below the surface (60 at most); null if none.
+     * <ol>
+     * <li>Beside a cave first (Embers' rule: a stone block with air 3 or 4 blocks away along an axis). Each of 12
+     * seeded
+     * tries takes a column and looks along all of it from a seeded height. cave = 1.</li>
+     * <li>Else buried in solid natural stone, found by mining (cave = 0): Realistic World Gen, Valier's world type, has
+     * almost no caves (63 air blocks to 104,459 stone in 64 chunks at that depth), so the cave rule alone placed no
+     * ruin
+     * there. 12 more seeded tries for a spot whose whole 7x7x6 box is stone.</li>
+     * </ol>
+     * Reads only loaded chunks. The structure guard still checks the box and its margin before anything is placed.
+     */
+    public static int[] findSite(World w, int cx, int cz, Random rand) {
+        net.minecraft.world.chunk.Chunk c = WorldUtil.chunkIfLoaded(w, cx, cz);
+        if (c == null) return null;
+        for (int attempt = 0; attempt < 12; attempt++) {
+            int lx = 3 + rand.nextInt(10), lz = 3 + rand.nextInt(10);
+            int x = (cx << 4) + lx, z = (cz << 4) + lz;
+            int span = span(c, lx, lz);
+            if (span <= 0) continue;
+            int start = rand.nextInt(span);
+            for (int i = 0; i < span; i++) {
+                int y = 8 + (start + i) % span;
+                if (isStone(w, x, y, z) && nearCave(w, x, y, z)) return new int[] { x, y, z, 1 };
+            }
+        }
+        for (int attempt = 0; attempt < 12; attempt++) {
+            int lx = 3 + rand.nextInt(10), lz = 3 + rand.nextInt(10);
+            int x = (cx << 4) + lx, z = (cz << 4) + lz;
+            int span = span(c, lx, lz);
+            if (span <= 0) continue;
+            int y = 8 + rand.nextInt(span);
+            if (solidBox(w, x - 3, y - 2, z - 3)) return new int[] { x, y, z, 0 };
+        }
+        return null;
+    }
+
+    /** Heights a site may take in a column: from y 8 up to 12 below the surface, 60 at most (0 if none). */
+    private static int span(net.minecraft.world.chunk.Chunk c, int lx, int lz) {
+        int top = surface(c, lx, lz);
+        return top < 20 ? 0 : Math.min(top - 12, 60) - 8;
+    }
+
+    /**
+     * Every block of the ruin's 7x7x6 box at (bx, by, bz) is natural stone (checked on a 3-block grid and the edges).
+     */
+    static boolean solidBox(World w, int bx, int by, int bz) {
+        for (int dx = 0; dx <= 6; dx += 3) for (int dy = 0; dy <= 5; dy += 5)
+            for (int dz = 0; dz <= 6; dz += 3) if (!isStone(w, bx + dx, by + dy, bz + dz)) return false;
+        for (int dy = 1; dy <= 4; dy++) if (!isStone(w, bx + 3, by + dy, bz + 3)) return false;
+        return true;
+    }
+
+    /**
+     * The height above the column's top opaque block. The chunk's height map is used when it has one; freshly generated
+     * Realistic World Gen chunks (Valier's world type) have none yet, so then the column is scanned.
+     */
+    public static int surface(net.minecraft.world.chunk.Chunk c, int lx, int lz) {
+        int h = c.getHeightValue(lx, lz);
+        if (h > 0) return h;
+        for (int y = c.getTopFilledSegment() + 15; y > 0; y--) if (c.getBlock(lx, y, lz)
+            .getMaterial()
+            .isOpaque()) return y + 1;
+        return 0;
+    }
+
+    public static boolean isStone(World w, int x, int y, int z) {
         Block b = w.getBlock(x, y, z);
         return b == Blocks.stone || b.isReplaceableOreGen(w, x, y, z, Blocks.stone)
             || NaturalBlocks.isNatural(b, w.getBlockMetadata(x, y, z))
@@ -72,7 +131,7 @@ public class SmallRuinFeature extends Feature {
     }
 
     /** Embers' rule: air 3 or 4 blocks away along an axis. Only looks inside loaded chunks. */
-    static boolean nearCave(World w, int x, int y, int z) {
+    public static boolean nearCave(World w, int x, int y, int z) {
         int[][] d = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
         for (int[] o : d) for (int n = 3; n <= 4; n++) {
             int ax = x + o[0] * n, az = z + o[1] * n;
