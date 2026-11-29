@@ -127,7 +127,7 @@ public final class QuestInstaller {
                 IQuest q = QuestDatabase.INSTANCE.get(e.id);
                 if (q == null) continue;
                 NBTTagCompound p = q.writeProgressToNBT(new NBTTagCompound(), null);
-                if (p.hasNoTags()) continue;
+                if (p.hasNoTags() || p.equals(emptyProgress(e.tag))) continue; // nobody has started it
                 STASH.put(e.id, p);
                 n++;
             }
@@ -207,6 +207,13 @@ public final class QuestInstaller {
         return ids;
     }
 
+    /** The progress NBT of a quest nobody has started (to tell real progress from none). */
+    static NBTTagCompound emptyProgress(NBTTagCompound definition) {
+        QuestInstance q = new QuestInstance();
+        q.readFromNBT(definition);
+        return q.writeProgressToNBT(new NBTTagCompound(), null);
+    }
+
     /** A quest's definition as BetterQuesting writes it (no id, no progress), to compare with. */
     static NBTTagCompound canonicalQuest(NBTTagCompound tag) {
         QuestInstance q = new QuestInstance();
@@ -273,10 +280,9 @@ public final class QuestInstaller {
             List<UUID> restore = new ArrayList<>();
             for (Entry e : b.quests) {
                 IQuest have = qdb.get(e.id);
-                if (have != null && STASH.containsKey(e.id)
-                    && have.writeProgressToNBT(new NBTTagCompound(), null)
-                        .hasNoTags())
-                    restore.add(e.id);
+                if (have == null || !STASH.containsKey(e.id)) continue;
+                NBTTagCompound now = have.writeProgressToNBT(new NBTTagCompound(), null);
+                if (now.hasNoTags() || now.equals(emptyProgress(e.tag))) restore.add(e.id);
             }
             r.restorable = restore.size();
             if (dryRun) return finish(r);

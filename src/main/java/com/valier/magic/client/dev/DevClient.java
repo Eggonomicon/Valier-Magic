@@ -81,6 +81,7 @@ public final class DevClient {
     }
 
     public static void register() {
+        if (DevShots.WIKI) DevStubs.register(); // stand-ins for the quest rewards' GTNH items
         DevClient d = new DevClient();
         FMLCommonHandler.instance()
             .bus()
@@ -202,6 +203,8 @@ public final class DevClient {
         shotTicks++;
         if (shotTicks == 0 && (mc.currentScreen instanceof GuiIngameMenu || mc.currentScreen instanceof GuiChat))
             mc.displayGuiScreen(null);
+        if (shotTicks == 0) mc.ingameGUI.getChatGUI()
+            .clearChatMessages(); // no chat lines over a shot
         mc.gameSettings.hideGUI = s.hideGui();
         mc.thePlayer.capabilities.isFlying = true;
         boolean ready;
