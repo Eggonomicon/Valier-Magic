@@ -70,6 +70,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void onClearsky(int dim, int[] zones) {
+        com.valier.magic.sorcery.confluence.client.ClientClearsky.set(dim, zones);
+    }
+
+    @Override
     public void onSky(SkyMessage m) {
         skySeed = m.skySeed;
         starlit = m.starlit;

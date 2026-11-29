@@ -58,6 +58,7 @@ public final class ConfluenceSorceryTests {
         SelfTests.register("sorcery.c11.callings", Callings::new);
         SelfTests.register("sorcery.c11.bosses", Bosses::new);
         SelfTests.register("sorcery.c11.bossperf", BossPerf::new);
+        SelfTests.register("sorcery.c11.rites", RiteTests::new);
     }
 
     // ------------------------------------------------------------------ the arena
@@ -231,11 +232,9 @@ public final class ConfluenceSorceryTests {
                 "new moon: the Starless may be called");
             check(ConfluenceBosses.blocked(w, x, y, z, "starfallen_knight", team) != null, "...and the Knight not");
             check(ConfluenceBosses.blocked(w, x, y, z, "aurora_serpent", team) == null, "open sky: the Serpent may");
-            w.setBlock(x, y + 6, z, Blocks.glass);
-            check(
-                ConfluenceBosses.blocked(w, x, y, z, "aurora_serpent", team)
-                    .contains("open sky"),
-                "a roof over the stone stops the Serpent");
+            w.setBlock(x, y + 6, z, Blocks.stone); // (glass lets the sky through, as in vanilla)
+            String roof = ConfluenceBosses.blocked(w, x, y, z, "aurora_serpent", team);
+            check(roof != null && roof.contains("open sky"), "a stone roof over the stone stops the Serpent: " + roof);
             w.setBlockToAir(x, y + 6, z);
             // open ground
             TestArea.fill(w, x - 4, y + 1, z - 4, x + 4, y + 2, z + 4, Blocks.stone, 0);

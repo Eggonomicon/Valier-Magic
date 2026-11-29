@@ -113,6 +113,56 @@ final class ConfluenceRecipes {
                 plate(MagicMaterial.COSMIC_SUNSTEEL, 4),
                 circuits(9, 2),
                 first("gemConstellation", 4)));
+        // the sky rites' centres: that age's alloy plates and circuits, a Starmetal lens, and something of the sky
+        ItemStack aqua = ItemComponent.make(ItemComponent.AQUAMARINE, 1);
+        ItemStack clock = new ItemStack(net.minecraft.init.Items.clock),
+            feather = new ItemStack(net.minecraft.init.Items.feather);
+        all.add(new Focus(3, "clearsky_focus", first("plateStainlessSteel", 2), circuits(3, 1), lens, n(aqua, 2)));
+        all.add(
+            new Focus(
+                4,
+                "weather_clear_focus",
+                plate(MagicMaterial.SUNSTEEL, 2),
+                circuits(4, 1),
+                lens,
+                first("dustGlowstone", 4)));
+        all.add(new Focus(4, "weather_rain_focus", plate(MagicMaterial.SUNSTEEL, 2), circuits(4, 1), lens, n(aqua, 4)));
+        all.add(
+            new Focus(
+                4,
+                "weather_storm_focus",
+                plate(MagicMaterial.SUNSTEEL, 2),
+                circuits(4, 1),
+                lens,
+                n(aqua, 2),
+                first("dustRedstone", 4)));
+        all.add(new Focus(4, "skyward_focus", plate(MagicMaterial.SUNSTEEL, 4), circuits(4, 2), lens, n(feather, 8)));
+        all.add(
+            new Focus(
+                5,
+                "dawn_focus",
+                plate(MagicMaterial.ASTRALITE, 2),
+                circuits(5, 1),
+                lens,
+                clock,
+                first("dustGlowstone", 4)));
+        all.add(
+            new Focus(
+                5,
+                "dusk_focus",
+                plate(MagicMaterial.ASTRALITE, 2),
+                circuits(5, 1),
+                lens,
+                clock,
+                first("dustObsidian", 4)));
+        all.add(
+            new Focus(
+                7,
+                "vigil_focus",
+                plate(MagicMaterial.NOVA_ALLOY, 4),
+                circuits(7, 2),
+                first("gemConstellation", 4),
+                n(lens, 2)));
         for (Focus f : all) {
             List<ItemStack> in = new ArrayList<>();
             boolean ok = true;

@@ -177,6 +177,25 @@ public final class ConfluenceBosses {
         return null;
     }
 
+    /** A live boss called at the stone (x, y, z) of this world (one per circle), or null. */
+    public static EntityConfluenceBoss aliveAt(World w, int x, int y, int z) {
+        for (Map.Entry<EntityConfluenceBoss, Long> e : LIVE.entrySet()) {
+            EntityConfluenceBoss b = e.getKey();
+            if (b == null || b.isDead || b.worldObj != w || w.getTotalWorldTime() - e.getValue() > 40) continue;
+            if (b.homeX() == x && b.homeY() == y && b.homeZ() == z) return b;
+        }
+        return null;
+    }
+
+    /** True if every entity of boss {@code id} has a free spot in the arena (nothing is spawned). */
+    public static boolean canPlace(World w, int x, int y, int z, String id) {
+        BossDef d = DEFS.get(id);
+        if (d == null) return false;
+        EntityConfluenceBoss[] bs = d.factory.apply(w);
+        for (int i = 0; i < bs.length; i++) if (spot(w, bs[i], x, y, z, i * Math.PI) == null) return false;
+        return true;
+    }
+
     // ------------------------------------------------------------------ calling
 
     /**
@@ -262,6 +281,7 @@ public final class ConfluenceBosses {
             b.setLocationAndAngles(spot[0], spot[1], spot[2], w.rand.nextFloat() * 360f, 0f);
             b.onSummoned();
             w.spawnEntityInWorld(b);
+            seen(b); // counts at once (for the cap and one boss per circle), not only after its first second
             out.add(b);
         }
         for (EntityConfluenceBoss b : out) b.linkPair(out);

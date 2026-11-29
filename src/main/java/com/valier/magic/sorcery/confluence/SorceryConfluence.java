@@ -59,10 +59,21 @@ public final class SorceryConfluence {
         EntityRegistry.registerModEntity(EntityBossBolt.class, "boss_bolt", id++, mod, 64, 5, true);
 
         MinecraftForge.EVENT_BUS.register(new Events());
+        com.valier.magic.sorcery.confluence.sky.SkyRiteEvents sky = new com.valier.magic.sorcery.confluence.sky.SkyRiteEvents();
+        MinecraftForge.EVENT_BUS.register(sky); // falls after Skyward
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(sky); // ticks, logins, dimension changes
+        com.valier.magic.sorcery.ValierSorcery.NET.registerMessage(
+            com.valier.magic.sorcery.confluence.sky.ClearskyMessage.Handler.class,
+            com.valier.magic.sorcery.confluence.sky.ClearskyMessage.class,
+            3,
+            cpw.mods.fml.relauncher.Side.CLIENT);
     }
 
     public static void init() {
         ConfluenceRecipes.crafting();
+        com.valier.magic.sorcery.confluence.rites.SorceryRites.register(); // the rites and the ring's starlight
     }
 
     public static void postInit() {

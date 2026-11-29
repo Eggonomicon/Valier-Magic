@@ -26,7 +26,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Starmetal (meta 1, HV, for the larger rings). They rest on a solid block, glow faintly and have no collision box.
  * The circle's ring check asks {@link #art} and {@link #grade}.
  */
-public class BlockStarInlay extends Block {
+public class BlockStarInlay extends Block implements com.valier.magic.confluence.IInlay {
 
     public static final String[] GRADES = { "rock_crystal", "starmetal" };
     public static final int ART_STAR = 2;
@@ -48,11 +48,13 @@ public class BlockStarInlay extends Block {
     }
 
     /** Inlay art: always star (the ember half is Embers' block). */
+    @Override
     public int art(IBlockAccess w, int x, int y, int z) {
         return ART_STAR;
     }
 
     /** 1 = Rock Crystal, 2 = Starmetal. */
+    @Override
     public int grade(IBlockAccess w, int x, int y, int z) {
         return Math.min(GRADES.length, w.getBlockMetadata(x, y, z) + 1);
     }

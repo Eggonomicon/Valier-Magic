@@ -73,6 +73,7 @@ Valier Magic's own work under the GPLv3.
 | `src/main/lang/core.lang` | Shared names: the creative tab, sockets | Valier's own words |
 | `src/main/lang/codex.lang` | The Codex screens, hints, tabs and the Basics and Sorcery research | Valier's own words |
 | `src/main/lang/sorcery.lang` | The starlight school's names, tooltips and pages | Valier's own words (constellation names follow Astral Sorcery; see `NOTICE-ASTRAL.txt`) |
+| `src/main/lang/sorcery_confluence.lang` | Sorcery's 1.1 Confluence pieces: star inlays, rite foci, sky rites, Callings, bosses and trophies | Valier's own words |
 | `src/main/lang/embers_codex.lang` | Embers Codex additions | Valier's own words |
 | `src/main/lang/embers_confluence.lang` | Confluence (both schools) names and research | Valier's own words |
 | `src/main/lang/embers_forged.lang` | Forged tools, parts and traits | Valier's own words |
@@ -93,6 +94,11 @@ Valier Magic's own work under the GPLv3.
 
 Each script draws its files from code alone: no image is read as input, so nothing is copied or traced. Run a script to
 draw its files again; the check above proves the committed files are its output.
+
+One layout note: `textures/entity/sorcery/cinder_warden.png` and `textures/entity/sorcery/hollow_colossus.png` (drawn by
+`tools/gen_textures_sorcery_confluence.py`) are laid out for Embers' Ancient Golem model, `RenderGolem.Model`, a port of
+Embers Rekindled's ModelGolem (MIT, `LICENSE-EMBERS.txt`). The two bosses are drawn with that model at 1.6x and 2.6x;
+only its UV layout is followed, and no golem texture is used.
 
 <!-- generated:begin (tools/check_provenance.py --write) -->
 
@@ -332,6 +338,45 @@ Sorcery: the textures its block models use.
 - `textures/models/sorcery/crystal.png`
 - `textures/models/sorcery/crystal_celestial.png`
 - `textures/models/sorcery/glow.png`
+
+### `tools/gen_textures_sorcery_confluence.py` (35 files)
+Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
+
+- `textures/blocks/sorcery/confluence/star_inlay_rock_crystal.png`
+- `textures/blocks/sorcery/confluence/star_inlay_side.png`
+- `textures/blocks/sorcery/confluence/star_inlay_starmetal.png`
+- `textures/entity/sorcery/aurora_serpent.png`
+- `textures/entity/sorcery/cinder_warden.png`
+- `textures/entity/sorcery/dissonant.png`
+- `textures/entity/sorcery/forge_father.png`
+- `textures/entity/sorcery/hollow_colossus.png`
+- `textures/entity/sorcery/starfallen_knight.png`
+- `textures/entity/sorcery/starless.png`
+- `textures/entity/sorcery/twin_ember.png`
+- `textures/entity/sorcery/twin_star.png`
+- `textures/items/sorcery/confluence/focus_aurora_focus.png`
+- `textures/items/sorcery/confluence/focus_broken_automaton_core.png`
+- `textures/items/sorcery/confluence/focus_celestial_focus.png`
+- `textures/items/sorcery/confluence/focus_clearsky_focus.png`
+- `textures/items/sorcery/confluence/focus_dawn_focus.png`
+- `textures/items/sorcery/confluence/focus_dusk_focus.png`
+- `textures/items/sorcery/confluence/focus_ember_focus.png`
+- `textures/items/sorcery/confluence/focus_skyward_focus.png`
+- `textures/items/sorcery/confluence/focus_star_focus.png`
+- `textures/items/sorcery/confluence/focus_starmetal_lens_focus.png`
+- `textures/items/sorcery/confluence/focus_unbalanced_focus.png`
+- `textures/items/sorcery/confluence/focus_vigil_focus.png`
+- `textures/items/sorcery/confluence/focus_weather_clear_focus.png`
+- `textures/items/sorcery/confluence/focus_weather_rain_focus.png`
+- `textures/items/sorcery/confluence/focus_weather_storm_focus.png`
+- `textures/items/sorcery/confluence/trophy_aurora_scale.png`
+- `textures/items/sorcery/confluence/trophy_colossus_gear.png`
+- `textures/items/sorcery/confluence/trophy_dissonant_shard.png`
+- `textures/items/sorcery/confluence/trophy_forge_fathers_hammerhead.png`
+- `textures/items/sorcery/confluence/trophy_starfallen_crest.png`
+- `textures/items/sorcery/confluence/trophy_starless_core.png`
+- `textures/items/sorcery/confluence/trophy_twin_heart.png`
+- `textures/items/sorcery/confluence/trophy_wardens_heart.png`
 
 ### `tools/gen_models_sorcery.py` (23 files)
 Sorcery: the JSON block models.

@@ -23,6 +23,9 @@ public class CommonProxy {
 
     public void onKnowledge(KnowledgeMessage message) {}
 
+    /** Client: the Clearsky zones of the player's dimension (x, z, radius triples). */
+    public void onClearsky(int dim, int[] zones) {}
+
     /** Client-side screens (the Luminous Crafting Table's menu, the Astral Tome); null on the server. */
     public Object clientGui(int id, EntityPlayer player, World world, int x, int y, int z) {
         return null;

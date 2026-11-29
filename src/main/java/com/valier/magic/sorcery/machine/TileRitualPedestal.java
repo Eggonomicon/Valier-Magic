@@ -2,28 +2,18 @@ package com.valier.magic.sorcery.machine;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockCrops;
-import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
-import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.potion.Potion;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.AxisAlignedBB;
-import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
@@ -59,7 +49,7 @@ import com.valier.magic.sorcery.socket.ItemConstellationGem;
  * runs on {@link MagicScheduler}, once a second, and sleeps without a gem.
  */
 public class TileRitualPedestal extends TileEntity
-    implements MagicScheduler.Worker, IStarlightHandler, IEmberStorage, IEmberPacketTarget {
+    implements MagicScheduler.Worker, IStarlightHandler, IEmberStorage, IEmberPacketTarget, PedestalRituals.RitualSite {
 
     // ---- what the client renderer shows (StarModel): sent only when it changes
     /** Client: the render state and the item the renderer shows, from the server. */
@@ -252,176 +242,39 @@ public class TileRitualPedestal extends TileEntity
 
     /** One second of the ritual for constellation {@code name}; returns how many things it did. */
     int ritual(String name, int r, boolean fed) {
-        World w = worldObj;
-        AxisAlignedBB box = AxisAlignedBB
-            .getBoundingBox(xCoord - r, yCoord - 3, zCoord - r, xCoord + r + 1, yCoord + 4, zCoord + r + 1);
-        int done = 0, budget = fed ? 8 : 4;
-        switch (name) {
-            case "aevitas": { // growth: random spots around, up to the budget of growth steps
-                for (int i = 0; i < budget * 6 && done < budget; i++) {
-                    int x = xCoord + w.rand.nextInt(2 * r + 1) - r, z = zCoord + w.rand.nextInt(2 * r + 1) - r;
-                    for (int y = yCoord - 2; y <= yCoord + 2; y++) {
-                        Block b = w.getBlock(x, y, z);
-                        if (b instanceof IGrowable && ((IGrowable) b).func_149851_a(w, x, y, z, false)) {
-                            ((IGrowable) b).func_149853_b(w, w.rand, x, y, z);
-                            done++;
-                            break;
-                        }
-                    }
-                }
-                return done;
-            }
-            case "pelotrum": { // harvest: ripe crops reaped (drops kept) and replanted
-                for (int x = xCoord - r; x <= xCoord + r && done < budget; x++)
-                    for (int z = zCoord - r; z <= zCoord + r && done < budget; z++)
-                        for (int y = yCoord - 2; y <= yCoord + 2; y++) {
-                            Block b = w.getBlock(x, y, z);
-                            if (!(b instanceof BlockCrops) || w.getBlockMetadata(x, y, z) < 7) continue;
-                            ArrayList<ItemStack> drops = b.getDrops(w, x, y, z, 7, 0);
-                            for (ItemStack d : drops) if (d.getItem() instanceof net.minecraftforge.common.IPlantable) { // one
-                                                                                                                         // seed
-                                                                                                                         // sows
-                                                                                                                         // again
-                                d.stackSize--;
-                                break;
-                            }
-                            w.setBlockMetadataWithNotify(x, y, z, 0, 3);
-                            for (ItemStack d : drops) if (d.stackSize > 0) store(d);
-                            done++;
-                        }
-                return done;
-            }
-            case "fornax": { // smelting field
-                @SuppressWarnings("unchecked")
-                List<EntityItem> items = w.getEntitiesWithinAABB(EntityItem.class, box);
-                for (EntityItem e : items) {
-                    if (done >= budget || e.isDead) continue;
-                    ItemStack s = e.getEntityItem(), out = FurnaceRecipes.smelting()
-                        .getSmeltingResult(s);
-                    if (out == null) continue;
-                    ItemStack o = out.copy();
-                    o.stackSize = Math.min(o.getMaxStackSize(), out.stackSize * s.stackSize);
-                    e.setEntityItemStack(o);
-                    done++;
-                }
-                return done;
-            }
-            case "vorux": { // drain: hostile creatures hurt
-                @SuppressWarnings("unchecked")
-                List<EntityLivingBase> mobs = w.getEntitiesWithinAABB(EntityLivingBase.class, box);
-                for (EntityLivingBase m : mobs) if (m instanceof IMob && done < budget * 2) {
-                    m.attackEntityFrom(DamageSource.magic, fed ? 4F : 2F);
-                    done++;
-                }
-                return done;
-            }
-            case "armara":
-            case "vicio": { // players around: protected, or quickened
-                @SuppressWarnings("unchecked")
-                List<EntityPlayer> players = w.getEntitiesWithinAABB(EntityPlayer.class, box);
-                for (EntityPlayer p : players) {
-                    p.addPotionEffect(
-                        new PotionEffect(
-                            "armara".equals(name) ? Potion.resistance.id : Potion.moveSpeed.id,
-                            60,
-                            fed ? 1 : 0,
-                            true));
-                    done++;
-                }
-                return done;
-            }
-            case "evorsio":
-                return quarry(Math.max(1, fed ? 2 : 1), Math.min(r, 3));
-            case "lucerna":
-                return 1; // the spawn check does the work
-            // ---- EV rituals: only from a tier-4 (EV) gem
-            case "octans": { // tides: flowing water around becomes still (source) water
-                if (tier() < 4) return 0;
-                for (int i = 0; i < budget * 8 && done < budget; i++) {
-                    int x = xCoord + w.rand.nextInt(2 * r + 1) - r, z = zCoord + w.rand.nextInt(2 * r + 1) - r;
-                    for (int y = yCoord - 3; y <= yCoord + 3; y++) {
-                        Block b = w.getBlock(x, y, z);
-                        if ((b == net.minecraft.init.Blocks.flowing_water || b == net.minecraft.init.Blocks.water)
-                            && w.getBlockMetadata(x, y, z) != 0) {
-                            w.setBlock(x, y, z, net.minecraft.init.Blocks.water, 0, 3);
-                            done++;
-                            break;
-                        }
-                    }
-                }
-                return done;
-            }
-            case "gelu": { // frost: still water under the open sky freezes; hostile creatures are slowed
-                if (tier() < 4) return 0;
-                for (int i = 0; i < budget * 8 && done < budget; i++) {
-                    int x = xCoord + w.rand.nextInt(2 * r + 1) - r, z = zCoord + w.rand.nextInt(2 * r + 1) - r;
-                    for (int y = yCoord + 1; y >= yCoord - 3; y--) {
-                        if (w.getBlock(x, y, z) == net.minecraft.init.Blocks.water && w.getBlockMetadata(x, y, z) == 0
-                            && w.isAirBlock(x, y + 1, z)) {
-                            w.setBlock(x, y, z, net.minecraft.init.Blocks.ice);
-                            done++;
-                            break;
-                        }
-                    }
-                }
-                @SuppressWarnings("unchecked")
-                List<EntityLivingBase> mobs = w.getEntitiesWithinAABB(EntityLivingBase.class, box);
-                for (EntityLivingBase m : mobs)
-                    if (m instanceof IMob) m.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 1));
-                return done;
-            }
-            case "alcara": { // plenty: experience orbs around drift to the nearest player in reach
-                if (tier() < 4) return 0;
-                @SuppressWarnings("unchecked")
-                List<net.minecraft.entity.item.EntityXPOrb> orbs = w
-                    .getEntitiesWithinAABB(net.minecraft.entity.item.EntityXPOrb.class, box);
-                @SuppressWarnings("unchecked")
-                List<EntityPlayer> players = w.getEntitiesWithinAABB(EntityPlayer.class, box);
-                if (players.isEmpty()) return 0;
-                for (net.minecraft.entity.item.EntityXPOrb o : orbs) {
-                    EntityPlayer to = players.get(0);
-                    o.setPosition(to.posX, to.posY + 0.5, to.posZ);
-                    done++;
-                }
-                return done;
-            }
-            case "mineralis": { // starfall (UHV): every five minutes of night, ore of the late ages falls into the
-                                // store
-                if (tier() < 9 || starfallSeconds++ % 300 != 0) return 0;
-                java.util.List<ItemStack> ores = new java.util.ArrayList<>();
-                for (String n : STARFALL) {
-                    java.util.List<ItemStack> l = net.minecraftforge.oredict.OreDictionary.getOres(n);
-                    if (!l.isEmpty()) ores.add(l.get(0));
-                }
-                if (ores.isEmpty()) return 0;
-                for (int i = 0; i < (fed ? 6 : 3); i++) {
-                    ItemStack o = ores.get(w.rand.nextInt(ores.size()))
-                        .copy();
-                    if (o.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE)
-                        o.setItemDamage(0);
-                    o.stackSize = 1;
-                    store(o);
-                    done++;
-                }
-                return done;
-            }
-            case "bootes": { // the herd: adult animals around fall in love, up to 16 of a kind in reach
-                if (tier() < 4 || herdSeconds++ % 10 != 0) return 0; // every 10 seconds
-                @SuppressWarnings("unchecked")
-                List<net.minecraft.entity.passive.EntityAnimal> animals = w
-                    .getEntitiesWithinAABB(net.minecraft.entity.passive.EntityAnimal.class, box);
-                java.util.Map<Class<?>, Integer> kinds = new java.util.HashMap<>();
-                for (net.minecraft.entity.passive.EntityAnimal a : animals) kinds.merge(a.getClass(), 1, Integer::sum);
-                for (net.minecraft.entity.passive.EntityAnimal a : animals) {
-                    if (kinds.get(a.getClass()) >= 16 || a.getGrowingAge() != 0 || a.isInLove()) continue;
-                    a.func_146082_f(null);
-                    done++;
-                }
-                return done;
-            }
-            default:
-                return 0;
-        }
+        return PedestalRituals.run(this, name, r, fed);
+    }
+
+    // ---- PedestalRituals.RitualSite: the pedestal's own reach; block changes as before (the quarry checks the owner)
+
+    @Override
+    public World world() {
+        return worldObj;
+    }
+
+    @Override
+    public int x() {
+        return xCoord;
+    }
+
+    @Override
+    public int y() {
+        return yCoord;
+    }
+
+    @Override
+    public int z() {
+        return zCoord;
+    }
+
+    @Override
+    public boolean mayChange(int x, int y, int z) {
+        return true;
+    }
+
+    @Override
+    public int counter(String key) {
+        return "starfall".equals(key) ? starfallSeconds++ : "herd".equals(key) ? herdSeconds++ : 0;
     }
 
     /**
@@ -429,7 +282,8 @@ public class TileRitualPedestal extends TileEntity
      * below the pedestal, row by row and layer by layer downwards, as the owner would (a block break event their
      * protection can refuse). Drops go to an inventory beside the pedestal, or the ground.
      */
-    int quarry(int n, int q) {
+    @Override
+    public int quarry(int n, int q) {
         World w = worldObj;
         int side = 2 * q + 1, done = 0;
         for (int tries = 0; tries < side * side * 2 && done < n; tries++) {
@@ -468,7 +322,8 @@ public class TileRitualPedestal extends TileEntity
     }
 
     /** Puts {@code s} into an inventory beside the pedestal, or drops it on top. */
-    void store(ItemStack s) {
+    @Override
+    public void store(ItemStack s) {
         for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
             TileEntity te = worldObj.getTileEntity(xCoord + d.offsetX, yCoord + d.offsetY, zCoord + d.offsetZ);
             if (!(te instanceof IInventory) || te instanceof TileRitualPedestal) continue;

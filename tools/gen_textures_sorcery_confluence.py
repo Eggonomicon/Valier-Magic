@@ -188,12 +188,51 @@ def foci():
             if px[x, y][3]:
                 px[x, y] = mix(px[x, y][:3], (200, 120, 255), y / 16 * 0.7) + (255,)
     out['aurora_focus'] = img
-    img = icon()
+    # the sky rites' centres: a brass or silver disc with the rite's sign
+    def disc(rim, face):
+        im = icon()
+        ImageDraw.Draw(im).ellipse((2, 2, 13, 13), fill=face + (255,))
+        ring(im, 8, 8, 6, rim, 1.5)
+        return im
+    img = disc(silver, (120, 170, 230))  # Clearsky: a sun breaking a cloud
     d = ImageDraw.Draw(img)
-    d.rectangle((3, 3, 12, 12), fill=(150, 120, 60, 255))
-    d.rectangle((5, 5, 10, 10), fill=(255, 200, 90, 255))
-    glow_dot(img.load(), 7.5, 7.5, (255, 250, 210), 16, 16, 2.5)
-    out['reawakened_motive_core'] = img
+    d.ellipse((5, 4, 10, 9), fill=(255, 220, 90, 255))
+    d.rectangle((4, 9, 11, 11), fill=(235, 240, 250, 255))
+    out['clearsky_focus'] = img
+    img = disc(brass, (110, 170, 240))  # clear: a sun
+    glow_dot(img.load(), 8, 8, (255, 230, 100), 16, 16, 3.2)
+    out['weather_clear_focus'] = img
+    img = disc(brass, (90, 110, 150))  # rain: drops
+    px = img.load()
+    for (x, y) in ((5, 5), (9, 4), (7, 8), (10, 9), (5, 10)):
+        px[x, y] = (120, 190, 255, 255)
+        px[x, y + 1] = (90, 150, 230, 255)
+    out['weather_rain_focus'] = img
+    img = disc(brass, (60, 64, 90))  # storm: a bolt
+    ImageDraw.Draw(img).line([(9, 3), (6, 8), (9, 8), (6, 13)], fill=(255, 240, 120, 255))
+    out['weather_storm_focus'] = img
+    img = disc(brass, (150, 110, 80))  # dawn: a rising sun
+    d = ImageDraw.Draw(img)
+    d.pieslice((4, 6, 12, 14), 180, 360, fill=(255, 190, 80, 255))
+    d.line([(3, 10), (12, 10)], fill=(90, 60, 50, 255))
+    out['dawn_focus'] = img
+    img = disc(silver, (70, 60, 120))  # dusk: a setting sun under the first stars
+    d = ImageDraw.Draw(img)
+    d.pieslice((4, 7, 12, 15), 180, 360, fill=(230, 110, 70, 255))
+    img.load()[5, 4] = (240, 240, 255, 255)
+    img.load()[10, 5] = (240, 240, 255, 255)
+    out['dusk_focus'] = img
+    img = disc(silver, (150, 200, 240))  # Skyward: a wing
+    ImageDraw.Draw(img).polygon([(4, 10), (8, 4), (12, 5), (9, 8), (12, 9), (8, 11)], fill=(250, 250, 255, 255))
+    out['skyward_focus'] = img
+    img = disc(silver, (30, 30, 70))  # the Vigil: a constellation
+    px = img.load()
+    pts = [(5, 5), (8, 7), (11, 5), (9, 10), (6, 11)]
+    d = ImageDraw.Draw(img)
+    d.line(pts, fill=(110, 130, 210, 255))
+    for (x, y) in pts:
+        glow_dot(px, x, y, (240, 245, 255), 16, 16, 1.1)
+    out['vigil_focus'] = img
     for name, im in out.items():
         outline(im, (24, 20, 28))
         save(im, 'items', 'confluence', 'focus_' + name + '.png')
