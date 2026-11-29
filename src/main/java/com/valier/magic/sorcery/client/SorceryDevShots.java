@@ -55,6 +55,7 @@ public final class SorceryDevShots {
         DevClient.add(new MachinesA());
         DevClient.add(new MachinesB());
         DevClient.add(new MachinesC(false));
+        DevClient.add(new Compare());
         DevClient.add(new MachinesC(true));
         DevClient.add(new CodexShot("sorcery-19-codex-entry.png", "sorcery.attunement", 0, null));
         DevClient.add(new CodexShot("sorcery-20-codex-eternal.png", "sorcery.eternal_tools", 0, null));
@@ -801,6 +802,58 @@ public final class SorceryDevShots {
                 if (te instanceof com.valier.magic.sorcery.machine.TileCelestialEngine e)
                     e.clientState = com.valier.magic.sorcery.machine.StarModel.withLevel(lit | work, 0.8);
                 if (te instanceof com.valier.magic.sorcery.machine.TileSkyField f) f.clientState = lit | work;
+            }
+            return t >= 50;
+        }
+    }
+
+    /**
+     * Quality check: the Starlight machines in daylight between GregTech's machine casings and Thaumcraft's devices
+     * (arcane worktable, crucible, infusion matrix and pedestal, alembic), as the user compares them.
+     */
+    static final class Compare implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-27-compare.png";
+        }
+
+        static void put(WorldServer w, int x, int y, int z, String mod, String name, int meta) {
+            net.minecraft.block.Block b = cpw.mods.fml.common.registry.GameRegistry.findBlock(mod, name);
+            if (b != null) w.setBlock(x, y, z, b, meta, 3);
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 4000);
+            // back row: GregTech's machine casings and Valier Embers' machines (Thaumcraft isn't in the dev client)
+            put(w, x - 6, y, z + 2, "gregtech", "gt.blockcasings", 1);
+            put(w, x - 5, y, z + 2, "gregtech", "gt.blockcasings", 3);
+            put(w, x - 4, y, z + 2, "gregtech", "gt.blockcasings2", 0);
+            put(w, x - 2, y, z + 2, "valiermagic", "dawnstone_anvil", 0);
+            put(w, x - 0, y, z + 2, "valiermagic", "socketing_table", 0);
+            put(w, x + 2, y, z + 2, "valiermagic", "alchemy_pedestal", 0);
+            put(w, x + 4, y, z + 2, "valiermagic", "ember_emitter", 0);
+            put(w, x + 6, y, z + 2, "valiermagic", "starforge", 0);
+            // front row: Starlight
+            w.setBlock(x - 5, y, z, SorceryBlocks.luminousTable);
+            w.setBlock(x - 3, y, z, SorceryBlocks.starlightAltar);
+            w.setBlock(x - 1, y, z, SorceryBlocks.attunementAltar, 0, 3);
+            w.setBlock(x + 1, y, z, SorceryBlocks.ritualPedestal);
+            w.setBlock(x + 3, y, z, SorceryBlocks.starlightNode, 0, 3);
+            w.setBlock(x + 5, y, z, SorceryBlocks.starlightGenerator, 3, 3);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 2.4, z - 5.2, 0F, 22F);
+            for (int dx = -6; dx <= 6; dx++) {
+                net.minecraft.tileentity.TileEntity te = mc.theWorld.getTileEntity(x + dx, y, z);
+                if (te instanceof TileLuminousTable l) l.clientState = com.valier.magic.sorcery.machine.StarModel.LIT;
+                if (te instanceof com.valier.magic.sorcery.machine.TileStarlightNode nd)
+                    nd.clientState = com.valier.magic.sorcery.machine.StarModel.LIT;
+                if (te instanceof com.valier.magic.sorcery.machine.TileStarlightGenerator g)
+                    g.clientState = com.valier.magic.sorcery.machine.StarModel.LIT;
             }
             return t >= 50;
         }

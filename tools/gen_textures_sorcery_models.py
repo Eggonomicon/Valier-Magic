@@ -39,27 +39,30 @@ def save(img, name, folder=BLOCKS):
 
 
 def marble(name, base, vein, seed):
-    """Polished stone with soft veins running diagonally, a faint bevel at the edge."""
+    """A carved marble panel: a bevel round the edge (light top left, shadow bottom right), a groove two pixels in,
+    soft veins running across, so a big face reads as dressed stone, like GregTech's casings."""
     img = Image.new('RGBA', (16, 16))
     n = noise(seed)
     r = random.Random(seed + 1)
-    veins = [(r.uniform(-4, 16), r.uniform(0.6, 1.4), r.uniform(0.5, 1.6)) for _ in range(3)]
+    veins = [(r.uniform(-4, 16), r.uniform(0.6, 1.4), r.uniform(0.6, 1.4)) for _ in range(2)]
     for y in range(16):
         for x in range(16):
-            c = mix(base, shade(base, 0.94), n[y][x] * 0.6)
+            c = mix(base, shade(base, 0.9), n[y][x] * 0.7)
             for off, slope, width in veins:
                 d = abs((y - off) - slope * x * 0.6 - math.sin(x * 0.7 + off) * 1.2)
                 if d < width:
-                    c = mix(c, vein, (1 - d / width) * 0.55)
+                    c = mix(c, vein, (1 - d / width) * 0.5)
             if x == 0 or y == 0:
-                c = mix(c, (255, 255, 255), 0.18)
-            if x == 15 or y == 15:
-                c = shade(c, 0.86)
+                c = mix(c, (255, 255, 255), 0.3)
+            elif x == 15 or y == 15:
+                c = shade(c, 0.72)
+            elif (x in (2, 13) and 2 <= y <= 13) or (y in (2, 13) and 2 <= x <= 13):
+                c = shade(c, 0.86 if (x == 2 or y == 2) else 1.06)  # the groove: shadowed above, lit below
             img.putpixel((x, y), c + (255,))
     save(img, name)
 
 
-def metal(name, light, dark, seed, rivets=True, stars=False):
+def metal(name, light, dark, seed, rivets=True, stars=False, panel=False, engraved=False):
     """Brushed metal: lit from the top left, a bright edge line, a dark lip, brass rivets in the corners."""
     img = Image.new('RGBA', (16, 16))
     n = noise(seed)
@@ -75,6 +78,16 @@ def metal(name, light, dark, seed, rivets=True, stars=False):
             if y == 15 or x == 15:
                 c = shade(dark, 0.7)
             img.putpixel((x, y), c + (255,))
+    if panel:  # a raised plate: a dark seam two pixels in, lit on its lower right
+        for i in range(2, 14):
+            for (x, y) in ((i, 2), (2, i)):
+                img.putpixel((x, y), shade(dark, 0.65) + (255,))
+            for (x, y) in ((i, 13), (13, i)):
+                img.putpixel((x, y), mix(light, (255, 255, 255), 0.25) + (255,))
+    if engraved:  # a fine engraved line along the middle
+        for x in range(3, 13):
+            img.putpixel((x, 7), shade(dark, 0.8) + (255,))
+            img.putpixel((x, 8), mix(light, (255, 255, 255), 0.3) + (255,))
     if rivets:
         for cx, cy in ((2, 2), (13, 2), (2, 13), (13, 13)):
             img.putpixel((cx, cy), mix(light, (255, 255, 255), 0.6) + (255,))
@@ -163,13 +176,13 @@ def glow_sprite(name):
 
 
 if __name__ == '__main__':
-    marble('marble', (230, 228, 222), (176, 178, 190), 1)
-    marble('marble_dark', (58, 56, 66), (110, 110, 132), 2)
-    metal('brass', (240, 204, 120), (150, 104, 44), 3)
+    marble('marble', (214, 208, 196), (160, 158, 168), 1)
+    marble('marble_dark', (64, 60, 72), (112, 110, 134), 2)
+    metal('brass', (236, 198, 112), (140, 96, 40), 3, engraved=True)
     metal('gold', (255, 232, 140), (196, 140, 40), 4)
     metal('copper', (226, 140, 92), (120, 60, 30), 5)
-    metal('starmetal', (92, 112, 210), (24, 30, 80), 6, rivets=False, stars=True)
-    metal('neutronium', (110, 104, 126), (30, 28, 40), 7, rivets=False)
+    metal('starmetal', (92, 112, 210), (24, 30, 80), 6, rivets=False, stars=True, panel=True)
+    metal('neutronium', (110, 104, 126), (30, 28, 40), 7, rivets=True, panel=True)
     inlay('inlay', (14, 20, 56), (150, 200, 255), 8)
     inlay('inlay_celestial', (34, 16, 60), (230, 190, 255), 9)
     glass('glass', (176, 214, 255), 10)
