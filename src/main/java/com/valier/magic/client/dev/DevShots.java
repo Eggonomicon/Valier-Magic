@@ -183,6 +183,7 @@ public final class DevShots {
     /** Every shot the wiki uses, in the order the pages need them. Call after every block and item exists. */
     public static void registerWiki() {
         DevClient.add(WikiDump.shot());
+        ToolGallery.register(); // forged tools: the gallery and a tool in hand
         // the Codex: every tab with everything done; one tab showing done, available and locked research
         for (ResearchTab tab : Codex.tabs())
             DevClient.add(codexMap("wiki-codex-tab-" + tab.id + ".png", tab.id, allResearch()));
