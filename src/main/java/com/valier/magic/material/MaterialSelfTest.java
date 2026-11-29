@@ -201,17 +201,28 @@ public final class MaterialSelfTest extends SelfTestStep {
 
     /** The per-age alloys: tool quality and durability rise each age; each has molten metal and its own recipe. */
     private void ageAlloys() {
-        int lastQuality = 0, lastDur = 0, rising = 0, alloys = 0, molten = 0;
+        int lastQuality = 0, lastDur = 0, lastTier = 0, rising = 0, alloys = 0, molten = 0;
         for (MagicMaterial m : MagicMaterial.values()) {
             if (!m.ageAlloy() || !MagicMaterials.ready(m)) continue;
             alloys++;
             bartworks.system.material.Werkstoff w = (bartworks.system.material.Werkstoff) MagicMaterials.werkstoff(m);
             int q = w.getStats()
                 .getQualityOverride(), d = m.toolDurability();
-            if (q >= lastQuality && d > lastDur) rising++;
-            else log("  " + m.displayName + ": quality " + q + " after " + lastQuality);
+            // two alloys of the same age (UXV has Starmatter Eventide and Confluent Magmatter) share its stats
+            if (q >= lastQuality && (d > lastDur || m.tier == lastTier && d == lastDur)) rising++;
+            else log(
+                "  " + m.displayName
+                    + ": quality "
+                    + q
+                    + " after "
+                    + lastQuality
+                    + ", durability "
+                    + d
+                    + " after "
+                    + lastDur);
             lastQuality = q;
             lastDur = d;
+            lastTier = m.tier;
             if (MagicMaterials.molten(m, 144) != null) molten++;
             else log("  " + m.displayName + " has no molten fluid");
             for (String prefix : new String[] { "plate", "stick", "ring", "ingot" })

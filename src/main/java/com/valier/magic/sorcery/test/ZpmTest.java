@@ -71,14 +71,17 @@ final class ZpmTest {
 
             Constellation armara = Constellations.byName("armara"), discidia = Constellations.byName("discidia"),
                 evorsio = Constellations.byName("evorsio"), vicio = Constellations.byName("vicio");
+            // the baseline first: other mods in the pack may trim generic damage too, so Armara is measured against it
+            LivingHurtEvent plain = new LivingHurtEvent(p, DamageSource.generic, 10F);
+            MinecraftForge.EVENT_BUS.post(plain);
             PlayerAttunement.attune(p, armara);
             check(PlayerAttunement.level(p) == 1, "a new constellation starts over at level 1");
             PlayerAttunement.addPoints(p, 100000);
             LivingHurtEvent hurt = new LivingHurtEvent(p, DamageSource.generic, 10F);
             MinecraftForge.EVENT_BUS.post(hurt);
             check(
-                Math.abs(hurt.ammount - 7.5F) < 1e-3,
-                "Armara at level 10: 10 damage taken becomes 7.5 (" + hurt.ammount + ")");
+                Math.abs(hurt.ammount - 0.75F * plain.ammount) < 1e-3,
+                "Armara at level 10: a quarter less damage taken (" + plain.ammount + " -> " + hurt.ammount + ")");
             PlayerAttunement.attune(p, discidia);
             PlayerAttunement.addPoints(p, 100000);
             net.minecraft.entity.monster.EntityZombie zombie = new net.minecraft.entity.monster.EntityZombie(w);

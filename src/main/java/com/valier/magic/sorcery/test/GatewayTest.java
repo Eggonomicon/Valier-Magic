@@ -116,15 +116,16 @@ final class GatewayTest {
             check(a.linkedCount() == 1, "and they are not in the Astral Gateways' ring");
             com.valier.magic.sorcery.machine.WorldGateRegistry.of(w)
                 .remove(-1, 10, 64, 10);
-            g1.starlight.setStarlight(20000);
+            double full = g1.starlight.getMaxStarlight(); // 16,000: two trips
+            g1.starlight.setStarlight(full);
             owner.setPosition(x + 8.5, y + 1, z + 0.5);
             check(g1.jump(owner) == 0 && Math.abs(owner.posX - (x + 12.5)) < 1e-6, "its owner steps to the next gate");
             check(
                 Math.abs(
                     g1.starlight.getStarlight()
-                        - (20000 - com.valier.magic.sorcery.machine.TileWorldGate.WORLD_JUMP_COST))
+                        - (full - com.valier.magic.sorcery.machine.TileWorldGate.WORLD_JUMP_COST))
                     < 1e-6,
-                "for 8,000 starlight");
+                "for 8,000 starlight (" + (int) (full - g1.starlight.getStarlight()) + ")");
         } finally {
             for (int[] p : placed) com.valier.magic.sorcery.machine.WorldGateRegistry.of(w)
                 .remove(0, p[0], p[1], p[2]);
