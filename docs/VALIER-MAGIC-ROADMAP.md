@@ -528,3 +528,9 @@ The user answered five open Sorcery questions (asked through the main session). 
    8,000 starlight a trip.
 5. **Age alloy tool stats keep doubling.** Durability doubles each age (5,120 at EV, about 2.6M at UXV), quality
    +1, speed +4.
+6. **Unbreakable forged tools (like Tinkers' Reinforced).** Embers' reinforcement levels cut wear at earlier tiers.
+   The last step, Eternal, makes the tool unbreakable:
+   - it is Sorcery's, at UV: the Celestial Crafting Altar with a UV circuit gate, for 32,000 starlight and 16,000
+     ember;
+   - unbreakable belongs to the whole tool, not a part. The step works on a fully reinforced tool, and an Eternal tool
+     stays unbreakable through any part swap.
