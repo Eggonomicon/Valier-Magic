@@ -4,7 +4,7 @@ school: sorcery
 ages: [mv]
 systems: [starlight, fluids]
 items: [valiermagic:lightwell]
-shots: [wiki-sorcery-lightwell.png, wiki-sorcery-lightwell-waila.png]
+shots: [wiki-block-lightwell.png, wiki-sorcery-lightwell-waila.png]
 codex: sorcery.lightwell
 quests: [starlight.lightwell]
 ---

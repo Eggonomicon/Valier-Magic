@@ -4,7 +4,7 @@ school: sorcery
 ages: [hv, luv, uiv]
 systems: [forged-tools, constellations, starlight]
 items: [valiermagic:tool_part, valiermagic:attunement_altar, valiermagic:luv_machine]
-shots: [wiki-sorcery-part-attuning.png, wiki-sorcery-part-soaking.png, wiki-sorcery-infused-tooltip.png]
+shots: [wiki-sorcery-infused-tooltip.png]
 codex: sorcery.part_attunement
 quests: []
 ---

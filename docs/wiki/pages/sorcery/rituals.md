@@ -4,7 +4,7 @@ school: sorcery
 ages: [hv, ev, uhv]
 systems: [starlight, constellations]
 items: [valiermagic:ritual_pedestal]
-shots: [wiki-sorcery-ritual-pedestal.png, wiki-sorcery-ritual-waila.png]
+shots: [wiki-block-ritual_pedestal.png, wiki-sorcery-ritual-waila.png]
 codex: sorcery.rituals
 quests: [starlight.ritual]
 ---

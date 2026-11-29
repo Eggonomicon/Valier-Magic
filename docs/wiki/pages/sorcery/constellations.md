@@ -4,7 +4,7 @@ school: sorcery
 ages: [mv, hv]
 systems: [starlight, constellations]
 items: [valiermagic:looking_glass, valiermagic:constellation_paper]
-shots: [wiki-sorcery-constellations-sky.png, wiki-sorcery-codex-constellations.png]
+shots: [wiki-sorcery-codex-constellations.png, wiki-item-looking_glass_0.png]
 codex: sorcery.looking_glass
 quests: [starlight.looking_glass]
 ---

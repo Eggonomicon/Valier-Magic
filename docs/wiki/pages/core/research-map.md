@@ -4,7 +4,7 @@ school: core
 ages: [steam, lv]
 systems: [codex]
 items: [valiermagic:astral_tome, valiermagic:confluence_codex]
-shots: [wiki-core-codex-map.png, wiki-core-codex-states.png, wiki-core-codex-page.png, wiki-sorcery-codex-basics.png, wiki-sorcery-codex-map.png]
+shots: [wiki-sorcery-codex-map.png, wiki-codex-states.png, wiki-sorcery-codex-page.png, wiki-sorcery-codex-basics.png, wiki-codex-tab-sorcery.png]
 codex: basics.codex
 quests: [starlight.discovery]
 ---

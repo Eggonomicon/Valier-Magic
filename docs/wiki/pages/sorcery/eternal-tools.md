@@ -4,7 +4,7 @@ school: sorcery
 ages: [uv]
 systems: [forged-tools]
 items: [valiermagic:celestial_altar]
-shots: [wiki-sorcery-eternal-grid.png, wiki-sorcery-eternal-waila.png, wiki-sorcery-eternal-tooltip.png]
+shots: [wiki-sorcery-eternal-grid.png, wiki-sorcery-eternal-tooltip.png]
 codex: sorcery.eternal_tools
 quests: []
 ---

@@ -4,7 +4,7 @@ school: sorcery
 ages: [lv]
 systems: [starlight, resources]
 items: [valiermagic:rock_crystal_ore, valiermagic:aquamarine_ore, valiermagic:rock_crystal, valiermagic:sorcery_component, valiermagic:marble, valiermagic:sooty_marble]
-shots: [wiki-sorcery-ores.png, wiki-sorcery-marble.png, wiki-sorcery-rock-crystal-tooltip.png]
+shots: [wiki-sorcery-blocks.png, wiki-sorcery-rock-crystal-tooltip.png, wiki-block-rock_crystal_ore.png, wiki-block-aquamarine_ore.png, wiki-block-marble.png]
 codex: sorcery.resources
 quests: [starlight.crystals]
 ---

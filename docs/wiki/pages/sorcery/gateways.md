@@ -4,7 +4,7 @@ school: sorcery
 ages: [uv, uev]
 systems: [starlight, travel]
 items: [valiermagic:astral_gateway]
-shots: [wiki-sorcery-gateway.png, wiki-sorcery-gate-of-worlds.png]
+shots: [wiki-block-astral_gateway.png, wiki-sorcery-gate-of-worlds.png]
 codex: sorcery.gateway
 quests: [starlight.gateway, starlight.world_gate]
 ---

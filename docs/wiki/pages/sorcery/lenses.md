@@ -4,7 +4,7 @@ school: sorcery
 ages: [lv, mv, hv]
 systems: [starlight]
 items: [valiermagic:starlight_lens, valiermagic:sorcery_component]
-shots: [wiki-sorcery-lenses.png, wiki-sorcery-ember-lens-waila.png]
+shots: [wiki-block-starlight_lens.png, wiki-sorcery-ember-lens.png]
 codex: sorcery.lens
 quests: []
 ---

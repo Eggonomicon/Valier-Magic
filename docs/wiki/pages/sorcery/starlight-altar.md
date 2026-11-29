@@ -4,7 +4,7 @@ school: sorcery
 ages: [mv]
 systems: [starlight, altars]
 items: [valiermagic:starlight_altar]
-shots: [wiki-sorcery-starlight-altar.png, wiki-sorcery-starlight-altar-gui.png, wiki-sorcery-nei-starlight-altar.png]
+shots: [wiki-block-starlight_altar.png, wiki-sorcery-nei-starlight-altar.png]
 codex: sorcery.altar
 quests: [starlight.altar]
 ---

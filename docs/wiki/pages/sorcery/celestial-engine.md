@@ -4,7 +4,7 @@ school: sorcery
 ages: [umv]
 systems: [starlight, eu-links, fluids]
 items: [valiermagic:endgame_machine]
-shots: [wiki-sorcery-celestial-engine.png]
+shots: [wiki-block-endgame_machine.png]
 codex: sorcery.celestial_engine
 quests: [starlight.engine]
 ---

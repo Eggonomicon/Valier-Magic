@@ -4,7 +4,7 @@ school: sorcery
 ages: [luv]
 systems: [starlight, fluids, forged-tools]
 items: [valiermagic:luv_machine]
-shots: [wiki-sorcery-crystal-pool.png, wiki-sorcery-crystal-pool-waila.png]
+shots: [wiki-block-luv_machine.png]
 codex: sorcery.crystal_pool
 quests: [starlight.pool]
 ---

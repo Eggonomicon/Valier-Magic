@@ -4,7 +4,7 @@ school: sorcery
 ages: [iv, uhv]
 systems: [starlight]
 items: [valiermagic:starlight_node]
-shots: [wiki-sorcery-network-scene.png, wiki-sorcery-collector-waila.png, wiki-sorcery-celestial-array.png]
+shots: [wiki-block-starlight_node.png, wiki-sorcery-relay.png, wiki-sorcery-celestial-array.png]
 codex: sorcery.network
 quests: [starlight.network, starlight.array]
 ---

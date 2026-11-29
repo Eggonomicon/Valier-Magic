@@ -4,7 +4,7 @@ school: sorcery
 ages: [lv]
 systems: [starlight, altars]
 items: [valiermagic:luminous_table]
-shots: [wiki-sorcery-luminous-table.png, wiki-sorcery-luminous-table-gui.png, wiki-sorcery-luminous-table-waila.png, wiki-sorcery-luminous-table-pattern.png]
+shots: [wiki-block-luminous_table.png, wiki-sorcery-luminous-table-gui.png, wiki-sorcery-luminous-table-pattern.png, wiki-sorcery-luminous-table-waila.png, wiki-sorcery-nei-luminous-table.png]
 codex: sorcery.luminous_table
 quests: [starlight.table]
 ---

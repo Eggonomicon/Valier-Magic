@@ -51,11 +51,12 @@ public final class SorceryDevShots {
         DevClient.add(new RitualWaila());
         DevClient.add(new LateAges());
         DevClient.add(new CodexLate());
+        if (com.valier.magic.client.dev.DevShots.WIKI) wiki();
         DevClient.add(new DevClient.Shot() {
 
             @Override
             public String file() {
-                return "sorcery-15-nei-attunement.png";
+                return n("sorcery-15-nei-attunement.png", "wiki-sorcery-nei-attunement.png");
             }
 
             @Override
@@ -78,7 +79,7 @@ public final class SorceryDevShots {
 
             @Override
             public String file() {
-                return "sorcery-7-nei-altar.png";
+                return n("sorcery-7-nei-altar.png", "wiki-sorcery-nei-starlight-altar.png");
             }
 
             @Override
@@ -101,7 +102,7 @@ public final class SorceryDevShots {
 
             @Override
             public String file() {
-                return "sorcery-6-nei-table.png";
+                return n("sorcery-6-nei-table.png", "wiki-sorcery-nei-luminous-table.png");
             }
 
             @Override
@@ -130,7 +131,7 @@ public final class SorceryDevShots {
 
             @Override
             public String file() {
-                return "sorcery-5-creative-tab.png";
+                return n("sorcery-5-creative-tab.png", "wiki-sorcery-creative-tab.png");
             }
 
             @Override
@@ -140,6 +141,175 @@ public final class SorceryDevShots {
                 return t >= 20;
             }
         });
+    }
+
+    /** A shot's file: its classic name, or its wiki name ({@code wiki-sorcery-<page>}) with -PvalierWiki. */
+    static String n(String classic, String wiki) {
+        return com.valier.magic.client.dev.DevShots.WIKI ? wiki : classic;
+    }
+
+    /**
+     * The wiki's Starlight shots that the shared set ({@code DevShots.registerWiki}: every block's first subtype, every
+     * item card, every codex tab and page, every quest) doesn't make: later subtypes, scenes, infused and Eternal tool
+     * cards, the Eternal grid; and the altar recipes for the data dump.
+     */
+    static void wiki() {
+        Object[][] blocks = { { "wiki-sorcery-ember-lens.png", SorceryBlocks.lens, 1 },
+            { "wiki-sorcery-generator-mk4.png", SorceryBlocks.starlightGenerator, 3 },
+            { "wiki-sorcery-relay.png", SorceryBlocks.starlightNode, 1 },
+            { "wiki-sorcery-celestial-array.png", SorceryBlocks.starlightNode, 2 },
+            { "wiki-sorcery-observatory.png", SorceryBlocks.luvMachine, 1 },
+            { "wiki-sorcery-astral-nexus.png", SorceryBlocks.attunementAltar, 1 },
+            { "wiki-sorcery-gate-of-worlds.png", SorceryBlocks.astralGateway, 1 },
+            { "wiki-sorcery-firmament-ward.png", SorceryBlocks.endgame, 1 },
+            { "wiki-sorcery-throne-of-stars.png", SorceryBlocks.endgame, 2 } };
+        for (Object[] b : blocks) DevClient.add(
+            com.valier.magic.client.dev.DevShots
+                .block((String) b[0], (net.minecraft.block.Block) b[1], (Integer) b[2]));
+        DevClient.add(
+            com.valier.magic.client.dev.DevShots.tooltip(
+                "wiki-sorcery-rock-crystal-tooltip.png",
+                () -> ItemRockCrystal
+                    .withProps(new ItemStack(SorceryItems.rockCrystal), new ItemRockCrystal.Props(312, 81, 40))));
+        DevClient.add(
+            com.valier.magic.client.dev.DevShots.tooltip(
+                "wiki-sorcery-gem-tooltip.png",
+                () -> SorceryItems.gems[1].make(3, new ItemRockCrystal.Props(360, 90, 60))));
+        DevClient.add(com.valier.magic.client.dev.DevShots.tooltip("wiki-sorcery-infused-tooltip.png", () -> {
+            ItemStack head = com.valier.magic.embers.forged.ToolParts
+                .make(com.valier.magic.embers.forged.ToolParts.HEAD_PICKAXE, "Steel");
+            ItemStack binding = com.valier.magic.embers.forged.ToolParts
+                .make(com.valier.magic.embers.forged.ToolParts.BINDING, "Starmetal");
+            ItemStack attuned = com.valier.magic.sorcery.socket.SorceryTraits.attune(
+                head,
+                com.valier.magic.sorcery.sky.Constellations.byName("evorsio"),
+                com.valier.magic.sorcery.socket.SorceryTraits.ALTAR_LEVEL);
+            ItemStack soaked = binding;
+            for (int i = 0; i < 4 && soaked != null; i++)
+                soaked = com.valier.magic.sorcery.socket.SorceryTraits.soak(soaked);
+            ItemStack tool = com.valier.magic.embers.forged.ForgedTools.assemble(
+                attuned != null ? attuned : head,
+                soaked != null ? soaked : binding,
+                com.valier.magic.embers.forged.ToolParts
+                    .make(com.valier.magic.embers.forged.ToolParts.HANDLE, "Steel"));
+            return tool != null ? tool : head;
+        }));
+        DevClient.add(com.valier.magic.client.dev.DevShots.tooltip("wiki-sorcery-eternal-tooltip.png", () -> {
+            ItemStack t = eternalReady();
+            ItemStack e = t == null ? null : com.valier.magic.embers.forged.ForgedTools.withEternal(t);
+            return e != null ? e : new ItemStack(SorceryBlocks.celestialAltar);
+        }));
+        DevClient.add(new CelestialScene());
+        DevClient.add(new EternalMenu());
+        com.valier.magic.client.dev.WikiDump.addRecipeSource("sorcery_altars", SorceryDevShots::altarRecipes);
+    }
+
+    /** A Titanium pickaxe at Reinforced III (ready for the Eternal step), or null. */
+    static ItemStack eternalReady() {
+        ItemStack t = com.valier.magic.embers.forged.ForgedTools.make(0, "Titanium", "Titanium", "Titanium");
+        for (int lvl = 1; t != null && lvl <= com.valier.magic.embers.forged.ForgedTools.MAX_REINFORCED; lvl++)
+            t = com.valier.magic.embers.forged.ForgedTools.withReinforcement(t, lvl);
+        return t;
+    }
+
+    /** The table and altar recipes (tier 1 table, 2 Starlight altar, 3 Celestial altar) and the Eternal grid. */
+    static java.util.List<java.util.Map<String, Object>> altarRecipes() {
+        java.util.List<java.util.Map<String, Object>> out = new java.util.ArrayList<>();
+        String[] machine = { "", "Luminous Crafting Table", "Starlight Crafting Altar", "Celestial Crafting Altar" };
+        for (com.valier.magic.sorcery.altar.AltarRecipe r : com.valier.magic.sorcery.altar.AltarRecipes.all()) {
+            java.util.Map<String, Object> m = new java.util.LinkedHashMap<>();
+            m.put("id", "sorcery." + r.id);
+            m.put("machine", machine[Math.max(1, Math.min(3, r.tier))]);
+            m.put("starlight", r.starlight);
+            m.put("seconds", r.ticks / 20.0);
+            java.util.List<Object> grid = new java.util.ArrayList<>();
+            for (int i = 0; i < 9; i++) {
+                Object c = r.cell(i);
+                grid.add(c instanceof ItemStack ? com.valier.magic.client.dev.WikiDump.item((ItemStack) c) : c);
+            }
+            m.put("grid", grid);
+            m.put("output", com.valier.magic.client.dev.WikiDump.item(r.output()));
+            if (r.keepsCrystal) m.put("note", "keeps the crystal's size, purity and cut");
+            out.add(m);
+        }
+        java.util.Map<String, Object> e = new java.util.LinkedHashMap<>();
+        e.put("id", "sorcery.eternal");
+        e.put("machine", "Celestial Crafting Altar");
+        e.put("starlight", com.valier.magic.sorcery.altar.EternalCraft.STARLIGHT);
+        e.put("ember", com.valier.magic.sorcery.altar.EternalCraft.EMBER);
+        e.put("seconds", com.valier.magic.sorcery.altar.EternalCraft.TICKS / 20.0);
+        java.util.List<Object> grid = new java.util.ArrayList<>();
+        for (int i = 0; i < 9; i++) {
+            boolean corner = i == 0 || i == 2 || i == 6 || i == 8, field = i == 1 || i == 7, plate = i == 3 || i == 5;
+            grid.add(
+                corner ? com.valier.magic.sorcery.altar.EternalCraft.CIRCUIT
+                    : plate ? com.valier.magic.sorcery.altar.EternalCraft.plate()
+                        : field
+                            ? (Object) com.valier.magic.client.dev.WikiDump
+                                .item(com.valier.magic.sorcery.altar.EternalCraft.fieldGenerator())
+                            : "a Reinforced III forged tool");
+        }
+        e.put("grid", grid);
+        e.put(
+            "note",
+            "the tool comes out Eternal (unbreakable) and mended; drawn a little each tick, the altar is fed while it works");
+        out.add(e);
+        return out;
+    }
+
+    /** The Celestial altar in its four pillars, at dusk. */
+    static final class CelestialScene implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "wiki-sorcery-celestial-altar-scene.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 12500);
+            w.setBlock(x, y, z, SorceryBlocks.celestialAltar);
+            ItemStack star = com.valier.magic.material.MagicMaterials
+                .get(com.valier.magic.material.MagicMaterial.STARMETAL, gregtech.api.enums.OrePrefixes.block, 1);
+            net.minecraft.block.Block cap = star == null ? net.minecraft.init.Blocks.gold_block
+                : net.minecraft.block.Block.getBlockFromItem(star.getItem());
+            int capMeta = star == null ? 0 : star.getItemDamage();
+            int pillar = SorceryBlocks.marble.meta("pillar");
+            for (int dx = -2; dx <= 2; dx += 4) for (int dz = -2; dz <= 2; dz += 4) {
+                w.setBlock(x + dx, y, z + dz, SorceryBlocks.marble, pillar, 3);
+                w.setBlock(x + dx, y + 1, z + dz, SorceryBlocks.marble, pillar, 3);
+                w.setBlock(x + dx, y + 2, z + dz, cap, capMeta, 3);
+            }
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5 - 4.5, y + 3.5, z + 0.5 - 5.5, -40F, 25F);
+            return t >= 40;
+        }
+    }
+
+    /** The Celestial altar's menu with the Eternal grid laid around a Reinforced III pickaxe, part way through. */
+    static final class EternalMenu extends TableMenu {
+
+        @Override
+        public String file() {
+            return "wiki-sorcery-eternal-grid.png";
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 18000);
+            w.setBlock(x, y, z, SorceryBlocks.celestialAltar);
+            if (!(w.getTileEntity(x, y, z) instanceof com.valier.magic.sorcery.altar.TileCelestialAltar)) return;
+            com.valier.magic.sorcery.altar.TileCelestialAltar a = (com.valier.magic.sorcery.altar.TileCelestialAltar) w
+                .getTileEntity(x, y, z);
+            a.setCrafter(player);
+            ItemStack[] grid = com.valier.magic.sorcery.altar.EternalCraft.lay(eternalReady());
+            if (grid != null) for (int i = 0; i < 9; i++) a.setInventorySlotContents(i, grid[i]);
+            a.starlight = 9200;
+            a.addEmber(11000, false);
+        }
     }
 
     static void clearSky(WorldServer w, long time) {
@@ -155,7 +325,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-1-night-sky.png";
+            return n("sorcery-1-night-sky.png", "wiki-sorcery-night-sky.png");
         }
 
         @Override
@@ -177,7 +347,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-2-blocks.png";
+            return n("sorcery-2-blocks.png", "wiki-sorcery-blocks.png");
         }
 
         @Override
@@ -216,7 +386,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-3-table-menu.png";
+            return n("sorcery-3-table-menu.png", "wiki-sorcery-luminous-table-gui.png");
         }
 
         @Override
@@ -281,7 +451,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-8-table-pattern.png";
+            return n("sorcery-8-table-pattern.png", "wiki-sorcery-luminous-table-pattern.png");
         }
 
         @Override
@@ -317,7 +487,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-9-waila-lightwell.png";
+            return n("sorcery-9-waila-lightwell.png", "wiki-sorcery-lightwell-waila.png");
         }
 
         @Override
@@ -359,7 +529,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-10-waila-table.png";
+            return n("sorcery-10-waila-table.png", "wiki-sorcery-luminous-table-waila.png");
         }
 
         @Override
@@ -393,7 +563,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-4-codex-map.png";
+            return n("sorcery-4-codex-map.png", "wiki-sorcery-codex-map.png");
         }
 
         @Override
@@ -429,7 +599,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-11-codex-page.png";
+            return n("sorcery-11-codex-page.png", "wiki-sorcery-codex-page.png");
         }
 
         @Override
@@ -461,7 +631,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-12-codex-basics.png";
+            return n("sorcery-12-codex-basics.png", "wiki-sorcery-codex-basics.png");
         }
 
         @Override
@@ -482,7 +652,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-13-codex-constellations.png";
+            return n("sorcery-13-codex-constellations.png", "wiki-sorcery-codex-constellations.png");
         }
 
         @Override
@@ -515,7 +685,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-14-attunement-waila.png";
+            return n("sorcery-14-attunement-waila.png", "wiki-sorcery-attunement-waila.png");
         }
 
         @Override
@@ -563,7 +733,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-16-ritual-waila.png";
+            return n("sorcery-16-ritual-waila.png", "wiki-sorcery-ritual-waila.png");
         }
 
         @Override
@@ -600,7 +770,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-17-late-ages.png";
+            return n("sorcery-17-late-ages.png", "wiki-sorcery-late-ages.png");
         }
 
         @Override
@@ -633,7 +803,7 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-18-codex-late.png";
+            return n("sorcery-18-codex-late.png", "wiki-sorcery-codex-late.png");
         }
 
         @Override

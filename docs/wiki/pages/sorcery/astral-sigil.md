@@ -4,7 +4,7 @@ school: sorcery
 ages: [zpm]
 systems: [constellations]
 items: [valiermagic:astral_sigil]
-shots: [wiki-sorcery-astral-sigil.png]
+shots: [wiki-item-astral_sigil_0.png]
 codex: sorcery.player_attunement
 quests: [starlight.sigil]
 ---

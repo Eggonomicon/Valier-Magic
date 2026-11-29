@@ -4,7 +4,7 @@ school: sorcery
 ages: [lv]
 systems: [starlight]
 items: [valiermagic:resonating_wand]
-shots: [wiki-sorcery-night-sky.png, wiki-sorcery-wand.png]
+shots: [wiki-sorcery-night-sky.png, wiki-item-resonating_wand_0.png]
 codex: sorcery.observation
 quests: [starlight.discovery]
 ---

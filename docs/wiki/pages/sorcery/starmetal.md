@@ -4,7 +4,7 @@ school: sorcery
 ages: [mv]
 systems: [materials]
 items: [bartworks:gt.bwMetaGeneratedingot]
-shots: [wiki-sorcery-starmetal.png]
+shots: []
 codex: sorcery.starmetal
 quests: [starlight.starmetal]
 ---

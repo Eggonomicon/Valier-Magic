@@ -4,7 +4,7 @@ school: sorcery
 ages: [lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [starlight, eu-links]
 items: [valiermagic:starlight_generator]
-shots: [wiki-sorcery-generators.png, wiki-sorcery-generator-waila.png]
+shots: [wiki-block-starlight_generator.png, wiki-sorcery-generator-mk4.png, wiki-sorcery-late-ages.png]
 codex: sorcery.generator
 quests: [starlight.generator1, starlight.generator4]
 ---

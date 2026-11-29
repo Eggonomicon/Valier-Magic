@@ -4,7 +4,7 @@ school: sorcery
 ages: [hv, ev]
 systems: [constellations, sockets]
 items: [valiermagic:gem_aevitas, valiermagic:gem_armara, valiermagic:gem_discidia]
-shots: [wiki-sorcery-gems.png, wiki-sorcery-gem-tooltip.png]
+shots: [wiki-sorcery-gem-tooltip.png]
 codex: sorcery.constellation_gems
 quests: [starlight.gem]
 ---

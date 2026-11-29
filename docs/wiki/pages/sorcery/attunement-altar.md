@@ -4,7 +4,7 @@ school: sorcery
 ages: [hv, uiv]
 systems: [starlight, constellations, conversion]
 items: [valiermagic:attunement_altar]
-shots: [wiki-sorcery-attunement-altar.png, wiki-sorcery-attunement-waila.png, wiki-sorcery-nei-attunement.png, wiki-sorcery-astral-nexus.png]
+shots: [wiki-block-attunement_altar.png, wiki-sorcery-attunement-waila.png, wiki-sorcery-nei-attunement.png, wiki-sorcery-astral-nexus.png]
 codex: sorcery.attunement
 quests: [starlight.attunement, starlight.nexus]
 ---
