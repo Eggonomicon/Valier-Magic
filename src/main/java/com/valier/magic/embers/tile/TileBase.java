@@ -225,7 +225,11 @@ public abstract class TileBase extends TileEntity implements MagicScheduler.Work
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         readFromNBT(pkt.func_148857_g());
+        clientState();
     }
+
+    /** Client: the server's state just arrived (sounds that follow it start here). */
+    protected void clientState() {}
 
     // ---- WAILA (EmbersWaila): small server data while a player looks at the block, lines on the client
 

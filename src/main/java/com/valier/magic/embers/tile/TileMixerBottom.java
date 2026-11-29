@@ -40,6 +40,12 @@ public class TileMixerBottom extends TileBase implements IFluidHandler {
     @Override
     protected int serverWork(long now) {
         boolean was = active;
+        int next = mix(now, was);
+        if (was && !active) syncSoon(); // stopped: the client's loop sound stops with it
+        return next;
+    }
+
+    private int mix(long now, boolean was) {
         active = false;
         TileEntity t = worldObj.getTileEntity(xCoord, yCoord + 1, zCoord);
         if (!(t instanceof TileMixerTop top)) return MagicScheduler.SLEEP;
@@ -136,6 +142,7 @@ public class TileMixerBottom extends TileBase implements IFluidHandler {
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
         for (int i = 0; i < 4; i++) tag.setTag("Tank" + i, tanks[i].writeToNBT(new NBTTagCompound()));
+        tag.setBoolean("Active", active);
     }
 
     @Override
@@ -145,6 +152,14 @@ public class TileMixerBottom extends TileBase implements IFluidHandler {
             tanks[i].setFluid(null);
             tanks[i].readFromNBT(tag.getCompoundTag("Tank" + i));
         }
+        // only the client takes it (for its loop sound); the server starts every load idle, as before
+        if (worldObj != null && worldObj.isRemote) active = tag.getBoolean("Active");
+    }
+
+    @Override
+    protected void clientState() {
+        if (active)
+            com.valier.magic.embers.EmbersModule.proxy.machineSound(this, "block.mixer.loop", 0.6F, () -> active);
     }
 
     // ---- WAILA

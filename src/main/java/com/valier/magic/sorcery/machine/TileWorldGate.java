@@ -87,9 +87,7 @@ public class TileWorldGate extends TileAstralGateway {
                 .getConfigurationManager()
                 .transferPlayerToDimension(mp, to.dim, new Still(target));
             mp.playerNetServerHandler.setPlayerLocation(x, y, z, mp.rotationYaw, mp.rotationPitch);
-        } else if (p instanceof EntityPlayerMP && ((EntityPlayerMP) p).playerNetServerHandler != null)
-            ((EntityPlayerMP) p).playerNetServerHandler.setPlayerLocation(x, y, z, p.rotationYaw, p.rotationPitch);
-        else p.setPosition(x, y, z);
+        } else com.valier.magic.Teleports.move(p, x, y, z); // same world: safe over any distance (see Teleports)
         p.fallDistance = 0;
         markDirty();
         return 0;

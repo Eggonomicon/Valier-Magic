@@ -25,6 +25,13 @@ public class CommonProxy {
 
     public void openCodex(EntityPlayer player) {}
 
+    /**
+     * Client only: starts a machine's looping sound ({@code event} under {@code valiermagic:embers.}) while {@code on}
+     * holds; it stops by itself when it no longer does.
+     */
+    public void machineSound(net.minecraft.tileentity.TileEntity te, String event, float volume,
+        java.util.function.BooleanSupplier on) {}
+
     public boolean isClient() {
         return false;
     }

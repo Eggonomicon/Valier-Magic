@@ -1,0 +1,136 @@
+Valier Magic release candidate 1.0.0 (build/libs/valiermagic-1.0.0.jar, the release jar itself: dev-client classes left out), test server, own world copy VMagicWorld, 29 Nov 2026
+Valier Tweaks 2.4.0 (the build whose SHA-256 matches Valier's), started with -Dvaliermagic.selftest=true. Command: vmagic selftest all
+
+SUMMARY core.boot: 9 passed, 0 failed
+SUMMARY core.retrogen: 18 passed, 0 failed
+SUMMARY core.guard: 19 passed, 0 failed
+SUMMARY core.gtbridge: 7 passed, 0 failed
+SUMMARY core.ores: 7 passed, 0 failed
+SUMMARY core.perf: 3 passed, 0 failed
+SUMMARY core.quests: 7 passed, 0 failed
+SUMMARY core.quests.install: 14 passed, 0 failed
+SUMMARY core.sockets: 59 passed, 0 failed
+SUMMARY core.materials: 138 passed, 0 failed
+SUMMARY core.codex: 22 passed, 0 failed
+SUMMARY embers.items: 17 passed, 0 failed
+SUMMARY embers.bore: 11 passed, 0 failed
+SUMMARY embers.activator: 5 passed, 0 failed
+SUMMARY embers.transfer: 6 passed, 0 failed
+SUMMARY embers.melter: 9 passed, 0 failed
+SUMMARY embers.stamper: 7 passed, 0 failed
+SUMMARY embers.mixer: 7 passed, 0 failed
+SUMMARY embers.dial: 4 passed, 0 failed
+SUMMARY embers.chain: 4 passed, 0 failed
+SUMMARY embers.ruins: 10 passed, 0 failed
+SUMMARY embers.golem: 4 passed, 0 failed
+SUMMARY embers.energy: 5 passed, 0 failed
+SUMMARY embers.vtpipes: 8 passed, 0 failed
+SUMMARY embers.vtbarrels: 10 passed, 0 failed
+SUMMARY embers.vtgrid: 3 passed, 0 failed
+SUMMARY embers.perf: 5 passed, 0 failed
+SUMMARY embers.augments: 20 passed, 0 failed
+SUMMARY embers.bridge: 11 passed, 0 failed
+SUMMARY embers.hybrids: 24 passed, 0 failed
+SUMMARY embers.mv: 23 passed, 0 failed
+SUMMARY embers.waila: 38 passed, 0 failed
+SUMMARY embers.hv: 31 passed, 0 failed
+SUMMARY embers.ev.machines: 33 passed, 0 failed
+SUMMARY embers.ev.gear: 28 passed, 0 failed
+SUMMARY embers.forged: 60 passed, 0 failed
+SUMMARY embers.forged.reinforced: 20 passed, 0 failed
+SUMMARY embers.confluence: 9 passed, 0 failed
+SUMMARY embers.iv.machines: 25 passed, 0 failed
+SUMMARY embers.iv.gear: 25 passed, 0 failed
+SUMMARY embers.iv.geysers: 18 passed, 0 failed
+SUMMARY embers.luv.machines: 26 passed, 0 failed
+SUMMARY embers.luv.gear: 24 passed, 0 failed
+SUMMARY embers.luv.forged: 13 passed, 0 failed
+SUMMARY embers.zpm.matrix: 23 passed, 0 failed
+SUMMARY embers.zpm.gear: 35 passed, 0 failed
+SUMMARY embers.uv.reactor: 15 passed, 0 failed
+SUMMARY embers.uv.charger: 14 passed, 0 failed
+SUMMARY embers.uv.gear: 30 passed, 0 failed
+SUMMARY embers.uhv.machines: 22 passed, 0 failed
+SUMMARY embers.uhv.gear: 18 passed, 0 failed
+SUMMARY embers.uhv.forged: 14 passed, 0 failed
+SUMMARY embers.uev.heart: 20 passed, 0 failed
+SUMMARY embers.uev.gear: 21 passed, 0 failed
+SUMMARY embers.uev.forged: 9 passed, 0 failed
+SUMMARY embers.uiv.lattice: 22 passed, 0 failed
+SUMMARY embers.uiv.chrono: 16 passed, 0 failed
+SUMMARY embers.uiv.gear: 16 passed, 0 failed
+SUMMARY embers.uiv.forged: 6 passed, 0 failed
+SUMMARY embers.umv: 22 passed, 0 failed
+SUMMARY embers.umv.gear: 27 passed, 0 failed
+SUMMARY embers.umv.forged: 9 passed, 0 failed
+SUMMARY embers.uxv.forge: 18 passed, 0 failed
+SUMMARY embers.uxv.hearth: 16 passed, 0 failed
+SUMMARY embers.uxv.armour: 15 passed, 0 failed
+SUMMARY embers.uxv.gear: 14 passed, 0 failed
+SUMMARY embers.uxv.forged: 13 passed, 0 failed
+SUMMARY sorcery.sky: 25 passed, 0 failed
+SUMMARY sorcery.items: 9 passed, 0 failed
+SUMMARY sorcery.ores: 18 passed, 0 failed
+SUMMARY sorcery.retrogen: 8 passed, 0 failed
+SUMMARY sorcery.altar: 22 passed, 0 failed
+SUMMARY sorcery.tome: 7 passed, 0 failed
+SUMMARY sorcery.recipes: 59 passed, 0 failed
+SUMMARY sorcery.perf: 6 passed, 0 failed
+SUMMARY sorcery.generator: 14 passed, 0 failed
+SUMMARY sorcery.sockets: 14 passed, 0 failed
+SUMMARY sorcery.lens: 9 passed, 0 failed
+SUMMARY sorcery.lightwell: 12 passed, 0 failed
+SUMMARY sorcery.altar2: 7 passed, 0 failed
+SUMMARY sorcery.valier: 6 passed, 0 failed
+SUMMARY sorcery.waila: 11 passed, 0 failed
+SUMMARY sorcery.hv: 10 passed, 0 failed
+SUMMARY sorcery.constellations: 12 passed, 0 failed
+SUMMARY sorcery.attunement: 15 passed, 0 failed
+SUMMARY sorcery.gems: 17 passed, 0 failed
+SUMMARY sorcery.rituals: 17 passed, 0 failed
+SUMMARY sorcery.celestial: 14 passed, 0 failed
+SUMMARY sorcery.generators: 4 passed, 0 failed
+SUMMARY sorcery.network: 11 passed, 0 failed
+SUMMARY sorcery.luv: 14 passed, 0 failed
+SUMMARY sorcery.zpm: 11 passed, 0 failed
+SUMMARY sorcery.uv: 13 passed, 0 failed
+SUMMARY sorcery.endgame: 18 passed, 0 failed
+SUMMARY sorcery.infusion: 18 passed, 0 failed
+SUMMARY sorcery.quests: 4 passed, 0 failed
+SUMMARY sorcery.eternal: 15 passed, 0 failed
+SUMMARY sorcery.tiles: 1 passed, 0 failed
+
+RUN DONE: 98 steps, 1682 checks, 0 failed steps []
+
+Valier Tweaks checks (embers.vtpipes, embers.vtbarrels, embers.vtgrid):
+  PASS embers.vtpipes: a Valier item pipe joins the Ember Bore (Pull) and a chest (Push)
+  PASS embers.vtpipes: a Request face asks a bore (Provide) for 4 shards
+  PASS embers.vtpipes: a pipe pushes crystals from a chest into the Ember Activator
+  PASS embers.vtpipes: a Valier fluid pipe joins the Melter (Pull) and a Stamp Base (Push)
+  PASS embers.vtpipes: Pull: all 5 crystals went from the bore to the chest (5)
+  PASS embers.vtpipes: Request: exactly 4 shards came from the bore (4)
+  PASS embers.vtpipes: Push: the activator got the chest's crystals and burnt them (4800.0 ember)
+  PASS embers.vtpipes: molten copper flowed through a Valier fluid pipe (432 mB)
+  PASS embers.vtbarrels: the controller's barrel is seeded with one copper ingot
+  PASS embers.vtbarrels: a pipe pulls from a Bin and pushes into a Barrel Controller
+  PASS embers.vtbarrels: a pipe pulls from a Bin and pushes into a Valier Barrel
+  PASS embers.vtbarrels: a pipe pulls from an Ember Bore and pushes into a Barrel Controller (its barrel holds a crystal)
+  PASS embers.vtbarrels: an Ember Activator's pipe face requests crystals from a Barrel Controller (its barrel holds 3)
+  PASS embers.vtbarrels: the pipe emptied the first Bin (null)
+  PASS embers.vtbarrels: 32 copper ingots went through the Barrel Controller into its barrel (barrel 33, controller view 33)
+  PASS embers.vtbarrels: 40 Ember Shards went from a Bin into a barrel (40)
+  PASS embers.vtbarrels: the Barrel Controller took the Ember Bore's 5 crystals into its barrel (6)
+  PASS embers.vtbarrels: the Barrel Controller fed the Ember Activator crystals, which it burnt (7200.0 ember, 0 of 3 left in the barrel)
+  PASS embers.vtgrid: a Valier Grid Plug takes EU from the Ember Dynamo (5120 EU)
+  PASS embers.vtgrid: a Valier Grid Point powers the Ember Kindler (5056 EU, 632.0 ember)
+  PASS embers.vtgrid: the grid makes no energy (5120 out, 5056 in)
+
+Performance:
+  PASS core.perf: every queued chunk was worked on once (256/256)
+  PASS core.perf: average 0.350 ms per tick stays near the 0.50 ms budget
+  PASS core.perf: worst tick 0.776 ms
+  PASS embers.perf: idle machines cost next to nothing: 3.20 calls a tick for 160 machines (bins and melter tops look for dropped items once a second)
+  PASS embers.perf: all 64 links fire (707 bursts caught)
+  PASS embers.perf: the machine loop averages 0.2802 ms a tick (well under 1 ms)
+  PASS embers.perf: no single machine call is slow: 0.324 ms at most (TileEmitter)
+  PASS embers.perf: worst tick 1.008 ms

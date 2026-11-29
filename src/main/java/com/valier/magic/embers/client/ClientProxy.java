@@ -34,9 +34,16 @@ public class ClientProxy extends CommonProxy {
     private final Random rand = new Random();
 
     @Override
+    public void machineSound(net.minecraft.tileentity.TileEntity te, String event, float volume,
+        java.util.function.BooleanSupplier on) {
+        MachineSound.start(te, event, volume, on);
+    }
+
+    @Override
     public void preInit(FMLPreInitializationEvent event) {
         BlockModelBase.renderId = RenderingRegistry.getNextAvailableRenderId();
-        if (com.valier.magic.client.dev.DevClient.ENABLED) EmbersDevShots.add();
+        if (Boolean.getBoolean("valiermagic.devclient")) EmbersDevShots.add(); // dev client only; not in the release
+                                                                               // jar
         for (Object o : GameData.getBlockRegistry()) {
             if (o instanceof BlockModelBase b)
                 for (String m : b.models()) JsonModels.get(EmbersModule.DOMAIN, EmbersModule.MODELS + m);

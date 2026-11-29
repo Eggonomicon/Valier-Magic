@@ -1,7 +1,11 @@
-Valier Embers is based on Embers (by Elucent) and Embers Rekindled (by BordListian and contributors).
-Their code and assets are MIT licensed. The assets in assets/valierembers/ are copied from Embers Rekindled
-(https://github.com/DaedalusGame/EmbersRekindled, commit a2437713ea29ee9ca76b3e14f6e67f8e8862ccaa); see ASSETS-PROVENANCE.md.
-The notices below are reproduced as the MIT licence requires.
+The Embers school of Valier Magic (mod id valiermagic, package com.valier.magic.embers) is based on Embers (by
+Elucent) and Embers Rekindled (by BordListian and contributors). Their code and assets are MIT licensed. Valier
+Magic's Embers code is a rewrite for Minecraft 1.7.10; its textures, block models, sounds, names and Codex text under
+assets/valiermagic/ (the embers/ folders, en_US.lang and sounds.json) are copied from Embers Rekindled
+(https://github.com/DaedalusGame/EmbersRekindled, commit a2437713ea29ee9ca76b3e14f6e67f8e8862ccaa). Every copied
+file is listed in ASSETS-PROVENANCE-EMBERS.md, and ASSETS-PROVENANCE.md gives the origin of every file in the mod.
+Valier Magic as a whole is licensed under the GNU GPL v3 (LICENSE); the MIT notices below still apply to the copied
+material, as the MIT licence requires.
 
 === Embers Rekindled (LICENSE at the commit above) ===
 MIT License

@@ -14,8 +14,9 @@ report Valier Sorcery problems to them.
     Luminous Crafting Table, Rock Crystals, Aquamarine, marble and the Astral Tome.
   - Astral Sorcery 1.12.2-1.8.5 (commit `2006ca5ce7`, 24 January 2018, the last version released under the GNU GPL
     v3) was studied for how things work. No source file was copied.
-- **Textures:** drawn by `tools/gen_textures_sorcery.py` from code. No Astral Sorcery image is included; see
-  `ASSETS-PROVENANCE-SORCERY.md`.
+- **Textures and models:** drawn from code by `tools/gen_textures_sorcery.py`, `tools/gen_textures_sorcery_models.py`
+  and `tools/gen_models_sorcery.py`. No Astral Sorcery image or model is included; see `ASSETS-PROVENANCE-SORCERY.md`,
+  and `ASSETS-PROVENANCE.md` for every file the mod ships.
 - **Texts:** the Astral Tome pages and item names are Valier's own words. The constellation names follow Astral
   Sorcery's; their star patterns are Valier's own.
 

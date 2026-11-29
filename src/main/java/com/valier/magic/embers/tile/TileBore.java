@@ -163,6 +163,25 @@ public class TileBore extends TileInventory {
         running = tag.getBoolean("Running");
     }
 
+    /** Client: the running state the last update brought, and whether one came yet (start/stop sounds on a change). */
+    private boolean heardRunning, heard;
+
+    @Override
+    protected void clientState() {
+        if (heard && running != heardRunning) worldObj.playSound(
+            xCoord + 0.5,
+            yCoord + 0.5,
+            zCoord + 0.5,
+            com.valier.magic.embers.EmbersModule.SOUND + (running ? "block.bore.start" : "block.bore.stop"),
+            0.7F,
+            1F,
+            false);
+        heard = true;
+        heardRunning = running;
+        if (running)
+            com.valier.magic.embers.EmbersModule.proxy.machineSound(this, "block.bore.loop", 0.7F, () -> running);
+    }
+
     @Override
     @SideOnly(Side.CLIENT)
     public AxisAlignedBB getRenderBoundingBox() {

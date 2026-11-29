@@ -218,7 +218,10 @@ Construct, so these are the magic route rather than a copy:
   - `ToolTraits.register(id, effect)`: traits use the socket effect hooks, so a trait and a socketable share one code
     path.
 - **v1 (batch 4, EV):** pickaxe, axe, shovel and sword, Steam to EV parts (Sunsteel heads), the anvil, rune etching, folding, the three
-  traits and Sorcery's starlit infusion. Hammers, armour from plates and bows come later.
+  traits and Sorcery's starlit infusion. Later ages added the LuV hammer and excavator, tool cores,
+  Reinforced levels and Eternal tools.
+- **After 1.0.0:** forged armour from plates and forged bows. Both need new part kinds, models and balance work against
+  GTNH's armour and bows, so they are left for a later release rather than rushed in.
 
 ### GTNH quests (BetterQuesting)
 
