@@ -1,6 +1,9 @@
 package com.valier.magic.sorcery.machine;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
@@ -30,7 +33,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Valier Sorcery's last ages: meta 0 the Celestial Engine (UMV), 1 the Firmament Ward (UMV), 2 the Throne of Stars
- * (UXV, the endgame; one per world: a second one won't stay). Right-click with an empty hand: what it is doing. The
+ * (UXV, the endgame; one per team: a second one won't stay). Right-click with an empty hand: what it is doing. The
  * Engine also
  * takes
  * a bucket of liquid starlight by hand.
@@ -63,29 +66,58 @@ public class BlockEndgameMachine extends BlockContainer {
         return meta;
     }
 
+    /**
+     * One Throne of Stars per team (a ServerUtilities team; a player without one is a team of their own), across all
+     * dimensions. A second one placed for the same team drops back as an item; one placed by no player too.
+     */
     @Override
     public void onBlockPlacedBy(World w, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
         if (w.isRemote || w.getBlockMetadata(x, y, z) != THRONE) return;
+        int dim = w.provider.dimensionId;
+        String team = placer instanceof EntityPlayer ? teamOf((EntityPlayer) placer) : null;
         ThroneRegistry r = ThroneRegistry.of(w);
-        if (r.has && !(r.x == x && r.y == y && r.z == z)
-            && w.getBlock(r.x, r.y, r.z) == this
-            && w.getBlockMetadata(r.x, r.y, r.z) == THRONE) {
+        int[] at = team == null ? null : r.get(team);
+        if (team == null || at != null && !(at[0] == dim && at[1] == x && at[2] == y && at[3] == z) && stands(at)) {
             w.setBlockToAir(x, y, z);
             w.spawnEntityInWorld(new EntityItem(w, x + 0.5, y + 0.5, z + 0.5, new ItemStack(this, 1, THRONE)));
-            if (placer instanceof EntityPlayer) ((EntityPlayer) placer)
-                .addChatMessage(new ChatComponentTranslation("valiersorcery.throne.one", r.x, r.y, r.z));
+            if (placer instanceof EntityPlayer) ((EntityPlayer) placer).addChatMessage(
+                team == null ? new ChatComponentTranslation("valiersorcery.throne.no_owner")
+                    : new ChatComponentTranslation("valiersorcery.throne.one", at[1], at[2], at[3], at[0]));
             return;
         }
-        r.set(x, y, z);
+        r.set(team, dim, x, y, z);
     }
 
     @Override
     public void breakBlock(World w, int x, int y, int z, Block b, int meta) {
-        if (!w.isRemote && meta == THRONE) {
-            ThroneRegistry r = ThroneRegistry.of(w);
-            if (r.has && r.x == x && r.y == y && r.z == z) r.clear();
-        }
+        if (!w.isRemote && meta == THRONE) ThroneRegistry.of(w)
+            .clearAt(w.provider.dimensionId, x, y, z);
         super.breakBlock(w, x, y, z, b, meta);
+    }
+
+    /** Whether the Throne at {dim, x, y, z} still stands (assumed so while its dimension isn't loaded). */
+    private boolean stands(int[] at) {
+        World w = net.minecraftforge.common.DimensionManager.getWorld(at[0]);
+        return w == null
+            || w.getBlock(at[1], at[2], at[3]) == this && w.getBlockMetadata(at[1], at[2], at[3]) == THRONE;
+    }
+
+    /** Self-tests: players put in the same team without ServerUtilities (uuid -> team key). */
+    public static final Map<UUID, String> TEST_TEAMS = new HashMap<>();
+
+    /** The key a player's Throne is kept under: their ServerUtilities team, else the player themself. */
+    public static String teamOf(EntityPlayer p) {
+        UUID id = p.getGameProfile() == null ? null
+            : p.getGameProfile()
+                .getId();
+        if (id == null) return null;
+        String test = TEST_TEAMS.get(id);
+        if (test != null) return test;
+        if (cpw.mods.fml.common.Loader.isModLoaded("serverutilities")) {
+            String t = com.valier.magic.sorcery.compat.ServerUtilitiesTeams.key(id);
+            if (t != null) return t;
+        }
+        return "player:" + id;
     }
 
     @Override
@@ -169,53 +201,78 @@ public class BlockEndgameMachine extends BlockContainer {
         }
     }
 
-    /** Where this world's Throne of Stars stands (one per world). */
+    /** Where each team's Throne of Stars stands, {dim, x, y, z} by team key (one save for all dimensions). */
     public static final class ThroneRegistry extends WorldSavedData {
 
-        public static final String NAME = "valiermagic_throne";
-        public boolean has;
-        public int x, y, z;
+        public static final String NAME = "valiermagic_thrones";
+        private final Map<String, int[]> thrones = new HashMap<>();
 
         public ThroneRegistry(String name) {
             super(name);
         }
 
         public static ThroneRegistry of(World w) {
-            ThroneRegistry r = (ThroneRegistry) w.perWorldStorage.loadData(ThroneRegistry.class, NAME);
+            ThroneRegistry r = (ThroneRegistry) w.mapStorage.loadData(ThroneRegistry.class, NAME);
             if (r == null) {
                 r = new ThroneRegistry(NAME);
-                w.perWorldStorage.setData(NAME, r);
+                w.mapStorage.setData(NAME, r);
             }
             return r;
         }
 
-        void set(int x, int y, int z) {
-            has = true;
-            this.x = x;
-            this.y = y;
-            this.z = z;
+        /** The team's Throne, {dim, x, y, z}, or null. */
+        public int[] get(String team) {
+            int[] at = thrones.get(team);
+            return at == null ? null : at.clone();
+        }
+
+        public int size() {
+            return thrones.size();
+        }
+
+        void set(String team, int dim, int x, int y, int z) {
+            thrones.put(team, new int[] { dim, x, y, z });
             markDirty();
         }
 
-        void clear() {
-            has = false;
-            markDirty();
+        /** Forgets the Throne at the place; true if one was kept there. */
+        boolean clearAt(int dim, int x, int y, int z) {
+            boolean removed = thrones.values()
+                .removeIf(a -> a[0] == dim && a[1] == x && a[2] == y && a[3] == z);
+            if (removed) markDirty();
+            return removed;
+        }
+
+        /** Self-tests: forget a team's Throne. */
+        public void forget(String team) {
+            if (thrones.remove(team) != null) markDirty();
         }
 
         @Override
         public void readFromNBT(NBTTagCompound tag) {
-            has = tag.getBoolean("Has");
-            x = tag.getInteger("X");
-            y = tag.getInteger("Y");
-            z = tag.getInteger("Z");
+            thrones.clear();
+            net.minecraft.nbt.NBTTagList l = tag.getTagList("Thrones", 10);
+            for (int i = 0; i < l.tagCount(); i++) {
+                NBTTagCompound t = l.getCompoundTagAt(i);
+                thrones.put(
+                    t.getString("Team"),
+                    new int[] { t.getInteger("Dim"), t.getInteger("X"), t.getInteger("Y"), t.getInteger("Z") });
+            }
         }
 
         @Override
         public void writeToNBT(NBTTagCompound tag) {
-            tag.setBoolean("Has", has);
-            tag.setInteger("X", x);
-            tag.setInteger("Y", y);
-            tag.setInteger("Z", z);
+            net.minecraft.nbt.NBTTagList l = new net.minecraft.nbt.NBTTagList();
+            for (Map.Entry<String, int[]> e : thrones.entrySet()) {
+                NBTTagCompound t = new NBTTagCompound();
+                t.setString("Team", e.getKey());
+                t.setInteger("Dim", e.getValue()[0]);
+                t.setInteger("X", e.getValue()[1]);
+                t.setInteger("Y", e.getValue()[2]);
+                t.setInteger("Z", e.getValue()[3]);
+                l.appendTag(t);
+            }
+            tag.setTag("Thrones", l);
         }
     }
 }

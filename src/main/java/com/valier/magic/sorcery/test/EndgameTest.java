@@ -146,9 +146,7 @@ final class EndgameTest {
             check(
                 PlayerAttunement.level(p) == PlayerAttunement.MAX_LEVEL,
                 "a player near it carries the great perks at level 10");
-            put(w, x - 10, y, z - 10, SorceryBlocks.endgame, BlockEndgameMachine.THRONE, placed);
-            SorceryBlocks.endgame.onBlockPlacedBy(w, x - 10, y, z - 10, p, null);
-            check(w.isAirBlock(x - 10, y, z - 10), "a second Throne in the world doesn't stay");
+            ThroneTeams.run(w, x, y, z, p, placed);
             throne.ember.setEmber(0);
             throne.work(w.getTotalWorldTime());
             log("endgame checks done");

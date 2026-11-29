@@ -6,16 +6,28 @@ there is one, and the age before it. Run from anywhere: python -I tools/gen_ques
 import json
 import os
 
-# x of each age's column (24 px grid, 48 px between quests), name colour per tier, GTNH's tier quest, lootbag tier
+# x of each age's column (24 px grid, 48 px between quests), name colour per tier, GTNH's tier quest, and the age's
+# first-quest reward as GTNH gives it for that tier: (lootbag tier, bags) and (coin, count). GTNH's tier loot bags
+# (config/EnhancedLootBags/LootBags.xml): LV 4, MV 5, HV 6, EV 7, IV 8, LuV 41, ZPM 42, UV 43, UHV 44, none above, so
+# UEV to UXV give more UHV bags. Coins: the Dark Wizard line (the magic coins), on the steps GTNH's own tier quests use
+# for Technician coins (I at LV-MV, II at HV-IV, III at LuV-ZPM, IV from UV).
 AGES = {
-    "lv": (216, "§2§l", 88, 4), "mv": (408, "§6§l", 1148, 5), "hv": (600, "§5§l", 160, 6), "ev": (792, "§1§l", 176, None),
-    "iv": (984, "§9§l", 213, None), "luv": (1176, "§d§l", 1493, None), "zpm": (1368, "§c§l", 2610, None),
-    "uv": (1560, "§3§l", 2613, None), "uhv": (1752, "§4§l", None, None), "uev": (1944, "§a§l", None, None),
-    "uiv": (2136, "§2§l", None, None), "umv": (2328, "§e§l", None, None), "uxv": (2520, "§b§l", None, None),
+    "lv": (216, "§2§l", 88, (4, 1), ("dreamcraft:CoinDarkWizard", 10)),
+    "mv": (408, "§6§l", 1148, (5, 1), ("dreamcraft:CoinDarkWizard", 15)),
+    "hv": (600, "§5§l", 160, (6, 1), ("dreamcraft:CoinDarkWizardI", 5)),
+    "ev": (792, "§1§l", 176, (7, 1), ("dreamcraft:CoinDarkWizardII", 2)),
+    "iv": (984, "§9§l", 213, (8, 1), ("dreamcraft:CoinDarkWizardII", 5)),
+    "luv": (1176, "§d§l", 1493, (41, 2), ("dreamcraft:CoinDarkWizardIII", 1)),
+    "zpm": (1368, "§c§l", 2610, (42, 2), ("dreamcraft:CoinDarkWizardIII", 3)),
+    "uv": (1560, "§3§l", 2613, (43, 2), ("dreamcraft:CoinDarkWizardIV", 1)),
+    "uhv": (1752, "§4§l", None, (44, 2), ("dreamcraft:CoinDarkWizardIV", 2)),
+    "uev": (1944, "§a§l", None, (44, 3), ("dreamcraft:CoinDarkWizardIV", 3)),
+    "uiv": (2136, "§2§l", None, (44, 3), ("dreamcraft:CoinDarkWizardIV", 4)),
+    "umv": (2328, "§e§l", None, (44, 4), ("dreamcraft:CoinDarkWizardIV", 5)),
+    "uxv": (2520, "§b§l", None, (44, 5), ("dreamcraft:CoinDarkWizardIV", 8)),
 }
 ROWS = [264, 312, 360, 408]
 M = "valiermagic:"
-COINS = {"lv": ("dreamcraft:CoinDarkWizard", 10), "mv": ("dreamcraft:CoinDarkWizard", 15), "hv": ("dreamcraft:CoinDarkWizardI", 5)}
 
 
 def item(name, damage=0, count=1, ore=None):
@@ -65,27 +77,23 @@ Q = [
     ("nexus", "uiv", 0, "The Astral Nexus", "Attune to any constellation you know, by day or night.", item("attunement_altar", 1), [item("attunement_altar", 1)], [], ["world_gate"]),
     ("engine", "umv", 0, "The Celestial Engine", "UMV power from liquid starlight.", item("endgame_machine", 0), [item("endgame_machine", 0)], [], ["nexus"]),
     ("ward", "umv", 1, "The Firmament Ward", "A night sky of your own, by day and underground.", item("endgame_machine", 1), [item("endgame_machine", 1)], [], ["engine"]),
-    ("throne", "uxv", 0, "The Throne of Stars", "The end of the sky-craft, at the last age. One per world.", item("endgame_machine", 2), [item("endgame_machine", 2)], [], ["ward"]),
+    ("throne", "uxv", 0, "The Throne of Stars", "The end of the sky-craft, at the last age. One per team.", item("endgame_machine", 2), [item("endgame_machine", 2)], [], ["ward"]),
 ]
 
 quests = []
 firsts = {}
 for key, age, row, name, desc, icon, retrieve, extra, req in Q:
-    x, colour, gtnh, bag = AGES[age]
+    x, colour, gtnh, bag, coin = AGES[age]
     requires = ["starlight." + r for r in req]
     if row == 0 and gtnh:
         requires.append("gtnh:%d" % gtnh)
     rewards = []
     items = list(extra)
-    if row == 0 and bag:
-        items.append({"id": "enhancedlootbags:lootbag", "damage": bag, "count": 1})
-    if row == 0 and age in COINS:
-        cid, n = COINS[age]
-        items.append({"id": cid, "damage": 0, "count": n})
+    if row == 0:  # each age's first quest: that age's loot bag(s) and coins
+        items.append({"id": "enhancedlootbags:lootbag", "damage": bag[0], "count": bag[1]})
+        items.append({"id": coin[0], "damage": 0, "count": coin[1]})
     if items:
         rewards.append({"type": "item", "items": items})
-    if not bag:
-        rewards.append({"type": "xp", "amount": 5 + 3 * list(AGES).index(age), "levels": True})
     quests.append({
         "key": "starlight." + key,
         "name": colour + name,
@@ -99,6 +107,13 @@ for key, age, row, name, desc, icon, retrieve, extra, req in Q:
         "main": row == 0,
         "visibility": "NORMAL" if row == 0 else "CHAIN",
     })
+for q in quests:
+    if q["main"]:
+        age = next(a for a, v in AGES.items() if v[0] == q["x"])
+        got = [i for r in q["rewards"] for i in r.get("items", [])]
+        assert any(i["id"] == "enhancedlootbags:lootbag" and i["damage"] == AGES[age][3][0] for i in got), q["key"]
+        assert any(i["id"] == AGES[age][4][0] for i in got), q["key"]
+assert all(any(q["main"] and q["x"] == v[0] for q in quests) for v in AGES.values()), "an age without a first quest"
 path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'quests', 'starlight.json')
 os.makedirs(os.path.dirname(path), exist_ok=True)
 with open(path, 'w', encoding='utf-8', newline='\n') as f:

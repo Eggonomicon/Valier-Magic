@@ -445,9 +445,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 14,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7,
+              "count": 1
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 2
+            }
+          ]
         }
       ],
       "main": true,
@@ -479,13 +489,7 @@
           "consume": false
         }
       ],
-      "rewards": [
-        {
-          "type": "xp",
-          "amount": 14,
-          "levels": true
-        }
-      ],
+      "rewards": [],
       "main": false,
       "visibility": "CHAIN"
     },
@@ -518,9 +522,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 17,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8,
+              "count": 1
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
         }
       ],
       "main": true,
@@ -555,9 +569,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 20,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41,
+              "count": 2
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 1
+            }
+          ]
         }
       ],
       "main": true,
@@ -589,13 +613,7 @@
           "consume": false
         }
       ],
-      "rewards": [
-        {
-          "type": "xp",
-          "amount": 20,
-          "levels": true
-        }
-      ],
+      "rewards": [],
       "main": false,
       "visibility": "CHAIN"
     },
@@ -628,9 +646,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 23,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 42,
+              "count": 2
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 3
+            }
+          ]
         }
       ],
       "main": true,
@@ -665,9 +693,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 26,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 43,
+              "count": 2
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 1
+            }
+          ]
         }
       ],
       "main": true,
@@ -701,9 +739,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 29,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44,
+              "count": 2
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 2
+            }
+          ]
         }
       ],
       "main": true,
@@ -737,9 +785,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 32,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44,
+              "count": 3
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 3
+            }
+          ]
         }
       ],
       "main": true,
@@ -773,9 +831,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 35,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44,
+              "count": 3
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 4
+            }
+          ]
         }
       ],
       "main": true,
@@ -809,9 +877,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 38,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44,
+              "count": 4
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
         }
       ],
       "main": true,
@@ -843,20 +921,14 @@
           "consume": false
         }
       ],
-      "rewards": [
-        {
-          "type": "xp",
-          "amount": 38,
-          "levels": true
-        }
-      ],
+      "rewards": [],
       "main": false,
       "visibility": "CHAIN"
     },
     {
       "key": "starlight.throne",
       "name": "§b§lThe Throne of Stars",
-      "desc": "The end of the sky-craft, at the last age. One per world.",
+      "desc": "The end of the sky-craft, at the last age. One per team.",
       "icon": {
         "id": "valiermagic:endgame_machine",
         "damage": 2
@@ -881,9 +953,19 @@
       ],
       "rewards": [
         {
-          "type": "xp",
-          "amount": 41,
-          "levels": true
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44,
+              "count": 5
+            },
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 8
+            }
+          ]
         }
       ],
       "main": true,

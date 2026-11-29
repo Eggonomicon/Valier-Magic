@@ -125,7 +125,7 @@ Credit and what came from where: `NOTICE-ASTRAL.txt`, `ASSETS-PROVENANCE-SORCERY
   - UIV: the Astral Nexus (attunes any time);
   - UMV: the Celestial Engine (liquid starlight to UMV power) and the Firmament Ward (a full sky by day and
     underground);
-  - UXV: the Throne of Stars, the endgame (one per world: doubled gathering, every great perk at its height).
+  - UXV: the Throne of Stars, the endgame (one per team: doubled gathering, every great perk at its height).
   - The Starlight Generator line runs Mk I (LV) to Mk XIII (UXV) at GregTech's voltage of each age.
 - **Forged-tool infusion** (`sorcery/socket/SorceryTraits`, on Embers' `ToolTraits` API):
   - `sorcery.starlit` (replaces Embers' fallback) works on Sorcery's sky: moon, weather and dimension, a Firmament
