@@ -53,6 +53,16 @@ public class StarlightTESR extends TileEntitySpecialRenderer {
         } else if (te instanceof com.valier.magic.sorcery.machine.TileCrystalPool) {
             com.valier.magic.sorcery.machine.TileCrystalPool p = (com.valier.magic.sorcery.machine.TileCrystalPool) te;
             basin(p.clientState, p.clientItem, time, 2.5F / 16, 7F / 16, 1.5F / 16, 0.3F);
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileStarlightGenerator) {
+            generator((com.valier.magic.sorcery.machine.TileStarlightGenerator) te, time);
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileAstralGateway) {
+            gateway((com.valier.magic.sorcery.machine.TileAstralGateway) te, time);
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileCelestialEngine) {
+            engine((com.valier.magic.sorcery.machine.TileCelestialEngine) te, time);
+        } else if (te instanceof com.valier.magic.sorcery.machine.TileSkyField) {
+            com.valier.magic.sorcery.machine.TileSkyField f = (com.valier.magic.sorcery.machine.TileSkyField) te;
+            if (te.getBlockMetadata() == 2) throne(f.clientState, time);
+            else ward(f.clientState, time);
         } else if (te instanceof com.valier.magic.sorcery.machine.TileObservatory) {
             int st = ((com.valier.magic.sorcery.machine.TileObservatory) te).clientState;
             if ((st & StarModel.WORKING) != 0) glow(0, 0.66F, 0.47F, 0.7F, 0.7F, 0.85F, 1F, 0.5F);
@@ -236,6 +246,132 @@ public class StarlightTESR extends TileEntitySpecialRenderer {
         RenderManager.instance.renderEntityWithPosYaw(e, 0, 0, 0, 0F, 0F);
         net.minecraft.client.renderer.entity.RenderItem.renderInFrame = false;
         GL11.glPopMatrix();
+    }
+
+    // ---- batch (c): the generator line, gateways, the endgame
+
+    /** A crystal over the generator, bigger each age, with a small star circling it for each grade. */
+    void generator(com.valier.magic.sorcery.machine.TileStarlightGenerator g, float time) {
+        int s = g.clientState, tier = Math.max(0, Math.min(12, g.getBlockMetadata()));
+        boolean lit = (s & StarModel.LIT) != 0, sending = (s & StarModel.WORKING) != 0;
+        float bob = (float) Math.sin(time / 17.0) * 0.025F;
+        float cy = 0.98F + tier * 0.012F + bob, size = 0.06F + tier * 0.009F;
+        crystal(tier >= 9 ? CRYSTAL_CEL : CRYSTAL, 0, cy, 0, size, time * (sending ? 5F : 1.2F), 1F, 1F, 1F, lit);
+        if (lit) glow(0, cy, 0, 0.4F + tier * 0.05F, 0.6F, 0.75F, 1F, sending ? 0.5F : 0.25F);
+        int stars = 1 + tier / 3;
+        if (lit) for (int i = 0; i < stars; i++) {
+            double a = Math.toRadians(time * 2.5 + i * 360.0 / stars);
+            glow((float) Math.cos(a) * 0.3F, cy - 0.05F, (float) Math.sin(a) * 0.3F, 0.12F, 0.8F, 0.85F, 1F, 0.8F);
+        }
+    }
+
+    /** A tuned gateway: a ring of light turning over it, in its constellation's colour; brighter when charged. */
+    void gateway(com.valier.magic.sorcery.machine.TileAstralGateway g, float time) {
+        int s = g.clientState, c = StarModel.constellation(s);
+        if ((s & StarModel.WORKING) == 0 || c < 0) return;
+        boolean lit = (s & StarModel.LIT) != 0, worlds = g instanceof com.valier.magic.sorcery.machine.TileWorldGate;
+        Constellation k = Constellations.ALL.get(c);
+        float r = ((k.colour >> 16) & 255) / 255F, gr = ((k.colour >> 8) & 255) / 255F, b = (k.colour & 255) / 255F;
+        int n = worlds ? 16 : 10;
+        float radius = worlds ? 0.55F : 0.42F;
+        for (int ring = 0; ring < (worlds ? 2 : 1); ring++) for (int i = 0; i < n; i++) {
+            double a = Math.toRadians((ring == 0 ? time : -time) * 1.6 + i * 360.0 / n);
+            glow(
+                (float) Math.cos(a) * radius,
+                1.08F + ring * 0.25F,
+                (float) Math.sin(a) * radius,
+                0.14F,
+                r,
+                gr,
+                b,
+                lit ? 0.8F : 0.3F);
+        }
+        if (lit && worlds) beam(1.05F, 2.5F, r, gr, b, 0.35F);
+    }
+
+    /** Liquid starlight turning in the engine's glass, and a glow while it sends power. */
+    void engine(com.valier.magic.sorcery.machine.TileCelestialEngine e, float time) {
+        int s = e.clientState, level = StarModel.level(s);
+        if (level <= 0 || com.valier.magic.sorcery.fluid.SorceryFluids.liquidStarlight == null) return;
+        net.minecraft.util.IIcon icon = com.valier.magic.sorcery.fluid.SorceryFluids.liquidStarlight.getStillIcon();
+        if (icon == null) return;
+        bindTexture(net.minecraft.client.renderer.texture.TextureMap.locationBlocksTexture);
+        float top = 3.2F / 16 + (9.6F / 16) * level / 15F, a = -0.3F, b = 0.3F;
+        GL11.glPushMatrix();
+        GL11.glRotatef(time * 1.5F, 0, 1, 0);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        float lx = OpenGlHelper.lastBrightnessX, ly = OpenGlHelper.lastBrightnessY;
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240F, 240F);
+        Tessellator t = Tessellator.instance;
+        t.startDrawingQuads();
+        t.setColorRGBA_F(1F, 1F, 1F, 1F);
+        float u0 = icon.getMinU(), u1 = icon.getMaxU(), v0 = icon.getMinV(), v1 = icon.getMaxV();
+        float y0 = 3.2F / 16;
+        t.addVertexWithUV(a, top, b, u0, v1);
+        t.addVertexWithUV(b, top, b, u1, v1);
+        t.addVertexWithUV(b, top, a, u1, v0);
+        t.addVertexWithUV(a, top, a, u0, v0);
+        for (int k = 0; k < 4; k++) { // the column's sides, seen through the glass
+            float[][] q = { { a, a, b, a }, { b, a, b, b }, { b, b, a, b }, { a, b, a, a } };
+            float[] c = q[k];
+            t.addVertexWithUV(c[0], y0, c[1], u0, v1);
+            t.addVertexWithUV(c[2], y0, c[3], u1, v1);
+            t.addVertexWithUV(c[2], top, c[3], u1, v0);
+            t.addVertexWithUV(c[0], top, c[1], u0, v0);
+        }
+        t.draw();
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lx, ly);
+        GL11.glEnable(GL11.GL_LIGHTING);
+        GL11.glPopMatrix();
+        if ((s & StarModel.WORKING) != 0) glow(0, 0.55F, 0, 1.3F, 0.7F, 0.6F, 1F, 0.45F);
+    }
+
+    /** An armillary of three rings of stars turning over the Ward while it is warm. */
+    void ward(int s, float time) {
+        boolean warm = (s & StarModel.WORKING) != 0;
+        if ((s & StarModel.LIT) == 0 && !warm) return;
+        GL11.glPushMatrix();
+        GL11.glTranslatef(0, 1.05F, 0);
+        for (int ring = 0; ring < 3; ring++) {
+            GL11.glPushMatrix();
+            GL11.glRotatef(time * (0.6F + ring * 0.4F), 0, 1, 0);
+            GL11.glRotatef(ring * 60F, 1, 0, 0);
+            for (int i = 0; i < 12; i++) {
+                double a = Math.toRadians(i * 30.0 + time * (ring + 1));
+                glow(
+                    (float) Math.cos(a) * 0.4F,
+                    0,
+                    (float) Math.sin(a) * 0.4F,
+                    0.1F,
+                    0.7F,
+                    0.8F,
+                    1F,
+                    warm ? 0.85F : 0.3F);
+            }
+            GL11.glPopMatrix();
+        }
+        GL11.glPopMatrix();
+        if (warm) glow(0, 1.05F, 0, 0.7F, 0.55F, 0.65F, 1F, 0.35F);
+    }
+
+    /** A crown of the five great constellations' stars over the Throne's back while it is lit. */
+    void throne(int s, float time) {
+        boolean lit = (s & StarModel.WORKING) != 0;
+        if (!lit && (s & StarModel.LIT) == 0) return;
+        for (int i = 0; i < 5; i++) {
+            Constellation k = Constellations.ALL.get(i);
+            double a = Math.toRadians(time * 1.2 + i * 72);
+            glow(
+                (float) Math.cos(a) * 0.3F,
+                1.35F + (float) Math.sin(time / 12.0 + i) * 0.03F,
+                0.32F + (float) Math.sin(a) * 0.12F,
+                0.2F,
+                ((k.colour >> 16) & 255) / 255F,
+                ((k.colour >> 8) & 255) / 255F,
+                (k.colour & 255) / 255F,
+                lit ? 0.9F : 0.35F);
+        }
+        if (lit) glow(0, 1.3F, 0.32F, 1.1F, 1F, 0.9F, 0.7F, 0.35F);
     }
 
     // ---- drawing helpers

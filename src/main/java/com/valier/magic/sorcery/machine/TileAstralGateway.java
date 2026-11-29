@@ -25,6 +25,51 @@ import com.valier.magic.sorcery.sky.SkyEvents;
  */
 public class TileAstralGateway extends TileEntity implements MagicScheduler.Worker, IStarlightHandler {
 
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state and the item the renderer shows, from the server. */
+    public int clientState;
+    public net.minecraft.item.ItemStack clientItem;
+    private final int[] sentState = { -1, -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState(), null);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), null, sentState);
+    }
+
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        syncState();
+    }
+
+    /** Starlight a jump costs here (the Gate of Worlds' is more). */
+    protected double jumpCost() {
+        return JUMP_COST;
+    }
+
+    protected int renderState() {
+        int s = (starlight.getStarlight() >= jumpCost() ? com.valier.magic.sorcery.machine.StarModel.LIT : 0)
+            | (constellation >= 0 ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0);
+        return com.valier.magic.sorcery.machine.StarModel.withConstellation(s, constellation);
+    }
+
     public static final double JUMP_COST = 2000, RATE = 40;
     public final StarlightStorage starlight = new StarlightStorage(16000, Double.MAX_VALUE, 0);
     public UUID owner;
@@ -66,6 +111,12 @@ public class TileAstralGateway extends TileEntity implements MagicScheduler.Work
 
     @Override
     public int work(long now) {
+        int next = workStep(now);
+        syncState();
+        return next;
+    }
+
+    int workStep(long now) {
         starlight.addStarlight(
             Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 20) * RATE * 20,
             false);

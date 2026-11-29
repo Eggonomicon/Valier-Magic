@@ -22,6 +22,48 @@ import gregtech.api.interfaces.tileentity.IEnergyConnected;
  */
 public class TileCelestialEngine extends TileEntity implements MagicScheduler.Worker, IFluidHandler, IEnergyConnected {
 
+    // ---- what the client renderer shows (StarModel): sent only when it changes
+    /** Client: the render state and the item the renderer shows, from the server. */
+    public int clientState;
+    public net.minecraft.item.ItemStack clientItem;
+    private final int[] sentState = { -1, -1 };
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState(), null);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 3, zCoord + 2);
+    }
+
+    protected void syncState() {
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), null, sentState);
+    }
+
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        syncState();
+    }
+
+    protected int renderState() {
+        int s = (tank.getFluidAmount() > 0 ? com.valier.magic.sorcery.machine.StarModel.LIT : 0)
+            | ((worldObj != null && lastSentAt >= 0 && worldObj.getTotalWorldTime() - lastSentAt < 60)
+                ? com.valier.magic.sorcery.machine.StarModel.WORKING
+                : 0);
+        return com.valier.magic.sorcery.machine.StarModel.withLevel(s, tank.getFluidAmount() / (double) TANK);
+    }
+
     public static final long VOLTS = 134217728L; // UMV (GregTech V[12]; 33,554,432 is UIV)
     public static final int TANK = 256000, MB_PER_TICK = 100;
     public final FluidTank tank = new FluidTank(TANK);
@@ -65,6 +107,12 @@ public class TileCelestialEngine extends TileEntity implements MagicScheduler.Wo
 
     @Override
     public int work(long now) {
+        int next = workStep(now);
+        syncState();
+        return next;
+    }
+
+    int workStep(long now) {
         if (tank.getFluidAmount() < MB_PER_TICK) return MagicScheduler.SLEEP; // woken by liquid starlight
         long sent = 0;
         for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {

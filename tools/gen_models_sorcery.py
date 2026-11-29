@@ -204,4 +204,75 @@ write('observatory', M, [
     box((7, 9.5, 0.5), (9, 11, 1.5), 'copper'),
     box((6.3, 8.8, 4), (9.7, 12.2, 5), 'gold'), box((6.3, 8.8, 11), (9.7, 12.2, 12), 'gold'),
 ])
+# ---- batch (c): the generator line (four grades, grander with the ages), gateways, the endgame
+
+GRADES = [  # (body, trim, panel, cap): LV-HV, EV-LuV, ZPM-UHV, UEV-UXV
+    ('marble', 'brass', 'copper', 'brass'),
+    ('star', 'gold', 'glass', 'gold'),
+    ('neut', 'gold', 'star', 'star'),
+    ('star', 'gold', 'cinlay', 'gold'),
+]
+for g, (body, trim, panel, cap) in enumerate(GRADES):
+    els = [
+        box((0, 0, 0), (16, 2, 16), 'dark' if g < 2 else 'neut'),
+        box((2, 2, 2), (14, 11, 14), body),
+        box((1.5, 4, 5), (2, 9, 11), panel), box((14, 4, 5), (14.5, 9, 11), panel),
+        box((5, 4, 1.5), (11, 9, 2), panel), box((5, 4, 14), (11, 9, 14.5), panel),
+        *corners(2, 11, 2, trim, 0.5),
+        *ring(6, 7, 1.5, 'copper' if g == 0 else trim, 0.5),
+        box((1, 11, 1), (15, 13, 15), trim),
+        box((4, 13, 4), (12, 13.5, 12), 'inlay' if g < 3 else 'cinlay'),
+    ]
+    if g >= 1:
+        els += corners(13, 14 + g, 1.5, cap, 1)
+    if g >= 2:
+        els += ring(13, 13.5, 3, 'gold', 0.5)
+    write('starlight_generator_%d' % (g + 1), M, els)
+
+write('astral_gateway', M, [
+    box((0, 0, 0), (16, 11, 16), 'dark'),
+    *ring(4, 5, 0, 'brass', 0.5),
+    box((1, 11, 1), (15, 13, 15), 'marble'),
+    box((3, 13, 3), (13, 13.5, 13), 'inlay'),
+    *ring(13, 14, 1, 'brass'),
+    *corners(13, 16, 2, 'star', 0),
+])
+
+write('world_gate', M, [
+    box((0, 0, 0), (16, 11, 16), 'neut'),
+    *ring(4, 5, 0, 'gold', 0.5), *ring(8, 9, 0, 'gold', 0.5),
+    box((1, 11, 1), (15, 13, 15), 'star'),
+    box((2.5, 13, 2.5), (13.5, 13.5, 13.5), 'cinlay'),
+    *ring(13, 14, 0.5, 'gold'),
+    *corners(13, 16, 2, 'gold', 0),
+    *corners(16, 16.5, 2, 'star', 0),
+])
+
+write('celestial_engine', M, [
+    box((0, 0, 0), (16, 3, 16), 'neut'),
+    *corners(3, 13, 2.5, 'star', 1),  # an open window: the renderer's liquid starlight turns inside
+    *ring(5, 6, 1, 'gold', 0.5), *ring(10, 11, 1, 'gold', 0.5),
+    box((1, 13, 1), (15, 16, 15), 'neut'),
+    *ring(13, 14, 0.5, 'gold'),
+])
+
+write('firmament_ward', M, [
+    box((2, 0, 2), (14, 3, 14), 'star'),
+    *ring(3, 3.5, 2, 'gold', 0.5),
+    box((6, 3, 6), (10, 9, 10), 'gold'),
+    box((5, 9, 5), (11, 10, 11), 'star'),
+    box((5.5, 10, 5.5), (10.5, 10.3, 10.5), 'cinlay'),
+])
+
+write('throne_of_stars', M, [
+    box((1, 0, 1), (15, 2, 15), 'neut'),
+    *ring(2, 2.5, 1, 'gold', 0.5),
+    box((2, 2, 2), (14, 7, 13), 'star'),
+    box((3, 7, 3), (13, 8, 12), 'cinlay'),
+    box((2, 7, 12), (14, 16, 14), 'star'),
+    box((3.5, 9, 11.7), (12.5, 15, 12), 'cinlay'),
+    box((1, 7, 2), (3, 10, 12), 'gold'), box((13, 7, 2), (15, 10, 12), 'gold'),
+    box((1.5, 15, 11.5), (14.5, 16.5, 14.5), 'gold'),
+    box((7, 16.5, 12), (9, 18, 14), 'gold'),
+])
 print('models ->', OUT)

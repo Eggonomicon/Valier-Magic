@@ -54,6 +54,8 @@ public final class SorceryDevShots {
         if (com.valier.magic.client.dev.DevShots.WIKI) wiki();
         DevClient.add(new MachinesA());
         DevClient.add(new MachinesB());
+        DevClient.add(new MachinesC(false));
+        DevClient.add(new MachinesC(true));
         DevClient.add(new CodexShot("sorcery-19-codex-entry.png", "sorcery.attunement", 0, null));
         DevClient.add(new CodexShot("sorcery-20-codex-eternal.png", "sorcery.eternal_tools", 0, null));
         DevClient.add(new CodexShot("sorcery-21-codex-recipe.png", "sorcery.starmetal_lens", 0, null));
@@ -746,6 +748,59 @@ public final class SorceryDevShots {
             }
             if (cw.getTileEntity(x + 5, y, z) instanceof com.valier.magic.sorcery.machine.TileObservatory o)
                 o.clientState = lit | work;
+            return t >= 50;
+        }
+    }
+
+    /**
+     * The reworked machines, batch (c), at dusk: the generator line's four grades (Mk I, IV, VII, X and XIII, sending),
+     * or the gateways (tuned, charged) with the Celestial Engine, the Firmament Ward and the Throne of Stars.
+     */
+    static final class MachinesC implements DevClient.Shot {
+
+        final boolean endgame;
+
+        MachinesC(boolean endgame) {
+            this.endgame = endgame;
+        }
+
+        @Override
+        public String file() {
+            return endgame ? n("sorcery-26-machines-endgame.png", "wiki-sorcery-machines-endgame.png")
+                : n("sorcery-25-generators.png", "wiki-sorcery-generators-line.png");
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+            clearSky(w, 12600);
+            if (!endgame) {
+                int[] metas = { 0, 3, 6, 9, 12 };
+                for (int i = 0; i < metas.length; i++)
+                    w.setBlock(x - 4 + 2 * i, y, z, SorceryBlocks.starlightGenerator, metas[i], 3);
+            } else {
+                w.setBlock(x - 5, y, z, SorceryBlocks.astralGateway, 0, 3);
+                w.setBlock(x - 3, y, z, SorceryBlocks.astralGateway, 1, 3);
+                w.setBlock(x - 0, y, z, SorceryBlocks.endgame, 0, 3);
+                w.setBlock(x + 2, y, z, SorceryBlocks.endgame, 1, 3);
+                w.setBlock(x + 4, y, z, SorceryBlocks.endgame, 2, 3);
+            }
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.0, y + 2.0, z - 4.8, 0F, 17F);
+            int lit = com.valier.magic.sorcery.machine.StarModel.LIT,
+                work = com.valier.magic.sorcery.machine.StarModel.WORKING;
+            net.minecraft.world.World cw = mc.theWorld;
+            for (int dx = -6; dx <= 6; dx++) {
+                net.minecraft.tileentity.TileEntity te = cw.getTileEntity(x + dx, y, z);
+                if (te instanceof com.valier.magic.sorcery.machine.TileStarlightGenerator g) g.clientState = lit | work;
+                if (te instanceof com.valier.magic.sorcery.machine.TileAstralGateway g) g.clientState = com.valier.magic.sorcery.machine.StarModel
+                    .withConstellation(lit | work, dx < -4 ? 2 : 9);
+                if (te instanceof com.valier.magic.sorcery.machine.TileCelestialEngine e) e.clientState = com.valier.magic.sorcery.machine.StarModel
+                    .withLevel(lit | work, 0.8);
+                if (te instanceof com.valier.magic.sorcery.machine.TileSkyField f) f.clientState = lit | work;
+            }
             return t >= 50;
         }
     }
