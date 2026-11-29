@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.0.0
+title: Installing Valier Magic 1.0.1
 ages: [steam]
 systems: [world]
 ---
