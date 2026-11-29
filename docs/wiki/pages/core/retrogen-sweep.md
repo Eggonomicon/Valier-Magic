@@ -57,7 +57,7 @@ The sweep fills in all the already-generated land without waiting for visitors.
 - **Health:**
   - Its own work is held to 15 ms a tick (`retrogen_sweep.budgetMs`), on an otherwise empty server.
   - It waits 5 s at a time while the server's mean tick is over 40 ms (`maxMeanTickMs`).
-  - On an empty server retro-gen may use up to 3 ms and 16 chunks a tick for it (`retrogenBudgetMs`,
+  - On an empty server retro-gen may use up to 10 ms and 64 chunks a tick for it (`retrogenBudgetMs`,
     `retrogenChunksPerTick`).
 - **Players online:** with `auto = whenEmpty` (the default) or `off`, it waits whenever anyone is online, so players
   are never slowed by it. With `auto = always` it keeps going with 2 ms a tick (`budgetWithPlayersMs`) and retro-gen's

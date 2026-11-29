@@ -20,8 +20,8 @@ public final class MagicConfig {
     public static String[] retrogenDimensions = { "0", "-1", "1", "space" };
     // retro-gen sweep (/vmagic retrogen sweep)
     public static double sweepBudgetMs = 15.0, sweepBudgetBusyMs = 2.0, sweepMaxMeanTickMs = 40.0,
-        sweepRetrogenBudgetMs = 3.0;
-    public static int sweepMaxLoadsPerTick = 32, sweepRetrogenChunksPerTick = 16;
+        sweepRetrogenBudgetMs = 10.0;
+    public static int sweepMaxLoadsPerTick = 32, sweepRetrogenChunksPerTick = 64;
     /** off: by command only; whenEmpty: starts itself, runs only with nobody online; always: also with players on. */
     public static String sweepAuto = "whenEmpty";
 
@@ -102,14 +102,14 @@ public final class MagicConfig {
         sweepRetrogenBudgetMs = c.getFloat(
             "retrogenBudgetMs",
             sw,
-            3.0f,
+            10.0f,
             0.05f,
             20f,
             "While the sweep runs and nobody is online, retro-gen may use this many ms a tick (instead of retrogen.budgetMs).");
         sweepRetrogenChunksPerTick = c.getInt(
             "retrogenChunksPerTick",
             sw,
-            16,
+            64,
             1,
             256,
             "While the sweep runs and nobody is online, retro-gen may work this many chunks a tick.");
