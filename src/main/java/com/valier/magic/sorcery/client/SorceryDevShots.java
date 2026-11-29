@@ -815,7 +815,8 @@ public final class SorceryDevShots {
 
         @Override
         public String file() {
-            return "sorcery-27-compare.png";
+            return cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft") ? "sorcery-28-compare-thaumcraft.png"
+                : "sorcery-27-compare.png";
         }
 
         static void put(WorldServer w, int x, int y, int z, String mod, String name, int meta) {
@@ -826,15 +827,27 @@ public final class SorceryDevShots {
         @Override
         public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
             clearSky(w, 4000);
-            // back row: GregTech's machine casings and Valier Embers' machines (Thaumcraft isn't in the dev client)
+            // back row: GregTech's machine casings, then Thaumcraft's devices when it is loaded (-PvalierThaumcraft),
+            // else the Valier Embers machines
             put(w, x - 6, y, z + 2, "gregtech", "gt.blockcasings", 1);
             put(w, x - 5, y, z + 2, "gregtech", "gt.blockcasings", 3);
             put(w, x - 4, y, z + 2, "gregtech", "gt.blockcasings2", 0);
-            put(w, x - 2, y, z + 2, "valiermagic", "dawnstone_anvil", 0);
-            put(w, x - 0, y, z + 2, "valiermagic", "socketing_table", 0);
-            put(w, x + 2, y, z + 2, "valiermagic", "alchemy_pedestal", 0);
-            put(w, x + 4, y, z + 2, "valiermagic", "ember_emitter", 0);
-            put(w, x + 6, y, z + 2, "valiermagic", "starforge", 0);
+            if (cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft")) {
+                put(w, x - 2, y, z + 2, "Thaumcraft", "blockTable", 15); // Arcane Worktable
+                put(w, x + 0, y, z + 2, "Thaumcraft", "blockMetalDevice", 0); // Crucible
+                put(w, x + 2, y, z + 2, "Thaumcraft", "blockStoneDevice", 1); // pedestal
+                put(w, x + 3, y, z + 2, "Thaumcraft", "blockStoneDevice", 2); // runic (infusion) matrix
+                put(w, x + 4, y, z + 2, "Thaumcraft", "blockStoneDevice", 1);
+                put(w, x + 6, y, z + 2, "Thaumcraft", "blockMetalDevice", 10); // Thaumatorium
+                put(w, x + 6, y + 1, z + 2, "Thaumcraft", "blockMetalDevice", 11);
+                put(w, x + 7, y, z + 2, "Thaumcraft", "blockMetalDevice", 1); // alembic
+            } else {
+                put(w, x - 2, y, z + 2, "valiermagic", "dawnstone_anvil", 0);
+                put(w, x - 0, y, z + 2, "valiermagic", "socketing_table", 0);
+                put(w, x + 2, y, z + 2, "valiermagic", "alchemy_pedestal", 0);
+                put(w, x + 4, y, z + 2, "valiermagic", "ember_emitter", 0);
+                put(w, x + 6, y, z + 2, "valiermagic", "starforge", 0);
+            }
             // front row: Starlight
             w.setBlock(x - 5, y, z, SorceryBlocks.luminousTable);
             w.setBlock(x - 3, y, z, SorceryBlocks.starlightAltar);
