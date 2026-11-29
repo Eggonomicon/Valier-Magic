@@ -77,6 +77,13 @@ BLOCK_MODELS = {
     'astral_edge_straight': ('field_chart_edge', None),
     'astral_edge_corner': ('field_chart_corner', None),
     'celestial_socketing_altar': ('knowledge_table', None),
+    # batch 5 (IV), Embers half; a tuple of upstream models is merged into one model (the beam cannon's base and gun)
+    'ember_turbine': ('steam_engine', None),
+    'turbine_edge_straight': ('advanced_edge', None),
+    'turbine_edge_corner': ('advanced_corner', None),
+    'archaic_geyser': ('archaic_geysir', None),
+    'geyser_tap': ('ember_funnel', None),
+    'beam_cannon': (('beam_cannon_base', 'beam_cannon_gun'), None),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -96,6 +103,8 @@ ITEM_TEXTURES = [
     'aspectus_copper', 'aspectus_lead', 'aspectus_silver', 'eldritch_insignia', 'intelligent_apparatus', 'focal_lens',
     'shifting_scales', 'wildfire_core', 'ashen_cloak_chest', 'ashen_cloak_legs', 'ashen_cloak_boots',
     'ember_crystal_cluster', 'ashen_cloth',
+    # batch 5 (IV)
+    'tyrfing',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',
@@ -228,9 +237,16 @@ def main():
     # models
     copied = set()
     for ours, (theirs, overrides) in BLOCK_MODELS.items():
-        src = os.path.join(up, 'models', 'block', theirs + '.json')
-        with open(src, encoding='utf-8') as f:
-            m = json.load(f)
+        pieces = theirs if isinstance(theirs, tuple) else (theirs,)
+        m = {'textures': {}, 'elements': []}
+        for part in pieces:  # merged: every part's elements, the first part's texture of a name wins
+            with open(os.path.join(up, 'models', 'block', part + '.json'), encoding='utf-8') as f:
+                pm = json.load(f)
+            for var, ref in pm.get('textures', {}).items():
+                m['textures'].setdefault(var, ref)
+            m['elements'].extend(pm.get('elements', []))
+        source = ' + '.join('models/block/' + part + '.json' for part in pieces)
+        source += ' (merged, texture names rewritten)' if len(pieces) > 1 else ' (texture names rewritten)'
         textures = dict(m.get('textures', {}))
         if overrides:
             textures.update(overrides)
@@ -248,8 +264,7 @@ def main():
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(model, f, indent=1)
-        rows.append(('models/block/' + SCHOOL + '/' + ours + '.json', 'models/block/' + theirs + '.json (texture names rewritten)',
-                     sha(dst)))
+        rows.append(('models/block/' + SCHOOL + '/' + ours + '.json', source, sha(dst)))
 
     for t in BLOCK_TEXTURES:
         dst = 'textures/blocks/' + SCHOOL + '/' + t + '.png'

@@ -1,0 +1,66 @@
+# Valier Embers, the IV age (com.valier.magic.embers.iv): names, tooltips, WAILA and the Ember-tab research.
+
+# ---- items
+item.valiermagic.grandhammer.name=Grandhammer
+item.valiermagic.tyrfing.name=Tyrfing
+item.valiermagic.astralite_rotor.name=Astralite Turbine Rotor
+item.valiermagic.rune_sight.name=Rune of Sight
+item.valiermagic.rune_anchoring.name=Rune of Anchoring
+
+# ---- blocks
+tile.valiermagic.ember_turbine.name=Ember Turbine
+tile.valiermagic.turbine_edge.name=Ember Turbine
+tile.valiermagic.archaic_geyser.name=Archaic Geyser
+tile.valiermagic.geyser_tap.name=Geyser Tap
+tile.valiermagic.beam_cannon.name=Beam Cannon
+
+# ---- tooltips, traits, NEI, death messages
+valiermagic.embers.iv.grandhammer.tip=Every hit strikes the 3x3 around it: %s damage to up to %s creatures, knocked back, %s ember from your jars
+valiermagic.embers.iv.tyrfing.tip=Pierces creatures with %s or more armour: through it, up to x%s damage, %s ember from your jars
+valiermagic.embers.iv.rune.sight.effect=Sight: night vision; invisible monsters within %s blocks are shown
+valiermagic.embers.iv.rune.anchoring.effect=Anchoring: %s%% knockback resistance; nothing but your own pearl teleports you
+valiermagic.tool_trait.embers.astral=Astral
+valiermagic.tool_trait.embers.astral.tip=Astral: under the open sky +%s%% mining speed and +%s%% damage (half again in space)
+valiermagic.embers.iv.nei.turbine=%s ember an amp of %s V, up to %s A a tick
+valiermagic.embers.iv.nei.tap=%s to %s ember a second
+death.attack.valiermagic.beam_cannon=%1$s was struck down by a Beam Cannon
+
+# ---- WAILA
+valiermagic.embers.waila.iv.turbine.out=Sending %s EU/t down (%s V, up to %s A)
+valiermagic.embers.waila.iv.turbine.amp=%s ember an amp
+valiermagic.embers.waila.iv.turbine.nosink=Nothing below takes IV power: a cable or machine under the centre
+valiermagic.embers.waila.iv.geyser.rate=%s ember a second to a Geyser Tap on top
+valiermagic.embers.waila.iv.geyser.tapped=Tapped
+valiermagic.embers.waila.iv.geyser.untapped=Untapped: set a Geyser Tap on it
+valiermagic.embers.waila.iv.tap.drawing=Drawing %s ember a second from the geyser
+valiermagic.embers.waila.iv.tap.nogeyser=No geyser below: set it on an Archaic Geyser
+valiermagic.embers.waila.iv.tap.notarget=No target: link it with the Tinker's Hammer, or take ember from its sides
+valiermagic.embers.waila.iv.cannon.off=Off (redstone signal)
+valiermagic.embers.waila.iv.cannon.noember=Waiting for ember for a shot
+valiermagic.embers.waila.iv.cannon.ready=Watching for monsters
+valiermagic.embers.waila.iv.cannon.stats=%s blocks, %s damage, %s ember a shot
+valiermagic.embers.waila.iv.cannon.shots=Shots: %s
+
+# ---- research (Ember tab)
+valiermagic.embers.codex.page.astral_frame=The Astral Frame
+valiermagic.embers.codex.page.astral_frame.desc=At IV the Socket Frame is made of tungstensteel and Astralite around IV circuits. It raises a socket to IV, socket tier VI, and so lets a host hold IV socketables; alone with an EV socketable it tunes it up to IV. Sockets this high are worked only at the Celestial Socketing Altar.
+valiermagic.embers.codex.note.astral_frame=Made in an IV assembler: 4 tungstensteel plates, an Astralite plate and 2 IV circuits. Raising a socket at the altar costs about 4,200 ember and 210 starlight.
+valiermagic.embers.codex.page.ember_turbine=The Ember Turbine
+valiermagic.embers.codex.page.ember_turbine.desc=Where the Ember Dynamo trickles low voltage, the Ember Turbine runs at IV. Place its centre with room around it and it builds its own casing, three by three. Feed it ember from emitters, relays, a Geyser Tap or receptors, and it sends IV power out of the bottom of its centre into the cable or machine beneath.
+valiermagic.embers.codex.note.ember_turbine=6 EU from each ember (the dynamo makes 4), always in whole amps of 8,192 V: about 1,365 ember an amp, at most 2 amps a tick. The Ember Kindler takes 8 EU for an ember, so nothing gains by going round. Built from an IV hull, two Astralite Turbine Rotors, two Ember Dynamos and IV circuits; the rotors are made in an IV assembler from Astralite plates, a long rod and tungstensteel rings. Breaking any part takes the whole turbine down.
+valiermagic.embers.codex.page.archaic_geysers=Archaic Geysers
+valiermagic.embers.codex.page.archaic_geysers.desc=Deep in the Nether the old smiths found vents where ember breathes out of the rock, and ringed them with archaic brick. Set a Geyser Tap on a geyser and it draws that ember for you: siphons, emitters and cells take it from the tap's sides and top, and linked with the Tinker's Hammer the tap sends great bursts to a turbine or a relay itself.
+valiermagic.embers.codex.note.archaic_geysers=A geyser gives 1,200 to 2,400 ember a second, as strong as the world made it. The tap holds 24,000 and sends bursts of up to 2,560 ember once a second. Geysers are rare: about one in every few dozen Nether chunks, never near claims or anything built. A broken geyser is spent: it drops nothing.
+valiermagic.embers.codex.page.beam_cannon=The Beam Cannon
+valiermagic.embers.codex.page.beam_cannon.desc=A Focal Lens on a turret, fed ember. The Beam Cannon points away from the face you set it on and burns the nearest monster in front of it that it can see. It never touches a player, a pet, a villager or a block. A redstone signal stops it.
+valiermagic.embers.codex.note.beam_cannon=16 blocks, 24 damage and 250 ember a shot, a shot a second. Its kills are no player's: no rare drops and no experience. Bosses and named creatures are left alone. Built around an IV Focal Lens on an IV hull.
+valiermagic.embers.codex.page.iv_augments=Augments of the IV Age
+valiermagic.embers.codex.page.iv_augments.desc=Every augment of the earlier ages can be raised to IV in an IV assembler, with tungstensteel, Astralite and an IV circuit. An IV augment is about 1.6 times as strong as the same augment at EV.
+valiermagic.embers.codex.note.iv_augments=Each raise: the EV augment, 2 tungstensteel plates, an Astralite plate and an IV circuit, 20 seconds at IV. They need a socket of tier VI (the Astral Frame).
+valiermagic.embers.codex.page.tungstensteel_runes=Tungstensteel Runes
+valiermagic.embers.codex.page.tungstensteel_runes.desc=Cut from tungstensteel at the Rune Scribe, the IV runes. The Rune of Sight lets you see in the dark and shows the monsters that hide by being unseen. The Rune of Anchoring, worn, holds you where you stand: blows don't push you, and nothing but your own ender pearl can teleport you.
+valiermagic.embers.codex.page.iv_weapons=The Grandhammer and Tyrfing
+valiermagic.embers.codex.page.iv_weapons.desc=Two great weapons of Astralite, fed by the Mantle Jars you carry. The Grandhammer's every blow strikes the ground around its target, hurting and throwing back everything near it. Tyrfing finds the gaps in heavy armour, and the more armour its foe wears, the harder it bites. Neither ever harms another player or a block. Both are socket hosts of tier 5.
+valiermagic.embers.codex.note.iv_weapons=Grandhammer: 13 damage; each hit that lands does 10 to up to 8 creatures in the 3x3 around the target and knocks them back, for 60 ember. Tyrfing: 10 damage; against 10 armour or more its hit goes through the armour and does 5% more per armour point, at most double, for 50 ember. Both: durability 10,240, repaired with Astralite.
+valiermagic.embers.codex.page.astral_parts=Astralite Parts
+valiermagic.embers.codex.page.astral_parts.desc=Astralite heads are made in an IV assembler from Astralite plates over a part stamp; Astralite rods and rings are handles and bindings themselves. Every Astralite part is astral: under the open sky, by day or night, the tool works faster and hits harder, and more so beneath the stars of space.
