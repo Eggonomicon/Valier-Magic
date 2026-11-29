@@ -175,7 +175,7 @@ public class ItemToolPart extends Item {
         if (pass > 0) return Math.max(0, glintColour(s)); // the glint takes its trait's colour
         String m = s.hasTagCompound() ? s.getTagCompound()
             .getString(ToolParts.MATERIAL) : "";
-        return m.isEmpty() ? 0xFFFFFF : ForgedMaterials.colour(m);
+        return m.isEmpty() ? 0xFFFFFF : ForgedMaterials.renderColour(m);
     }
 
     // ---- a second pass: a starry glint on parts with starlight in them (infused, or a starlit material)

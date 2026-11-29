@@ -2,6 +2,7 @@ package com.valier.magic.embers.forged;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -83,6 +84,42 @@ public final class ForgedMaterials {
     public static int colour(String name) {
         Stats s = stats(name);
         return s == null ? 0xFFFFFF : s.colour;
+    }
+
+    /** Materials whose GregTech colour paints a tool badly: GT's wood is a near-black orange. */
+    private static final Map<String, Integer> RENDER_COLOUR = new HashMap<>();
+
+    static {
+        RENDER_COLOUR.put("Wood", 0x966C3E);
+    }
+
+    /**
+     * The colour a forged tool or part is tinted with. The sprites are grey and carry the shading, so the tint is the
+     * material's GregTech colour brought toward full brightness (at most x1.4), its hue kept and a coloured metal a
+     * little more saturated: a plain multiply by a dark GT colour (Dawnstone's 166, 120, 60) makes the part muddy.
+     * {@code tools/gen_forged_sprites.py} (tint_lift) mirrors it for its preview.
+     */
+    public static int renderColour(String name) {
+        Integer o = RENDER_COLOUR.get(name);
+        return o != null ? o : lift(colour(name));
+    }
+
+    static int lift(int rgb) {
+        double r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+        double max = Math.max(1, Math.max(r, Math.max(g, b)));
+        double f = Math.min(1.4, Math.max(1.0, 235 / max));
+        r = Math.min(255, r * f);
+        g = Math.min(255, g * f);
+        b = Math.min(255, b * f);
+        double v = Math.max(r, Math.max(g, b)), min = Math.min(r, Math.min(g, b));
+        double s = v <= 0 ? 0 : (v - min) / v;
+        if (s > 0.12) { // more saturation, the brightest channel kept: c' = v - (v - c) * q
+            double q = Math.min(1.12, 1 / s);
+            r = v - (v - r) * q;
+            g = v - (v - g) * q;
+            b = v - (v - b) * q;
+        }
+        return (int) Math.round(r) << 16 | (int) Math.round(g) << 8 | (int) Math.round(b);
     }
 
     private static Stats lookUp(String name) {

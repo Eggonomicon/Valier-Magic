@@ -264,11 +264,18 @@ public class ItemForgedTool extends Item implements ISocketHost {
 
     // ---- the look, layered like a Tinkers tool: three parts tinted by their materials, then overlays
 
-    /** Passes: handle, binding, head (each tinted), core spark, Reinforced bands, socket pips, starlit glint. */
-    static final int PASSES = 7;
+    /**
+     * Passes: handle, binding, head (each tinted), the head's white shine, core spark, Reinforced bands, socket pips,
+     * starlit glint. A sword has its own shine, sparks, bands (across the blade by the guard), pips (grip and pommel)
+     * and core spark (at the guard).
+     */
+    static final int PASSES = 8;
+
+    static final int PASS_HANDLE = 0, PASS_BINDING = 1, PASS_HEAD = 2, PASS_SHINE = 3, PASS_CORE = 4,
+        PASS_REINFORCED = 5, PASS_SOCKETS = 6, PASS_GLINT = 7;
 
     @SideOnly(Side.CLIENT)
-    private IIcon brokenHead, blank, core, starlit;
+    private IIcon brokenHead, blank, core, starlit, shine, shineBroken;
     @SideOnly(Side.CLIENT)
     private IIcon[] reinforced, sockets;
 
@@ -295,43 +302,49 @@ public class ItemForgedTool extends Item implements ISocketHost {
                 r.registerIcon(p + ICON[kind] + "_head") };
         brokenHead = r.registerIcon(p + (kind == 3 ? "sword_blade" : ICON[kind] + "_head") + "_broken");
         String o = "valiermagic:embers/forged/overlay_";
+        String ok = kind == 3 ? o + "sword_" : o; // the sword's bands, pips and spark sit elsewhere
         blank = r.registerIcon(o + "blank");
-        core = r.registerIcon(o + "core");
-        starlit = r.registerIcon(o + "starlit");
+        shine = r.registerIcon(o + "shine_" + ICON[kind]);
+        shineBroken = r.registerIcon(o + "shine_" + ICON[kind] + "_broken");
+        starlit = r.registerIcon(o + "starlit_" + ICON[kind]);
+        core = r.registerIcon(ok + "core");
         reinforced = new IIcon[3];
-        for (int i = 0; i < 3; i++) reinforced[i] = r.registerIcon(o + "reinforced_" + (i + 1));
+        for (int i = 0; i < 3; i++) reinforced[i] = r.registerIcon(ok + "reinforced_" + (i + 1));
         sockets = new IIcon[8];
-        for (int i = 0; i < 8; i++) sockets[i] = r.registerIcon(o + "sockets_" + (i + 1));
+        for (int i = 0; i < 8; i++) sockets[i] = r.registerIcon(ok + "sockets_" + (i + 1));
         itemIcon = layers[2];
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamageForRenderPass(int meta, int pass) {
-        return pass < 3 ? layers[Math.max(0, pass)] : blank;
+        if (pass >= PASS_HANDLE && pass <= PASS_HEAD) return layers[pass - PASS_HANDLE];
+        return pass == PASS_SHINE ? shine : blank;
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(ItemStack stack, int pass) {
         switch (pass) {
-            case 0:
-            case 1:
-                return layers[pass];
-            case 2:
+            case PASS_HANDLE:
+            case PASS_BINDING:
+                return layers[pass - PASS_HANDLE];
+            case PASS_HEAD:
                 return ForgedTools.isBroken(stack) ? brokenHead : layers[2];
-            case 3:
+            case PASS_SHINE:
+                return ForgedTools.isBroken(stack) ? shineBroken : shine;
+            case PASS_CORE:
                 return hasCore(stack) ? core : blank;
-            case 4: {
+            case PASS_REINFORCED: {
                 int r = ForgedTools.reinforcement(stack);
                 return r > 0 ? reinforced[Math.min(3, r) - 1] : blank;
             }
-            case 5: {
+            case PASS_SOCKETS: {
                 int n = com.valier.magic.socket.SocketHosts.gems(stack)
                     .size();
                 return n > 0 ? sockets[Math.min(8, n) - 1] : blank;
             }
-            case 6:
+            case PASS_GLINT:
                 return starlit(stack) ? starlit : blank;
             default:
                 return blank;
@@ -388,18 +401,19 @@ public class ItemForgedTool extends Item implements ISocketHost {
     @Override
     @SideOnly(Side.CLIENT)
     public boolean hasEffect(ItemStack s, int pass) {
-        return pass == 2 && ForgedTools.isUnbreakable(s);
+        return pass == PASS_HEAD && ForgedTools.isUnbreakable(s);
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack s, int pass) {
-        if (pass == 6) return Math.max(0, glintColour(s)); // the glint takes its trait's colour
-        if (pass > 2) return 0xFFFFFF; // overlays keep their own colours
+        if (pass == PASS_GLINT) return Math.max(0, glintColour(s)); // the glint takes its trait's colour
+        if (pass == PASS_SHINE && ForgedTools.isBroken(s)) return 0x707070; // a broken head's shine is dull too
+        if (pass > PASS_HEAD) return 0xFFFFFF; // the shine and overlays keep their own colours
         ToolStats st = ForgedTools.stats(s);
         if (st == null) return 0xFFFFFF;
-        String m = pass == 0 ? st.handle : pass == 1 ? st.binding : st.head;
-        int c = m == null ? 0x8A6A40 : ForgedMaterials.colour(m);
+        String m = pass == PASS_HANDLE ? st.handle : pass == PASS_BINDING ? st.binding : st.head;
+        int c = m == null ? 0x966C3E : ForgedMaterials.renderColour(m);
         if (ForgedTools.isBroken(s)) c = (c >> 1) & 0x7F7F7F; // a broken tool looks dull
         return c;
     }
