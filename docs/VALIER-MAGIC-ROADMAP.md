@@ -465,7 +465,7 @@ comes together in GTNH's last materials, made in the Forge of the Gods.
 | Throne of Stars | altar | Sorcery | the last altar: a mantle of all sixteen constellations | UXV circuits |
 | Confluence Ascendant | equipment | both | the last armour: each piece takes a socket of every family, and the four together wake every hybrid set | Confluent Magmatter |
 | The Last Hammer | equipment | Embers | the final forged tool, every trait in one | Confluent Magmatter |
-| Socket tier XIV, star-matter and magmatter runes | sockets, runes | both | the last socket tier; runes of Nova, Hearth and Ending | star matter, magmatter plates |
+| Socket tier XIV, star-matter and magmatter runes | sockets, runes | both | the last socket tier; runes of Nova, Hearth and Eternity | star matter, magmatter plates |
 | Starlight Generator Mk XIII | generator | Sorcery | 536,870,912 EU/t at full night (UXV at one amp) | UXV hull, UXV circuit |
 | Ascension | research, quest | both | the capstone of the research map and the quest line | everything above |
 
