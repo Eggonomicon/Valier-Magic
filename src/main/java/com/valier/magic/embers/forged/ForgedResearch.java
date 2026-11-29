@@ -52,6 +52,9 @@ final class ForgedResearch {
             .requires("confluence.forged_parts", "confluence.rune_scribe");
         r(tab, "confluence.part_folding", 6, 3, ToolParts.make(ToolParts.HEAD_PICKAXE, "Steel"), false)
             .requires("confluence.forged_parts", "confluence.starforge");
+        r(tab, "confluence.part_reinforcing", 6, 5, new ItemStack(ForgedTier.reinforcingMesh, 1, 1), false)
+            .requires("confluence.rune_etching")
+            .unlock(event("embers.tool.reinforced", "embers.tool.reinforced"));
     }
 
     private static Unlock event(String key, String hint) {

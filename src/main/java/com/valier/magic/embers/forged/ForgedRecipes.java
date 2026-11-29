@@ -52,6 +52,7 @@ final class ForgedRecipes {
 
     /** postInit: GT assembler heads, for each metal whose plates exist. */
     static void machines() {
+        meshes();
         for (Object[] m : ForgedMaterials.ASSEMBLED) {
             String metal = (String) m[0];
             int tier = (Integer) m[1];
@@ -74,5 +75,30 @@ final class ForgedRecipes {
             }
         }
         EmbersModule.LOG.info("Forged tools: {} assembler head recipes", assembled);
+    }
+
+    /**
+     * Reinforcing Mesh I-III in GregTech assemblers at MV, HV and EV: the age's plates, a hybrid metal's and the age's
+     * circuit (each guarded with a fallback while that metal isn't in the build).
+     */
+    static void meshes() {
+        Object[][] tiers = {
+            { "plateAluminium", EmbersRecipes.ore("plateDuskmetal", "plateSteel"), "circuitGood", 120 },
+            { "plateStainlessSteel", EmbersRecipes.ore("plateStarmetal", "plateElectrum"), "circuitAdvanced", 480 },
+            { "plateTitanium", EmbersRecipes.ore("plateSunsteel", EmbersRecipes.ore("plateDuskmetal", "plateTitanium")),
+                "circuitData", 1920 } };
+        for (int l = 1; l <= ToolParts.MAX_REINFORCED; l++) {
+            Object[] t = tiers[l - 1];
+            EmbersRecipes.assemblerAt(
+                new ItemStack(ForgedTier.reinforcingMesh, 1, l),
+                20 + 10 * l,
+                (Integer) t[3],
+                (String) t[0],
+                4,
+                (String) t[1],
+                2,
+                (String) t[2],
+                1);
+        }
     }
 }

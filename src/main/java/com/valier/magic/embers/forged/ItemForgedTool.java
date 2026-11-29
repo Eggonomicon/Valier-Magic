@@ -193,6 +193,8 @@ public class ItemForgedTool extends Item implements ISocketHost {
         if (st == null) return super.getItemStackDisplayName(s);
         String name = StatCollector
             .translateToLocalFormatted(getUnlocalizedName() + ".of", ForgedMaterials.displayName(st.head));
+        if (ForgedTools.isUnbreakable(s))
+            name = StatCollector.translateToLocalFormatted("valiermagic.embers.forged.unbreakable_name", name);
         return ForgedTools.isBroken(s)
             ? StatCollector.translateToLocalFormatted("valiermagic.embers.forged.broken_name", name)
             : name;
@@ -217,6 +219,14 @@ public class ItemForgedTool extends Item implements ISocketHost {
                 "valiermagic.embers.forged.tool.core",
                 ForgedMaterials.displayName(st.core)));
         int max = st.maxUses, left = ForgedTools.isBroken(s) ? 0 : max - ForgedTools.damage(s);
+        int r = ForgedTools.reinforcement(s);
+        if (r >= ToolParts.ETERNAL) lines.add(
+            EnumChatFormatting.GOLD + StatCollector.translateToLocal("valiermagic.embers.forged.tool.unbreakable"));
+        else if (r > 0) lines.add(
+            EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted(
+                "valiermagic.embers.forged.part.reinforced",
+                StatCollector.translateToLocal("valiermagic.embers.forged.reinforced." + r),
+                Math.round((1 - ToolParts.wearFactor(r)) * 100)));
         lines.add(
             EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
                 kind == 3 ? "valiermagic.embers.forged.tool.stats_sword" : "valiermagic.embers.forged.tool.stats",

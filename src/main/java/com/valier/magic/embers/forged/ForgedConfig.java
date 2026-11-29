@@ -15,8 +15,12 @@ public final class ForgedConfig {
     public static double wornMin = 0.1;
     /** Kindling: chance per drop and point of trait power to come out smelted. */
     public static double kindlingChance = 0.15;
-    /** Times a head can be folded at the Starforge. */
-    public static int maxGrade = 2;
+    /** Wear each Reinforced level (I-III, on the binding) takes off: a quarter, so Reinforced III wears a quarter. */
+    public static double reinforcedCut = 0.25;
+    /** Times a head can be folded at the Starforge (two folds match the GT tool, four reach the ceiling). */
+    public static int maxGrade = 4;
+    /** Speed and damage of a plain head, and the most folding reaches, as shares of the nearest GT tool's. */
+    public static double plainFactor = 0.85, ceiling = 1.10;
 
     public static void load(Configuration c) {
         String s = "embers.forged";
@@ -31,6 +35,39 @@ public final class ForgedConfig {
         kindlingChance = c
             .get(s, "kindlingChance", kindlingChance, "Kindling: smelting chance per drop and point of trait power.")
             .getDouble();
-        maxGrade = c.getInt("maxGrade", s, maxGrade, 0, 2, "Times a head can be folded at the Starforge.");
+        maxGrade = c.getInt(
+            "maxFolds",
+            s,
+            maxGrade,
+            0,
+            ToolStats.MAX_GRADE,
+            "Times a head can be folded at the Starforge (2 folds match the GT tool, 4 reach the ceiling).");
+        reinforcedCut = c
+            .get(
+                s,
+                "reinforcedCut",
+                reinforcedCut,
+                "Wear each Reinforced level (I-III, on the binding) takes off. Eternal (Sorcery, LuV) takes it all.",
+                0.0,
+                0.3)
+            .getDouble();
+        plainFactor = c
+            .get(
+                s,
+                "plainFactor",
+                plainFactor,
+                "Speed and damage of a plain head, as a share of the GT tool's.",
+                0.5,
+                1.0)
+            .getDouble();
+        ceiling = c
+            .get(
+                s,
+                "ceiling",
+                ceiling,
+                "The most folding reaches (speed, damage and uses), as a share of the GT tool's.",
+                1.0,
+                1.1)
+            .getDouble();
     }
 }

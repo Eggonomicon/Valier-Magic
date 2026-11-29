@@ -82,5 +82,24 @@ valiermagic.research.confluence.rune_etching=Rune Etching
 valiermagic.research.confluence.rune_etching.1=Put a part (a GregTech rod or ring will do) in the Rune Scribe's plate slot and a rune in its stencil slot. With the ember and starlight cutting that rune would take, the Scribe etches the rune into the part: it becomes a trait of the part, without using a socket, as strong as the rune socketed at grade I.
 valiermagic.research.confluence.rune_etching.2=A part holds one etched trait; a binding holds two. Etching the same rune at a higher tier replaces the weaker one. Sorcery's starlight infusions are traits in the same slots.
 valiermagic.research.confluence.part_folding=Folding
-valiermagic.research.confluence.part_folding.1=Put a head in the Starforge. With its ember and starlight it folds the metal, raising the head one grade: more speed and damage and a tenth more uses. A plain head is a little below the GregTech tool of its metal; a head folded twice is level with it.
-valiermagic.research.confluence.part_folding.2=Each grade also raises the tool's host tier by one, so a folded head opens another socket. The second fold costs 1.6 times the first.
+valiermagic.research.confluence.part_folding.1=Put a head in the Starforge. With its ember and starlight it folds the metal, raising the head one grade: more speed and damage and a tenth more uses. A plain head gives 85% of the GregTech tool of its metal; a head folded twice is level with it, and four folds take it to 110%, the most forging can reach.
+valiermagic.research.confluence.part_folding.2=The first two grades also raise the tool's host tier by one each, so a folded head opens another socket; the third and fourth add speed, damage and uses only. Each fold costs 1.6 times the last.
+
+# reinforcement (bindings): Reinforced I-III here, Eternal from Valier Sorcery (LuV)
+item.valiermagic.reinforcing_mesh.name=Reinforcing Mesh
+item.valiermagic.reinforcing_mesh.of=Reinforcing Mesh %s
+item.valiermagic.reinforcing_mesh.tip=At the Rune Scribe with a binding: Reinforced %s (%d%% less wear). One level at a time.
+valiermagic.embers.forged.reinforced.1=Reinforced I
+valiermagic.embers.forged.reinforced.2=Reinforced II
+valiermagic.embers.forged.reinforced.3=Reinforced III
+valiermagic.embers.forged.reinforced.4=Eternal
+valiermagic.embers.forged.reinforced_name=%s %s
+valiermagic.embers.forged.unbreakable_name=Unbreakable %s
+valiermagic.embers.forged.part.reinforced=%s: %d%% less wear
+valiermagic.embers.forged.part.eternal=Eternal: the tool it binds never wears or breaks
+valiermagic.embers.forged.tool.unbreakable=Unbreakable
+valiermagic.embers.waila.job.reinforce=Next: reinforce %1$s to level %2$s
+valiermagic.codex.hint.embers.tool.reinforced=Reinforce a binding at the Rune Scribe with a Reinforcing Mesh.
+valiermagic.research.confluence.part_reinforcing=Reinforcing
+valiermagic.research.confluence.part_reinforcing.1=A tool holds together at its binding. Put a binding in the Rune Scribe's plate slot and a Reinforcing Mesh in its stencil slot: with ember and starlight the mesh is woven into it. Reinforced I (an MV mesh) cuts the tool's wear by a quarter, Reinforced II (HV) by half, Reinforced III (EV) by three quarters, one level at a time.
+valiermagic.research.confluence.part_reinforcing.2=Reinforcement lives on the binding: change the head or the handle and the tool keeps it; take the binding out and it goes with it. A Reinforced III binding can be made Eternal with starlight (Valier Sorcery, at LuV), and the tool it binds is then unbreakable.

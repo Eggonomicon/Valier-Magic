@@ -25,7 +25,9 @@ public final class ForgedTools {
 
     private ForgedTools() {}
 
-    public static final String TAG = "ValierMagic.Tool", PARTS = "Parts", BROKEN = "Broken", DAMAGE = "Damage";
+    public static final String TAG = "ValierMagic.Tool", PARTS = "Parts", BROKEN = "Broken", DAMAGE = "Damage",
+        /** Wear owed below one use, carried between uses (Reinforced tools). */
+        WEAR = "Wear";
 
     /**
      * The tool items by kind (0 pickaxe, 1 axe, 2 shovel, 3 sword: set in preInit by the forged age; 4 hammer, 5
@@ -198,12 +200,42 @@ public final class ForgedTools {
 
     // ---- wear, breaking, repair
 
-    /** Spends {@code n} uses; at the last one the tool breaks (it isn't destroyed). Creative players spend nothing. */
+    /** The tool's reinforcement (its binding's): 0 to {@link ToolParts#ETERNAL}. */
+    public static int reinforcement(ItemStack tool) {
+        NBTTagList parts = parts(tool);
+        if (parts == null) return 0;
+        for (int i = 0; i < parts.tagCount(); i++) {
+            NBTTagCompound e = parts.getCompoundTagAt(i);
+            if (e.getInteger(ToolParts.KIND) == ToolParts.BINDING)
+                return Math.max(0, Math.min(ToolParts.ETERNAL, e.getInteger(ToolParts.REINFORCED)));
+        }
+        return 0;
+    }
+
+    /** An Eternal binding: the tool never wears or breaks. */
+    public static boolean isUnbreakable(ItemStack tool) {
+        return reinforcement(tool) >= ToolParts.ETERNAL;
+    }
+
+    /**
+     * Spends {@code n} uses; at the last one the tool breaks (it isn't destroyed). Creative players spend nothing, an
+     * Eternal tool nothing ever; a Reinforced one {@link ToolParts#wearFactor} of each use, counted exactly (the part
+     * of a use it owes carries over to the next).
+     */
     public static void use(ItemStack tool, int n, EntityLivingBase user) {
         NBTTagCompound t = tag(tool);
         if (t == null || n <= 0 || t.getBoolean(BROKEN)) return;
         if (user != null && user.worldObj != null && user.worldObj.isRemote) return; // the server's count is synced
         if (user instanceof EntityPlayer p && p.capabilities.isCreativeMode) return;
+        int r = reinforcement(tool);
+        if (r >= ToolParts.ETERNAL) return; // unbreakable
+        if (r > 0) {
+            double owed = t.getDouble(WEAR) + n * ToolParts.wearFactor(r);
+            int whole = (int) Math.floor(owed + 1e-9);
+            t.setDouble(WEAR, Math.max(0, owed - whole));
+            if (whole <= 0) return;
+            n = whole;
+        }
         int max = maxUses(tool);
         int d = Math.min(max, t.getInteger(DAMAGE) + n);
         t.setInteger(DAMAGE, d);

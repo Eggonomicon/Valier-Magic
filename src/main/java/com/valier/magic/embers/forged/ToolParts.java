@@ -121,10 +121,54 @@ public final class ToolParts {
         return make(k, material(s));
     }
 
-    /** Times this head was folded (0-2). */
+    /** Times this head was folded (0 to {@link ToolStats#MAX_GRADE}). */
     public static int grade(ItemStack part) {
         return part != null && part.hasTagCompound() ? part.getTagCompound()
             .getInteger(GRADE) : 0;
+    }
+
+    // ---- reinforcement (bindings only): the forged tools' answer to Tinkers' Reinforced
+
+    /**
+     * NBT key of a binding's reinforcement: 1 to {@link #MAX_REINFORCED} are Reinforced I-III (made at the Rune Scribe
+     * with a Reinforcing Mesh, MV/HV/EV), each cutting the tool's wear by {@code reinforcedCut} (a quarter);
+     * {@link #ETERNAL} (Valier Sorcery's LuV step on a Reinforced III binding) means the tool never wears or breaks.
+     * It lives on the binding, so a tool keeps it through head and handle swaps, and a binding swapped out takes it
+     * along.
+     */
+    public static final String REINFORCED = "Reinforced";
+    public static final int MAX_REINFORCED = 3, ETERNAL = 4;
+
+    /** A part's reinforcement, 0 to {@link #ETERNAL} (always 0 for anything but a binding). */
+    public static int reinforcement(ItemStack part) {
+        if (part == null || !part.hasTagCompound() || kind(part) != BINDING) return 0;
+        return Math.max(
+            0,
+            Math.min(
+                ETERNAL,
+                part.getTagCompound()
+                    .getInteger(REINFORCED)));
+    }
+
+    /**
+     * A copy of the binding (one of it, a GT ring made a binding part) one reinforcement level up, at {@code level};
+     * null if it isn't a binding or {@code level} isn't its next level (so Eternal needs Reinforced III).
+     */
+    public static ItemStack withReinforcement(ItemStack part, int level) {
+        if (kind(part) != BINDING || level < 1 || level > ETERNAL || level != reinforcement(part) + 1) return null;
+        ItemStack p = asPart(part);
+        if (p == null || !p.hasTagCompound()) return null;
+        ItemStack out = p.copy();
+        out.stackSize = 1;
+        out.getTagCompound()
+            .setInteger(REINFORCED, level);
+        return out;
+    }
+
+    /** The share of wear a tool with this reinforcement takes: 1, 0.75, 0.5, 0.25, and 0 when Eternal. */
+    public static double wearFactor(int reinforcement) {
+        if (reinforcement >= ETERNAL) return 0;
+        return Math.max(0, 1 - ForgedConfig.reinforcedCut * Math.max(0, Math.min(MAX_REINFORCED, reinforcement)));
     }
 
     /** The share of uses this part brought back worn from a swap (0 = fresh). */

@@ -321,15 +321,20 @@ final class IvTests {
             if (t == 60) {
                 long stored = hull instanceof IBasicEnergyContainer c ? c.getStoredEU() : -1;
                 if (hull instanceof IGregTechTileEntity) {
+                    // a GT IV hull holds only a couple of amps, so it may take fewer than the five the ember pays for
                     check(
-                        stored - hullBefore == turbine.euOut && turbine.euOut == 5 * IvConfig.IV_VOLTS,
-                        "the turbine sent 5 amps of IV into the GregTech IV hull below it (" + (stored - hullBefore)
-                            + " EU)");
+                        stored - hullBefore == turbine.euOut && turbine.ampsOut >= 1
+                            && turbine.ampsOut <= 5
+                            && turbine.euOut == (long) turbine.ampsOut * IvConfig.IV_VOLTS,
+                        "the turbine sent " + turbine.ampsOut
+                            + " whole amps of IV into the GregTech IV hull below it ("
+                            + (stored - hullBefore)
+                            + " EU, as much as the hull holds)");
                     check(
                         Math.abs(turbine.getEmber() - (turbineStart - turbine.ampsOut * TileEmberTurbine.emberPerAmp()))
-                            < 1e-6 && turbine.getEmber() < TileEmberTurbine.emberPerAmp(),
+                            < 1e-6 && (turbine.ampsOut < 5 || turbine.getEmber() < TileEmberTurbine.emberPerAmp()),
                         "for " + Math.round(TileEmberTurbine.emberPerAmp())
-                            + " ember an amp; the rest waits for a whole amp");
+                            + " ember an amp; the rest waits for a whole amp and room in the hull");
                 } else log("NOTE no GregTech IV hull could be placed: the turbine's output is not tested");
                 check(
                     turbine.euOut <= 60L * IvConfig.IV_VOLTS * IvConfig.turbineAmps,
@@ -577,9 +582,11 @@ final class IvTests {
                     + " ember");
             p.inventory.mainInventory[0] = tyr;
             before = bare.getHealth();
+            // a 1.7.10 zombie has 2 armour points of its own: the plain hit loses its share to them
+            double plain = 6 * (25 - Math.min(24, bare.getTotalArmorValue())) / 25.0;
             bare.attackEntityFrom(DamageSource.causePlayerDamage(p), 6);
             check(
-                Math.abs(before - bare.getHealth() - 6) < 1e-3
+                Math.abs(before - bare.getHealth() - plain) < 1e-3
                     && Math.abs(jarEmber(j) - (1000 - IvConfig.tyrfingEmber)) < 1e-6,
                 "a bare zombie takes a plain hit and no ember");
             FakePlayer other = player("EmbersIvOther");

@@ -29,9 +29,21 @@ final class ForgedJobs {
 
     private ForgedJobs() {}
 
-    static final TileHybrid.ExtraJob ETCH = new Etch(), FOLD = new Fold();
+    static final TileHybrid.ExtraJob ETCH = new Etch(), FOLD = new Fold(), REINFORCE = new Reinforce();
     /** Self-tests: jobs done. */
-    static int etched, folded;
+    static int etched, folded, reinforced;
+
+    /** The binding one Reinforced level up with this mesh (mesh level = the binding's next level), or null. */
+    static ItemStack reinforced(ItemStack binding, ItemStack mesh) {
+        int level = ItemReinforcingMesh.level(mesh);
+        if (level < 1 || level > ToolParts.MAX_REINFORCED) return null;
+        return ToolParts.withReinforcement(binding, level);
+    }
+
+    /** The voltage tier a Reinforced level is made at (I MV, II HV, III EV), for its ember and starlight cost. */
+    static int reinforceTier(int level) {
+        return level + 1;
+    }
 
     static boolean isRune(ItemStack s) {
         SocketType t = SocketTypes.of(s);
@@ -101,6 +113,45 @@ final class ForgedJobs {
             m.setInventorySlotContents(TileRuneScribe.OUT, j.item.copy());
             etched++;
             partEvent(m, j.item);
+        }
+    }
+
+    /**
+     * Reinforcing (Rune Scribe): a binding in the plate slot and a Reinforcing Mesh in the stencil slot; the mesh is
+     * used up and the binding goes one Reinforced level up (I, II, III: the mesh's level must be the next one), for
+     * what cutting a rune of that voltage costs. Fires {@code embers.tool.reinforced} for the owner.
+     */
+    static final class Reinforce implements TileHybrid.ExtraJob {
+
+        @Override
+        public boolean accepts(TileHybrid m, int slot, ItemStack s) {
+            if (slot == TileRuneScribe.PLATE) return ToolParts.kind(s) == ToolParts.BINDING;
+            return slot == TileRuneScribe.STENCIL && ItemReinforcingMesh.level(s) > 0;
+        }
+
+        @Override
+        public TileHybrid.Job job(TileHybrid m) {
+            ItemStack part = m.getStackInSlot(TileRuneScribe.PLATE), mesh = m.getStackInSlot(TileRuneScribe.STENCIL);
+            if (part == null || mesh == null || m.getStackInSlot(TileRuneScribe.OUT) != null) return null;
+            ItemStack out = reinforced(part, mesh);
+            if (out == null) return null;
+            int tier = reinforceTier(ItemReinforcingMesh.level(mesh));
+            return new TileHybrid.Job(
+                "reinforce",
+                out,
+                ToolParts.reinforcement(out),
+                TileRuneScribe.emberCost(tier),
+                TileRuneScribe.starlightCost(tier));
+        }
+
+        @Override
+        public void finish(TileHybrid m, TileHybrid.Job j) {
+            m.decrStackSize(TileRuneScribe.PLATE, 1);
+            m.decrStackSize(TileRuneScribe.STENCIL, 1);
+            m.setInventorySlotContents(TileRuneScribe.OUT, j.item.copy());
+            reinforced++;
+            EntityPlayer p = m.ownerOnline();
+            if (p != null) Codex.event(p, "embers.tool.reinforced");
         }
     }
 
