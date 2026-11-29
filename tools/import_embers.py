@@ -115,6 +115,21 @@ BLOCK_MODELS = {
                                               '4': 'embers:blocks/archaic_tile'}),
     'heart_edge_corner': ('advanced_corner', {'2': 'embers:blocks/crystal_center_top',
                                               '3': 'embers:blocks/archaic_tile'}),
+    # UIV (Embers): the Lattice Node, and the Chrono Forge (an Inferno Forge in archaic stone, crystal and dawnstone)
+    'lattice_node': ('catalyzer', {'brick': 'embers:blocks/archaic_bricks', 'particle': 'embers:blocks/archaic_bricks'}),
+    'chrono_forge': ('inferno_forge', {'texture': 'embers:blocks/archaic_tile', 'coil': 'embers:blocks/crystal_center_top',
+                                       'copper_side': 'embers:blocks/dawnstone_plate',
+                                       'pipe': 'embers:blocks/dawnstone_bars',
+                                       'particle': 'embers:blocks/archaic_tile'}),
+    'chrono_edge_straight': ('inferno_forge_edge', {'front': 'embers:blocks/archaic_tile',
+                                                    'top': 'embers:blocks/archaic_edge',
+                                                    'coil': 'embers:blocks/dawnstone_plate',
+                                                    'coil_top': 'embers:blocks/crystal_center_top',
+                                                    'particle': 'embers:blocks/archaic_tile'}),
+    'chrono_edge_corner': ('inferno_forge_corner_top', {'dawnstone_main': 'embers:blocks/archaic_tile',
+                                                        'coil_top': 'embers:blocks/crystal_center_top',
+                                                        'coil_side': 'embers:blocks/dawnstone_plate',
+                                                        'particle': 'embers:blocks/archaic_tile'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -144,6 +159,8 @@ ITEM_TEXTURES = [
     'ember_cartridge', 'jet_augment', 'inflictor_gem',
     # UEV (Embers): the Confluence Crown, the UEV augments, the Heartfire Catalyst, the Reawakened Motive Core
     'radiant_crown', 'flame_shield', 'explosion_charm', 'alchemic_seed', 'sigil_sun',
+    # UIV (Embers): Time Crystal, Lattice Tuner, Transcendent Ember Jar, Lattice Link, Chrono Charm, Lattice Shard
+    'fulgurite', 'eyepiece', 'mantle_bulb', 'ember_ring', 'glimmer_charm', 'alchemic_shard',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',

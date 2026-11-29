@@ -1,0 +1,103 @@
+package com.valier.magic.embers.uiv;
+
+import java.util.List;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.StatCollector;
+import net.minecraft.world.World;
+
+import com.valier.magic.embers.item.ItemSimple;
+import com.valier.magic.energy.ember.IEmberItem;
+import com.valier.magic.energy.ember.IEmberStorage;
+
+/**
+ * Transcendent Ember Jar (UIV): a Mantle Jar of {@code transcendentJarCapacity} ember (16,777,216). Right-click a block
+ * that gives ember (a cell, a Singularity, a taking Lattice Node) to fill it; effects that cost ember draw from it
+ * anywhere in the inventory, and a Lattice Link refills it from your lattice.
+ */
+public class ItemTranscendentJar extends ItemSimple implements IEmberItem {
+
+    public ItemTranscendentJar() {
+        super("transcendent_ember_jar", "mantle_bulb");
+        setMaxStackSize(1);
+    }
+
+    @Override
+    public double getEmber(ItemStack s) {
+        return s.hasTagCompound() ? s.getTagCompound()
+            .getDouble("Ember") : 0;
+    }
+
+    @Override
+    public double getEmberCapacity(ItemStack s) {
+        return UivConfig.jarCapacity;
+    }
+
+    /** A jar holding {@code ember}. */
+    public ItemStack filled(double ember) {
+        ItemStack s = new ItemStack(this);
+        set(s, Math.max(0, Math.min(UivConfig.jarCapacity, ember)));
+        return s;
+    }
+
+    private static void set(ItemStack s, double v) {
+        if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
+        s.getTagCompound()
+            .setDouble("Ember", v);
+    }
+
+    @Override
+    public double addEmber(ItemStack s, double amount, boolean simulate) {
+        double ok = Math.max(0, Math.min(amount, getEmberCapacity(s) - getEmber(s)));
+        if (!simulate && ok > 0) set(s, getEmber(s) + ok);
+        return ok;
+    }
+
+    @Override
+    public double removeEmber(ItemStack s, double amount, boolean simulate) {
+        double ok = Math.max(0, Math.min(amount, getEmber(s)));
+        if (!simulate && ok > 0) set(s, getEmber(s) - ok);
+        return ok;
+    }
+
+    @Override
+    public boolean onItemUseFirst(ItemStack stack, EntityPlayer p, World w, int x, int y, int z, int side, float hx,
+        float hy, float hz) {
+        TileEntity te = w.getTileEntity(x, y, z);
+        if (!(te instanceof IEmberStorage src) || !src.givesEmberTo(side)) return false;
+        if (w.isRemote) return true;
+        double want = addEmber(stack, Double.MAX_VALUE, true);
+        double got = src.removeEmber(want, false);
+        addEmber(stack, got, false);
+        p.addChatComponentMessage(
+            new ChatComponentTranslation(
+                "valiermagic.embers.jar.filled",
+                Math.round(got),
+                Math.round(getEmber(stack))));
+        return true;
+    }
+
+    @Override
+    public boolean showDurabilityBar(ItemStack s) {
+        return true;
+    }
+
+    @Override
+    public double getDurabilityForDisplay(ItemStack s) {
+        return 1 - getEmber(s) / getEmberCapacity(s);
+    }
+
+    @Override
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public void addInformation(ItemStack s, EntityPlayer p, List lines, boolean adv) {
+        lines.add(
+            StatCollector.translateToLocalFormatted(
+                "valiermagic.embers.jar.tip",
+                Math.round(getEmber(s)),
+                Math.round(getEmberCapacity(s))));
+    }
+}

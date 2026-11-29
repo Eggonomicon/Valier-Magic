@@ -262,9 +262,30 @@ public final class ForgedTools {
     }
 
     /**
+     * A trait that saves wear (UIV's timeless): the share (0 to 1) of the uses the tool would spend that it doesn't.
+     * The shares of several such traits multiply what is left; the trait caps its own share.
+     */
+    public interface WearSaver {
+
+        /** The share of uses saved at this trait power (0 to 1). */
+        double wearSaved(ItemStack tool, double power);
+    }
+
+    /** The share of uses the tool's traits save (0 with no {@link WearSaver}). */
+    public static double wearSaved(ItemStack tool) {
+        ToolStats st = stats(tool);
+        if (st == null) return 0;
+        double keep = 1;
+        for (ToolStats.Active a : st.actives)
+            if (a.effect instanceof WearSaver ws) keep *= 1 - Math.max(0, Math.min(1, ws.wearSaved(tool, a.power)));
+        return 1 - keep;
+    }
+
+    /**
      * Spends {@code n} uses; at the last one the tool breaks (it isn't destroyed). Creative players spend nothing, an
-     * Eternal tool nothing ever; a Reinforced one {@link #wearFactor} of each use, counted exactly (the part of a use
-     * it owes carries over to the next).
+     * Eternal tool nothing ever. A Reinforced tool spends {@link #wearFactor} of each use and traits that save wear
+     * ({@link WearSaver}, UIV's timeless) take their share off what is left, counted exactly: the part of a use it
+     * owes carries over to the next.
      */
     public static void use(ItemStack tool, int n, EntityLivingBase user) {
         NBTTagCompound t = tag(tool);
@@ -272,9 +293,9 @@ public final class ForgedTools {
         if (user != null && user.worldObj != null && user.worldObj.isRemote) return; // the server's count is synced
         if (user instanceof EntityPlayer p && p.capabilities.isCreativeMode) return;
         if (t.getBoolean(ETERNAL)) return; // unbreakable
-        int r = reinforcement(tool);
-        if (r > 0) {
-            double owed = t.getDouble(WEAR) + n * wearFactor(r);
+        double factor = wearFactor(reinforcement(tool)) * (1 - wearSaved(tool));
+        if (factor < 1) {
+            double owed = t.getDouble(WEAR) + n * factor;
             int whole = (int) Math.floor(owed + 1e-9);
             t.setDouble(WEAR, Math.max(0, owed - whole));
             if (whole <= 0) return;
