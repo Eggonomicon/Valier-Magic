@@ -100,6 +100,7 @@ public final class ConfluenceTests {
         SelfTests.register("confluence.link", Link::new);
         SelfTests.register("confluence.calls", Calls::new);
         SelfTests.register("confluence.claims", Claims::new);
+        SelfTests.register("confluence.vt", Vt::new);
         SelfTests.register("confluence.perf", Perf::new);
     }
 
@@ -1021,6 +1022,106 @@ public final class ConfluenceTests {
                 call.stopRite();
                 done();
             }
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------------ Valier Tweaks
+
+    /**
+     * Valier pipes and barrels with the circle: a Barrel Controller feeds Quintessence Crystals to the Confluence Hatch
+     * (Request from Provide), a pipe takes a Working's result out of the hatch into a barrel, and a fluid pipe carries
+     * Quintessence from one stone into another.
+     */
+    static final class Vt extends CStep {
+
+        TileConfluenceStone s, a, b;
+        TileConfluenceHatch h;
+        TileEntity crystalBarrel, outBarrel;
+        boolean skip;
+
+        Vt() {
+            super(1380, 1300, 20);
+        }
+
+        @Override
+        void setUp() throws Exception {
+            if (!com.valier.magic.compat.ValierTweaks.loaded()) {
+                log("Valier Tweaks is not loaded: skipped");
+                skip = true;
+                done();
+                return;
+            }
+            s = circle(x0, z0, 1, 1);
+            s.quintTank()
+                .setFluid(null);
+            w.setBlock(x0 + 1, y, z0, ConfluenceContent.hatch, 0, 3);
+            h = (TileConfluenceHatch) w.getTileEntity(x0 + 1, y, z0);
+            // crystals: barrel -> controller -> pipe (Provide / Request) -> hatch -> the stone's tank
+            TileEntity p1 = com.valier.magic.compat.ValierTweaks.pipe(w, x0 + 1, y + 1, z0, false, 0, OWNER);
+            com.valier.magic.compat.ValierTweaks.barrelController(w, x0 + 1, y + 2, z0);
+            crystalBarrel = com.valier.magic.compat.ValierTweaks.barrel(w, x0 + 1, y + 3, z0, 0, OWNER);
+            check(
+                com.valier.magic.compat.ValierTweaks.seed(crystalBarrel, new ItemStack(ConfluenceContent.crystal, 4))
+                    == 4
+                    && com.valier.magic.compat.ValierTweaks
+                        .face(p1, net.minecraftforge.common.util.ForgeDirection.UP, "PROVIDE", null, 0)
+                    && com.valier.magic.compat.ValierTweaks.face(
+                        p1,
+                        net.minecraftforge.common.util.ForgeDirection.DOWN,
+                        "REQUEST",
+                        new ItemStack(ConfluenceContent.crystal),
+                        2),
+                "the hatch's pipe face requests crystals from a Barrel Controller (its barrel holds 4)");
+            // results: hatch output -> pipe -> barrel
+            h.offerOutput(new ItemStack(ConfluenceContent.heartstone, 1, 1));
+            TileEntity p2 = com.valier.magic.compat.ValierTweaks.pipe(w, x0 + 1, y, z0 - 1, false, 0, OWNER);
+            outBarrel = com.valier.magic.compat.ValierTweaks.barrel(w, x0 + 1, y + 1, z0 - 1, 0, OWNER);
+            check(
+                com.valier.magic.compat.ValierTweaks.seed(outBarrel, new ItemStack(ConfluenceContent.heartstone, 1, 1))
+                    == 1
+                    && com.valier.magic.compat.ValierTweaks
+                        .face(p2, net.minecraftforge.common.util.ForgeDirection.SOUTH, "EXTRACT", null, 0)
+                    && com.valier.magic.compat.ValierTweaks
+                        .face(p2, net.minecraftforge.common.util.ForgeDirection.UP, "INSERT", null, 0),
+                "a pipe pulls the hatch's results into a barrel");
+            // fluid: stone a's Quintessence -> fluid pipe -> stone b
+            a = stone(x0 + 10, z0);
+            a.quintTank()
+                .fill(Quintessence.stack(4000), true);
+            TileEntity p3 = com.valier.magic.compat.ValierTweaks.pipe(w, x0 + 10, y, z0 + 1, true, 0, OWNER);
+            w.setBlock(x0 + 10, y + 1, z0 + 1, ConfluenceContent.stone, 0, 3);
+            b = (TileConfluenceStone) w.getTileEntity(x0 + 10, y + 1, z0 + 1);
+            stones.add(b);
+            check(
+                com.valier.magic.compat.ValierTweaks
+                    .face(p3, net.minecraftforge.common.util.ForgeDirection.NORTH, "EXTRACT", null, 0)
+                    && com.valier.magic.compat.ValierTweaks
+                        .face(p3, net.minecraftforge.common.util.ForgeDirection.UP, "INSERT", null, 0),
+                "a fluid pipe pulls Quintessence from one stone into another");
+        }
+
+        @Override
+        void step(int t) throws Exception {
+            if (skip || t < 200) return;
+            check(
+                s.quintTank()
+                    .getFluidAmount() >= 288,
+                "crystals from the Barrel Controller melt into the stone (" + s.quintTank()
+                    .getFluidAmount() + " mB)");
+            long out = com.valier.magic.compat.ValierTweaks.count(outBarrel, ConfluenceContent.heartstone);
+            check(out == 2, "the hatch's result went into the barrel (" + out + ")");
+            check(
+                b.quintTank()
+                    .getFluidAmount() > 0,
+                "Quintessence flowed through the pipe (" + b.quintTank()
+                    .getFluidAmount() + " mB)");
+            done();
+        }
+
+        @Override
+        public void cleanup() {
+            super.cleanup();
+            if (w != null) TestArea.clear(w, x0 - half, y, z0 - half, x0 + half, y + 6, z0 + half);
         }
     }
 
