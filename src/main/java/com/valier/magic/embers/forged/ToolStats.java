@@ -150,7 +150,9 @@ public final class ToolStats {
         double handleFactor = ha == null ? 1.0 : 1.0 + 0.5 * Math.min(1.0, ha.durability / (double) h.durability);
         double bindingBonus = b == null ? 0 : 0.25 * Math.min(b.durability, h.durability);
         double raw = (h.durability * handleFactor + bindingBonus) * (1 + 0.1 * grade);
-        int uses = (int) Math.max(1, Math.min(Math.floor(GT_USES * h.durability * usesCeiling()), Math.round(raw)));
+        // uses are held to the GT tool's up to two folds and reach the ceiling with the last folds, as speed does
+        double usesCap = Math.floor(GT_USES * h.durability * Math.max(1.0, gradeFactor(grade)));
+        int uses = (int) Math.max(1, Math.min(usesCap, Math.round(raw)));
         int hostTier = (2 * h.quality + (b == null ? 0 : b.quality) + (ha == null ? 0 : ha.quality)) / 4
             + Math.min(2, grade);
         hostTier = Math.max(0, Math.min(10, hostTier));

@@ -219,7 +219,9 @@ final class IvTests {
             siphon.wake();
             tap.wake();
 
-            // the Beam Cannon facing east; nearer than the zombie: a fake player, a pig and a named zombie
+            // the Beam Cannon facing east; nearer than the zombie: a fake player, a pig and a named zombie. A stone
+            // roof over the lane, so the zombies never burn in daylight (that would count as harm)
+            TestArea.fill(w, x0 - 4, 9, z0 - 9, x0 + 9, 9, z0 - 3, Blocks.stone, 0);
             put(x0 + 1, 5, z0 - 6, IvContent.beamCannon, 5 ^ 1);
             cannon = tile(x0 + 1, 5, z0 - 6, TileBeamCannon.class);
             int[] f = cannon.facing();
@@ -311,11 +313,32 @@ final class IvTests {
                 check(
                     cannon.shots >= 1 && cannon.lastTarget == zombie
                         && Math.abs(cannon.getEmber() - IvConfig.cannonEmber * (3 - cannon.shots)) < 1e-6,
-                    "for " + Math.round(IvConfig.cannonEmber) + " ember a shot");
+                    "for " + Math.round(IvConfig.cannonEmber)
+                        + " ember a shot ("
+                        + cannon.shots
+                        + " shots, "
+                        + Math.round(cannon.getEmber())
+                        + " ember left of "
+                        + Math.round(IvConfig.cannonEmber * 3)
+                        + ", last target "
+                        + (cannon.lastTarget == null ? "none" : cannon.lastTarget.getCommandSenderName())
+                        + ")");
                 check(
                     bystander.getHealth() >= bystander.getMaxHealth() && pig.getHealth() >= pig.getMaxHealth()
                         && named.getHealth() >= named.getMaxHealth(),
-                    "the fake player, the pig and the named zombie in front of it are unharmed");
+                    "the fake player, the pig and the named zombie in front of it are unharmed ("
+                        + bystander.getHealth()
+                        + "/"
+                        + bystander.getMaxHealth()
+                        + ", "
+                        + pig.getHealth()
+                        + "/"
+                        + pig.getMaxHealth()
+                        + ", "
+                        + named.getHealth()
+                        + "/"
+                        + named.getMaxHealth()
+                        + ")");
                 check(blocks() == blocksBefore, "and no block changed");
             }
             if (t == 60) {
