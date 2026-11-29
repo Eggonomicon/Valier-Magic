@@ -220,13 +220,13 @@ public class ItemForgedTool extends Item implements ISocketHost {
                 ForgedMaterials.displayName(st.core)));
         int max = st.maxUses, left = ForgedTools.isBroken(s) ? 0 : max - ForgedTools.damage(s);
         int r = ForgedTools.reinforcement(s);
-        if (r >= ToolParts.ETERNAL) lines.add(
+        if (ForgedTools.isUnbreakable(s)) lines.add(
             EnumChatFormatting.GOLD + StatCollector.translateToLocal("valiermagic.embers.forged.tool.unbreakable"));
         else if (r > 0) lines.add(
             EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted(
-                "valiermagic.embers.forged.part.reinforced",
+                "valiermagic.embers.forged.tool.reinforced",
                 StatCollector.translateToLocal("valiermagic.embers.forged.reinforced." + r),
-                Math.round((1 - ToolParts.wearFactor(r)) * 100)));
+                Math.round((1 - ForgedTools.wearFactor(r)) * 100)));
         lines.add(
             EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
                 kind == 3 ? "valiermagic.embers.forged.tool.stats_sword" : "valiermagic.embers.forged.tool.stats",

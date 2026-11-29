@@ -87,7 +87,7 @@ final class ForgedRecipes {
             { "plateStainlessSteel", EmbersRecipes.ore("plateStarmetal", "plateElectrum"), "circuitAdvanced", 480 },
             { "plateTitanium", EmbersRecipes.ore("plateSunsteel", EmbersRecipes.ore("plateDuskmetal", "plateTitanium")),
                 "circuitData", 1920 } };
-        for (int l = 1; l <= ToolParts.MAX_REINFORCED; l++) {
+        for (int l = 1; l <= ForgedTools.MAX_REINFORCED; l++) {
             Object[] t = tiers[l - 1];
             EmbersRecipes.assemblerAt(
                 new ItemStack(ForgedTier.reinforcingMesh, 1, l),

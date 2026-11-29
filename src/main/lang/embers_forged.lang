@@ -85,21 +85,20 @@ valiermagic.research.confluence.part_folding=Folding
 valiermagic.research.confluence.part_folding.1=Put a head in the Starforge. With its ember and starlight it folds the metal, raising the head one grade: more speed and damage and a tenth more uses. A plain head gives 85% of the GregTech tool of its metal; a head folded twice is level with it, and four folds take it to 110%, the most forging can reach.
 valiermagic.research.confluence.part_folding.2=The first two grades also raise the tool's host tier by one each, so a folded head opens another socket; the third and fourth add speed, damage and uses only. Each fold costs 1.6 times the last.
 
-# reinforcement (bindings): Reinforced I-III here, Eternal from Valier Sorcery (LuV)
+# reinforcement (on the whole tool): Reinforced I-III here, Eternal from Valier Sorcery (UV)
 item.valiermagic.reinforcing_mesh.name=Reinforcing Mesh
 item.valiermagic.reinforcing_mesh.of=Reinforcing Mesh %s
-item.valiermagic.reinforcing_mesh.tip=At the Rune Scribe with a binding: Reinforced %s (%d%% less wear). One level at a time.
+item.valiermagic.reinforcing_mesh.tip=At the Dawnstone Anvil with a forged tool: Reinforced %s (%d%% less wear). One level at a time.
 valiermagic.embers.forged.reinforced.1=Reinforced I
 valiermagic.embers.forged.reinforced.2=Reinforced II
 valiermagic.embers.forged.reinforced.3=Reinforced III
-valiermagic.embers.forged.reinforced.4=Eternal
-valiermagic.embers.forged.reinforced_name=%s %s
 valiermagic.embers.forged.unbreakable_name=Unbreakable %s
-valiermagic.embers.forged.part.reinforced=%s: %d%% less wear
-valiermagic.embers.forged.part.eternal=Eternal: the tool it binds never wears or breaks
+valiermagic.embers.forged.tool.reinforced=%s: %d%% less wear
 valiermagic.embers.forged.tool.unbreakable=Unbreakable
-valiermagic.embers.waila.job.reinforce=Next: reinforce %1$s to level %2$s
-valiermagic.codex.hint.embers.tool.reinforced=Reinforce a binding at the Rune Scribe with a Reinforcing Mesh.
+valiermagic.embers.waila.anvil.reinforce=Strike with the Tinker's Hammer to reinforce the tool
+valiermagic.embers.waila.anvil.reinforce_level=This mesh isn't the tool's next Reinforced level
+valiermagic.embers.waila.anvil.reinforced_max=Reinforced III: the rest is Eternal, with starlight (UV)
+valiermagic.codex.hint.embers.tool.reinforced=Reinforce a forged tool at the Dawnstone Anvil with a Reinforcing Mesh.
 valiermagic.research.confluence.part_reinforcing=Reinforcing
-valiermagic.research.confluence.part_reinforcing.1=A tool holds together at its binding. Put a binding in the Rune Scribe's plate slot and a Reinforcing Mesh in its stencil slot: with ember and starlight the mesh is woven into it. Reinforced I (an MV mesh) cuts the tool's wear by a quarter, Reinforced II (HV) by half, Reinforced III (EV) by three quarters, one level at a time.
-valiermagic.research.confluence.part_reinforcing.2=Reinforcement lives on the binding: change the head or the handle and the tool keeps it; take the binding out and it goes with it. A Reinforced III binding can be made Eternal with starlight (Valier Sorcery, at LuV), and the tool it binds is then unbreakable.
+valiermagic.research.confluence.part_reinforcing.1=Put a forged tool on the Dawnstone Anvil with a Reinforcing Mesh beside it and strike once with the Tinker's Hammer: the mesh is woven into the whole tool. Reinforced I (an MV mesh) cuts its wear by a quarter, Reinforced II (HV) by half, Reinforced III (EV) by three quarters, one level at a time.
+valiermagic.research.confluence.part_reinforcing.2=Reinforcement belongs to the tool, not to a part: change the head, the binding or the handle and it stays. A Reinforced III tool can be made Eternal with starlight (Valier Sorcery, at UV), and is then unbreakable, whatever parts it gets later.

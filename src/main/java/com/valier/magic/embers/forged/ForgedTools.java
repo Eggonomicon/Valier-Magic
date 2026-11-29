@@ -27,7 +27,13 @@ public final class ForgedTools {
 
     public static final String TAG = "ValierMagic.Tool", PARTS = "Parts", BROKEN = "Broken", DAMAGE = "Damage",
         /** Wear owed below one use, carried between uses (Reinforced tools). */
-        WEAR = "Wear";
+        WEAR = "Wear",
+        /** The tool's Reinforced level, 0 to {@link #MAX_REINFORCED} (an int in the tool's tag). */
+        REINFORCED = "Reinforced",
+        /** Unbreakable (a boolean in the tool's tag): Valier Sorcery's UV step on a Reinforced III tool. */
+        ETERNAL = "Eternal";
+    /** Reinforced I-III: each cuts the tool's wear by {@code reinforcedCut} (a quarter). */
+    public static final int MAX_REINFORCED = 3;
 
     /**
      * The tool items by kind (0 pickaxe, 1 axe, 2 shovel, 3 sword: set in preInit by the forged age; 4 hammer, 5
@@ -200,37 +206,75 @@ public final class ForgedTools {
 
     // ---- wear, breaking, repair
 
-    /** The tool's reinforcement (its binding's): 0 to {@link ToolParts#ETERNAL}. */
+    // ---- reinforcement and Eternal: the forged tools' answer to Tinkers' Reinforced, on the whole tool
+
+    /**
+     * The tool's Reinforced level, 0 to {@link #MAX_REINFORCED} (woven in at the Dawnstone Anvil with Reinforcing Mesh
+     * I-III, MV/HV/EV). It lives on the tool, so it stays through every part swap.
+     */
     public static int reinforcement(ItemStack tool) {
-        NBTTagList parts = parts(tool);
-        if (parts == null) return 0;
-        for (int i = 0; i < parts.tagCount(); i++) {
-            NBTTagCompound e = parts.getCompoundTagAt(i);
-            if (e.getInteger(ToolParts.KIND) == ToolParts.BINDING)
-                return Math.max(0, Math.min(ToolParts.ETERNAL, e.getInteger(ToolParts.REINFORCED)));
-        }
-        return 0;
+        NBTTagCompound t = tag(tool);
+        return t == null ? 0 : Math.max(0, Math.min(MAX_REINFORCED, t.getInteger(REINFORCED)));
     }
 
-    /** An Eternal binding: the tool never wears or breaks. */
+    /** Eternal (Valier Sorcery's UV step): the tool never wears or breaks, whatever parts it gets later. */
     public static boolean isUnbreakable(ItemStack tool) {
-        return reinforcement(tool) >= ToolParts.ETERNAL;
+        NBTTagCompound t = tag(tool);
+        return t != null && t.getBoolean(ETERNAL);
+    }
+
+    /**
+     * A copy of the tool (one of it) one Reinforced level up, at {@code level}; null unless it is a forged tool and
+     * {@code level} is its next level (1 to {@link #MAX_REINFORCED}).
+     */
+    public static ItemStack withReinforcement(ItemStack tool, int level) {
+        if (!isTool(tool) || tag(tool) == null
+            || level < 1
+            || level > MAX_REINFORCED
+            || level != reinforcement(tool) + 1) return null;
+        ItemStack out = tool.copy();
+        out.stackSize = 1;
+        tag(out).setInteger(REINFORCED, level);
+        return out;
+    }
+
+    /**
+     * A copy of the tool (one of it) made Eternal: unbreakable from now on, worn and broken no more. Null unless it is
+     * a
+     * forged tool at Reinforced III and not Eternal already. Valier Sorcery's UV step calls it.
+     */
+    public static ItemStack withEternal(ItemStack tool) {
+        if (!isTool(tool) || tag(tool) == null || reinforcement(tool) != MAX_REINFORCED || isUnbreakable(tool))
+            return null;
+        ItemStack out = tool.copy();
+        out.stackSize = 1;
+        NBTTagCompound t = tag(out);
+        t.setBoolean(ETERNAL, true);
+        t.setInteger(DAMAGE, 0);
+        t.setBoolean(BROKEN, false);
+        t.removeTag(WEAR);
+        return out;
+    }
+
+    /** The share of wear a tool at this Reinforced level takes: 1, 0.75, 0.5, 0.25. */
+    public static double wearFactor(int reinforcement) {
+        return Math.max(0, 1 - ForgedConfig.reinforcedCut * Math.max(0, Math.min(MAX_REINFORCED, reinforcement)));
     }
 
     /**
      * Spends {@code n} uses; at the last one the tool breaks (it isn't destroyed). Creative players spend nothing, an
-     * Eternal tool nothing ever; a Reinforced one {@link ToolParts#wearFactor} of each use, counted exactly (the part
-     * of a use it owes carries over to the next).
+     * Eternal tool nothing ever; a Reinforced one {@link #wearFactor} of each use, counted exactly (the part of a use
+     * it owes carries over to the next).
      */
     public static void use(ItemStack tool, int n, EntityLivingBase user) {
         NBTTagCompound t = tag(tool);
         if (t == null || n <= 0 || t.getBoolean(BROKEN)) return;
         if (user != null && user.worldObj != null && user.worldObj.isRemote) return; // the server's count is synced
         if (user instanceof EntityPlayer p && p.capabilities.isCreativeMode) return;
+        if (t.getBoolean(ETERNAL)) return; // unbreakable
         int r = reinforcement(tool);
-        if (r >= ToolParts.ETERNAL) return; // unbreakable
         if (r > 0) {
-            double owed = t.getDouble(WEAR) + n * ToolParts.wearFactor(r);
+            double owed = t.getDouble(WEAR) + n * wearFactor(r);
             int whole = (int) Math.floor(owed + 1e-9);
             t.setDouble(WEAR, Math.max(0, owed - whole));
             if (whole <= 0) return;

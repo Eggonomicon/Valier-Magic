@@ -50,7 +50,6 @@ public final class ForgedTier implements EmbersTier {
         // hooks into the Embers machines (each a small extension point there)
         TileDawnstoneAnvil.EXTENSIONS.add(new ForgedAnvil());
         TileRuneScribe.EXTRA_JOBS.add(ForgedJobs.ETCH);
-        TileRuneScribe.EXTRA_JOBS.add(ForgedJobs.REINFORCE);
         TileStarforge.EXTRA_JOBS.add(ForgedJobs.FOLD);
         StampingRecipes.EXTRAS.add(new ForgedStamping());
         MinecraftForge.EVENT_BUS.register(ForgedEvents.INSTANCE);

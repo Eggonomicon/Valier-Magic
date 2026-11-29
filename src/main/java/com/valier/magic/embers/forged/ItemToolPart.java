@@ -44,11 +44,6 @@ public class ItemToolPart extends Item {
         String name = StatCollector.translateToLocalFormatted(
             "item.valiermagic.tool_part." + ToolParts.kindName(k) + ".of",
             m.isEmpty() ? "?" : ForgedMaterials.displayName(m));
-        int r = ToolParts.reinforcement(s);
-        if (r > 0) name = StatCollector.translateToLocalFormatted(
-            "valiermagic.embers.forged.reinforced_name",
-            StatCollector.translateToLocal("valiermagic.embers.forged.reinforced." + r),
-            name);
         return ToolParts.grade(s) > 0
             ? StatCollector.translateToLocalFormatted("valiermagic.embers.forged.folded_name", name, ToolParts.grade(s))
             : name;
@@ -84,19 +79,10 @@ public class ItemToolPart extends Item {
                     c.level));
             com.valier.magic.socket.SocketEffect eff = ToolTraits.effect(c.traitId);
             if (eff != null) eff.tooltip(s, ToolTraits.power(c.level, 0), lines);
-        } else if (k == ToolParts.BINDING) {
-            lines.add(
-                EnumChatFormatting.GRAY + StatCollector
-                    .translateToLocalFormatted("valiermagic.embers.forged.part.binding", st.durability / 4));
-            int r = ToolParts.reinforcement(s);
-            if (r >= ToolParts.ETERNAL) lines.add(
-                EnumChatFormatting.GOLD + StatCollector.translateToLocal("valiermagic.embers.forged.part.eternal"));
-            else if (r > 0) lines.add(
-                EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted(
-                    "valiermagic.embers.forged.part.reinforced",
-                    StatCollector.translateToLocal("valiermagic.embers.forged.reinforced." + r),
-                    Math.round((1 - ToolParts.wearFactor(r)) * 100)));
-        } else lines.add(
+        } else if (k == ToolParts.BINDING) lines.add(
+            EnumChatFormatting.GRAY
+                + StatCollector.translateToLocalFormatted("valiermagic.embers.forged.part.binding", st.durability / 4));
+        else lines.add(
             EnumChatFormatting.GRAY
                 + StatCollector.translateToLocalFormatted("valiermagic.embers.forged.part.handle", st.durability));
         traitLines(s, lines);

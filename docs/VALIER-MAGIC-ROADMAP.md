@@ -61,20 +61,20 @@ The user answered the open questions:
 
 ### Unbreakable forged tools (the user: "like Tinkers has")
 
-- **Reinforced I, II and III** are woven into a tool's binding at the Rune Scribe, one level at a time, each with a
-  Reinforcing Mesh made in a GregTech assembler. Mesh I is made at MV (aluminium, Duskmetal, an MV circuit), mesh II
-  at HV (stainless steel, Starmetal, an HV circuit) and mesh III at EV (titanium, Sunsteel, an EV circuit). Each level
-  cuts the tool's wear by a quarter, so Reinforced III wears a quarter as fast. The wear is counted exactly: the part
-  of a use a tool owes carries over to the next use.
-- **Eternal** is the top level: a Reinforced III binding made Eternal with starlight by Valier Sorcery at LuV. That
-  takes a LuV circuit, a LuV Field Generator, 4 Dawnforged steel plates, 32,000 starlight and 16,000 ember. A tool
-  with an Eternal binding never wears or breaks; its name and tooltip say "Unbreakable", and so does WAILA for it in a
-  machine.
-- **Why LuV:** the user suggested IV or LuV and up. LuV is the first assembly-line age, and GregTech's own tools
-  already last a very long time there, so unbreakable is a convenience by then, not an edge. Meanwhile, the Reinforced
-  levels make Steam to EV tools last longer.
-- **On the binding:** swapping the head or handle keeps the tool unbreakable. Swapping the binding takes the
-  reinforcement out with it, and the binding stays Eternal for another tool.
+The user decided: it lives on the whole tool, as in Tinkers, and full Unbreakable comes at UV.
+
+- **Reinforced I, II and III** are woven into a forged tool at the Dawnstone Anvil: the tool, the Reinforcing Mesh of
+  its next level beside it, and one strike of the Tinker's Hammer. Mesh I is made in a GregTech assembler at MV
+  (aluminium, Duskmetal, an MV circuit), mesh II at HV (stainless steel, Starmetal, an HV circuit) and mesh III at EV
+  (titanium, Sunsteel, an EV circuit). Each level cuts the tool's wear by a quarter, so Reinforced III wears a quarter
+  as fast. The wear is counted exactly: the part of a use a tool owes carries over to the next use.
+- **Eternal** is Valier Sorcery's step at UV on the Celestial Crafting Altar, with a UV circuit gate, for 32,000
+  starlight and 16,000 ember. It takes a Reinforced III tool and makes it Eternal, mending it as it does. An Eternal
+  tool never wears or breaks; its name and tooltip say "Unbreakable", and so does WAILA for it in a machine.
+- **On the tool, not a part:** the Reinforced level and Eternal are kept in the tool's own data, so they stay through
+  every part swap (head, binding, handle or core).
+- **API for Sorcery:** `ForgedTools.reinforcement`, `withReinforcement`, `MAX_REINFORCED`, `withEternal` and
+  `isUnbreakable`.
 - **Other systems:** sockets still take heat and level with use. Starbore vein mining still breaks blocks as the
   player, so claims and protection still apply. GregTech's tools and their wear are untouched.
 - **Tests:** `embers.forged.reinforced`.

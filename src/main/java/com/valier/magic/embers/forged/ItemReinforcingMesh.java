@@ -14,8 +14,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Reinforcing Mesh I, II and III (damage value = the Reinforced level it gives; made in GregTech assemblers at MV, HV
- * and EV): at the Rune Scribe, with a binding in the plate slot and the mesh in the stencil slot, it raises the binding
- * one Reinforced level ({@link ForgedJobs.Reinforce}). The last step, Eternal, is Valier Sorcery's (LuV).
+ * and EV): at the Dawnstone Anvil with a forged tool, one strike of the Tinker's Hammer raises the tool one Reinforced
+ * level ({@link ForgedAnvil}). The last step, Eternal (unbreakable), is Valier Sorcery's, at UV.
  */
 public class ItemReinforcingMesh extends Item {
 
@@ -34,12 +34,12 @@ public class ItemReinforcingMesh extends Item {
     public static int level(ItemStack s) {
         if (s == null || !(s.getItem() instanceof ItemReinforcingMesh)) return 0;
         int d = s.getItemDamage();
-        return d >= 1 && d <= ToolParts.MAX_REINFORCED ? d : 0;
+        return d >= 1 && d <= ForgedTools.MAX_REINFORCED ? d : 0;
     }
 
     @Override
     public String getItemStackDisplayName(ItemStack s) {
-        int l = Math.max(1, Math.min(ToolParts.MAX_REINFORCED, s.getItemDamage()));
+        int l = Math.max(1, Math.min(ForgedTools.MAX_REINFORCED, s.getItemDamage()));
         return StatCollector.translateToLocalFormatted("item.valiermagic.reinforcing_mesh.of", roman(l));
     }
 
@@ -54,18 +54,18 @@ public class ItemReinforcingMesh extends Item {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List lines, boolean adv) {
-        int l = Math.max(1, Math.min(ToolParts.MAX_REINFORCED, s.getItemDamage()));
+        int l = Math.max(1, Math.min(ForgedTools.MAX_REINFORCED, s.getItemDamage()));
         lines.add(
             EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
                 "item.valiermagic.reinforcing_mesh.tip",
                 roman(l),
-                Math.round((1 - ToolParts.wearFactor(l)) * 100)));
+                Math.round((1 - ForgedTools.wearFactor(l)) * 100)));
     }
 
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (int l = 1; l <= ToolParts.MAX_REINFORCED; l++) list.add(new ItemStack(item, 1, l));
+        for (int l = 1; l <= ForgedTools.MAX_REINFORCED; l++) list.add(new ItemStack(item, 1, l));
     }
 
     @Override

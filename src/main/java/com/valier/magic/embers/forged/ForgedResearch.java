@@ -53,7 +53,7 @@ final class ForgedResearch {
         r(tab, "confluence.part_folding", 6, 3, ToolParts.make(ToolParts.HEAD_PICKAXE, "Steel"), false)
             .requires("confluence.forged_parts", "confluence.starforge");
         r(tab, "confluence.part_reinforcing", 6, 5, new ItemStack(ForgedTier.reinforcingMesh, 1, 1), false)
-            .requires("confluence.rune_etching")
+            .requires("confluence.forged_repair")
             .unlock(event("embers.tool.reinforced", "embers.tool.reinforced"));
     }
 

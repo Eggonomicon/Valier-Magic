@@ -8,21 +8,19 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.world.BlockEvent;
 
 import com.mojang.authlib.GameProfile;
 import com.valier.magic.embers.Content;
+import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.embers.hv.HvContent;
-import com.valier.magic.embers.hybrid.TileHybrid;
-import com.valier.magic.embers.hybrid.TileRuneScribe;
+import com.valier.magic.embers.hybrid.TileDawnstoneAnvil;
 import com.valier.magic.socket.SocketHosts;
 import com.valier.magic.test.SelfTestStep;
 import com.valier.magic.test.SelfTests;
@@ -35,18 +33,18 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.util.GTOreDictUnificator;
 
 /**
- * Self-test {@code embers.forged.reinforced}: unbreakable forged tools (the user's "like Tinkers' Reinforced").
+ * Self-test {@code embers.forged.reinforced}: unbreakable forged tools, as the user chose (like Tinkers': it lives on
+ * the whole tool; Eternal is Valier Sorcery's UV step).
  * <ul>
- * <li>The part API Valier Sorcery's Eternal step uses: bindings only, one level at a time, Eternal only from
- * Reinforced III, a GT ring made a reinforced binding.</li>
+ * <li>The API Sorcery's step uses: Reinforced I-III one level at a time on a forged tool (not on parts), Eternal only
+ * from Reinforced III, and only once; becoming Eternal mends the tool.</li>
  * <li>Wear: 400 uses wear a plain tool 400, Reinforced I 300, II 200, III 100 (counted exactly, odd uses too).</li>
  * <li>An Eternal tool: no wear over three times its uses, 20 stone mined as the player, ten blows in combat, and
  * Starbore vein mining, which still leaves a protected ore (a cancelled break event, as a claim does); socket heat
  * still grows; name and tooltip say Unbreakable.</li>
- * <li>Part swaps: a new head keeps it unbreakable; a new binding makes it breakable and the old binding comes out
- * still Eternal.</li>
- * <li>The Rune Scribe reinforces a binding with a mesh for ember and starlight (WAILA names the job); a mesh that
- * skips a level is refused.</li>
+ * <li>Part swaps: a new head, binding and handle each leave it Eternal and Reinforced III.</li>
+ * <li>The Dawnstone Anvil weaves a mesh into a tool with one strike (WAILA says so); a mesh that skips a level is
+ * refused.</li>
  * </ul>
  * Chunk 880, 900.
  */
@@ -80,13 +78,11 @@ final class ForgedReinforceTests {
         int x0, z0;
         final List<int[]> placed = new ArrayList<>();
         FakePlayer p;
-        TileRuneScribe scribe;
         Protect protect;
-        ItemStack plainBinding;
 
         @Override
         public int timeoutTicks() {
-            return 200;
+            return 100;
         }
 
         @Override
@@ -108,51 +104,57 @@ final class ForgedReinforceTests {
             for (int i = 0; i < p.inventory.mainInventory.length; i++) p.inventory.mainInventory[i] = null;
             p.inventory.currentItem = 0;
 
-            // ---- the part API
-            ItemStack b0 = ToolParts.make(ToolParts.BINDING, "Steel");
-            plainBinding = b0;
-            ItemStack b1 = ToolParts.withReinforcement(b0, 1);
+            // ---- the API, on the whole tool
+            ItemStack t0 = tool();
+            ItemStack t1 = ForgedTools.withReinforcement(t0, 1);
             check(
-                b1 != null && ToolParts.reinforcement(b1) == 1 && ToolParts.reinforcement(b0) == 0,
-                "withReinforcement gives a Reinforced I copy and leaves the binding as it was");
+                t1 != null && ForgedTools.reinforcement(t1) == 1 && ForgedTools.reinforcement(t0) == 0,
+                "withReinforcement gives a Reinforced I copy of the tool and leaves the tool as it was");
             check(
-                ToolParts.withReinforcement(b0, 2) == null
-                    && ToolParts.withReinforcement(b0, ToolParts.ETERNAL) == null,
-                "one level at a time: no Reinforced II or Eternal straight from a plain binding");
+                ForgedTools.withReinforcement(t0, 2) == null && ForgedTools.withEternal(t0) == null
+                    && ForgedTools.withEternal(t1) == null,
+                "one level at a time: no Reinforced II straight from a plain tool, and Eternal only from Reinforced III");
             check(
-                ToolParts.withReinforcement(ToolParts.make(ToolParts.HEAD_PICKAXE, "Steel"), 1) == null
-                    && ToolParts.withReinforcement(ToolParts.make(ToolParts.HANDLE, "Steel"), 1) == null,
-                "only bindings take reinforcement");
-            ItemStack b2 = ToolParts.withReinforcement(b1, 2), b3 = ToolParts.withReinforcement(b2, 3);
-            ItemStack eternal = ToolParts.withReinforcement(b3, ToolParts.ETERNAL);
+                ForgedTools.withReinforcement(ToolParts.make(ToolParts.BINDING, "Steel"), 1) == null
+                    && ForgedTools.withEternal(ToolParts.make(ToolParts.BINDING, "Steel")) == null,
+                "parts take neither: it belongs to the whole tool");
+            ItemStack t2 = ForgedTools.withReinforcement(t1, 2), t3 = ForgedTools.withReinforcement(t2, 3);
             check(
-                eternal != null && ToolParts.reinforcement(eternal) == ToolParts.ETERNAL
-                    && ToolParts.withReinforcement(eternal, ToolParts.ETERNAL + 1) == null,
-                "Reinforced III becomes Eternal, and nothing goes past it");
-            ItemStack ring = GTOreDictUnificator.get(OrePrefixes.ring, Materials.Steel, 1);
-            if (ring != null) {
-                ItemStack r1 = ToolParts.withReinforcement(ring, 1);
-                check(
-                    r1 != null && ToolParts.isPartItem(r1) && ToolParts.reinforcement(r1) == 1,
-                    "a GT steel ring comes out a Reinforced I steel binding");
-            } else log("NOTE no GT steel ring: the ring case is not tested");
+                t3 != null && ForgedTools.reinforcement(t3) == ForgedTools.MAX_REINFORCED
+                    && ForgedTools.withReinforcement(t3, 4) == null,
+                "Reinforced III is the last level woven in");
+            ItemStack worn = t3.copy();
+            ForgedTools.use(worn, ForgedTools.maxUses(worn) * 4, null); // broken, even at a quarter of the wear
+            ItemStack eternal = ForgedTools.withEternal(worn);
             check(
-                b2.getDisplayName()
-                    .startsWith("Reinforced II")
+                ForgedTools.isBroken(worn) && eternal != null
+                    && ForgedTools.isUnbreakable(eternal)
+                    && !ForgedTools.isBroken(eternal)
+                    && ForgedTools.damage(eternal) == 0
+                    && ForgedTools.withEternal(eternal) == null,
+                "a Reinforced III tool becomes Eternal (once), mended as it does");
+            check(
+                t2.getDisplayName()
+                    .equals(t0.getDisplayName())
                     && eternal.getDisplayName()
-                        .startsWith("Eternal"),
-                "names: \"" + b2.getDisplayName() + "\", \"" + eternal.getDisplayName() + "\"");
+                        .startsWith("Unbreakable"),
+                "names: \"" + t2.getDisplayName() + "\", \"" + eternal.getDisplayName() + "\"");
+            List<String> tip = new ArrayList<>();
+            ((ItemForgedTool) t2.getItem()).addInformation(t2, p, tip, false);
+            boolean saysLevel = false;
+            for (String s : tip) saysLevel |= s.contains("Reinforced II") && s.contains("50%");
+            check(saysLevel, "a Reinforced II tool's tooltip says so (50% less wear)");
 
             // ---- wear by level, counted exactly
-            ItemStack[] bindings = { b0, b1, b2, b3 };
+            ItemStack[] tools = { t0, t1, t2, t3 };
             int n = 400;
             StringBuilder got = new StringBuilder();
             boolean exact = true;
             for (int r = 0; r <= 3; r++) {
-                ItemStack tool = ForgedTools.assemble(head("Steel"), bindings[r], handle());
-                if (tool == null || ForgedTools.maxUses(tool) <= n) {
+                ItemStack tool = tools[r].copy();
+                if (ForgedTools.maxUses(tool) <= n) {
                     exact = false;
-                    got.append("no tool ");
+                    got.append("too few uses ");
                     continue;
                 }
                 for (int i = 0; i < n; i++) ForgedTools.use(tool, 1, null);
@@ -162,7 +164,7 @@ final class ForgedReinforceTests {
                     .append(r < 3 ? ", " : "");
             }
             check(exact, "400 uses wear a plain tool 400, Reinforced I 300, II 200, III 100 (" + got + ")");
-            ItemStack odd = ForgedTools.assemble(head("Steel"), b1, handle());
+            ItemStack odd = t1.copy();
             for (int i = 0; i < 3; i++) ForgedTools.use(odd, 2, null); // 6 uses x 0.75 = 4.5
             ForgedTools.use(odd, 2, null); // + 1.5 = 6
             check(
@@ -172,20 +174,13 @@ final class ForgedReinforceTests {
                     + " of 8)");
 
             // ---- an Eternal tool
-            ItemStack pick = ForgedTools.assemble(head("Steel"), eternal, handle());
-            check(
-                pick != null && ForgedTools.isUnbreakable(pick) && ForgedTools.reinforcement(pick) == ToolParts.ETERNAL,
-                "a tool with an Eternal binding is unbreakable");
+            ItemStack pick = eternal.copy();
             int max = ForgedTools.maxUses(pick);
             for (int i = 0; i < max * 3; i++) ForgedTools.use(pick, 2, p);
             check(
                 ForgedTools.damage(pick) == 0 && !ForgedTools.isBroken(pick),
-                "it takes no wear over " + max * 6 + " uses (three times its " + max + ")");
-            check(
-                pick.getDisplayName()
-                    .startsWith("Unbreakable"),
-                "its name: \"" + pick.getDisplayName() + "\"");
-            List<String> tip = new ArrayList<>();
+                "an Eternal tool takes no wear over " + max * 6 + " uses (three times its " + max + ")");
+            tip.clear();
             ((ItemForgedTool) pick.getItem()).addInformation(pick, p, tip, false);
             boolean says = false;
             for (String s : tip) says |= s.contains("Unbreakable");
@@ -229,56 +224,55 @@ final class ForgedReinforceTests {
             // Starbore vein mining with it, next to a protected ore
             veinMining(held);
 
-            // ---- part swaps: the reinforcement lives on the binding
-            ItemStack tool = ForgedTools.assemble(head("Steel"), eternal.copy(), handle());
-            ItemStack oldHead = ForgedTools.swap(tool, head("Iron"));
+            // ---- part swaps: it belongs to the tool
+            ItemStack tool = eternal.copy();
+            ItemStack oldHead = ForgedTools.swap(tool, ToolParts.make(ToolParts.HEAD_PICKAXE, "Iron"));
+            ItemStack oldBinding = ForgedTools.swap(tool, ToolParts.make(ToolParts.BINDING, "Iron"));
+            ItemStack oldHandle = ForgedTools.swap(tool, ToolParts.make(ToolParts.HANDLE, "Iron"));
+            ForgedTools.use(tool, 50, null);
             check(
-                oldHead != null && ForgedTools.isUnbreakable(tool),
-                "a new head keeps the tool unbreakable (the Eternal binding stays)");
-            ItemStack oldBinding = ForgedTools.swap(tool, plainBinding.copy());
-            ForgedTools.use(tool, 1, null);
-            check(
-                !ForgedTools.isUnbreakable(tool) && ForgedTools.damage(tool) > 0
-                    && ToolParts.reinforcement(oldBinding) == ToolParts.ETERNAL,
-                "a new binding makes it breakable again, and the old binding comes out still Eternal");
+                oldHead != null && oldBinding != null
+                    && oldHandle != null
+                    && ForgedTools.isUnbreakable(tool)
+                    && ForgedTools.reinforcement(tool) == ForgedTools.MAX_REINFORCED
+                    && ForgedTools.damage(tool) == 0,
+                "a new head, binding and handle all leave it Eternal and Reinforced III (no wear after)");
 
-            // ---- the Rune Scribe reinforces a binding with a mesh
-            put(x0 + 4, 4, z0 - 4, Content.runeScribe);
-            scribe = tile(x0 + 4, 4, z0 - 4, TileRuneScribe.class);
-            ItemStack mesh1 = new ItemStack(ForgedTier.reinforcingMesh, 1, 1),
-                mesh2 = new ItemStack(ForgedTier.reinforcingMesh, 1, 2);
-            check(
-                scribe != null && scribe.isItemValidForSlot(TileRuneScribe.PLATE, b0)
-                    && scribe.isItemValidForSlot(TileRuneScribe.STENCIL, mesh1),
-                "the Rune Scribe takes a binding and a Reinforcing Mesh");
-            if (scribe == null) {
+            // ---- the Dawnstone Anvil weaves a mesh in
+            put(x0 + 4, 4, z0 - 4, Content.dawnstoneAnvil);
+            TileDawnstoneAnvil anvil = tile(x0 + 4, 4, z0 - 4, TileDawnstoneAnvil.class);
+            if (anvil == null) {
+                check(false, "a Dawnstone Anvil was placed");
                 done();
                 return;
             }
-            scribe.setInventorySlotContents(TileRuneScribe.PLATE, b0.copy());
-            scribe.setInventorySlotContents(TileRuneScribe.STENCIL, mesh2);
-            check(scribe.job() == null, "a Reinforcing Mesh II does nothing for a plain binding (one level at a time)");
-            scribe.setInventorySlotContents(TileRuneScribe.STENCIL, mesh1);
-            TileHybrid.Job j = scribe.job();
-            NBTTagCompound wt = new NBTTagCompound();
-            scribe.wailaData(wt);
-            List<String> lines = new ArrayList<>();
-            scribe.wailaLines(wt, lines, false);
-            boolean waila = false;
-            for (String s : lines) waila |= s.toLowerCase()
-                .contains("reinforce");
+            ItemStack mesh1 = new ItemStack(ForgedTier.reinforcingMesh, 1, 1),
+                mesh2 = new ItemStack(ForgedTier.reinforcingMesh, 1, 2);
+            anvil.setInventorySlotContents(TileDawnstoneAnvil.HOST, tool());
             check(
-                j != null && "reinforce".equals(j.kind) && j.tier == 1 && waila,
-                "with a Mesh I it offers Reinforced I, for " + (j == null ? "?" : Math.round(j.ember))
-                    + " ember and "
-                    + (j == null ? "?" : Math.round(j.starlight))
-                    + " starlight (WAILA: "
-                    + String.join(" / ", lines)
-                    + ")");
-            scribe.addEmber(100000, false);
-            scribe.getStarlightStorage(ForgeDirection.UNKNOWN)
-                .addStarlight(10000, false);
-            scribe.wake();
+                anvil.isItemValidForSlot(TileDawnstoneAnvil.MATERIAL, mesh1),
+                "the anvil takes a Reinforcing Mesh beside a forged tool");
+            anvil.setInventorySlotContents(TileDawnstoneAnvil.MATERIAL, mesh2);
+            String skip = EmbersWaila.data(anvil)
+                .getString("Hint");
+            boolean struck = anvil.strike();
+            check(
+                !struck && "reinforce_level".equals(skip)
+                    && ForgedTools.reinforcement(anvil.getStackInSlot(TileDawnstoneAnvil.HOST)) == 0,
+                "a Mesh II does nothing for a plain tool (one level at a time; WAILA: " + skip + ")");
+            anvil.setInventorySlotContents(TileDawnstoneAnvil.MATERIAL, mesh1);
+            String ready = EmbersWaila.data(anvil)
+                .getString("Hint");
+            int before = ForgedAnvil.reinforced;
+            struck = anvil.strike();
+            ItemStack out = anvil.getStackInSlot(TileDawnstoneAnvil.HOST);
+            check(
+                "reinforce".equals(ready) && struck
+                    && ForgedAnvil.reinforced == before + 1
+                    && ForgedTools.reinforcement(out) == 1
+                    && anvil.getStackInSlot(TileDawnstoneAnvil.MATERIAL) == null,
+                "one strike weaves a Mesh I in: Reinforced I, the mesh used up (WAILA: " + ready + ")");
+            done();
         }
 
         void veinMining(ItemStack tool) {
@@ -328,20 +322,6 @@ final class ForgedReinforceTests {
         }
 
         @Override
-        public void tick(int t) throws Exception {
-            if (t < 30) return;
-            ItemStack out = scribe.getStackInSlot(TileRuneScribe.OUT);
-            check(
-                out != null && ToolParts.kind(out) == ToolParts.BINDING
-                    && ToolParts.reinforcement(out) == 1
-                    && scribe.getStackInSlot(TileRuneScribe.STENCIL) == null
-                    && scribe.getStackInSlot(TileRuneScribe.PLATE) == null,
-                "the Rune Scribe wove the mesh in: a Reinforced I binding came out (" + ForgedJobs.reinforced
-                    + " reinforced)");
-            done();
-        }
-
-        @Override
         public void cleanup() {
             if (protect != null) MinecraftForge.EVENT_BUS.unregister(protect);
             if (w == null) return;
@@ -356,12 +336,9 @@ final class ForgedReinforceTests {
                 for (int i = 0; i < p.inventory.mainInventory.length; i++) p.inventory.mainInventory[i] = null;
         }
 
-        static ItemStack head(String m) {
-            return ToolParts.make(ToolParts.HEAD_PICKAXE, m);
-        }
-
-        static ItemStack handle() {
-            return ToolParts.make(ToolParts.HANDLE, "Steel");
+        /** A plain steel pickaxe. */
+        static ItemStack tool() {
+            return ForgedTools.make(ToolParts.HEAD_PICKAXE, "Steel", "Steel", "Steel");
         }
 
         void put(int x, int y, int z, Block b) {
