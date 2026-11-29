@@ -112,6 +112,29 @@ Credit and what came from where: `NOTICE-ASTRAL.txt`, `ASSETS-PROVENANCE-SORCERY
     know;
   - 16 constellation gems (`sorcery.gem.<name>` socketables);
   - the Ritual Pedestal: 8 rituals, paid with starlight, reach doubled by ember. The quarry respects claims.
+- **EV:** the Celestial Crafting Altar (tier 3, inside four Starmetal-capped pillars), tier-4 crystals and gems, four EV
+  rituals (Tides, Frost, Plenty, the Herd).
+- **IV to UXV (the last tier):**
+  - IV: the starlight network (Collector and Relay share starlight with every user in reach, even under a roof);
+  - LuV: the Crystal Growth Pool (crystals grow to twice the ground's size) and the Observatory (all of tonight's
+    constellations at once; Star Charts from paper);
+  - ZPM: player attunement (the Astral Sigil, five great perks, ten levels);
+  - UV: the Astral Gateway (one owner's linked gateways);
+  - UHV: the Celestial Array and the Ritual of Starfall;
+  - UEV: the Gate of Worlds (gateways across dimensions);
+  - UIV: the Astral Nexus (attunes any time);
+  - UMV: the Celestial Engine (liquid starlight to UMV power) and the Firmament Ward (a full sky by day and
+    underground);
+  - UXV: the Throne of Stars, the endgame (one per team: doubled gathering, every great perk at its height).
+  - The Starlight Generator line runs Mk I (LV) to Mk XIII (UXV) at GregTech's voltage of each age.
+- **Forged-tool infusion** (`sorcery/socket/SorceryTraits`, on Embers' `ToolTraits` API):
+  - `sorcery.starlit` (replaces Embers' fallback) works on Sorcery's sky: moon, weather and dimension, a Firmament
+    Ward's full sky, doubled near a Throne.
+  - The Attunement Altar attunes a forged part (or a GT rod or ring) to a constellation: trait `sorcery.gem.<name>`,
+    the gem's effect, level 4 (the Astral Nexus gives level 5).
+  - The Crystal Growth Pool soaks starlit into a part, one level per 250 mB, up to 6.
+- **Quests:** `quests/starlight.json` (from `tools/gen_quests_starlight.py`), the Starlight chapter for Valier Embers'
+  quest generator; each age hangs off GTNH's own tier quest. Completed quests can unlock research (codex QuestBridge).
 - **Integrations:** Valier pipes, barrels and Grid; WAILA for every block; NEI pages (table, altar, attunement); codex
   research for everything, with constellation discovery as Astral's own route.
 - **Core pieces from the Sorcery side:**

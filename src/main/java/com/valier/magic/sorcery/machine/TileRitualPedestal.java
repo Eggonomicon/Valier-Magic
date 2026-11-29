@@ -84,6 +84,13 @@ public class TileRitualPedestal extends TileEntity
     public int lastDone;
     /** Quarry: where the next block to look at is (relative column index and depth). */
     int quarryIndex, quarryDepth = 1;
+    /** The Herd: seconds counted, so it breeds every tenth. */
+    int herdSeconds;
+    /** Starfall: seconds counted, so it falls every five minutes. */
+    int starfallSeconds;
+    /** What may fall in a starfall: the ores of the late ages that the pack has. */
+    static final String[] STARFALL = { "oreNaquadah", "oreNaquadahEnriched", "oreNaquadria", "oreTrinium", "oreIridium",
+        "oreOsmium", "orePlatinum", "orePalladium" };
 
     // ---- scheduler
 
@@ -147,6 +154,11 @@ public class TileRitualPedestal extends TileEntity
         return gem != null && gem.getItem() instanceof ItemConstellationGem
             ? ((ItemConstellationGem) gem.getItem()).constellation
             : null;
+    }
+
+    /** The gem's GregTech tier (3 = HV), 0 without one. */
+    public int tier() {
+        return gem == null ? 0 : gem.getItemDamage();
     }
 
     /** The ritual's reach in blocks: 6 at HV, 2 more per tier above, twice that with ember. */
@@ -267,6 +279,91 @@ public class TileRitualPedestal extends TileEntity
                 return quarry(Math.max(1, fed ? 2 : 1), Math.min(r, 3));
             case "lucerna":
                 return 1; // the spawn check does the work
+            // ---- EV rituals: only from a tier-4 (EV) gem
+            case "octans": { // tides: flowing water around becomes still (source) water
+                if (tier() < 4) return 0;
+                for (int i = 0; i < budget * 8 && done < budget; i++) {
+                    int x = xCoord + w.rand.nextInt(2 * r + 1) - r, z = zCoord + w.rand.nextInt(2 * r + 1) - r;
+                    for (int y = yCoord - 3; y <= yCoord + 3; y++) {
+                        Block b = w.getBlock(x, y, z);
+                        if ((b == net.minecraft.init.Blocks.flowing_water || b == net.minecraft.init.Blocks.water)
+                            && w.getBlockMetadata(x, y, z) != 0) {
+                            w.setBlock(x, y, z, net.minecraft.init.Blocks.water, 0, 3);
+                            done++;
+                            break;
+                        }
+                    }
+                }
+                return done;
+            }
+            case "gelu": { // frost: still water under the open sky freezes; hostile creatures are slowed
+                if (tier() < 4) return 0;
+                for (int i = 0; i < budget * 8 && done < budget; i++) {
+                    int x = xCoord + w.rand.nextInt(2 * r + 1) - r, z = zCoord + w.rand.nextInt(2 * r + 1) - r;
+                    for (int y = yCoord + 1; y >= yCoord - 3; y--) {
+                        if (w.getBlock(x, y, z) == net.minecraft.init.Blocks.water && w.getBlockMetadata(x, y, z) == 0
+                            && w.isAirBlock(x, y + 1, z)) {
+                            w.setBlock(x, y, z, net.minecraft.init.Blocks.ice);
+                            done++;
+                            break;
+                        }
+                    }
+                }
+                @SuppressWarnings("unchecked")
+                List<EntityLivingBase> mobs = w.getEntitiesWithinAABB(EntityLivingBase.class, box);
+                for (EntityLivingBase m : mobs)
+                    if (m instanceof IMob) m.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 1));
+                return done;
+            }
+            case "alcara": { // plenty: experience orbs around drift to the nearest player in reach
+                if (tier() < 4) return 0;
+                @SuppressWarnings("unchecked")
+                List<net.minecraft.entity.item.EntityXPOrb> orbs = w
+                    .getEntitiesWithinAABB(net.minecraft.entity.item.EntityXPOrb.class, box);
+                @SuppressWarnings("unchecked")
+                List<EntityPlayer> players = w.getEntitiesWithinAABB(EntityPlayer.class, box);
+                if (players.isEmpty()) return 0;
+                for (net.minecraft.entity.item.EntityXPOrb o : orbs) {
+                    EntityPlayer to = players.get(0);
+                    o.setPosition(to.posX, to.posY + 0.5, to.posZ);
+                    done++;
+                }
+                return done;
+            }
+            case "mineralis": { // starfall (UHV): every five minutes of night, ore of the late ages falls into the
+                                // store
+                if (tier() < 9 || starfallSeconds++ % 300 != 0) return 0;
+                java.util.List<ItemStack> ores = new java.util.ArrayList<>();
+                for (String n : STARFALL) {
+                    java.util.List<ItemStack> l = net.minecraftforge.oredict.OreDictionary.getOres(n);
+                    if (!l.isEmpty()) ores.add(l.get(0));
+                }
+                if (ores.isEmpty()) return 0;
+                for (int i = 0; i < (fed ? 6 : 3); i++) {
+                    ItemStack o = ores.get(w.rand.nextInt(ores.size()))
+                        .copy();
+                    if (o.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE)
+                        o.setItemDamage(0);
+                    o.stackSize = 1;
+                    store(o);
+                    done++;
+                }
+                return done;
+            }
+            case "bootes": { // the herd: adult animals around fall in love, up to 16 of a kind in reach
+                if (tier() < 4 || herdSeconds++ % 10 != 0) return 0; // every 10 seconds
+                @SuppressWarnings("unchecked")
+                List<net.minecraft.entity.passive.EntityAnimal> animals = w
+                    .getEntitiesWithinAABB(net.minecraft.entity.passive.EntityAnimal.class, box);
+                java.util.Map<Class<?>, Integer> kinds = new java.util.HashMap<>();
+                for (net.minecraft.entity.passive.EntityAnimal a : animals) kinds.merge(a.getClass(), 1, Integer::sum);
+                for (net.minecraft.entity.passive.EntityAnimal a : animals) {
+                    if (kinds.get(a.getClass()) >= 16 || a.getGrowingAge() != 0 || a.isInLove()) continue;
+                    a.func_146082_f(null);
+                    done++;
+                }
+                return done;
+            }
             default:
                 return 0;
         }

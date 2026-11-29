@@ -291,6 +291,244 @@ public final class SorceryRecipes {
                 marble("runed", 1),
                 "plateStainlessSteel",
                 marble("runed", 1)).tier(2));
+        // ---- EV: the Celestial Crafting Altar (made on a Starlight Crafting Altar) and its own tier-3 recipes
+        AltarRecipes.add(
+            new AltarRecipe(
+                "celestial_altar",
+                new ItemStack(SorceryBlocks.celestialAltar),
+                4000,
+                800,
+                "plateTitanium",
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                "plateTitanium",
+                "circuitData",
+                new ItemStack(SorceryBlocks.starlightAltar),
+                "circuitData",
+                "plateDuskmetal",
+                new ItemStack(com.valier.magic.sorcery.fluid.SorceryFluids.bucket),
+                "plateDuskmetal").tier(2));
+        // The Celestial crystal step (EV): a Resonant crystal raised to tier 4, keeping size, purity and cut.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "celestial_crystal",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(4),
+                8000,
+                800,
+                "plateTitanium",
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                "plateTitanium",
+                "circuitData",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(3),
+                "circuitData",
+                "plateTitanium",
+                new ItemStack(com.valier.magic.sorcery.fluid.SorceryFluids.bucket),
+                "plateTitanium").tier(3)
+                    .keepCrystal());
+        // ---- IV: the starlight network, made on the Celestial altar.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "starlight_collector",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 0),
+                10000,
+                800,
+                "plateTungstenSteel",
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                "plateTungstenSteel",
+                "circuitElite",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(4),
+                "circuitElite",
+                "plateTungstenSteel",
+                new ItemStack(SorceryBlocks.lens, 1, 0),
+                "plateTungstenSteel").tier(3));
+        AltarRecipes.add(
+            new AltarRecipe(
+                "starlight_relay",
+                new ItemStack(SorceryBlocks.starlightNode, 2, 1),
+                6000,
+                600,
+                null,
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                null,
+                "plateTungstenSteel",
+                "circuitElite",
+                "plateTungstenSteel",
+                null,
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                null).tier(3));
+        // ---- LuV: the Crystal Growth Pool and the Observatory, made on the Celestial altar.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "crystal_pool",
+                new ItemStack(SorceryBlocks.luvMachine, 1, 0),
+                12000,
+                800,
+                "plateHSSG",
+                new ItemStack(SorceryBlocks.lightwell),
+                "plateHSSG",
+                "circuitMaster",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(4),
+                "circuitMaster",
+                "plateHSSG",
+                new ItemStack(com.valier.magic.sorcery.fluid.SorceryFluids.bucket),
+                "plateHSSG").tier(3));
+        AltarRecipes.add(
+            new AltarRecipe(
+                "observatory",
+                new ItemStack(SorceryBlocks.luvMachine, 1, 1),
+                12000,
+                800,
+                "plateHSSG",
+                new ItemStack(SorceryItems.lookingGlass),
+                "plateHSSG",
+                "circuitMaster",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 0),
+                "circuitMaster",
+                "plateHSSG",
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                "plateHSSG").tier(3));
+        // ---- ZPM: the Astral Sigil, made on the Celestial altar.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "astral_sigil",
+                new ItemStack(SorceryItems.astralSigil),
+                16000,
+                1200,
+                "plateIridium",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(4),
+                "plateIridium",
+                "circuitUltimate",
+                new ItemStack(SorceryItems.lookingGlass),
+                "circuitUltimate",
+                "plateIridium",
+                ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                "plateIridium").tier(3));
+        // ---- UV: the Astral Gateway, made on the Celestial altar.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "astral_gateway",
+                new ItemStack(SorceryBlocks.astralGateway, 2),
+                16000,
+                1200,
+                "plateOsmium",
+                new ItemStack(SorceryBlocks.luvMachine, 1, 1),
+                "plateOsmium",
+                "circuitSuperconductor",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(4),
+                "circuitSuperconductor",
+                "plateOsmium",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 1),
+                "plateOsmium").tier(3));
+        // ---- UHV: the Celestial Array, made on the Celestial altar.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "celestial_array",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 2),
+                16000,
+                1600,
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 0),
+                "plateNeutronium",
+                "circuitInfinite",
+                com.valier.magic.sorcery.socket.SorcerySockets.crystal(4),
+                "circuitInfinite",
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 0),
+                "plateNeutronium").tier(3));
+        // ---- UEV: the Gate of Worlds, made on the Celestial altar from two Astral Gateways.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "world_gate",
+                new ItemStack(SorceryBlocks.astralGateway, 1, 1),
+                16000,
+                2000,
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.astralGateway, 1, 0),
+                "plateNeutronium",
+                "circuitBio",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 2),
+                "circuitBio",
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.astralGateway, 1, 0),
+                "plateNeutronium").tier(3));
+        // ---- UIV to UXV (the last tier), made on the Celestial altar; each age's circuits gate it.
+        AltarRecipes.add(
+            new AltarRecipe(
+                "astral_nexus",
+                new ItemStack(SorceryBlocks.attunementAltar, 1, 1),
+                16000,
+                2400,
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 2),
+                "plateNeutronium",
+                "circuitOptical",
+                new ItemStack(SorceryBlocks.attunementAltar, 1, 0),
+                "circuitOptical",
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.luvMachine, 1, 1),
+                "plateNeutronium").tier(3));
+        AltarRecipes.add(
+            new AltarRecipe(
+                "celestial_engine",
+                new ItemStack(SorceryBlocks.endgame, 1, 0),
+                16000,
+                2400,
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.luvMachine, 1, 0),
+                "plateNeutronium",
+                "circuitExotic",
+                new ItemStack(SorceryBlocks.starlightGenerator, 1, 11),
+                "circuitExotic",
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.lightwell),
+                "plateNeutronium").tier(3));
+        AltarRecipes.add(
+            new AltarRecipe(
+                "firmament_ward",
+                new ItemStack(SorceryBlocks.endgame, 1, 1),
+                16000,
+                3000,
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 2),
+                "plateNeutronium",
+                "circuitExotic",
+                new ItemStack(SorceryBlocks.luvMachine, 1, 1),
+                "circuitExotic",
+                "plateNeutronium",
+                new ItemStack(SorceryBlocks.starlightNode, 1, 2),
+                "plateNeutronium").tier(3));
+        AltarRecipes.add(
+            new AltarRecipe(
+                "throne_of_stars",
+                new ItemStack(SorceryBlocks.endgame, 1, 2),
+                16000,
+                6000,
+                "circuitCosmic",
+                new ItemStack(SorceryItems.astralSigil),
+                "circuitCosmic",
+                new ItemStack(SorceryBlocks.endgame, 1, 1),
+                new ItemStack(SorceryBlocks.attunementAltar, 1, 1),
+                new ItemStack(SorceryBlocks.endgame, 1, 0),
+                "circuitCosmic",
+                new ItemStack(SorceryBlocks.astralGateway, 1, 1),
+                "circuitCosmic").tier(3));
+        // Each constellation gem raised to EV under its own star chart, keeping its crystal.
+        for (com.valier.magic.sorcery.sky.Constellation c : com.valier.magic.sorcery.sky.Constellations.ALL)
+            AltarRecipes.add(
+                new AltarRecipe(
+                    "celestial_gem_" + c.name,
+                    new ItemStack(SorceryItems.gems[c.index], 1, 4),
+                    6000,
+                    600,
+                    "plateTitanium",
+                    ItemComponent.make(ItemComponent.STARMETAL_LENS, 1),
+                    "plateTitanium",
+                    "circuitData",
+                    new ItemStack(SorceryItems.gems[c.index], 1, 3),
+                    "circuitData",
+                    "plateTitanium",
+                    com.valier.magic.sorcery.item.ItemConstellationPaper.of(c),
+                    "plateTitanium").tier(3)
+                        .keepCrystal());
         // The Starlit Crystal (LV socket gem): a rock crystal set in Dawnstone, Valier Embers' metal.
         AltarRecipes.add(
             new AltarRecipe(
@@ -389,6 +627,59 @@ public final class SorceryRecipes {
                 .itemOutputs(new ItemStack(SorceryBlocks.starlightGenerator, 1, 2))
                 .duration(30 * 20)
                 .eut(480)
+                .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
+            // Starlight Generators Mk V (IV) to Mk XIII (UXV): each from the Mk before, that age's hull and two of its
+            // circuits, two Starmetal lenses; the assembler runs at the age's voltage.
+            String[][] hulls = { { "Hull_IV" }, { "Hull_LuV" }, { "Hull_ZPM" }, { "Hull_UV" },
+                { "Hull_UHV", "Hull_MAX" }, { "Hull_UEV" }, { "Hull_UIV" }, { "Hull_UMV" }, { "Hull_UXV" } }; // (GT5u's
+                                                                                                              // UHV
+                                                                                                              // hull
+                                                                                                              // was
+                                                                                                              // Hull_MAX)
+            for (int meta = 4; meta < 13; meta++) {
+                int tier = meta + 1;
+                ItemStack chips = first(com.valier.magic.codex.Unlock.CIRCUITS[tier], 2);
+                ItemStack hull = null;
+                for (String name : hulls[meta - 4]) {
+                    try {
+                        hull = gregtech.api.enums.ItemList.valueOf(name)
+                            .get(1);
+                    } catch (RuntimeException e) {
+                        hull = null;
+                    }
+                    if (hull != null) break;
+                }
+                if (chips == null || hull == null) {
+                    ValierSorcery.LOG.warn(
+                        "No {} or {}: Starlight Generator meta {} has no recipe",
+                        hulls[meta - 4][0],
+                        com.valier.magic.codex.Unlock.CIRCUITS[tier],
+                        meta);
+                    continue;
+                }
+                gregtech.api.enums.GTValues.RA.stdBuilder()
+                    .itemInputs(
+                        new ItemStack(SorceryBlocks.starlightGenerator, 1, meta - 1),
+                        hull,
+                        chips,
+                        ItemComponent.make(ItemComponent.STARMETAL_LENS, 2))
+                    .itemOutputs(new ItemStack(SorceryBlocks.starlightGenerator, 1, meta))
+                    .duration(60 * 20)
+                    .eut((int) Math.min(Integer.MAX_VALUE, gregtech.api.enums.GTValues.VP[tier]))
+                    .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
+            }
+            // Starlight Generator Mk IV (EV): Mk III with an EV hull, data circuits, titanium and two Starmetal lenses.
+            ItemStack titanium4 = first("plateTitanium", 4), data2 = first("circuitData", 2);
+            if (titanium4 != null && data2 != null) gregtech.api.enums.GTValues.RA.stdBuilder()
+                .itemInputs(
+                    new ItemStack(SorceryBlocks.starlightGenerator, 1, 2),
+                    gregtech.api.enums.ItemList.Hull_EV.get(1),
+                    data2,
+                    titanium4,
+                    ItemComponent.make(ItemComponent.STARMETAL_LENS, 2))
+                .itemOutputs(new ItemStack(SorceryBlocks.starlightGenerator, 1, 3))
+                .duration(40 * 20)
+                .eut(1920)
                 .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
             // The Attunement Altar (HV): a Starlight Crafting Altar with an HV hull, advanced circuits, Duskmetal
             // plates

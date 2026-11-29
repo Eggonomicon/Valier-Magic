@@ -27,11 +27,24 @@ import gregtech.api.interfaces.tileentity.IEnergyConnected;
 public class TileStarlightGenerator extends TileEntity
     implements MagicScheduler.Worker, IEnergyConnected, IStarlightHandler {
 
-    /** Voltage per tier (meta): Mk I LV ... */
-    public static final long[] VOLTS = { 32, 128, 512, 2048 };
-    /** Gathering (times a Luminous Table) and bank per tier. */
-    public static final double[] RATES = { 2.0, 6.0, 16.0, 40.0 };
-    public static final double[] BANKS = { 2000, 8000, 32000, 128000 };
+    /** Per Mk (meta 0 = Mk I, LV ... 12 = Mk XIII, UXV, the last tier): GregTech's voltages, 32 x 4^meta. */
+    public static final long[] VOLTS = new long[13];
+    /** Sky gathering per Mk: Mk I-IV as before, then x4 a tier, so a Mk keeps pace with its voltage. */
+    public static final double[] RATES = new double[13];
+    /** Bank per Mk (x the configured Mk I buffer / 2000): x4 a tier. */
+    public static final double[] BANKS = new double[13];
+    /** Short voltage names per Mk. */
+    public static final String[] VOLT_NAMES = { "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV", "UIV",
+        "UMV", "UXV" };
+
+    static {
+        double[] first = { 2.0, 6.0, 16.0, 40.0 };
+        for (int i = 0; i < 13; i++) {
+            VOLTS[i] = 32L << (2 * i);
+            RATES[i] = i < 4 ? first[i] : first[3] * Math.pow(4, i - 3);
+            BANKS[i] = 2000 * Math.pow(4, i);
+        }
+    }
 
     public final StarlightStorage bank = new StarlightStorage(SorceryConfig.generatorBuffer, Double.MAX_VALUE, 0) {
 

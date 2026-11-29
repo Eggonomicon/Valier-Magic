@@ -285,8 +285,15 @@ def known_names(problems):
             for args in _calls(text, "reg"):
                 lits = _literals(args)
                 if lits and "String name" not in args:
-                    names[lits[-1]] = None
+                    # reg(x, "gem_" + c.name): a family of names, recorded as "gem_*"
+                    built = re.search(r'"' + re.escape(lits[-1]) + r'"\s*\+', args)
+                    names[lits[-1] + ("*" if built else "")] = None
     return names
+
+
+def known(name, names):
+    """Whether a registry name is one of ours (exactly, or in a family like "gem_*")."""
+    return name in names or any(k.endswith("*") and name.startswith(k[:-1]) for k in names)
 
 
 # ---------------------------------------------------------------- reading and validating the specs
@@ -529,9 +536,9 @@ def check_items(items_used, names, reference_items, problems):
         if mod == MODID:
             if pending:
                 pendings[(iid, dmg)].append(where)
-            elif names is not None and name not in names:
+            elif names is not None and not known(name, names):
                 problems.error(f"{where}: {iid} is not a Valier Magic block or item")
-            elif names is not None and names[name] is not None and dmg not in names[name]:
+            elif names is not None and names.get(name) is not None and dmg not in names[name]:
                 problems.error(f"{where}: {iid} has no damage value {dmg} (its class makes {sorted(names[name])})")
         elif mod in FOREIGN_MODS:
             foreign[(iid, dmg)].append(where)
@@ -539,9 +546,9 @@ def check_items(items_used, names, reference_items, problems):
             problems.warn(f"{where}: {iid} is from an unexpected mod ({mod})")
     for (iid, dmg), wheres in sorted(pendings.items()):
         name = iid.split(":", 1)[1]
-        if names is None or name not in names:
+        if names is None or not known(name, names):
             note = "not in the code yet"
-        elif names[name] is not None and dmg not in names[name]:
+        elif names.get(name) is not None and dmg not in names[name]:
             note = f"the id exists, damage {dmg} not yet (its class makes {sorted(names[name])})"
         else:
             note = "now in the source tree: drop 'pending' once it is in a tested build"

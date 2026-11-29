@@ -25,7 +25,10 @@ import com.valier.magic.sorcery.SorceryItems;
  */
 public class ItemRockCrystal extends Item {
 
-    public static final int MAX_SIZE = 400;
+    /**
+     * The largest a crystal grows in the ground; a Crystal Growth Pool (LuV) grows it on to {@link #CULTIVATED_MAX}.
+     */
+    public static final int MAX_SIZE = 400, CULTIVATED_MAX = 800;
 
     public ItemRockCrystal() {
         setMaxStackSize(1);
@@ -39,7 +42,7 @@ public class ItemRockCrystal extends Item {
         public final int size, purity, cut;
 
         public Props(int size, int purity, int cut) {
-            this.size = Math.max(0, Math.min(MAX_SIZE, size));
+            this.size = Math.max(0, Math.min(CULTIVATED_MAX, size));
             this.purity = Math.max(0, Math.min(100, purity));
             this.cut = Math.max(0, Math.min(100, cut));
         }
@@ -93,7 +96,11 @@ public class ItemRockCrystal extends Item {
             lines.add(StatCollector.translateToLocal("valiersorcery.crystal.unexamined"));
             return;
         }
-        lines.add(StatCollector.translateToLocalFormatted("valiersorcery.crystal.size", p.size, MAX_SIZE));
+        lines.add(
+            StatCollector.translateToLocalFormatted(
+                "valiersorcery.crystal.size",
+                p.size,
+                p.size > MAX_SIZE ? CULTIVATED_MAX : MAX_SIZE));
         lines.add(StatCollector.translateToLocalFormatted("valiersorcery.crystal.purity", p.purity));
         lines.add(StatCollector.translateToLocalFormatted("valiersorcery.crystal.cut", p.cut));
     }

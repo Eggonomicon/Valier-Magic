@@ -42,7 +42,7 @@ public class BlockStarlightGenerator extends BlockContainer {
     }
 
     /** Tiers made so far: Mk I (LV) and Mk II (MV). */
-    public static final int TIERS = 3;
+    public static final int TIERS = 13; // Mk I (LV) to Mk XIII (UXV, the last tier)
 
     @Override
     public int damageDropped(int meta) {

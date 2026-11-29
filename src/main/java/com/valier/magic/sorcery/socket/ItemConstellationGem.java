@@ -23,8 +23,8 @@ import com.valier.magic.sorcery.sky.Constellation;
  */
 public class ItemConstellationGem extends Item implements ISocketable {
 
-    /** Tiers with a recipe so far (the creative tab, NEI): HV. */
-    public static final int FIRST_TIER = 3, LAST_TIER = 3;
+    /** Tiers with a recipe so far (the creative tab, NEI): HV and EV. */
+    public static final int FIRST_TIER = 3, LAST_TIER = 4;
     public final Constellation constellation;
 
     public ItemConstellationGem(Constellation c) {
@@ -87,7 +87,10 @@ public class ItemConstellationGem extends Item implements ISocketable {
         ItemRockCrystal.Props p = ItemRockCrystal.get(stack);
         if (p == null) return;
         lines.add(
-            StatCollector.translateToLocalFormatted("valiersorcery.crystal.size", p.size, ItemRockCrystal.MAX_SIZE));
+            StatCollector.translateToLocalFormatted(
+                "valiersorcery.crystal.size",
+                p.size,
+                p.size > ItemRockCrystal.MAX_SIZE ? ItemRockCrystal.CULTIVATED_MAX : ItemRockCrystal.MAX_SIZE));
         lines.add(StatCollector.translateToLocalFormatted("valiersorcery.crystal.purity", p.purity));
         lines.add(StatCollector.translateToLocalFormatted("valiersorcery.crystal.cut", p.cut));
     }

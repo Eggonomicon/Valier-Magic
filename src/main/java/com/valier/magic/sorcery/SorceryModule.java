@@ -37,12 +37,19 @@ public final class SorceryModule implements Module {
         SorceryBlocks.register();
         SorceryItems.register();
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework
+        com.valier.magic.sorcery.socket.SorceryTraits.register(); // starlit on forged tools (replaces the Ember art's
+                                                                  // fallback)
         ValierSorcery.NET.registerMessage(SkyMessage.Handler.class, SkyMessage.class, 0, Side.CLIENT);
         ValierSorcery.NET.registerMessage(WandMessage.Handler.class, WandMessage.class, 1, Side.CLIENT);
         ValierSorcery.NET.registerMessage(KnowledgeMessage.Handler.class, KnowledgeMessage.class, 2, Side.CLIENT);
         SkyEvents sky = new SkyEvents();
         MinecraftForge.EVENT_BUS.register(sky); // worlds unloading
-        MinecraftForge.EVENT_BUS.register(new com.valier.magic.sorcery.machine.BlockRitualPedestal.Spawns()); // lucerna
+        MinecraftForge.EVENT_BUS.register(new com.valier.magic.sorcery.machine.BlockRitualPedestal.Spawns());
+        com.valier.magic.sorcery.perk.PlayerAttunement.Events perks = new com.valier.magic.sorcery.perk.PlayerAttunement.Events();
+        MinecraftForge.EVENT_BUS.register(perks); // player attunement: hurt, dig
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(perks); // player attunement: ticks // lucerna
         FMLCommonHandler.instance()
             .bus()
             .register(sky); // logins, dimension changes, respawns

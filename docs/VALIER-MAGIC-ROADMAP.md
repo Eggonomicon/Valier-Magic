@@ -552,3 +552,29 @@ dev-client screenshots before it is merged:
    forged-tool material, its socket tier and its quests, merged into main when green.
 
 The mod goes on Valier only when the user says so, as one tested jar, installed by the main session.
+
+## User decisions (28 Nov 2026)
+
+The user answered five open Sorcery questions (asked through the main session). Each took the recommended option.
+
+1. **Throne of Stars (UXV): one per team.** A ServerUtilities team may raise one Throne in any dimension. A player
+   without a team counts as a team of one. A second Throne for the same team, or one placed by no player, drops back
+   as an item. Breaking a Throne frees its team's place. (Before: one per world.)
+2. **Starlight quest rewards: GTNH's tier rewards at every age.** Each age's first quest gives that age's GTNH loot
+   bag and coins on the step GTNH's own tier quests use, in Dark Wizard coins:
+   - loot bags LV 4, MV 5, HV 6, EV 7, IV 8, LuV 41 (x2), ZPM 42 (x2), UV 43 (x2), UHV 44 (x2);
+   - GTNH has no bag above UHV, so UEV, UIV, UMV and UXV give 3, 3, 4 and 5 UHV bags;
+   - coins: Dark Wizard at LV-MV, I at HV, II at EV-IV, III at LuV-ZPM, IV from UV (1, 2, 3, 4, 5, then 8 at UXV).
+   (Before: XP only from EV up.)
+3. **Forged-tool infusion caps stay fixed for now.** The Attunement Altar attunes a part at level 4, the Astral
+   Nexus at level 5, and the Crystal Growth Pool soaks starlit up to level 6. Revisit when forged tools reach IV and up.
+4. **Gate of Worlds (UEV) stays as it is.** It links to any dimension, needs open sky on departure only, and costs
+   8,000 starlight a trip.
+5. **Age alloy tool stats keep doubling.** Durability doubles each age (5,120 at EV, about 2.6M at UXV), quality
+   +1, speed +4.
+6. **Unbreakable forged tools (like Tinkers' Reinforced).** Embers' reinforcement levels cut wear at earlier tiers.
+   The last step, Eternal, makes the tool unbreakable:
+   - it is Sorcery's, at UV: the Celestial Crafting Altar with a UV circuit gate, for 32,000 starlight and 16,000
+     ember;
+   - unbreakable belongs to the whole tool, not a part. The step works on a fully reinforced tool, and an Eternal tool
+     stays unbreakable through any part swap.

@@ -26,7 +26,8 @@ import mcp.mobius.waila.api.IWailaRegistrar;
 
 /**
  * Hands {@link SorceryWaila} to WAILA: server data for the tiles, body lines for the blocks (sneak for more). WAILA
- * option "Valier Sorcery" turns it off. Uses no client-only classes (WAILA registers it on both sides). Only touched
+ * option "Valier Magic: Starlight" turns it off. Uses no client-only classes (WAILA registers it on both sides). Only
+ * touched
  * through WAILA's IMC, when WAILA is loaded.
  */
 public final class SorceryWailaProvider implements IWailaDataProvider {
@@ -38,11 +39,18 @@ public final class SorceryWailaProvider implements IWailaDataProvider {
         registrar.addConfig("Valier", OPTION, "option.valiermagic.sorcery", true);
         for (Class<?> c : new Class<?>[] { TileLuminousTable.class, TileStarlightGenerator.class, TileLightwell.class,
             TileEmberLens.class, com.valier.magic.sorcery.machine.TileAttunementAltar.class,
-            com.valier.magic.sorcery.machine.TileRitualPedestal.class }) registrar.registerNBTProvider(p, c);
+            com.valier.magic.sorcery.machine.TileRitualPedestal.class,
+            com.valier.magic.sorcery.machine.TileStarlightNode.class,
+            com.valier.magic.sorcery.machine.TileCrystalPool.class,
+            com.valier.magic.sorcery.machine.TileObservatory.class,
+            com.valier.magic.sorcery.machine.TileAstralGateway.class }) registrar.registerNBTProvider(p, c);
         for (Class<?> c : new Class<?>[] { BlockLuminousTable.class, BlockStarlightGenerator.class,
             BlockLightwell.class, BlockStarlightLens.class, BlockRockCrystalOre.class, BlockAquamarineOre.class,
             com.valier.magic.sorcery.machine.BlockAttunementAltar.class,
-            com.valier.magic.sorcery.machine.BlockRitualPedestal.class }) registrar.registerBodyProvider(p, c);
+            com.valier.magic.sorcery.machine.BlockRitualPedestal.class,
+            com.valier.magic.sorcery.machine.BlockStarlightNode.class,
+            com.valier.magic.sorcery.machine.BlockLuvMachine.class,
+            com.valier.magic.sorcery.machine.BlockAstralGateway.class }) registrar.registerBodyProvider(p, c);
     }
 
     @Override

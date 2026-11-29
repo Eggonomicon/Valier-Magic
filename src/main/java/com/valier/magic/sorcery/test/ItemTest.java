@@ -32,7 +32,10 @@ final class ItemTest {
         ItemRockCrystal.Props p = ItemRockCrystal.get(s);
         check(p != null && p.size == 250 && p.purity == 70 && p.cut == 10, "Rock Crystal properties survive NBT");
         ItemRockCrystal.Props big = new ItemRockCrystal.Props(999, 150, -5);
-        check(big.size == 400 && big.purity == 100 && big.cut == 0, "properties are clamped to their ranges");
+        check(
+            big.size == ItemRockCrystal.CULTIVATED_MAX && big.purity == 100 && big.cut == 0,
+            "properties are clamped to their ranges (size up to " + ItemRockCrystal.CULTIVATED_MAX
+                + ", grown in a pool)");
         boolean ranges = true;
         Random r = new Random(5);
         for (int i = 0; i < 500; i++) {

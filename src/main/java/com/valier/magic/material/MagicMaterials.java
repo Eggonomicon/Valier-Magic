@@ -48,6 +48,9 @@ public final class MagicMaterials {
 
     /** Alloy smelter recipes for Dawnstone taken out by {@link #afterRecipes()} (for the self-test). */
     public static int disabledAlloyRecipes;
+    /** Mixer and Plasma Forge recipes added for the age alloys (for the self-test). */
+    public static int alloyRecipes;
+    private static boolean alloyRecipesAdded;
 
     /**
      * Run once every mod's recipes exist (FMLLoadCompleteEvent): takes out the alloy smelter recipes BartWorks makes
@@ -55,6 +58,15 @@ public final class MagicMaterials {
      * Dawnstone, so in the Steam Age it only comes from Valier Embers (GT's route is the LV mixer).
      */
     public static synchronized void afterRecipes() {
+        if (!alloyRecipesAdded) {
+            alloyRecipesAdded = true;
+            try {
+                alloyRecipes = Bw.addAlloyRecipes(WERKSTOFFS);
+                LOG.info("Added {} recipe(s) for the age alloys", alloyRecipes);
+            } catch (Throwable t) {
+                LOG.error("Couldn't add the age alloys' recipes", t);
+            }
+        }
         if (!ready(MagicMaterial.DAWNSTONE) || disabledAlloyRecipes > 0) return;
         try {
             disabledAlloyRecipes = Bw.removeAlloySmelting(WERKSTOFFS.get(MagicMaterial.DAWNSTONE));
@@ -168,6 +180,35 @@ public final class MagicMaterials {
                     org.apache.commons.lang3.tuple.Pair.of((bartworks.system.material.Werkstoff) dawn, 1),
                     org.apache.commons.lang3.tuple.Pair.of((bartworks.system.material.Werkstoff) star, 1));
             }
+            if (m.ageAlloy()) {
+                stats.setQualityOverride(m.toolQuality())
+                    .setDurOverride(m.toolDurability())
+                    .setSpeedOverride(m.toolSpeed());
+                gen.addPrefix(OrePrefixes.frameGt)
+                    .addPrefix(OrePrefixes.stickLong)
+                    .addPrefix(OrePrefixes.toolHeadHammer) // (this GT has no pickaxe/axe/shovel/sword heads: plates
+                    .addPrefix(OrePrefixes.toolHeadFile) // and rods make Valier's forged-tool heads)
+                    .addPrefix(OrePrefixes.toolHeadSaw)
+                    .addPrefix(OrePrefixes.toolHeadDrill);
+                java.util.List<org.apache.commons.lang3.tuple.Pair<gregtech.api.interfaces.ISubTagContainer, Integer>> contents = new java.util.ArrayList<>();
+                for (String part : m.parts) {
+                    String[] nameAmount = part.split(":");
+                    Object c = part(nameAmount[0], made);
+                    if (c instanceof gregtech.api.interfaces.ISubTagContainer) contents.add(
+                        org.apache.commons.lang3.tuple.Pair
+                            .of((gregtech.api.interfaces.ISubTagContainer) c, Integer.parseInt(nameAmount[1])));
+                }
+                return new bartworks.system.material.Werkstoff(
+                    m.rgba,
+                    m.displayName,
+                    stats,
+                    bartworks.system.material.Werkstoff.Types.MIXTURE,
+                    gen,
+                    m.id,
+                    gregtech.api.enums.TextureSet.SET_SHINY,
+                    java.util.Collections.emptyList(),
+                    contents.toArray(new org.apache.commons.lang3.tuple.Pair[0]));
+            }
             return new bartworks.system.material.Werkstoff(
                 m.rgba,
                 m.displayName,
@@ -177,6 +218,72 @@ public final class MagicMaterials {
                 m.id,
                 gregtech.api.enums.TextureSet.SET_SHINY,
                 java.util.Collections.emptyList());
+        }
+
+        /** A part of an age alloy: one of ours (already made) or a GregTech material; null if the pack has neither. */
+        static Object part(String name, Map<MagicMaterial, Object> made) {
+            MagicMaterial own = MagicMaterial.byName(name);
+            if (own != null) return made.get(own);
+            gregtech.api.enums.Materials g = gregtech.api.enums.Materials.get(name);
+            return g == null || g == gregtech.api.enums.Materials._NULL ? null : g;
+        }
+
+        /**
+         * Mixer recipes (dusts, at the age's voltage) for the alloys EV to UEV, and Plasma Forge recipes (molten parts
+         * to molten alloy, at the age's voltage and heat) for UIV to UXV. The blast furnace and solidifier recipes are
+         * BartWorks' own.
+         */
+        static int addAlloyRecipes(Map<MagicMaterial, Object> made) {
+            int n = 0;
+            for (MagicMaterial m : MagicMaterial.values()) {
+                if (!m.ageAlloy() || !made.containsKey(m)) continue;
+                int total = 0;
+                java.util.List<ItemStack> dusts = new java.util.ArrayList<>();
+                java.util.List<FluidStack> fluids = new java.util.ArrayList<>();
+                boolean ok = true;
+                for (String part : m.parts) {
+                    String[] nameAmount = part.split(":");
+                    int amount = Integer.parseInt(nameAmount[1]);
+                    total += amount;
+                    Object c = part(nameAmount[0], made);
+                    if (c == null) {
+                        ok = false;
+                        break;
+                    }
+                    ItemStack dust = c instanceof bartworks.system.material.Werkstoff ? get(c, OrePrefixes.dust, amount)
+                        : gregtech.api.util.GTOreDictUnificator
+                            .get(OrePrefixes.dust, (gregtech.api.enums.Materials) c, amount);
+                    FluidStack molten = c instanceof bartworks.system.material.Werkstoff ? molten(c, 144 * amount)
+                        : ((gregtech.api.enums.Materials) c).getMolten(144 * amount);
+                    dusts.add(dust);
+                    fluids.add(molten);
+                }
+                if (!ok) {
+                    LOG.warn("{}: a part isn't in the pack; no recipe", m.displayName);
+                    continue;
+                }
+                Object w = made.get(m);
+                if (m.tier <= 10 && !dusts.contains(null)) {
+                    gregtech.api.enums.GTValues.RA.stdBuilder()
+                        .itemInputs(dusts.toArray(new ItemStack[0]))
+                        .itemOutputs(get(w, OrePrefixes.dust, total))
+                        .duration(20 * 20 * total)
+                        .eut(m.blastVoltage)
+                        .addTo(gregtech.api.recipe.RecipeMaps.mixerRecipes);
+                    n++;
+                }
+                if (m.tier >= 11 && !fluids.contains(null) && molten(w, 144) != null) {
+                    gregtech.api.enums.GTValues.RA.stdBuilder()
+                        .fluidInputs(fluids.toArray(new FluidStack[0]))
+                        .fluidOutputs(molten(w, 144 * total))
+                        .duration(30 * 20)
+                        .eut(m.blastVoltage)
+                        .metadata(gregtech.api.util.GTRecipeConstants.COIL_HEAT, m.meltingPoint)
+                        .addTo(gregtech.api.recipe.RecipeMaps.plasmaForgeRecipes);
+                    n++;
+                }
+            }
+            return n;
         }
 
         static ItemStack get(Object w, OrePrefixes prefix, int n) {
