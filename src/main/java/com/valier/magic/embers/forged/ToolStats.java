@@ -34,12 +34,19 @@ import com.valier.magic.socket.SocketEffect;
  */
 public final class ToolStats {
 
-    /** The GT tool (IDMetaTool01 name) each forged kind is held to, for the self-test's comparison. */
-    public static final String[] GT_TOOL = { "HARDHAMMER", "SAW", "HARDHAMMER", "HARDHAMMER" };
-    /** GT speed multipliers of those tools (hammer 0.75, saw 1.0; the sword cuts webs and leaves like GT's knife). */
-    public static final float[] SPEED = { 0.75f, 1.0f, 0.75f, 0.5f };
+    /**
+     * The GT tool (IDMetaTool01 name) each forged kind is held to, for the self-test's comparison (the LuV hammer and
+     * excavator as the pickaxe and shovel).
+     */
+    public static final String[] GT_TOOL = { "HARDHAMMER", "SAW", "HARDHAMMER", "HARDHAMMER", "HARDHAMMER",
+        "HARDHAMMER" };
+    /**
+     * GT speed multipliers of those tools (hammer 0.75, saw 1.0; the sword cuts webs and leaves like GT's knife); the
+     * LuV hammer and excavator break up to 9 and 25 blocks a swing, so they swing at a third of the pickaxe's speed.
+     */
+    public static final float[] SPEED = { 0.75f, 1.0f, 0.75f, 0.5f, 0.25f, 0.25f };
     /** Attack damage before the material's quality: below or at the GT tool's (hammer 3, saw 1.75). */
-    public static final float[] DAMAGE = { 2.0f, 1.75f, 1.0f, 3.0f };
+    public static final float[] DAMAGE = { 2.0f, 1.75f, 1.0f, 3.0f, 3.0f, 1.0f };
     /** A GT tool's durability in blocks: 100 x material durability, 50 a block. */
     public static final double GT_USES = 2.0;
 
@@ -120,7 +127,7 @@ public final class ToolStats {
         if (h == null) return null;
         ForgedMaterials.Stats b = binding == null ? null : ForgedMaterials.stats(binding.getString(ToolParts.MATERIAL));
         ForgedMaterials.Stats ha = handle == null ? null : ForgedMaterials.stats(handle.getString(ToolParts.MATERIAL));
-        int k = Math.max(0, Math.min(3, kind));
+        int k = Math.max(0, Math.min(GT_TOOL.length - 1, kind));
         int grade = Math.max(0, Math.min(2, head.getInteger(ToolParts.GRADE)));
         double gf = gradeFactor(grade);
 

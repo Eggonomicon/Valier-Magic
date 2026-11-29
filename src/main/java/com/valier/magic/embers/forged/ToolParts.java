@@ -13,7 +13,8 @@ import net.minecraftforge.oredict.OreDictionary;
  * The forged-tool part API (agreed with Valier Sorcery, whose starlight infusion writes traits onto parts).
  * <ul>
  * <li>One item, {@code valiermagic:tool_part}; its damage value is the part's kind: 0 pickaxe head, 1 axe head, 2
- * shovel head, 3 sword head, 4 binding, 5 handle.</li>
+ * shovel head, 3 sword head, 4 binding, 5 handle; and the heads later ages add (LuV: 6 hammer head, 7 excavator head),
+ * which are made in GregTech machines only (no part stamps).</li>
  * <li>NBT on the stack: {@code {Kind, Material, Traits:[{Id, Level}]}}. {@code Material} is a GregTech material name
  * ({@code Materials.mName}) or a Werkstoff's ore dictionary name ("Dawnstone", "Sunsteel"); see
  * {@link ForgedMaterials}. {@code Traits} are the traits added to the part (etched runes, Sorcery's infusions); the
@@ -33,13 +34,19 @@ public final class ToolParts {
 
     private ToolParts() {}
 
+    /** {@code KINDS}: the kinds with part stamps (the v1 heads, binding, handle); {@code ALL_KINDS}: every kind. */
     public static final int HEAD_PICKAXE = 0, HEAD_AXE = 1, HEAD_SHOVEL = 2, HEAD_SWORD = 3, BINDING = 4, HANDLE = 5,
-        KINDS = 6;
+        KINDS = 6,
+        // later ages' heads (LuV), made in GregTech machines only; kinds 6 and 7 are cores (ZPM's ember core is its own
+        // item, UHV's starlight core a tool_part of kind 7), so the heads are 8 and 9
+        HEAD_HAMMER = 8, HEAD_EXCAVATOR = 9, ALL_KINDS = 10;
     /** The ember core (see the class comment): not a {@code tool_part} kind, so {@code CORE >= KINDS}. */
     public static final int CORE = 6;
     /** Kind names, as in the research events {@code embers.tool.part.<name>} and lang keys. */
     public static final String[] KIND_NAMES = { "head_pickaxe", "head_axe", "head_shovel", "head_sword", "binding",
-        "handle", "ember_core" };
+        "handle", "ember_core", "core_starlight", "head_hammer", "head_excavator" };
+    /** Materials whose hammer and excavator heads are listed in the creative tab and NEI (the ages add theirs). */
+    public static final java.util.List<String> EXTRA_HEAD_SAMPLES = new java.util.concurrent.CopyOnWriteArrayList<>();
     public static final String KIND = "Kind", MATERIAL = "Material", TRAITS = "Traits", ID = "Id", LEVEL = "Level",
         GRADE = "Grade", WORN = "Worn";
 
@@ -49,7 +56,7 @@ public final class ToolParts {
     public static Item coreItem;
 
     public static boolean isHead(int kind) {
-        return kind >= HEAD_PICKAXE && kind <= HEAD_SWORD;
+        return kind >= HEAD_PICKAXE && kind <= HEAD_SWORD || kind == HEAD_HAMMER || kind == HEAD_EXCAVATOR;
     }
 
     /** A new part of {@code material} with no traits (an ember core for {@link #CORE}; null if there is none). */
@@ -81,7 +88,8 @@ public final class ToolParts {
             int k = s.hasTagCompound() && s.getTagCompound()
                 .hasKey(KIND) ? s.getTagCompound()
                     .getInteger(KIND) : s.getItemDamage();
-            return (k >= 0 && k < KINDS || isCore(k)) && material(s) != null ? k : -1;
+            return (k >= 0 && k < KINDS || k == HEAD_HAMMER || k == HEAD_EXCAVATOR || isCore(k)) && material(s) != null ? k
+                : -1;
         }
         if (isCoreItem(s)) return material(s) != null ? CORE : -1;
         String[] gt = gtPart(s);
@@ -146,7 +154,10 @@ public final class ToolParts {
     static ItemStack fromEntry(NBTTagCompound e) {
         int k = e.getInteger(KIND);
         ItemStack s = k == CORE && coreItem != null ? new ItemStack(coreItem)
-            : new ItemStack(item, 1, isCore(k) ? k : Math.max(0, Math.min(KINDS - 1, k)));
+            : new ItemStack(
+                item,
+                1,
+                isCore(k) || k == HEAD_HAMMER || k == HEAD_EXCAVATOR ? k : Math.max(0, Math.min(KINDS - 1, k)));
         s.setTagCompound((NBTTagCompound) e.copy());
         return s;
     }
@@ -199,11 +210,12 @@ public final class ToolParts {
         return java.util.Collections.unmodifiableCollection(CORES.values());
     }
 
-    /** The kind's name: {@link #KIND_NAMES} for the cast kinds, the core's name for a core ("?" otherwise). */
+    /** The kind's name: {@link #KIND_NAMES} for the cast kinds and heads, the core's name for a core ("?" otherwise). */
     public static String kindName(int kind) {
-        if (kind >= 0 && kind < KINDS) return KIND_NAMES[kind];
+        if (kind >= 0 && kind < KINDS || kind == HEAD_HAMMER || kind == HEAD_EXCAVATOR) return KIND_NAMES[kind];
         Core c = CORES.get(kind);
-        return c == null ? "?" : c.name;
+        if (c != null) return c.name;
+        return kind == CORE ? KIND_NAMES[CORE] : "?";
     }
 
     // ---- GregTech rods and rings, by ore dictionary name (looked up once per item and damage value)

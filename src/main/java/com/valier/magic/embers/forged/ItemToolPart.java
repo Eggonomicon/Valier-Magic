@@ -38,7 +38,7 @@ public class ItemToolPart extends Item {
     @Override
     public String getItemStackDisplayName(ItemStack s) {
         int k = ToolParts.isCore(s.getItemDamage()) ? s.getItemDamage()
-            : Math.max(0, Math.min(ToolParts.KINDS - 1, s.getItemDamage()));
+            : Math.max(0, Math.min(ToolParts.ALL_KINDS - 1, s.getItemDamage()));
         String m = s.hasTagCompound() ? s.getTagCompound()
             .getString(ToolParts.MATERIAL) : "";
         String name = StatCollector.translateToLocalFormatted(
@@ -127,6 +127,11 @@ public class ItemToolPart extends Item {
             ItemStack s = c.sample();
             if (s != null) list.add(s);
         }
+        // the later ages' heads (hammer, excavator), only in the materials that make them
+        for (int k : new int[] { ToolParts.HEAD_HAMMER, ToolParts.HEAD_EXCAVATOR })
+            for (String m : ToolParts.EXTRA_HEAD_SAMPLES)
+                if (ForgedMaterials.known(m) && ForgedTools.TOOLS[ForgedTools.toolKind(k)] != null)
+                    list.add(ToolParts.make(k, m));
     }
 
     /** A core's sample for the creative tab and NEI (its age's material), or null while that material is missing. */
@@ -141,12 +146,16 @@ public class ItemToolPart extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister r) {
-        icons = new IIcon[ToolParts.KINDS];
-        for (int k = 0; k < ToolParts.KINDS; k++)
-            icons[k] = r.registerIcon("valiermagic:embers/forged/part_" + ToolParts.KIND_NAMES[k]);
+        icons = new IIcon[ToolParts.ALL_KINDS];
         coreIcons = new java.util.HashMap<>();
         for (ToolParts.Core c : ToolParts.cores())
             coreIcons.put(c.kind, r.registerIcon("valiermagic:embers/forged/part_" + c.name));
+        for (int k = 0; k < ToolParts.ALL_KINDS; k++) {
+            // kinds 6 and 7 are cores: the ember core is its own item, the starlight core has its icon above
+            boolean part = k < ToolParts.KINDS || k == ToolParts.HEAD_HAMMER || k == ToolParts.HEAD_EXCAVATOR;
+            icons[k] = part ? r.registerIcon("valiermagic:embers/forged/part_" + ToolParts.KIND_NAMES[k]) : null;
+        }
+        for (int k = 0; k < ToolParts.ALL_KINDS; k++) if (icons[k] == null) icons[k] = icons[0];
         itemIcon = icons[0];
     }
 
@@ -155,7 +164,7 @@ public class ItemToolPart extends Item {
     public IIcon getIconFromDamage(int damage) {
         IIcon core = coreIcons == null ? null : coreIcons.get(damage);
         if (core != null) return core;
-        return icons[Math.max(0, Math.min(ToolParts.KINDS - 1, damage))];
+        return icons[Math.max(0, Math.min(ToolParts.ALL_KINDS - 1, damage))];
     }
 
     @Override

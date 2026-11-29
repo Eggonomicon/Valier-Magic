@@ -103,6 +103,11 @@ BLOCK_MODELS = {
                                                            'particle': 'embers:blocks/ashen_brick'}),
     'dawn_reactor_edge_corner': ('inferno_forge_corner_top', {'dawnstone_main': 'embers:blocks/ashen_brick',
                                                               'particle': 'embers:blocks/ashen_brick'}),
+    # batch 6 (LuV, Embers half)
+    'dawn_reactor': ('cinder_plinth', None),
+    'dawn_edge_straight': ('advanced_edge', None),
+    'dawn_edge_corner': ('advanced_corner', None),
+    'ember_charger': ('charger', {'4': 'embers:blocks/dawnstone_plate', 'particle': 'embers:blocks/dawnstone_plate'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -128,6 +133,8 @@ ITEM_TEXTURES = [
     'core_stone', 'spark_plug', 'crystal_lenses', 'glimmer_shard',
     # UV age
     'ember_cartridge', 'glimmer_shard',
+    # batch 6 (LuV)
+    'ember_cartridge', 'jet_augment', 'inflictor_gem',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',

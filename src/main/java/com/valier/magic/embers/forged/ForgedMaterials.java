@@ -189,6 +189,6 @@ public final class ForgedMaterials {
 
     /** A later age's sample material for the creative tab and NEI (shown only once it has tool stats). */
     public static synchronized void addSample(String material) {
-        if (!SAMPLES.contains(material)) SAMPLES.add(material);
+        if (material != null && !SAMPLES.contains(material)) SAMPLES.add(material);
     }
 }
