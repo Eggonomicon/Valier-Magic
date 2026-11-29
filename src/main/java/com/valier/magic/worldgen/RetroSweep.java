@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -76,6 +77,15 @@ public final class RetroSweep {
     private final Set<Long> edge = new HashSet<>();
     private final List<Long> toLoad = new ArrayList<>();
     private final Set<Long> loadedByUs = new HashSet<>();
+    /**
+     * Chunks the tile needs that were loaded already when the sweep came to them (a mob's path search, a machine or a
+     * portal in a chunk it loaded may load its neighbours): held like its own until the tile is done, never unloaded by
+     * the sweep. Left unheld, an autosave would unload one, and every chunk around it would wait for it in vain.
+     */
+    private final Set<Long> borrowed = new HashSet<>();
+    private final List<Long> regained = new ArrayList<>();
+    private long reloads, borrowedCount;
+    private int reloadsLogged;
     private final Set<Long> previous = new HashSet<>(); // the last tile's, unloaded once this one is loaded
     private long[] featureBefore = new long[0];
     /** The next tile's chunks, read from disk while retro-gen works this one. */
@@ -392,7 +402,11 @@ public final class RetroSweep {
                             loadedByUs.add(k);
                             sd.loads++;
                             n++;
-                        } else if (ours) loadedByUs.add(k);
+                        } else {
+                            if (ours) loadedByUs.add(k);
+                            else if (!loadedByUs.contains(k) && borrowed.add(k)) borrowedCount++;
+                            world.theChunkProviderServer.loadChunk(cx, cz); // cancels an unload already queued
+                        }
                     }
                     if (loadIndex < toLoad.size()) return;
                     RetroGen.INSTANCE.wake(world, targets); // every neighbour is in now: no need to wait a second
@@ -407,8 +421,13 @@ public final class RetroSweep {
                 case WORK -> {
                     phaseTicks++;
                     int queued = 0;
-                    for (long k : targets) if (!edge.contains(k)
-                        && RetroGen.INSTANCE.isQueued(world, WorldUtil.keyX(k), WorldUtil.keyZ(k))) queued++;
+                    for (long k : targets) {
+                        int cx = WorldUtil.keyX(k), cz = WorldUtil.keyZ(k);
+                        if (!RetroGen.INSTANCE.isQueued(world, cx, cz)) continue;
+                        // at the edge of the land: wait only for what its loaded neighbours allow (its ores)
+                        if (edge.contains(k) && !RetroGen.canProgress(world, cx, cz)) continue;
+                        queued++;
+                    }
                     if (queued < lastQueued) {
                         lastQueued = queued;
                         stall = 0;
@@ -580,15 +599,7 @@ public final class RetroSweep {
                 sd.timedOut++;
                 if (timeoutsLogged < 20) {
                     timeoutsLogged++;
-                    List<String> ids = new ArrayList<>();
-                    for (Feature f : Features.pending(world, cx, cz, ChunkMarkers.INSTANCE.get(world, cx, cz)))
-                        ids.add(f.id);
-                    ValierMagic.LOG.info(
-                        "Valier Magic retro-gen sweep: chunk {},{} in dimension {} still waits for {} (it gets them when it next loads)",
-                        cx,
-                        cz,
-                        dimId,
-                        ids);
+                    logTimeout(cx, cz);
                 }
             }
         }
@@ -608,6 +619,7 @@ public final class RetroSweep {
         if (tileListener != null && !targets.isEmpty()) tileListener.accept(world, new ArrayList<>(targets));
         previous.addAll(loadedByUs); // unloaded once the next tile is loaded (they may share a border)
         loadedByUs.clear();
+        borrowed.clear(); // not ours to unload
         if (previous.size() > 4 * (TILE + 2) * (TILE + 2)) {
             unloadSet(previous);
             previous.clear();
@@ -632,11 +644,49 @@ public final class RetroSweep {
         data.markDirty();
     }
 
+    /** Why a chunk timed out: what it still needs, and which chunks around it weren't loaded. */
+    private void logTimeout(int cx, int cz) {
+        if (!WorldUtil.loaded(world, cx, cz)) {
+            ValierMagic.LOG.info(
+                "Valier Magic retro-gen sweep: chunk {},{} in dimension {} timed out: it isn't loaded ({}); it gets its features when it next loads",
+                cx,
+                cz,
+                dimId,
+                describe(WorldUtil.key(cx, cz)));
+            return;
+        }
+        List<String> ids = new ArrayList<>();
+        for (Feature f : Features.pending(world, cx, cz, ChunkMarkers.INSTANCE.get(world, cx, cz))) ids.add(f.id);
+        int reach = 0;
+        for (Feature f : featureList) reach = Math.max(reach, f.reach());
+        List<String> missing = new ArrayList<>();
+        for (int x = cx - reach; x <= cx + reach; x++) for (int z = cz - reach; z <= cz + reach; z++)
+            if (!WorldUtil.loaded(world, x, z)) missing.add(x + "," + z + " (" + describe(WorldUtil.key(x, z)) + ")");
+        ValierMagic.LOG.info(
+            "Valier Magic retro-gen sweep: chunk {},{} in dimension {} timed out still needing {}; not loaded around it: {}; it gets them when it next loads",
+            cx,
+            cz,
+            dimId,
+            ids,
+            missing.isEmpty() ? "none" : missing);
+    }
+
+    private String describe(long k) {
+        Info in = info.get(k);
+        return (loadedByUs.contains(k) ? "loaded by the sweep"
+            : borrowed.contains(k) ? "held, loaded by something else" : toLoad.contains(k) ? "planned" : "not planned")
+            + (in == null ? ""
+                : ", on disk: " + (in.exists ? "exists" : "missing")
+                    + (in.exists && !in.parsed ? ", unreadable" : "")
+                    + (in.exists && in.parsed && !in.populated ? ", not populated" : ""));
+    }
+
     private void finishDimension(SweepData.Dim sd) {
         unloadSet(previous);
         previous.clear();
         unloadSet(loadedByUs);
         loadedByUs.clear();
+        borrowed.clear();
         sd.state = SweepData.DONE;
         sd.started = false;
         sd.signature = signature;
@@ -644,12 +694,13 @@ public final class RetroSweep {
         data.queue.remove((Integer) dimId);
         data.markDirty();
         ValierMagic.LOG.info(
-            "Valier Magic retro-gen sweep: dimension {} done: {} chunks, {} needed a feature, {} finished, {} waiting at the edge of the land; features placed {}, refused by the guards {}",
+            "Valier Magic retro-gen sweep: dimension {} done: {} chunks, {} needed a feature, {} finished, {} waiting at the edge of the land, {} timed out; features placed {}, refused by the guards {}",
             dimId,
             sd.examined,
             sd.needed,
             sd.worked,
             sd.waiting,
+            sd.timedOut,
             sd.placed,
             sd.rejected);
         world = null;
@@ -770,6 +821,7 @@ public final class RetroSweep {
             cur = DimensionManager.getWorld(dimId);
         }
         loadedByUs.clear(); // they went with the old world object
+        borrowed.clear();
         previous.clear();
         tileChunks.clear();
         targets.clear();
@@ -783,8 +835,38 @@ public final class RetroSweep {
 
     private void keepLoaded() {
         if (world == null) return;
-        for (long k : loadedByUs) {
+        hold(loadedByUs, true);
+        hold(borrowed, false);
+        if (!regained.isEmpty()) {
+            loadedByUs.addAll(regained); // the sweep loaded them again, so they are its own now
+            regained.clear();
+        }
+    }
+
+    /**
+     * Keeps the tile's chunks loaded: cancels the unload an autosave queues for every unwatched chunk, and loads again
+     * a chunk something else unloaded (counted, and the first few logged).
+     */
+    private void hold(Set<Long> set, boolean ours) {
+        for (Iterator<Long> it = set.iterator(); it.hasNext();) {
+            long k = it.next();
             int cx = WorldUtil.keyX(k), cz = WorldUtil.keyZ(k);
+            if (!world.theChunkProviderServer.chunkExists(cx, cz)) {
+                reloads++;
+                if (reloadsLogged < 10) {
+                    reloadsLogged++;
+                    ValierMagic.LOG.info(
+                        "Valier Magic retro-gen sweep: chunk {},{} in dimension {} was unloaded while the tile needed it ({}); loaded again",
+                        cx,
+                        cz,
+                        dimId,
+                        ours ? "the sweep had loaded it" : "something else had loaded it first");
+                }
+                if (!ours) {
+                    it.remove();
+                    regained.add(k);
+                }
+            }
             world.theChunkProviderServer.loadChunk(cx, cz); // a no-op for a loaded chunk; cancels a queued unload
         }
     }
@@ -823,6 +905,7 @@ public final class RetroSweep {
         previous.clear();
         unloadSet(loadedByUs);
         loadedByUs.clear();
+        borrowed.clear();
         tileChunks.clear();
         targets.clear();
         edge.clear();
@@ -843,6 +926,7 @@ public final class RetroSweep {
         toLoad.clear();
         info.clear();
         loadedByUs.clear();
+        borrowed.clear();
         previous.clear();
         phase = SCAN;
         counted = false;
@@ -962,12 +1046,14 @@ public final class RetroSweep {
         }
         out.add(
             String.format(
-                " work: %,d disk reads (%.2f ms each), %,d chunk loads (%.2f ms each), %,d ticks waiting for retro-gen",
+                " work: %,d disk reads (%.2f ms each), %,d chunk loads (%.2f ms each), %,d ticks waiting for retro-gen; %,d chunks held that were loaded already, %,d loaded again after something else unloaded them",
                 readCount,
                 readCount == 0 ? 0 : readNanos / 1e6 / readCount,
                 loadCount,
                 loadCount == 0 ? 0 : loadNanos / 1e6 / loadCount,
-                workTicks));
+                workTicks,
+                borrowedCount,
+                reloads));
         Runtime rt = Runtime.getRuntime();
         out.add(
             String.format(
@@ -975,7 +1061,7 @@ public final class RetroSweep {
                 liveHeapAfterGc() >> 20,
                 (rt.totalMemory() - rt.freeMemory()) >> 20,
                 rt.maxMemory() >> 20,
-                loadedByUs.size() + previous.size(),
+                held(),
                 worstOwnMs));
         return out;
     }
@@ -996,7 +1082,12 @@ public final class RetroSweep {
 
     /** Self-tests: chunks the sweep holds loaded now. */
     public int held() {
-        return loadedByUs.size() + previous.size();
+        return loadedByUs.size() + previous.size() + borrowed.size();
+    }
+
+    /** Self-tests: [chunks held that were loaded already, chunks loaded again after something else unloaded them]. */
+    public long[] holdCounts() {
+        return new long[] { borrowedCount, reloads };
     }
 
     public SweepData.Dim dimState(int id) {

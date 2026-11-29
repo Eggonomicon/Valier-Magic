@@ -22,10 +22,11 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Adds features to chunks that existed before them, lazily: a chunk is queued when it loads without the current marker
- * ({@link ChunkMarkers}), and worked on at the end of server ticks within a time budget. A chunk is only worked on
- * while
- * it, and every chunk its features may write into, is loaded; it never loads one. A chunk that unloads first leaves the
- * queue and comes back the next time it loads, so nothing is lost and nothing runs twice.
+ * ({@link ChunkMarkers}), and worked on at the end of server ticks within a time budget. A feature only runs while the
+ * chunk, and every chunk it may write into ({@link Feature#reach()}), is loaded; retro-gen never loads one. Features
+ * whose chunks are all loaded go ahead and the others wait, so a chunk at the edge of the loaded land gets its ores at
+ * once and its structures when the land next to it loads. A chunk that unloads first leaves the queue and comes back
+ * the next time it loads, so nothing is lost and nothing runs twice.
  */
 public final class RetroGen {
 
@@ -136,9 +137,13 @@ public final class RetroGen {
                     continue;
                 }
                 int r = process(w, WorldUtil.keyX(key), WorldUtil.keyZ(key));
-                if (r == WAITING) {
+                if (r == WAITING || r == PARTLY) {
                     q.order.add(key);
                     q.retryAt.put(key, tickCount + RETRY_TICKS);
+                    if (r == PARTLY) {
+                        worked++;
+                        any = true;
+                    }
                 } else {
                     q.members.remove(key);
                     q.retryAt.remove(key);
@@ -158,7 +163,8 @@ public final class RetroGen {
         }
     }
 
-    private static final int WORKED = 0, WAITING = 1, GONE = 2;
+    /** WORKED: done; WAITING: nothing could run yet; GONE: unloaded or nothing left; PARTLY: some ran, some wait. */
+    private static final int WORKED = 0, WAITING = 1, GONE = 2, PARTLY = 3;
 
     private int process(WorldServer w, int cx, int cz) {
         if (!w.theChunkProviderServer.chunkExists(cx, cz)) {
@@ -167,14 +173,14 @@ public final class RetroGen {
         }
         List<Feature> todo = Features.pending(w, cx, cz, ChunkMarkers.INSTANCE.get(w, cx, cz));
         if (todo.isEmpty()) return GONE;
-        int reach = 0;
-        for (Feature f : todo) reach = Math.max(reach, f.reach());
-        if (reach > 0 && !WorldUtil.areaLoaded(w, cx, cz, reach)) {
-            waits++;
-            return WAITING;
-        }
-        boolean wait = false;
+        int loaded = loadedReach(w, cx, cz, todo);
+        boolean wait = false, ran = false;
         for (Feature f : todo) {
+            if (f.reach() > loaded) { // a chunk it may write into isn't loaded: it waits, the others go ahead
+                wait = true;
+                continue;
+            }
+            ran = true;
             Feature.Result r;
             try {
                 r = f.generate(w, cx, cz, WorldUtil.random(w, cx, cz, f.id), true);
@@ -186,12 +192,34 @@ public final class RetroGen {
             if (r == Feature.Result.WAIT) wait = true;
             else ChunkMarkers.INSTANCE.mark(w, cx, cz, f.id, f.version());
         }
-        processed++;
+        if (ran) processed++;
         if (wait) {
             waits++;
-            return WAITING;
+            return ran ? PARTLY : WAITING;
         }
         return WORKED;
+    }
+
+    /** How far around (cx, cz) every chunk is loaded, counted up to the largest reach of these features. */
+    private static int loadedReach(World w, int cx, int cz, List<Feature> todo) {
+        int need = 0;
+        for (Feature f : todo) need = Math.max(need, f.reach());
+        int ok = 0;
+        while (ok < need && WorldUtil.areaLoaded(w, cx, cz, ok + 1)) ok++;
+        return ok;
+    }
+
+    /**
+     * {@link RetroSweep}: whether this loaded chunk still needs a feature that could run now (every chunk within the
+     * feature's reach is loaded).
+     */
+    public static boolean canProgress(World w, int cx, int cz) {
+        if (!WorldUtil.loaded(w, cx, cz)) return false;
+        List<Feature> todo = Features.pending(w, cx, cz, ChunkMarkers.INSTANCE.get(w, cx, cz));
+        if (todo.isEmpty()) return false;
+        int loaded = loadedReach(w, cx, cz, todo);
+        for (Feature f : todo) if (f.reach() <= loaded) return true;
+        return false;
     }
 
     @SubscribeEvent

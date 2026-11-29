@@ -251,7 +251,9 @@ public final class CoreSelfTests {
                     check(same && !innerQueued(), "queuing them again changes nothing");
                     for (int z = wz - 1; z <= wz + 1; z++) TestArea.unloadChunk(w, wx + 1, z);
                     ChunkMarkers.INSTANCE.forget(w, wx, wz, REACH.id);
+                    ChunkMarkers.INSTANCE.forget(w, wx, wz, A.id);
                     REACH.calls.remove(WorldUtil.key(wx, wz));
+                    A.calls.remove(WorldUtil.key(wx, wz));
                     RetroGen.INSTANCE.enqueue(w, wx, wz);
                     wait = t + 20;
                     phase = 3;
@@ -264,6 +266,9 @@ public final class CoreSelfTests {
                     check(
                         REACH.calls(wx, wz) == 0 && RetroGen.INSTANCE.isQueued(w, wx, wz),
                         "a reach-1 feature waits while a neighbour is unloaded");
+                    check(
+                        A.calls(wx, wz) == 1 && ChunkMarkers.INSTANCE.version(w, wx, wz, A.id) == 1,
+                        "...while a reach-0 feature in the same chunk goes ahead (edge chunks get their ores)");
                     for (int z = wz - 1; z <= wz + 1; z++) w.theChunkProviderServer.loadChunk(wx + 1, z);
                     wait = t + 40;
                     phase = 4;
@@ -274,6 +279,7 @@ public final class CoreSelfTests {
                     check(
                         REACH.calls(wx, wz) == 1 && !RetroGen.INSTANCE.isQueued(w, wx, wz),
                         "...and runs once the neighbour loads");
+                    check(A.calls(wx, wz) == 1, "the reach-0 feature did not run a second time");
                     check(TestArea.unloadChunk(w, c0x, c0z), "chunk " + c0x + "," + c0z + " saved and unloaded");
                     w.theChunkProviderServer.loadChunk(c0x, c0z);
                     check(

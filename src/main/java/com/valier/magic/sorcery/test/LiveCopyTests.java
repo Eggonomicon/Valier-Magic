@@ -1161,7 +1161,7 @@ public final class LiveCopyTests {
         final Ticks ticks = new Ticks();
         long startMs, heapStart, heapMin = Long.MAX_VALUE, heapMax, overworldStart;
         int loadedStart, loadedMax, heldMax, oreInClaimed, oreInLived, chunksChecked, claimedChunks, livedChunks,
-            crystal, aqua;
+            crystal, aqua, reachZeroLeft, edgeWithOres;
         final List<String> problems = new ArrayList<>();
         final int minutes = Integer.getInteger("valiermagic.livecopy.sweepMinutes", 12);
 
@@ -1294,6 +1294,18 @@ public final class LiveCopyTests {
                 Chunk c = WorldUtil.chunkIfLoaded(w, cx, cz);
                 if (c == null) continue;
                 chunksChecked++;
+                // every feature that writes only into its own chunk (the ores) is done, at the edge of the land too
+                boolean structureLeft = false, reachZero = false;
+                for (com.valier.magic.worldgen.Feature f : com.valier.magic.worldgen.Features
+                    .pending(w, cx, cz, com.valier.magic.worldgen.ChunkMarkers.INSTANCE.get(w, cx, cz))) {
+                    if (f.reach() == 0) reachZero = true;
+                    else structureLeft = true;
+                }
+                if (reachZero) {
+                    reachZeroLeft++;
+                    if (problems.size() < 20) problems.add(
+                        "dim " + w.provider.dimensionId + " chunk " + cx + "," + cz + ": an ore feature still pending");
+                } else if (structureLeft) edgeWithOres++;
                 boolean claimed = Su.claimed(w.provider.dimensionId, cx, cz);
                 boolean lived = c.inhabitedTime > SorceryConfig.maxInhabitedTicks;
                 if (claimed) claimedChunks++;
@@ -1435,8 +1447,13 @@ public final class LiveCopyTests {
                             + " finished, "
                             + nether.waiting
                             + " waiting at the edge"));
+                long[] hc = sweep.holdCounts();
+                log(
+                    "chunks the tiles needed that were loaded already: " + hc[0]
+                        + "; loaded again after something else unloaded them: "
+                        + hc[1]);
                 check(
-                    nether != null && nether.timedOut <= Math.max(5, nether.needed / 50),
+                    nether != null && nether.timedOut <= Math.max(1, nether.needed / 1000),
                     "retro-gen finished every Nether chunk it could: " + (nether == null ? "?"
                         : nether.timedOut + " timed out; "
                             + nether.waiting
@@ -1462,6 +1479,12 @@ public final class LiveCopyTests {
                     + claimedChunks
                     + " claimed)");
             check(oreInLived == 0, "no Valier Magic ore in a lived-in chunk among them (" + livedChunks + " lived-in)");
+            check(
+                reachZeroLeft == 0,
+                "every swept chunk has its ores done, edge chunks too (" + reachZeroLeft
+                    + " left; "
+                    + edgeWithOres
+                    + " chunks wait only for a structure)");
             check(
                 near == 0,
                 "no structure within " + MagicConfig.structureClaimRadius

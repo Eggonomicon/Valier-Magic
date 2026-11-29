@@ -15,6 +15,10 @@ once per chunk and feature version. A marker in each chunk's save (`Level.Valier
 By default retro-gen only works on chunks that are loaded anyway, as players travel. It never loads a chunk itself,
 and it spends at most 0.5 ms a tick on it (`retrogen.budgetMs`, 4 chunks a tick). Land nobody visits stays as it was.
 
+Ores only touch their own chunk, so a chunk gets them as soon as it is loaded. A structure also checks the chunks
+around it, so it waits until those are loaded too. At the edge of the land players have explored, a chunk gets its
+ores now and its structure once the land next to it has been generated.
+
 ## The sweep: all the old land, once
 
 The sweep fills in all the already-generated land without waiting for visitors.
@@ -49,6 +53,10 @@ The sweep fills in all the already-generated land without waiting for visitors.
     unreadable chunk with a new one).
 - **Working a tile:** the chunks that still need a feature are loaded, with their neighbours, because a structure
   checks a few blocks around itself.
+  - A neighbour that was never generated is never loaded. The chunk next to it gets its ores, and its structure later,
+    once players explore that far (status: "waiting at the edge of the land").
+  - Every chunk the tile needs stays loaded until the tile is done, including ones something else had loaded already
+    (a mob's path search, a machine, a portal). If anything unloads one, the sweep loads it again.
   - The normal retro-gen works them, with all its guards: nothing in or within 4 chunks of a ServerUtilities claim,
     nothing next to land players have spent more than 10 minutes in, nothing near player blocks or tile entities, and
     never in a Personal Space.
@@ -76,8 +84,9 @@ The sweep fills in all the already-generated land without waiting for visitors.
   does so everywhere.
 - **Keep an eye on it at the start:** use `/vmagic retrogen sweep status`. On a copy of Valier's world (29 Nov 2026,
   12 GB heap, nobody online):
-  - It went through the Nether's 3,172 chunks in about 75 seconds.
-  - In the Overworld it worked through about 160 chunks a second.
+  - It went through the Nether's 3,172 chunks in about 20 seconds of work (Valier Magic 1.0.1; 1.0.0 needed about
+    75 s, waiting on a few chunks something else had loaded).
+  - In the Overworld it worked through about 160 to 175 chunks a second.
   - The server's mean tick stayed at about 6.5 ms (95th percentile 17 ms; about 1 tick in 900 over 50 ms).
   - The heap left after garbage collection stayed flat at about 3.6 GB over a 45-minute run of 128,000 chunks.
 - **Expect it to take a while:** Valier's pregenerated Overworld has about 4.9 million chunks, so at that pace it

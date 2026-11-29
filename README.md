@@ -39,7 +39,8 @@ every player need the same jar: Forge turns away a player whose Valier Magic ver
      chunk, as players load it. It never loads a chunk itself and spends at most 0.5 ms a tick on it (4 chunks a tick
      at most). It never builds in or within 4 chunks of a ServerUtilities claim, next to land players have spent more
      than 10 minutes in, near any player block or tile entity, or in a Personal Space. Overworld, Nether, End and space
-     dimensions only. `/vmagic retrogen status`, `pause` and `resume` (ops and console).
+     dimensions only. A chunk at the edge of the loaded land gets its ores at once; a ruin waits until the chunks
+     around it are loaded too. `/vmagic retrogen status`, `pause` and `resume` (ops and console).
    - **Retro-gen sweep** (`retrogen_sweep.auto = whenEmpty`) fills in all the old land, not only what players visit.
      - It starts by itself and runs only while nobody is online: a player joining stops it at once, and an empty
        server starts it again, until every retro-gen dimension is done. That takes many nights for a large
