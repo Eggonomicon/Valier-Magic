@@ -23,6 +23,10 @@ import net.minecraftforge.oredict.OreDictionary;
  * <li>A GregTech rod ({@code stick<Material>}, wooden sticks too) counts as a plain handle and a GT ring
  * ({@code ring<Material>}) as a plain binding of its material. Heads are only ours: GregTech has no pickaxe, axe,
  * shovel or sword heads in this pack. {@link #asPart} turns a rod or ring into our item, so traits can be added.</li>
+ * <li>The fourth part (ZPM on): an <b>ember core</b>, kind {@link #CORE}, its own item ({@link #coreItem}, set by the
+ * age that makes it) with the same NBT. It is set into a finished tool at the Dawnstone Anvil (a fourth entry of the
+ * tool's parts), holds one added trait at full strength and gives its material's traits at half. It is not cast or
+ * stamped, so it stays outside {@link #KINDS} (the {@code tool_part} item's kinds).</li>
  * </ul>
  */
 public final class ToolParts {
@@ -31,22 +35,27 @@ public final class ToolParts {
 
     public static final int HEAD_PICKAXE = 0, HEAD_AXE = 1, HEAD_SHOVEL = 2, HEAD_SWORD = 3, BINDING = 4, HANDLE = 5,
         KINDS = 6;
+    /** The ember core (see the class comment): not a {@code tool_part} kind, so {@code CORE >= KINDS}. */
+    public static final int CORE = 6;
     /** Kind names, as in the research events {@code embers.tool.part.<name>} and lang keys. */
     public static final String[] KIND_NAMES = { "head_pickaxe", "head_axe", "head_shovel", "head_sword", "binding",
-        "handle" };
+        "handle", "ember_core" };
     public static final String KIND = "Kind", MATERIAL = "Material", TRAITS = "Traits", ID = "Id", LEVEL = "Level",
         GRADE = "Grade", WORN = "Worn";
 
     /** The {@code valiermagic:tool_part} item (set in preInit). */
     public static Item item;
+    /** The ember core item (set in preInit by the age that makes it, ZPM), or null. */
+    public static Item coreItem;
 
     public static boolean isHead(int kind) {
         return kind >= HEAD_PICKAXE && kind <= HEAD_SWORD;
     }
 
-    /** A new part of {@code material} with no traits. */
+    /** A new part of {@code material} with no traits (an ember core for {@link #CORE}; null if there is none). */
     public static ItemStack make(int kind, String material) {
-        ItemStack s = new ItemStack(item, 1, kind);
+        if (kind == CORE && coreItem == null) return null;
+        ItemStack s = kind == CORE ? new ItemStack(coreItem) : new ItemStack(item, 1, kind);
         NBTTagCompound t = new NBTTagCompound();
         t.setInteger(KIND, kind);
         t.setString(MATERIAL, material);
@@ -60,6 +69,11 @@ public final class ToolParts {
         return s != null && item != null && s.getItem() == item;
     }
 
+    /** An ember core ({@link #CORE})? */
+    public static boolean isCoreItem(ItemStack s) {
+        return s != null && coreItem != null && s.getItem() == coreItem;
+    }
+
     /** The part kind: our part's, 5 for a GT rod, 4 for a GT ring; -1 if the stack is not a part. */
     public static int kind(ItemStack s) {
         if (s == null || s.getItem() == null) return -1;
@@ -69,6 +83,7 @@ public final class ToolParts {
                     .getInteger(KIND) : s.getItemDamage();
             return k >= 0 && k < KINDS && material(s) != null ? k : -1;
         }
+        if (isCoreItem(s)) return material(s) != null ? CORE : -1;
         String[] gt = gtPart(s);
         return gt == null ? -1 : Integer.parseInt(gt[0]);
     }
@@ -76,7 +91,7 @@ public final class ToolParts {
     /** The part's material, or null if it is not a part (or its material has no tool stats). */
     public static String material(ItemStack s) {
         if (s == null || s.getItem() == null) return null;
-        if (isPartItem(s)) {
+        if (isPartItem(s) || isCoreItem(s)) {
             String m = s.hasTagCompound() ? s.getTagCompound()
                 .getString(MATERIAL) : "";
             return ForgedMaterials.known(m) ? m : null;
@@ -89,7 +104,7 @@ public final class ToolParts {
     public static ItemStack asPart(ItemStack s) {
         int k = kind(s);
         if (k < 0) return null;
-        if (isPartItem(s)) {
+        if (isPartItem(s) || isCoreItem(s)) {
             ItemStack one = s.copy();
             one.stackSize = 1;
             return one;
@@ -111,7 +126,7 @@ public final class ToolParts {
 
     /** The traits added to this part (not its material's), as stored: [{Id, Level}]; empty for GT rods and rings. */
     public static NBTTagList traits(ItemStack part) {
-        if (!isPartItem(part) || !part.hasTagCompound()) return new NBTTagList();
+        if (!isPartItem(part) && !isCoreItem(part) || !part.hasTagCompound()) return new NBTTagList();
         return part.getTagCompound()
             .getTagList(TRAITS, 10);
     }
@@ -130,7 +145,8 @@ public final class ToolParts {
     /** A part item back from a tool's entry. */
     static ItemStack fromEntry(NBTTagCompound e) {
         int k = e.getInteger(KIND);
-        ItemStack s = new ItemStack(item, 1, Math.max(0, Math.min(KINDS - 1, k)));
+        ItemStack s = k == CORE && coreItem != null ? new ItemStack(coreItem)
+            : new ItemStack(item, 1, Math.max(0, Math.min(KINDS - 1, k)));
         s.setTagCompound((NBTTagCompound) e.copy());
         return s;
     }

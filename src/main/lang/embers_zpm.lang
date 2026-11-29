@@ -1,0 +1,55 @@
+# Valier Embers, the ZPM age (com.valier.magic.embers.zpm): names, tooltips, WAILA, NEI and the Ember-tab research.
+
+# ---- items
+item.valiermagic.starlit_capacitor.name=Starlit Capacitor
+item.valiermagic.starlit_lattice.name=Starlit Lattice
+item.valiermagic.starlit_resonator.name=Starlit Resonator
+item.valiermagic.ember_core.name=Ember Core
+item.valiermagic.ember_core.of=%s Ember Core
+item.valiermagic.rune_storm.name=Rune of Storm
+item.valiermagic.rune_stillwater.name=Rune of Stillwater
+
+# ---- blocks
+tile.valiermagic.ember_infusion_matrix.name=Ember Infusion Matrix
+tile.valiermagic.ember_infusion_matrix_edge.name=Ember Infusion Matrix
+
+# ---- tooltips and traits
+valiermagic.embers.zpm.starlit.tip=A Valier Magic part for ZPM machines; it never stands in for a circuit
+valiermagic.embers.zpm.core.tip=A forged tool's fourth part: one trait slot at full strength
+valiermagic.embers.zpm.rune.storm.effect=Storm: a hit arcs to one more monster, %s damage within %s blocks, %s ember
+valiermagic.embers.zpm.rune.stillwater.effect=Stillwater: breath, full digging speed and slow sinking under water
+valiermagic.embers.zpm.nova.tip=+%s%% mining speed and +%s%% damage while you carry ember, %s ember a block or hit
+valiermagic.tool_trait.embers.nova=Nova
+valiermagic.embers.forged.tool.core=Ember core: %s
+valiermagic.embers.zpm.nei.matrix=Level %s, %s ember an item, %s at once
+valiermagic.embers.zpm.nei.astral=%s ember, %s starlight, %s s
+
+# ---- WAILA
+valiermagic.embers.waila.zpm.matrix.working=Infusing %s (level %s) into %s: %s
+valiermagic.embers.waila.zpm.matrix.cost=Costs %s ember; ash an item: %s
+valiermagic.embers.waila.zpm.matrix.empty=Idle: put forged parts, ember cores or a cored tool in
+valiermagic.embers.waila.zpm.matrix.catalyst=Needs a catalyst: a rune, or a Dawnstone, Starmetal, Sunsteel or Nova alloy plate
+valiermagic.embers.waila.zpm.matrix.host=These can't take %s (level %s): no free trait slot, or they have it already
+valiermagic.embers.waila.zpm.matrix.ash=Needs Aspect Ash: %3$s an item
+valiermagic.embers.waila.zpm.matrix.full=Full: take the infused items out
+valiermagic.embers.waila.zpm.matrix.cap=Traits up to level %s, %s items a batch
+valiermagic.embers.waila.zpm.matrix.done=Infused %s
+
+# ---- research (Ember tab)
+valiermagic.codex.hint.embers.zpm.infused=Infuse something at an Ember Infusion Matrix
+valiermagic.embers.codex.page.infusion_matrix=The Ember Infusion Matrix
+valiermagic.embers.codex.page.infusion_matrix.desc=The last work of Embers' alchemy. The Matrix writes a trait into forged gear: put forged parts, ember cores or a forged tool with an ember core in it, a catalyst that chooses the trait, Aspect Ash, and feed it ember. A rune gives its own trait, as etching does, but one rune serves a whole batch; a plate of Dawnstone, Starmetal, Sunsteel or Nova alloy gives that metal's trait to any part. It makes nothing new: what comes out is what went in, with a trait.
+valiermagic.embers.codex.note.infusion_matrix=A 3x3 multiblock: the centre builds its edges. Pipes, receptors and accelerators reach it from above and below. Up to 4 items a batch, 15 seconds, one catalyst. Ember an item: 800 x 1.6^(level - 1), about 21,500 at level 8. Ash an item: runes 2 lead and 2 silver; Dawnstone (kindling 3) 2 copper and 2 Dawnstone; Starmetal (starlit 4) 2 iron and 2 silver; Sunsteel (radiant 7) 2 silver and 4 Dawnstone; Nova alloy (nova 8) 2 each of iron, lead, silver and Dawnstone. No trait goes above level 8, and a part takes a trait only where it has a free slot.
+valiermagic.embers.codex.page.starlit_parts=Starlit Circuit Parts
+valiermagic.embers.codex.page.starlit_parts.desc=At ZPM the Astral Forge learns to bind starlight into circuitry: a ZPM circuit, Nova alloy and a bucket of liquid starlight become two Starlit Capacitors (Nova plates), Lattices (Nova rods) or Resonators (Nova rings). They go only into Valier Magic's own ZPM machines, beside the circuits those need; they never take a circuit's place.
+valiermagic.embers.codex.note.starlit_parts=16,000 ember, 800 starlight and 20 seconds a recipe; the bucket is used up with its starlight. Without liquid starlight in the pack the forge asks for twice the starlight instead. The Matrix takes two Capacitors and a Lattice, the ember core a Resonator.
+valiermagic.embers.codex.page.zpm_frame=The Socket Frame of the ZPM Age
+valiermagic.embers.codex.page.zpm_frame.desc=Naquadah and Nova alloy around a ZPM circuit: at the Celestial Socketing Altar this frame raises a socket to ZPM, socket tier VIII, for the ZPM socketables. Every augment is raised to ZPM in a ZPM assembler too.
+valiermagic.embers.codex.note.zpm_frame=Frame: 4 naquadah plates, 2 Nova alloy plates and a ZPM circuit. An augment from LuV to ZPM: 2 naquadah plates, a Nova alloy plate and a ZPM circuit. Raising a socket costs about 10,700 ember and 540 starlight.
+valiermagic.embers.codex.page.naquadah_runes=Naquadah Runes
+valiermagic.embers.codex.page.naquadah_runes.desc=Cut from naquadah at the Rune Scribe, the ZPM runes. The Rune of Storm, on a weapon, lets a blow leap on as a small arc of ember to one more monster nearby, never to a player and without any lightning; it draws a little ember from your jars each time and rests half a second between arcs. The Rune of Stillwater, worn or held, lets you breathe under water, dig there as fast as on land and sink slowly (sneak to sink).
+valiermagic.embers.codex.page.ember_core=The Ember Core
+valiermagic.embers.codex.page.ember_core.desc=A forged tool's fourth part. Strike it into a finished tool at the Dawnstone Anvil, as you swap any part; a second core swaps the first out. The core has one trait slot of its own, at full strength, filled at the Ember Infusion Matrix or the Rune Scribe, and it gives its metal's traits at half: a Nova alloy core brings Nova's ember-fed edge. It changes nothing else: speed, uses and host tier stay the tool's.
+valiermagic.embers.codex.note.ember_core=Made in a ZPM assembler: 4 Nova alloy plates, a Starlit Resonator, a Wildfire Core and a ZPM circuit. Infusing a tool's core at the Matrix needs no anvil at all.
+valiermagic.embers.codex.page.nova_tools=Nova Alloy Tools
+valiermagic.embers.codex.page.nova_tools.desc=Nova alloy heads are made in a ZPM assembler from its plates, over the part stamp. Their trait, Nova, burns the ember you carry for a sharper edge: faster digging and harder blows, a little ember for each block and each hit, and nothing at all without it.

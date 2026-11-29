@@ -12,7 +12,8 @@ import net.minecraftforge.oredict.OreDictionary;
  * Forged tools' own NBT and what happens to them: assembling from parts, swapping a part, wear, breaking and repair.
  *
  * <pre>
- * NBT "ValierMagic.Tool" { Parts: [ {Kind, Material, Traits, Grade?, Worn?} x 3 ], Broken, Damage }
+ * NBT "ValierMagic.Tool" { Parts: [ {Kind, Material, Traits, Grade?, Worn?} x 3, or x 4 with an ember core ], Broken,
+ *                         Damage }
  * </pre>
  *
  * Damage counts uses (a block 1, a hit 2; the sword the other way round, as vanilla). At the last use the tool is
@@ -127,7 +128,10 @@ public final class ForgedTools {
         return null;
     }
 
-    /** Can {@code part} replace one of this tool's parts (a head of the tool's kind, a binding or a handle)? */
+    /**
+     * Can {@code part} replace one of this tool's parts (a head of the tool's kind, a binding, a handle or an ember
+     * core)? An ember core also goes into a tool that has none ({@link #swap} then returns null: nothing comes back).
+     */
     public static boolean canSwap(ItemStack tool, ItemStack part) {
         int k = ToolParts.kind(part), tk = kind(tool);
         if (tk < 0 || k < 0 || tag(tool) == null) return false;
@@ -186,6 +190,38 @@ public final class ForgedTools {
             t.setBoolean(BROKEN, true);
             if (user != null) user.worldObj.playSoundAtEntity(user, "random.break", 0.8f, 0.8f);
         }
+    }
+
+    // ---- the ember core (ZPM on): the fourth part
+
+    /** The tool's ember core as an item, or null if it has none. */
+    public static ItemStack core(ItemStack tool) {
+        return part(tool, ToolParts.CORE);
+    }
+
+    /**
+     * Adds a trait to the tool's ember core in place, or raises it (the Ember Infusion Matrix works on cored tools);
+     * false if the tool has no core or the core can't take it ({@link ToolTraits#with}). A new parts list, so the
+     * stats are worked out again.
+     */
+    public static boolean addCoreTrait(ItemStack tool, String id, int level) {
+        NBTTagCompound t = tag(tool);
+        if (t == null) return false;
+        NBTTagList old = t.getTagList(PARTS, 10);
+        NBTTagList parts = new NBTTagList();
+        boolean done = false;
+        for (int i = 0; i < old.tagCount(); i++) {
+            NBTTagCompound e = old.getCompoundTagAt(i);
+            if (!done && e.getInteger(ToolParts.KIND) == ToolParts.CORE) {
+                ItemStack c = ToolTraits.with(ToolParts.fromEntry(e), id, level);
+                NBTTagCompound ne = c == null ? null : ToolParts.toolEntry(c);
+                if (ne == null) return false;
+                parts.appendTag(ne);
+                done = true;
+            } else parts.appendTag(e.copy());
+        }
+        if (done) t.setTag(PARTS, parts);
+        return done;
     }
 
     /** Plates and ingots of the head's material repair the tool. */

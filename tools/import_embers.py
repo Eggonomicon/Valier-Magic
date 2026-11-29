@@ -77,6 +77,10 @@ BLOCK_MODELS = {
     'astral_edge_straight': ('field_chart_edge', None),
     'astral_edge_corner': ('field_chart_corner', None),
     'celestial_socketing_altar': ('knowledge_table', None),
+    # ZPM (Embers): the Ember Infusion Matrix and its edges
+    'ember_infusion_matrix': ('cinder_plinth', None),
+    'matrix_edge_straight': ('advanced_edge', None),
+    'matrix_edge_corner': ('advanced_corner', None),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -96,6 +100,8 @@ ITEM_TEXTURES = [
     'aspectus_copper', 'aspectus_lead', 'aspectus_silver', 'eldritch_insignia', 'intelligent_apparatus', 'focal_lens',
     'shifting_scales', 'wildfire_core', 'ashen_cloak_chest', 'ashen_cloak_legs', 'ashen_cloak_boots',
     'ember_crystal_cluster', 'ashen_cloth',
+    # ZPM (Embers): the ember core and the starlit parts (tinted)
+    'core_stone', 'spark_plug', 'crystal_lenses', 'glimmer_shard',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',
