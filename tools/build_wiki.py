@@ -740,13 +740,23 @@ art and code under GPLv3. Screenshots from the game.</footer>
 <script>var SEARCH={json.dumps(self.search, ensure_ascii=False)};</script>
 <script>{SPA_JS}</script>
 """
+        # the item icons (small PNGs) go into the page as data: URIs, so the Artifact carries hundreds fewer files
+        import base64
+        inlined = set()
+        for rel in sorted(r for r in used if r.startswith("icons/")):
+            src = WIKI / rel
+            if src.exists() and f'"{rel}"' in page:
+                uri = "data:image/png;base64," + base64.b64encode(src.read_bytes()).decode("ascii")
+                page = page.replace(f'"{rel}"', f'"{uri}"')
+                inlined.add(rel)
         (out / "index.html").write_text(page, encoding="utf-8")
-        for rel in sorted(used):
+        for rel in sorted(used - inlined):
             src = WIKI / rel
             if src.exists():
                 (out / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, out / rel)
-        print(f"one-page site: {len(sections)} sections, {len(used)} images and icons, written to {out}")
+        print(f"one-page site: {len(sections)} sections, {len(used) - len(inlined)} images as files and "
+              f"{len(inlined)} icons in the page, written to {out}")
         return used
 
 
