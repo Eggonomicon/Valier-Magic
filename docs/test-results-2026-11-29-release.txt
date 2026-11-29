@@ -134,3 +134,11 @@ Performance:
   PASS embers.perf: the machine loop averages 0.2802 ms a tick (well under 1 ms)
   PASS embers.perf: no single machine call is slow: 0.324 ms at most (TileEmitter)
   PASS embers.perf: worst tick 1.008 ms
+
+Small Ruin sites (feature version 2), after Valier Sorcery's live-copy run found 0 ruins in 6,825 old chunks of Valier's world:
+- Fresh RWG2_CONTINENTS world (Valier's type, seed 20261129), 8x8 chunks at chunk 400,400, y 8 to surface-12, every 3rd
+  column: stone 104,380, air 63, other 9,821. Almost no caves, so the cave-only rule could not work there.
+- embers.ruins there: 63 of 64 candidate chunks find a site (0 beside a cave); the old one-height, cave-only search: 0.
+- Fresh RWG2_CONTINENTS world (seed 20261130): spawn generation placed 2 Small Ruins in new chunks, 0 rejected.
+- Flat test world: core.retrogen 18, core.gtbridge 7, core.guard 19, embers.ruins 10, embers.golem 4,
+  embers.iv.machines 25 checks, 0 failed.

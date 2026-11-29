@@ -36,6 +36,12 @@ says what was decided and why.
    - Machine recipes keep Embers' shapes with GT plates and rods, plus one GT hammer.
    - Each machine also has an LV assembler recipe, as in valier-tweaks.
 5. **Ruins:** one seeded candidate per 8x8-chunk region, chance 0.35 (Embers: 1 in 5 chunks, far too dense for GTNH).
+   Site (29 Nov, feature version 2): beside a cave where there is one, otherwise buried in solid natural stone at the
+   same depth (y 8 up to 12 below the surface). Valier's world is Realistic World Gen (RWG2_CONTINENTS), which has
+   almost no caves: 63 air to 104,459 stone in 64 chunks at that depth. On a copy of Valier's world, the cave-only
+   rule placed no ruin in 6,825 old chunks. Now 63 of 64 candidate chunks find a site, and a fresh RWG world placed 2
+   ruins in its spawn area. A buried ruin is found by mining. Natural golem spawns stay the other source of Archaic
+   Bricks and the Motive Core.
    - Each ruin is kept inside its own chunk.
    - Natural golem spawns at weight 8 in the overworld biomes Embers used.
 6. **Dawnstone:** comes from the core material registrar (Valier Sorcery side, as a real GT material).

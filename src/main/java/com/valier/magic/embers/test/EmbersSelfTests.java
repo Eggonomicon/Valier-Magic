@@ -899,7 +899,88 @@ public final class EmbersSelfTests {
             check(
                 TestArea.loadedChunks(w) == before && fr != Feature.Result.PLACED,
                 "the feature itself, on flat land, places nothing and loads nothing (" + fr + ")");
+            // real GTNH terrain, 8x8 chunks far from the test areas (generated here if new): how often a candidate
+            // chunk finds a site. Valier's own world placed no ruin in 6,825 old chunks with the old one-height search.
+            if (w.getWorldInfo()
+                .getTerrainType() == net.minecraft.world.WorldType.FLAT) {
+                log(
+                    "a flat world has no caves: the real-terrain site count needs a generated world (it ran on "
+                        + "RWG2_CONTINENTS, Valier's type, on 29 Nov)");
+                done();
+                return;
+            }
+            // load (or generate) them for real: a plain getChunkFromChunkCoords hands back an empty stand-in here
+            for (int x = -1; x <= 8; x++)
+                for (int z = -1; z <= 8; z++) w.theChunkProviderServer.loadChunk(SAMPLE + x, SAMPLE + z);
+            int found = 0, foundOld = 0, byCave = 0;
+            for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) {
+                int[] site = SmallRuinFeature.findSite(w, SAMPLE + x, SAMPLE + z, new java.util.Random(x * 31L + z));
+                if (site != null) {
+                    found++;
+                    if (site[3] == 1) byCave++;
+                }
+                if (oneHeightSite(w, SAMPLE + x, SAMPLE + z, new java.util.Random(x * 31L + z))) foundOld++;
+            }
+            // what the ground there is made of, from y 8 to 12 below the surface: stone, air (caves), other
+            long stone = 0, air = 0, other = 0, noHeightMap = 0;
+            java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
+            for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) {
+                net.minecraft.world.chunk.Chunk ch = w.getChunkFromChunkCoords(SAMPLE + x, SAMPLE + z);
+                for (int lx = 0; lx < 16; lx += 3) for (int lz = 0; lz < 16; lz += 3) {
+                    if (ch.getHeightValue(lx, lz) <= 0) noHeightMap++;
+                    int hi = Math.min(SmallRuinFeature.surface(ch, lx, lz) - 12, 60);
+                    for (int y = 8; y < hi; y++) {
+                        int bx2 = ((SAMPLE + x) << 4) + lx, bz2 = ((SAMPLE + z) << 4) + lz;
+                        net.minecraft.block.Block b = w.getBlock(bx2, y, bz2);
+                        if (b.getMaterial() == net.minecraft.block.material.Material.air) air++;
+                        else if (SmallRuinFeature.isStone(w, bx2, y, bz2)) stone++;
+                        else {
+                            other++;
+                            String n = net.minecraft.block.Block.blockRegistry.getNameForObject(b);
+                            kinds.merge(n, 1, Integer::sum);
+                        }
+                    }
+                }
+            }
+            log(
+                "real terrain (" + w.getWorldInfo()
+                    .getTerrainType()
+                    .getWorldTypeName()
+                    + "), columns without a height map "
+                    + noHeightMap
+                    + "; underground (y 8 to surface-12, every 3rd column): stone "
+                    + stone
+                    + ", air "
+                    + air
+                    + ", other "
+                    + other
+                    + " "
+                    + kinds);
+            check(
+                found >= 32 && found > foundOld,
+                "in real terrain most candidate chunks find a site: " + found
+                    + " of 64, "
+                    + byCave
+                    + " of them beside a cave (the old cave-only, one-height search: "
+                    + foundOld
+                    + ")");
             done();
+        }
+
+        /** Chunk x and z of the real-terrain sample (6,400 blocks out). */
+        static final int SAMPLE = 400;
+
+        /** Version 1's search, for comparison: one random height per try. */
+        static boolean oneHeightSite(net.minecraft.world.World w, int cx, int cz, java.util.Random rand) {
+            for (int attempt = 0; attempt < 12; attempt++) {
+                int x = (cx << 4) + 3 + rand.nextInt(10), z = (cz << 4) + 3 + rand.nextInt(10);
+                int top = w.getChunkFromChunkCoords(cx, cz)
+                    .getHeightValue(x & 15, z & 15);
+                if (top < 20) continue;
+                int y = 8 + rand.nextInt(Math.max(1, Math.min(top - 12, 60) - 8));
+                if (SmallRuinFeature.isStone(w, x, y, z) && SmallRuinFeature.nearCave(w, x, y, z)) return true;
+            }
+            return false;
         }
 
         @Override
