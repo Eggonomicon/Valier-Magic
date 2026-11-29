@@ -1,0 +1,76 @@
+# Valier Embers, the UIV age (com.valier.magic.embers.uiv): names, tooltips, messages, traits, WAILA, NEI and the Ember-tab research.
+
+# ---- blocks and items
+tile.valiermagic.lattice_node.name=Lattice Node
+tile.valiermagic.chrono_forge.name=Chrono Forge
+tile.valiermagic.chrono_edge.name=Chrono Forge
+item.valiermagic.lattice_tuner.name=Lattice Tuner
+item.valiermagic.lattice_shard.name=Lattice Shard
+item.valiermagic.time_crystal.name=Time Crystal
+item.valiermagic.transcendent_ember_jar.name=Transcendent Ember Jar
+item.valiermagic.rune_stillfall.name=Rune of Stillfall
+item.valiermagic.rune_kindling.name=Rune of Kindling
+item.valiermagic.lattice_link.name=Lattice Link
+item.valiermagic.chrono_charm.name=Chrono Charm
+
+# ---- tooltips and messages
+valiermagic.embers.uiv.tuner.tip=Right-click the air: your Ember Lattice. On a Lattice Node: its state; sneak to switch it between putting in and taking out.
+valiermagic.embers.uiv.tuner.pool=Your Ember Lattice: %s / %s ember (%s%% of what goes in is lost on the way)
+valiermagic.embers.uiv.tuner.team=Your team's Ember Lattice: %s / %s ember (%s%% of what goes in is lost on the way)
+valiermagic.embers.uiv.node.not_yours=This Lattice Node belongs to someone else.
+valiermagic.embers.uiv.node.now_draw=The node now takes ember out of the lattice.
+valiermagic.embers.uiv.node.now_deposit=The node now puts ember into the lattice.
+valiermagic.embers.uiv.node.status_draw=Taking ember out of the lattice: %s / %s ember in its pool
+valiermagic.embers.uiv.node.status_deposit=Putting ember into the lattice: %s / %s ember in its pool
+valiermagic.embers.uiv.rune.stillfall.effect=Stillfall: struck targets slowed (Slowness %s), rooted every %s seconds; worn, %s%% of a projectile turned aside
+valiermagic.embers.uiv.rune.kindling.lit=Kindling (lit): the host's other effects are %s%% stronger; burns %s ember a second from your jars
+valiermagic.embers.uiv.rune.kindling.out=Kindling (out): would make the host's other effects %s%% stronger for %s ember a second from your jars
+valiermagic.embers.uiv.augment.lattice_link.effect=Lattice Link: fills your ember jars from your Ember Lattice, %s ember a second
+valiermagic.embers.uiv.augment.chrono_charm.effect=Chrono Charm: a struck target's guard is %s ticks shorter, for %s ember a blow
+valiermagic.embers.uiv.nei.chrono=Level %s to %s: %s ember, %s starlight, %s s
+valiermagic.embers.uiv.nei.lattice=%s ember a second, %s%% lost, %s billion a pool
+
+# ---- forged-tool trait
+valiermagic.tool_trait.embers.timeless=Timeless
+valiermagic.tool_trait.embers.timeless.tip=The tool barely ages: %s%% less wear
+
+# ---- WAILA
+valiermagic.embers.waila.uiv.node.deposit=Puts ember into the lattice
+valiermagic.embers.waila.uiv.node.draw=Takes ember out of the lattice
+valiermagic.embers.waila.uiv.node.unowned=No owner: it does nothing (sneak-click it to claim it)
+valiermagic.embers.waila.uiv.node.pool=Lattice pool: %s / %s ember
+valiermagic.embers.waila.uiv.node.empty=Waiting: the pool is empty
+valiermagic.embers.waila.uiv.node.full=Waiting: the pool is full
+valiermagic.embers.waila.uiv.node.rate=Waiting for the next second (it moved its share)
+valiermagic.embers.waila.uiv.node.second=This second: %s of %s ember moved
+valiermagic.embers.waila.uiv.node.loss=%s%% of what goes in is lost on the way
+valiermagic.embers.waila.uiv.chrono.idle=Idle: put in a host at level 6 or 7 with full heat, and Time Crystals
+valiermagic.embers.waila.uiv.chrono.working=Tempering to level %s: %s
+valiermagic.embers.waila.uiv.chrono.full=Take the tempered host out first
+valiermagic.embers.waila.uiv.chrono.level=The Chrono Forge tempers hosts from level %2$s up to level %3$s (the Inferno Forge comes first)
+valiermagic.embers.waila.uiv.chrono.cap=No socket left to open: the host is at its socket cap (raise a socket, or it is done)
+valiermagic.embers.waila.uiv.chrono.heat=The host needs more heat
+valiermagic.embers.waila.uiv.chrono.crystals=Needs %1$s Time Crystals
+
+# ---- research (Ember tab)
+valiermagic.embers.codex.page.ember_lattice=The Ember Lattice
+valiermagic.embers.codex.page.ember_lattice.desc=At UIV ember no longer needs a beam: a Lattice Node sends what it is given into a lattice of your own, and another takes it out again anywhere, in any dimension, as GregTech's wireless network does for power. Your lattice is shared with your GregTech team. A node puts ember in until you sneak-click it (or use the Lattice Tuner); then it takes ember out, pushes it into the stores and machines beside it, and lets emitters pull from it. The Lattice Tuner shows your lattice from anywhere.
+valiermagic.embers.codex.note.ember_lattice=A lattice holds 16,000,000,000 ember; 2% of what goes in is lost on the way. Each node moves at most 10,485,760 ember a second (a UIV relay burst), in or out. Nodes never load chunks and do nothing while idle: a taking node on an empty lattice sleeps until a deposit wakes it. Made in a UIV assembler: a UIV hull, 4 Lattice Shards, a Crystal Cell, 4 Transcendent Sunsteel plates and 2 UIV circuits.
+valiermagic.embers.codex.page.chrono_forge=The Chrono Forge
+valiermagic.embers.codex.page.chrono_forge.desc=Where the Inferno Forge stops, the Chrono Forge goes on: a 3x3 forge of Transcendent Sunsteel that folds time round a host and tempers it to its seventh and eighth levels. Put in a heat-full host at level 6 or 7 and Time Crystals; give it ember on any of its blocks and starlight from a store beside it. It never goes past the eight-socket cap.
+valiermagic.embers.codex.note.chrono_forge=Level 6 to 7: 655,360 ember, 32,768 starlight and 1 Time Crystal; level 7 to 8: 1,048,576 ember, 52,429 starlight and 2 Time Crystals (100,000 and 5,000 x 1.6^(level - 2)), ten seconds each. Pipes put hosts and crystals into the centre and take the tempered host out. Made in a UIV assembler: a UIV hull, an Inferno Forge, 4 Time Crystals, 8 Transcendent Sunsteel and 4 transcendent metal plates, 4 UIV circuits.
+valiermagic.embers.codex.page.transcendent_jar=The Transcendent Ember Jar
+valiermagic.embers.codex.page.transcendent_jar.desc=A Mantle Jar grown past all measure. Fill it from any block that gives ember, a taking Lattice Node among them; the effects that cost ember draw from it anywhere in your inventory, and a Lattice Link fills it from your lattice.
+valiermagic.embers.codex.note.transcendent_jar=It holds 16,777,216 ember. Made in a UIV assembler: a Mantle Jar, a Crystal Cell, 4 Transcendent Sunsteel plates and a UIV circuit.
+valiermagic.embers.codex.page.transcendent_frame=The Transcendent Frame
+valiermagic.embers.codex.page.transcendent_frame.desc=At UIV the Socket Frame is made of transcendent metal and Transcendent Sunsteel round a UIV circuit. At the Celestial Socketing Altar it raises a socket to UIV, socket tier XII, and so lets a host hold UIV socketables.
+valiermagic.embers.codex.note.transcendent_frame=Made in a UIV assembler: 2 transcendent metal plates, a Transcendent Sunsteel plate and a UIV circuit. Every augment is raised to UIV in the same assembler.
+valiermagic.embers.codex.page.transcendent_runes=Transcendent Runes
+valiermagic.embers.codex.page.transcendent_runes.desc=Cut from transcendent metal at the Rune Scribe, the UIV runes. The Rune of Stillfall stops time round what its host strikes: struck things are slowed, and now and then rooted; worn, it turns arrows and other shots half aside. The Rune of Kindling, kept lit with ember from your jars, makes every other effect on its host stronger.
+valiermagic.embers.codex.note.transcendent_runes=Stillfall at UIV: Slowness III for three seconds, a root (Slowness VI) for a second at most every five seconds, never on players; worn, up to 30% of a projectile's damage turned aside. Kindling at UIV: the host's other effects +40% at most, however many Kindlings, for 512 ember a second while held or worn; out of ember it stays lit three seconds more.
+valiermagic.embers.codex.page.timeless_tools=Timeless Tools
+valiermagic.embers.codex.page.timeless_tools.desc=Transcendent Sunsteel stands a little outside of time: forged parts of it are timeless, and the tool barely ages. Its heads are made in a UIV assembler.
+valiermagic.embers.codex.note.timeless_tools=A Transcendent Sunsteel tool spends half as much wear at most (the share left over is carried, so it spends exactly every other use at the cap). A head of it on a plainer tool carries the trait at full strength, a binding or handle at half.
+valiermagic.embers.codex.page.uiv_augments=Augments of the UIV Age
+valiermagic.embers.codex.page.uiv_augments.desc=Every augment rises a tier in the UIV assembler. Two are new: the Lattice Link fills your ember jars from your Ember Lattice wherever you are, and the Chrono Charm catches what you strike out of time, so its guard after a blow is shorter.
+valiermagic.embers.codex.note.uiv_augments=Lattice Link at UIV: up to 16,384 ember a second into your jars. Chrono Charm at UIV: a guard of 10 ticks cut by 5 at most, for 256 ember a blow from your jars; without ember it does nothing.

@@ -198,12 +198,46 @@ public final class ForgedTools {
 
     // ---- wear, breaking, repair
 
-    /** Spends {@code n} uses; at the last one the tool breaks (it isn't destroyed). Creative players spend nothing. */
+    /**
+     * A trait that saves wear (UIV's timeless): the share (0 to 1) of the uses the tool would spend that it doesn't.
+     * The shares of several such traits multiply what is left; the trait caps its own share.
+     */
+    public interface WearSaver {
+
+        /** The share of uses saved at this trait power (0 to 1). */
+        double wearSaved(ItemStack tool, double power);
+    }
+
+    /** Tool NBT: uses saved by {@link WearSaver}s, as a fraction not yet taken off. */
+    public static final String SAVED = "Saved";
+
+    /** The share of uses the tool's traits save (0 with no {@link WearSaver}). */
+    public static double wearSaved(ItemStack tool) {
+        ToolStats st = stats(tool);
+        if (st == null) return 0;
+        double keep = 1;
+        for (ToolStats.Active a : st.actives)
+            if (a.effect instanceof WearSaver ws) keep *= 1 - Math.max(0, Math.min(1, ws.wearSaved(tool, a.power)));
+        return 1 - keep;
+    }
+
+    /**
+     * Spends {@code n} uses; at the last one the tool breaks (it isn't destroyed). Creative players spend nothing.
+     * Traits that save wear ({@link WearSaver}) take their share off, the fraction carried to the next use.
+     */
     public static void use(ItemStack tool, int n, EntityLivingBase user) {
         NBTTagCompound t = tag(tool);
         if (t == null || n <= 0 || t.getBoolean(BROKEN)) return;
         if (user != null && user.worldObj != null && user.worldObj.isRemote) return; // the server's count is synced
         if (user instanceof EntityPlayer p && p.capabilities.isCreativeMode) return;
+        double save = wearSaved(tool);
+        if (save > 0) {
+            double carry = t.getDouble(SAVED) + n * save;
+            int skip = (int) Math.min(n, Math.floor(carry + 1e-9));
+            t.setDouble(SAVED, Math.max(0, carry - skip));
+            n -= skip;
+            if (n <= 0) return;
+        }
         int max = maxUses(tool);
         int d = Math.min(max, t.getInteger(DAMAGE) + n);
         t.setInteger(DAMAGE, d);
