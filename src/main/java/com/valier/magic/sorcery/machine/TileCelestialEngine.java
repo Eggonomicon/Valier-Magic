@@ -22,7 +22,7 @@ import gregtech.api.interfaces.tileentity.IEnergyConnected;
  */
 public class TileCelestialEngine extends TileEntity implements MagicScheduler.Worker, IFluidHandler, IEnergyConnected {
 
-    public static final long VOLTS = 33554432L;
+    public static final long VOLTS = 134217728L; // UMV (GregTech V[12]; 33,554,432 is UIV)
     public static final int TANK = 256000, MB_PER_TICK = 100;
     public final FluidTank tank = new FluidTank(TANK);
     /** Self-tests and WAILA: EU sent since placed (not saved). */

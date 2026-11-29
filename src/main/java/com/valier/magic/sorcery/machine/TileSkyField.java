@@ -13,7 +13,7 @@ import com.valier.magic.sorcery.sky.SkyFields;
 /**
  * The late ages' sky fields, kept warm with ember ({@value #EMBER_PER_SECOND} a second): the Firmament Ward (UMV,
  * reach {@value #WARD_RANGE}) makes every gatherer in reach drink as under a full open night sky; the Throne of Stars
- * (MAX, reach {@value #THRONE_RANGE}, one per world) doubles every gatherer in reach and gives the players near it the
+ * (UXV, reach {@value #THRONE_RANGE}, one per team) doubles every gatherer in reach and gives the players near it the
  * five great constellations' perks at their height. Without ember the field fades.
  */
 public class TileSkyField extends TileEntity

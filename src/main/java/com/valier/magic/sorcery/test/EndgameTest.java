@@ -109,6 +109,12 @@ final class EndgameTest {
             check(
                 engine.tank.getFluidAmount() == 10000 && engine.euOut == 0,
                 "with nothing to power beside it, it burns nothing");
+            check(
+                com.valier.magic.sorcery.machine.TileCelestialEngine.VOLTS == gregtech.api.enums.GTValues.V[12],
+                "it sends UMV (" + com.valier.magic.sorcery.machine.TileCelestialEngine.VOLTS
+                    + " V, GregTech's V[12] "
+                    + gregtech.api.enums.GTValues.V[12]
+                    + ")");
 
             // The Firmament Ward: a roofed table at noon.
             put(w, x - 3, y + 2, z, Blocks.stone, 0, placed);
