@@ -230,6 +230,22 @@ final class EmbersHybridTests {
                     check(
                         pr.size == 280 && pr.purity == 72 && pr.cut == 40,
                         "it kept the crystal's size, purity and cut");
+                    // one with no rolled properties (NEI, the creative menu) counts as the lowest roll, no crash
+                    ItemStack plain = new ItemStack(Content.kindledCrystal);
+                    java.util.List<String> tip = new java.util.ArrayList<>();
+                    boolean ok;
+                    try {
+                        // through the class itself: the server strips vanilla's client-only Item.addInformation
+                        com.valier.magic.embers.hybrid.ItemKindledCrystal kc = (com.valier.magic.embers.hybrid.ItemKindledCrystal) plain
+                            .getItem();
+                        kc.addInformation(plain, null, tip, false);
+                        ok = !tip.isEmpty() && kc.xpKeptOnTemper(plain) == 0.25;
+                    } catch (RuntimeException ex) {
+                        ok = false;
+                    }
+                    check(
+                        ok,
+                        "a Kindled Crystal with no rolled properties has a tooltip and counts as the lowest roll");
                     check(
                         SocketTypes.of(k) == HybridContent.kindled && SocketHosts.tierOf(k) == 1,
                         "it is an LV socketable");

@@ -103,6 +103,8 @@ public final class DevClient {
     }
 
     private int index, ticks, shotTicks = -1, saved;
+    /** The last tick a shot finished or a screenshot was saved: the run stops only when nothing moves for a while. */
+    private int progressTick, indexAt = -1, savedAt = -1;
     /** Set by the server thread when shot {@link #index}'s scene is built. */
     private volatile int built = -1;
     private volatile int buildWanted = -1;
@@ -185,8 +187,15 @@ public final class DevClient {
             }
             return;
         }
-        if (++ticks > Math.max(20 * 60 * 6, SHOTS.size() * 20 * 8)) {
-            log("timed out after " + saved + " screenshots");
+        ++ticks;
+        if (index != indexAt || saved != savedAt) {
+            indexAt = index;
+            savedAt = saved;
+            progressTick = ticks;
+        }
+        // stuck, not slow: 6 minutes for the world and the first shot, then 3 without a shot finishing
+        if (ticks - progressTick > 20 * 60 * (index == 0 ? 6 : 3)) {
+            log("timed out at shot " + index + " of " + SHOTS.size() + ", after " + saved + " screenshots");
             mc.shutdown();
             return;
         }

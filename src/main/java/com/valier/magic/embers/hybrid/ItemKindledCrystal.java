@@ -29,8 +29,12 @@ public class ItemKindledCrystal extends Item implements ISocketable {
         setMaxStackSize(16);
     }
 
+    /** What a Kindled Crystal with no rolled properties (from NEI or the creative menu) counts as: the lowest roll. */
+    static final ItemRockCrystal.Props PLAIN = new ItemRockCrystal.Props(120, 25, 0);
+
     static ItemRockCrystal.Props props(ItemStack s) {
-        return ItemRockCrystal.get(s);
+        ItemRockCrystal.Props p = ItemRockCrystal.get(s);
+        return p != null ? p : PLAIN;
     }
 
     @Override
