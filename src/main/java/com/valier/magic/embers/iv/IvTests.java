@@ -311,7 +311,10 @@ final class IvTests {
                     zombie.isDead || zombie.getHealth() <= 0,
                     "the Beam Cannon killed the zombie (" + cannon.shots + " shot)");
                 check(
-                    cannon.shots >= 1 && cannon.lastTarget == zombie
+                    // GTNH's Special Mobs may swap the spawned zombie for a variant (a Fire Zombie): any zombie
+                    // that isn't the named one counts
+                    cannon.shots >= 1 && cannon.lastTarget instanceof EntityZombie
+                        && cannon.lastTarget != named
                         && Math.abs(cannon.getEmber() - IvConfig.cannonEmber * (3 - cannon.shots)) < 1e-6,
                     "for " + Math.round(IvConfig.cannonEmber)
                         + " ember a shot ("
