@@ -150,9 +150,18 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `models/block/embers/dawn_edge_straight.json` | `models/block/advanced_edge.json (texture names rewritten)` | `a23f7a069339949f` |
 | `models/block/embers/dawn_edge_corner.json` | `models/block/advanced_corner.json (texture names rewritten)` | `25033b49a1b9e2b7` |
 | `models/block/embers/ember_charger.json` | `models/block/charger.json (texture names rewritten)` | `0bc7984b10eb2cc6` |
+| `textures/blocks/embers/boiler_connector.png` | `textures/blocks/boiler_connector.png` | `339357c2abd5374b` |
+| `textures/blocks/embers/big_boiler.png` | `textures/blocks/big_boiler.png` | `b9e907f13bb4405c` |
+| `models/block/embers/eternal_forge.json` | `models/block/big_boiler_bottom.json (texture names rewritten)` | `1a32b9a101380f66` |
+| `models/block/embers/eternal_edge_straight.json` | `models/block/inferno_forge_edge.json (texture names rewritten)` | `f1e7c1a0ad71fad9` |
+| `models/block/embers/eternal_edge_corner.json` | `models/block/inferno_forge_corner_bottom.json (texture names rewritten)` | `6fe02f136fcde9ed` |
+| `models/block/embers/stellar_hearth.json` | `models/block/catalyzer.json (texture names rewritten)` | `a3b65ceb537960c3` |
+| `textures/blocks/embers/crystal_material.png` | `textures/blocks/crystal_material.png` | `037a7dd8cc827ffc` |
+| `textures/blocks/embers/ashen_tile.png` | `textures/blocks/ashen_tile.png` | `45ced5825b646d3f` |
+| `models/block/embers/hearth_edge_straight.json` | `models/block/advanced_edge.json (texture names rewritten)` | `39678d9fb9e4a60d` |
+| `models/block/embers/hearth_edge_corner.json` | `models/block/advanced_corner.json (texture names rewritten)` | `a82b576d88d72622` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |
-| `textures/blocks/embers/ashen_tile.png` | `textures/blocks/ashen_tile.png` | `45ced5825b646d3f` |
 | `textures/blocks/embers/ashen_stone.png` | `textures/blocks/ashen_stone.png` | `aeee3f384404d697` |
 | `textures/blocks/embers/block_caminite_large_brick.png` | `textures/blocks/block_caminite_large_brick.png` | `eb8d7ac3e71083e4` |
 | `textures/blocks/embers/bore_blade.png` | `textures/blocks/bore_blade.png` | `a187d4bcd89c2006` |
