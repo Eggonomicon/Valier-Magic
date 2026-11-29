@@ -581,8 +581,8 @@ public final class RetroSweep {
                 if (timeoutsLogged < 20) {
                     timeoutsLogged++;
                     List<String> ids = new ArrayList<>();
-                    for (Feature f : Features
-                        .pending(world, cx, cz, ChunkMarkers.INSTANCE.get(world, cx, cz))) ids.add(f.id);
+                    for (Feature f : Features.pending(world, cx, cz, ChunkMarkers.INSTANCE.get(world, cx, cz)))
+                        ids.add(f.id);
                     ValierMagic.LOG.info(
                         "Valier Magic retro-gen sweep: chunk {},{} in dimension {} still waits for {} (it gets them when it next loads)",
                         cx,
