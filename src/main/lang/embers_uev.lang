@@ -1,0 +1,71 @@
+# Valier Embers, the UEV age (com.valier.magic.embers.uev): names, tooltips, sets, traits, WAILA and the Ember-tab research.
+
+# ---- blocks and items
+tile.valiermagic.heart_of_the_forge.name=Heart of the Forge
+tile.valiermagic.heart_edge.name=Heart of the Forge
+tile.valiermagic.starforged_frame.name=Starforged Frame
+item.valiermagic.heartfire_catalyst.name=Heartfire Catalyst
+item.valiermagic.reawakened_core.name=Reawakened Motive Core
+item.valiermagic.confluence_crown.name=The Confluence Crown
+item.valiermagic.starforged_jar.name=Starforged Jar
+item.valiermagic.rune_genesis.name=Rune of Genesis
+item.valiermagic.rune_ending.name=Rune of Ending
+item.valiermagic.flame_shield.name=Flame Shield
+item.valiermagic.explosion_charm.name=Explosion Charm
+
+# ---- tooltips and messages
+valiermagic.embers.uev.crown.tip=Wakes with %s hybrid sets on your other armour: %s%% lighter blows taken, %s%% harder melee blows, for %s ember a second from carried jars
+valiermagic.embers.uev.crown.awake=Awake
+valiermagic.embers.uev.crown.asleep=Asleep
+valiermagic.embers.uev.jar.filled=The Starforged Jar takes %s ember (%s held)
+valiermagic.embers.uev.jar.tip=Everything that draws ember from carried jars draws from it too
+valiermagic.embers.uev.grandhammer.name=Grandhammer of the Confluence (%s)
+valiermagic.embers.uev.nei.heart=%s ember a tick for %s s: %s ember
+valiermagic.embers.uev.rune.genesis.effect=Genesis: mends %s durability and regrows %s heat a second, %s ember a point from carried jars
+valiermagic.embers.uev.rune.ending.effect=Ending: blows land %s%% harder on targets below %s%% of their health
+valiermagic.embers.uev.flame_shield.effect=Flame Shield: %s%% of each blow taken is paid in ember, %s a point, from carried jars
+valiermagic.embers.uev.explosion_charm.effect=Explosion Charm: blasts and projectiles hurt %s%% less
+
+# ---- the Genesis Cycle set
+valiermagic.socket.set.embers.genesis_cycle=Genesis Cycle
+valiermagic.socket.set.embers.genesis_cycle.tip=Genesis Cycle: a blow that fells a monster gives back %s health (every %s s)
+
+# ---- forged-tool traits
+valiermagic.tool_trait.embers.starforged=Starforged
+valiermagic.tool_trait.embers.starforged.tip=Unhindered: up to x%s of the mining speed lost in the air or under water given back, %s%% more damage
+valiermagic.tool_trait.embers.confluence_reach=Reach of the Confluence
+valiermagic.tool_trait.embers.confluence_reach.tip=A hammer with it also breaks up to %s blocks of the outer ring of the 5x5, %s ember each from carried jars
+
+# ---- WAILA
+valiermagic.embers.waila.uev.heart.cradle=Asleep: %s of %s Starforged Frames under it
+valiermagic.embers.waila.uev.heart.burning=Awake and burning
+valiermagic.embers.waila.uev.heart.full=Stopped: its store is full and nothing takes the ember
+valiermagic.embers.waila.uev.heart.idle=Idle: put Heartfire Catalysts in
+valiermagic.embers.waila.uev.heart.catalyst=Catalyst: %s s left, %s ember a tick
+valiermagic.embers.waila.uev.heart.stores=Ember stores beside it: %s
+valiermagic.embers.waila.uev.heart.linked=Sending bursts to %s, %s, %s
+valiermagic.embers.waila.uev.heart.cap=Output: at most %s ember a tick, however it is fed
+valiermagic.embers.waila.uev.heart.made=Made %s ember, %s bursts sent
+
+# ---- research (Ember tab)
+valiermagic.embers.codex.page.heart_of_the_forge=The Heart of the Forge
+valiermagic.embers.codex.page.heart_of_the_forge.desc=The last ember source: an Ancient Motive Core reawakened in Starforged Infinity, set in a UEV hull round a Dawn Reactor Mk II. It wakes only on a cradle of nine Starforged Frames laid under its three by three. Fed Heartfire Catalysts, it makes ember at a steady rate that no fuel can raise; its ember goes into the stores beside it, an Ember Singularity or a Crystal Cell, emitters can pull from it, and linked with the Tinker's Hammer it sends great bursts of its own. It never takes ember in.
+valiermagic.embers.codex.note.heart_of_the_forge=65,536 ember a tick while a catalyst burns, and never more. A Heartfire Catalyst lasts 1,200 ticks of output (78,643,200 ember) and is only spent while ember is made. It holds 16,000,000 ember, pushes at most 131,072 a tick into the stores beside it, and sends bursts of 2,621,440 (a UEV relay burst) once a second to its linked target. Without its cradle, or with nothing to burn, it sleeps and costs nothing. Made in a UEV assembler: a UEV hull, a Reawakened Motive Core, a Dawn Reactor Mk II, 8 Starforged Infinity and 8 infinity plates, 4 UEV circuits.
+valiermagic.embers.codex.page.starforged_jar=The Starforged Jar
+valiermagic.embers.codex.page.starforged_jar.desc=A Grand Cartridge sealed in Starforged Infinity: the jar of the UEV age. Everything that draws ember from carried jars draws from it, the Confluence Crown, the Rune of Genesis, the Flame Shield and the Grandhammer among them. Fill it at an Ember Charger, or by right-clicking the Heart of the Forge or any block that gives ember.
+valiermagic.embers.codex.note.starforged_jar=6,400,000 ember, sixteen Grand Cartridges' worth. Made in a UEV assembler: a Grand Cartridge, 4 Starforged Infinity plates and a UEV circuit.
+valiermagic.embers.codex.page.infinity_frame=The Infinity Frame
+valiermagic.embers.codex.page.infinity_frame.desc=At UEV the Socket Frame is made of infinity and Starforged Infinity round a UEV circuit. At the Celestial Socketing Altar it raises a socket to UEV, socket tier XI, and so lets a host hold UEV socketables; alone with a UHV socketable it tunes it up to UEV.
+valiermagic.embers.codex.note.infinity_frame=Made in a UEV assembler: 2 infinity plates, a Starforged Infinity plate and a UEV circuit. Raising a socket costs about 44,000 ember and 2,200 starlight. Every augment is raised to UEV in the same assembler.
+valiermagic.embers.codex.page.infinity_runes=Infinity Runes
+valiermagic.embers.codex.page.infinity_runes.desc=Cut from infinity at the Rune Scribe, the UEV runes. The Rune of Genesis lets its host mend itself and regrow its heat, slowly, for ember from the jars you carry. The Rune of Ending finishes what is nearly finished: blows on a target low on health land far harder.
+valiermagic.embers.codex.note.infinity_runes=Genesis at UEV mends at most 4 durability and regrows at most 6 heat a second (every 5 seconds at once), 500 ember a point of durability and 100 a point of heat; it gives the socketed items no growth, and without ember it does nothing. Ending at UEV doubles a blow on a target below 30% of its health, never more than 50 extra, and only half that against bosses. A tier-10 rune costs about 33,000 ember and 1,650 starlight.
+valiermagic.embers.codex.page.confluence_crown=The Confluence Crown
+valiermagic.embers.codex.page.confluence_crown.desc=A crown of Starforged Infinity round a Reawakened Motive Core: a socket host of the highest tier, whose sockets take augments, runes and constellation gems alike. Worn while your other armour carries four hybrid sets, sets of both arts, it wakes: blows you take are lighter and your blows harder, for a little ember from your jars each second. Break a set, or let the jars run dry, and it sleeps.
+valiermagic.embers.codex.note.confluence_crown=Host tier 10: eight sockets when every one is raised. Four hybrid sets across the chest, legs and boots (Forgefire, Starbore, Emberward, Comet, the cosmic and constellation sets, the Genesis Cycle); a set counts once. Awake: 20% lighter blows taken, 20% harder melee blows, 2,000 ember a second. Made in a UEV assembler: a Reawakened Motive Core, 4 Celestial Cores, 5 Starforged Infinity and 4 infinity plates, 2 UEV circuits. The Genesis Cycle (Rune of Genesis, Rune of Ending, Flame Shield, Aevitas, Evorsio) gives back up to 4 health for a blow that fells a monster, every two seconds.
+valiermagic.embers.codex.page.grandhammer=The Grandhammer of the Confluence
+valiermagic.embers.codex.page.grandhammer.desc=Starforged Infinity parts carry the starforged trait: unhindered, they dig as fast in the air or under water as on the ground, and hit harder. Its heads are made in a UEV assembler. Forge a hammer head of it with a Reawakened Motive Core and it takes the reach of the Confluence: the hammer then breaks not only the three by three around the block it hits but the outer ring of the five by five too, paying for each block of the ring with ember from your jars.
+valiermagic.embers.codex.note.grandhammer=Starforged: up to all the speed lost in the air or under water given back, +25% damage. Reach: up to 16 ring blocks a swing, 1,000 ember each; the same rules as the hammer's own (claims, harvest level, hardness); sneaking breaks one block. The Grandhammer's head: 8 Starforged Infinity plates, 2 rods, a Reawakened Motive Core and 2 UEV circuits; set it on a binding and handle at the Dawnstone Anvil.
+valiermagic.embers.codex.page.uev_augments=Augments of the UEV Age
+valiermagic.embers.codex.page.uev_augments.desc=At UEV every augment rises a tier in the UEV assembler, on infinity and Starforged Infinity round a UEV circuit: a UEV augment is about 110 times as strong as a Steam one, and every effect is capped below what that would give unchecked. Two augments are new: the Flame Shield pays for part of every blow you take with ember from your jars, and the Explosion Charm turns blasts and arrows aside.
+valiermagic.embers.codex.note.uev_augments=Flame Shield: at most 40% of a blow, 1,000 ember a point of damage; one shield a blow however many pieces carry one; never for the void or starving. Explosion Charm: blasts and projectiles at most 60% lighter, one charm a blow.

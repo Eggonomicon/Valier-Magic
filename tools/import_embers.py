@@ -108,6 +108,13 @@ BLOCK_MODELS = {
     'dawn_edge_straight': ('advanced_edge', None),
     'dawn_edge_corner': ('advanced_corner', None),
     'ember_charger': ('charger', {'4': 'embers:blocks/dawnstone_plate', 'particle': 'embers:blocks/dawnstone_plate'}),
+    # UEV (Embers): the Heart of the Forge, a centre and two edge shapes, archaic stone round crystal
+    'heart_of_the_forge': ('big_boiler_bottom', {'0': 'embers:blocks/archaic_tile', '2': 'embers:blocks/archaic_edge',
+                                                 'particle': 'embers:blocks/archaic_tile'}),
+    'heart_edge_straight': ('advanced_edge', {'2': 'embers:blocks/crystal_center_top',
+                                              '4': 'embers:blocks/archaic_tile'}),
+    'heart_edge_corner': ('advanced_corner', {'2': 'embers:blocks/crystal_center_top',
+                                              '3': 'embers:blocks/archaic_tile'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -135,6 +142,8 @@ ITEM_TEXTURES = [
     'ember_cartridge', 'glimmer_shard',
     # batch 6 (LuV)
     'ember_cartridge', 'jet_augment', 'inflictor_gem',
+    # UEV (Embers): the Confluence Crown, the UEV augments, the Heartfire Catalyst, the Reawakened Motive Core
+    'radiant_crown', 'flame_shield', 'explosion_charm', 'alchemic_seed', 'sigil_sun',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',
