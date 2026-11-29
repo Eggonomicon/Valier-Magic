@@ -7,7 +7,8 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void preInit(cpw.mods.fml.common.event.FMLPreInitializationEvent event) {
-        if (com.valier.magic.client.dev.DevClient.ENABLED) com.valier.magic.client.dev.DevClient.register();
+        // the release jar has no client.dev classes: check the flag before touching one
+        if (Boolean.getBoolean("valiermagic.devclient")) com.valier.magic.client.dev.DevClient.register();
     }
 
     @Override

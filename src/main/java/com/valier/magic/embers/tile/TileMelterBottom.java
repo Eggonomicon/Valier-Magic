@@ -127,6 +127,12 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
         working = tag.getBoolean("Working");
     }
 
+    @Override
+    protected void clientState() {
+        if (working)
+            com.valier.magic.embers.EmbersModule.proxy.machineSound(this, "block.melter.loop", 0.6F, () -> working);
+    }
+
     // ---- WAILA
     @Override
     public void wailaData(NBTTagCompound t) {

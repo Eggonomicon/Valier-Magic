@@ -225,7 +225,9 @@ public final class EmbersIntegrationTests {
     static final class Barrels extends EmbersStep {
 
         TileBin bin1, bin2;
-        TileEntity ctrl, barrel1, barrel2;
+        TileEntity ctrl, barrel1, barrel2, barrel3, barrel4;
+        TileBore bore;
+        TileActivatorTop act;
         boolean skip;
 
         Barrels() {
@@ -269,6 +271,37 @@ public final class EmbersIntegrationTests {
                 ValierTweaks.face(p2, ForgeDirection.WEST, "EXTRACT", null, 0)
                     && ValierTweaks.face(p2, ForgeDirection.EAST, "INSERT", null, 0),
                 "a pipe pulls from a Bin and pushes into a Valier Barrel");
+            // the Barrel Controller takes from a machine: the Ember Bore's crystals, pulled up into the controller
+            put(x0 - 4, 5, z0 - 5, Content.emberBore, 0);
+            BlockEmberBore.placeEdges(w, x0 - 4, 5, z0 - 5);
+            bore = tile(x0 - 4, 5, z0 - 5, TileBore.class);
+            bore.insert(new ItemStack(Content.crystalEmber, 5), new int[] { 0, 1 }, false, false);
+            TileEntity p3 = ValierTweaks.pipe(w, x0 - 4, 6, z0 - 5, false, 0, OWNER);
+            placed.add(new int[] { x0 - 4, 6, z0 - 5 });
+            ValierTweaks.barrelController(w, x0 - 4, 7, z0 - 5);
+            placed.add(new int[] { x0 - 4, 7, z0 - 5 });
+            barrel3 = ValierTweaks.barrel(w, x0 - 4, 8, z0 - 5, 0, OWNER);
+            placed.add(new int[] { x0 - 4, 8, z0 - 5 });
+            check(
+                ValierTweaks.seed(barrel3, new ItemStack(Content.crystalEmber, 1)) == 1
+                    && ValierTweaks.face(p3, ForgeDirection.DOWN, "EXTRACT", null, 0)
+                    && ValierTweaks.face(p3, ForgeDirection.UP, "INSERT", null, 0),
+                "a pipe pulls from an Ember Bore and pushes into a Barrel Controller (its barrel holds a crystal)");
+            // the Barrel Controller feeds a machine: an Ember Activator asks it for crystals (Request, from Provide)
+            barrel4 = ValierTweaks.barrel(w, x0 + 4, 5, z0 - 5, 0, OWNER);
+            placed.add(new int[] { x0 + 4, 5, z0 - 5 });
+            ValierTweaks.barrelController(w, x0 + 4, 5, z0 - 4);
+            placed.add(new int[] { x0 + 4, 5, z0 - 4 });
+            TileEntity p4 = ValierTweaks.pipe(w, x0 + 4, 5, z0 - 3, false, 0, OWNER);
+            placed.add(new int[] { x0 + 4, 5, z0 - 3 });
+            put(x0 + 4, 5, z0 - 2, Content.activator, 0);
+            put(x0 + 4, 6, z0 - 2, Content.activator, 1);
+            act = tile(x0 + 4, 6, z0 - 2, TileActivatorTop.class);
+            check(
+                ValierTweaks.seed(barrel4, new ItemStack(Content.crystalEmber, 3)) == 3
+                    && ValierTweaks.face(p4, ForgeDirection.NORTH, "PROVIDE", null, 0)
+                    && ValierTweaks.face(p4, ForgeDirection.SOUTH, "REQUEST", new ItemStack(Content.crystalEmber), 1),
+                "an Ember Activator's pipe face requests crystals from a Barrel Controller (its barrel holds 3)");
         }
 
         @Override
@@ -288,6 +321,17 @@ public final class EmbersIntegrationTests {
             check(
                 inBarrel == 40 && bin2.getStackInSlot(0) == null,
                 "40 Ember Shards went from a Bin into a barrel (" + inBarrel + ")");
+            long fromBore = ValierTweaks.count(barrel3, Content.crystalEmber);
+            check(
+                fromBore == 6 && bore.getStackInSlot(0) == null && bore.getStackInSlot(1) == null,
+                "the Barrel Controller took the Ember Bore's 5 crystals into its barrel (" + fromBore + ")");
+            long left = ValierTweaks.count(barrel4, Content.crystalEmber);
+            check(
+                left < 3 && act.getEmber() >= 2400,
+                "the Barrel Controller fed the Ember Activator crystals, which it burnt (" + act.getEmber()
+                    + " ember, "
+                    + left
+                    + " of 3 left in the barrel)");
             done();
         }
     }

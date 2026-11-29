@@ -64,8 +64,8 @@ public class ClientProxy extends CommonProxy {
             com.valier.magic.sorcery.machine.TileCelestialEngine.class,
             com.valier.magic.sorcery.machine.TileSkyField.class))
             cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(c, tesr);
-        if (com.valier.magic.client.dev.DevClient.ENABLED) SorceryDevShots.add(); // the core harness takes Sorcery's
-                                                                                  // shots
+        // the core harness takes Sorcery's shots (dev client only; the release jar has no dev classes)
+        if (Boolean.getBoolean("valiermagic.devclient")) SorceryDevShots.add();
     }
 
     @Override

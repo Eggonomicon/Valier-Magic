@@ -13,14 +13,52 @@ with two schools that feed each other.
   - One bounded machine loop a tick (`perf`), the Ember and Starlight APIs, GT materials (Dawnstone, Starmetal), the
     journal, sockets, the self-test runner and a JSON model renderer.
 
-Status: in development. Nothing here is on Valier yet. It is installed there, and released here, only once it is one
-integrated mod, tested and fitted to GTNH's age progression.
+Status: release **1.0.0** is prepared and waiting for approval. Nothing here is on Valier yet, and nothing is
+published.
+
+## Install
+
+Valier Magic needs **GTNH 2.9.2** (Minecraft 1.7.10, Forge 10.13.4.1614). It adds blocks and items, so the server and
+every player need the same jar: Forge turns away a player whose Valier Magic version differs from the server's.
+
+### Players
+1. Get `valiermagic-1.0.0.jar` from the server's download link.
+2. Put it in your GTNH instance's `mods` folder (next to the other mod jars) and start the game.
+3. In game, open the quest book: the **Valier Magic** chapter starts in the Steam Age with **The Ancient Codex** (two
+   Archaic Bricks around an Ancient Motive Core, both dropped by the Ancient Golem of a small ruin). The Codex is the research map for both schools; the Starlight side opens at
+   LV with the Astral Tome.
+
+### Server operators
+1. Stop the server and back up the world.
+2. Put `valiermagic-1.0.0.jar` in the server's `mods` folder. Optional mods it works with: ServerUtilities (claims keep
+   structures away), BetterQuesting (the quest line), NEI and WAILA (recipe pages, block info), Galacticraft and
+   GalaxySpace (starlight and retro-gen in space), Valier Tweaks (pipes, barrels, the Grid).
+3. Start the server. The first start writes `config/valiermagic.cfg`. The defaults are the ones meant for a live
+   server:
+   - **Retro-gen** (`retrogen`) is on. Land that existed before the mod gets Valier Magic's ruins and ores once per
+     chunk, as players load it. It never loads a chunk itself and spends at most 0.5 ms a tick on it (4 chunks a tick
+     at most). It never builds in or within 4 chunks of a ServerUtilities claim, next to land players have spent more
+     than 10 minutes in, near any player block or tile entity, or in a Personal Space. Overworld, Nether, End and space
+     dimensions only. `/vmagic retrogen status`, `pause` and `resume` (ops and console).
+   - **Quests** (`quests.autoInstall`) are on. At start and after `/bq_admin default load`, the Valier Magic quest line
+     is added to BetterQuesting when it is missing or out of date. Only Valier Magic's own quests change, never
+     anyone's progress, and the quest database is backed up to `<world>/betterquesting/backup/valiermagic-<time>`
+     first. `/vmagic quests status`.
+   - **Machines** run in one bounded loop: at most 1 ms a tick for all of them together (`performance.budgetMs`).
+4. Hand the same jar to the players (see above).
+
+Removing the mod later deletes its blocks and items from the world, as with any mod: keep the backup.
+
+Self-tests build machines in the world, so they run only on a test copy started with `-Dvaliermagic.selftest=true`
+(see Tests). Without that flag the command doesn't offer them.
 
 ## Licence
 - Valier Magic is licensed under the **GNU GPL v3** (`LICENSE`), because Sorcery is based on GPLv3 Astral Sorcery.
 - The Embers school's textures, models, sounds and Codex text come from Embers Rekindled under the MIT licence. Their
-  notices are in `LICENSE-EMBERS.txt` (shipped in the jar), and every file's origin is in `ASSETS-PROVENANCE-EMBERS.md`.
-- Sorcery keeps Astral Sorcery's copyright notices and credit ("based on Astral Sorcery by HellFirePvP and wiiv").
+  notices are in `LICENSE-EMBERS.txt`, and each copied file is listed in `ASSETS-PROVENANCE-EMBERS.md`.
+- Sorcery is based on Astral Sorcery by HellFirePvP and wiiv (`NOTICE-ASTRAL.txt`); its code and art are Valier's own.
+- `ASSETS-PROVENANCE.md` gives the origin of every file the jar ships; `python -I tools/check_provenance.py` proves it.
+- The jar carries `LICENSE`, `LICENSE-EMBERS.txt`, `NOTICE-ASTRAL.txt` and the provenance files.
 
 ## Layout
 - One Gradle project (GTNH buildscript) at the root.
@@ -74,6 +112,15 @@ Self-tests run on a test server started with `-Dvaliermagic.selftest=true`:
 
 Each check logs `[ValierMagic SelfTest] PASS|FAIL`, each step a `SUMMARY` line, and the run ends with `RUN DONE`.
 Results are in `docs/`.
+
+## Release build
+1. `VERSION=1.0.0 gradlew spotlessApply build` (JDK 25 as JAVA_HOME). The release jar is
+   `build/libs/valiermagic-1.0.0.jar`; it leaves the dev client out (its screenshots, wiki dump and stand-in items),
+   which only the `-dev` jar keeps for `runClient`.
+2. `python -I tools/check_release_jar.py build/libs/valiermagic-1.0.0.jar`: no dev class, the licence and provenance
+   files inside, the version in `mcmod.info`.
+3. `python -I tools/check_provenance.py`: every shipped file has a recorded origin.
+4. Run the self-tests on the test server with that same jar, then hand it over for installing.
 
 ## Branches
 - `main`: tested.

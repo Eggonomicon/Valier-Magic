@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.UUID;
 
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -181,9 +180,8 @@ public class TileAstralGateway extends TileEntity implements MagicScheduler.Work
         if (!worldObj.isAirBlock(to.x, to.y + 1, to.z) || !worldObj.isAirBlock(to.x, to.y + 2, to.z)) return 5;
         starlight.setStarlight(starlight.getStarlight() - JUMP_COST);
         double x = to.x + 0.5, y = to.y + 1.05, z = to.z + 0.5;
-        if (p instanceof EntityPlayerMP && ((EntityPlayerMP) p).playerNetServerHandler != null)
-            ((EntityPlayerMP) p).playerNetServerHandler.setPlayerLocation(x, y, z, p.rotationYaw, p.rotationPitch);
-        else p.setPosition(x, y, z);
+        // a bare setPlayerLocation over a long jump can leave the player out of the world (no more chunks)
+        com.valier.magic.Teleports.move(p, x, y, z);
         p.fallDistance = 0;
         markDirty();
         return 0;

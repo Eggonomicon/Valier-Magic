@@ -1,0 +1,364 @@
+# Where every file in Valier Magic comes from
+
+This is the index for everything the jar ships: textures, models, sounds, texts and data under `src/main/resources`,
+plus the lang and sounds parts that the build merges into `en_US.lang` and `sounds.json`. Each file has exactly one of
+three origins. `python -I tools/check_provenance.py` proves it: it fails when a file has no origin, when an Embers
+Rekindled copy has changed, or when a script no longer writes the committed file byte for byte.
+
+| Origin | Where it is recorded | Licence |
+|---|---|---|
+| Copied from **Embers Rekindled** (textures, block models, sounds, names and Codex text) | `ASSETS-PROVENANCE-EMBERS.md`: one row per file, with upstream path, commit and SHA-256 | MIT (`LICENSE-EMBERS.txt`) |
+| **Drawn from code** by a script in `tools/` | the per-script lists at the end of this file | GPLv3, like the rest of Valier Magic |
+| **Made here without a kept script**: a few pieces of original art, the texts, the build's own files | the tables under "Files without a script" | GPLv3, except where a row says otherwise |
+
+Paths in the tables are relative to `src/main/resources/assets/valiermagic/` unless they start with `src/`.
+
+Nothing from Astral Sorcery, Tinkers' Construct, Thaumcraft, GregTech or vanilla Minecraft is copied or traced. Sorcery
+recreates Astral Sorcery's gameplay from scratch (`NOTICE-ASTRAL.txt`); its art is drawn from code
+(`ASSETS-PROVENANCE-SORCERY.md` describes it). Pictures of other mods used while designing (Tinkers' tools for
+comparison, Thaumonomicon pages for the Codex layout) were reference only and are not in this repository. The wiki
+screenshots in `docs/wiki/` show the game, so they include GregTech and vanilla art; they are documentation and are not
+in the jar.
+
+**Rule:** a new texture goes into a script. A file made any other way gets a row below, with what it is and where it
+came from, before it is committed.
+
+## Files without a script
+
+### Original art
+
+Pixel art made for Valier Magic in the commits named, drawn from code by one-off scripts that were not kept. It is
+Valier Magic's own work under the GPLv3.
+
+| File | What it is | Made in |
+|---|---|---|
+| `textures/blocks/embers/starforged_frame.png` | Violet starmetal frame with a crossed lattice and a white core (Starforged Frame) | 9a1cb02 (UEV) |
+| `textures/models/armor/embers/confluence_crown_layer_1.png` | Gold circlet armour layer (Confluence Crown) | 9a1cb02 (UEV) |
+| `textures/items/embers/blazing_ray.png` | Iron ray gun with a brass band and an ember muzzle (Blazing Ray) | efa1f75 (EV) |
+| `textures/items/embers/cinder_staff.png` | Dark wooden staff with a burning tip (Cinder Staff) | efa1f75 (EV) |
+| `textures/models/armor/embers/ashen_layer_1.png` | Ashen armour, layer 1: grey cloth with ember-orange trim | efa1f75 (EV) |
+| `textures/models/armor/embers/ashen_layer_2.png` | Ashen armour, layer 2 (leggings) | efa1f75 (EV) |
+| `textures/items/embers/forged/part_core_starlight.png` | White starlight core for forged tools | 72f645c (UHV) |
+| `textures/items/embers/forged/stamp_binding.png` | Fired Stamper stamp with a binding cross | 7976db4 (forged tools v1) |
+| `textures/items/embers/forged/stamp_binding_raw.png` | The same stamp, raw (pale clay) | 7976db4 |
+| `textures/items/embers/forged/stamp_handle.png` | Fired stamp with a handle groove | 7976db4 |
+| `textures/items/embers/forged/stamp_handle_raw.png` | The same stamp, raw | 7976db4 |
+| `textures/items/embers/forged/stamp_head_axe.png` | Fired stamp with an axe-head hollow | 7976db4 |
+| `textures/items/embers/forged/stamp_head_axe_raw.png` | The same stamp, raw | 7976db4 |
+| `textures/items/embers/forged/stamp_head_pickaxe.png` | Fired stamp with a pickaxe-head hollow | 7976db4 |
+| `textures/items/embers/forged/stamp_head_pickaxe_raw.png` | The same stamp, raw | 7976db4 |
+| `textures/items/embers/forged/stamp_head_shovel.png` | Fired stamp with a shovel-head hollow | 7976db4 |
+| `textures/items/embers/forged/stamp_head_shovel_raw.png` | The same stamp, raw | 7976db4 |
+| `textures/items/embers/forged/stamp_head_sword.png` | Fired stamp with a blade groove | 7976db4 |
+| `textures/items/embers/forged/stamp_head_sword_raw.png` | The same stamp, raw | 7976db4 |
+| `textures/items/embers/spacetime_helm.png` | Spacetime helm: deep violet, starry, glowing trim | fc33dd2 (UMV) |
+| `textures/items/embers/spacetime_coat.png` | Spacetime coat with a cyan heart stone | fc33dd2 |
+| `textures/items/embers/spacetime_greaves.png` | Spacetime greaves | fc33dd2 |
+| `textures/items/embers/spacetime_boots.png` | Spacetime boots | fc33dd2 |
+| `textures/models/armor/embers/spacetime_layer_1.png` | Spacetime armour, layer 1 | fc33dd2 |
+| `textures/models/armor/embers/spacetime_layer_2.png` | Spacetime armour, layer 2 (greaves) | fc33dd2 |
+
+### Derived art
+
+| File | What it is | Made from |
+|---|---|---|
+| `textures/items/confluence_codex.png` | The Confluence Codex: the two schools' books joined at a gold spine | Left half: Embers Rekindled `textures/items/codex.png` (MIT, as copied to `textures/items/embers/codex.png`). Right half: Sorcery's `textures/items/sorcery/astral_tome.png` (drawn by `tools/gen_textures_sorcery.py`). Made in 1785c1b. The MIT notice in `LICENSE-EMBERS.txt` covers the left half. |
+
+### Texts and data
+
+| File | What it is | Origin |
+|---|---|---|
+| `src/main/lang/embers.lang` | Embers names and Codex pages | Embers Rekindled `lang/en_US.lang` (MIT, selected entries, keys renamed; see `ASSETS-PROVENANCE-EMBERS.md`) merged with Valier's numbers and notes from `tools/lang_embers_valier.lang`, by `tools/import_embers.py` |
+| `src/main/sounds/embers.json` | Embers sound events | Embers Rekindled `sounds.json` (MIT), converted to the 1.7.10 format by `tools/import_embers.py` |
+| `src/main/lang/core.lang` | Shared names: the creative tab, sockets | Valier's own words |
+| `src/main/lang/codex.lang` | The Codex screens, hints, tabs and the Basics and Sorcery research | Valier's own words |
+| `src/main/lang/sorcery.lang` | The starlight school's names, tooltips and pages | Valier's own words (constellation names follow Astral Sorcery; see `NOTICE-ASTRAL.txt`) |
+| `src/main/lang/embers_codex.lang` | Embers Codex additions | Valier's own words |
+| `src/main/lang/embers_confluence.lang` | Confluence (both schools) names and research | Valier's own words |
+| `src/main/lang/embers_forged.lang` | Forged tools, parts and traits | Valier's own words |
+| `src/main/lang/embers_ev.lang` | Embers, EV age | Valier's own words |
+| `src/main/lang/embers_iv.lang` | Embers, IV age | Valier's own words |
+| `src/main/lang/embers_luv.lang` | Embers, LuV age | Valier's own words |
+| `src/main/lang/embers_zpm.lang` | Embers, ZPM age | Valier's own words |
+| `src/main/lang/embers_uv.lang` | Embers, UV age | Valier's own words |
+| `src/main/lang/embers_uhv.lang` | Embers, UHV age | Valier's own words |
+| `src/main/lang/embers_uev.lang` | Embers, UEV age | Valier's own words |
+| `src/main/lang/embers_uiv.lang` | Embers, UIV age | Valier's own words |
+| `src/main/lang/embers_umv.lang` | Embers, UMV age | Valier's own words |
+| `src/main/lang/embers_uxv.lang` | Embers, UXV age | Valier's own words |
+| `quests/bundle.json` | The Valier Magic quest line in BetterQuesting's database form | Written by `tools/build_quests.py` from `quests/` (Valier's own quests; GTNH quests are referenced by id only) |
+| `src/main/resources/mcmod.info` | Mod description for Forge | Valier's own words; the build fills in the version |
+
+## Drawn from code
+
+Each script draws its files from code alone: no image is read as input, so nothing is copied or traced. Run a script to
+draw its files again; the check above proves the committed files are its output.
+
+<!-- generated:begin (tools/check_provenance.py --write) -->
+
+### `tools/gen_forged_sprites.py` (68 files)
+Embers: forged tool parts and overlays (heads, bindings, handles, shine, reinforcement, sockets, starlit sparks, cores).
+
+- `textures/items/embers/forged/overlay_blank.png`
+- `textures/items/embers/forged/overlay_core.png`
+- `textures/items/embers/forged/overlay_reinforced_1.png`
+- `textures/items/embers/forged/overlay_reinforced_2.png`
+- `textures/items/embers/forged/overlay_reinforced_3.png`
+- `textures/items/embers/forged/overlay_shine_axe.png`
+- `textures/items/embers/forged/overlay_shine_axe_broken.png`
+- `textures/items/embers/forged/overlay_shine_excavator.png`
+- `textures/items/embers/forged/overlay_shine_excavator_broken.png`
+- `textures/items/embers/forged/overlay_shine_hammer.png`
+- `textures/items/embers/forged/overlay_shine_hammer_broken.png`
+- `textures/items/embers/forged/overlay_shine_pickaxe.png`
+- `textures/items/embers/forged/overlay_shine_pickaxe_broken.png`
+- `textures/items/embers/forged/overlay_shine_shovel.png`
+- `textures/items/embers/forged/overlay_shine_shovel_broken.png`
+- `textures/items/embers/forged/overlay_shine_sword.png`
+- `textures/items/embers/forged/overlay_shine_sword_broken.png`
+- `textures/items/embers/forged/overlay_sockets_1.png`
+- `textures/items/embers/forged/overlay_sockets_2.png`
+- `textures/items/embers/forged/overlay_sockets_3.png`
+- `textures/items/embers/forged/overlay_sockets_4.png`
+- `textures/items/embers/forged/overlay_sockets_5.png`
+- `textures/items/embers/forged/overlay_sockets_6.png`
+- `textures/items/embers/forged/overlay_sockets_7.png`
+- `textures/items/embers/forged/overlay_sockets_8.png`
+- `textures/items/embers/forged/overlay_starlit.png`
+- `textures/items/embers/forged/overlay_starlit_axe.png`
+- `textures/items/embers/forged/overlay_starlit_excavator.png`
+- `textures/items/embers/forged/overlay_starlit_hammer.png`
+- `textures/items/embers/forged/overlay_starlit_pickaxe.png`
+- `textures/items/embers/forged/overlay_starlit_shovel.png`
+- `textures/items/embers/forged/overlay_starlit_sword.png`
+- `textures/items/embers/forged/overlay_sword_core.png`
+- `textures/items/embers/forged/overlay_sword_reinforced_1.png`
+- `textures/items/embers/forged/overlay_sword_reinforced_2.png`
+- `textures/items/embers/forged/overlay_sword_reinforced_3.png`
+- `textures/items/embers/forged/overlay_sword_sockets_1.png`
+- `textures/items/embers/forged/overlay_sword_sockets_2.png`
+- `textures/items/embers/forged/overlay_sword_sockets_3.png`
+- `textures/items/embers/forged/overlay_sword_sockets_4.png`
+- `textures/items/embers/forged/overlay_sword_sockets_5.png`
+- `textures/items/embers/forged/overlay_sword_sockets_6.png`
+- `textures/items/embers/forged/overlay_sword_sockets_7.png`
+- `textures/items/embers/forged/overlay_sword_sockets_8.png`
+- `textures/items/embers/forged/part_binding.png`
+- `textures/items/embers/forged/part_handle.png`
+- `textures/items/embers/forged/part_head_axe.png`
+- `textures/items/embers/forged/part_head_excavator.png`
+- `textures/items/embers/forged/part_head_hammer.png`
+- `textures/items/embers/forged/part_head_pickaxe.png`
+- `textures/items/embers/forged/part_head_shovel.png`
+- `textures/items/embers/forged/part_head_sword.png`
+- `textures/items/embers/forged/tool_axe_head.png`
+- `textures/items/embers/forged/tool_axe_head_broken.png`
+- `textures/items/embers/forged/tool_binding.png`
+- `textures/items/embers/forged/tool_excavator_head.png`
+- `textures/items/embers/forged/tool_excavator_head_broken.png`
+- `textures/items/embers/forged/tool_hammer_head.png`
+- `textures/items/embers/forged/tool_hammer_head_broken.png`
+- `textures/items/embers/forged/tool_handle.png`
+- `textures/items/embers/forged/tool_pickaxe_head.png`
+- `textures/items/embers/forged/tool_pickaxe_head_broken.png`
+- `textures/items/embers/forged/tool_shovel_head.png`
+- `textures/items/embers/forged/tool_shovel_head_broken.png`
+- `textures/items/embers/forged/tool_sword_blade.png`
+- `textures/items/embers/forged/tool_sword_blade_broken.png`
+- `textures/items/embers/forged/tool_sword_grip.png`
+- `textures/items/embers/forged/tool_sword_guard.png`
+
+### `tools/gen_textures_embers_iv.py` (2 files)
+Embers: IV items.
+
+- `textures/items/embers/astralite_rotor.png`
+- `textures/items/embers/grandhammer.png`
+
+### `tools/gen_textures_embers_uxv.py` (9 files)
+Embers: UXV blocks and items.
+
+- `textures/items/embers/confluence_boots.png`
+- `textures/items/embers/confluence_chest.png`
+- `textures/items/embers/confluence_helm.png`
+- `textures/items/embers/confluence_legs.png`
+- `textures/items/embers/eternal_spark.png`
+- `textures/items/embers/forged/part_core_confluence.png`
+- `textures/items/embers/stellar_heart.png`
+- `textures/models/armor/embers/confluence_layer_1.png`
+- `textures/models/armor/embers/confluence_layer_2.png`
+
+### `tools/gen_textures_codex.py` (5 files)
+Core: the Codex screens (frame, widgets, book).
+
+- `textures/gui/codex/book.png`
+- `textures/gui/codex/map_embers.png`
+- `textures/gui/codex/map_shared.png`
+- `textures/gui/codex/map_sorcery.png`
+- `textures/gui/codex/widgets.png`
+
+### `tools/gen_textures_sorcery.py` (115 files)
+Sorcery: every block, item, GUI and sky texture of the starlight school.
+
+- `textures/blocks/sorcery/aquamarine_ore.png`
+- `textures/blocks/sorcery/astral_gateway_side.png`
+- `textures/blocks/sorcery/astral_gateway_top.png`
+- `textures/blocks/sorcery/astral_nexus_side.png`
+- `textures/blocks/sorcery/astral_nexus_top.png`
+- `textures/blocks/sorcery/attunement_altar_bottom.png`
+- `textures/blocks/sorcery/attunement_altar_side.png`
+- `textures/blocks/sorcery/attunement_altar_top.png`
+- `textures/blocks/sorcery/celestial_altar_bottom.png`
+- `textures/blocks/sorcery/celestial_altar_side.png`
+- `textures/blocks/sorcery/celestial_altar_top.png`
+- `textures/blocks/sorcery/celestial_array_side.png`
+- `textures/blocks/sorcery/celestial_array_top.png`
+- `textures/blocks/sorcery/celestial_engine_side.png`
+- `textures/blocks/sorcery/celestial_engine_top.png`
+- `textures/blocks/sorcery/crystal_pool_bottom.png`
+- `textures/blocks/sorcery/crystal_pool_side.png`
+- `textures/blocks/sorcery/crystal_pool_top.png`
+- `textures/blocks/sorcery/dawnstone_lens_side.png`
+- `textures/blocks/sorcery/dawnstone_lens_top.png`
+- `textures/blocks/sorcery/ember_lens_side.png`
+- `textures/blocks/sorcery/ember_lens_top.png`
+- `textures/blocks/sorcery/firmament_ward_side.png`
+- `textures/blocks/sorcery/firmament_ward_top.png`
+- `textures/blocks/sorcery/lightwell_bottom.png`
+- `textures/blocks/sorcery/lightwell_side.png`
+- `textures/blocks/sorcery/lightwell_top.png`
+- `textures/blocks/sorcery/liquid_starlight_flow.png`
+- `textures/blocks/sorcery/liquid_starlight_still.png`
+- `textures/blocks/sorcery/luminous_table_bottom.png`
+- `textures/blocks/sorcery/luminous_table_side.png`
+- `textures/blocks/sorcery/luminous_table_top.png`
+- `textures/blocks/sorcery/marble_arch.png`
+- `textures/blocks/sorcery/marble_bricks.png`
+- `textures/blocks/sorcery/marble_chiseled.png`
+- `textures/blocks/sorcery/marble_engraved.png`
+- `textures/blocks/sorcery/marble_pillar.png`
+- `textures/blocks/sorcery/marble_pillar_top.png`
+- `textures/blocks/sorcery/marble_runed.png`
+- `textures/blocks/sorcery/observatory_bottom.png`
+- `textures/blocks/sorcery/observatory_side.png`
+- `textures/blocks/sorcery/observatory_top.png`
+- `textures/blocks/sorcery/ritual_pedestal_bottom.png`
+- `textures/blocks/sorcery/ritual_pedestal_side.png`
+- `textures/blocks/sorcery/ritual_pedestal_top.png`
+- `textures/blocks/sorcery/rock_crystal_ore.png`
+- `textures/blocks/sorcery/sooty_marble_arch.png`
+- `textures/blocks/sorcery/sooty_marble_bricks.png`
+- `textures/blocks/sorcery/sooty_marble_chiseled.png`
+- `textures/blocks/sorcery/sooty_marble_engraved.png`
+- `textures/blocks/sorcery/sooty_marble_pillar.png`
+- `textures/blocks/sorcery/sooty_marble_pillar_top.png`
+- `textures/blocks/sorcery/sooty_marble_raw.png`
+- `textures/blocks/sorcery/sooty_marble_runed.png`
+- `textures/blocks/sorcery/starlight_altar_bottom.png`
+- `textures/blocks/sorcery/starlight_altar_side.png`
+- `textures/blocks/sorcery/starlight_altar_top.png`
+- `textures/blocks/sorcery/starlight_collector_side.png`
+- `textures/blocks/sorcery/starlight_collector_top.png`
+- `textures/blocks/sorcery/starlight_generator_bottom.png`
+- `textures/blocks/sorcery/starlight_generator_side.png`
+- `textures/blocks/sorcery/starlight_generator_top.png`
+- `textures/blocks/sorcery/starlight_relay_side.png`
+- `textures/blocks/sorcery/starlight_relay_top.png`
+- `textures/blocks/sorcery/throne_of_stars_side.png`
+- `textures/blocks/sorcery/throne_of_stars_top.png`
+- `textures/blocks/sorcery/world_gate_side.png`
+- `textures/blocks/sorcery/world_gate_top.png`
+- `textures/environment/sorcery/line.png`
+- `textures/environment/sorcery/star.png`
+- `textures/gui/sorcery/astral_tome.png`
+- `textures/gui/sorcery/luminous_table.png`
+- `textures/items/sorcery/aquamarine.png`
+- `textures/items/sorcery/astral_sigil.png`
+- `textures/items/sorcery/astral_tome.png`
+- `textures/items/sorcery/constellation_aevitas.png`
+- `textures/items/sorcery/constellation_alcara.png`
+- `textures/items/sorcery/constellation_armara.png`
+- `textures/items/sorcery/constellation_bootes.png`
+- `textures/items/sorcery/constellation_discidia.png`
+- `textures/items/sorcery/constellation_evorsio.png`
+- `textures/items/sorcery/constellation_fornax.png`
+- `textures/items/sorcery/constellation_gelu.png`
+- `textures/items/sorcery/constellation_horologium.png`
+- `textures/items/sorcery/constellation_lucerna.png`
+- `textures/items/sorcery/constellation_mineralis.png`
+- `textures/items/sorcery/constellation_octans.png`
+- `textures/items/sorcery/constellation_pelotrum.png`
+- `textures/items/sorcery/constellation_ulteria.png`
+- `textures/items/sorcery/constellation_vicio.png`
+- `textures/items/sorcery/constellation_vorux.png`
+- `textures/items/sorcery/gem_aevitas.png`
+- `textures/items/sorcery/gem_alcara.png`
+- `textures/items/sorcery/gem_armara.png`
+- `textures/items/sorcery/gem_bootes.png`
+- `textures/items/sorcery/gem_discidia.png`
+- `textures/items/sorcery/gem_evorsio.png`
+- `textures/items/sorcery/gem_fornax.png`
+- `textures/items/sorcery/gem_gelu.png`
+- `textures/items/sorcery/gem_horologium.png`
+- `textures/items/sorcery/gem_lucerna.png`
+- `textures/items/sorcery/gem_mineralis.png`
+- `textures/items/sorcery/gem_octans.png`
+- `textures/items/sorcery/gem_pelotrum.png`
+- `textures/items/sorcery/gem_ulteria.png`
+- `textures/items/sorcery/gem_vicio.png`
+- `textures/items/sorcery/gem_vorux.png`
+- `textures/items/sorcery/glass_lens.png`
+- `textures/items/sorcery/looking_glass.png`
+- `textures/items/sorcery/parchment.png`
+- `textures/items/sorcery/resonating_wand.png`
+- `textures/items/sorcery/rock_crystal.png`
+- `textures/items/sorcery/starlight_bucket.png`
+- `textures/items/sorcery/starlit_crystal.png`
+- `textures/items/sorcery/starmetal_lens.png`
+
+### `tools/gen_textures_sorcery_models.py` (15 files)
+Sorcery: the textures its block models use.
+
+- `textures/blocks/sorcery/model/brass.png`
+- `textures/blocks/sorcery/model/copper.png`
+- `textures/blocks/sorcery/model/ember.png`
+- `textures/blocks/sorcery/model/glass.png`
+- `textures/blocks/sorcery/model/glass_ember.png`
+- `textures/blocks/sorcery/model/gold.png`
+- `textures/blocks/sorcery/model/inlay.png`
+- `textures/blocks/sorcery/model/inlay_celestial.png`
+- `textures/blocks/sorcery/model/marble.png`
+- `textures/blocks/sorcery/model/marble_dark.png`
+- `textures/blocks/sorcery/model/neutronium.png`
+- `textures/blocks/sorcery/model/starmetal.png`
+- `textures/models/sorcery/crystal.png`
+- `textures/models/sorcery/crystal_celestial.png`
+- `textures/models/sorcery/glow.png`
+
+### `tools/gen_models_sorcery.py` (23 files)
+Sorcery: the JSON block models.
+
+- `models/block/sorcery/astral_gateway.json`
+- `models/block/sorcery/astral_nexus.json`
+- `models/block/sorcery/attunement_altar.json`
+- `models/block/sorcery/celestial_altar.json`
+- `models/block/sorcery/celestial_array.json`
+- `models/block/sorcery/celestial_engine.json`
+- `models/block/sorcery/crystal_pool.json`
+- `models/block/sorcery/dawnstone_lens.json`
+- `models/block/sorcery/ember_lens.json`
+- `models/block/sorcery/firmament_ward.json`
+- `models/block/sorcery/lightwell.json`
+- `models/block/sorcery/luminous_table.json`
+- `models/block/sorcery/observatory.json`
+- `models/block/sorcery/ritual_pedestal.json`
+- `models/block/sorcery/starlight_altar.json`
+- `models/block/sorcery/starlight_collector.json`
+- `models/block/sorcery/starlight_generator_1.json`
+- `models/block/sorcery/starlight_generator_2.json`
+- `models/block/sorcery/starlight_generator_3.json`
+- `models/block/sorcery/starlight_generator_4.json`
+- `models/block/sorcery/starlight_relay.json`
+- `models/block/sorcery/throne_of_stars.json`
+- `models/block/sorcery/world_gate.json`
+
+<!-- generated:end -->

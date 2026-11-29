@@ -63,7 +63,53 @@ sourceSets.main.resources.srcDir(files(mergedDir).builtBy(mergeParts))
 
 tasks.named("jar", Jar) {
     from(rootDir) {
-        include("LICENSE", "LICENSE-EMBERS.txt", "NOTICE-ASTRAL.txt")
+        include("LICENSE", "LICENSE-EMBERS.txt", "NOTICE-ASTRAL.txt", "ASSETS-PROVENANCE*.md")
+    }
+}
+
+// The release jar (reobfJar, build/libs/valiermagic-<version>.jar) leaves the dev client out: its screenshots, the wiki
+// dump and the dev-only stand-in items. The -dev jar keeps it, since `runClient` runs from that one. The game reaches
+// a dev class only when -Dvaliermagic.devclient=true, so the release jar loads without them; the test server runs this
+// same jar. tools/check_release_jar.py checks the result. `-PvalierStripDevJar` strips the -dev jar the same way, to
+// start a dev client exactly as a player's would load (without -PvalierDevClient).
+class ReleaseJar {
+    static final java.util.regex.Pattern DEV = ~/^com\/valier\/magic\/(client\/dev\/.*|.*DevShots(\$.*)?\.class)$/
+
+    /** Rewrites the jar without the dev-client classes; returns how many it left out. */
+    static int stripDev(File jarFile) {
+        File tmp = new File(jarFile.parentFile, jarFile.name + ".tmp")
+        int dropped = 0
+        new java.util.zip.ZipFile(jarFile).withCloseable { zin ->
+            new java.util.zip.ZipOutputStream(new FileOutputStream(tmp)).withCloseable { zout ->
+                zin.entries().each { e ->
+                    if (DEV.matcher(e.name).matches()) {
+                        dropped++
+                        return
+                    }
+                    def ne = new java.util.zip.ZipEntry(e.name)
+                    ne.time = e.time
+                    zout.putNextEntry(ne)
+                    zin.getInputStream(e).withCloseable { zout << it }
+                    zout.closeEntry()
+                }
+            }
+        }
+        if (!jarFile.delete() || !tmp.renameTo(jarFile)) throw new GradleException("could not replace " + jarFile)
+        return dropped
+    }
+}
+
+tasks.named("reobfJar") {
+    doLast {
+        logger.lifecycle("Release jar: left out " + ReleaseJar.stripDev(archiveFile.get().asFile) + " dev-client classes")
+    }
+}
+
+if (project.hasProperty("valierStripDevJar")) {
+    tasks.named("jar") {
+        doLast {
+            logger.lifecycle("-dev jar: left out " + ReleaseJar.stripDev(archiveFile.get().asFile) + " dev-client classes")
+        }
     }
 }
 
@@ -85,11 +131,17 @@ if (project.hasProperty("valierDevClient")) {
         }
     }
     tasks.named("runClient") {
-        systemProperty("valiermagic.devclient", "true")
+        // with -PvalierStripDevJar the client loads as a player's would: GregTech is there, the dev client is not
+        if (!project.hasProperty("valierStripDevJar")) systemProperty("valiermagic.devclient", "true")
         // -PvalierShots=embers-16,embers-17 takes only those shots
         if (project.hasProperty("valierShots")) systemProperty("valiermagic.devclient.only", project.property("valierShots"))
         // -PvalierSceneOffset=N: every scene N blocks further east (to test far-out scenes)
         if (project.hasProperty("valierSceneOffset")) systemProperty("valiermagic.devclient.offset", project.property("valierSceneOffset"))
+        // -PvalierSceneSpacing=N: blocks between scenes (48); -PvalierPlainTeleport: the old bare teleport (to show the bug)
+        if (project.hasProperty("valierSceneSpacing")) systemProperty("valiermagic.devclient.spacing", project.property("valierSceneSpacing"))
+        if (project.hasProperty("valierPlainTeleport")) systemProperty("valiermagic.devclient.plainTeleport", "true")
+        // -PvalierTestResend: the first block shot has its scene sent again once (tests the recovery path)
+        if (project.hasProperty("valierTestResend")) systemProperty("valiermagic.devclient.testResend", "true")
         // -PvalierWiki: every block, item, research and quest shot plus run/valiermagic-wiki/ (dump.json, icons)
         if (project.hasProperty("valierWiki")) systemProperty("valiermagic.wiki", "true")
         args("--width", "1280", "--height", "720")

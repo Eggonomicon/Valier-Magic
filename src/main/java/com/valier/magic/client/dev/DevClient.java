@@ -3,6 +3,7 @@ package com.valier.magic.client.dev;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiChat;
 import net.minecraft.client.gui.GuiIngameMenu;
@@ -88,6 +89,7 @@ public final class DevClient {
     public static void register() {
         if (DevShots.WIKI) DevStubs.register(); // stand-ins for the quest rewards' GTNH items
         DevClient d = new DevClient();
+        instance = d;
         FMLCommonHandler.instance()
             .bus()
             .register(d);
@@ -108,7 +110,24 @@ public final class DevClient {
     /** Set by the server thread when shot {@link #index}'s scene is built. */
     private volatile int built = -1;
     private volatile int buildWanted = -1;
-    private int teleportedFor = -1, teleportTick;
+    private volatile int teleportedFor = -1;
+    private int teleportTick;
+    /** Set by {@link #resendScene}: go far away first, so the server drops the scene's chunks and sends them again. */
+    private volatile boolean detour;
+    private static DevClient instance;
+
+    /**
+     * For a shot whose scene never reached the client: the player goes 4,096 blocks away and back, the server sends
+     * the chunks afresh, the scene is built again and the shot starts over (its {@code client} sees t = 0 again).
+     */
+    public static void resendScene() {
+        DevClient d = instance;
+        if (d == null) return;
+        d.detour = true;
+        d.built = -1;
+        d.teleportedFor = -1;
+        d.shotTicks = -1;
+    }
 
     static boolean titleScreen(Minecraft mc) {
         return mc.currentScreen instanceof GuiMainMenu || mc.theWorld == null && mc.currentScreen != null
@@ -121,8 +140,16 @@ public final class DevClient {
     /** {@code -Dvaliermagic.devclient.offset=N}: every scene N blocks further east (to test far-out scenes). */
     private static final int OFFSET = Integer.getInteger("valiermagic.devclient.offset", 0);
 
+    /** {@code -Dvaliermagic.devclient.spacing=N}: blocks between scenes (48; larger to test long jumps). */
+    private static final int SPACING = Integer.getInteger("valiermagic.devclient.spacing", 48);
+    /**
+     * {@code -Dvaliermagic.devclient.plainTeleport=true}: move the player with a bare setPlayerLocation, as before 29
+     * Nov, to show the bug {@link com.valier.magic.Teleports} fixes (a long jump leaves the player out of the world).
+     */
+    private static final boolean PLAIN_TELEPORT = Boolean.getBoolean("valiermagic.devclient.plainTeleport");
+
     public static int sceneX(int index) {
-        return OFFSET + 64 + index * 48;
+        return OFFSET + 64 + index * SPACING;
     }
 
     public static final int SCENE_Y = 4, SCENE_Z = 0;
@@ -143,8 +170,18 @@ public final class DevClient {
         if (teleportedFor != want) {
             teleportedFor = want;
             teleportTick = 0;
-            players.get(0).playerNetServerHandler
-                .setPlayerLocation(sceneX(want) + 0.5, SCENE_Y + 2, SCENE_Z - 6, 0F, 20F);
+            double tx = sceneX(want) + 0.5 + (detour ? 4096 : 0);
+            // a long jump from a chunk that then unloads used to drop the player out of the world: the client got no
+            // more chunks and every later scene was empty sky (28 Nov). Teleports.move files the player at once.
+            if (PLAIN_TELEPORT)
+                players.get(0).playerNetServerHandler.setPlayerLocation(tx, SCENE_Y + 2, SCENE_Z - 6, 0F, 20F);
+            else com.valier.magic.Teleports.move(players.get(0), tx, SCENE_Y + 2, SCENE_Z - 6, 0F, 20F);
+            return;
+        }
+        if (detour) { // away long enough for the chunks to be dropped: now back to the scene
+            if (++teleportTick < 40) return;
+            detour = false;
+            teleportedFor = -1;
             return;
         }
         if (++teleportTick < 60) return;
@@ -191,6 +228,25 @@ public final class DevClient {
             return;
         }
         ++ticks;
+        if (ticks % 1200 == 0) { // a line a minute: how far the run is and whether both sides still tick
+            Runtime rt = Runtime.getRuntime();
+            MinecraftServer srv = MinecraftServer.getServer();
+            log(
+                "progress: shot " + index
+                    + " of "
+                    + SHOTS.size()
+                    + ", "
+                    + saved
+                    + " saved, frames "
+                    + frames
+                    + ", server ticks "
+                    + (srv == null ? -1 : srv.getTickCounter())
+                    + ", paused "
+                    + mc.isGamePaused()
+                    + ", heap "
+                    + (rt.totalMemory() - rt.freeMemory()) / 1048576
+                    + " MB");
+        }
         if (index != indexAt || saved != savedAt) {
             indexAt = index;
             savedAt = saved;
@@ -283,5 +339,98 @@ public final class DevClient {
 
     public static void log(String s) {
         ValierMagic.LOG.info("[DevClient] " + s);
+    }
+
+    /**
+     * Client and server state around (x, y, z), for a shot whose scene never shows up: where each side has the player,
+     * whether the client holds the chunk and the block, whether the server builds and sends it.
+     */
+    static String state(int x, int y, int z) {
+        StringBuilder b = new StringBuilder();
+        try {
+            Minecraft mc = Minecraft.getMinecraft();
+            b.append("client{");
+            if (mc.thePlayer != null)
+                b.append(String.format("pos=%.1f,%.1f,%.1f ", mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ));
+            if (mc.theWorld != null) {
+                net.minecraft.world.chunk.Chunk c = mc.theWorld.getChunkFromChunkCoords(x >> 4, z >> 4);
+                b.append("chunkLoaded=")
+                    .append(
+                        mc.theWorld.getChunkProvider()
+                            .chunkExists(x >> 4, z >> 4))
+                    .append(" chunk=")
+                    .append(
+                        c.getClass()
+                            .getSimpleName())
+                    .append(" empty=")
+                    .append(c.isEmpty())
+                    .append(" block=")
+                    .append(Block.blockRegistry.getNameForObject(mc.theWorld.getBlock(x, y, z)))
+                    .append(" ground=")
+                    .append(Block.blockRegistry.getNameForObject(mc.theWorld.getBlock(x, y - 1, z)))
+                    .append(" time=")
+                    .append(mc.theWorld.getWorldTime())
+                    .append(" loadedChunks=")
+                    .append(
+                        mc.theWorld.getChunkProvider()
+                            .getLoadedChunkCount());
+            }
+            b.append(" paused=")
+                .append(mc.isGamePaused())
+                .append(" screen=")
+                .append(
+                    mc.currentScreen == null ? "none"
+                        : mc.currentScreen.getClass()
+                            .getSimpleName());
+            if (mc.getNetHandler() != null) b.append(" net=")
+                .append(
+                    mc.getNetHandler()
+                        .getNetworkManager()
+                        .isChannelOpen());
+            b.append(" renders=")
+                .append(mc.renderGlobal.getDebugInfoRenders());
+            b.append("} server{");
+            MinecraftServer srv = MinecraftServer.getServer();
+            if (srv != null) {
+                WorldServer w = srv.worldServerForDimension(0);
+                b.append("ticks=")
+                    .append(srv.getTickCounter());
+                @SuppressWarnings("unchecked")
+                List<EntityPlayerMP> players = srv.getConfigurationManager().playerEntityList;
+                if (w != null) b.append(" block=")
+                    .append(Block.blockRegistry.getNameForObject(w.getBlock(x, y, z)));
+                if (w != null && !players.isEmpty()) {
+                    EntityPlayerMP p = players.get(0);
+                    b.append(
+                        String.format(
+                            " pos=%.1f,%.1f,%.1f managed=%.1f,%.1f",
+                            p.posX,
+                            p.posY,
+                            p.posZ,
+                            p.managedPosX,
+                            p.managedPosZ))
+                        .append(" watching=")
+                        .append(
+                            w.getPlayerManager()
+                                .isPlayerWatchingChunk(p, x >> 4, z >> 4))
+                        .append(" pending=")
+                        .append(p.loadedChunks.size())
+                        .append(" inWorld=")
+                        .append(w.loadedEntityList.contains(p))
+                        .append(" filed=")
+                        .append(p.addedToChunk ? p.chunkCoordX + "," + p.chunkCoordZ : "no")
+                        .append(" dim=")
+                        .append(p.dimension)
+                        .append(" dead=")
+                        .append(p.isDead);
+                }
+            }
+            b.append('}');
+        } catch (Throwable t) {
+            b.append(" (state failed: ")
+                .append(t)
+                .append(')');
+        }
+        return b.toString();
     }
 }

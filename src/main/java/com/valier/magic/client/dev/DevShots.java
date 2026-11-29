@@ -52,7 +52,7 @@ public final class DevShots {
     public static DevClient.Shot block(String file, Block block, int meta) {
         return new DevClient.Shot() {
 
-            int radius, framesAt;
+            int radius, framesAt, resent;
 
             @Override
             public String file() {
@@ -83,16 +83,36 @@ public final class DevShots {
                 // the camera looks along (yaw, pitch) at the block's centre
                 double fx = -Math.sin(ry) * Math.cos(rp), fy = -Math.sin(rp), fz = Math.cos(ry) * Math.cos(rp);
                 DevClient.camera(mc, cx - fx * d, cy - fy * d, cz - fz * d, yaw, pitch);
-                // the block must have reached the client's world: after a long stretch of screen-only shots the scene
-                // never arrived once and 78 shots saved empty sky; now such a shot fails ("never got ready") instead
+                // the block must have reached the client's world: one long run (28 Nov) saved 78 shots of empty sky. A
+                // shot now waits for it, has the scene sent again if it doesn't come, and fails rather than save sky
+                if (TEST_RESEND && t == 5 && resent == 0 && file.equals(firstBlock)) { // test the resend path once
+                    resent++;
+                    DevClient.log("test: sending the scene for " + file + " again");
+                    DevClient.resendScene();
+                    return false;
+                }
                 if (t == 0 || mc.theWorld == null || mc.theWorld.getBlock(x, y, z) != block) {
                     framesAt = DevClient.frames;
+                    if (t == 100 || t == 390) DevClient.log("waiting for " + file + ": " + DevClient.state(x, y, z));
+                    // not there after 10 s (a shot normally sees it within 2): have the scene sent again, twice at most
+                    if (t == 200 && resent < 2) {
+                        resent++;
+                        DevClient
+                            .log("scene for " + file + " never reached the client: sending it again (" + resent + ")");
+                        DevClient.resendScene();
+                    }
                     return false;
                 }
                 return t >= 40 && DevClient.frames - framesAt >= 20; // chunks drawn, not just ticks gone by
             }
         };
     }
+
+    /**
+     * {@code -Dvaliermagic.devclient.testResend=true}: the first block shot resends its scene once, to test that path.
+     */
+    static final boolean TEST_RESEND = Boolean.getBoolean("valiermagic.devclient.testResend");
+    static String firstBlock;
 
     /** An item drawn large with its tooltip, on a plain backdrop (no scene). */
     public static DevClient.Shot tooltip(String file, Supplier<ItemStack> stack) {
@@ -288,6 +308,7 @@ public final class DevShots {
             String name = GameData.getBlockRegistry()
                 .getNameForObject(b);
             if (name == null || !name.startsWith("valiermagic:") || b.getCreativeTabToDisplayOn() == null) continue;
+            if (firstBlock == null) firstBlock = "wiki-block-" + name.substring(12) + ".png";
             DevClient.add(block("wiki-block-" + name.substring(12) + ".png", b, 0));
         }
         for (Object o : GameData.getItemRegistry()) {

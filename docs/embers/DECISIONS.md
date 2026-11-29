@@ -41,11 +41,16 @@ says what was decided and why.
 6. **Dawnstone:** comes from the core material registrar (Valier Sorcery side, as a real GT material).
    - The Mixer's Dawnstone recipe switches on as soon as `molten.dawnstone` exists.
    - No temporary fluid is registered, to avoid clashing with the real one.
-7. **Codex:** the slice has its own simple screen over `CodexPages`. It moves onto the shared journal framework when
-   that lands.
+7. **Codex:** the first slice had its own simple screen over `CodexPages`. Since the shared journal landed, the
+   Ancient Codex opens the shared research map and turns into the Confluence Codex; the old screen (`GuiCodex`) is
+   only a fallback for a build without the Confluence Codex.
 8. **Linking UX:** as in 1.12: right-click the receptor with the Tinker's Hammer, then the emitter. Range is capped at
    32 blocks (Embers had no cap; bursts fade after ~30 blocks anyway).
-9. **Sounds:** one-shot only in this slice; machine loop sounds come later.
+9. **Sounds:** one-shots from the first slice; since 29 Nov also the machine loops. The Ember Bore loops while it runs
+   (with its start and stop sounds), the Melter while it melts and the Mixer while it mixes. Each loop plays on the
+   client only, follows the state the server already sends, and stops itself when the machine stops or unloads
+   (`embers/client/MachineSound`). Embers Rekindled's `generator.loop` and the big receive sound have no machine here
+   and stay unused.
 
 ## Performance and Valier integration (28 Nov, user's requirement)
 The user asked for performance like every Valier mod, and for Valier pipes, barrels and Grid to work with it.

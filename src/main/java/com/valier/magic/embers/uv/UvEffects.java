@@ -8,7 +8,6 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
@@ -172,9 +171,7 @@ public final class UvEffects {
             double x = d.getInteger("X") + 0.5, y = d.getInteger("Y") + 1.05, z = d.getInteger("Z") + 0.5;
             p.motionX = p.motionY = p.motionZ = 0;
             p.fallDistance = 0;
-            if (p instanceof EntityPlayerMP mp && mp.playerNetServerHandler != null)
-                mp.playerNetServerHandler.setPlayerLocation(x, y, z, p.rotationYaw, p.rotationPitch);
-            else p.setPosition(x, y, z);
+            com.valier.magic.Teleports.move(p, x, y, z); // safe however far the remembered block is
             d.setLong("Rest", now + UvConfig.nadirCooldown);
             p.worldObj.playSoundAtEntity(p, "mob.endermen.portal", 0.8f, 0.6f);
             rescues++;
