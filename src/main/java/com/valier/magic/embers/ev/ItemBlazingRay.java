@@ -52,7 +52,8 @@ public class ItemBlazingRay extends ItemSimple implements com.valier.magic.socke
 
     /** One shot (server); false if it is cooling down or the jars are empty. */
     public boolean fire(EntityPlayer p, ItemStack stack) {
-        if (!EvEffects.ready(last, p, EvConfig.rayCooldown)) return false;
+        if (!EvEffects.ready(last, p, com.valier.magic.socket.SocketCooldowns.scaled(stack, EvConfig.rayCooldown)))
+            return false;
         if (!EmberItems.take(p, EvConfig.rayEmber, false)) return false;
         EvBeam.Hit hit = EvBeam.trace(p, range(stack));
         shots++;

@@ -36,15 +36,21 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class ItemForgedTool extends Item implements ISocketHost {
 
-    public static final String[] NAMES = { "forged_pickaxe", "forged_axe", "forged_shovel", "forged_sword" };
-    public static final String[] TOOL_CLASS = { "pickaxe", "axe", "shovel", "sword" };
-    private static final Material[][] EFFECTIVE = {
-        { Material.rock, Material.iron, Material.anvil, Material.glass, Material.ice, Material.packedIce },
-        { Material.wood, Material.plants, Material.vine, Material.gourd, Material.leaves },
-        { Material.ground, Material.grass, Material.sand, Material.snow, Material.craftedSnow, Material.clay },
-        { Material.web, Material.plants, Material.vine, Material.coral, Material.leaves, Material.gourd } };
+    /** By tool kind: 0-3 the v1 tools, 4 and 5 the LuV hammer and excavator (their items are the LuV age's). */
+    public static final String[] NAMES = { "forged_pickaxe", "forged_axe", "forged_shovel", "forged_sword",
+        "forged_hammer", "forged_excavator" };
+    public static final String[] TOOL_CLASS = { "pickaxe", "axe", "shovel", "sword", "pickaxe", "shovel" };
+    /** The head layer's icon, {@code tool_<icon>_head}. */
+    static final String[] ICON = { "pickaxe", "axe", "shovel", "sword", "hammer", "excavator" };
+    private static final Material[] ROCK = { Material.rock, Material.iron, Material.anvil, Material.glass, Material.ice,
+        Material.packedIce },
+        GROUND = { Material.ground, Material.grass, Material.sand, Material.snow, Material.craftedSnow, Material.clay };
+    private static final Material[][] EFFECTIVE = { ROCK,
+        { Material.wood, Material.plants, Material.vine, Material.gourd, Material.leaves }, GROUND,
+        { Material.web, Material.plants, Material.vine, Material.coral, Material.leaves, Material.gourd }, ROCK,
+        GROUND };
 
-    /** 0 pickaxe, 1 axe, 2 shovel, 3 sword (the head kind it takes). */
+    /** 0 pickaxe, 1 axe, 2 shovel, 3 sword, 4 hammer, 5 excavator ({@link ForgedTools#headKind}: its head). */
     public final int kind;
     private final Set<String> classes;
     @SideOnly(Side.CLIENT)
@@ -54,7 +60,7 @@ public class ItemForgedTool extends Item implements ISocketHost {
         this.kind = kind;
         this.classes = Collections.singleton(TOOL_CLASS[kind]);
         setUnlocalizedName("valiermagic." + NAMES[kind]);
-        setTextureName("valiermagic:embers/forged/tool_" + TOOL_CLASS[kind] + "_head");
+        setTextureName("valiermagic:embers/forged/tool_" + ICON[kind] + "_head");
         setMaxStackSize(1);
         setMaxDamage(0); // wear is kept in our own NBT, so vanilla never breaks the item
         setFull3D();
@@ -113,8 +119,8 @@ public class ItemForgedTool extends Item implements ISocketHost {
         if (ForgedTools.isBroken(stack)) return false;
         Material m = block.getMaterial();
         return switch (kind) {
-            case 0 -> m == Material.rock || m == Material.iron || m == Material.anvil;
-            case 2 -> block == Blocks.snow_layer || block == Blocks.snow;
+            case 0, 4 -> m == Material.rock || m == Material.iron || m == Material.anvil;
+            case 2, 5 -> block == Blocks.snow_layer || block == Blocks.snow;
             case 3 -> block == Blocks.web;
             default -> false;
         };
@@ -187,6 +193,8 @@ public class ItemForgedTool extends Item implements ISocketHost {
         if (st == null) return super.getItemStackDisplayName(s);
         String name = StatCollector
             .translateToLocalFormatted(getUnlocalizedName() + ".of", ForgedMaterials.displayName(st.head));
+        if (ForgedTools.isUnbreakable(s))
+            name = StatCollector.translateToLocalFormatted("valiermagic.embers.forged.unbreakable_name", name);
         return ForgedTools.isBroken(s)
             ? StatCollector.translateToLocalFormatted("valiermagic.embers.forged.broken_name", name)
             : name;
@@ -206,7 +214,19 @@ public class ItemForgedTool extends Item implements ISocketHost {
                 ForgedMaterials.displayName(st.head) + (st.grade > 0 ? " +" + st.grade : ""),
                 st.binding == null ? "-" : ForgedMaterials.displayName(st.binding),
                 st.handle == null ? "-" : ForgedMaterials.displayName(st.handle)));
+        if (st.core != null) lines.add(
+            EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
+                "valiermagic.embers.forged.tool.core",
+                ForgedMaterials.displayName(st.core)));
         int max = st.maxUses, left = ForgedTools.isBroken(s) ? 0 : max - ForgedTools.damage(s);
+        int r = ForgedTools.reinforcement(s);
+        if (ForgedTools.isUnbreakable(s)) lines.add(
+            EnumChatFormatting.GOLD + StatCollector.translateToLocal("valiermagic.embers.forged.tool.unbreakable"));
+        else if (r > 0) lines.add(
+            EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted(
+                "valiermagic.embers.forged.tool.reinforced",
+                StatCollector.translateToLocal("valiermagic.embers.forged.reinforced." + r),
+                Math.round((1 - ForgedTools.wearFactor(r)) * 100)));
         lines.add(
             EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
                 kind == 3 ? "valiermagic.embers.forged.tool.stats_sword" : "valiermagic.embers.forged.tool.stats",
@@ -237,7 +257,7 @@ public class ItemForgedTool extends Item implements ISocketHost {
     public void getSubItems(Item item, CreativeTabs tab, List list) {
         for (String m : ForgedMaterials.SAMPLES) {
             if (!ForgedMaterials.known(m)) continue;
-            ItemStack t = ForgedTools.make(kind, m, m, m);
+            ItemStack t = ForgedTools.make(ForgedTools.headKind(kind), m, m, m);
             if (t != null) list.add(t);
         }
     }
@@ -264,7 +284,7 @@ public class ItemForgedTool extends Item implements ISocketHost {
             ? new IIcon[] { r.registerIcon(p + "sword_grip"), r.registerIcon(p + "sword_guard"),
                 r.registerIcon(p + "sword_blade") }
             : new IIcon[] { r.registerIcon(p + "handle"), r.registerIcon(p + "binding"),
-                r.registerIcon(p + TOOL_CLASS[kind] + "_head") };
+                r.registerIcon(p + ICON[kind] + "_head") };
         itemIcon = layers[2];
     }
 

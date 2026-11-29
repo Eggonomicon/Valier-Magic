@@ -36,7 +36,11 @@ public class TileRuneScribe extends TileHybrid {
     public int cut;
 
     public TileRuneScribe() {
-        super(3, 8000, 400);
+        // room for the dearest rune of the build: later ages raise ItemRune.maxTier (a UV rune costs ~12,900 ember)
+        super(
+            3,
+            Math.max(8000, 1.25 * emberCost(ItemRune.maxTier)),
+            Math.max(400, 1.25 * starlightCost(ItemRune.maxTier)));
     }
 
     /** The rune tier a plate makes, or -1. */

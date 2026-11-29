@@ -154,12 +154,41 @@ public final class ForgedMaterials {
 
     // ---- which materials get parts
 
-    /** Materials the GT assembler makes heads of from plates, with the voltage tier of the recipe (1 LV ... 4 EV). */
-    static final Object[][] ASSEMBLED = { { "Copper", 1 }, { "Bronze", 1 }, { "Iron", 1 }, { "WroughtIron", 1 },
-        { "Dawnstone", 1 }, { "Steel", 1 }, { "Aluminium", 2 }, { "Starmetal", 2 }, { "Duskmetal", 2 },
-        { "BlackSteel", 2 }, { "StainlessSteel", 3 }, { "Titanium", 4 }, { "Sunsteel", 4 } };
+    /**
+     * Materials the GT assembler makes heads of from plates, with the voltage tier of the recipe (1 LV ... 4 EV); later
+     * ages add theirs with {@link #addAssembled}.
+     */
+    static final List<Object[]> ASSEMBLED = new ArrayList<>(
+        java.util.Arrays.asList(
+            new Object[][] { { "Copper", 1 }, { "Bronze", 1 }, { "Iron", 1 }, { "WroughtIron", 1 }, { "Dawnstone", 1 },
+                { "Steel", 1 }, { "Aluminium", 2 }, { "Starmetal", 2 }, { "Duskmetal", 2 }, { "BlackSteel", 2 },
+                { "StainlessSteel", 3 }, { "Titanium", 4 }, { "Sunsteel", 4 } }));
 
-    /** Sample materials for the creative tab and NEI, low to high. */
-    static final String[] SAMPLES = { "Copper", "Bronze", "Iron", "Dawnstone", "Steel", "Starmetal", "Duskmetal",
-        "StainlessSteel", "Titanium", "Sunsteel" };
+    /** Sample materials for the creative tab and NEI, low to high; later ages add theirs with {@link #addSample}. */
+    static final List<String> SAMPLES = new ArrayList<>(
+        java.util.Arrays.asList(
+            "Copper",
+            "Bronze",
+            "Iron",
+            "Dawnstone",
+            "Steel",
+            "Starmetal",
+            "Duskmetal",
+            "StainlessSteel",
+            "Titanium",
+            "Sunsteel"));
+
+    /**
+     * A later age's head material for the GT assembler, at voltage {@code tier} (ZPM: Nova alloy at 7). preInit: the
+     * forged age adds the recipes in postInit, for each metal whose plates exist.
+     */
+    public static synchronized void addAssembled(String metal, int tier) {
+        for (Object[] m : ASSEMBLED) if (m[0].equals(metal)) return;
+        ASSEMBLED.add(new Object[] { metal, tier });
+    }
+
+    /** A later age's sample material for the creative tab and NEI (shown only once it has tool stats). */
+    public static synchronized void addSample(String material) {
+        if (material != null && !SAMPLES.contains(material)) SAMPLES.add(material);
+    }
 }

@@ -8,6 +8,9 @@ BetterQuesting 3.8.94-GTNH DefaultQuests files to build/quests/:
   QuestLinesOrder.add.txt                                 the order line(s) to insert into QuestLinesOrder.txt
   keys.json                                               quest key -> UUID
   manifest.json                                           what tools/install_quests.py needs
+  bundle.json                                             the whole line in BetterQuesting's live-database form, also
+                                                          written to src/main/resources/assets/valiermagic/quests/ so
+                                                          the mod can add its quest line itself at server start
 
 Ids are fixed: uuid5(NAMESPACE_URL, "valiermagic:quest:<key>") and "valiermagic:questline:<key>", so rebuilding never
 changes them and players keep their progress. With GTNH's own DefaultQuests as a reference (the test server's, found
@@ -21,6 +24,7 @@ Exits 1 on any error (nothing is written then); warnings (other mods' item ids, 
 
 import argparse
 import base64
+import hashlib
 import collections
 import json
 import re
@@ -35,6 +39,8 @@ QUESTS = REPO / "quests"
 OUT = REPO / "build" / "quests"
 SRC = REPO / "src" / "main" / "java" / "com" / "valier" / "magic"
 DEFAULT_REFERENCE = REPO.parent.parent / "test-server" / "config" / "betterquesting" / "DefaultQuests"
+RESOURCE_BUNDLE = REPO / "src" / "main" / "resources" / "assets" / "valiermagic" / "quests" / "bundle.json"
+BUNDLE_FORMAT = "valiermagic-quests-1"
 
 MODID = "valiermagic"
 FOREIGN_MODS = ("gregtech", "minecraft", "enhancedlootbags", "dreamcraft", "bartworks")
@@ -181,6 +187,53 @@ def _name_from_class(expr):
     return None, src
 
 
+def _name_from_args(expr, text):
+    """Registry name for registrations _name_from_class can't read: `new X(args)` (the class's setUnlocalizedName or
+    setBlockName literal, or `"valiermagic." + NAMES[kind]` with an int argument, following `extends`), or a variable
+    built above in the same file (`v = new X("name", ...)`)."""
+    v = re.fullmatch(r"\s*(\w+)\s*(?:,\s*null\s*)?", expr)
+    if v:
+        m = re.search(r"\b" + re.escape(v.group(1)) + r"\s*=\s*new\s+[\w.]+\s*\(", text)
+        if m:
+            depth, i = 1, m.end()
+            while i < len(text) and depth:
+                depth += {"(": 1, ")": -1}.get(text[i], 0)
+                i += 1
+            lits = _literals(text[m.end():i - 1])
+            if lits:
+                return lits[0], None
+        return None, None
+    m = re.search(r"new\s+([\w.]+)\s*\((.*)\)", expr, re.S)
+    if not m:
+        return None, None
+    cls, arg = m.group(1), m.group(2).strip()
+    for _ in range(4):  # the class, then what it extends
+        src, simple = _class_source(cls)
+        if src is None:
+            return None, None
+        for setter in ("setUnlocalizedName", "setBlockName"):
+            for args in _calls(src, setter):
+                lits = _literals(args)
+                if len(lits) == 1 and "+" not in args:
+                    return lits[0], src
+                if re.search(r"\+\s*NAMES\s*\[", args):
+                    nm = re.search(r"String\[\]\s+NAMES\s*=\s*\{([^}]*)\}", src)
+                    names = _literals(nm.group(1)) if nm else []
+                    prefix = lits[0] if lits else ""
+                    if re.fullmatch(r"\d+", arg) and int(arg) < len(names):
+                        return prefix + names[int(arg)], src
+                    # new X(k) in a loop: for (int k = a; k < b; k++)
+                    loop = re.search(r"for\s*\(\s*int\s+" + re.escape(arg) + r"\s*=\s*(\d+)\s*;\s*" + re.escape(arg)
+                                     + r"\s*<\s*(\d+)\s*;", text)
+                    if loop:
+                        return [prefix + n for n in names[int(loop.group(1)):int(loop.group(2))]], src
+        ext = re.search(r"class\s+" + re.escape(simple) + r"\b[^{]*?\bextends\s+([\w.]+)", src)
+        if not ext:
+            return None, src
+        cls = ext.group(1)
+    return None, None
+
+
 def _crafted(src):
     """Damage values from a class's `int[] CRAFTED = { ... }` (the subtypes it makes), or None."""
     m = re.search(r"int\[\]\s+CRAFTED\s*=\s*\{([^}]*)\}", src or "")
@@ -211,6 +264,18 @@ def known_names(problems):
         if path == content or "test" in path.relative_to(SRC).parts:
             continue
         text = path.read_text(encoding="utf-8")
+        # the ages' own packages register through Content.item(...) / Content.block(...)
+        for kind in ("Content.item", "Content.block"):
+            for args in _calls(text, kind):
+                lits = _literals(args) if "new " in args else []
+                name, src = (lits[0], None) if lits else _name_from_class(args)
+                if name is None:
+                    name, src = _name_from_args(args, text)
+                if isinstance(name, list):
+                    for n in name:
+                        names[n.replace(MODID + ".", "", 1)] = _crafted(src)
+                elif name is not None:
+                    names[name.replace(MODID + ".", "", 1)] = _crafted(src)
         for call in ("GameRegistry.registerItem", "GameRegistry.registerBlock"):
             for args in _calls(text, call):
                 lits = _literals(args)
@@ -678,6 +743,7 @@ def build(lines, quests, out):
     if dq.exists():
         shutil.rmtree(dq)  # only what this script writes, so a stale quest never lingers
     written, keys, order, manifest = [], {}, [], {"lines": []}
+    bundle = {"format": BUNDLE_FORMAT, "lines": [], "quests": []}
     for key, ln in lines.items():
         high, low = halves(line_uuid(key))
         suffix = encode_id(high, low)
@@ -697,6 +763,11 @@ def build(lines, quests, out):
             write(dq / "Quests" / folder / fname, gson(bq_quest(q)), written)
             keys[q["key"]] = str(quest_uuid(q["key"]))
             quest_suffixes.append(qs)
+            bundle["quests"].append(bq_quest(q))
+        # the line as the live database holds it: its properties and ids, and its entries (positions)
+        live_line = bq_line(key, ln)
+        live_line["quests:9"] = bq_list([bq_entry(q) for q in quests if q["_line"] == key])
+        bundle["lines"].append({"key": key, "uuid": str(line_uuid(key)), "after": ln["after"], "line": live_line})
         order_line = f"{suffix}: {ln['name']}"
         order.append(order_line)
         manifest["lines"].append({
@@ -706,6 +777,12 @@ def build(lines, quests, out):
     write(out / "QuestLinesOrder.add.txt", "\n".join(order) + "\n", written)
     write(out / "keys.json", json.dumps(keys, indent=2) + "\n", written)
     write(out / "manifest.json", json.dumps(manifest, indent=2) + "\n", written)
+    body = json.dumps(_ordered({"lines": bundle["lines"], "quests": bundle["quests"]}), ensure_ascii=False,
+                      sort_keys=False, separators=(",", ":"))
+    bundle["version"] = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+    text = json.dumps(_ordered(bundle), indent=1, ensure_ascii=False) + "\n"
+    write(out / "bundle.json", text, written)
+    write(RESOURCE_BUNDLE, text, written)
     return written
 
 

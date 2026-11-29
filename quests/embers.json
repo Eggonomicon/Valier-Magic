@@ -5,415 +5,2311 @@
       "key": "embers.codex",
       "name": "§c§lThe Ancient Codex",
       "desc": "Deep stone holds §6ember§r, the fire under the world. The Embers art of Valier Magic turns it into heat, molten metal and machines, and it opens in the Steam Age.\n\nThe §6Ancient Codex§r explains every Ember machine. Craft it from 2 Archaic Bricks and an Ancient Motive Core, both dropped by the Ancient Golems that guard Small Ruins deep underground.\n\n[note]You don't need the Codex to start: these quests walk you through the first machines.[/note]",
-      "icon": {"id": "valiermagic:codex", "damage": 0},
-      "x": 0, "y": 0,
+      "icon": {
+        "id": "valiermagic:codex",
+        "damage": 0
+      },
+      "x": 0,
+      "y": 0,
       "main": true,
-      "requires": ["gtnh:44", "gtnh:13"],
+      "requires": [
+        "gtnh:44",
+        "gtnh:13"
+      ],
       "tasks": [
-        {"type": "checkbox"}
+        {
+          "type": "checkbox"
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.caminite",
       "name": "§c§lCaminite",
       "desc": "Every Ember machine is built from §6Caminite§r. Mix 4 clay balls and a sand into 4 Caminite Blend, fire the blend into bricks, and set 4 bricks into a block of Caminite Bricks.\n\nValier makes 4 blend where Embers made 8, as GTNH halves cheap bulk recipes.",
-      "icon": {"id": "valiermagic:caminite_bricks", "damage": 0},
-      "x": 48, "y": 0,
-      "requires": ["embers.codex"],
+      "icon": {
+        "id": "valiermagic:caminite_bricks",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 0,
+      "requires": [
+        "embers.codex"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:caminite_bricks", "damage": 0, "count": 4}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:caminite_bricks",
+              "damage": 0,
+              "count": 4
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.first_bore",
       "name": "§c§lThe Ember Bore",
       "desc": "The §6Ember Bore§r digs ember out of the deep stone. It only works at §6Y 7 or below§r, burns any furnace fuel (a coal lasts about 533 ticks) and tries a dig every 10 seconds, with a chance set by the ember density there.\n\nBuild it from Caminite Bricks, copper and iron plates and a Mechanical Core (iron and lead plates around a compass). Pipes or hoppers can take out what it digs.",
-      "icon": {"id": "valiermagic:ember_bore", "damage": 0},
-      "x": 96, "y": 0,
-      "requires": ["embers.caminite"],
+      "icon": {
+        "id": "valiermagic:ember_bore",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 0,
+      "requires": [
+        "embers.caminite"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:ember_bore", "damage": 0}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_bore",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.ember_crystals",
       "name": "§c§lGrit, Shard and Crystal",
       "desc": "Each successful dig gives one piece: §6Ember Shards§r most of the time, §6Ember Crystals§r and §6Ember Grit§r a fifth of the time each.\n\nA Shard holds 400 ember and a Crystal 2400. Grit holds none of its own. Keep a few Crystals: tempering tools takes them later.",
-      "icon": {"id": "valiermagic:shard_ember", "damage": 0},
-      "x": 144, "y": 0,
-      "requires": ["embers.first_bore"],
+      "icon": {
+        "id": "valiermagic:shard_ember",
+        "damage": 0
+      },
+      "x": 144,
+      "y": 0,
+      "requires": [
+        "embers.first_bore"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [
-          {"id": "valiermagic:dust_ember", "damage": 0},
-          {"id": "valiermagic:shard_ember", "damage": 0},
-          {"id": "valiermagic:crystal_ember", "damage": 0}
-        ]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:dust_ember",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:shard_ember",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:crystal_ember",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "choice", "items": [
-          {"id": "valiermagic:shard_ember", "damage": 0, "count": 4},
-          {"id": "enhancedlootbags:lootbag", "damage": 2}
-        ]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "valiermagic:shard_ember",
+              "damage": 0,
+              "count": 4
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.gauge",
       "name": "§c§lAtmospheric Gauge",
       "desc": "Ember is not spread evenly, and the density drifts slowly over time. The §6Atmospheric Gauge§r reads it where you stand, so you can pick a good spot before you dig down for a Bore.\n\nCopper and iron plates around redstone dust.",
-      "icon": {"id": "valiermagic:ember_detector", "damage": 0},
-      "x": 0, "y": 48,
-      "requires": ["embers.codex"],
+      "icon": {
+        "id": "valiermagic:ember_detector",
+        "damage": 0
+      },
+      "x": 0,
+      "y": 48,
+      "requires": [
+        "embers.codex"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:ember_detector", "damage": 0}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_detector",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.activator",
       "name": "§c§lThe Ember Activator",
       "desc": "The §6Ember Activator§r turns Shards and Crystals into ember you can use. Feed them into the bottom by hand, hopper or pipe; every 2 seconds one burns into ember in the copper cage on top, which holds 16,000.\n\nEvery ember network starts here.",
-      "icon": {"id": "valiermagic:ember_activator", "damage": 0},
-      "x": 144, "y": 48,
-      "requires": ["embers.ember_crystals"],
+      "icon": {
+        "id": "valiermagic:ember_activator",
+        "damage": 0
+      },
+      "x": 144,
+      "y": 48,
+      "requires": [
+        "embers.ember_crystals"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:ember_activator", "damage": 0}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_activator",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [
-          {"id": "enhancedlootbags:lootbag", "damage": 2},
-          {"id": "valiermagic:shard_ember", "damage": 0, "count": 4}
-        ]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            },
+            {
+              "id": "valiermagic:shard_ember",
+              "damage": 0,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.network",
       "name": "§c§lEmitters and Receptors",
       "desc": "Ember travels in bursts. An §6Ember Emitter§r pulls ember from the block behind it and, while it has a redstone signal, fires it at its linked §6Ember Receptor§r, which passes it into the block it sits on.\n\nLink them with the §6Tinker's Hammer§r: right-click the receptor first, then the emitter. Valier caps a link at 32 blocks.",
-      "icon": {"id": "valiermagic:ember_emitter", "damage": 0},
-      "x": 96, "y": 48,
-      "requires": ["embers.activator"],
+      "icon": {
+        "id": "valiermagic:ember_emitter",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 48,
+      "requires": [
+        "embers.activator"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [
-          {"id": "valiermagic:ember_emitter", "damage": 0},
-          {"id": "valiermagic:ember_receiver", "damage": 0},
-          {"id": "valiermagic:tinker_hammer", "damage": 0}
-        ]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_emitter",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:ember_receiver",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:tinker_hammer",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.copper_cell",
       "name": "§c§lCopper Cell",
       "desc": "A §6Copper Cell§r stores 24,000 ember and takes it in and gives it out on every side. Put one between your Activator and your machines, so one load of Crystals keeps them busy for a while.\n\nA block of copper in Caminite Bricks and iron plates.",
-      "icon": {"id": "valiermagic:copper_cell", "damage": 0},
-      "x": 48, "y": 48,
-      "requires": ["embers.network"],
+      "icon": {
+        "id": "valiermagic:copper_cell",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 48,
+      "requires": [
+        "embers.network"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:copper_cell", "damage": 0}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:copper_cell",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.melter",
       "name": "§c§lThe Melter",
       "desc": "The §6Melter§r melts GregTech ores of every stone type, and ingots, dusts and plates, into GT molten metal, with ember for the heat.\n\n§eValier balance:§r an ore gives 288 mB, as much as a Steam Macerator's two crushed ores, for 400 ember. Aluminium won't melt: GTNH keeps it for the Electric Blast Furnace.",
-      "icon": {"id": "valiermagic:melter", "damage": 0},
-      "x": 96, "y": 96,
-      "requires": ["embers.network"],
+      "icon": {
+        "id": "valiermagic:melter",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 96,
+      "requires": [
+        "embers.network"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:melter", "damage": 0}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:melter",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.stamper",
       "name": "§c§lStamper and Stamp Base",
       "desc": "The §6Stamper§r presses molten metal into shapes. Place it two blocks above a §6Stamp Base§r, put a stamp in it, give it ember and pipe molten metal into the base; a Bin under the base catches the results.\n\nStamps are Caminite Blend shapes fired in a furnace. §eValier balance:§r a bar takes 144 mB, a plate 216 mB (GT's Steam Age makes 2 plates from 3 ingots), and each press 160 ember.",
-      "icon": {"id": "valiermagic:stamper", "damage": 0},
-      "x": 48, "y": 96,
-      "requires": ["embers.melter"],
+      "icon": {
+        "id": "valiermagic:stamper",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 96,
+      "requires": [
+        "embers.melter"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [
-          {"id": "valiermagic:stamper", "damage": 0},
-          {"id": "valiermagic:stamp_base", "damage": 0},
-          {"id": "valiermagic:stamp_bar", "damage": 0},
-          {"id": "valiermagic:stamp_plate", "damage": 0}
-        ]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:stamper",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:stamp_base",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:stamp_bar",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:stamp_plate",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.mixer",
       "name": "§c§lMixer Centrifuge and Dawnstone",
       "desc": "The §6Mixer Centrifuge§r mixes molten metals. Its key recipe is §6Dawnstone§r: equal molten copper and gold. Stamp it into ingots with the Bar Stamp.\n\nDawnstone is a real GregTech material, and in the Steam Age only the Mixer makes it (GT's own route is the LV mixer). It also mixes bronze at the hand-crafting ratio, 6 copper and 2 tin into 6.",
-      "icon": {"id": "valiermagic:mixer", "damage": 0},
-      "x": 48, "y": 144,
-      "requires": ["embers.melter", "embers.stamper"],
+      "icon": {
+        "id": "valiermagic:mixer",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 144,
+      "requires": [
+        "embers.melter",
+        "embers.stamper"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [
-          {"id": "valiermagic:mixer", "damage": 0},
-          {"id": "bartworks:gt.bwMetaGeneratedingot", "damage": 31753, "count": 4, "ore": "ingotDawnstone"}
-        ]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:mixer",
+              "damage": 0
+            },
+            {
+              "id": "bartworks:gt.bwMetaGeneratedingot",
+              "damage": 31753,
+              "count": 4,
+              "ore": "ingotDawnstone"
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.dawnstone_anvil",
       "name": "§c§lDawnstone Anvil",
       "desc": "On the §6Dawnstone Anvil§r a tool, weapon or armour piece becomes a host for augments. Put it on the anvil, add an §6Ancient Motive Core§r (an Ancient Golem drops one) and strike with the Tinker's Hammer: it learns to take heat.\n\nA host fills with heat as you use it. When it is full, temper it on the anvil with as many Ember Crystals as its next level; each level opens a socket, up to level 2 here.",
-      "icon": {"id": "valiermagic:dawnstone_anvil", "damage": 0},
-      "x": 96, "y": 144,
-      "requires": ["embers.mixer"],
+      "icon": {
+        "id": "valiermagic:dawnstone_anvil",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 144,
+      "requires": [
+        "embers.mixer"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [
-          {"id": "valiermagic:dawnstone_anvil", "damage": 0},
-          {"id": "valiermagic:ancient_motive_core", "damage": 0}
-        ]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:dawnstone_anvil",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:ancient_motive_core",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [
-          {"id": "enhancedlootbags:lootbag", "damage": 2},
-          {"id": "valiermagic:crystal_ember", "damage": 0, "count": 2}
-        ]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            },
+            {
+              "id": "valiermagic:crystal_ember",
+              "damage": 0,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.superheater",
       "name": "§c§lYour First Augment",
       "desc": "Augments go into a tempered host's sockets. The §6Superheater§r cooks the drops of what you mine with a chance of half its power, and makes your hits burn. A furnace gives one ingot per ore, so GregTech ore processing stays the better yield.\n\nSteam-tier augments are socketed in the crafting grid, and a GregTech hammer takes them out again, grade kept. Anything above Steam tier needs the Socketing Table.",
-      "icon": {"id": "valiermagic:superheater", "damage": 0},
-      "x": 144, "y": 144,
-      "requires": ["embers.dawnstone_anvil"],
+      "icon": {
+        "id": "valiermagic:superheater",
+        "damage": 0
+      },
+      "x": 144,
+      "y": 144,
+      "requires": [
+        "embers.dawnstone_anvil"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:superheater", "damage": 0}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:superheater",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 2}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 10}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.lv.dynamo",
       "name": "§2§lEmber Dynamo and Ember Kindler",
       "desc": "Ember meets GregTech power. The §6Ember Dynamo§r turns 1 ember into 4 EU (32 V, up to 2 A); the §6Ember Kindler§r turns 8 EU into 1 ember, up to 128 EU a tick.\n\nBoth connect to GT cables and Valier Grid Plugs. A round trip loses half, so they move power between the arts; they don't make it.",
-      "icon": {"id": "valiermagic:ember_dynamo", "damage": 0},
-      "x": 216, "y": 96,
+      "icon": {
+        "id": "valiermagic:ember_dynamo",
+        "damage": 0
+      },
+      "x": 216,
+      "y": 96,
       "main": true,
-      "requires": ["gtnh:88", "embers.network"],
+      "requires": [
+        "gtnh:88",
+        "embers.network"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [
-          {"id": "valiermagic:ember_dynamo", "damage": 0},
-          {"id": "valiermagic:ember_kindler", "damage": 0}
-        ]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_dynamo",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:ember_kindler",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 4}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 15}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.lv.bridge",
       "name": "§2§lStarfire Hearth and Ember Prism",
       "desc": "The bridge between the two arts. The §6Starfire Hearth§r burns 1 starlight into 8 ember; the §6Ember Prism§r condenses 32 ember into 1 starlight.\n\nStarlight comes from the Sorcery art, gathered under the night sky. The rates leave no free loop: the bridge carries energy, it doesn't make it. Both need Dawnstone plates and an LV circuit.",
-      "icon": {"id": "valiermagic:starfire_hearth", "damage": 0},
-      "x": 264, "y": 48,
-      "requires": ["embers.lv.dynamo"],
+      "icon": {
+        "id": "valiermagic:starfire_hearth",
+        "damage": 0
+      },
+      "x": 264,
+      "y": 48,
+      "requires": [
+        "embers.lv.dynamo"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [
-          {"id": "valiermagic:starfire_hearth", "damage": 0},
-          {"id": "valiermagic:ember_prism", "damage": 0}
-        ]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starfire_hearth",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:ember_prism",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 4}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 15}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.lv.kindled_crystal",
       "name": "§2§lKindled Crystal",
       "desc": "Put a Sorcery §6Rock Crystal§r into a Starfire Hearth and it is fired with 1,000 of the hearth's ember into a §6Kindled Crystal§r, keeping the crystal's size, purity and cut.\n\nSocketed, it gives more heat from use and burning hits, scaled by the crystal's size. With a Superheater on the same host it completes the §6Hearthfire§r set: heat from use x1.5.",
-      "icon": {"id": "valiermagic:kindled_crystal", "damage": 0},
-      "x": 312, "y": 48,
-      "requires": ["embers.lv.bridge"],
+      "icon": {
+        "id": "valiermagic:kindled_crystal",
+        "damage": 0
+      },
+      "x": 312,
+      "y": 48,
+      "requires": [
+        "embers.lv.bridge"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:kindled_crystal", "damage": 0}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:kindled_crystal",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "choice", "items": [
-          {"id": "valiermagic:crystal_ember", "damage": 0, "count": 2},
-          {"id": "enhancedlootbags:lootbag", "damage": 4}
-        ]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 15}]}
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "valiermagic:crystal_ember",
+              "damage": 0,
+              "count": 2
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.lv.socketing_table",
       "name": "§2§lSocketing Table",
       "desc": "From LV on, anything above Steam tier is socketed at the §6Socketing Table§r, and it costs both arts: 200 ember and 10 starlight, x1.6 per GT tier. An emitter feeds it ember; it takes starlight from a starlight store beside it (a Luminous Table or an Ember Prism), so you need the Sorcery art or the bridge too.\n\nA §6Fitted Socket Frame§r (LV) raises a socket to tier II. With a redstone signal the table takes the last socketed item out instead, grade kept.",
-      "icon": {"id": "valiermagic:socketing_table", "damage": 0},
-      "x": 264, "y": 144,
-      "requires": ["embers.lv.dynamo", "embers.superheater"],
+      "icon": {
+        "id": "valiermagic:socketing_table",
+        "damage": 0
+      },
+      "x": 264,
+      "y": 144,
+      "requires": [
+        "embers.lv.dynamo",
+        "embers.superheater"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [
-          {"id": "valiermagic:socketing_table", "damage": 0},
-          {"id": "valiermagic:socket_frame", "damage": 1}
-        ]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:socketing_table",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:socket_frame",
+              "damage": 1
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [
-          {"id": "enhancedlootbags:lootbag", "damage": 4},
-          {"id": "valiermagic:rune_stencil", "damage": 0}
-        ]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 15}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            },
+            {
+              "id": "valiermagic:rune_stencil",
+              "damage": 0
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.lv.rune_scribe",
       "name": "§2§lRune Scribe and Steel Runes",
       "desc": "The §6Rune Scribe§r cuts runes from GregTech plates: ember for the heat, starlight for the inscription. A Rune Stencil (kept) picks the rune, and the plate's metal sets its tier: steel makes LV runes.\n\nCut one steel rune: §aMending§r (mends the host as you use it), §eHaste§r (mining speed) or §9Warding§r (less damage taken).",
-      "icon": {"id": "valiermagic:rune_scribe", "damage": 0},
-      "x": 312, "y": 96,
-      "requires": ["embers.lv.socketing_table"],
+      "icon": {
+        "id": "valiermagic:rune_scribe",
+        "damage": 0
+      },
+      "x": 312,
+      "y": 96,
+      "requires": [
+        "embers.lv.socketing_table"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:rune_scribe", "damage": 0}]},
-        {"type": "retrieval", "anyOne": true, "items": [
-          {"id": "valiermagic:rune_mending", "damage": 1},
-          {"id": "valiermagic:rune_haste", "damage": 1},
-          {"id": "valiermagic:rune_warding", "damage": 1}
-        ]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rune_scribe",
+              "damage": 0
+            }
+          ]
+        },
+        {
+          "type": "retrieval",
+          "anyOne": true,
+          "items": [
+            {
+              "id": "valiermagic:rune_mending",
+              "damage": 1
+            },
+            {
+              "id": "valiermagic:rune_haste",
+              "damage": 1
+            },
+            {
+              "id": "valiermagic:rune_warding",
+              "damage": 1
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [
-          {"id": "enhancedlootbags:lootbag", "damage": 4},
-          {"id": "valiermagic:shard_ember", "damage": 0, "count": 8}
-        ]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 15}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            },
+            {
+              "id": "valiermagic:shard_ember",
+              "damage": 0,
+              "count": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.mv.starforge",
       "name": "§6§lStarforge",
       "desc": "The Dawnstone Anvil tempers hosts only to level 2. The §6Starforge§r takes them to levels 3 and 4, with ember for the heat and starlight for the quench; each level opens another socket.\n\nBuilt from an MV hull, MV circuits, Aquamarine and Duskmetal plates, the Dawnstone and Starmetal alloy. Pipes can feed it hosts and take them out.",
-      "icon": {"id": "valiermagic:starforge", "damage": 0},
-      "x": 408, "y": 144,
+      "icon": {
+        "id": "valiermagic:starforge",
+        "damage": 0
+      },
+      "x": 408,
+      "y": 144,
       "main": true,
-      "requires": ["gtnh:1148", "embers.lv.socketing_table"],
+      "requires": [
+        "gtnh:1148",
+        "embers.lv.socketing_table"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:starforge", "damage": 0}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starforge",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 5}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 25}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.mv.tuned_frame",
       "name": "§6§lTuned Socket Frame",
       "desc": "A §6Tuned Socket Frame§r raises a socket to tier III at the Socketing Table, so it can hold MV socketables. Raising a socket costs twice the socketing cost.\n\nAluminium and Duskmetal plates with an MV circuit, in an MV assembler or by hand with a hammer.",
-      "icon": {"id": "valiermagic:socket_frame", "damage": 2},
-      "x": 456, "y": 144,
-      "requires": ["embers.mv.starforge"],
+      "icon": {
+        "id": "valiermagic:socket_frame",
+        "damage": 2
+      },
+      "x": 456,
+      "y": 144,
+      "requires": [
+        "embers.mv.starforge"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:socket_frame", "damage": 2}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:socket_frame",
+              "damage": 2
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 5}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 25}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.mv.mantle_jar",
       "name": "§6§lMantle Jar",
       "desc": "A §6Mantle Jar§r carries 2,000 ember. Right-click a Copper Cell, an Activator, a Starfire Hearth or an Ember Kindler with it to fill it.\n\nAugments that spend ember, like the Caster Orb, draw from any jar in your inventory.",
-      "icon": {"id": "valiermagic:ember_jar", "damage": 0},
-      "x": 456, "y": 96,
-      "requires": ["embers.mv.starforge"],
+      "icon": {
+        "id": "valiermagic:ember_jar",
+        "damage": 0
+      },
+      "x": 456,
+      "y": 96,
+      "requires": [
+        "embers.mv.starforge"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:ember_jar", "damage": 0}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_jar",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 5}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 25}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.mv.caster_orb",
       "name": "§6§lCaster Orb",
       "desc": "Socketed into a weapon, the §6Caster Orb§r fires a bolt of activated ember when you right-click the air: 2 + 2 x power damage, to creatures only, for 40 ember from your Mantle Jars.\n\nIt is made at Steam and raised a tier in GT assemblers: steel plates and an LV circuit for LV, Starmetal plates and an MV circuit for this MV orb.",
-      "icon": {"id": "valiermagic:caster_orb", "damage": 2},
-      "x": 504, "y": 96,
-      "requires": ["embers.mv.mantle_jar"],
+      "icon": {
+        "id": "valiermagic:caster_orb",
+        "damage": 2
+      },
+      "x": 504,
+      "y": 96,
+      "requires": [
+        "embers.mv.mantle_jar"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:caster_orb", "damage": 2}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:caster_orb",
+              "damage": 2
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 5}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizard", "damage": 0, "count": 25}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.hv.inferno_forge",
       "name": "§5§lInferno Forge",
       "desc": "The §6Inferno Forge§r, a 3x3 multiblock, tempers hosts from level 4 to 5 and from 5 to 6, past the Starforge. A heat-full host and (level + 1) Ember Crystals go in, and it burns ember to temper it.\n\nAn HV hull and circuits wrapped in stainless steel and Starmetal plates, fed by an Ember Receptor.",
-      "icon": {"id": "valiermagic:inferno_forge", "damage": 0, "pending": true},
-      "x": 576, "y": 144,
+      "icon": {
+        "id": "valiermagic:inferno_forge",
+        "damage": 0
+      },
+      "x": 576,
+      "y": 144,
       "main": true,
-      "requires": ["gtnh:160", "embers.mv.tuned_frame"],
+      "requires": [
+        "gtnh:160",
+        "embers.mv.tuned_frame"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:inferno_forge", "damage": 0, "pending": true}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:inferno_forge",
+              "damage": 0
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 6}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizardI", "damage": 0, "count": 5}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
       ]
     },
     {
       "key": "embers.hv.resonant_frame",
       "name": "§5§lResonant Socket Frame",
       "desc": "A tier-3 §6Resonant Socket Frame§r raises a socket to tier IV at the Socketing Table, so it can hold HV socketables such as constellation gems and stainless runes.\n\nStainless steel plates, a Starmetal rod and an HV circuit, in an HV assembler or by hand with a hammer.",
-      "icon": {"id": "valiermagic:socket_frame", "damage": 3, "pending": true},
-      "x": 624, "y": 144,
-      "requires": ["embers.hv.inferno_forge"],
+      "icon": {
+        "id": "valiermagic:socket_frame",
+        "damage": 3
+      },
+      "x": 624,
+      "y": 144,
+      "requires": [
+        "embers.hv.inferno_forge"
+      ],
       "tasks": [
-        {"type": "retrieval", "items": [{"id": "valiermagic:socket_frame", "damage": 3, "pending": true}]}
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:socket_frame",
+              "damage": 3
+            }
+          ]
+        }
       ],
       "rewards": [
-        {"type": "item", "items": [{"id": "enhancedlootbags:lootbag", "damage": 6}]},
-        {"type": "item", "items": [{"id": "dreamcraft:CoinDarkWizardI", "damage": 0, "count": 5}]}
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.ev.astral_forge",
+      "name": "§8§lAstral Forge",
+      "desc": "The §6Astral Forge§r is a 3x3 hearth of ember under a chart of the sky. Feed it ember from a receptor and starlight from a store or the collector network beside it.\n\nIt forges the Celestial Core and a dearer route to Sunsteel.",
+      "icon": {
+        "id": "valiermagic:astral_forge",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 720,
+      "y": 0,
+      "requires": [
+        "gtnh:176",
+        "embers.hv.resonant_frame"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:astral_forge",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.ev.celestial_altar",
+      "name": "§8§lCelestial Socketing Altar",
+      "desc": "Sockets above EV are opened, filled and emptied only at the §6Celestial Socketing Altar§r, built around a Celestial Core from the Astral Forge.\n\nIt holds the much greater ember and starlight those sockets cost.",
+      "icon": {
+        "id": "valiermagic:celestial_socketing_altar",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 768,
+      "y": 0,
+      "requires": [
+        "embers.ev.astral_forge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:celestial_socketing_altar",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.ev.confluence_codex",
+      "name": "§8§lThe Confluence Codex",
+      "desc": "The Ancient Codex and the Astral Tome were always two halves of one book. Open either and it becomes the §6Confluence Codex§r: every research of both arts on one map.",
+      "icon": {
+        "id": "valiermagic:confluence_codex",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 720,
+      "y": 48,
+      "requires": [
+        "embers.codex"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:confluence_codex",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "valiermagic:shard_ember",
+              "damage": 0,
+              "count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.forged_tools",
+      "name": "§c§lForged Tools",
+      "desc": "Cast a head, a binding and a handle (stamps at the Stamper, or GT plates, rods and rings), then strike them together at the §6Dawnstone Anvil§r with the Tinker's Hammer.\n\nA forged tool is a socket host whose parts decide its tier; swap parts at the anvil, repair it there when it breaks.",
+      "icon": {
+        "id": "valiermagic:forged_pickaxe",
+        "damage": 0
+      },
+      "x": 168,
+      "y": 96,
+      "requires": [
+        "embers.dawnstone_anvil"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:forged_pickaxe",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:forged_axe",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:forged_shovel",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:forged_sword",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.ev.crystal_cell",
+      "name": "§8§lCrystal Cell",
+      "desc": "The §6Crystal Cell§r stores a million ember and grows with every Ember Crystal you feed it. The §6Ember Injector§r grows crystals from clusters for ember.",
+      "icon": {
+        "id": "valiermagic:crystal_cell",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 768,
+      "y": 48,
+      "requires": [
+        "gtnh:176",
+        "embers.copper_cell"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:crystal_cell",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.ev.exchange_tablet",
+      "name": "§8§lAlchemy",
+      "desc": "The §6Exchange Tablet§r and its §6Alchemy Pedestals§r work Embers' transmutation: aspect ash on the pedestals and ember make rare Embers parts (never GT materials).",
+      "icon": {
+        "id": "valiermagic:exchange_tablet",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 816,
+      "y": 48,
+      "requires": [
+        "embers.ev.crystal_cell"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:exchange_tablet",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:alchemy_pedestal",
+              "damage": 0,
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.ev.ember_weapons",
+      "name": "§8§lEmber Weapons",
+      "desc": "The §6Blazing Ray§r and the §6Cinder Staff§r spend ember from your Mantle Jars: a long beam, or a blast around the target. Both are socket hosts, and never hurt players or blocks.",
+      "icon": {
+        "id": "valiermagic:blazing_ray",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 816,
+      "y": 96,
+      "requires": [
+        "embers.ev.exchange_tablet"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:blazing_ray",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:cinder_staff",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.iv.ember_turbine",
+      "name": "§9§lEmber Turbine",
+      "desc": "Where the Ember Dynamo trickles low voltage, the §6Ember Turbine§r runs at IV. Place its centre with room around it and it builds its own three-by-three casing; feed it ember and it sends IV power out of the bottom of its centre.\n\nIts Astralite rotors are made in an IV assembler.",
+      "icon": {
+        "id": "valiermagic:ember_turbine",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 864,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "gtnh:213",
+        "embers.ev.crystal_cell"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_turbine",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.iv.geyser_tap",
+      "name": "§9§lArchaic Geysers",
+      "desc": "Deep in the Nether, ember breathes out of the rock at §6Archaic Geysers§r, ringed with archaic brick by the old smiths. Set a §6Geyser Tap§r on one and siphons, emitters and cells draw that ember from its sides and top.",
+      "icon": {
+        "id": "valiermagic:geyser_tap",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 912,
+      "y": 0,
+      "requires": [
+        "embers.iv.ember_turbine"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:geyser_tap",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.iv.beam_cannon",
+      "name": "§9§lBeam Cannon",
+      "desc": "A Focal Lens on a turret, fed ember. The §6Beam Cannon§r burns the nearest monster in front of it that it can see; it never touches a player, a pet, a villager or a block, and a redstone signal stops it.",
+      "icon": {
+        "id": "valiermagic:beam_cannon",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 960,
+      "y": 0,
+      "requires": [
+        "embers.iv.ember_turbine"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:beam_cannon",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.iv.astral_weapons",
+      "name": "§9§lAstralite Weapons",
+      "desc": "Two great weapons of Astralite, fed by your Mantle Jars. The §6Grandhammer§r's every blow strikes the ground around its target; §6Tyrfing§r finds the gaps in heavy armour.\n\nAstralite forged parts are astral too: under the open sky the tool works faster and hits harder.",
+      "icon": {
+        "id": "valiermagic:grandhammer",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 864,
+      "y": 96,
+      "requires": [
+        "gtnh:213",
+        "embers.ev.ember_weapons"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:grandhammer",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:tyrfing",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.luv.dawn_reactor",
+      "name": "§d§lDawn Reactor",
+      "desc": "At LuV the Activator's fire burns hotter than it should, in a core kept cool by starlight. The §6Dawn Reactor§r stands nine blocks wide: feed it Ember Crystals and set a starlight store against any of its blocks.",
+      "icon": {
+        "id": "valiermagic:dawn_reactor",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1008,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "gtnh:1493",
+        "embers.iv.ember_turbine"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:dawn_reactor",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.luv.ember_charger",
+      "name": "§d§lEmber Charger",
+      "desc": "The §6Ember Charger§r fills four ember items at once, fifty times faster than the Siphon, from its own store and the stores beside it. The §6Ember Cartridge§r holds ten Mantle Jars' worth.",
+      "icon": {
+        "id": "valiermagic:ember_charger",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1056,
+      "y": 0,
+      "requires": [
+        "embers.luv.dawn_reactor"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_charger",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.luv.forged_hammer",
+      "name": "§d§lHammer and Excavator",
+      "desc": "Dawnforged steel takes the forged tools into LuV, with two new kinds: the §6forged hammer§r breaks the nine blocks around the face you strike, the §6forged excavator§r digs twenty-five. Both are assembled at the Dawnstone Anvil.",
+      "icon": {
+        "id": "valiermagic:forged_hammer",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1008,
+      "y": 96,
+      "requires": [
+        "gtnh:1493",
+        "embers.forged_tools"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:forged_hammer",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:forged_excavator",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.zpm.infusion_matrix",
+      "name": "§c§lEmber Infusion Matrix",
+      "desc": "The last work of Embers' alchemy: the §6Ember Infusion Matrix§r writes a trait into forged gear. Put forged parts or a forged tool, a catalyst that chooses the trait, Aspect Ash and ember into it.",
+      "icon": {
+        "id": "valiermagic:ember_infusion_matrix",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1152,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "gtnh:2610",
+        "embers.luv.dawn_reactor"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_infusion_matrix",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 42
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.zpm.ember_core",
+      "name": "§c§lEmber Core",
+      "desc": "A forged tool's fourth part. Strike an §6Ember Core§r into a finished tool at the Dawnstone Anvil: it has one trait slot of its own, at full strength, filled at the Matrix or the Rune Scribe.",
+      "icon": {
+        "id": "valiermagic:ember_core",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1152,
+      "y": 96,
+      "requires": [
+        "gtnh:2610",
+        "embers.luv.forged_hammer"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_core",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 42
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uv.starfire_reactor",
+      "name": "§3§lStarfire Reactor",
+      "desc": "At UV the two arts are fused: the §6Starfire Reactor§r burns ember and starlight together into GregTech power at 524,288 volts. Place its centre and it raises its ring of eight edges; feed ember and starlight into any part.",
+      "icon": {
+        "id": "valiermagic:starfire_reactor",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1296,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "gtnh:2613",
+        "embers.zpm.infusion_matrix"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:starfire_reactor",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 43
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uv.ember_charger_mk2",
+      "name": "§3§lEmber Charger Mk II",
+      "desc": "The §6Ember Charger Mk II§r fills the §6Grand Cartridge§r and every other ember item faster still, from its own store and the stores beside it.",
+      "icon": {
+        "id": "valiermagic:ember_charger_mk2",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1344,
+      "y": 0,
+      "requires": [
+        "embers.uv.starfire_reactor",
+        "embers.luv.ember_charger"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_charger_mk2",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 43
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uv.neutronium_runes",
+      "name": "§3§lRunes of Eclipse and Nadir",
+      "desc": "Neutronium plates cut UV runes at the Rune Scribe. The §6Rune of Eclipse§r is the night's: after dark your blows land harder. The §6Rune of Nadir§r, worn, takes away fall damage.",
+      "icon": {
+        "id": "valiermagic:rune_eclipse",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1296,
+      "y": 96,
+      "requires": [
+        "gtnh:2613",
+        "embers.zpm.ember_core"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rune_eclipse",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:rune_nadir",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 43
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uhv.ember_singularity",
+      "name": "§4§lEmber Singularity",
+      "desc": "Sixteen Crystal Cells, pressed together round a UHV hull until they are one: the §6Ember Singularity§r holds a billion ember. Ember goes in and out on every block of it, as with any cell.",
+      "icon": {
+        "id": "valiermagic:ember_singularity",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1440,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "gtnh:2616",
+        "embers.uv.starfire_reactor"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_singularity",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uhv.dawn_reactor_mk2",
+      "name": "§4§lDawn Reactor Mk II",
+      "desc": "The late ember source at UHV scale: the §6Dawn Reactor Mk II§r burns crystal clusters in a starlight-cooled core, far hotter than the first.",
+      "icon": {
+        "id": "valiermagic:dawn_reactor_mk2",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1488,
+      "y": 0,
+      "requires": [
+        "embers.uhv.ember_singularity"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:dawn_reactor_mk2",
+              "damage": 0,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.uhv.cosmic_runes",
+      "name": "§4§lRunes of Aeon and Hollow",
+      "desc": "Cut from cosmic neutronium at the Rune Scribe. The §6Rune of Aeon§r slows time on its host, so its other effects come round sooner; the §6Rune of Hollow§r makes blows pass through armour.",
+      "icon": {
+        "id": "valiermagic:rune_aeon",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 1440,
+      "y": 96,
+      "requires": [
+        "gtnh:2616",
+        "embers.uv.neutronium_runes"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rune_aeon",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:rune_hollow",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 44
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
       ]
     }
   ]

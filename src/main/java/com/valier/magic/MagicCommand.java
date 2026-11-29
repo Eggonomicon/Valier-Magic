@@ -21,6 +21,7 @@ import com.valier.magic.worldgen.StructureRecords;
 public class MagicCommand extends CommandBase {
 
     private static final String USAGE = "/vmagic retrogen status|pause|resume | features | structures | cost | research"
+        + " | quests status|check|install"
         + (SelfTests.ENABLED ? " | selftest <step|prefix*|all>" : "");
 
     @Override
@@ -66,6 +67,14 @@ public class MagicCommand extends CommandBase {
                 for (String line : StructureRecords.describeAll()) say(sender, line);
             }
             case "research" -> com.valier.magic.codex.ResearchCommand.run(sender, args);
+            case "quests" -> {
+                if (!cpw.mods.fml.common.Loader.isModLoaded("betterquesting")) {
+                    say(sender, "BetterQuesting isn't loaded.");
+                    return;
+                }
+                String sub = args.length > 1 ? args[1] : "status";
+                for (String line : com.valier.magic.compat.quests.QuestCommand.run(sub)) say(sender, line);
+            }
             case "selftest" -> {
                 if (!SelfTests.ENABLED || args.length < 2) throw new WrongUsageException(USAGE);
                 SelfTests.run(sender, args[1]);

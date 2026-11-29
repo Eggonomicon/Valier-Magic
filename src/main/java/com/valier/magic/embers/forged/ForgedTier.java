@@ -34,7 +34,7 @@ import cpw.mods.fml.common.FMLCommonHandler;
  */
 public final class ForgedTier implements EmbersTier {
 
-    public static Item toolPart, partStamp, partStampRaw;
+    public static Item toolPart, partStamp, partStampRaw, reinforcingMesh;
 
     @Override
     public void register(Configuration config) {
@@ -44,6 +44,7 @@ public final class ForgedTier implements EmbersTier {
         partStampRaw = Content.item(new ItemPartStamp(true));
         partStamp = Content.item(new ItemPartStamp(false));
         for (int k = 0; k < 4; k++) ForgedTools.TOOLS[k] = Content.item(new ItemForgedTool(k));
+        reinforcingMesh = Content.item(new ItemReinforcingMesh());
         TraitEffects.registerDefaults();
         ForgedMaterials.registerDefaults();
         // hooks into the Embers machines (each a small extension point there)
@@ -71,6 +72,7 @@ public final class ForgedTier implements EmbersTier {
     @Override
     public void selfTests() {
         ForgedTests.register();
+        ForgedReinforceTests.register();
     }
 
     @Override

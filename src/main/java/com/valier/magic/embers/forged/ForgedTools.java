@@ -12,7 +12,8 @@ import net.minecraftforge.oredict.OreDictionary;
  * Forged tools' own NBT and what happens to them: assembling from parts, swapping a part, wear, breaking and repair.
  *
  * <pre>
- * NBT "ValierMagic.Tool" { Parts: [ {Kind, Material, Traits, Grade?, Worn?} x 3 ], Broken, Damage }
+ * NBT "ValierMagic.Tool" { Parts: [ {Kind, Material, Traits, Grade?, Worn?} x 3, or x 4 with an ember core ], Broken,
+ *                         Damage }
  * </pre>
  *
  * Damage counts uses (a block 1, a hit 2; the sword the other way round, as vanilla). At the last use the tool is
@@ -24,16 +25,43 @@ public final class ForgedTools {
 
     private ForgedTools() {}
 
-    public static final String TAG = "ValierMagic.Tool", PARTS = "Parts", BROKEN = "Broken", DAMAGE = "Damage";
+    public static final String TAG = "ValierMagic.Tool", PARTS = "Parts", BROKEN = "Broken", DAMAGE = "Damage",
+        /** Wear owed below one use, carried between uses (Reinforced tools). */
+        WEAR = "Wear",
+        /** The tool's Reinforced level, 0 to {@link #MAX_REINFORCED} (an int in the tool's tag). */
+        REINFORCED = "Reinforced",
+        /** Unbreakable (a boolean in the tool's tag): Valier Sorcery's UV step on a Reinforced III tool. */
+        ETERNAL = "Eternal";
+    /** Reinforced I-III: each cuts the tool's wear by {@code reinforcedCut} (a quarter). */
+    public static final int MAX_REINFORCED = 3;
 
-    /** The four tool items by kind (pickaxe, axe, shovel, sword), set in preInit. */
-    public static final Item[] TOOLS = new Item[4];
+    /**
+     * The tool items by kind (0 pickaxe, 1 axe, 2 shovel, 3 sword: set in preInit by the forged age; 4 hammer, 5
+     * excavator: by the LuV age, null while it isn't in the build).
+     */
+    public static final Item[] TOOLS = new Item[6];
+
+    /** The tool kind a head kind makes (pickaxe ... sword the same; hammer head 4, excavator head 5), or -1. */
+    public static int toolKind(int headKind) {
+        if (headKind >= ToolParts.HEAD_PICKAXE && headKind <= ToolParts.HEAD_SWORD) return headKind;
+        if (headKind == ToolParts.HEAD_HAMMER) return 4;
+        if (headKind == ToolParts.HEAD_EXCAVATOR) return 5;
+        return -1;
+    }
+
+    /** The head kind a tool kind takes (the reverse of {@link #toolKind}), or -1. */
+    public static int headKind(int toolKind) {
+        if (toolKind >= 0 && toolKind <= 3) return toolKind;
+        if (toolKind == 4) return ToolParts.HEAD_HAMMER;
+        if (toolKind == 5) return ToolParts.HEAD_EXCAVATOR;
+        return -1;
+    }
 
     public static boolean isTool(ItemStack s) {
         return s != null && s.getItem() instanceof ItemForgedTool;
     }
 
-    /** The tool's kind (0 pickaxe, 1 axe, 2 shovel, 3 sword), or -1. */
+    /** The tool's kind (0 pickaxe, 1 axe, 2 shovel, 3 sword, 4 hammer, 5 excavator), or -1. */
     public static int kind(ItemStack s) {
         return isTool(s) ? ((ItemForgedTool) s.getItem()).kind : -1;
     }
@@ -93,7 +121,9 @@ public final class ForgedTools {
             e.removeTag(ToolParts.WORN);
             parts.appendTag(e);
         }
-        ItemStack tool = new ItemStack(TOOLS[k]);
+        int tk = toolKind(k);
+        if (tk < 0 || TOOLS[tk] == null) return null; // that tool's age isn't in this build
+        ItemStack tool = new ItemStack(TOOLS[tk]);
         NBTTagCompound t = new NBTTagCompound();
         t.setTag(PARTS, parts);
         t.setBoolean(BROKEN, false);
@@ -107,7 +137,7 @@ public final class ForgedTools {
         return tool;
     }
 
-    /** A tool of the given materials (plain parts), or null. */
+    /** A tool of the given materials (plain parts), or null; {@code kind} is the head kind. */
     public static ItemStack make(int kind, String head, String binding, String handle) {
         return assemble(
             ToolParts.make(kind, head),
@@ -127,11 +157,14 @@ public final class ForgedTools {
         return null;
     }
 
-    /** Can {@code part} replace one of this tool's parts (a head of the tool's kind, a binding or a handle)? */
+    /**
+     * Can {@code part} replace one of this tool's parts (a head of the tool's kind, a binding, a handle or an ember
+     * core)? An ember core also goes into a tool that has none ({@link #swap} then returns null: nothing comes back).
+     */
     public static boolean canSwap(ItemStack tool, ItemStack part) {
         int k = ToolParts.kind(part), tk = kind(tool);
         if (tk < 0 || k < 0 || tag(tool) == null) return false;
-        if (ToolParts.isHead(k)) return k == tk && ToolParts.isPartItem(part);
+        if (ToolParts.isHead(k)) return k == headKind(tk) && ToolParts.isPartItem(part);
         return true;
     }
 
@@ -173,12 +206,80 @@ public final class ForgedTools {
 
     // ---- wear, breaking, repair
 
-    /** Spends {@code n} uses; at the last one the tool breaks (it isn't destroyed). Creative players spend nothing. */
+    // ---- reinforcement and Eternal: the forged tools' answer to Tinkers' Reinforced, on the whole tool
+
+    /**
+     * The tool's Reinforced level, 0 to {@link #MAX_REINFORCED} (woven in at the Dawnstone Anvil with Reinforcing Mesh
+     * I-III, MV/HV/EV). It lives on the tool, so it stays through every part swap.
+     */
+    public static int reinforcement(ItemStack tool) {
+        NBTTagCompound t = tag(tool);
+        return t == null ? 0 : Math.max(0, Math.min(MAX_REINFORCED, t.getInteger(REINFORCED)));
+    }
+
+    /** Eternal (Valier Sorcery's UV step): the tool never wears or breaks, whatever parts it gets later. */
+    public static boolean isUnbreakable(ItemStack tool) {
+        NBTTagCompound t = tag(tool);
+        return t != null && t.getBoolean(ETERNAL);
+    }
+
+    /**
+     * A copy of the tool (one of it) one Reinforced level up, at {@code level}; null unless it is a forged tool and
+     * {@code level} is its next level (1 to {@link #MAX_REINFORCED}).
+     */
+    public static ItemStack withReinforcement(ItemStack tool, int level) {
+        if (!isTool(tool) || tag(tool) == null
+            || level < 1
+            || level > MAX_REINFORCED
+            || level != reinforcement(tool) + 1) return null;
+        ItemStack out = tool.copy();
+        out.stackSize = 1;
+        tag(out).setInteger(REINFORCED, level);
+        return out;
+    }
+
+    /**
+     * A copy of the tool (one of it) made Eternal: unbreakable from now on, worn and broken no more. Null unless it is
+     * a
+     * forged tool at Reinforced III and not Eternal already. Valier Sorcery's UV step calls it.
+     */
+    public static ItemStack withEternal(ItemStack tool) {
+        if (!isTool(tool) || tag(tool) == null || reinforcement(tool) != MAX_REINFORCED || isUnbreakable(tool))
+            return null;
+        ItemStack out = tool.copy();
+        out.stackSize = 1;
+        NBTTagCompound t = tag(out);
+        t.setBoolean(ETERNAL, true);
+        t.setInteger(DAMAGE, 0);
+        t.setBoolean(BROKEN, false);
+        t.removeTag(WEAR);
+        return out;
+    }
+
+    /** The share of wear a tool at this Reinforced level takes: 1, 0.75, 0.5, 0.25. */
+    public static double wearFactor(int reinforcement) {
+        return Math.max(0, 1 - ForgedConfig.reinforcedCut * Math.max(0, Math.min(MAX_REINFORCED, reinforcement)));
+    }
+
+    /**
+     * Spends {@code n} uses; at the last one the tool breaks (it isn't destroyed). Creative players spend nothing, an
+     * Eternal tool nothing ever; a Reinforced one {@link #wearFactor} of each use, counted exactly (the part of a use
+     * it owes carries over to the next).
+     */
     public static void use(ItemStack tool, int n, EntityLivingBase user) {
         NBTTagCompound t = tag(tool);
         if (t == null || n <= 0 || t.getBoolean(BROKEN)) return;
         if (user != null && user.worldObj != null && user.worldObj.isRemote) return; // the server's count is synced
         if (user instanceof EntityPlayer p && p.capabilities.isCreativeMode) return;
+        if (t.getBoolean(ETERNAL)) return; // unbreakable
+        int r = reinforcement(tool);
+        if (r > 0) {
+            double owed = t.getDouble(WEAR) + n * wearFactor(r);
+            int whole = (int) Math.floor(owed + 1e-9);
+            t.setDouble(WEAR, Math.max(0, owed - whole));
+            if (whole <= 0) return;
+            n = whole;
+        }
         int max = maxUses(tool);
         int d = Math.min(max, t.getInteger(DAMAGE) + n);
         t.setInteger(DAMAGE, d);
@@ -186,6 +287,38 @@ public final class ForgedTools {
             t.setBoolean(BROKEN, true);
             if (user != null) user.worldObj.playSoundAtEntity(user, "random.break", 0.8f, 0.8f);
         }
+    }
+
+    // ---- the ember core (ZPM on): the fourth part
+
+    /** The tool's ember core as an item, or null if it has none. */
+    public static ItemStack core(ItemStack tool) {
+        return part(tool, ToolParts.CORE);
+    }
+
+    /**
+     * Adds a trait to the tool's ember core in place, or raises it (the Ember Infusion Matrix works on cored tools);
+     * false if the tool has no core or the core can't take it ({@link ToolTraits#with}). A new parts list, so the
+     * stats are worked out again.
+     */
+    public static boolean addCoreTrait(ItemStack tool, String id, int level) {
+        NBTTagCompound t = tag(tool);
+        if (t == null) return false;
+        NBTTagList old = t.getTagList(PARTS, 10);
+        NBTTagList parts = new NBTTagList();
+        boolean done = false;
+        for (int i = 0; i < old.tagCount(); i++) {
+            NBTTagCompound e = old.getCompoundTagAt(i);
+            if (!done && e.getInteger(ToolParts.KIND) == ToolParts.CORE) {
+                ItemStack c = ToolTraits.with(ToolParts.fromEntry(e), id, level);
+                NBTTagCompound ne = c == null ? null : ToolParts.toolEntry(c);
+                if (ne == null) return false;
+                parts.appendTag(ne);
+                done = true;
+            } else parts.appendTag(e.copy());
+        }
+        if (done) t.setTag(PARTS, parts);
+        return done;
     }
 
     /** Plates and ingots of the head's material repair the tool. */

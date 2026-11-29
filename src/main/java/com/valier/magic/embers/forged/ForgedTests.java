@@ -56,7 +56,8 @@ import gregtech.api.util.GTRecipe;
  * the Tinker's Hammer; it swaps the handle for a steel rod (the old one comes back worn); it repairs a broken tool
  * with plates of its head's material.</li>
  * <li>Stats against the GregTech tool of the same material (by reflection: hammer for the pickaxe and shovel, saw for
- * the axe, the hammer's blow for the sword), never above, even twice folded with the best parts.</li>
+ * the axe, the hammer's blow for the sword): never above it twice folded with the best parts, never above 110% of it
+ * folded four times.</li>
  * <li>Broken, not lost: no harvest level, hand speed, no damage bonus, sockets resting but kept.</li>
  * <li>Traits from materials (Dawnstone, Starmetal, Duskmetal at half, Sunsteel); kindling smelts through the real
  * harvest event; radiant hurts the undead.</li>
@@ -295,16 +296,19 @@ final class ForgedTests {
         void stats() {
             String[] mats = { "Bronze", "Iron", "Steel", "StainlessSteel", "Titanium" };
             int compared = 0;
-            boolean allBelow = true;
+            boolean allBelow = true, beyond = false;
             StringBuilder why = new StringBuilder();
             for (String m : mats) {
                 Materials gm = Materials.get(m);
                 if (gm == null || gm == Materials._NULL || !ForgedMaterials.known(m)) continue;
-                for (int k = 0; k < 4; k++) {
-                    // the best this material can do: twice folded, a binding and a handle of it
+                for (int pass = 0; pass < 8; pass++) {
+                    // the best this material can do with a binding and a handle of it: twice folded (never above
+                    // the GT tool), then folded as far as it goes (never above the ceiling, 110%)
+                    int k = pass % 4, g = pass < 4 ? 2 : ForgedConfig.maxGrade;
+                    double bound = pass < 4 ? 1.0 : ToolStats.usesCeiling();
                     ItemStack head = ToolParts.make(k, m);
                     head.getTagCompound()
-                        .setInteger(ToolParts.GRADE, 2);
+                        .setInteger(ToolParts.GRADE, g);
                     ItemStack tool = ForgedTools
                         .assemble(head, ToolParts.make(ToolParts.BINDING, m), ToolParts.make(ToolParts.HANDLE, m));
                     ItemStack gt;
@@ -323,13 +327,17 @@ final class ForgedTests {
                         gLevel = gi.getHarvestLevel(gt, k == 1 ? "axe" : "pickaxe");
                     long gUses = gtUses(gt);
                     float fDmg = attack(tool), gDmg = gtCombat(gt);
-                    boolean ok = fLevel <= gLevel && fSpeed <= gSpeed + 1e-3
-                        && (gUses < 0 || ForgedTools.maxUses(tool) <= gUses)
-                        && (gDmg < 0 || fDmg <= gDmg + 1e-3);
-                    if (k == 3) ok = (gDmg < 0 || fDmg <= gDmg + 1e-3) && ForgedTools.maxUses(tool) <= gUses;
+                    boolean ok = fLevel <= gLevel && fSpeed <= gSpeed * bound + 1e-3
+                        && (gUses < 0 || ForgedTools.maxUses(tool) <= gUses * bound + 1)
+                        && (gDmg < 0 || fDmg <= gDmg * bound + 1e-3);
+                    if (k == 3) ok = (gDmg < 0 || fDmg <= gDmg * bound + 1e-3)
+                        && ForgedTools.maxUses(tool) <= gUses * bound + 1;
+                    if (pass >= 4 && k != 3 && fSpeed > gSpeed + 1e-3) beyond = true;
                     if (!ok) {
                         allBelow = false;
                         why.append(m)
+                            .append(" x")
+                            .append(g)
                             .append(' ')
                             .append(cls)
                             .append(": level ")
@@ -354,8 +362,25 @@ final class ForgedTests {
                 }
             }
             check(
-                compared >= 12 && allBelow,
-                "never above GT's tool of the same material, " + compared + " compared " + why);
+                compared >= 24 && allBelow,
+                "twice folded never above GT's tool of the same material, folded " + ForgedConfig.maxGrade
+                    + " times never above "
+                    + Math.round(ToolStats.usesCeiling() * 100)
+                    + "% of it, "
+                    + compared
+                    + " compared "
+                    + why);
+            check(
+                beyond || ForgedConfig.maxGrade <= 2,
+                "a head folded " + ForgedConfig.maxGrade + " times digs faster than GT's tool of its material");
+            check(
+                Math.abs(ToolStats.gradeFactor(0) - ForgedConfig.plainFactor) < 1e-9
+                    && Math.abs(ToolStats.gradeFactor(2) - 1.0) < 1e-9
+                    && Math.abs(ToolStats.gradeFactor(4) - ToolStats.usesCeiling()) < 1e-9,
+                "a plain head is " + Math.round(ForgedConfig.plainFactor * 100)
+                    + "% of the GT tool, two folds 100%, four "
+                    + Math.round(ToolStats.usesCeiling() * 100)
+                    + "%");
             ItemStack plain = ForgedTools.make(0, "Steel", "Steel", "Steel"), folded = ForgedTools
                 .assemble(fold(ToolParts.make(0, "Steel")), ToolParts.make(4, "Steel"), ToolParts.make(5, "Steel"));
             check(

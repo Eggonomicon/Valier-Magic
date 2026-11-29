@@ -25,8 +25,12 @@ public final class MagicConfig {
     // sockets
     public static int socketHeatBase = 300, socketMaxSlots = 8, socketGradeXpBase = 400;
     public static double socketHeatGrowth = 1.6, socketTierStep = 1.6, socketGradeStep = 0.15, socketHostStep = 0.1;
+    /** Each constellation's share of a multi-constellation gem's power with two, three and four constellations. */
+    public static double socketShare2 = 0.7, socketShare3 = 0.6, socketShare4 = 0.5;
 
     // structures
+    /** Add Valier Magic's own quest line to BetterQuesting by itself when it is missing or out of date. */
+    public static boolean questsAutoInstall = true;
     public static int structureClaimRadius = 4;
     public static long structureMaxInhabitedTicks = 12000;
     public static int structureMargin = 3;
@@ -125,6 +129,41 @@ public final class MagicConfig {
                 "Extra power per tier of the host (its tool or armour material)."));
         socketGradeXpBase = c
             .getInt("gradeXpBase", so, 400, 1, 1000000, "Use needed for grade II (III 3x, IV 7x, V 15x).");
+        socketShare2 = round4(
+            c.getFloat(
+                "share2",
+                so,
+                0.7f,
+                0.5f,
+                1f,
+                "Each constellation's share of a two-constellation gem's power (constellation forging, ZPM)."));
+        socketShare3 = round4(
+            c.getFloat(
+                "share3",
+                so,
+                0.6f,
+                0.34f,
+                1f,
+                "Each constellation's share of a three-constellation gem's power (Nova Crucible, UHV)."));
+        socketShare4 = round4(
+            c.getFloat(
+                "share4",
+                so,
+                0.5f,
+                0.25f,
+                1f,
+                "Each constellation's share of a four-constellation gem's power (Constellation Forge Prime, UXV)."));
+        String qu = "quests";
+        c.setCategoryComment(qu, "Valier Magic's BetterQuesting quest line (only used when BetterQuesting is loaded).");
+        questsAutoInstall = c.getBoolean(
+            "autoInstall",
+            qu,
+            true,
+            "At server start and after /bq_admin default load (e.g. after a pack update replaced DefaultQuests), add "
+                + "Valier Magic's own quests and quest line when they are missing or out of date. It touches only "
+                + "Valier Magic's own quest and line ids, never progress, writes nothing when they are current, and "
+                + "backs up the quest database to <world>/betterquesting/backup/valiermagic-<time> before any change. "
+                + "Off: install by hand with tools/install_quests.py or /vmagic quests install.");
         if (c.hasChanged()) c.save();
     }
 }

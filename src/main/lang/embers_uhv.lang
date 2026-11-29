@@ -1,0 +1,72 @@
+# Valier Embers, the UHV age (com.valier.magic.embers.uhv): names, tooltips, sets, traits, WAILA and the Ember-tab research.
+
+# ---- blocks and items
+tile.valiermagic.ember_singularity.name=Ember Singularity
+tile.valiermagic.singularity_edge.name=Ember Singularity
+tile.valiermagic.dawn_reactor_mk2.name=Dawn Reactor Mk II
+tile.valiermagic.dawn_reactor_edge.name=Dawn Reactor Mk II
+item.valiermagic.rune_aeon.name=Rune of Aeon
+item.valiermagic.rune_hollow.name=Rune of Hollow
+item.valiermagic.tool_part.core_starlight.of=%s Starlight Core
+
+# ---- tooltips and messages
+valiermagic.embers.forged.core.tip=A core: fit it into a finished tool at the Dawnstone Anvil. Its trait: %s, level %d
+valiermagic.embers.uhv.rune.aeon.effect=Aeon: the host's other effects come round %s%% sooner
+valiermagic.embers.uhv.rune.hollow.effect=Hollow: blows ignore %s%% of armour and absorption
+valiermagic.embers.uhv.core.refilled=The starlight core takes %s starlight (%s held)
+valiermagic.embers.uhv.nei.reactor=%s ember, %s a tick, %s starlight
+
+# ---- constellation sets
+valiermagic.socket.set.embers.supernova=Supernova
+valiermagic.socket.set.embers.supernova.tip=Supernova: blows land %s%% harder; every two seconds one bursts over up to %s monsters around for %s%% of it
+valiermagic.socket.set.embers.event_horizon=Event Horizon
+valiermagic.socket.set.embers.event_horizon.tip=Event Horizon: blows taken are %s%% lighter, and whatever strikes you is caught slow
+valiermagic.socket.set.embers.meridian=Meridian
+valiermagic.socket.set.embers.meridian.tip=Meridian: digs %s%% faster
+valiermagic.socket.set.embers.aurora=Aurora
+valiermagic.socket.set.embers.aurora.tip=Aurora (worn): Speed %s, Jump Boost %s, %s%% less fall damage
+
+# ---- forged-tool traits
+valiermagic.tool_trait.embers.cosmic=Cosmic
+valiermagic.tool_trait.embers.cosmic.tip=Under an open sky, day or night: up to %s%% faster mining and %s%% more damage
+valiermagic.tool_trait.embers.starlight_core=Starlight Core
+valiermagic.tool_trait.embers.starlight_core.tip=Starlight %s / %s: %s%% faster mining and %s%% more damage while it lasts
+
+# ---- WAILA
+valiermagic.embers.waila.uhv.singularity.rate=Throughput: up to %s ember a second in, and as much out
+valiermagic.embers.waila.uhv.singularity.linked=Sending bursts to %s, %s, %s
+valiermagic.embers.waila.uhv.singularity.unpowered=Linked to %s, %s, %s: a redstone signal sends bursts
+valiermagic.embers.waila.uhv.singularity.nolink=No burst target (link one with the Tinker's Hammer)
+valiermagic.embers.waila.uhv.singularity.second=This second: %s in, %s out
+valiermagic.embers.waila.uhv.singularity.bursts=Bursts sent: %s
+valiermagic.embers.waila.uhv.reactor.hybrid=Ember out; starlight in, to cool the core
+valiermagic.embers.waila.uhv.reactor.burning=Burning
+valiermagic.embers.waila.uhv.reactor.cooling=Stopped: no starlight to cool the core
+valiermagic.embers.waila.uhv.reactor.full=Stopped: its store is full and nothing takes the ember
+valiermagic.embers.waila.uhv.reactor.idle=Idle: put Wildfire Cores or Ember Crystal Clusters in
+valiermagic.embers.waila.uhv.reactor.fuel=%s: %s ember left, %s a tick
+valiermagic.embers.waila.uhv.reactor.coolant=Coolant: 1 starlight for every %s ember made
+valiermagic.embers.waila.uhv.reactor.stores=Ember stores beside it: %s
+valiermagic.embers.waila.uhv.reactor.made=Made %s ember
+
+# ---- research (Ember tab)
+valiermagic.embers.codex.page.ember_singularity=The Ember Singularity
+valiermagic.embers.codex.page.ember_singularity.desc=Sixteen Crystal Cells, pressed together round a UHV hull until they are one: the Ember Singularity holds a billion ember. Ember goes in and out on every block of it, as with any cell: receptors push in, emitters pull out, and bursts aimed at it land in it. Linked to a target with the Tinker's Hammer and given a redstone signal, it sends bursts of its own.
+valiermagic.embers.codex.note.ember_singularity=1,000,000,000 ember. At most 1,310,720 ember a second go in, and as much comes out, whatever the way; its own bursts are 655,360 (a UHV relay burst), once a second. It does no work and costs nothing while it waits. Broken, it keeps its ember in its item. Made in a UHV assembler: a UHV hull, 16 Crystal Cells, 8 Cosmic Sunsteel and 8 cosmic neutronium plates, 4 UHV circuits.
+valiermagic.embers.codex.page.dawn_reactor_mk2=The Dawn Reactor Mk II
+valiermagic.embers.codex.page.dawn_reactor_mk2.desc=The last of the reactors: a core that burns Wildfire Cores and Ember Crystal Clusters far hotter than any Activator, cooled by starlight. Without starlight it stops. Its ember goes into the stores beside it, a Singularity under it or a Crystal Cell, and emitters can pull from it; it never takes ember in.
+valiermagic.embers.codex.note.dawn_reactor_mk2=A Wildfire Core gives 655,360 ember at 16,384 a tick; a fresh cluster 163,840 at 8,192 a tick (a worn one less). One starlight of coolant for every 256 ember, pulled from any starlight store beside it or pushed in. It pushes at most 32,768 ember a tick. Nine fuel slots; pipes put fuel in. Made in a UHV assembler: a UHV hull, 8 Wildfire Cores, 4 Celestial Cores, 8 Cosmic Sunsteel and 4 cosmic neutronium plates, 4 UHV circuits.
+valiermagic.embers.codex.page.cosmic_frame=The Cosmic Frame
+valiermagic.embers.codex.page.cosmic_frame.desc=At UHV the Socket Frame is made of cosmic neutronium and Cosmic Sunsteel round a UHV circuit. At the Celestial Socketing Altar it raises a socket to UHV, socket tier X, and so lets a host hold UHV socketables; alone with a UV socketable it tunes it up to UHV.
+valiermagic.embers.codex.note.cosmic_frame=Made in a UHV assembler: 2 cosmic neutronium plates, a Cosmic Sunsteel plate and a UHV circuit. Raising a socket costs about 27,500 ember and 1,370 starlight. Every augment is raised to UHV in the same assembler.
+valiermagic.embers.codex.page.cosmic_runes=Cosmic Runes
+valiermagic.embers.codex.page.cosmic_runes.desc=Cut from cosmic neutronium at the Rune Scribe, the UHV runes. The Rune of Aeon slows time on its host, so the host's other effects come round sooner: the Bell rings, the booster fires and the steps come again in less time. The Rune of Hollow makes blows pass through armour and absorption as if they were thinner.
+valiermagic.embers.codex.note.cosmic_runes=Aeon at UHV halves the host's cooldowns, and never more, however many. Hollow at UHV ignores half of the target's armour and absorption, and never more than doubles a blow. A tier-9 rune costs about 20,600 ember and 1,030 starlight; the Rune Scribe now holds that much.
+valiermagic.embers.codex.page.constellation_sets=Constellation Sets
+valiermagic.embers.codex.page.constellation_sets.desc=Five socketables of both arts in one host wake a constellation set. Supernova (Caster Orb, Focal Lens, Rune of Hollow, Discidia, Vorux): harder blows that burst over the monsters around. Event Horizon (Rune of Warding, Shifting Scales, Rune of Aeon, Armara, Aevitas): lighter blows taken, and attackers caught slow. Meridian (Superheater, Blasting Core, Rune of Haste, Horologium, Mineralis): faster digging. Aurora (Winding Gears, Rocket Booster, Rune of Flight Step, Vicio, Ulteria): swift and light on your feet.
+valiermagic.embers.codex.note.constellation_sets=At UHV power: Supernova +50% and a burst of 30% over up to 6 monsters every two seconds; Event Horizon -30%; Meridian +50% mining speed; Aurora Speed II, Jump Boost II, half fall damage. A host needs five sockets for a set.
+valiermagic.embers.codex.page.starlight_core=The Starlight Core
+valiermagic.embers.codex.page.starlight_core.desc=A core of Cosmic Sunsteel that holds starlight, fitted into a finished forged tool at the Dawnstone Anvil like any part. While it holds starlight the tool digs faster and hits harder, and every block and blow takes a little of it. Hold the tool (or the core) to an Astral Forge or a Celestial Socketing Altar and right-click to fill it from the machine's starlight. Cosmic Sunsteel heads are made in a UHV assembler and carry the cosmic trait: faster and harder under any open sky.
+valiermagic.embers.codex.note.starlight_core=It holds 4,000 starlight: 2 a block, 6 a strengthened hit; up to +30% mining speed and +30% damage. Swapped out, it keeps its starlight. Made in a UHV assembler: 4 Cosmic Sunsteel plates, 2 Celestial Cores and a UHV circuit.
+valiermagic.embers.codex.page.uhv_augments=Augments of the UHV Age
+valiermagic.embers.codex.page.uhv_augments.desc=At UHV every augment rises a tier in the UHV assembler, on cosmic neutronium and Cosmic Sunsteel round a UHV circuit: a UHV augment is about 69 times as strong as a Steam one, and every effect is capped below what that would give unchecked.

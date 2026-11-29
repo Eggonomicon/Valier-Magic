@@ -13,7 +13,8 @@ import net.minecraftforge.oredict.OreDictionary;
  * The forged-tool part API (agreed with Valier Sorcery, whose starlight infusion writes traits onto parts).
  * <ul>
  * <li>One item, {@code valiermagic:tool_part}; its damage value is the part's kind: 0 pickaxe head, 1 axe head, 2
- * shovel head, 3 sword head, 4 binding, 5 handle.</li>
+ * shovel head, 3 sword head, 4 binding, 5 handle; and the heads later ages add (LuV: 6 hammer head, 7 excavator head),
+ * which are made in GregTech machines only (no part stamps).</li>
  * <li>NBT on the stack: {@code {Kind, Material, Traits:[{Id, Level}]}}. {@code Material} is a GregTech material name
  * ({@code Materials.mName}) or a Werkstoff's ore dictionary name ("Dawnstone", "Sunsteel"); see
  * {@link ForgedMaterials}. {@code Traits} are the traits added to the part (etched runes, Sorcery's infusions); the
@@ -23,30 +24,45 @@ import net.minecraftforge.oredict.OreDictionary;
  * <li>A GregTech rod ({@code stick<Material>}, wooden sticks too) counts as a plain handle and a GT ring
  * ({@code ring<Material>}) as a plain binding of its material. Heads are only ours: GregTech has no pickaxe, axe,
  * shovel or sword heads in this pack. {@link #asPart} turns a rod or ring into our item, so traits can be added.</li>
+ * <li>The fourth part (ZPM on): an <b>ember core</b>, kind {@link #CORE}, its own item ({@link #coreItem}, set by the
+ * age that makes it) with the same NBT. It is set into a finished tool at the Dawnstone Anvil (a fourth entry of the
+ * tool's parts), holds one added trait at full strength and gives its material's traits at half. It is not cast or
+ * stamped, so it stays outside {@link #KINDS} (the {@code tool_part} item's kinds).</li>
  * </ul>
  */
 public final class ToolParts {
 
     private ToolParts() {}
 
+    /** {@code KINDS}: the kinds with part stamps (the v1 heads, binding, handle); {@code ALL_KINDS}: every kind. */
     public static final int HEAD_PICKAXE = 0, HEAD_AXE = 1, HEAD_SHOVEL = 2, HEAD_SWORD = 3, BINDING = 4, HANDLE = 5,
-        KINDS = 6;
+        KINDS = 6,
+        // later ages' heads (LuV), made in GregTech machines only; kinds 6 and 7 are cores (ZPM's ember core is its own
+        // item, UHV's starlight core a tool_part of kind 7), so the heads are 8 and 9
+        HEAD_HAMMER = 8, HEAD_EXCAVATOR = 9, ALL_KINDS = 10;
+    /** The ember core (see the class comment): not a {@code tool_part} kind, so {@code CORE >= KINDS}. */
+    public static final int CORE = 6;
     /** Kind names, as in the research events {@code embers.tool.part.<name>} and lang keys. */
     public static final String[] KIND_NAMES = { "head_pickaxe", "head_axe", "head_shovel", "head_sword", "binding",
-        "handle" };
+        "handle", "ember_core", "core_starlight", "head_hammer", "head_excavator" };
+    /** Materials whose hammer and excavator heads are listed in the creative tab and NEI (the ages add theirs). */
+    public static final java.util.List<String> EXTRA_HEAD_SAMPLES = new java.util.concurrent.CopyOnWriteArrayList<>();
     public static final String KIND = "Kind", MATERIAL = "Material", TRAITS = "Traits", ID = "Id", LEVEL = "Level",
         GRADE = "Grade", WORN = "Worn";
 
     /** The {@code valiermagic:tool_part} item (set in preInit). */
     public static Item item;
+    /** The ember core item (set in preInit by the age that makes it, ZPM), or null. */
+    public static Item coreItem;
 
     public static boolean isHead(int kind) {
-        return kind >= HEAD_PICKAXE && kind <= HEAD_SWORD;
+        return kind >= HEAD_PICKAXE && kind <= HEAD_SWORD || kind == HEAD_HAMMER || kind == HEAD_EXCAVATOR;
     }
 
-    /** A new part of {@code material} with no traits. */
+    /** A new part of {@code material} with no traits (an ember core for {@link #CORE}; null if there is none). */
     public static ItemStack make(int kind, String material) {
-        ItemStack s = new ItemStack(item, 1, kind);
+        if (kind == CORE && coreItem == null) return null;
+        ItemStack s = kind == CORE ? new ItemStack(coreItem) : new ItemStack(item, 1, kind);
         NBTTagCompound t = new NBTTagCompound();
         t.setInteger(KIND, kind);
         t.setString(MATERIAL, material);
@@ -60,6 +76,11 @@ public final class ToolParts {
         return s != null && item != null && s.getItem() == item;
     }
 
+    /** An ember core ({@link #CORE})? */
+    public static boolean isCoreItem(ItemStack s) {
+        return s != null && coreItem != null && s.getItem() == coreItem;
+    }
+
     /** The part kind: our part's, 5 for a GT rod, 4 for a GT ring; -1 if the stack is not a part. */
     public static int kind(ItemStack s) {
         if (s == null || s.getItem() == null) return -1;
@@ -67,8 +88,11 @@ public final class ToolParts {
             int k = s.hasTagCompound() && s.getTagCompound()
                 .hasKey(KIND) ? s.getTagCompound()
                     .getInteger(KIND) : s.getItemDamage();
-            return k >= 0 && k < KINDS && material(s) != null ? k : -1;
+            return (k >= 0 && k < KINDS || k == HEAD_HAMMER || k == HEAD_EXCAVATOR || isCore(k)) && material(s) != null
+                ? k
+                : -1;
         }
+        if (isCoreItem(s)) return material(s) != null ? CORE : -1;
         String[] gt = gtPart(s);
         return gt == null ? -1 : Integer.parseInt(gt[0]);
     }
@@ -76,7 +100,7 @@ public final class ToolParts {
     /** The part's material, or null if it is not a part (or its material has no tool stats). */
     public static String material(ItemStack s) {
         if (s == null || s.getItem() == null) return null;
-        if (isPartItem(s)) {
+        if (isPartItem(s) || isCoreItem(s)) {
             String m = s.hasTagCompound() ? s.getTagCompound()
                 .getString(MATERIAL) : "";
             return ForgedMaterials.known(m) ? m : null;
@@ -89,7 +113,7 @@ public final class ToolParts {
     public static ItemStack asPart(ItemStack s) {
         int k = kind(s);
         if (k < 0) return null;
-        if (isPartItem(s)) {
+        if (isPartItem(s) || isCoreItem(s)) {
             ItemStack one = s.copy();
             one.stackSize = 1;
             return one;
@@ -97,7 +121,7 @@ public final class ToolParts {
         return make(k, material(s));
     }
 
-    /** Times this head was folded (0-2). */
+    /** Times this head was folded (0 to {@link ToolStats#MAX_GRADE}). */
     public static int grade(ItemStack part) {
         return part != null && part.hasTagCompound() ? part.getTagCompound()
             .getInteger(GRADE) : 0;
@@ -111,7 +135,7 @@ public final class ToolParts {
 
     /** The traits added to this part (not its material's), as stored: [{Id, Level}]; empty for GT rods and rings. */
     public static NBTTagList traits(ItemStack part) {
-        if (!isPartItem(part) || !part.hasTagCompound()) return new NBTTagList();
+        if (!isPartItem(part) && !isCoreItem(part) || !part.hasTagCompound()) return new NBTTagList();
         return part.getTagCompound()
             .getTagList(TRAITS, 10);
     }
@@ -130,9 +154,71 @@ public final class ToolParts {
     /** A part item back from a tool's entry. */
     static ItemStack fromEntry(NBTTagCompound e) {
         int k = e.getInteger(KIND);
-        ItemStack s = new ItemStack(item, 1, Math.max(0, Math.min(KINDS - 1, k)));
+        ItemStack s = k == CORE && coreItem != null ? new ItemStack(coreItem)
+            : new ItemStack(
+                item,
+                1,
+                isCore(k) || k == HEAD_HAMMER || k == HEAD_EXCAVATOR ? k : Math.max(0, Math.min(KINDS - 1, k)));
         s.setTagCompound((NBTTagCompound) e.copy());
         return s;
+    }
+
+    // ---- cores: part kinds beyond the three a tool is built from (later ages)
+
+    /**
+     * A core kind: a part fitted into a finished forged tool at the Dawnstone Anvil (through the swap path, which adds
+     * a part the tool lacks), one of each kind, on the same {@code tool_part} item with damage value = its kind. A core
+     * carries its own trait ({@link #traitId} at {@link #level}, at full strength in the tool) besides its material's
+     * (at half, as a binding's). Kinds are {@link #KINDS} or more: UHV's starlight core is 7 (6 is left for ZPM's ember
+     * core). Registered in preInit by the age that adds it.
+     */
+    public static final class Core {
+
+        public final int kind;
+        public final String name, traitId;
+        public final int level;
+
+        Core(int kind, String name, String traitId, int level) {
+            this.kind = kind;
+            this.name = name;
+            this.traitId = traitId;
+            this.level = level;
+        }
+    }
+
+    private static final Map<Integer, Core> CORES = new java.util.TreeMap<>();
+
+    /** Registers a core kind (lang {@code item.valiermagic.tool_part.<name>.of}, icon {@code part_<name>}). */
+    public static synchronized Core addCore(int kind, String name, String traitId, int level) {
+        if (kind < KINDS || CORES.containsKey(kind))
+            throw new IllegalArgumentException("tool part core kind " + kind + " is taken");
+        Core c = new Core(kind, name, traitId, level);
+        CORES.put(kind, c);
+        return c;
+    }
+
+    /** The core of this kind, or null (not a core). */
+    public static Core core(int kind) {
+        return CORES.get(kind);
+    }
+
+    public static boolean isCore(int kind) {
+        return CORES.containsKey(kind);
+    }
+
+    /** The registered cores, by kind. */
+    public static java.util.Collection<Core> cores() {
+        return java.util.Collections.unmodifiableCollection(CORES.values());
+    }
+
+    /**
+     * The kind's name: {@link #KIND_NAMES} for the cast kinds and heads, the core's name for a core ("?" otherwise).
+     */
+    public static String kindName(int kind) {
+        if (kind >= 0 && kind < KINDS || kind == HEAD_HAMMER || kind == HEAD_EXCAVATOR) return KIND_NAMES[kind];
+        Core c = CORES.get(kind);
+        if (c != null) return c.name;
+        return kind == CORE ? KIND_NAMES[CORE] : "?";
     }
 
     // ---- GregTech rods and rings, by ore dictionary name (looked up once per item and damage value)

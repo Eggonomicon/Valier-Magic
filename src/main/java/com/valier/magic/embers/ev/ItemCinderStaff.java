@@ -63,7 +63,8 @@ public class ItemCinderStaff extends ItemSimple implements com.valier.magic.sock
     /** Throws a cinder at {@code charge} (0..1; under a quarter does nothing). False if nothing was thrown. */
     public boolean blast(EntityPlayer p, ItemStack stack, double charge) {
         if (charge < 0.25) return false;
-        if (!EvEffects.ready(last, p, EvConfig.staffCooldown)) return false;
+        if (!EvEffects.ready(last, p, com.valier.magic.socket.SocketCooldowns.scaled(stack, EvConfig.staffCooldown)))
+            return false;
         if (!EmberItems.take(p, EvConfig.staffEmber * charge, false)) return false;
         EvBeam.Hit hit = EvBeam.trace(p, EvConfig.staffRange);
         double r = Math.max(1, EvConfig.staffRadius * charge);

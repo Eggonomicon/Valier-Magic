@@ -77,6 +77,37 @@ BLOCK_MODELS = {
     'astral_edge_straight': ('field_chart_edge', None),
     'astral_edge_corner': ('field_chart_corner', None),
     'celestial_socketing_altar': ('knowledge_table', None),
+    # batch 5 (IV), Embers half; a tuple of upstream models is merged into one model (the beam cannon's base and gun)
+    'ember_turbine': ('steam_engine', None),
+    'turbine_edge_straight': ('advanced_edge', None),
+    'turbine_edge_corner': ('advanced_corner', None),
+    'archaic_geyser': ('archaic_geysir', None),
+    'geyser_tap': ('ember_funnel', None),
+    'beam_cannon': (('beam_cannon_base', 'beam_cannon_gun'), None),
+    # ZPM (Embers): the Ember Infusion Matrix and its edges
+    'ember_infusion_matrix': ('cinder_plinth', None),
+    'matrix_edge_straight': ('advanced_edge', None),
+    'matrix_edge_corner': ('advanced_corner', None),
+    # UV age (Valier Embers, embers.uv)
+    'starfire_reactor': ('refinery_combiner', {'brick': 'embers:blocks/ashen_brick'}),
+    'starfire_edge_straight': ('advanced_edge', {'4': 'embers:blocks/ashen_brick'}),
+    'starfire_edge_corner': ('advanced_corner', {'3': 'embers:blocks/ashen_brick'}),
+    'ember_charger_mk2': ('charger', {'1': 'embers:blocks/silver_plating', '4': 'embers:blocks/dawnstone_bars'}),
+    # UHV (Embers): the Ember Singularity and the Dawn Reactor Mk II, each a centre and two edge shapes
+    'ember_singularity': ('mech_core', {'0': 'embers:blocks/archaic_edge', '1': 'embers:blocks/crystal_center_top',
+                                        'particle': 'embers:blocks/crystal_center_top'}),
+    'singularity_edge_straight': ('advanced_edge', {'4': 'embers:blocks/archaic_bricks'}),
+    'singularity_edge_corner': ('advanced_corner', {'3': 'embers:blocks/archaic_bricks'}),
+    'dawn_reactor_mk2': ('boiler_base', {'detail': 'embers:blocks/ashen_brick', 'particle': 'embers:blocks/ashen_brick'}),
+    'dawn_reactor_edge_straight': ('inferno_forge_edge', {'front': 'embers:blocks/ashen_brick',
+                                                           'particle': 'embers:blocks/ashen_brick'}),
+    'dawn_reactor_edge_corner': ('inferno_forge_corner_top', {'dawnstone_main': 'embers:blocks/ashen_brick',
+                                                              'particle': 'embers:blocks/ashen_brick'}),
+    # batch 6 (LuV, Embers half)
+    'dawn_reactor': ('cinder_plinth', None),
+    'dawn_edge_straight': ('advanced_edge', None),
+    'dawn_edge_corner': ('advanced_corner', None),
+    'ember_charger': ('charger', {'4': 'embers:blocks/dawnstone_plate', 'particle': 'embers:blocks/dawnstone_plate'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -96,6 +127,14 @@ ITEM_TEXTURES = [
     'aspectus_copper', 'aspectus_lead', 'aspectus_silver', 'eldritch_insignia', 'intelligent_apparatus', 'focal_lens',
     'shifting_scales', 'wildfire_core', 'ashen_cloak_chest', 'ashen_cloak_legs', 'ashen_cloak_boots',
     'ember_crystal_cluster', 'ashen_cloth',
+    # batch 5 (IV)
+    'tyrfing',
+    # ZPM (Embers): the ember core and the starlit parts (tinted)
+    'core_stone', 'spark_plug', 'crystal_lenses', 'glimmer_shard',
+    # UV age
+    'ember_cartridge', 'glimmer_shard',
+    # batch 6 (LuV)
+    'ember_cartridge', 'jet_augment', 'inflictor_gem',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',
@@ -228,9 +267,16 @@ def main():
     # models
     copied = set()
     for ours, (theirs, overrides) in BLOCK_MODELS.items():
-        src = os.path.join(up, 'models', 'block', theirs + '.json')
-        with open(src, encoding='utf-8') as f:
-            m = json.load(f)
+        pieces = theirs if isinstance(theirs, tuple) else (theirs,)
+        m = {'textures': {}, 'elements': []}
+        for part in pieces:  # merged: every part's elements, the first part's texture of a name wins
+            with open(os.path.join(up, 'models', 'block', part + '.json'), encoding='utf-8') as f:
+                pm = json.load(f)
+            for var, ref in pm.get('textures', {}).items():
+                m['textures'].setdefault(var, ref)
+            m['elements'].extend(pm.get('elements', []))
+        source = ' + '.join('models/block/' + part + '.json' for part in pieces)
+        source += ' (merged, texture names rewritten)' if len(pieces) > 1 else ' (texture names rewritten)'
         textures = dict(m.get('textures', {}))
         if overrides:
             textures.update(overrides)
@@ -248,8 +294,7 @@ def main():
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(model, f, indent=1)
-        rows.append(('models/block/' + SCHOOL + '/' + ours + '.json', 'models/block/' + theirs + '.json (texture names rewritten)',
-                     sha(dst)))
+        rows.append(('models/block/' + SCHOOL + '/' + ours + '.json', source, sha(dst)))
 
     for t in BLOCK_TEXTURES:
         dst = 'textures/blocks/' + SCHOOL + '/' + t + '.png'

@@ -12,11 +12,15 @@ import com.valier.magic.embers.hybrid.TileDawnstoneAnvil;
  * <ul>
  * <li><b>Assembling:</b> a head on the anvil (the host slot), a binding and a handle beside it (our parts, or a GT ring
  * and rod): one strike makes the tool. The first tool a player assembles fires {@code embers.tool.made}.</li>
- * <li><b>Swapping:</b> a forged tool and a new part (a head of the tool's kind, a binding or a handle): the part goes
- * in and the old one comes back worn (to the striker, else beside the tool, else on top of the anvil). The tool keeps
- * its sockets, its spent share of uses and its broken state.</li>
+ * <li><b>Swapping:</b> a forged tool and a new part (a head of the tool's kind, a binding, a handle or an ember core):
+ * the part goes in and the old one comes back worn (to the striker, else beside the tool, else on top of the anvil).
+ * The tool keeps its sockets, its spent share of uses and its broken state. An ember core also goes into a tool
+ * without one; then nothing comes back.</li>
  * <li><b>Repair:</b> a forged tool and plates or ingots of its head's material: each strike uses one and gives back a
  * quarter of its uses; a broken tool works again.</li>
+ * <li><b>Reinforcing:</b> a forged tool and the Reinforcing Mesh of its next level (I, II, III, made at MV, HV and EV):
+ * one strike weaves it in and the tool's wear drops by a quarter more. It lives on the tool, through any part swap.
+ * Fires {@code embers.tool.reinforced}.</li>
  * </ul>
  * The anvil's own work (an Ancient Motive Core lets the tool take heat, Ember Crystals temper it) works on forged
  * tools as on any host.
@@ -27,7 +31,7 @@ final class ForgedAnvil implements TileDawnstoneAnvil.Extension {
         EXTRA = TileDawnstoneAnvil.EXTRA;
 
     /** Self-tests: work done. */
-    static int assembled, swapped, repaired;
+    static int assembled, swapped, repaired, reinforced;
 
     @Override
     public boolean accepts(TileDawnstoneAnvil anvil, int slot, ItemStack s) {
@@ -37,7 +41,8 @@ final class ForgedAnvil implements TileDawnstoneAnvil.Extension {
         if (slot == HOST) return ToolParts.isHead(k) && ToolParts.isPartItem(s);
         if (slot == MATERIAL) {
             if (k == ToolParts.BINDING || k == ToolParts.HANDLE) return true;
-            if (tool) return ForgedTools.canSwap(host, s) || ForgedTools.isRepairMaterial(host, s);
+            if (tool) return ForgedTools.canSwap(host, s) || ForgedTools.isRepairMaterial(host, s)
+                || ItemReinforcingMesh.level(s) > 0;
             return false;
         }
         return slot == EXTRA && (k == ToolParts.BINDING || k == ToolParts.HANDLE);
@@ -77,12 +82,25 @@ final class ForgedAnvil implements TileDawnstoneAnvil.Extension {
         if (!ForgedTools.isTool(host) || mat == null) return false;
         // swapping a part
         if (ToolParts.kind(mat) >= 0 && ForgedTools.canSwap(host, mat)) {
+            boolean had = ForgedTools.part(host, ToolParts.kind(mat)) != null;
             ItemStack old = ForgedTools.swap(host, mat);
-            if (old == null) return false;
-            anvil.decrStackSize(MATERIAL, 1);
-            giveBack(anvil, striker, old);
+            if (old == null && had) return false;
+            anvil.decrStackSize(MATERIAL, 1); // a part the tool lacked (an ember core) went in: nothing comes back
+            if (old != null) giveBack(anvil, striker, old);
             anvil.setInventorySlotContents(HOST, host); // syncs the changed tool
             swapped++;
+            return true;
+        }
+        // reinforcing: the mesh of the tool's next level
+        int mesh = ItemReinforcingMesh.level(mat);
+        if (mesh > 0) {
+            ItemStack up = ForgedTools.withReinforcement(host, mesh);
+            if (up == null) return false;
+            anvil.decrStackSize(MATERIAL, 1);
+            anvil.setInventorySlotContents(HOST, up);
+            reinforced++;
+            EntityPlayer p = striker != null ? striker : anvil.ownerOnline();
+            if (p != null) Codex.event(p, "embers.tool.reinforced");
             return true;
         }
         // repairing
@@ -128,6 +146,12 @@ final class ForgedAnvil implements TileDawnstoneAnvil.Extension {
             return bindingAndHandle(anvil) != null ? "assemble" : "parts";
         if (!ForgedTools.isTool(host)) return null;
         if (mat != null && ToolParts.kind(mat) >= 0 && ForgedTools.canSwap(host, mat)) return "swap";
+        int mesh = ItemReinforcingMesh.level(mat);
+        if (mesh > 0) {
+            int r = ForgedTools.reinforcement(host);
+            if (r >= ForgedTools.MAX_REINFORCED) return "reinforced_max";
+            return mesh == r + 1 ? "reinforce" : "reinforce_level";
+        }
         if (mat != null && ForgedTools.isRepairMaterial(host, mat))
             return ForgedTools.needsRepair(host) ? "repair" : "repaired";
         if (mat == null && ForgedTools.isBroken(host)) return "broken";

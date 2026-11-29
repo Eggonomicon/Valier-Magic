@@ -35,6 +35,50 @@ Rules every new piece follows:
 - **Starmetal is MV:** its ingots need GT's EBF at 1800 K, so LV hybrids use Sorcery's crystals and gems, or Starmetal
   dust once liquid starlight exists, and Starmetal plates appear from MV.
 
+## The user's decisions (28 Nov)
+
+The user answered the open questions:
+
+1. **Quests after a pack update:** the mod re-adds its own quest line at server start, behind the config option
+   `quests.autoInstall` (on by default). It only adds or updates Valier Magic's own quests and line (fixed ids) and
+   never touches anyone else's quests or players' progress. It writes nothing when they are already current, and
+   backs up the quest database (`<world>/betterquesting/backup/valiermagic-<time>`) before any change. It runs on
+   the server after BetterQuesting loads, and again after `/bq_admin default load`. `tools/install_quests.py` stays
+   as the manual fallback. *Built.*
+2. **Multi-constellation gems:** each constellation at 70% in a two-constellation gem, 60% in a three-constellation
+   gem; such a gem counts toward the sets of every constellation it carries. *The socket core is built
+   (`sockets.share2/3/4`); the stations that make the gems (constellation forging at ZPM, the Nova Crucible at UHV,
+   the Constellation Forge Prime at UXV) come with those batches.*
+3. **Above EV,** socketing happens only at the Celestial Socketing Altar; the Socketing Table stops at EV. *Built.*
+4. **Forged tools reach 110% of the nearest GregTech tool:** a plain head gives 85%, two folds match the GT tool and
+   four folds reach 110% (speed, damage and uses), since forging costs ember and starlight. The folds past the GT
+   tool add no sockets. *Built.*
+5. **Old books** (the Ancient Codex, the Astral Tome) turn into the Confluence Codex when used; creative mode keeps
+   them. *Built.*
+6. **UXV alloys** stay in the Plasma Forge.
+7. **Starbore** vein mining breaks at most 12 extra ore blocks per break. *Built.*
+8. The "Table only" doc comment is left for the user to resolve.
+
+### Unbreakable forged tools (the user: "like Tinkers has")
+
+The user decided: it lives on the whole tool, as in Tinkers, and full Unbreakable comes at UV.
+
+- **Reinforced I, II and III** are woven into a forged tool at the Dawnstone Anvil: the tool, the Reinforcing Mesh of
+  its next level beside it, and one strike of the Tinker's Hammer. Mesh I is made in a GregTech assembler at MV
+  (aluminium, Duskmetal, an MV circuit), mesh II at HV (stainless steel, Starmetal, an HV circuit) and mesh III at EV
+  (titanium, Sunsteel, an EV circuit). Each level cuts the tool's wear by a quarter, so Reinforced III wears a quarter
+  as fast. The wear is counted exactly: the part of a use a tool owes carries over to the next use.
+- **Eternal** is Valier Sorcery's step at UV on the Celestial Crafting Altar, with a UV circuit gate, for 32,000
+  starlight and 16,000 ember. It takes a Reinforced III tool and makes it Eternal, mending it as it does. An Eternal
+  tool never wears or breaks; its name and tooltip say "Unbreakable", and so does WAILA for it in a machine.
+- **On the tool, not a part:** the Reinforced level and Eternal are kept in the tool's own data, so they stay through
+  every part swap (head, binding, handle or core).
+- **API for Sorcery:** `ForgedTools.reinforcement`, `withReinforcement`, `MAX_REINFORCED`, `withEternal` and
+  `isUnbreakable`.
+- **Other systems:** sockets still take heat and level with use. Starbore vein mining still breaks blocks as the
+  player, so claims and protection still apply. GregTech's tools and their wear are untouched.
+- **Tests:** `embers.forged.reinforced`.
+
 ## The expanded socket system
 
 Sockets become the long thread through every age: each socket has a tier, opened at a station of that GT age, and a
@@ -465,7 +509,7 @@ comes together in GTNH's last materials, made in the Forge of the Gods.
 | Throne of Stars | altar | Sorcery | the last altar: a mantle of all sixteen constellations | UXV circuits |
 | Confluence Ascendant | equipment | both | the last armour: each piece takes a socket of every family, and the four together wake every hybrid set | Confluent Magmatter |
 | The Last Hammer | equipment | Embers | the final forged tool, every trait in one | Confluent Magmatter |
-| Socket tier XIV, star-matter and magmatter runes | sockets, runes | both | the last socket tier; runes of Nova, Hearth and Ending | star matter, magmatter plates |
+| Socket tier XIV, star-matter and magmatter runes | sockets, runes | both | the last socket tier; runes of Nova, Hearth and Eternity | star matter, magmatter plates |
 | Starlight Generator Mk XIII | generator | Sorcery | 536,870,912 EU/t at full night (UXV at one amp) | UXV hull, UXV circuit |
 | Ascension | research, quest | both | the capstone of the research map and the quest line | everything above |
 

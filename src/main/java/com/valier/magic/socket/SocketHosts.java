@@ -47,7 +47,9 @@ public final class SocketHosts {
     private SocketHosts() {}
 
     public static final String LEVEL = "Level", HEAT = "Heat", GEMS = "Gems", TIERS = "Tiers", ID = "Id", SLOT = "Slot",
-        TIER = "Tier", GRADE = "Grade", XP = "Xp", QUALITY = "Q", GROWTH = "G", KEPT = "K", ITEM = "Item";
+        TIER = "Tier", GRADE = "Grade", XP = "Xp", QUALITY = "Q", GROWTH = "G", KEPT = "K", ITEM = "Item",
+        /** The extra gem type ids of a multi-constellation gem (a list of strings). */
+        EXTRAS = "X";
     /** Share of a gem's Xp a tempering takes when the gem keeps none of it ({@link ISocketable#xpKeptOnTemper} 0). */
     public static final double TEMPER_XP_LOSS = 0.2;
 
@@ -56,15 +58,20 @@ public final class SocketHosts {
 
         public final SocketType type;
         public final int slot, tier, grade;
+        /** Power per constellation it carries (the gem's power times {@link SocketTypes#share}). */
         public final double quality, power;
+        /** The other constellations a multi-constellation gem carries (empty for most). */
+        public final List<SocketType> extras;
 
-        Socketed(SocketType type, int slot, int tier, int grade, double quality, double power) {
+        Socketed(SocketType type, int slot, int tier, int grade, double quality, double power,
+            List<SocketType> extras) {
             this.type = type;
             this.slot = slot;
             this.tier = tier;
             this.grade = grade;
             this.quality = quality;
             this.power = power;
+            this.extras = extras;
         }
     }
 
@@ -453,6 +460,12 @@ public final class SocketHosts {
         g.setDouble(QUALITY, is == null ? 1 : is.quality(socketable));
         g.setDouble(GROWTH, is == null ? 1 : is.growth(socketable));
         g.setDouble(KEPT, is == null ? 1 : is.xpKeptOnTemper(socketable));
+        List<SocketType> extras = SocketTypes.extras(socketable);
+        if (!extras.isEmpty()) {
+            NBTTagList x = new NBTTagList();
+            for (SocketType e : extras) x.appendTag(new net.minecraft.nbt.NBTTagString(e.id));
+            g.setTag(EXTRAS, x);
+        }
         ItemStack one = socketable.copy();
         one.stackSize = 1;
         g.setTag(ITEM, one.writeToNBT(new NBTTagCompound()));
@@ -516,10 +529,28 @@ public final class SocketHosts {
             if (type == null) continue;
             int tier = g.getInteger(TIER), grade = Math.max(1, g.getInteger(GRADE));
             double q = g.hasKey(QUALITY) ? g.getDouble(QUALITY) : 1.0;
-            double pw = SocketPower.power(tier, grade, hostTier) * q;
-            list.add(new Socketed(type, g.hasKey(SLOT) ? g.getInteger(SLOT) : i, tier, grade, q, pw));
-            power.merge(type, pw, Double::sum);
-            count.merge(type, 1, Integer::sum);
+            // a multi-constellation gem works as each of its constellations, at a share of its power
+            List<SocketType> types = new ArrayList<>();
+            types.add(type);
+            NBTTagList x = g.getTagList(EXTRAS, 8);
+            for (int k = 0; k < x.tagCount() && types.size() < SocketTypes.MAX_CONSTELLATIONS; k++) {
+                SocketType e = SocketTypes.get(x.getStringTagAt(k));
+                if (e != null && !types.contains(e)) types.add(e);
+            }
+            double pw = SocketPower.power(tier, grade, hostTier) * q * SocketTypes.share(types.size());
+            list.add(
+                new Socketed(
+                    type,
+                    g.hasKey(SLOT) ? g.getInteger(SLOT) : i,
+                    tier,
+                    grade,
+                    q,
+                    pw,
+                    Collections.unmodifiableList(types.subList(1, types.size()))));
+            for (SocketType ty : types) {
+                power.merge(ty, pw, Double::sum);
+                count.merge(ty, 1, Integer::sum);
+            }
         }
         List<Active> actives = new ArrayList<>();
         for (Map.Entry<SocketType, Double> e : power.entrySet())

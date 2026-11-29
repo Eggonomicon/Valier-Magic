@@ -143,6 +143,15 @@ public final class SocketEvents {
         Cost.add("Sockets", t0);
     }
 
+    /** "Constellations: A, B (70% each)". */
+    static String extrasLine(SocketType primary, List<SocketType> extras, double share) {
+        StringBuilder names = new StringBuilder(StatCollector.translateToLocal(primary.nameKey));
+        for (SocketType t : extras) names.append(", ")
+            .append(StatCollector.translateToLocal(t.nameKey));
+        return StatCollector
+            .translateToLocalFormatted("valiermagic.socket.constellations", names, Math.round(share * 100));
+    }
+
     /** Player's computer only (the event only fires there). */
     @SubscribeEvent
     public void tooltip(ItemTooltipEvent e) {
@@ -161,10 +170,13 @@ public final class SocketEvents {
                     StatCollector.translateToLocal("valiermagic.socket.kind." + asGem.kind.name()),
                     SocketPower.tierName(tier),
                     SocketPower.gradeName(grade)));
+            List<SocketType> extras = SocketTypes.extras(s);
+            double share = SocketTypes.share(1 + extras.size());
             lines.add(
                 EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
                     "valiermagic.socket.power",
-                    String.format("%.2f", SocketPower.tierBase(tier) * SocketPower.gradeMult(grade) * q)));
+                    String.format("%.2f", SocketPower.tierBase(tier) * SocketPower.gradeMult(grade) * q * share)));
+            if (!extras.isEmpty()) lines.add(EnumChatFormatting.AQUA + extrasLine(asGem, extras, share));
         }
         if (!SocketHosts.hasHeat(s)) return;
         int lv = SocketHosts.level(s), max = SocketHosts.maxSlots(s);
@@ -199,6 +211,8 @@ public final class SocketEvents {
                     + SocketPower.gradeName(g.grade)
                     + ") x"
                     + String.format("%.2f", g.power));
+            if (!g.extras.isEmpty()) lines.add(
+                EnumChatFormatting.AQUA + "  " + extrasLine(g.type, g.extras, SocketTypes.share(1 + g.extras.size())));
         }
         for (SocketHosts.Active a : SocketHosts.effects(s)) {
             if (a.set != null) lines.add(

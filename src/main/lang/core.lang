@@ -12,3 +12,4 @@ valiermagic.socket.host.max=Level %s (highest)
 valiermagic.socket.slots=Sockets %s/%s (most %s)
 valiermagic.socket.host.raise=Level %s: raise a socket at a Socketing Table to grow further
 valiermagic.socket.set=Set: %s x%s
+valiermagic.socket.constellations=Constellations: %s (%d%% each)
