@@ -19,7 +19,7 @@ import net.minecraftforge.oredict.OreDictionary;
  * ({@code Materials.mName}) or a Werkstoff's ore dictionary name ("Dawnstone", "Sunsteel"); see
  * {@link ForgedMaterials}. {@code Traits} are the traits added to the part (etched runes, Sorcery's infusions); the
  * material's own traits are not stored, they come from the material ({@link ForgedMaterials#traits}). Two optional
- * keys: {@code Grade} (times a head was folded at the Starforge, 0-2) and {@code Worn} (0-1, the share of uses it
+ * keys: {@code Grade} (times a head was folded at the Starforge, 0-4) and {@code Worn} (0-1, the share of uses it
  * brought back worn from a swap at the anvil).</li>
  * <li>A GregTech rod ({@code stick<Material>}, wooden sticks too) counts as a plain handle and a GT ring
  * ({@code ring<Material>}) as a plain binding of its material. Heads are only ours: GregTech has no pickaxe, axe,

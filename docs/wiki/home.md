@@ -1,0 +1,62 @@
+---
+title: Valier Magic
+---
+Valier Magic is the magic mod of the Valier server, built for GT New Horizons 2.9.2 (Minecraft 1.7.10). It is one
+craft with two arts. **Ember** is the fire under the world: metal, heat and machines. **Starlight** is the light over
+it: crystals, constellations and altars. Where the two meet is the **Confluence**, and the best things in the mod are
+made there.
+
+Valier Magic follows GregTech's ages from Steam to UXV. Every age's magic needs that age's GregTech parts and machines,
+so it never lets you skip GT progression; it sits beside Thaumcraft and Blood Magic of the same age, not ahead of them.
+
+## The two arts
+
+**Embers** opens in the Steam Age. An Ember Bore digs ember crystals out of the deep rock, an Activator turns them
+into ember, and emitters beam it to machines that melt and stamp GregTech metals, mix Dawnstone and, later, run
+reactors, turbines and stores of a billion ember. Embers is a rewrite, for GTNH, of Embers and Embers Rekindled.
+
+**Sorcery** opens at LV. Starlight falls wherever the night sky is open. Luminous tables and altars gather it to craft,
+starlight generators turn it into EU, and the constellations you learn to see are attuned into gems and rituals.
+Sorcery is Valier's port of Astral Sorcery.
+
+## The Confluence
+
+From LV on, each age's key items need both arts:
+
+- **The bridge:** the [Starfire Hearth and the Ember Prism](/pages/hybrid/ember-starlight-bridge.html) turn starlight
+  into ember and back, at a loss, so neither art makes free energy.
+- **Sockets:** any tool, weapon or armour piece can take augments (Embers), constellation gems (Sorcery) and runes
+  (both). See [Sockets](/pages/core/sockets.html) and the [socketing guide](/guides/socketing.html).
+- **Forged tools:** tools built from parts at the [Dawnstone Anvil](/pages/hybrid/dawnstone-anvil.html), folded with
+  ember and starlight, and in the end made Unbreakable. See the
+  [forged tools guide](/guides/forged-tools-to-unbreakable.html).
+- **Hybrid machines and alloys:** the Socketing Table, Starforge, Inferno Forge and Astral Forge; Duskmetal, Sunsteel
+  and an alloy for every age after them.
+
+One book covers it all: the [Confluence Codex](/pages/hybrid/confluence-codex.html), a research map with Basics,
+Ember, Starlight and Confluence tabs.
+
+## Where to start
+
+1. [Getting started](/guides/getting-started.html): the book, the research map, the quest line and what to build first.
+2. [Your first ember](/guides/first-ember.html) in the Steam Age.
+3. [Your first starlight](/guides/first-starlight.html) at LV.
+4. [Socketing](/guides/socketing.html) as soon as you have a Dawnstone Anvil.
+5. The [quest line](/guides/quests.html) walks you through all of it in GTNH's quest book.
+
+## How this site is organised
+
+- **Guides** are step-by-step how-tos: getting started, the first ember and starlight, socketing, forged tools,
+  [converting ember, starlight and EU](/guides/ember-starlight-eu.html), [linking to GT power](/guides/eu-links.html),
+  [every age's milestones](/guides/gt-ages.html) and [the endgame](/guides/endgame.html).
+- **Pages** describe one machine, device or group of items each: how to build it, how to use it, its energy and limits,
+  automation and tips. Recipes, tooltips, screenshots, the Codex entry and the quests are filled in from the game's
+  own data.
+- **By school** sorts the pages into Embers, Sorcery, Both arts (the hybrids) and Core (sockets, augments, runes, sets,
+  forged tools, ember and EU).
+- **By age** lists everything from Steam to UXV; **By system** groups pages by topic (ember sources, sockets, power and
+  so on).
+- **All items**, **Research** and **Quests** list every item with its recipes, every Codex entry and every quest.
+
+Numbers on this site are the defaults of `config/valiermagic.cfg`; a server can change them. In game, WAILA shows what
+each block is doing (sneak for more) and NEI shows every recipe.

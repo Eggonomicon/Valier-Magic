@@ -4,7 +4,7 @@
     {
       "key": "embers.codex",
       "name": "§c§lThe Ancient Codex",
-      "desc": "Deep stone holds §6ember§r, the fire under the world. The Embers art of Valier Magic turns it into heat, molten metal and machines, and it opens in the Steam Age.\n\nThe §6Ancient Codex§r explains every Ember machine. Craft it from 2 Archaic Bricks and an Ancient Motive Core, both dropped by the Ancient Golems that guard Small Ruins deep underground.\n\n[note]You don't need the Codex to start: these quests walk you through the first machines.[/note]",
+      "desc": "§eGoal:§r Learn what the Embers art is and how the Codex teaches it.\n\n1. §6Ember§r is the fire under the world. Embers machines dig it out of the deep stone, send it along in bursts and spend it as heat on metal, machines and tools. The art opens in the Steam Age and grows with every GregTech tier.\n2. Your Codex (an §6Ancient Codex§r or an Astral Tome) shows every research on a map: gold is known, blue can be learned next. You learn by doing, so building what these quests ask fills it in.\n3. The Ancient Codex is crafted from 2 Archaic Bricks and an Ancient Motive Core, dropped by the Ancient Golems that guard Small Ruins deep underground. You don't need it to start: these quests walk you through the first machines.\n\nCodex: The Valier Codex\nWiki: Ancient Codex",
       "icon": {
         "id": "valiermagic:codex",
         "damage": 0
@@ -46,7 +46,7 @@
     {
       "key": "embers.caminite",
       "name": "§c§lCaminite",
-      "desc": "Every Ember machine is built from §6Caminite§r. Mix 4 clay balls and a sand into 4 Caminite Blend, fire the blend into bricks, and set 4 bricks into a block of Caminite Bricks.\n\nValier makes 4 blend where Embers made 8, as GTNH halves cheap bulk recipes.",
+      "desc": "§eGoal:§r Make 4 blocks of Caminite Bricks, the stone every Ember machine is built from.\n\n1. Mix 4 clay balls and a sand in a crafting grid into 4 §6Caminite Blend§r (Valier makes 4 where Embers made 8, as GTNH halves cheap bulk recipes).\n2. Fire the blend in a furnace into Caminite Bricks.\n3. Set 4 bricks in a 2x2 grid for a block of §6Caminite Bricks§r. The Bore and the Copper Cell take 4 blocks each and the Dawnstone Anvil 3, and the Melter and Stamper want loose bricks, so make plenty.\n4. Press 4 blend in a 2x2 grid into a Raw Caminite Plate and fire it too: emitters, receptors, the Melter and the Superheater all take §6Caminite Plates§r.\n\nCodex: Caminite\nWiki: Caminite",
       "icon": {
         "id": "valiermagic:caminite_bricks",
         "damage": 0
@@ -58,7 +58,7 @@
       ],
       "tasks": [
         {
-          "type": "retrieval",
+          "type": "crafting",
           "items": [
             {
               "id": "valiermagic:caminite_bricks",
@@ -93,7 +93,7 @@
     {
       "key": "embers.first_bore",
       "name": "§c§lThe Ember Bore",
-      "desc": "The §6Ember Bore§r digs ember out of the deep stone. It only works at §6Y 7 or below§r, burns any furnace fuel (a coal lasts about 533 ticks) and tries a dig every 10 seconds, with a chance set by the ember density there.\n\nBuild it from Caminite Bricks, copper and iron plates and a Mechanical Core (iron and lead plates around a compass). Pipes or hoppers can take out what it digs.",
+      "desc": "§eGoal:§r Build an Ember Bore and set it digging near the bottom of the world.\n\n1. Craft a §6Mechanical Core§r (4 iron plates and a lead plate around a compass), then the §6Ember Bore§r: 4 Caminite Bricks, a copper plate, 3 iron plates and the core.\n2. Place it at §6Y 7 or below§r with room around it: it builds its own 3x3 frame and only digs that deep. Ember density there sets the chance of each dig, so read the Atmospheric Gauge first.\n3. Feed it any furnace fuel through a hopper or pipe (a coal lasts about 533 ticks) and take what it digs out the same way. It tries a dig every 10 seconds.\n\nCodex: Ember Bore\nWiki: Ember Bore",
       "icon": {
         "id": "valiermagic:ember_bore",
         "damage": 0
@@ -139,7 +139,7 @@
     {
       "key": "embers.ember_crystals",
       "name": "§c§lGrit, Shard and Crystal",
-      "desc": "Each successful dig gives one piece: §6Ember Shards§r most of the time, §6Ember Crystals§r and §6Ember Grit§r a fifth of the time each.\n\nA Shard holds 400 ember and a Crystal 2400. Grit holds none of its own. Keep a few Crystals: tempering tools takes them later.",
+      "desc": "§eGoal:§r Collect one of each thing the Bore digs up.\n\n1. Each successful dig gives one piece: §6Ember Shards§r most of the time, §6Ember Crystals§r and §6Ember Grit§r a fifth of the time each.\n2. In the Activator a Shard burns into 400 ember and a Crystal into 2,400. Grit holds none of its own.\n3. Keep a stock of Crystals: tempering at the Dawnstone Anvil takes them (one for level 1, two for level 2), and so do the Superheater and the Mantle Jar. Shards go into Rune Stencils later.\n\nCodex: Ember Bore\nWiki: Ember Bore",
       "icon": {
         "id": "valiermagic:shard_ember",
         "damage": 0
@@ -198,7 +198,7 @@
     {
       "key": "embers.gauge",
       "name": "§c§lAtmospheric Gauge",
-      "desc": "Ember is not spread evenly, and the density drifts slowly over time. The §6Atmospheric Gauge§r reads it where you stand, so you can pick a good spot before you dig down for a Bore.\n\nCopper and iron plates around redstone dust.",
+      "desc": "§eGoal:§r Craft an Atmospheric Gauge and find a rich spot for your Bore.\n\n1. Craft it from copper and iron plates around redstone dust.\n2. Right-click with it to read the ember density where you stand. Density varies across the land and drifts slowly over time.\n3. Dig down and build your Bore where it reads high: the denser the ember, the more of its digs succeed.\n\nCodex: Ember Bore\nWiki: Ember Storage",
       "icon": {
         "id": "valiermagic:ember_detector",
         "damage": 0
@@ -210,7 +210,7 @@
       ],
       "tasks": [
         {
-          "type": "retrieval",
+          "type": "crafting",
           "items": [
             {
               "id": "valiermagic:ember_detector",
@@ -244,7 +244,7 @@
     {
       "key": "embers.activator",
       "name": "§c§lThe Ember Activator",
-      "desc": "The §6Ember Activator§r turns Shards and Crystals into ember you can use. Feed them into the bottom by hand, hopper or pipe; every 2 seconds one burns into ember in the copper cage on top, which holds 16,000.\n\nEvery ember network starts here.",
+      "desc": "§eGoal:§r Build an Ember Activator and turn crystals into ember you can use.\n\n1. Craft it from 5 copper plates around a hammer, with iron plates and a furnace below.\n2. Feed Shards and Crystals into its bottom by hand, hopper or pipe. A pipe straight from the Bore keeps it going on its own.\n3. Every 2 seconds one burns into activated ember in the copper cage on top, which holds 16,000. Every ember network starts here.\n\nCodex: Ember Activator\nWiki: Ember Activator",
       "icon": {
         "id": "valiermagic:ember_activator",
         "damage": 0
@@ -295,7 +295,7 @@
     {
       "key": "embers.network",
       "name": "§c§lEmitters and Receptors",
-      "desc": "Ember travels in bursts. An §6Ember Emitter§r pulls ember from the block behind it and, while it has a redstone signal, fires it at its linked §6Ember Receptor§r, which passes it into the block it sits on.\n\nLink them with the §6Tinker's Hammer§r: right-click the receptor first, then the emitter. Valier caps a link at 32 blocks.",
+      "desc": "§eGoal:§r Send ember from the Activator to another block with an emitter and a receptor.\n\n1. Craft a §6Tinker's Hammer§r (iron plates, a lead ingot and sticks), and 4 Emitters and 4 Receptors (copper rods or plates, iron plates and a Caminite Plate).\n2. Put an §6Ember Emitter§r on the Activator's cage: it pulls ember in and, while it has a redstone signal, fires it in bursts. Put an §6Ember Receptor§r on the block that should get it.\n3. Link the pair with the hammer: right-click the receptor first, then the emitter. A link reaches 32 blocks.\n\nCodex: Ember Transfer\nWiki: Ember Transport",
       "icon": {
         "id": "valiermagic:ember_emitter",
         "damage": 0
@@ -316,7 +316,12 @@
             {
               "id": "valiermagic:ember_receiver",
               "damage": 0
-            },
+            }
+          ]
+        },
+        {
+          "type": "crafting",
+          "items": [
             {
               "id": "valiermagic:tinker_hammer",
               "damage": 0
@@ -349,7 +354,7 @@
     {
       "key": "embers.copper_cell",
       "name": "§c§lCopper Cell",
-      "desc": "A §6Copper Cell§r stores 24,000 ember and takes it in and gives it out on every side. Put one between your Activator and your machines, so one load of Crystals keeps them busy for a while.\n\nA block of copper in Caminite Bricks and iron plates.",
+      "desc": "§eGoal:§r Build a Copper Cell to store ember between the Activator and your machines.\n\n1. Craft it from a block of copper inside Caminite Bricks and iron plates.\n2. It holds 24,000 ember. A receptor on it fills it; an emitter on it draws ember out to the next receptor.\n3. Put it between the Activator and your machines, so one load of Crystals keeps them busy for a while. A broken cell keeps its ember, and an Ember Dial on it shows how full it is.\n\nCodex: Copper Cell\nWiki: Ember Storage",
       "icon": {
         "id": "valiermagic:copper_cell",
         "damage": 0
@@ -395,7 +400,7 @@
     {
       "key": "embers.melter",
       "name": "§c§lThe Melter",
-      "desc": "The §6Melter§r melts GregTech ores of every stone type, and ingots, dusts and plates, into GT molten metal, with ember for the heat.\n\n§eValier balance:§r an ore gives 288 mB, as much as a Steam Macerator's two crushed ores, for 400 ember. Aluminium won't melt: GTNH keeps it for the Electric Blast Furnace.",
+      "desc": "§eGoal:§r Build a Melter and melt your first ore into GregTech molten metal.\n\n1. Craft it from 4 loose Caminite Bricks, a Caminite Plate, copper and iron plates and a furnace. A receptor on its bottom block gives it ember.\n2. Put ores, ingots, dusts or plates into its top by hand or hopper. Each item costs 400 ember; an ore of any stone gives 288 mB, as much as a Steam Macerator's two crushed ores.\n3. Pipe the molten metal out of the top. It is GregTech's own, so GT pipes and the Fluid Solidifier take it too. Aluminium won't melt here: GTNH keeps it for the Electric Blast Furnace.\n\nCodex: Melter\nWiki: Melter",
       "icon": {
         "id": "valiermagic:melter",
         "damage": 0
@@ -441,7 +446,7 @@
     {
       "key": "embers.stamper",
       "name": "§c§lStamper and Stamp Base",
-      "desc": "The §6Stamper§r presses molten metal into shapes. Place it two blocks above a §6Stamp Base§r, put a stamp in it, give it ember and pipe molten metal into the base; a Bin under the base catches the results.\n\nStamps are Caminite Blend shapes fired in a furnace. §eValier balance:§r a bar takes 144 mB, a plate 216 mB (GT's Steam Age makes 2 plates from 3 ingots), and each press 160 ember.",
+      "desc": "§eGoal:§r Set up a Stamper and press molten metal into bars and plates.\n\n1. Shape a Bar Stamp and a Plate Stamp from Caminite Blend in a crafting grid and fire them in a furnace.\n2. Place a §6Stamp Base§r with a Bin under it, and hang the §6Stamper§r from a ceiling two blocks above it (one empty block between), facing down. Right-click the Stamper with a stamp and give it ember.\n3. Pipe molten metal from the Melter into the base. A bar takes 144 mB, a plate 216 mB (GT's Steam Age also makes 2 plates from 3 ingots), and each press 160 ember. The Bin catches what it makes.\n\nCodex: Stamper\nWiki: Stamper",
       "icon": {
         "id": "valiermagic:stamper",
         "damage": 0
@@ -462,7 +467,12 @@
             {
               "id": "valiermagic:stamp_base",
               "damage": 0
-            },
+            }
+          ]
+        },
+        {
+          "type": "crafting",
+          "items": [
             {
               "id": "valiermagic:stamp_bar",
               "damage": 0
@@ -499,7 +509,7 @@
     {
       "key": "embers.mixer",
       "name": "§c§lMixer Centrifuge and Dawnstone",
-      "desc": "The §6Mixer Centrifuge§r mixes molten metals. Its key recipe is §6Dawnstone§r: equal molten copper and gold. Stamp it into ingots with the Bar Stamp.\n\nDawnstone is a real GregTech material, and in the Steam Age only the Mixer makes it (GT's own route is the LV mixer). It also mixes bronze at the hand-crafting ratio, 6 copper and 2 tin into 6.",
+      "desc": "§eGoal:§r Mix molten copper and gold into Dawnstone and stamp 4 ingots.\n\n1. Build the §6Mixer Centrifuge§r (iron plates, a copper plate and a Mechanical Core) and give its top block ember; it uses 4 ember a tick while it works.\n2. Each side of its bottom block is its own tank: pipe molten copper into one and molten gold into another, in equal amounts. Molten §6Dawnstone§r comes out of the top.\n3. Pipe it into the Stamp Base under the Bar Stamp. In the Steam Age only the Mixer makes Dawnstone (GT's own route is the LV mixer). It also mixes bronze, 6 copper and 2 tin into 6.\n\nCodex: Mixer Centrifuge\nWiki: Mixer Centrifuge",
       "icon": {
         "id": "valiermagic:mixer",
         "damage": 0
@@ -552,7 +562,7 @@
     {
       "key": "embers.dawnstone_anvil",
       "name": "§c§lDawnstone Anvil",
-      "desc": "On the §6Dawnstone Anvil§r a tool, weapon or armour piece becomes a host for augments. Put it on the anvil, add an §6Ancient Motive Core§r (an Ancient Golem drops one) and strike with the Tinker's Hammer: it learns to take heat.\n\nA host fills with heat as you use it. When it is full, temper it on the anvil with as many Ember Crystals as its next level; each level opens a socket, up to level 2 here.",
+      "desc": "§eGoal:§r Build the Dawnstone Anvil and prepare a tool to take heat.\n\n1. Craft the anvil from 3 Dawnstone plates (stamp them with the Plate Stamp) over Caminite Bricks, with a hammer.\n2. Find an §6Ancient Motive Core§r: the Ancient Golems that guard Small Ruins deep underground drop them.\n3. Right-click a tool, weapon or armour piece onto the anvil, then the core, and strike with the Tinker's Hammer: it learns to take heat, which it gathers as you mine, hit and get hit.\n4. When its heat is full, temper it on the anvil with Ember Crystals, one for level 1 and two for level 2. Each level opens a socket; the anvil stops at level 2.\n\nCodex: Heat\nWiki: Dawnstone Anvil",
       "icon": {
         "id": "valiermagic:dawnstone_anvil",
         "damage": 0
@@ -564,12 +574,17 @@
       ],
       "tasks": [
         {
-          "type": "retrieval",
+          "type": "crafting",
           "items": [
             {
               "id": "valiermagic:dawnstone_anvil",
               "damage": 0
-            },
+            }
+          ]
+        },
+        {
+          "type": "retrieval",
+          "items": [
             {
               "id": "valiermagic:ancient_motive_core",
               "damage": 0
@@ -607,7 +622,7 @@
     {
       "key": "embers.superheater",
       "name": "§c§lYour First Augment",
-      "desc": "Augments go into a tempered host's sockets. The §6Superheater§r cooks the drops of what you mine with a chance of half its power, and makes your hits burn. A furnace gives one ingot per ore, so GregTech ore processing stays the better yield.\n\nSteam-tier augments are socketed in the crafting grid, and a GregTech hammer takes them out again, grade kept. Anything above Steam tier needs the Socketing Table.",
+      "desc": "§eGoal:§r Craft a Superheater and socket it into a tempered tool.\n\n1. Craft it from copper plates and Caminite Plates around an Ember Crystal, with a hammer.\n2. Put a tempered tool with a free socket and the augment together in a crafting grid: Steam augments socket by hand. A GregTech hammer takes the last augment out again, grade kept.\n3. It cooks the drops of what you mine with a chance of half its power, and your hits set targets alight. A furnace gives one ingot per ore, so GregTech ore processing stays the better yield.\n\nCodex: Superheater\nWiki: Augments",
       "icon": {
         "id": "valiermagic:superheater",
         "damage": 0
@@ -619,7 +634,7 @@
       ],
       "tasks": [
         {
-          "type": "retrieval",
+          "type": "crafting",
           "items": [
             {
               "id": "valiermagic:superheater",
@@ -651,9 +666,131 @@
       ]
     },
     {
+      "key": "embers.forged_parts",
+      "name": "§c§lForged Parts",
+      "desc": "§eGoal:§r Stamp the head of your first forged tool.\n\n1. Shape a part stamp from Caminite Blend for the head you want (pickaxe, axe, shovel or sword) and fire it in a furnace, as you did the Bar Stamp.\n2. Set it in the Stamper over molten metal from the Melter: a head takes two ingots' worth, a binding half of one, a handle one.\n3. A GregTech rod already is a handle and a GregTech ring a binding, of their own metal. The Melter takes only the soft metals: steel and better heads come from plates laid over the stamp in a GT assembler, which keeps the stamp.\n\nCodex: Forged Parts\nWiki: Forged Parts",
+      "icon": {
+        "id": "valiermagic:tool_part",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 192,
+      "requires": [
+        "embers.dawnstone_anvil"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:tool_part",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:tool_part",
+              "damage": 1
+            },
+            {
+              "id": "valiermagic:tool_part",
+              "damage": 2
+            },
+            {
+              "id": "valiermagic:tool_part",
+              "damage": 3
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.forged_tools",
+      "name": "§c§lForged Tools",
+      "desc": "§eGoal:§r Assemble a forged tool at the Dawnstone Anvil.\n\n1. Put a head on the Dawnstone Anvil with a binding and a handle beside it and strike once with the Tinker's Hammer.\n2. Alone it never beats the GregTech tool of its head's metal. Its edge is that it is a socket host whose tier comes from all three parts, so a good binding and handle open more sockets than a stick and string.\n3. When it breaks it keeps its parts and sockets: repair it on the anvil with plates or ingots of its head's metal (a quarter of its uses a strike), or strike a new part in and the old one comes back.\n\nCodex: Forged Tools\nWiki: Forged Tools",
+      "icon": {
+        "id": "valiermagic:forged_pickaxe",
+        "damage": 0
+      },
+      "x": 144,
+      "y": 192,
+      "requires": [
+        "embers.forged_parts"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:forged_pickaxe",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:forged_axe",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:forged_shovel",
+              "damage": 0,
+              "count": 1
+            },
+            {
+              "id": "valiermagic:forged_sword",
+              "damage": 0,
+              "count": 1
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "embers.lv.dynamo",
       "name": "§2§lEmber Dynamo and Ember Kindler",
-      "desc": "Ember meets GregTech power. The §6Ember Dynamo§r turns 1 ember into 4 EU (32 V, up to 2 A); the §6Ember Kindler§r turns 8 EU into 1 ember, up to 128 EU a tick.\n\nBoth connect to GT cables and Valier Grid Plugs. A round trip loses half, so they move power between the arts; they don't make it.",
+      "desc": "§eGoal:§r Turn ember into GregTech power, and power back into ember.\n\n1. Build the §6Ember Dynamo§r (an LV hull, 2 LV motors, bronze plates, a receptor and a tin cable) and feed it from a receptor, or aim an emitter straight at it.\n2. It makes 4 EU from each ember, at 32 V and up to 2 A, into any GT cable, machine or Valier Grid Plug beside it.\n3. The §6Ember Kindler§r goes the other way: 8 EU of any voltage make 1 ember, up to 128 EU a tick, and emitters take it out. A round trip loses half, so they move power between the arts and never make it.\n\nCodex: Ember Dynamo\nWiki: Ember and EU",
       "icon": {
         "id": "valiermagic:ember_dynamo",
         "damage": 0
@@ -705,7 +842,7 @@
     {
       "key": "embers.lv.bridge",
       "name": "§2§lStarfire Hearth and Ember Prism",
-      "desc": "The bridge between the two arts. The §6Starfire Hearth§r burns 1 starlight into 8 ember; the §6Ember Prism§r condenses 32 ember into 1 starlight.\n\nStarlight comes from the Sorcery art, gathered under the night sky. The rates leave no free loop: the bridge carries energy, it doesn't make it. Both need Dawnstone plates and an LV circuit.",
+      "desc": "§eGoal:§r Build the bridge between ember and starlight.\n\n1. Both blocks take Dawnstone plates and an LV circuit, by hand with a wrench or in an LV assembler: the Hearth a Rock Crystal and 2 emitters, the Prism Aquamarine and 2 receptors.\n2. The §6Starfire Hearth§r draws starlight from a starlight store beside it and makes 8 ember from each; an emitter on it sends the ember on.\n3. The §6Ember Prism§r is filled by a receptor and turns every 32 ember into 1 starlight, which starlight devices draw from any side. The rates leave no free loop: the bridge carries energy, it doesn't make it.\n\nCodex: Starfire Hearth\nWiki: Ember-Starlight Bridge",
       "icon": {
         "id": "valiermagic:starfire_hearth",
         "damage": 0
@@ -755,7 +892,7 @@
     {
       "key": "embers.lv.kindled_crystal",
       "name": "§2§lKindled Crystal",
-      "desc": "Put a Sorcery §6Rock Crystal§r into a Starfire Hearth and it is fired with 1,000 of the hearth's ember into a §6Kindled Crystal§r, keeping the crystal's size, purity and cut.\n\nSocketed, it gives more heat from use and burning hits, scaled by the crystal's size. With a Superheater on the same host it completes the §6Hearthfire§r set: heat from use x1.5.",
+      "desc": "§eGoal:§r Fire a Rock Crystal into a Kindled Crystal in the Starfire Hearth.\n\n1. Put a Sorcery §6Rock Crystal§r into a working Starfire Hearth: it is fired with 1,000 of the hearth's ember.\n2. It keeps the crystal's size, purity and cut: size makes it strong, cut makes it grow, purity keeps its growth through tempering.\n3. Socket it into a host and it gathers heat faster and its blows burn. With a Superheater on the same host it completes the §6Hearthfire§r set: heat from use x1.5.\n\nCodex: Kindled Crystal\nWiki: Kindled Crystal",
       "icon": {
         "id": "valiermagic:kindled_crystal",
         "damage": 0
@@ -806,7 +943,7 @@
     {
       "key": "embers.lv.socketing_table",
       "name": "§2§lSocketing Table",
-      "desc": "From LV on, anything above Steam tier is socketed at the §6Socketing Table§r, and it costs both arts: 200 ember and 10 starlight, x1.6 per GT tier. An emitter feeds it ember; it takes starlight from a starlight store beside it (a Luminous Table or an Ember Prism), so you need the Sorcery art or the bridge too.\n\nA §6Fitted Socket Frame§r (LV) raises a socket to tier II. With a redstone signal the table takes the last socketed item out instead, grade kept.",
+      "desc": "§eGoal:§r Build the Socketing Table and make a Socket Frame (LV).\n\n1. Build the table (an LV hull, Dawnstone and steel plates, a Rock Crystal and LV circuits). A receptor on top feeds it ember; a starlight store beside it (a Luminous Table or an Ember Prism) gives starlight.\n2. Put the host in its first slot and a socketable or a frame in the second. Socketing costs 200 ember and 10 starlight, x1.6 for each GT tier (LV: 320 and 16); raising a socket with a frame costs twice that.\n3. The §6Socket Frame (LV)§r raises a socket to tier II, so it can hold LV socketables. With a redstone signal the table takes the last socketed item out instead, grade kept.\n\nCodex: Socketing Table\nWiki: Socketing Table",
       "icon": {
         "id": "valiermagic:socketing_table",
         "damage": 0
@@ -861,7 +998,7 @@
     {
       "key": "embers.lv.rune_scribe",
       "name": "§2§lRune Scribe and Steel Runes",
-      "desc": "The §6Rune Scribe§r cuts runes from GregTech plates: ember for the heat, starlight for the inscription. A Rune Stencil (kept) picks the rune, and the plate's metal sets its tier: steel makes LV runes.\n\nCut one steel rune: §aMending§r (mends the host as you use it), §eHaste§r (mining speed) or §9Warding§r (less damage taken).",
+      "desc": "§eGoal:§r Cut your first rune from steel plates at the Rune Scribe.\n\n1. Build the §6Rune Scribe§r (an LV hull, Dawnstone and steel plates, Aquamarine and LV circuits) and give it ember and starlight as you do the Socketing Table.\n2. Craft a §6Rune Stencil§r: paper and 2 Ember Shards around Aquamarine (Mending), redstone (Haste) or an iron plate (Warding). The stencil is kept.\n3. Put 2 steel plates and the stencil in. The plates' metal sets the tier: steel LV, aluminium MV, stainless steel HV. §aMending§r mends the host as you use it, §eHaste§r speeds mining, §9Warding§r turns blows aside.\n\nCodex: Rune Scribe\nWiki: Rune Scribe",
       "icon": {
         "id": "valiermagic:rune_scribe",
         "damage": 0
@@ -930,7 +1067,7 @@
     {
       "key": "embers.mv.starforge",
       "name": "§6§lStarforge",
-      "desc": "The Dawnstone Anvil tempers hosts only to level 2. The §6Starforge§r takes them to levels 3 and 4, with ember for the heat and starlight for the quench; each level opens another socket.\n\nBuilt from an MV hull, MV circuits, Aquamarine and Duskmetal plates, the Dawnstone and Starmetal alloy. Pipes can feed it hosts and take them out.",
+      "desc": "§eGoal:§r Build the Starforge and temper a host past level 2.\n\n1. Build it from an MV hull, MV circuits, Duskmetal plates and Aquamarine, by hand with a wrench or in an MV assembler. A receptor gives it ember, a starlight store beside it starlight.\n2. A host reaches at most 2 levels more than its highest socket tier: raise a socket with the Socket Frame (LV) for level 3 and the Tuned Socket Frame (MV) for level 4. Its own tier caps it too: iron 3, diamond 4.\n3. Put the heat-full host in: it is heated with ember and quenched in starlight, to level 3, then 4, each level another socket. Level 2 to 3 costs 2,000 ember and 100 starlight, the next 1.6 times that. Pipes can feed it.\n\nCodex: Starforge\nWiki: Starforge",
       "icon": {
         "id": "valiermagic:starforge",
         "damage": 0
@@ -978,7 +1115,7 @@
     {
       "key": "embers.mv.tuned_frame",
       "name": "§6§lTuned Socket Frame",
-      "desc": "A §6Tuned Socket Frame§r raises a socket to tier III at the Socketing Table, so it can hold MV socketables. Raising a socket costs twice the socketing cost.\n\nAluminium and Duskmetal plates with an MV circuit, in an MV assembler or by hand with a hammer.",
+      "desc": "§eGoal:§r Make a Tuned Socket Frame and raise a socket to tier III.\n\n1. Make the §6Socket Frame (MV)§r from aluminium and Duskmetal plates and an MV circuit, in an MV assembler or by hand with a hammer.\n2. At the Socketing Table, host first and the frame second: the socket becomes tier III and can hold MV socketables. Raising a socket costs twice the socketing cost.\n3. With no host, a frame and a socketable one tier below it raise that socketable a tier instead, keeping its grade and crystal stats.\n\nCodex: Starforge\nWiki: Socket Frames",
       "icon": {
         "id": "valiermagic:socket_frame",
         "damage": 2
@@ -1024,7 +1161,7 @@
     {
       "key": "embers.mv.mantle_jar",
       "name": "§6§lMantle Jar",
-      "desc": "A §6Mantle Jar§r carries 2,000 ember. Right-click a Copper Cell, an Activator, a Starfire Hearth or an Ember Kindler with it to fill it.\n\nAugments that spend ember, like the Caster Orb, draw from any jar in your inventory.",
+      "desc": "§eGoal:§r Craft a Mantle Jar and carry ember with you.\n\n1. Craft it from glass, a copper plate and an Ember Crystal.\n2. Right-click a Copper Cell, an Activator, a Starfire Hearth or an Ember Kindler with it to fill it; it holds 2,000 ember.\n3. Keep it anywhere in your inventory: augments and weapons that spend ember, like the Caster Orb, draw from every jar you carry.\n\nCodex: Mantle Containers\nWiki: Mantle Jar",
       "icon": {
         "id": "valiermagic:ember_jar",
         "damage": 0
@@ -1036,7 +1173,7 @@
       ],
       "tasks": [
         {
-          "type": "retrieval",
+          "type": "crafting",
           "items": [
             {
               "id": "valiermagic:ember_jar",
@@ -1070,7 +1207,7 @@
     {
       "key": "embers.mv.caster_orb",
       "name": "§6§lCaster Orb",
-      "desc": "Socketed into a weapon, the §6Caster Orb§r fires a bolt of activated ember when you right-click the air: 2 + 2 x power damage, to creatures only, for 40 ember from your Mantle Jars.\n\nIt is made at Steam and raised a tier in GT assemblers: steel plates and an LV circuit for LV, Starmetal plates and an MV circuit for this MV orb.",
+      "desc": "§eGoal:§r Raise a Caster Orb to MV and fire ember from a weapon.\n\n1. Craft the Steam orb (bronze and copper plates, an Ember Crystal, an emitter, a hammer). Raise it in GT assemblers: 2 steel plates and an LV circuit for LV, 2 Starmetal plates and an MV circuit for MV.\n2. Socket it into a weapon at the Socketing Table. An MV orb needs a tier III socket, from the Tuned Socket Frame.\n3. Right-click the air with the weapon: a bolt of activated ember does 2 + 2 x power damage, to creatures only, for 40 ember from your Mantle Jars.\n\nCodex: Caster Orb\nWiki: Caster Orb",
       "icon": {
         "id": "valiermagic:caster_orb",
         "damage": 2
@@ -1114,9 +1251,128 @@
       ]
     },
     {
+      "key": "embers.mv.fold_head",
+      "name": "§6§lFold a Head",
+      "desc": "§eGoal:§r Fold a forged-tool head once in the Starforge.\n\n1. Put a head in the Starforge's host slot. With ember and starlight it folds the metal one grade and moves the head to its output; take it out to fold it again.\n2. A plain head gives 85% of the GregTech tool of its metal. Two folds bring it level, four take it to 110%, the most forging reaches; each fold costs 1.6 times the last.\n3. The first two folds also raise the tool's host tier by one each, so a folded head opens another socket. Strike it into your tool at the Dawnstone Anvil; the old head comes back.\n\nCodex: Folding\nWiki: Folding",
+      "icon": {
+        "id": "valiermagic:tool_part",
+        "damage": 3
+      },
+      "x": 408,
+      "y": 192,
+      "requires": [
+        "embers.mv.starforge",
+        "embers.forged_tools"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:tool_part",
+              "damage": 0,
+              "nbt": {
+                "Grade:3": 1
+              }
+            },
+            {
+              "id": "valiermagic:tool_part",
+              "damage": 1,
+              "nbt": {
+                "Grade:3": 1
+              }
+            },
+            {
+              "id": "valiermagic:tool_part",
+              "damage": 2,
+              "nbt": {
+                "Grade:3": 1
+              }
+            },
+            {
+              "id": "valiermagic:tool_part",
+              "damage": 3,
+              "nbt": {
+                "Grade:3": 1
+              }
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.mv.reinforce",
+      "name": "§6§lReinforce a Tool",
+      "desc": "§eGoal:§r Make a Reinforcing Mesh I and weave it into a forged tool.\n\n1. Make a §6Reinforcing Mesh I§r in an MV assembler: 4 aluminium plates, 2 Duskmetal plates and an MV circuit.\n2. Put the forged tool on the Dawnstone Anvil with the mesh beside it and strike once with the Tinker's Hammer. Reinforced I cuts its wear by a quarter.\n3. It belongs to the tool, not to a part, so it stays when you swap parts. Mesh II (HV) and Mesh III (EV) take it to a half and three quarters, one level at a time; a Reinforced III tool can later be made Eternal, unbreakable.\n\nCodex: Reinforcing\nWiki: Reinforcing",
+      "icon": {
+        "id": "valiermagic:reinforcing_mesh",
+        "damage": 1
+      },
+      "x": 456,
+      "y": 192,
+      "requires": [
+        "gtnh:1148",
+        "embers.forged_tools"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:reinforcing_mesh",
+              "damage": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "embers.hv.inferno_forge",
       "name": "§5§lInferno Forge",
-      "desc": "The §6Inferno Forge§r, a 3x3 multiblock, tempers hosts from level 4 to 5 and from 5 to 6, past the Starforge. A heat-full host and (level + 1) Ember Crystals go in, and it burns ember to temper it.\n\nAn HV hull and circuits wrapped in stainless steel and Starmetal plates, fed by an Ember Receptor.",
+      "desc": "§eGoal:§r Build the Inferno Forge and temper a host to levels 5 and 6.\n\n1. Build it from an HV hull, HV circuits, stainless steel and Starmetal plates and an Ember Receptor. Place it with room around it: it builds its own 3x3 hearth. Feed it ember from a receptor.\n2. Level 5 needs an HV socket (the Resonant Socket Frame) and a host tier of 4 or more (tungstensteel and better); level 6 an EV socket and a host tier of 5.\n3. Right-click a heat-full host and Ember Crystals in. Level 4 to 5 costs 8,000 ember and 5 crystals, level 5 to 6 1.6 times the ember and 6 crystals; each temper takes ten seconds.\n\nCodex: Inferno Forge\nWiki: Inferno Forge",
       "icon": {
         "id": "valiermagic:inferno_forge",
         "damage": 0
@@ -1164,7 +1420,7 @@
     {
       "key": "embers.hv.resonant_frame",
       "name": "§5§lResonant Socket Frame",
-      "desc": "A tier-3 §6Resonant Socket Frame§r raises a socket to tier IV at the Socketing Table, so it can hold HV socketables such as constellation gems and stainless runes.\n\nStainless steel plates, a Starmetal rod and an HV circuit, in an HV assembler or by hand with a hammer.",
+      "desc": "§eGoal:§r Make a Resonant Socket Frame and raise a socket to HV.\n\n1. Make the §6Socket Frame (HV)§r from stainless steel plates, a Starmetal rod and an HV circuit, in an HV assembler or by hand with a hammer.\n2. Raise a socket with it at the Socketing Table, for twice the socketing cost. The socket becomes tier IV and holds HV socketables, such as constellation gems and stainless runes.\n3. A host with an HV socket can grow past level 4 at the Inferno Forge.\n\nCodex: Resonant Socket Frame\nWiki: Socket Frames",
       "icon": {
         "id": "valiermagic:socket_frame",
         "damage": 3
@@ -1208,9 +1464,115 @@
       ]
     },
     {
+      "key": "embers.hv.relays",
+      "name": "§5§lEmber Relays",
+      "desc": "§eGoal:§r Carry ember further with an Ember Relay.\n\n1. Craft a relay from an emitter, a receptor, a Dawnstone plate and stainless steel plates.\n2. A relay catches bursts and sends them on to its own target, four emitter bursts at a time, so many emitters can feed one long line. A §6Beam Splitter§r sends half of each burst to each of two targets.\n3. Link them with the Tinker's Hammer as you link an emitter; to set a relay as the target, strike it while sneaking.\n\nCodex: Relays and Splitters\nWiki: Ember Relays",
+      "icon": {
+        "id": "valiermagic:ember_relay",
+        "damage": 0
+      },
+      "x": 576,
+      "y": 96,
+      "requires": [
+        "embers.hv.inferno_forge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_relay",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:beam_splitter",
+              "damage": 0
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embers.hv.ember_machines",
+      "name": "§5§lHV Ember Machines",
+      "desc": "§eGoal:§r Build one of the HV ember machines: a Heat Coil, a Geologic Separator or an Ember Siphon.\n\n1. The §6Heat Coil§r smelts with ember instead of fuel: anything a furnace takes, one item every 2 seconds for 20 ember. It is no faster than a GT furnace, but it needs no power line.\n2. The §6Geologic Separator§r, set beside a Melter's top, catches 16 mB of the first GT byproduct of each ore that melts, for nothing more than the melting.\n3. The §6Ember Siphon§r fills the Mantle Jar or ember tool in its slot from the Copper Cells, Activators or Hearth beside it. Pipes can bring empty jars and take full ones away.\n\nCodex: Heat Coil\nWiki: HV Machines",
+      "icon": {
+        "id": "valiermagic:heat_coil",
+        "damage": 0
+      },
+      "x": 624,
+      "y": 96,
+      "requires": [
+        "embers.hv.inferno_forge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:heat_coil",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:geo_separator",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:ember_siphon",
+              "damage": 0
+            }
+          ],
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "embers.ev.astral_forge",
       "name": "§8§lAstral Forge",
-      "desc": "The §6Astral Forge§r is a 3x3 hearth of ember under a chart of the sky. Feed it ember from a receptor and starlight from a store or the collector network beside it.\n\nIt forges the Celestial Core and a dearer route to Sunsteel.",
+      "desc": "§eGoal:§r Build the Astral Forge, a hearth of ember under a chart of the sky.\n\n1. Build it from an EV hull, Sunsteel and Starmetal plates, 2 Ember Receptors and EV circuits. It is 3x3, fed ember by a receptor and starlight by a store beside it or the collector network around it.\n2. Put a recipe's three inputs in: it takes them and both energies at once, and gives its work some seconds later.\n3. Forge a §6Celestial Core§r (8,000 ember, 400 starlight, 15 seconds) for the Celestial Socketing Altar. It also makes Sunsteel from Dawnstone, Starmetal and titanium, dearer than the blast furnace.\n\nCodex: Astral Forge\nWiki: Astral Forge",
       "icon": {
         "id": "valiermagic:astral_forge",
         "damage": 0,
@@ -1259,7 +1621,7 @@
     {
       "key": "embers.ev.celestial_altar",
       "name": "§8§lCelestial Socketing Altar",
-      "desc": "Sockets above EV are opened, filled and emptied only at the §6Celestial Socketing Altar§r, built around a Celestial Core from the Astral Forge.\n\nIt holds the much greater ember and starlight those sockets cost.",
+      "desc": "§eGoal:§r Build the Celestial Socketing Altar for the sockets past EV.\n\n1. Forge 4 Celestial Cores in the Astral Forge and build the altar from them, a Socketing Table, an EV hull, Sunsteel plates and an EV circuit.\n2. The Socketing Table works sockets up to EV. The sockets of the Celestial ages, IV and on, are opened, filled and emptied only at the altar, which holds the much greater ember and starlight they cost.\n3. Otherwise it works exactly as the table: host first, then a socketable or a frame; a redstone signal takes the last socketed item out.\n\nCodex: Celestial Socketing Altar\nWiki: Celestial Socketing Altar",
       "icon": {
         "id": "valiermagic:celestial_socketing_altar",
         "damage": 0,
@@ -1307,7 +1669,7 @@
     {
       "key": "embers.ev.confluence_codex",
       "name": "§8§lThe Confluence Codex",
-      "desc": "The Ancient Codex and the Astral Tome were always two halves of one book. Open either and it becomes the §6Confluence Codex§r: every research of both arts on one map.",
+      "desc": "§eGoal:§r Open your Codex as the Confluence Codex.\n\n1. The Ancient Codex and the Astral Tome were always two halves of one book: open either and it becomes the §6Confluence Codex§r.\n2. It shows every research of both arts on one map, with the lines between them drawn. Gold is known, blue can be learned next, grey is still out of reach.\n3. Research is learned by doing: making and finding things, reaching a new GregTech age, and each art's own ways.\n\nCodex: Confluence Codex\nWiki: Confluence Codex",
       "icon": {
         "id": "valiermagic:confluence_codex",
         "damage": 0,
@@ -1344,62 +1706,9 @@
       ]
     },
     {
-      "key": "embers.forged_tools",
-      "name": "§c§lForged Tools",
-      "desc": "Cast a head, a binding and a handle (stamps at the Stamper, or GT plates, rods and rings), then strike them together at the §6Dawnstone Anvil§r with the Tinker's Hammer.\n\nA forged tool is a socket host whose parts decide its tier; swap parts at the anvil, repair it there when it breaks.",
-      "icon": {
-        "id": "valiermagic:forged_pickaxe",
-        "damage": 0
-      },
-      "x": 168,
-      "y": 96,
-      "requires": [
-        "embers.dawnstone_anvil"
-      ],
-      "tasks": [
-        {
-          "type": "retrieval",
-          "items": [
-            {
-              "id": "valiermagic:forged_pickaxe",
-              "damage": 0,
-              "count": 1
-            },
-            {
-              "id": "valiermagic:forged_axe",
-              "damage": 0,
-              "count": 1
-            },
-            {
-              "id": "valiermagic:forged_shovel",
-              "damage": 0,
-              "count": 1
-            },
-            {
-              "id": "valiermagic:forged_sword",
-              "damage": 0,
-              "count": 1
-            }
-          ],
-          "anyOne": true
-        }
-      ],
-      "rewards": [
-        {
-          "type": "item",
-          "items": [
-            {
-              "id": "enhancedlootbags:lootbag",
-              "damage": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
       "key": "embers.ev.crystal_cell",
       "name": "§8§lCrystal Cell",
-      "desc": "The §6Crystal Cell§r stores a million ember and grows with every Ember Crystal you feed it. The §6Ember Injector§r grows crystals from clusters for ember.",
+      "desc": "§eGoal:§r Build a Crystal Cell, a million-ember store that grows.\n\n1. Build it from 2 Copper Cells, an EV hull, Sunsteel plates and EV circuits.\n2. It holds 1,000,000 ember, plus 20,000 for each Ember Crystal you feed it, up to 50. Grow crystals from clusters in the §6Ember Injector§r: 6,000 ember each, more than an Activator gets back, so it makes crystals, never ember.\n3. Emitters pull from it and receptors push into it on every side. Broken, it keeps the crystals fed, not its ember.\n\nCodex: The Crystal Cell\nWiki: Crystal Cell",
       "icon": {
         "id": "valiermagic:crystal_cell",
         "damage": 0,
@@ -1448,7 +1757,7 @@
     {
       "key": "embers.ev.exchange_tablet",
       "name": "§8§lAlchemy",
-      "desc": "The §6Exchange Tablet§r and its §6Alchemy Pedestals§r work Embers' transmutation: aspect ash on the pedestals and ember make rare Embers parts (never GT materials).",
+      "desc": "§eGoal:§r Set up the Exchange Tablet and make a rare Embers part from Aspect Ash.\n\n1. Make Aspect Ash: two ash and a dust of iron, copper, lead, silver or Dawnstone with an Ember Shard give four.\n2. Set the 4 §6Alchemy Pedestals§r around the §6Exchange Tablet§r, no more than three blocks away on its level. Put ash on them and the centre item on the tablet, and feed it ember.\n3. The ash you set out chooses the work, and ash the work doesn't use stops it. It makes only rare Embers parts: Ashen Cloth, Archaic Bricks, an Ancient Motive Core, an Ember Crystal Cluster, a Wildfire Core.\n\nCodex: Alchemy: the Exchange Tablet\nWiki: Alchemy",
       "icon": {
         "id": "valiermagic:exchange_tablet",
         "damage": 0,
@@ -1501,7 +1810,7 @@
     {
       "key": "embers.ev.ember_weapons",
       "name": "§8§lEmber Weapons",
-      "desc": "The §6Blazing Ray§r and the §6Cinder Staff§r spend ember from your Mantle Jars: a long beam, or a blast around the target. Both are socket hosts, and never hurt players or blocks.",
+      "desc": "§eGoal:§r Make a Blazing Ray or a Cinder Staff.\n\n1. Both are fed by the Mantle Jars you carry, take a Wildfire Core from the Exchange Tablet, and are socket hosts.\n2. The §6Blazing Ray§r fires a beam at the first creature in your sight: 10 fire damage out to 24 blocks, 40 ember a shot. Its sockets' attack effects work on the beam.\n3. The §6Cinder Staff§r gathers a cinder while you hold it (a second for a full charge) and throws it up to 20 blocks, where it bursts over everything around. Neither ever harms a block or another player.\n\nCodex: The Blazing Ray and the Cinder Staff\nWiki: Ember Weapons",
       "icon": {
         "id": "valiermagic:blazing_ray",
         "damage": 0,
@@ -1555,7 +1864,7 @@
     {
       "key": "embers.iv.ember_turbine",
       "name": "§9§lEmber Turbine",
-      "desc": "Where the Ember Dynamo trickles low voltage, the §6Ember Turbine§r runs at IV. Place its centre with room around it and it builds its own three-by-three casing; feed it ember and it sends IV power out of the bottom of its centre.\n\nIts Astralite rotors are made in an IV assembler.",
+      "desc": "§eGoal:§r Build the Ember Turbine and make IV power from ember.\n\n1. Make 2 §6Astralite Turbine Rotors§r in an IV assembler (Astralite plates, a long rod, tungstensteel rings), then the turbine from an IV hull, the rotors, 2 Ember Dynamos and IV circuits.\n2. Place its centre with room around it: it builds its own 3x3 casing. Breaking any part takes the whole turbine down.\n3. Feed it ember from emitters, relays, receptors or a Geyser Tap. It makes 6 EU from each ember, in whole amps of 8,192 V, at most 2 a tick, out of the bottom of its centre.\n\nCodex: The Ember Turbine\nWiki: Ember Turbine",
       "icon": {
         "id": "valiermagic:ember_turbine",
         "damage": 0,
@@ -1605,7 +1914,7 @@
     {
       "key": "embers.iv.geyser_tap",
       "name": "§9§lArchaic Geysers",
-      "desc": "Deep in the Nether, ember breathes out of the rock at §6Archaic Geysers§r, ringed with archaic brick by the old smiths. Set a §6Geyser Tap§r on one and siphons, emitters and cells draw that ember from its sides and top.",
+      "desc": "§eGoal:§r Find an Archaic Geyser in the Nether and tap it.\n\n1. Geysers are rare: about one in every few dozen Nether chunks, ringed with archaic brick, never near claims or anything built.\n2. Set a §6Geyser Tap§r on one. It draws the geyser's 1,200 to 2,400 ember a second and holds 24,000.\n3. Siphons, emitters and cells take ember from the tap's sides and top, or link it with the Tinker's Hammer to a turbine or relay for bursts of up to 2,560 a second. A broken geyser is spent.\n\nCodex: Archaic Geysers\nWiki: Archaic Geysers",
       "icon": {
         "id": "valiermagic:geyser_tap",
         "damage": 0,
@@ -1653,7 +1962,7 @@
     {
       "key": "embers.iv.beam_cannon",
       "name": "§9§lBeam Cannon",
-      "desc": "A Focal Lens on a turret, fed ember. The §6Beam Cannon§r burns the nearest monster in front of it that it can see; it never touches a player, a pet, a villager or a block, and a redstone signal stops it.",
+      "desc": "§eGoal:§r Guard your base with a Beam Cannon.\n\n1. Build it around an IV Focal Lens on an IV hull, and feed it ember.\n2. Set it on a block: it points away from that face and burns the nearest monster in front of it that it can see, 24 damage out to 16 blocks, 250 ember a shot, a shot a second.\n3. It never touches a player, a pet, a villager or a block, leaves bosses alone, and a redstone signal stops it. Its kills give no rare drops and no experience.\n\nCodex: The Beam Cannon\nWiki: Beam Cannon",
       "icon": {
         "id": "valiermagic:beam_cannon",
         "damage": 0,
@@ -1701,7 +2010,7 @@
     {
       "key": "embers.iv.astral_weapons",
       "name": "§9§lAstralite Weapons",
-      "desc": "Two great weapons of Astralite, fed by your Mantle Jars. The §6Grandhammer§r's every blow strikes the ground around its target; §6Tyrfing§r finds the gaps in heavy armour.\n\nAstralite forged parts are astral too: under the open sky the tool works faster and hits harder.",
+      "desc": "§eGoal:§r Make the Grandhammer or Tyrfing, the great weapons of Astralite.\n\n1. Both are fed by your Mantle Jars, are socket hosts of tier 5, and are repaired with Astralite.\n2. The §6Grandhammer§r's blow strikes the ground round its target: 10 damage to up to 8 creatures in the 3x3, thrown back, for 60 ember.\n3. §6Tyrfing§r finds the gaps in heavy armour: against 10 armour or more it goes through, 5% harder for each point, for 50 ember. Neither ever harms another player or a block.\n\nCodex: The Grandhammer and Tyrfing\nWiki: IV Weapons",
       "icon": {
         "id": "valiermagic:grandhammer",
         "damage": 0,
@@ -1756,7 +2065,7 @@
     {
       "key": "embers.luv.dawn_reactor",
       "name": "§d§lDawn Reactor",
-      "desc": "At LuV the Activator's fire burns hotter than it should, in a core kept cool by starlight. The §6Dawn Reactor§r stands nine blocks wide: feed it Ember Crystals and set a starlight store against any of its blocks.",
+      "desc": "§eGoal:§r Build the Dawn Reactor, a starlight-cooled ember source.\n\n1. Make it on the assembly line (researched from a Crystal Cell): an LuV hull, LuV circuits, Dawnforged steel and HSS-G plates, 2 Activators, Wildfire Cores and a Starfire Hearth. It stands nine blocks wide.\n2. Feed it Ember Crystals by hand or pipe and set a starlight store (an Ember Prism or a Sorcery store) against any of its blocks: a crystal gives 3,000 ember for 60 starlight of coolant. Without coolant it waits.\n3. It pushes ember into the cells and machines touching it, and emitters on any of its blocks draw from it.\n\nCodex: The Dawn Reactor\nWiki: Dawn Reactor",
       "icon": {
         "id": "valiermagic:dawn_reactor",
         "damage": 0,
@@ -1806,7 +2115,7 @@
     {
       "key": "embers.luv.ember_charger",
       "name": "§d§lEmber Charger",
-      "desc": "The §6Ember Charger§r fills four ember items at once, fifty times faster than the Siphon, from its own store and the stores beside it. The §6Ember Cartridge§r holds ten Mantle Jars' worth.",
+      "desc": "§eGoal:§r Charge your ember items quickly at the Ember Charger.\n\n1. Make the charger and an §6Ember Cartridge§r in the LuV assembler.\n2. The charger fills four ember items at once, up to 10,000 ember a second, from its own store (receptors and a Dawn Reactor push in) and the ember stores beside it.\n3. A Cartridge holds 20,000, ten Mantle Jars' worth, and everything that draws from your jars draws from it. Pipes put empty items in and take only full ones out.\n\nCodex: The Ember Charger and the Ember Cartridge\nWiki: Ember Charger",
       "icon": {
         "id": "valiermagic:ember_charger",
         "damage": 0,
@@ -1854,7 +2163,7 @@
     {
       "key": "embers.luv.forged_hammer",
       "name": "§d§lHammer and Excavator",
-      "desc": "Dawnforged steel takes the forged tools into LuV, with two new kinds: the §6forged hammer§r breaks the nine blocks around the face you strike, the §6forged excavator§r digs twenty-five. Both are assembled at the Dawnstone Anvil.",
+      "desc": "§eGoal:§r Forge a hammer or an excavator of Dawnforged steel.\n\n1. Make the head in the LuV assembler: 6 Dawnforged steel plates and 2 rods for a hammer head, 4 plates and 2 rods for an excavator head.\n2. Assemble it at the Dawnstone Anvil from the head, a binding and a handle, as any forged tool.\n3. The hammer breaks the 3x3 around the face you strike, the excavator the 5x5. Claims hold, harder blocks stay, and sneaking breaks just one.\n\nCodex: Dawnforged Tools: the Hammer and the Excavator\nWiki: Hammer and Excavator",
       "icon": {
         "id": "valiermagic:forged_hammer",
         "damage": 0,
@@ -1909,7 +2218,7 @@
     {
       "key": "embers.zpm.infusion_matrix",
       "name": "§c§lEmber Infusion Matrix",
-      "desc": "The last work of Embers' alchemy: the §6Ember Infusion Matrix§r writes a trait into forged gear. Put forged parts or a forged tool, a catalyst that chooses the trait, Aspect Ash and ember into it.",
+      "desc": "§eGoal:§r Build the Ember Infusion Matrix and write a trait into forged gear.\n\n1. Place its centre with room around it: it builds its own 3x3 edges. Pipes, receptors and accelerators reach it from above and below.\n2. Put in up to 4 forged parts (or a forged tool with an ember core), one catalyst that chooses the trait, Aspect Ash and ember. A rune gives its own trait; a plate of Dawnstone, Starmetal, Sunsteel or Nova alloy its metal's.\n3. What comes out is what went in, with the trait: 15 seconds a batch, 800 ember an item at level 1 and 1.6 times more a level, never above level 8.\n\nCodex: The Ember Infusion Matrix\nWiki: Infusion Matrix",
       "icon": {
         "id": "valiermagic:ember_infusion_matrix",
         "damage": 0,
@@ -1959,7 +2268,7 @@
     {
       "key": "embers.zpm.ember_core",
       "name": "§c§lEmber Core",
-      "desc": "A forged tool's fourth part. Strike an §6Ember Core§r into a finished tool at the Dawnstone Anvil: it has one trait slot of its own, at full strength, filled at the Matrix or the Rune Scribe.",
+      "desc": "§eGoal:§r Fit an Ember Core into a forged tool as its fourth part.\n\n1. Make a Nova alloy core in a ZPM assembler: 4 Nova alloy plates, a Starlit Resonator, a Wildfire Core and a ZPM circuit.\n2. Strike it into a finished tool at the Dawnstone Anvil, as you swap any part; a second core swaps the first out.\n3. The core has one trait slot of its own at full strength, filled at the Matrix or the Rune Scribe, and gives its metal's traits at half. Speed, uses and host tier stay the tool's.\n\nCodex: The Ember Core\nWiki: Forged Traits",
       "icon": {
         "id": "valiermagic:ember_core",
         "damage": 0,
@@ -2008,7 +2317,7 @@
     {
       "key": "embers.uv.starfire_reactor",
       "name": "§3§lStarfire Reactor",
-      "desc": "At UV the two arts are fused: the §6Starfire Reactor§r burns ember and starlight together into GregTech power at 524,288 volts. Place its centre and it raises its ring of eight edges; feed ember and starlight into any part.",
+      "desc": "§eGoal:§r Fuse ember and starlight into UV power with the Starfire Reactor.\n\n1. Make it in a UV assembler from a UV hull, a UV field generator, 2 Starfire Cores, an Ember Prism, Eventide and neutronium.\n2. Place its centre: it raises its ring of eight edges. Feed ember (receptors, emitters, bursts) and starlight (an Ember Prism or any starlight store touching the ring) into any part.\n3. Take the power from the top or bottom of the centre with a UV cable or machine: whole amps at 524,288 V, up to 2 a tick. It stops cleanly when either energy runs out, and is never cheaper than a Dynamo and a Generator.\n\nCodex: The Starfire Reactor\nWiki: Starfire Reactor",
       "icon": {
         "id": "valiermagic:starfire_reactor",
         "damage": 0,
@@ -2058,7 +2367,7 @@
     {
       "key": "embers.uv.ember_charger_mk2",
       "name": "§3§lEmber Charger Mk II",
-      "desc": "The §6Ember Charger Mk II§r fills the §6Grand Cartridge§r and every other ember item faster still, from its own store and the stores beside it.",
+      "desc": "§eGoal:§r Build the Ember Charger Mk II and charge everything you carry at once.\n\n1. Make it in a UV assembler from a UV hull, a Crystal Cell and a Starfire Core; the §6Grand Cartridge§r from eight Mantle Jars bound in Eventide and neutronium.\n2. Sneak-right-click it with an empty hand and, while you stay within four blocks, every ember item in your inventory fills at once. Or put one item in, by hand or pipe, and take it out full.\n3. It holds 2,000,000 ember and gives up to 40,000 a second. A Grand Cartridge holds as much as two hundred Mantle Jars.\n\nCodex: The Ember Charger Mk II\nWiki: Ember Charger Mk II",
       "icon": {
         "id": "valiermagic:ember_charger_mk2",
         "damage": 0,
@@ -2107,7 +2416,7 @@
     {
       "key": "embers.uv.neutronium_runes",
       "name": "§3§lRunes of Eclipse and Nadir",
-      "desc": "Neutronium plates cut UV runes at the Rune Scribe. The §6Rune of Eclipse§r is the night's: after dark your blows land harder. The §6Rune of Nadir§r, worn, takes away fall damage.",
+      "desc": "§eGoal:§r Cut a UV rune from neutronium at the Rune Scribe.\n\n1. Craft its stencil: neutronium plates and paper round 2 Ember Shards and a Nether Star (Eclipse) or an Eye of Ender (Nadir).\n2. Cut it from neutronium plates at the Rune Scribe and socket it at the Celestial Socketing Altar, in a UV socket from the Eventide Frame.\n3. The §6Rune of Eclipse§r makes your blows harder after dark and, for 20 ember a second, you faster. The §6Rune of Nadir§r, worn, takes away fall damage and once lifts you back out of the void.\n\nCodex: Neutronium Runes\nWiki: Runes",
       "icon": {
         "id": "valiermagic:rune_eclipse",
         "damage": 0,
@@ -2162,7 +2471,7 @@
     {
       "key": "embers.uhv.ember_singularity",
       "name": "§4§lEmber Singularity",
-      "desc": "Sixteen Crystal Cells, pressed together round a UHV hull until they are one: the §6Ember Singularity§r holds a billion ember. Ember goes in and out on every block of it, as with any cell.",
+      "desc": "§eGoal:§r Press sixteen Crystal Cells into an Ember Singularity.\n\n1. Make it in a UHV assembler: a UHV hull, 16 Crystal Cells, 8 Cosmic Sunsteel and 8 cosmic neutronium plates, 4 UHV circuits.\n2. It holds 1,000,000,000 ember, in and out on every block: receptors push in, emitters pull out, bursts aimed at it land in it, up to 1,310,720 ember a second.\n3. Link it to a target with the Tinker's Hammer and give it a redstone signal, and it sends bursts of its own. Broken, it keeps its ember in its item.\n\nCodex: The Ember Singularity\nWiki: Ember Singularity",
       "icon": {
         "id": "valiermagic:ember_singularity",
         "damage": 0,
@@ -2212,7 +2521,7 @@
     {
       "key": "embers.uhv.dawn_reactor_mk2",
       "name": "§4§lDawn Reactor Mk II",
-      "desc": "The late ember source at UHV scale: the §6Dawn Reactor Mk II§r burns crystal clusters in a starlight-cooled core, far hotter than the first.",
+      "desc": "§eGoal:§r Build the Dawn Reactor Mk II, the late ember source.\n\n1. Make it in a UHV assembler: a UHV hull, 8 Wildfire Cores, 4 Celestial Cores, Cosmic Sunsteel and cosmic neutronium plates, 4 UHV circuits.\n2. Fill its nine fuel slots with Wildfire Cores (655,360 ember each) or Ember Crystal Clusters, by hand or pipe, and give it one starlight of coolant for every 256 ember. Without starlight it stops.\n3. Its ember goes into the stores beside it (a Singularity under it, a Crystal Cell) at up to 32,768 a tick, and emitters pull from it. It never takes ember in.\n\nCodex: The Dawn Reactor Mk II\nWiki: Dawn Reactor Mk II",
       "icon": {
         "id": "valiermagic:dawn_reactor_mk2",
         "damage": 0,
@@ -2260,7 +2569,7 @@
     {
       "key": "embers.uhv.cosmic_runes",
       "name": "§4§lRunes of Aeon and Hollow",
-      "desc": "Cut from cosmic neutronium at the Rune Scribe. The §6Rune of Aeon§r slows time on its host, so its other effects come round sooner; the §6Rune of Hollow§r makes blows pass through armour.",
+      "desc": "§eGoal:§r Cut a UHV rune from cosmic neutronium.\n\n1. Craft its stencil from cosmic neutronium plates and paper round 2 Ember Shards and a clock (Aeon) or an ender pearl (Hollow).\n2. Cut it at the Rune Scribe (a UHV rune costs about 20,600 ember and 1,030 starlight) and socket it in a UHV socket from the Cosmic Frame.\n3. The §6Rune of Aeon§r halves its host's cooldowns; the §6Rune of Hollow§r makes your blows pass through half of the target's armour.\n\nCodex: Cosmic Runes\nWiki: Runes",
       "icon": {
         "id": "valiermagic:rune_aeon",
         "damage": 0,
@@ -2315,7 +2624,7 @@
     {
       "key": "embers.uev.heart_of_the_forge",
       "name": "§5§lHeart of the Forge",
-      "desc": "An Ancient Motive Core reawakened over nine Starforged Frames: the §6Heart of the Forge§r makes a steady flood of ember while a Heartfire Catalyst burns in it, and never more than its cap.",
+      "desc": "§eGoal:§r Reawaken the Heart of the Forge.\n\n1. Make it in a UEV assembler: a UEV hull, a Reawakened Motive Core, a Dawn Reactor Mk II, Starforged Infinity and infinity plates, 4 UEV circuits.\n2. Lay a cradle of nine §6Starforged Frames§r, 3x3, and set the Heart over it: it wakes only on its cradle.\n3. Feed it Heartfire Catalysts. While one burns it makes 65,536 ember a tick, never more, into the stores beside it (a Singularity, a Crystal Cell), or as bursts to a target linked with the Tinker's Hammer.\n\nCodex: The Heart of the Forge\nWiki: Heart of the Forge",
       "icon": {
         "id": "valiermagic:heart_of_the_forge",
         "damage": 0,
@@ -2365,7 +2674,7 @@
     {
       "key": "embers.uev.confluence_crown",
       "name": "§5§lThe Confluence Crown",
-      "desc": "A crown that takes a socket of every art. Worn with four hybrid sets awake on the rest of your armour, the §6Confluence Crown§r wakes too: lighter blows taken, harder blows dealt, for ember from your jars.",
+      "desc": "§eGoal:§r Wear the Confluence Crown and wake it with four hybrid sets.\n\n1. Make it in a UEV assembler: a Reawakened Motive Core, 4 Celestial Cores, Starforged Infinity and infinity plates, 2 UEV circuits.\n2. It is a socket host of tier 10 whose sockets take augments, runes and constellation gems alike.\n3. Wear it with four hybrid sets awake across your chest, legs and boots: blows you take are 20% lighter and your melee blows 20% harder, for 2,000 ember a second from your jars.\n\nCodex: The Confluence Crown\nWiki: Confluence Crown",
       "icon": {
         "id": "valiermagic:confluence_crown",
         "damage": 0,
@@ -2413,7 +2722,7 @@
     {
       "key": "embers.uev.infinity_runes",
       "name": "§5§lRunes of Genesis and Ending",
-      "desc": "Infinity plates cut UEV runes at the Rune Scribe. The §6Rune of Genesis§r mends its host and regrows its heat; the §6Rune of Ending§r bites harder into foes near their end.",
+      "desc": "§eGoal:§r Cut a UEV rune from infinity.\n\n1. Craft its stencil from infinity plates and paper round 2 Ember Shards and an oak sapling (Genesis) or a wither skeleton skull (Ending).\n2. Cut it at the Rune Scribe and socket it in a UEV socket from the Infinity Frame.\n3. The §6Rune of Genesis§r mends its host and regrows its heat for ember from your jars; the §6Rune of Ending§r doubles your blows on foes below 30% of their health.\n\nCodex: Infinity Runes\nWiki: Runes",
       "icon": {
         "id": "valiermagic:rune_genesis",
         "damage": 0,
@@ -2468,7 +2777,7 @@
     {
       "key": "embers.uiv.lattice_node",
       "name": "§9§lThe Ember Lattice",
-      "desc": "Ember without wires, between worlds: a §6Lattice Node§r puts ember into your own shared pool or takes it out, in any dimension, as GregTech's wireless power does.",
+      "desc": "§eGoal:§r Send ember without beams through your Ember Lattice.\n\n1. Make Lattice Nodes in a UIV assembler: a UIV hull, 4 Lattice Shards, a Crystal Cell, Transcendent Sunsteel plates and 2 UIV circuits.\n2. A node puts what it is given into your lattice, shared with your GregTech team. Sneak-click another (or use the Lattice Tuner) and it takes ember out instead, anywhere, in any dimension, into the stores beside it.\n3. The lattice holds 16,000,000,000 ember and loses 2% of what goes in. Nodes never load chunks; the Tuner shows your lattice from anywhere.\n\nCodex: The Ember Lattice\nWiki: Ember Lattice",
       "icon": {
         "id": "valiermagic:lattice_node",
         "damage": 0,
@@ -2518,7 +2827,7 @@
     {
       "key": "embers.uiv.chrono_forge",
       "name": "§9§lChrono Forge",
-      "desc": "The §6Chrono Forge§r tempers hosts to their seventh and eighth levels, with Time Crystals, ember and starlight. Past that no host can go.",
+      "desc": "§eGoal:§r Temper a host to its seventh and eighth levels in the Chrono Forge.\n\n1. Make it in a UIV assembler: a UIV hull, an Inferno Forge, 4 Time Crystals, Transcendent Sunsteel and transcendent metal plates, 4 UIV circuits.\n2. Put in a heat-full host at level 6 or 7 and Time Crystals (1, then 2). Give it ember on any of its blocks and starlight from a store beside it.\n3. Level 6 to 7 costs 655,360 ember and 32,768 starlight, 7 to 8 1,048,576 and 52,429; ten seconds each. No host goes past eight sockets.\n\nCodex: The Chrono Forge\nWiki: Chrono Forge",
       "icon": {
         "id": "valiermagic:chrono_forge",
         "damage": 0,
@@ -2566,7 +2875,7 @@
     {
       "key": "embers.uiv.transcendent_runes",
       "name": "§9§lRunes of Stillfall and Kindling",
-      "desc": "Transcendent metal cuts UIV runes. The §6Rune of Stillfall§r slows and roots what it strikes; the §6Rune of Kindling§r makes the host's other effects burn brighter while it is lit.",
+      "desc": "§eGoal:§r Cut a UIV rune from transcendent metal.\n\n1. Craft its stencil from transcendent metal plates and paper round 2 Ember Shards and packed ice (Stillfall) or a fire charge (Kindling).\n2. Cut it at the Rune Scribe and socket it in a UIV socket from the Transcendent Frame.\n3. The §6Rune of Stillfall§r slows, and now and then roots, what its host strikes; the §6Rune of Kindling§r, kept lit with 512 ember a second, makes every other effect on its host stronger.\n\nCodex: Transcendent Runes\nWiki: Runes",
       "icon": {
         "id": "valiermagic:rune_stillfall",
         "damage": 0,
@@ -2621,7 +2930,7 @@
     {
       "key": "embers.umv.rift_bore",
       "name": "§c§lRift Bore",
-      "desc": "The §6Rift Bore§r digs ember from the void between dimensions, at any height in any world, for GregTech power or a Spacetime Catalyst.",
+      "desc": "§eGoal:§r Open a Rift Bore and dig ember from the void between dimensions.\n\n1. Make it in a UMV assembler: a UMV hull, an Ember Bore, SpaceTime Astralite and spacetime plates, 4 UMV circuits.\n2. It works at any height in any dimension, always at the same pace. Pay it in GregTech power on any of its blocks (up to 4 amps of any voltage) or with Spacetime Catalysts.\n3. Each dig pours 10,485,760 ember into its store and on into the stores beside it or out through emitters. Every 4 digs it leaves a Void Ember Cell, which pipes take out.\n\nCodex: The Rift Bore\nWiki: Rift Bore",
       "icon": {
         "id": "valiermagic:rift_bore",
         "damage": 0,
@@ -2671,7 +2980,7 @@
     {
       "key": "embers.umv.spacetime_armour",
       "name": "§c§lSpacetime Armour",
-      "desc": "Four pieces of §6Spacetime armour§r, each a host whose sockets make a set; all four sets awake together wake a fifth.",
+      "desc": "§eGoal:§r Make all four pieces of Spacetime Armour.\n\n1. Make each in a UMV assembler from a diamond helmet or the Ashen cloak, leggings or boots, SpaceTime Astralite plates, 8 Void Ember Cells from the Rift Bore and 2 UMV circuits.\n2. Each piece is a socket host of tier 12, up to 8 sockets once raised. Its own protection is only diamond's: its strength is what it holds.\n3. Give each piece a Spacetime set of five (Hindsight, Foresight, Interval, Continuum). With one awake in each, the four wake a fifth: Worldline.\n\nCodex: Spacetime Armour\nWiki: Spacetime Armour",
       "icon": {
         "id": "valiermagic:spacetime_helm",
         "damage": 0,
@@ -2734,7 +3043,7 @@
     {
       "key": "embers.umv.spacetime_runes",
       "name": "§c§lRunes of Before and After",
-      "desc": "Spacetime cuts UMV runes. The §6Rune of Before§r turns a killing blow back to a moment earlier, once in a while; the §6Rune of After§r lands a share of each blow again.",
+      "desc": "§eGoal:§r Cut a UMV rune from spacetime.\n\n1. Craft its stencil from spacetime plates and paper round 2 Ember Shards and a book (Before) or an Eye of Ender (After).\n2. Cut it at the Rune Scribe and socket it in a UMV socket from the Spacetime Frame.\n3. The §6Rune of Before§r, worn, winds a killing blow back to your health of 5 seconds earlier, then rests two minutes; the §6Rune of After§r, in hand, lands 30% of each blow again a moment later.\n\nCodex: Spacetime Runes\nWiki: Runes",
       "icon": {
         "id": "valiermagic:rune_before",
         "damage": 0,
@@ -2789,7 +3098,7 @@
     {
       "key": "embers.uxv.eternal_forge",
       "name": "§4§lThe Eternal Forge",
-      "desc": "The last ember source: the §6Eternal Forge§r never runs dry and holds the Eternal Store. It asks only for its magmatter, once.",
+      "desc": "§eGoal:§r Bind the Eternal Forge, the ember source that never runs dry.\n\n1. Make it in a UXV assembler: a UXV hull, 4 Ember Singularities, 4 Eternal Sparks, Confluent Magmatter and magmatter plates, 4 UXV circuits. The magmatter is paid once; it needs no fuel ever after.\n2. It makes 1,048,576 ember a tick while its chunk is loaded, into the Eternal Store it holds, 256 Singularities' worth.\n3. It pushes ember into the stores beside it, fills the ember items in its two slots and gives to emitters on any of its blocks. Broken, it keeps its ember in its item.\n\nCodex: The Eternal Forge\nWiki: Eternal Forge",
       "icon": {
         "id": "valiermagic:eternal_forge",
         "damage": 0,
@@ -2839,7 +3148,7 @@
     {
       "key": "embers.uxv.stellar_hearth",
       "name": "§4§lStellar Hearth",
-      "desc": "Ember and starlight fused at star scale: the §6Stellar Hearth§r burns both into GregTech power at UXV, a whole amp at a time.",
+      "desc": "§eGoal:§r Build the Stellar Hearth and burn ember and starlight into UXV power.\n\n1. Make it in a UXV assembler: a UXV hull, 2 Starfire Reactors, 4 Stellar Hearts, Starmatter Eventide and star matter plates, 4 UXV circuits.\n2. Give it ember on any of its blocks (an Eternal Forge beside it pushes in) and starlight from the stores touching it. It saves both until it can pay for a whole amp.\n3. It sends at most one amp of UXV a tick out of its centre's top and bottom. An amp costs 83,886,080 ember and 5,242,880 starlight: never the cheaper way.\n\nCodex: The Stellar Hearth\nWiki: Stellar Hearth",
       "icon": {
         "id": "valiermagic:stellar_hearth",
         "damage": 0,
@@ -2887,7 +3196,7 @@
     {
       "key": "embers.uxv.confluence_ascendant",
       "name": "§4§lConfluence Ascendant",
-      "desc": "The last armour. Each piece of the §6Confluence Ascendant§r takes a socket of every family, and the four together wake every hybrid set there is.",
+      "desc": "§eGoal:§r Make the four pieces of the Confluence Ascendant and wake every hybrid set.\n\n1. Make each piece in a UXV assembler from Confluent Magmatter plates, an Eternal Spark, a Stellar Heart and 2 UXV circuits.\n2. Each comes with three sockets open at tier XIV, one per family: put an augment, a rune and a constellation gem in every piece.\n3. Worn as four, they wake every hybrid set there is, at half the pieces' mean socket power, even sets whose members you could never gather.\n\nCodex: The Confluence Ascendant\nWiki: Confluence Ascendant",
       "icon": {
         "id": "valiermagic:confluence_helm",
         "damage": 0,
@@ -2951,7 +3260,7 @@
     {
       "key": "embers.uxv.last_runes",
       "name": "§4§lRunes of Nova, Hearth and Eternity",
-      "desc": "Star matter and magmatter cut the last runes: §6Nova§r bursts over the foes around, §6Hearth§r mends you while the host is hot, §6Eternity§r keeps what the host's sockets have learned.",
+      "desc": "§eGoal:§r Cut one of the last runes from star matter or magmatter.\n\n1. Craft its stencil from star matter plates and paper round 2 Ember Shards and a Nether Star (Nova), a golden apple (Hearth) or a Bottle o' Enchanting (Eternity).\n2. Cut it at the Rune Scribe (about 135,000 ember and 6,800 starlight) and socket it in a tier XIV socket from the Starmatter Frame.\n3. §6Nova§r bursts over the foes around on your next blow, §6Hearth§r keeps you whole and fed while the host is hot, §6Eternity§r keeps what the host's socketables have grown through every tempering.\n\nCodex: Runes of the Last Tier\nWiki: Runes",
       "icon": {
         "id": "valiermagic:rune_nova",
         "damage": 0,

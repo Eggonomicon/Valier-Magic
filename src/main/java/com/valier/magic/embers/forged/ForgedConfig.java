@@ -15,7 +15,7 @@ public final class ForgedConfig {
     public static double wornMin = 0.1;
     /** Kindling: chance per drop and point of trait power to come out smelted. */
     public static double kindlingChance = 0.15;
-    /** Wear each Reinforced level (I-III, on the binding) takes off: a quarter, so Reinforced III wears a quarter. */
+    /** Wear each Reinforced level (I-III, on the whole tool) takes off: a quarter, so Reinforced III wears a quarter. */
     public static double reinforcedCut = 0.25;
     /** Times a head can be folded at the Starforge (two folds match the GT tool, four reach the ceiling). */
     public static int maxGrade = 4;
@@ -47,7 +47,7 @@ public final class ForgedConfig {
                 s,
                 "reinforcedCut",
                 reinforcedCut,
-                "Wear each Reinforced level (I-III, on the binding) takes off. Eternal (Sorcery, LuV) takes it all.",
+                "Wear each Reinforced level (I-III, on the whole tool) takes off. Eternal (Sorcery, UV) takes it all.",
                 0.0,
                 0.3)
             .getDouble();
