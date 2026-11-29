@@ -83,6 +83,7 @@ public final class RetroSweep {
     private final List<Long> aheadKeys = new ArrayList<>();
     private int aheadIndex, aheadRegion = -1, aheadTile = -1;
     private long readNanos, readCount, loadNanos, loadCount, workTicks;
+    private int timeoutsLogged;
     private List<Feature> featureList = new ArrayList<>();
 
     // health and rate
@@ -394,6 +395,7 @@ public final class RetroSweep {
                         } else if (ours) loadedByUs.add(k);
                     }
                     if (loadIndex < toLoad.size()) return;
+                    RetroGen.INSTANCE.wake(world, targets); // every neighbour is in now: no need to wait a second
                     unloadSet(previous); // the last tile's chunks this one doesn't share
                     previous.clear();
                     phase = WORK;
@@ -574,7 +576,21 @@ public final class RetroSweep {
                     .isEmpty())
                 sd.worked++;
             else if (edge.contains(k)) sd.waiting++; // a neighbour is missing or unpopulated: the edge of the land
-            else sd.timedOut++; // retro-gen didn't finish it in time (it gets it when the chunk next loads)
+            else { // retro-gen didn't finish it in time (it gets it when the chunk next loads)
+                sd.timedOut++;
+                if (timeoutsLogged < 20) {
+                    timeoutsLogged++;
+                    List<String> ids = new ArrayList<>();
+                    for (Feature f : Features
+                        .pending(world, cx, cz, ChunkMarkers.INSTANCE.get(world, cx, cz))) ids.add(f.id);
+                    ValierMagic.LOG.info(
+                        "Valier Magic retro-gen sweep: chunk {},{} in dimension {} still waits for {} (it gets them when it next loads)",
+                        cx,
+                        cz,
+                        dimId,
+                        ids);
+                }
+            }
         }
         for (int i = 0; i < featureList.size(); i++) {
             long[] now = Features.counts(featureList.get(i).id, true);

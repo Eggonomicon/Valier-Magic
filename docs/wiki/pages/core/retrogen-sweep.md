@@ -76,12 +76,12 @@ The sweep fills in all the already-generated land without waiting for visitors.
   does so everywhere.
 - **Keep an eye on it at the start:** use `/vmagic retrogen sweep status`. On a copy of Valier's world (29 Nov 2026,
   12 GB heap, nobody online):
-  - It went through the Nether's 3,172 chunks in under 2 minutes.
-  - In the Overworld it worked through about 50 chunks a second.
-  - The server's mean tick stayed under 5 ms (95th percentile 7.5 ms; about 1 tick in 800 over 50 ms).
-  - The heap left after garbage collection stayed flat at about 3.6 GB over 45 minutes and 128,000 chunks.
+  - It went through the Nether's 3,172 chunks in about 75 seconds.
+  - In the Overworld it worked through about 160 chunks a second.
+  - The server's mean tick stayed at about 6.5 ms (95th percentile 17 ms; about 1 tick in 900 over 50 ms).
+  - The heap left after garbage collection stayed flat at about 3.6 GB over a 45-minute run of 128,000 chunks.
 - **Expect it to take a while:** Valier's pregenerated Overworld has about 4.9 million chunks, so at that pace it
-  needs about a day of empty-server time, spread over as many nights as it takes. It carries on over restarts until
+  needs about 8 to 9 hours of empty-server time: a night or two. It carries on over restarts until
   it is done.
 - **Dimensions:** the Nether and End are small and finish quickly. Space dimensions have retro-gen on, but no Valier
   Magic feature belongs there today, so they are marked done at once.

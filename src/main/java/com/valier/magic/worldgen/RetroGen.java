@@ -80,6 +80,16 @@ public final class RetroGen {
         }
     }
 
+    /**
+     * {@link RetroSweep}: these chunks' neighbours are all loaded now, so try them on the next tick instead of after
+     * the usual wait (a chunk loaded before its neighbours waits {@value #RETRY_TICKS} ticks between looks).
+     */
+    public void wake(World w, java.util.Collection<Long> keys) {
+        Queue q = queues.get(w);
+        if (q == null) return;
+        for (long k : keys) q.retryAt.remove(k);
+    }
+
     public boolean isQueued(World w, int cx, int cz) {
         Queue q = queues.get(w);
         return q != null && q.members.contains(WorldUtil.key(cx, cz));
