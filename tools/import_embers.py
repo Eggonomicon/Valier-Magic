@@ -138,6 +138,18 @@ BLOCK_MODELS = {
                                                   'particle': 'embers:blocks/archaic_bricks'}),
     'rift_edge_corner': ('mech_edge_corner', {'0': 'embers:blocks/archaic_bricks', '1': 'embers:blocks/archaic_edge',
                                               'particle': 'embers:blocks/archaic_bricks'}),
+    # UXV (Embers): the Eternal Forge and the Stellar Hearth, each a centre and two edge shapes
+    'eternal_forge': ('big_boiler_bottom', {'0': 'embers:blocks/dawnstone_plate', '2': 'embers:blocks/archaic_bricks',
+                                            'particle': 'embers:blocks/dawnstone_plate'}),
+    'eternal_edge_straight': ('inferno_forge_edge', {'front': 'embers:blocks/archaic_bricks',
+                                                      'particle': 'embers:blocks/archaic_bricks'}),
+    'eternal_edge_corner': ('inferno_forge_corner_bottom', {'brick': 'embers:blocks/archaic_bricks',
+                                                             'particle': 'embers:blocks/archaic_bricks'}),
+    'stellar_hearth': ('catalyzer', {'brick': 'embers:blocks/ashen_brick'}),
+    'hearth_edge_straight': ('advanced_edge', {'2': 'embers:blocks/crystal_material',
+                                               '4': 'embers:blocks/ashen_tile'}),
+    'hearth_edge_corner': ('advanced_corner', {'2': 'embers:blocks/crystal_material',
+                                               '3': 'embers:blocks/ashen_tile'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png

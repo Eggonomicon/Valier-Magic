@@ -1,0 +1,82 @@
+# Valier Embers, the UXV age (com.valier.magic.embers.uxv), the last: names, tooltips, traits, WAILA, NEI and the Ember-tab research.
+
+# ---- blocks and items
+tile.valiermagic.eternal_forge.name=The Eternal Forge
+tile.valiermagic.eternal_edge.name=The Eternal Forge
+tile.valiermagic.stellar_hearth.name=Stellar Hearth
+tile.valiermagic.hearth_edge.name=Stellar Hearth
+item.valiermagic.rune_nova.name=Rune of Nova
+item.valiermagic.rune_hearth.name=Rune of Hearth
+item.valiermagic.rune_eternity.name=Rune of Eternity
+item.valiermagic.eternal_spark.name=Eternal Spark
+item.valiermagic.stellar_heart.name=Stellar Heart
+item.valiermagic.confluence_helm.name=Confluence Ascendant Crown
+item.valiermagic.confluence_chest.name=Confluence Ascendant Mantle
+item.valiermagic.confluence_legs.name=Confluence Ascendant Greaves
+item.valiermagic.confluence_boots.name=Confluence Ascendant Treads
+item.valiermagic.tool_part.core_confluence.of=%s Confluence Core
+item.valiermagic.last_hammer.name=The Last Hammer
+
+# ---- tooltips and messages
+valiermagic.embers.uxv.ascendant.tip=Worn as four, with an augment, a rune and a gem in every piece: every hybrid set wakes
+valiermagic.embers.uxv.ascendant.families=This piece holds a socketable of every family%s
+valiermagic.embers.uxv.ascendant.missing=This piece still lacks: %s
+valiermagic.embers.uxv.ascendant.awake=The Confluence is awake: %s hybrid sets wake
+valiermagic.embers.uxv.rune.nova.effect=Nova: after %s s of charge, the next blow bursts over the monsters around for %s%% of it (up to %s)
+valiermagic.embers.uxv.rune.hearth.effect=Hearth: while its host has heat, %s health a second, and a point of food for every %s
+valiermagic.embers.uxv.rune.eternity.effect=Eternity: the host's socketables lose nothing to tempering and grow %s%% faster
+valiermagic.embers.uxv.nei.hearth=%s ember + %s starlight: 1 A of UXV (%s A a tick at most)
+valiermagic.embers.uxv.nei.forge=%s ember a tick with no fuel; holds %s billion
+
+# ---- forged-tool traits
+valiermagic.tool_trait.embers.starmatter=Starmatter
+valiermagic.tool_trait.embers.starmatter.tip=Up to %s%% more damage against strong foes (in full at 200 health)
+valiermagic.tool_trait.embers.confluent=Confluent
+valiermagic.tool_trait.embers.confluent.tip=%s%% faster mining and more damage for each other trait the tool carries (at most %s%%): now +%s%%
+valiermagic.tool_trait.embers.confluence=Confluence
+valiermagic.tool_trait.embers.confluence.tip=Carries %s traits, each at power %s; together at most +%s%% mining speed and +%s%% damage
+
+# ---- WAILA
+valiermagic.embers.waila.uxv.edge.broken=Its centre is gone
+valiermagic.embers.waila.uxv.forge.making=Making %s ember a tick, with no fuel
+valiermagic.embers.waila.uxv.forge.full=The Eternal Store is full (it makes %s a tick when there is room)
+valiermagic.embers.waila.uxv.forge.rate=Throughput: up to %s ember a second in, and as much out
+valiermagic.embers.waila.uxv.forge.stores=Ember stores beside it: %s
+valiermagic.embers.waila.uxv.forge.second=This second: %s in, %s out
+valiermagic.embers.waila.uxv.forge.made=Made %s ember
+valiermagic.embers.waila.uxv.hearth.hybrid=Ember and starlight in; UXV power out of the centre's top and bottom
+valiermagic.embers.waila.uxv.hearth.running=Sending %s A of %s V (%s EU/t, at most %s A)
+valiermagic.embers.waila.uxv.hearth.stopped.1=Waiting: short of ember for an amp
+valiermagic.embers.waila.uxv.hearth.stopped.2=Waiting: short of starlight for an amp
+valiermagic.embers.waila.uxv.hearth.stopped.3=Stopped: nothing on its top or bottom takes the power
+valiermagic.embers.waila.uxv.hearth.cost=An amp: %s ember and %s starlight (%s EU)
+valiermagic.embers.waila.uxv.hearth.upkeep=Upkeep while sending: %s ember and %s starlight a tick; efficiency %s%%
+valiermagic.embers.waila.uxv.hearth.ports=Starlight stores around it: %s
+
+# ---- research (Ember tab)
+valiermagic.embers.codex.page.eternal_forge=The Eternal Forge
+valiermagic.embers.codex.page.eternal_forge.desc=The last ember source. Four Ember Singularities and the Eternal Sparks are bound round a UXV hull in Confluent Magmatter, at a cost in magmatter paid once: after that the Eternal Forge needs no fuel, ever. It makes a steady flow of ember into the Eternal Store it holds, pushes it into the ember stores beside it, fills the ember items set in it, and gives it to emitters on any of its blocks; receptors and bursts put ember in too.
+valiermagic.embers.codex.note.eternal_forge=It makes 1,048,576 ember a tick while its chunk is loaded, into a store of 256,000,000,000 (256 Singularities). Whatever the way, at most 335,544,320 ember a second go in and as much comes out; it pushes at most 16,777,216 a tick and fills its two item slots at 10,485,760 a second. It works out what it made from the clock, so it costs nothing while it waits. Broken, it keeps its ember in its item. Made in a UXV assembler: a UXV hull, 4 Ember Singularities, 4 Eternal Sparks, 16 Confluent Magmatter and 8 magmatter plates, 4 UXV circuits.
+valiermagic.embers.codex.page.stellar_hearth=The Stellar Hearth
+valiermagic.embers.codex.page.stellar_hearth.desc=Ember and starlight fused at star scale. The Stellar Hearth takes ember on any of its blocks (an Eternal Forge beside it pushes in) and starlight from the stores touching it, saves both until it can pay for a whole amp, and sends it as UXV power out of its centre's top and bottom into GregTech cables and machines. It is never the cheaper way: every EU costs more ember and starlight than the Ember Dynamo and the Starlight Generator would ask.
+valiermagic.embers.codex.note.stellar_hearth=An amp of UXV (536,870,912 EU) costs 83,886,080 ember and 5,242,880 starlight (80% efficient), and its containment burns 1,048,576 ember and 65,536 starlight each tick it sends. At most one amp a tick. It holds 200,000,000 ember and 12,000,000 starlight. Made in a UXV assembler: a UXV hull, 2 Starfire Reactors, 4 Stellar Hearts, 16 Starmatter Eventide and 8 star matter plates, 4 UXV circuits.
+valiermagic.embers.codex.page.confluence_ascendant=The Confluence Ascendant
+valiermagic.embers.codex.page.confluence_ascendant.desc=The last armour: crown, mantle, greaves and treads of Confluent Magmatter, each a socket host of the last tier that comes with three sockets open at socket tier XIV, one for each family: an augment, a rune and a gem. Worn as four, with every piece holding one of each, they wake every hybrid set there is, as if its members were socketed, even sets whose members you could never gather.
+valiermagic.embers.codex.note.confluence_ascendant=A woken set runs at half the pieces' mean socket power, never above 40, and the sets you hold for real are not woken twice. Together the woken sets add at most +100% to a blow dealt, take at most half off a blow taken and at most double your mining speed; their worn and combat effects wake, not their harvest effects. Protection 4/9/7/4. Each piece is made in a UXV assembler from Confluent Magmatter plates (5, 8, 7, 4), an Eternal Spark, a Stellar Heart and 2 UXV circuits.
+valiermagic.embers.codex.page.last_hammer=The Last Hammer
+valiermagic.embers.codex.page.last_hammer.desc=The final forged tool: a forged hammer of Confluent Magmatter, its head, binding and handle made whole round the confluence core. The core carries every forged trait there is (kindling and radiant, starlit, astral, nova, nightfall, cosmic, starmatter, confluent and any later), each at a capped strength, and it fits any other forged tool at the Dawnstone Anvil as a part the tool lacks.
+valiermagic.embers.codex.note.last_hammer=Each trait runs at power 30 (or the core's own, if lower), so its own caps hold, and together they add at most +100% mining speed and +100% damage; traits that cost ember still cost it. The hammer breaks the 3x3 as every forged hammer. Made in a UXV assembler: 10 Confluent Magmatter plates, 3 rods and a ring, 2 Eternal Sparks, 2 Stellar Hearts, 4 UXV circuits; the core alone from 4 plates, an Eternal Spark, a Stellar Heart and a UXV circuit.
+valiermagic.embers.codex.page.starmatter_frame=The Starmatter Frame
+valiermagic.embers.codex.page.starmatter_frame.desc=At UXV the Socket Frame is made of Starmatter Eventide and Confluent Magmatter round a UXV circuit: it raises a socket to the last tier, socket tier XIV, and so lets a host hold UXV socketables; alone with a UMV socketable it tunes it up to UXV.
+valiermagic.embers.codex.note.starmatter_frame=Made in a UXV assembler: 2 Starmatter Eventide plates, a Confluent Magmatter plate and a UXV circuit. Raising a socket to XIV costs about 180,000 ember and 9,000 starlight. Every augment is raised to UXV in the same assembler.
+valiermagic.embers.codex.page.uxv_runes=Runes of the Last Tier
+valiermagic.embers.codex.page.uxv_runes.desc=Cut from star matter or magmatter at the Rune Scribe, the UXV runes. The Rune of Nova gathers itself while you wait, and the next blow bursts over the monsters around. The Rune of Hearth keeps you whole and fed while its host is warm with heat. The Rune of Eternity keeps what its host's socketables have grown: a tempering takes nothing from them, and they grow faster.
+valiermagic.embers.codex.note.uxv_runes=At UXV: Nova charges 5 seconds, then bursts for 60% of the blow over up to 8 monsters within 4 blocks; Hearth gives back a health point a second and a point of food for every 4; Eternity grows the host's socketables 50% faster. A tier-13 rune costs about 135,000 ember and 6,800 starlight.
+valiermagic.embers.codex.page.uxv_forged=Starmatter and Magmatter Parts
+valiermagic.embers.codex.page.uxv_forged.desc=The last forged materials. Starmatter Eventide parts carry the weight of a star behind each blow: the stronger the foe, the harder it lands. Confluent Magmatter parts carry confluence: every other trait on the tool makes it dig and strike harder. Their heads, the hammer and excavator heads too, are made in a UXV assembler.
+valiermagic.embers.codex.note.uxv_forged=Starmatter: up to +40% damage, in full against foes of 200 health. Confluent: +5% mining speed and damage for each other trait, at most +50%. Both at trait level 14.
+valiermagic.embers.codex.page.uxv_augments=Augments of the Last Tier
+valiermagic.embers.codex.page.uxv_augments.desc=At UXV every augment rises to the last tier in the UXV assembler, on Starmatter Eventide and Confluent Magmatter round a UXV circuit: a UXV augment is about 450 times as strong as a Steam one, and every effect is capped far below what that would give unchecked.
+valiermagic.embers.codex.page.ascension=Ascension
+valiermagic.embers.codex.page.ascension.desc=The forge that never cools, the hearth of a star, the armour that wakes every confluence and the hammer that holds every trait: there is nothing left to make. Embers and starlight, the two arts, are one in your hands.
+valiermagic.embers.codex.note.ascension=Ascension is the capstone of the Ember tab: it opens once every UXV entry is done.
