@@ -11,7 +11,7 @@ quests: [embers.iv.geyser_tap]
 Archaic Geysers are ember vents in the Nether, ringed with archaic bricks by the old smiths. A Geyser Tap set on one draws its ember for you, with no fuel.
 
 ## Finding a geyser
-- Only in the Nether, on a flat netherrack floor between Y 32 and Y 110 (`embers.iv.geyserMinY`, `embers.iv.geyserMaxY`), the vent in a ring of eight Archaic Bricks.
+- Only in the Nether, on a flat natural floor (netherrack, or any Nether biome's ground: overgrown netherrack, flesh, magma, soul sand) between Y 32 and Y 110 (`embers.iv.geyserMinY`, `embers.iv.geyserMaxY`), the vent in a ring of eight Archaic Bricks.
 - One candidate chunk per 6x6-chunk region (`embers.iv.geyserRegionChunks`), and half of those get a geyser (`embers.iv.geyserChance` 0.5): at most about one per 72 Nether chunks.
 - They appear in new chunks and, by retro-gen, in old ones, but never in or near claims, player blocks or places players have spent time.
 - A geyser does nothing on its own; untapped it puffs embers. It is hard to break, and breaking it spends it: it drops nothing.

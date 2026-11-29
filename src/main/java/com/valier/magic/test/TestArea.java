@@ -40,6 +40,40 @@ public final class TestArea {
         return !w.theChunkProviderServer.chunkExists(cx, cz);
     }
 
+    /**
+     * The block kinds ("modid:name@meta") in the n x n chunks from (cx0, cz0), y0 to y1, that
+     * {@link com.valier.magic.worldgen.NaturalBlocks} calls unnatural, with counts, most first (at most 60). In land
+     * nobody has touched these are world-gen structures or terrain the natural list doesn't know yet. Loaded chunks
+     * only.
+     */
+    public static String unnatural(WorldServer w, int cx0, int cz0, int n, int y0, int y1) {
+        java.util.Map<String, Integer> count = new java.util.HashMap<>();
+        for (int cx = cx0; cx < cx0 + n; cx++) for (int cz = cz0; cz < cz0 + n; cz++) {
+            if (!w.theChunkProviderServer.chunkExists(cx, cz)) continue;
+            net.minecraft.world.chunk.Chunk c = w.getChunkFromChunkCoords(cx, cz);
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = y0; y <= y1; y++) {
+                Block b = c.getBlock(x, y, z);
+                if (b == Blocks.air) continue;
+                int meta = c.getBlockMetadata(x, y, z);
+                if (com.valier.magic.worldgen.NaturalBlocks.isNatural(b, meta)) continue;
+                count.merge(Block.blockRegistry.getNameForObject(b) + "@" + meta, 1, Integer::sum);
+            }
+        }
+        java.util.List<java.util.Map.Entry<String, Integer>> l = new java.util.ArrayList<>(count.entrySet());
+        l.sort((a, b) -> b.getValue() - a.getValue());
+        StringBuilder sb = new StringBuilder("{");
+        for (int i = 0; i < Math.min(60, l.size()); i++) sb.append(i == 0 ? "" : ", ")
+            .append(
+                l.get(i)
+                    .getKey())
+            .append('=')
+            .append(
+                l.get(i)
+                    .getValue());
+        return sb.append(l.size() > 60 ? ", ... " + (l.size() - 60) + " more}" : "}")
+            .toString();
+    }
+
     public static int loadedChunks(WorldServer w) {
         return w.theChunkProviderServer.getLoadedChunkCount();
     }
