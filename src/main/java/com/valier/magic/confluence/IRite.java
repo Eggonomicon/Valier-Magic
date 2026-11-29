@@ -52,9 +52,21 @@ public interface IRite {
         return 0;
     }
 
+    /** True if the centre item stays on the stone when the rite finishes (a sigil that only selects the rite). */
+    default boolean keepsCentre() {
+        return false;
+    }
+
+    /** Workings: true to start again by itself when it finishes, while the circle can pay (the Fusion Working). */
+    default boolean repeats() {
+        return false;
+    }
+
     /**
-     * Costs are paid and the centre and foci taken (a Vigil keeps its foci on the plinths). A Calling spawns its boss
-     * here; a Vigil starts; a Binding does its one thing.
+     * The rite starts; its costs are paid (a Vigil's first second). Instant rites (a Binding, a Calling, a Working with
+     * {@link #ticks()} 0) have had their centre and foci taken already: a Calling spawns its boss here, a Binding does
+     * its one thing. A timed Working keeps its foci on the plinths and its centre on the stone until it finishes; they
+     * are taken then, and taking one away meanwhile fizzles it. A Vigil keeps its foci.
      */
     void begin(ICircle c);
 

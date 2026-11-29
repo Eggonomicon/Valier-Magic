@@ -59,6 +59,17 @@ public final class Accelerators {
         return s <= 1 ? base : Math.max(1, (int) Math.ceil(base / s));
     }
 
+    /** Confluence Circles' Kindling Vigil: Embers machines within its reach run faster (never GT machines). */
+    public static double kindling(TileEntity machine) {
+        com.valier.magic.confluence.rite.AreaEffects.Area a = com.valier.magic.confluence.rite.AreaEffects.at(
+            machine.getWorldObj(),
+            com.valier.magic.confluence.rite.AreaEffects.Kind.KINDLING,
+            machine.xCoord + 0.5,
+            machine.yCoord + 0.5,
+            machine.zCoord + 0.5);
+        return a == null ? 1 : com.valier.magic.confluence.ConfluenceConfig.kindlingFactor;
+    }
+
     private static double scan(TileEntity machine, int ticks, boolean simulate) {
         World w = machine.getWorldObj();
         if (w == null || w.isRemote) return 1;
@@ -82,8 +93,9 @@ public final class Accelerators {
                 bestBoost[k] = b;
             }
         }
-        if (best == null) return 1;
-        double s = 1;
+        double area = kindling(machine);
+        if (best == null) return Math.min(Math.max(1, cap), area);
+        double s = area;
         for (int k = 0; k < 8; k++) {
             if (best[k] == null) continue;
             s *= simulate ? bestBoost[k] : Math.max(1, best[k].boost(ticks, false));

@@ -79,7 +79,8 @@ public class ValierMagic {
      * school missing from the jar is logged loudly, and its self-tests are missing from the run.
      */
     private static final String[][] MODULE_CLASSES = { { "embers", "com.valier.magic.embers.EmbersModule" },
-        { "sorcery", "com.valier.magic.sorcery.SorceryModule" } };
+        { "sorcery", "com.valier.magic.sorcery.SorceryModule" },
+        { "confluence", "com.valier.magic.confluence.ConfluenceModule" } };
 
     private static final List<Module> modules = new ArrayList<>();
 

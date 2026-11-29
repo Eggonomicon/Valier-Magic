@@ -1,0 +1,80 @@
+package com.valier.magic.confluence.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.client.renderer.entity.RenderItem;
+import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
+
+import org.lwjgl.opengl.GL11;
+
+import com.valier.magic.confluence.CommonProxy;
+import com.valier.magic.confluence.tile.TileConfluenceStone;
+import com.valier.magic.confluence.tile.TilePlinth;
+
+import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.common.Loader;
+
+/** The client side of Confluence Circles: items floating over plinths and the stone, NEI, dev shots. */
+public class ClientProxy extends CommonProxy {
+
+    @Override
+    public void init() {
+        ClientRegistry.bindTileEntitySpecialRenderer(TilePlinth.class, new PlinthRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(TileConfluenceStone.class, new StoneRenderer());
+        if (Loader.isModLoaded("NotEnoughItems")) ConfluenceNei.register();
+        if (Boolean.getBoolean("valiermagic.devclient")) {
+            try {
+                Class.forName("com.valier.magic.confluence.client.ConfluenceDevShots")
+                    .getMethod("add")
+                    .invoke(null);
+            } catch (ReflectiveOperationException ignored) {
+                // not in a release jar
+            }
+        }
+    }
+
+    abstract static class FloatingItem extends TileEntitySpecialRenderer {
+
+        private EntityItem ghost;
+
+        void draw(TileEntity te, ItemStack item, double x, double y, double z, float scale, float speed) {
+            if (item == null) return;
+            if (ghost == null || ghost.worldObj != te.getWorldObj()) ghost = new EntityItem(te.getWorldObj());
+            ghost.setEntityItemStack(item.copy());
+            ghost.getEntityItem().stackSize = 1;
+            ghost.hoverStart = 0;
+            long time = Minecraft.getMinecraft().theWorld.getTotalWorldTime();
+            GL11.glPushMatrix();
+            GL11.glTranslated(x, y + 0.08 * Math.sin(time / 12.0), z);
+            GL11.glRotatef((time % 360) * speed, 0, 1, 0);
+            GL11.glScalef(scale, scale, scale);
+            RenderItem.renderInFrame = true;
+            RenderHelper.enableStandardItemLighting();
+            RenderManager.instance.renderEntityWithPosYaw(ghost, 0, 0, 0, 0, 0);
+            RenderItem.renderInFrame = false;
+            GL11.glPopMatrix();
+        }
+    }
+
+    static final class PlinthRenderer extends FloatingItem {
+
+        @Override
+        public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partial) {
+            if (te instanceof TilePlinth p) draw(te, p.item(), x + 0.5, y + 1.0, z + 0.5, 0.9f, 2f);
+        }
+    }
+
+    static final class StoneRenderer extends FloatingItem {
+
+        @Override
+        public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partial) {
+            if (!(te instanceof TileConfluenceStone s)) return;
+            draw(te, s.getCentre(), x + 0.5, y + 1.25, z + 0.5, 1.1f, s.active() != null ? 6f : 1.5f);
+            if (s.getHeart() != null) draw(te, s.getHeart(), x + 0.5, y + 0.75, z + 0.5, 0.5f, -3f);
+        }
+    }
+}

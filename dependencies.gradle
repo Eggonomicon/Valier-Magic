@@ -8,6 +8,9 @@
 //   when loaded).
 // - WAILA: what the schools' blocks are doing, under the crosshair (only used when WAILA is loaded).
 // - BetterQuesting: completed quests unlock codex research (only used when BetterQuesting is loaded).
+// - StructureLib: Confluence Circles' rings for GT's hologram projector and NEI previews (always in GTNH).
+// - VisualProspecting: the Veinsight rite marks ore veins on the player's map (only used when it is loaded).
+// - Thaumcraft: aspects on Valier Magic items (only used when Thaumcraft is loaded).
 // Point -PgtnhInstance=<folder> (or gtnhInstance in ~/.gradle/gradle.properties) at a GTNH server folder; by default
 // ../../test-server next to this repository (Valier Magic is built and tested against the test server).
 def gtnh = project.findProperty("gtnhInstance") ?: "${projectDir}/../../test-server"
@@ -24,5 +27,8 @@ dependencies {
         "${gtnh}/mods/Galacticraft-3.4.39-GTNH.jar",
         "${gtnh}/mods/personalspace-1.0.42.jar",
         "${gtnh}/mods/Waila-1.19.36.jar",
-        "${gtnh}/mods/BetterQuesting-3.8.94-GTNH.jar"))
+        "${gtnh}/mods/BetterQuesting-3.8.94-GTNH.jar",
+        "${gtnh}/mods/structurelib-1.4.47.jar",
+        "${gtnh}/mods/visualprospecting-1.5.42.jar",
+        "${gtnh}/mods/Thaumcraft-1.7.10-4.2.3.5.jar"))
 }
