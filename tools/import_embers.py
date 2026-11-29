@@ -77,6 +77,11 @@ BLOCK_MODELS = {
     'astral_edge_straight': ('field_chart_edge', None),
     'astral_edge_corner': ('field_chart_corner', None),
     'celestial_socketing_altar': ('knowledge_table', None),
+    # UV age (Valier Embers, embers.uv)
+    'starfire_reactor': ('refinery_combiner', {'brick': 'embers:blocks/ashen_brick'}),
+    'starfire_edge_straight': ('advanced_edge', {'4': 'embers:blocks/ashen_brick'}),
+    'starfire_edge_corner': ('advanced_corner', {'3': 'embers:blocks/ashen_brick'}),
+    'ember_charger_mk2': ('charger', {'1': 'embers:blocks/silver_plating', '4': 'embers:blocks/dawnstone_bars'}),
 }
 
 # Plain block textures (cubes, TESR parts, particles): upstream textures/blocks/<name>.png
@@ -96,6 +101,8 @@ ITEM_TEXTURES = [
     'aspectus_copper', 'aspectus_lead', 'aspectus_silver', 'eldritch_insignia', 'intelligent_apparatus', 'focal_lens',
     'shifting_scales', 'wildfire_core', 'ashen_cloak_chest', 'ashen_cloak_legs', 'ashen_cloak_boots',
     'ember_crystal_cluster', 'ashen_cloth',
+    # UV age
+    'ember_cartridge', 'glimmer_shard',
 ]
 
 ENTITY_TEXTURES = ['golem', 'golem_eye', 'particle_glow', 'particle_mote', 'particle_smoke',
