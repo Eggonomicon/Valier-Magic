@@ -88,7 +88,8 @@ public final class ToolParts {
             int k = s.hasTagCompound() && s.getTagCompound()
                 .hasKey(KIND) ? s.getTagCompound()
                     .getInteger(KIND) : s.getItemDamage();
-            return (k >= 0 && k < KINDS || k == HEAD_HAMMER || k == HEAD_EXCAVATOR || isCore(k)) && material(s) != null ? k
+            return (k >= 0 && k < KINDS || k == HEAD_HAMMER || k == HEAD_EXCAVATOR || isCore(k)) && material(s) != null
+                ? k
                 : -1;
         }
         if (isCoreItem(s)) return material(s) != null ? CORE : -1;
@@ -210,7 +211,9 @@ public final class ToolParts {
         return java.util.Collections.unmodifiableCollection(CORES.values());
     }
 
-    /** The kind's name: {@link #KIND_NAMES} for the cast kinds and heads, the core's name for a core ("?" otherwise). */
+    /**
+     * The kind's name: {@link #KIND_NAMES} for the cast kinds and heads, the core's name for a core ("?" otherwise).
+     */
     public static String kindName(int kind) {
         if (kind >= 0 && kind < KINDS || kind == HEAD_HAMMER || kind == HEAD_EXCAVATOR) return KIND_NAMES[kind];
         Core c = CORES.get(kind);
