@@ -25,7 +25,7 @@ public class ArchaicGeyserFeature extends Feature {
     public static final String ID = "embers.archaic_geyser";
 
     public ArchaicGeyserFeature() {
-        super(ID, 1);
+        super(ID, 2); // 2: any natural Nether floor, and the natural list knows the pack's Nether terrain
     }
 
     @Override
@@ -56,9 +56,12 @@ public class ArchaicGeyserFeature extends Feature {
     }
 
     /**
-     * A site in chunk (cx, cz): {x, y, z} of a netherrack floor block whose 3x3 is solid netherrack with two blocks of
-     * air over all of it, between {@code minY} and {@code maxY}; null if 12 seeded tries find none. Reads only the
-     * chunk itself, and nothing if it isn't loaded.
+     * A site in chunk (cx, cz): {x, y, z} of a floor block whose 3x3 is solid natural ground (netherrack, or the floor
+     * of any Nether biome: Biomes O' Plenty's overgrown netherrack, ash, soul sand...) with two blocks of air over all
+     * of
+     * it, between {@code minY} and {@code maxY}; null if 12 seeded tries find none. (Until 29 Nov only plain netherrack
+     * counted, which most of GTNH's Nether biomes don't have: 24 of 64 fresh Nether chunks found a site.) The floor
+     * becomes the geyser's ring of archaic bricks. Reads only the chunk itself, and nothing if it isn't loaded.
      */
     public static int[] findSite(World w, int cx, int cz, Random rand, int minY, int maxY) {
         Chunk c = WorldUtil.chunkIfLoaded(w, cx, cz);
@@ -67,17 +70,25 @@ public class ArchaicGeyserFeature extends Feature {
         for (int attempt = 0; attempt < 12; attempt++) {
             int lx = 2 + rand.nextInt(12), lz = 2 + rand.nextInt(12);
             for (int y = top; y >= bottom; y--) {
-                if (c.getBlock(lx, y, lz) != Blocks.netherrack || c.getBlock(lx, y + 1, lz) != Blocks.air) continue;
+                if (!floor(c, lx, y, lz) || c.getBlock(lx, y + 1, lz) != Blocks.air) continue;
                 if (flat(c, lx, y, lz)) return new int[] { (cx << 4) + lx, y, (cz << 4) + lz };
             }
         }
         return null;
     }
 
+    /** Solid, opaque ground that world generation makes (not bedrock). */
+    static boolean floor(Chunk c, int lx, int y, int lz) {
+        Block b = c.getBlock(lx, y, lz);
+        return b != Blocks.bedrock && b.getMaterial()
+            .isSolid()
+            && b.isOpaqueCube()
+            && com.valier.magic.worldgen.NaturalBlocks.isNatural(b, c.getBlockMetadata(lx, y, lz));
+    }
+
     private static boolean flat(Chunk c, int lx, int y, int lz) {
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
-            Block floor = c.getBlock(lx + dx, y, lz + dz);
-            if (floor != Blocks.netherrack || c.getBlock(lx + dx, y + 1, lz + dz) != Blocks.air
+            if (!floor(c, lx + dx, y, lz + dz) || c.getBlock(lx + dx, y + 1, lz + dz) != Blocks.air
                 || c.getBlock(lx + dx, y + 2, lz + dz) != Blocks.air) return false;
         }
         return true;

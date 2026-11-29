@@ -145,3 +145,14 @@ Small Ruin sites (feature version 2), after Valier Sorcery's live-copy run found
 
 Merged tree (embers 33cd569 = Sorcery's 1bdb7ca + the Small Ruin change), release jar 1.0.0, Valier Tweaks 2.4.0,
 vmagic selftest all: RUN DONE: 98 steps, 1686 checks, 0 failed steps []
+
+Archaic Geysers and natural blocks (geyser feature version 2), after the live copy placed 0 geysers in 684 Nether chunks:
+- Fresh Nether (RWG world's, chunk 400,400, 8x8), before: 12 of 64 candidate chunks had a site (plain netherrack only),
+  and the guard rejected 5 of those 12 as "player blocks" (Et Futurum magma, natural fire). Census of fresh land: BoP
+  flesh 32,551, Et Futurum magma 21,194, BoP overgrown netherrack 3,673, fire, Natura clouds, glowshrooms, bloodwood, BoP
+  graves and nether logs all counted as unnatural; in the Overworld Et Futurum calcite and amethyst, mod logs, hives,
+  Thaumcraft nodes and our own Rock Crystal ore.
+- After: 40 of 64 find a site and the guard lets 39 be. Fresh land now holds only cobblestone (RWG boulders) and
+  mossy cobblestone (a dungeon) the natural list calls unnatural, both on purpose.
+- Flat test world, vmagic selftest all: 98 steps, 1687 checks, 0 failed (its Nether: 37 of 64 sites, 34 allowed; the 3
+  rejections are Nether fortress bricks).

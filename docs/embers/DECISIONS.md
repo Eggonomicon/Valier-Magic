@@ -42,6 +42,12 @@ says what was decided and why.
    rule placed no ruin in 6,825 old chunks. Now 63 of 64 candidate chunks find a site, and a fresh RWG world placed 2
    ruins in its spawn area. A buried ruin is found by mining. Natural golem spawns stay the other source of Archaic
    Bricks and the Motive Core.
+   Archaic Geysers (29 Nov, feature version 2): any flat natural Nether floor, not only plain netherrack. In GTNH's
+   Nether (Biomes O' Plenty, Et Futurum, Natura), only 12 to 24 of 64 fresh chunks had a plain-netherrack site, and the
+   guard read Biomes O' Plenty flesh and overgrown netherrack, Et Futurum magma, natural fire and mod trees as player
+   blocks. A census of fresh land (in the ruin and geyser self-tests) taught core NaturalBlocks that terrain. Cobblestone
+   (RWG boulders, but the commonest player block) and dungeon, mineshaft and stronghold blocks stay unnatural on
+   purpose.
    - Each ruin is kept inside its own chunk.
    - Natural golem spawns at weight 8 in the overworld biomes Embers used.
 6. **Dawnstone:** comes from the core material registrar (Valier Sorcery side, as a real GT material).

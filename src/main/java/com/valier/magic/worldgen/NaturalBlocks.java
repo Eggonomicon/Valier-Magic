@@ -18,16 +18,54 @@ import gregtech.common.ores.OreManager;
 
 /**
  * Blocks that world generation makes, so finding anything else near a structure site means players have been there.
- * Natural: air, liquids, vanilla and GregTech stones and ores (and any block with an {@code ore*} name), dirt, grass,
- * sand, gravel, clay, snow, ice, logs, leaves, plants (not crops), netherrack, end stone, obsidian, glowstone,
- * mycelium,
- * hardened clay. Not natural: anything else, e.g. planks, cobblestone, bricks, glass, torches, rails, farmland.
+ * Natural: air, liquids, fire, vanilla and GregTech stones and ores (and any block with an {@code ore*} name), dirt,
+ * grass, sand, gravel, clay, snow, ice, logs of any mod, leaves, plants (not crops), netherrack, end stone, obsidian,
+ * glowstone, mycelium, hardened clay, bee hives, and the terrain of the pack's world-gen mods ({@link #MOD_TERRAIN}).
+ * Not natural: anything else, e.g. planks, cobblestone, bricks, glass, torches, rails, farmland, and the blocks of
+ * dungeons, mineshafts and strongholds (mossy cobblestone, fences, stone bricks): structures stay away from those too.
+ * <p>
+ * {@link #MOD_TERRAIN} comes from a census of fresh GTNH 2.9 land (29 Nov, the embers.ruins and embers.iv.geysers
+ * self-tests on an RWG2_CONTINENTS world and its Nether): before it, Biomes O' Plenty's Nether floor, Et Futurum's
+ * magma and amethyst geodes and the like counted as player blocks, and kept geysers out of most of the Nether.
  */
 public final class NaturalBlocks {
 
     private NaturalBlocks() {}
 
     private static final boolean GT = Loader.isModLoaded("gregtech");
+
+    /** Other mods' world-gen terrain in GTNH 2.9, by registry name (every meta). */
+    static final java.util.Set<String> MOD_TERRAIN = new java.util.HashSet<>(
+        java.util.Arrays.asList(
+            // Et Futurum Requiem: amethyst geodes, the Nether's magma
+            "etfuturum:calcite",
+            "etfuturum:amethyst_block",
+            "etfuturum:budding_amethyst",
+            "etfuturum:amethyst_cluster_1",
+            "etfuturum:amethyst_cluster_2",
+            "etfuturum:magma",
+            // Biomes O' Plenty: Nether floors and graves, wet and dry ground
+            "BiomesOPlenty:flesh",
+            "BiomesOPlenty:overgrownNetherrack",
+            "BiomesOPlenty:grave",
+            "BiomesOPlenty:ash",
+            "BiomesOPlenty:mud",
+            "BiomesOPlenty:hardDirt",
+            "BiomesOPlenty:hardSand",
+            "BiomesOPlenty:driedDirt",
+            // Natura: clouds and the Nether's glowshrooms
+            "Natura:Cloud",
+            "Natura:greenGlowshroom",
+            "Natura:blueGlowshroom",
+            "Natura:purpleGlowshroom",
+            "Natura:bloodwood", // the Nether's bloodwood trees (not every part of them is in the ore dictionary)
+            // Fether's Nether trees
+            "fether:ignis_fruit",
+            // Thaumcraft aura nodes
+            "Thaumcraft:blockAiry",
+            // our own ores
+            "valiermagic:rock_crystal_ore",
+            "valiermagic:aquamarine_ore"));
     private static final Map<Integer, Boolean> CACHE = new HashMap<>();
 
     public static boolean isNatural(Block b, int meta) {
@@ -68,7 +106,13 @@ public final class NaturalBlocks {
             || b == Blocks.reeds
             || b == Blocks.cactus) return true;
         if (b == Blocks.sandstone || b == Blocks.monster_egg) return meta == 0;
+        if (b instanceof net.minecraft.block.BlockLog) return true; // trees of every mod
+        String name = Block.blockRegistry.getNameForObject(b);
+        if (name != null && (MOD_TERRAIN.contains(name) || name.endsWith(":hive")
+            || name.endsWith(":beehives")
+            || name.endsWith(":nether_log"))) return true;
         Material m = b.getMaterial();
+        if (m == Material.fire) return true;
         if (m == Material.water || m == Material.lava
             || m == Material.ground
             || m == Material.grass
@@ -88,8 +132,9 @@ public final class NaturalBlocks {
         if (item != null) {
             try {
                 for (int id : OreDictionary.getOreIDs(new ItemStack(item, 1, meta))) {
-                    if (OreDictionary.getOreName(id)
-                        .startsWith("ore")) return true;
+                    String ore = OreDictionary.getOreName(id);
+                    // ores, and trees whose logs don't extend vanilla's (Biomes O' Plenty, Natura)
+                    if (ore.startsWith("ore") || ore.equals("logWood") || ore.equals("treeLeaves")) return true;
                 }
             } catch (RuntimeException ignored) {}
         }

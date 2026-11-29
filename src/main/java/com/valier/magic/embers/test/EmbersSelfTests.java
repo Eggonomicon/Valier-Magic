@@ -956,6 +956,9 @@ public final class EmbersSelfTests {
                     + other
                     + " "
                     + kinds);
+            log(
+                "real terrain, blocks the natural list calls unnatural: "
+                    + com.valier.magic.test.TestArea.unnatural(w, SAMPLE, SAMPLE, 8, 1, 120));
             check(
                 found >= 32 && found > foundOld,
                 "in real terrain most candidate chunks find a site: " + found

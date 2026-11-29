@@ -687,6 +687,9 @@ final class IvTests {
                 ww -> ArchaicGeyserFeature.build(ww, gx, gy, gz, 1.25));
         }
 
+        /** Chunk x and z of the real-Nether sample (3,200 blocks out in the Nether). */
+        static final int SAMPLE = 400;
+
         @Override
         void setUp() throws Exception {
             Feature f = Features.get(ArchaicGeyserFeature.ID);
@@ -742,6 +745,42 @@ final class IvTests {
                 us < 2000,
                 "PERF a geyser site search with nothing to find costs " + String.format("%.1f", us) + " us");
             check(TestArea.loadedChunks(w) == loaded, "it loaded no chunk");
+
+            // real Nether terrain, 8x8 chunks far out (generated here if new): how often a candidate chunk finds a
+            // site,
+            // and whether the guard lets it be (on land nobody has touched, only what the guard calls unnatural stops
+            // it)
+            if (nether != null) {
+                for (int x = -1; x <= 8; x++)
+                    for (int z = -1; z <= 8; z++) nether.theChunkProviderServer.loadChunk(SAMPLE + x, SAMPLE + z);
+                int found = 0, pass = 0;
+                java.util.Map<String, Integer> why = new java.util.TreeMap<>();
+                for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) {
+                    int[] at = ArchaicGeyserFeature.findSite(
+                        nether,
+                        SAMPLE + x,
+                        SAMPLE + z,
+                        new Random(x * 31L + z),
+                        IvConfig.geyserMinY,
+                        IvConfig.geyserMaxY);
+                    if (at == null) continue;
+                    found++;
+                    StructureGuard.Result gr = StructureGuard
+                        .check(nether, at[0] - 1, at[1], at[2] - 1, at[0] + 1, at[1] + 2, at[2] + 1, true);
+                    if (gr.verdict == StructureGuard.Verdict.OK) pass++;
+                    else why.merge(String.valueOf(gr), 1, Integer::sum);
+                }
+                log(
+                    "real Nether terrain, blocks the natural list calls unnatural: "
+                        + com.valier.magic.test.TestArea.unnatural(nether, SAMPLE, SAMPLE, 8, 0, 127));
+                check(
+                    found >= 32 && pass >= found * 3 / 4,
+                    "in real Nether terrain most candidate chunks find a geyser site: " + found
+                        + " of 64, and the guard lets "
+                        + pass
+                        + " of them be "
+                        + why);
+            }
 
             // guards: a torch in the margin, a chest, a lived-in chunk; then clean
             int m = MagicConfig.structureMargin;
