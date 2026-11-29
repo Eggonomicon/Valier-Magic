@@ -1,0 +1,68 @@
+# Valier Embers, the UV age (com.valier.magic.embers.uv): names, tooltips, sets, WAILA, NEI and the Ember-tab research.
+
+# ---- items
+item.valiermagic.starfire_core.name=Starfire Core
+item.valiermagic.grand_cartridge.name=Grand Cartridge
+item.valiermagic.rune_eclipse.name=Rune of Eclipse
+item.valiermagic.rune_nadir.name=Rune of Nadir
+
+# ---- blocks
+tile.valiermagic.starfire_reactor.name=Starfire Reactor
+tile.valiermagic.starfire_edge.name=Starfire Reactor Edge
+tile.valiermagic.ember_charger_mk2.name=Ember Charger Mk II
+
+# ---- tooltips and messages
+valiermagic.embers.uv.cartridge.tip=Holds as much as %s Mantle Jars; jar effects draw from it too
+valiermagic.embers.uv.cartridge.filled=Grand Cartridge: took %s ember (%s held)
+valiermagic.embers.uv.charger.start=Charging every ember item you carry: up to %s ember a second, while you stay within %s blocks
+valiermagic.embers.uv.rune.eclipse.effect=Eclipse: at night +%s%% damage, and Speed %s for %s ember a second
+valiermagic.embers.uv.rune.nadir.effect=Nadir: no fall damage; lifts you out of the void to your last safe block once, then rests %s s
+valiermagic.embers.uv.nei.reactor=%s ember + %s starlight: 1 A of UV (up to %s A a tick)
+valiermagic.embers.uv.nei.charger=Up to %s ember a second, shared
+
+# ---- cosmic sets (two Embers socketables and two constellation gems in one host)
+valiermagic.socket.set.embers.cosmic_umbral_hunt=Umbral Hunt
+valiermagic.socket.set.embers.cosmic_umbral_hunt.tip=Umbral Hunt: +%s%% damage, %s ember a blow
+valiermagic.socket.set.embers.cosmic_event_horizon=Event Horizon
+valiermagic.socket.set.embers.cosmic_event_horizon.tip=Event Horizon: turns aside %s%% of every blow and slows the attacker, %s ember a blow
+valiermagic.socket.set.embers.cosmic_stellar_forge=Stellar Forge
+valiermagic.socket.set.embers.cosmic_stellar_forge.tip=Stellar Forge: +%s%% mining speed and heat x1.5, %s ember a second in hand
+valiermagic.socket.set.embers.cosmic_starstride=Starstride
+valiermagic.socket.set.embers.cosmic_starstride.tip=Starstride: Speed %s, Jump Boost and %s%% less fall damage, %s ember a second worn
+
+# ---- forged tools
+valiermagic.tool_trait.embers.nightfall=Nightfall
+valiermagic.tool_trait.embers.nightfall.tip=Nightfall: %s of %s stacks, +%s%% damage (at most +%s%%); a stack a kill at night, fading by day
+
+# ---- WAILA
+valiermagic.embers.waila.uv.reactor.running=Sending %s A of %s V: %s EU/t (at most %s A)
+valiermagic.embers.waila.uv.reactor.stopped.1=Stopped: not enough ember for an amp
+valiermagic.embers.waila.uv.reactor.stopped.2=Stopped: not enough starlight for an amp
+valiermagic.embers.waila.uv.reactor.stopped.3=Stopped: nothing above or below the centre takes the power
+valiermagic.embers.waila.uv.reactor.cost=An amp costs %s ember and %s starlight (%s EU)
+valiermagic.embers.waila.uv.reactor.upkeep=Upkeep while sending: %s ember and %s starlight a tick; efficiency %s%%
+valiermagic.embers.waila.uv.reactor.ports=Starlight stores touching the ring: %s
+valiermagic.embers.waila.uv.reactor.broken=Broken: the reactor's centre is gone
+valiermagic.embers.waila.uv.charger.player=Charging %s's %s ember items
+valiermagic.embers.waila.uv.charger.idle=Idle: sneak-right-click with an empty hand to charge everything you carry
+valiermagic.embers.waila.uv.charger.slot=Item in the slot: %s full
+valiermagic.embers.waila.uv.charger.rate=Up to %s ember a second, within %s blocks
+
+# ---- research (Ember tab)
+valiermagic.embers.codex.page.starfire_reactor=The Starfire Reactor
+valiermagic.embers.codex.page.starfire_reactor.desc=At UV the two arts are fused: the Starfire Reactor burns ember and starlight together into GregTech power at 524,288 volts. Place its centre and it raises its ring of eight edges. Feed ember into any part (receptors, emitters, bursts) and starlight into any part (an Ember Prism or any starlight store touching the ring), and take the power from the top or bottom of the centre with a UV cable or machine.
+valiermagic.embers.codex.note.starfire_reactor=It is never cheaper than the Ember Dynamo and a Starlight Generator together: each EU costs half its worth in ember at the Dynamo's rate and half in starlight at the Generator's, at 90% efficiency, and the containment burns 2,048 ember and 128 starlight more for each tick it sends. It sends only whole amps it has both energies for, up to 2 a tick, so it simply stops when either runs out: no meltdown. Made in a UV assembler from a UV hull, a UV field generator, two Starfire Cores, an Ember Prism, Eventide and neutronium.
+valiermagic.embers.codex.page.eventide_frame=The Eventide Frame
+valiermagic.embers.codex.page.eventide_frame.desc=At UV the Socket Frame is made of neutronium and Eventide around a UV circuit. At the Celestial Socketing Altar it raises a socket to UV, socket tier IX; alone with a ZPM socketable it tunes it up to UV. Every augment can now be raised to UV in a UV assembler.
+valiermagic.embers.codex.note.eventide_frame=Made in a UV assembler: 4 neutronium plates, 2 Eventide plates and a UV circuit. Raising a socket costs about 17,000 ember and 860 starlight. From UV a host can hold up to 8 sockets, if its own tier allows it (1 + its host tier).
+valiermagic.embers.codex.page.cosmic_sets=Cosmic Sets
+valiermagic.embers.codex.page.cosmic_sets.desc=Late hosts have room for four socketables, and four that belong together make a cosmic set: two from the Embers art and two constellation gems. Umbral Hunt (Eclipse, Tracking, Discidia, Vorux) makes every blow land harder; Event Horizon (Nadir, Shifting Scales, Armara, Gelu) turns blows aside and slows the attacker; Stellar Forge (Superheater, Blasting Core, Horologium, Mineralis) mines faster; Starstride (Winding Gears, Rocket Booster, Vicio, Ulteria) runs and leaps.
+valiermagic.embers.codex.note.cosmic_sets=A set works with the average power of its four members and is capped: Umbral Hunt +40% damage, Event Horizon 30% of a blow, Stellar Forge +50% mining speed, Starstride Speed II and half the fall damage. Each takes 40 ember from your jars or cartridges, a blow or a second, and rests without it.
+valiermagic.embers.codex.page.neutronium_runes=Neutronium Runes
+valiermagic.embers.codex.page.neutronium_runes.desc=Neutronium plates cut UV runes at the Rune Scribe. The Rune of Eclipse is the night's: after dark your blows land harder (at most half again) and, for 20 ember a second, you move faster. The Rune of Nadir, worn, takes away fall damage and remembers the last solid ground you stood on: fall into the void and it lifts you back there once, then rests for five minutes.
+valiermagic.embers.codex.page.ember_charger_mk2=The Ember Charger Mk II
+valiermagic.embers.codex.page.ember_charger_mk2.desc=A store of two million ember that charges what you carry. Sneak-right-click it with an empty hand and, while you stay within four blocks, every ember item in your inventory fills at once; or put one item in it, by hand or pipe, and take it out full. The Grand Cartridge holds as much as two hundred Mantle Jars, and everything that draws ember from jars draws from it too.
+valiermagic.embers.codex.note.ember_charger_mk2=It gives at most 40,000 ember a second, shared by everything it charges, and works only while it has something to charge. Both are made in a UV assembler: the charger from a UV hull, a Crystal Cell and a Starfire Core; the cartridge from eight Mantle Jars bound in Eventide and neutronium.
+valiermagic.embers.codex.page.eventide_tools=Eventide Parts
+valiermagic.embers.codex.page.eventide_tools.desc=Eventide, neutronium quenched with Astralite, makes forged-tool heads in a UV assembler, and its rods and rings are handles and bindings. Its parts carry the nightfall trait: every kill at night with the tool adds a stack that makes it hit harder and dig a little faster, and in daylight the stacks fade.
+valiermagic.embers.codex.note.eventide_tools=Up to 10 stacks, each worth up to +5% damage (half that in mining speed), so +50% at most. In daylight a stack fades for each minute the tool is in your hand, and a tool left unused for a whole day loses them all.

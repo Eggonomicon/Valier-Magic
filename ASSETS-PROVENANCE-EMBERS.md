@@ -133,6 +133,12 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `models/block/embers/ember_infusion_matrix.json` | `models/block/cinder_plinth.json (texture names rewritten)` | `7fb5dac3110e3076` |
 | `models/block/embers/matrix_edge_straight.json` | `models/block/advanced_edge.json (texture names rewritten)` | `a23f7a069339949f` |
 | `models/block/embers/matrix_edge_corner.json` | `models/block/advanced_corner.json (texture names rewritten)` | `25033b49a1b9e2b7` |
+| `textures/blocks/embers/catalyzer.png` | `textures/blocks/catalyzer.png` | `4ec9f4141f2d9092` |
+| `models/block/embers/starfire_reactor.json` | `models/block/refinery_combiner.json (texture names rewritten)` | `128b9a9340bd8bc3` |
+| `models/block/embers/starfire_edge_straight.json` | `models/block/advanced_edge.json (texture names rewritten)` | `650b90cf8f1d9a52` |
+| `models/block/embers/starfire_edge_corner.json` | `models/block/advanced_corner.json (texture names rewritten)` | `360613ceb432d16f` |
+| `textures/blocks/embers/dawnstone_bars.png` | `textures/blocks/dawnstone_bars.png` | `3e9e3c56f41a6efe` |
+| `models/block/embers/ember_charger_mk2.json` | `models/block/charger.json (texture names rewritten)` | `ef7961b5776a6b41` |
 | `textures/blocks/embers/archaic_bricks.png` | `textures/blocks/archaic_bricks.png` | `0c6604caa54d73d7` |
 | `textures/blocks/embers/archaic_light_side.png` | `textures/blocks/archaic_light_side.png` | `e668b148a21aa79c` |
 | `textures/blocks/embers/archaic_light_top.png` | `textures/blocks/archaic_light_top.png` | `ad86ba32d87620a3` |
@@ -191,6 +197,8 @@ Changes: files moved under `embers/` folders of `assets/valiermagic/`, model tex
 | `textures/items/embers/core_stone.png` | `textures/items/core_stone.png` | `c1f9ce1188d91207` |
 | `textures/items/embers/spark_plug.png` | `textures/items/spark_plug.png` | `aa4ba83049a77c67` |
 | `textures/items/embers/crystal_lenses.png` | `textures/items/crystal_lenses.png` | `06a29048231e4326` |
+| `textures/items/embers/glimmer_shard.png` | `textures/items/glimmer_shard.png` | `7983bdf2ca51c219` |
+| `textures/items/embers/ember_cartridge.png` | `textures/items/ember_cartridge.png` | `572ebdec09f17750` |
 | `textures/items/embers/glimmer_shard.png` | `textures/items/glimmer_shard.png` | `7983bdf2ca51c219` |
 | `textures/entity/embers/golem.png` | `textures/entity/golem.png` | `af4c43fb097fb2e4` |
 | `textures/entity/embers/golem_eye.png` | `textures/entity/golem_eye.png` | `57a8044eebd29a15` |
