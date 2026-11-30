@@ -44,6 +44,8 @@ public final class EmbersCrops {
                 new Item().setUnlocalizedName("valiermagic.quintessence_petal")
                     .setTextureName("valiermagic:confluence/quintessence_petal")));
         OreDictionary.registerOre("blockEmberCrystal", emberCrystalBlock);
+        // the Quintessence Bloom's soil
+        OreDictionary.registerOre("blockQuintessence", com.valier.magic.confluence.ConfluenceContent.cluster);
     }
 
     /** init: the block's crafting both ways. */

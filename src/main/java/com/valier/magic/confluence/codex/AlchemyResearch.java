@@ -108,6 +108,42 @@ public final class AlchemyResearch {
             .requires(P + "athanor_coils")
             .unlock(Unlock.gtTier(6))
             .pages(ConfluenceResearch.text("grand_athanor", 1), ConfluenceResearch.text("grand_athanor", 2));
+        crops(mv, hv);
+    }
+
+    /** Row 13, with CropsNH only: Embers' three crops (Sorcery's sit beside them). */
+    static void crops(int mv, int hv) {
+        if (!cpw.mods.fml.common.Loader.isModLoaded("cropsnh")) return;
+        ConfluenceResearch
+            .entry(
+                "embers_crops",
+                mv,
+                13,
+                new ItemStack(com.valier.magic.confluence.alchemy.EmbersCrops.dawnstoneOreberry))
+            .requires(P + "calcination")
+            .unlock(Unlock.gtTier(2))
+            .pages(
+                ConfluenceResearch.text("embers_crops", 1),
+                Page.item(
+                    new ItemStack(com.valier.magic.confluence.alchemy.EmbersCrops.dawnstoneOreberry),
+                    "valiermagic.research.confluence.embers_crops.dawnstone"),
+                Page.item(
+                    new ItemStack(com.valier.magic.confluence.alchemy.EmbersCrops.emberCrystalBlock),
+                    "valiermagic.research.confluence.embers_crops.emberina"),
+                Page.recipe(new ItemStack(com.valier.magic.confluence.alchemy.EmbersCrops.emberCrystalBlock)));
+        ConfluenceResearch
+            .entry(
+                "quintessence_bloom",
+                hv,
+                13,
+                new ItemStack(com.valier.magic.confluence.alchemy.EmbersCrops.quintessencePetal))
+            .requires(P + "embers_crops")
+            .unlock(Unlock.gtTier(3))
+            .pages(
+                ConfluenceResearch.text("quintessence_bloom", 1),
+                Page.recipe(
+                    new ItemStack(com.valier.magic.confluence.alchemy.EmbersCrops.quintessencePetal),
+                    "Extractor"));
     }
 
     /** The 3x3x3 Athanor, bottom layer first: K casing or hatch, C coil, A the controller (facing you). */
