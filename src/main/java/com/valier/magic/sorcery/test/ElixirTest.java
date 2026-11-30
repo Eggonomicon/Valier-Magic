@@ -44,6 +44,11 @@ final class ElixirTest {
         FakePlayer p = FakePlayerFactory
             .get(w, new GameProfile(UUID.fromString("5e1f7e57-0000-4000-8000-0000000e11c5"), "vsorcery_elixirs"));
         p.setPosition(x + 0.5, y, z + 0.5); // a fake player has no connection to update
+        // A connection that only queues packets: potion effects send updates to the player.
+        new net.minecraft.network.NetHandlerPlayServer(
+            net.minecraft.server.MinecraftServer.getServer(),
+            new net.minecraft.network.NetworkManager(false),
+            p);
         p.clearActivePotions();
         Boons.clearAll(p, false);
         java.util.List<net.minecraft.entity.Entity> spawned = new java.util.ArrayList<>();
@@ -171,6 +176,7 @@ final class ElixirTest {
             Boons.clearAll(p, false);
             StarEffects.updateReach(p);
             p.clearActivePotions();
+            p.playerNetServerHandler = null;
         }
     }
 }

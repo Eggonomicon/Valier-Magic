@@ -61,6 +61,7 @@ public final class SorceryDevShots {
         DevClient.add(new CodexShot("sorcery-20-codex-eternal.png", "sorcery.eternal_tools", 0, null));
         DevClient.add(new CodexShot("sorcery-21-codex-recipe.png", "sorcery.starmetal_lens", 0, null));
         DevClient.add(new CodexShot("sorcery-22-codex-search.png", null, 0, "altar"));
+        DevClient.add(new BoonShot()); // 1.2: the boon HUD row and the star elixirs' outlines
         DevClient.add(new DevClient.Shot() {
 
             @Override
@@ -490,6 +491,56 @@ public final class SorceryDevShots {
         double dy = (y + 0.5) - mc.thePlayer.posY, dz = (z + 0.5) - mc.thePlayer.posZ;
         float pitch = (float) -(Math.atan2(dy, Math.abs(dz)) * 180.0 / Math.PI);
         mc.thePlayer.rotationPitch = mc.thePlayer.prevRotationPitch = pitch;
+    }
+
+    /**
+     * 1.2: the boons from the star elixirs on the HUD (top right: icons, levels, time left), with lucerna's glowing
+     * foes in sight and vorux's creatures seen through a stone wall, at night.
+     */
+    static final class BoonShot implements DevClient.Shot {
+
+        @Override
+        public String file() {
+            return "sorcery-23-boons.png";
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public void build(net.minecraft.world.WorldServer w, net.minecraft.entity.player.EntityPlayerMP player, int x,
+            int y, int z) {
+            w.setWorldTime(18000);
+            for (int dz = -4; dz <= 4; dz++)
+                for (int dy = 0; dy < 3; dy++) w.setBlock(x + 7, y + dy, z + dz, net.minecraft.init.Blocks.stone);
+            for (int i = 0; i < 2; i++) {
+                net.minecraft.entity.monster.EntityZombie zb = new net.minecraft.entity.monster.EntityZombie(w);
+                zb.setLocationAndAngles(x + 10.5, y, z - 1.5 + 3 * i, 90F, 0F);
+                zb.func_110163_bv(); // stays
+                w.spawnEntityInWorld(zb);
+            }
+            net.minecraft.entity.monster.EntitySkeleton sk = new net.minecraft.entity.monster.EntitySkeleton(w);
+            sk.setLocationAndAngles(x + 4.5, y, z + 2.5, 90F, 0F);
+            sk.func_110163_bv();
+            w.spawnEntityInWorld(sk);
+            net.minecraft.entity.passive.EntityCow cow = new net.minecraft.entity.passive.EntityCow(w);
+            cow.setLocationAndAngles(x + 4.5, y, z - 2.5, 90F, 0F);
+            w.spawnEntityInWorld(cow);
+            com.valier.magic.sorcery.alchemy.StarEffects.apply(player, "lucerna", 1, 6000, false);
+            com.valier.magic.sorcery.alchemy.StarEffects.apply(player, "vorux", 1, 2400, false);
+            com.valier.magic.sorcery.alchemy.StarEffects.apply(player, "horologium", 3, 900, true);
+            com.valier.magic.sorcery.alchemy.StarEffects.apply(player, "pelotrum", 2, 1800, false);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            mc.ingameGUI.getChatGUI()
+                .clearChatMessages();
+            DevClient.camera(mc, x + 0.5, y + 1.62, z + 0.5, -90F, 8F);
+            return t >= 60;
+        }
     }
 
     /** A working Lightwell under the night sky; the player sneaks, so WAILA shows every line. */
