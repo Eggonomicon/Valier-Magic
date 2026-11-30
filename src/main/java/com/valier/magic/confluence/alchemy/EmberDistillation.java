@@ -114,7 +114,7 @@ public final class EmberDistillation {
             .eut(480)
             .addTo(RecipeMaps.distilleryRecipes);
         // elixir bases from Sorcery's fractions (left out in a build without them)
-        for (String star : new String[] { "fraction_dawn", "fraction_dusk" }) {
+        for (String star : new String[] { "dawnfraction", "duskfraction" }) {
             Fluid f = FluidRegistry.getFluid(star);
             if (f != null) GTValues.RA.stdBuilder()
                 .itemInputs(GTUtility.getIntegratedCircuit(1))
@@ -124,7 +124,7 @@ public final class EmberDistillation {
                 .eut(480)
                 .addTo(RecipeMaps.multiblockChemicalReactorRecipes);
         }
-        Fluid midnight = FluidRegistry.getFluid("fraction_midnight");
+        Fluid midnight = FluidRegistry.getFluid("midnightfraction");
         if (midnight != null) GTValues.RA.stdBuilder()
             .itemInputs(GTUtility.getIntegratedCircuit(2))
             .fluidInputs(new FluidStack(midnight, 250), Materials.SeedOil.getFluid(250))

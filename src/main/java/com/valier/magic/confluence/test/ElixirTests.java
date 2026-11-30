@@ -88,7 +88,7 @@ public final class ElixirTests {
                 "Elixir Base doubles an essence Conjunction");
             AthanorRecipe oil = AthanorRecipes.get("confluence.oil.aevitas.iron.base");
             check(oil != null && oil.outputs.get(0).stackSize == 8, "Oil Base doubles the oils");
-            boolean sorcery = FluidRegistry.getFluid("fraction_dawn") != null;
+            boolean sorcery = FluidRegistry.getFluid("dawnfraction") != null;
             if (sorcery) check(
                 has(gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes, "elixir_base"),
                 "the LCR makes Elixir Base from a star fraction and Glycerol");
