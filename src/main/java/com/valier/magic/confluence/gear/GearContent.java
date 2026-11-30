@@ -47,6 +47,7 @@ public final class GearContent {
             'Q',
             new net.minecraft.item.ItemStack(ConfluenceContent.crystal));
         MinecraftForge.EVENT_BUS.register(ConfluenceArmour.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(GearMining.INSTANCE);
         FMLCommonHandler.instance()
             .bus()
             .register(ConfluenceArmour.INSTANCE);
