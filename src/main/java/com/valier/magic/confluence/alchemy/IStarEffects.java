@@ -13,7 +13,8 @@ public interface IStarEffects {
 
     /**
      * Gives the player the star aspect's effect: vanilla potions where they fit, otherwise a Valier boon (player data
-     * with an expiry, no new potion ids). {@code steady}: milk and damage don't clear it (the Lead modifier).
+     * with an expiry, no new potion ids). {@code steady}: milk doesn't clear it (damage never clears an elixir) (the
+     * Lead modifier).
      */
     void apply(EntityPlayer p, Aspect star, int level, int ticks, boolean steady);
 

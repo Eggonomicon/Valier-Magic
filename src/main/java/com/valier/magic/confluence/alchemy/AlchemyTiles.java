@@ -352,6 +352,8 @@ public final class AlchemyTiles {
         public final FluidTank tank = new FluidTank(8000);
         /** Asleep for want of essence, ember or an owner: only then does an arrival wake it (its pulses keep time). */
         boolean idle = true;
+        /** World time of the next pulse: it never pulses sooner, however it is woken (syncs, arrivals). */
+        long nextPulse;
         /** Players it reached on its last pulse; pulses it made. */
         public int lastReached, made;
 
@@ -381,8 +383,10 @@ public final class AlchemyTiles {
                 return MagicScheduler.SLEEP;
             }
             idle = false;
-            return pulse(e, testPlayers != null ? testPlayers : worldObj.playerEntities) ? PERIOD : 100; // nobody near:
-                                                                                                         // again in 5 s
+            if (now < nextPulse) return (int) Math.min(PERIOD, nextPulse - now);
+            boolean hit = pulse(e, testPlayers != null ? testPlayers : worldObj.playerEntities);
+            nextPulse = now + (hit ? PERIOD : 100); // nobody near: look again in 5 s
+            return (int) (nextPulse - now);
         }
 
         /** One pulse now over these players; false if none of the team was in reach (nothing spent). */

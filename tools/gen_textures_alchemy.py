@@ -609,11 +609,11 @@ def cores():
 ASPECTS = [  # (id, ember?, colour) from Aspect.java, in its order
     ('iron', True, 0xB4B4B4), ('copper', True, 0xD87A3A), ('lead', True, 0x5A5A78), ('silver', True, 0xDCE6F0),
     ('dawnstone', True, 0xE0A040),
-    ('aevitas', False, 0x60E070), ('armara', False, 0xC0C8D8), ('discidia', False, 0xE04040),
-    ('evorsio', False, 0xC08040), ('vicio', False, 0x60D0E0), ('lucerna', False, 0xFFF0A0),
-    ('mineralis', False, 0xA08060), ('horologium', False, 0xD0B0FF), ('octans', False, 0x4080E0),
-    ('bootes', False, 0x90C060), ('fornax', False, 0xFF7030), ('pelotrum', False, 0xE0C080),
-    ('gelu', False, 0xB0E0FF), ('ulteria', False, 0x9070E0), ('alcara', False, 0x404060), ('vorux', False, 0x80A0C0),
+    ('aevitas', False, 0x3FD46A), ('armara', False, 0x8FA6C9), ('discidia', False, 0xE0453A),
+    ('evorsio', False, 0xC9772E), ('vicio', False, 0x4FD8E8), ('lucerna', False, 0xF3E06B),
+    ('mineralis', False, 0xB65FE0), ('horologium', False, 0xE8B83A), ('octans', False, 0x2F6FE0),
+    ('bootes', False, 0xA9805A), ('fornax', False, 0xF07A2A), ('pelotrum', False, 0x9BDB3A),
+    ('gelu', False, 0xBFEFFF), ('ulteria', False, 0xD8D8F0), ('alcara', False, 0x8A3FD8), ('vorux', False, 0xC0303A),
 ]
 
 
