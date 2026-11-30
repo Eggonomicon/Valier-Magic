@@ -198,6 +198,7 @@ public final class AutomataTests {
             EntityAutomaton f = newest();
             ferried0 = EmberKinds.ferried;
             // the navigator never leaves the workplace
+            check(f != null && f.ownNavigator(), "the automaton's own navigator is in place");
             check(
                 f != null && !f.getNavigator()
                     .tryMoveToXYZ(fx + 40, y, mz, 1.0),
