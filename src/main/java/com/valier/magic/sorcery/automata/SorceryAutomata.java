@@ -28,6 +28,18 @@ public final class SorceryAutomata {
         GameRegistry.registerItem(automatonAnima, "automaton_anima");
     }
 
+    /**
+     * Starlight a Spirit Lantern gathers by itself over {@code ticks} under the open night sky: a quarter of what a
+     * Luminous Crafting Table gathers there (Collectors and Relays of the Starlight Network feed it far more, as any
+     * starlight handler in their reach). 0 by day, under a roof, or where the sky gives none.
+     */
+    public static double skyTrickle(net.minecraft.world.World w, int x, int y, int z, int ticks) {
+        if (w == null || w.isRemote || !w.canBlockSeeTheSky(x, y + 1, z)) return 0;
+        double r = com.valier.magic.sorcery.sky.Gathering
+            .rate(w, com.valier.magic.sorcery.sky.SkyEvents.seed(w), x, y, z, ticks);
+        return Math.max(0, r) * ticks * 0.25;
+    }
+
     /** init: recipes. */
     public static void init() {
         if (SorceryItems.starlitCrystal == null) throw new IllegalStateException("Sorcery items first");
