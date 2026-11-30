@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.0.1
+title: Installing Valier Magic 1.1.0
 ages: [steam]
 systems: [world]
 ---
@@ -15,6 +15,7 @@ server's.
 1. Download the jar above.
 2. Put it in your GTNH instance's `mods` folder, next to the other mod jars, and start the game.
 3. In game, open the quest book's **Valier Magic** chapter, or read [Getting started](/guides/getting-started.html).
+   From LV, the **Valier Magic: Confluence** chapter leads into [Confluence Circles](/pages/hybrid/confluence-circles.html).
 
 ## Server operators
 
@@ -29,8 +30,18 @@ server's.
      or in Personal Spaces.
    - **Quests:** the Valier Magic quest line is added to BetterQuesting at start and after `/bq_admin default load`,
      with a backup of the quest database first. See [The quest line](/guides/quests.html).
-   - **Machines** run in one bounded loop, at most 1 ms a tick for all of them together.
+   - **Machines** run in one bounded loop, at most 1 ms a tick for all of them together. Confluence Circles run in it
+     too.
+   - **Other magic mods:** `confluence.crossMod = deep` (the default) makes some recipes from EV up use Thaumcraft,
+     Botania, Blood Magic and Draconic Evolution materials, as GTNH does. `light` makes Valier Magic stand alone. A
+     material whose mod is missing falls back to the light recipe by itself.
+   - **Weather and time rites** reach the whole dimension, with server cooldowns of 20 and 30 minutes. Operators turn
+     them on or off with `/vmagic rites weather|time on|off`.
 4. Give the players the same jar.
+
+**Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
+Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
+Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
 
 Removing the mod later deletes its blocks and items from the world, as with any mod, so keep the backup.
 

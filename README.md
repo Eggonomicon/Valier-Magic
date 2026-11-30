@@ -7,7 +7,11 @@ with two schools that feed each other.
   Rekindled (BordListian and contributors). Opens in the Steam Age.
 - **Sorcery** (`com.valier.magic.sorcery`): starlight magic based on Astral Sorcery by HellFirePvP and wiiv (the GPLv3
   versions up to 1.12.2-1.8.5). Opens at LV.
-- **Core** (`com.valier.magic`): what both share.
+- **Confluence** (`com.valier.magic.confluence`, since 1.1): both arts together. Confluence Circles are rings of
+  ember and star inlays round a Confluence Stone, from LV to UHV. They fuse Quintessence, the third resource, run
+  Workings and rites, and summon the bosses whose trophies open each age's heartstone. They are fully automatable
+  through the Confluence Hatch.
+- **Core** (`com.valier.magic`): what all of them share.
   - World generation inside GregTech's own, plus a lazy once-per-chunk retro-gen for land that already exists (never in
     claimed land, near player builds or in Personal Spaces).
   - One bounded machine loop a tick (`perf`), the Ember and Starlight APIs, GT materials (Dawnstone, Starmetal), the
@@ -126,10 +130,10 @@ Each check logs `[ValierMagic SelfTest] PASS|FAIL`, each step a `SUMMARY` line, 
 Results are in `docs/`.
 
 ## Release build
-1. `VERSION=1.0.1 gradlew spotlessApply build` (JDK 25 as JAVA_HOME). The release jar is
-   `build/libs/valiermagic-1.0.1.jar`; it leaves the dev client out (its screenshots, wiki dump and stand-in items),
+1. `VERSION=1.1.0 gradlew spotlessApply build` (JDK 25 as JAVA_HOME). The release jar is
+   `build/libs/valiermagic-1.1.0.jar`; it leaves the dev client out (its screenshots, wiki dump and stand-in items),
    which only the `-dev` jar keeps for `runClient`.
-2. `python -I tools/check_release_jar.py build/libs/valiermagic-1.0.1.jar`: no dev class, the licence and provenance
+2. `python -I tools/check_release_jar.py build/libs/valiermagic-1.1.0.jar`: no dev class, the licence and provenance
    files inside, the version in `mcmod.info`.
 3. `python -I tools/check_provenance.py`: every shipped file has a recorded origin.
 4. Run the self-tests on the test server with that same jar, then hand it over for installing.
