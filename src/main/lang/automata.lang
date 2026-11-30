@@ -1,0 +1,19 @@
+# Valier Magic 1.4, Automata (Embers' part): the Spirit Lantern, spirits, the companion and mobile automata.
+
+tile.valiermagic.spirit_lantern.0.name=Spirit Lantern (MV)
+tile.valiermagic.spirit_lantern.1.name=Spirit Lantern (HV)
+tile.valiermagic.spirit_lantern.2.name=Spirit Lantern (EV)
+tile.valiermagic.spirit_lantern.3.name=Spirit Lantern (IV)
+tile.valiermagic.spirit_lantern.4.name=Spirit Lantern (LuV)
+tile.valiermagic.spirit_lantern.5.name=Spirit Lantern (ZPM)
+tile.valiermagic.spirit_lantern.6.name=Spirit Lantern (UV)
+tile.valiermagic.spirit_lantern.7.name=Spirit Lantern (UHV)
+valiermagic.lantern.empty=No spirit: put a star salt and an ember salt in, then use Anima on it
+valiermagic.lantern.job=Spirit: %s (reach %d)
+valiermagic.lantern.starlight=Starlight: %d
+valiermagic.lantern.bound=A spirit wakes in the lantern.
+valiermagic.lantern.why.bound=A spirit already lives in this lantern.
+valiermagic.lantern.why.salts=Put a star salt and an ember salt in first.
+valiermagic.lantern.why.nopair=No spirit answers that pair; the Anima is spent.
+valiermagic.lantern.why.age=That spirit needs a lantern of a later age; the Anima is spent.
+valiermagic.spirit.confluence.courier=Courier
