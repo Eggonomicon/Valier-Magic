@@ -30,6 +30,8 @@ public final class BoonHud extends Gui {
     /** id -> {level, ticks} */
     private static final Map<String, int[]> BOONS = new LinkedHashMap<>();
     private static final Map<String, ResourceLocation> ICONS = new LinkedHashMap<>();
+    /** Width of one boon on the HUD: room for "59:59" under its icon. */
+    private static final int STEP = 30;
 
     private BoonHud() {}
 
@@ -73,7 +75,7 @@ public final class BoonHud extends Gui {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.gameSettings.showDebugInfo || mc.gameSettings.hideGUI) return;
         FontRenderer f = mc.fontRenderer;
-        int w = e.resolution.getScaledWidth(), x = w - 4 - 22 * BOONS.size(), y = 4;
+        int w = e.resolution.getScaledWidth(), x = w - 4 - STEP * BOONS.size(), y = 4;
         GL11.glEnable(GL11.GL_BLEND);
         for (Map.Entry<String, int[]> b : BOONS.entrySet()) {
             BoonType t = Boons.type(b.getKey());
@@ -83,13 +85,17 @@ public final class BoonHud extends Gui {
                     ICONS.computeIfAbsent(
                         t.icon,
                         n -> new ResourceLocation("valiermagic", "textures/boons/" + n + ".png")));
-                func_146110_a(x + 3, y, 0, 0, 16, 16, 16, 16);
+                func_146110_a(x + (STEP - 16) / 2, y, 0, 0, 16, 16, 16, 16);
                 int lv = b.getValue()[0];
-                if (lv > 1) f.drawStringWithShadow(roman(lv), x + 18 - f.getStringWidth(roman(lv)), y + 9, t.colour);
+                if (lv > 1) f.drawStringWithShadow(
+                    roman(lv),
+                    x + (STEP + 16) / 2 + 1 - f.getStringWidth(roman(lv)),
+                    y + 9,
+                    t.colour);
                 String time = time(b.getValue()[1]);
-                f.drawStringWithShadow(time, x + 11 - f.getStringWidth(time) / 2, y + 18, 0xFFFFFF);
+                f.drawStringWithShadow(time, x + STEP / 2 - f.getStringWidth(time) / 2, y + 18, 0xFFFFFF);
             }
-            x += 22;
+            x += STEP;
         }
         GL11.glColor4f(1, 1, 1, 1);
     }

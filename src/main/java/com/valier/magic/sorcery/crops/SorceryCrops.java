@@ -26,7 +26,8 @@ public final class SorceryCrops {
     public static void preInit() {
         OreDictionary.registerOre("blockAquamarine", block(BlockCrystalStorage.AQUAMARINE));
         OreDictionary.registerOre("blockRockCrystal", block(BlockCrystalStorage.ROCK_CRYSTAL));
-        ConfluenceCrops.add(SorceryCropCards::register);
+        // a lambda, not a method reference: SorceryCropCards (which needs CropsNH) loads only when this runs
+        ConfluenceCrops.add(() -> SorceryCropCards.register());
     }
 
     /** Recipes, once every mod's items exist (the Starmetal nugget is a BartWorks material part). */

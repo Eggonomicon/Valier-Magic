@@ -27,7 +27,11 @@ public final class ConfluenceCrops {
         return Loader.isModLoaded(CROPSNH);
     }
 
-    /** A school's crops: run once in postInit, only when CropsNH is loaded. The runnable may touch CropsNH classes. */
+    /**
+     * A school's crops: run once in postInit, only when CropsNH is loaded. Pass a lambda that calls a class touching
+     * CropsNH ({@code () -> MyCrops.register()}), never a method reference to it: a method reference loads that class
+     * when it is made, which fails without CropsNH.
+     */
     public static void add(Runnable registration) {
         CROPS.add(registration);
     }
