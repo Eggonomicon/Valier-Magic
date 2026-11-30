@@ -157,7 +157,17 @@ public class TileAttunementAltar extends TileEntity
     public static boolean attunable(ItemStack s) {
         return s != null && (s.getItem() == SorceryItems.starlitCrystal && s.getItemDamage() >= 3
             || com.valier.magic.sorcery.socket.SorceryTraits.isPart(s)
-            || isGear(s));
+            || isGear(s)
+            || com.valier.magic.sorcery.automata.ItemAutomatonAnima.isBlank(s));
+    }
+
+    /** 1.4: a blank automaton anima takes the kind of a constellation that has one (Vicio, Armara and so on). */
+    public static boolean isAnima(ItemStack s) {
+        return com.valier.magic.sorcery.automata.ItemAutomatonAnima.isBlank(s);
+    }
+
+    static boolean animaKind(Constellation c) {
+        return c != null && com.valier.magic.sorcery.automata.ItemAutomatonAnima.KINDS.contains(c.name);
     }
 
     /**
@@ -190,10 +200,12 @@ public class TileAttunementAltar extends TileEntity
     /** The constellation it would attune to now: the target, or the first one in tonight's sky the attuner knows. */
     public Constellation constellation() {
         if (isGear(slots[INPUT])) return latticeConstellation(slots[LATTICE]); // a lattice picks for gear
+        boolean anima = isAnima(slots[INPUT]);
         if (target >= 0 && target < Constellations.ALL.size()) return Constellations.ALL.get(target);
         EntityPlayer p = attunerPlayer();
         List<Constellation> tonight = Discovery.tonight(worldObj);
-        for (Constellation c : tonight) if (p != null && Discovery.knows(p, c)) return c;
+        // an anima looks for a constellation that gives an automaton kind
+        for (Constellation c : tonight) if (p != null && Discovery.knows(p, c) && (!anima || animaKind(c))) return c;
         return null;
     }
 
@@ -217,6 +229,7 @@ public class TileAttunementAltar extends TileEntity
             why = "day";
         else if (isGear(in) && !isLattice(slots[LATTICE])) why = "lattice";
         else if (c == null) why = "unknown";
+        else if (isAnima(in) && !animaKind(c)) why = "no_kind";
         else if (needsSky() && !Discovery.tonight(worldObj)
             .contains(c)) why = "not_tonight";
         else if (!knownByAttuner(c)) why = "unknown";
@@ -283,6 +296,10 @@ public class TileAttunementAltar extends TileEntity
             finishPart(c, crystal);
             return;
         }
+        if (isAnima(crystal)) {
+            finishAnima(c, crystal);
+            return;
+        }
         ItemStack gem = SorceryItems.gems[c.index].make(crystal.getItemDamage(), ItemRockCrystal.get(crystal));
         if (--crystal.stackSize <= 0) slots[INPUT] = null;
         slots[OUTPUT] = gem;
@@ -311,6 +328,20 @@ public class TileAttunementAltar extends TileEntity
         if (p != null) {
             Codex.event(p, "sorcery.gear.attuned." + c.name);
             Codex.event(p, "sorcery.gear.attuned");
+        }
+    }
+
+    /** 1.4: the anima takes the constellation as its kind; Embers' Ember Kindler wakes it next. */
+    private void finishAnima(Constellation c, ItemStack anima) {
+        ItemStack out = com.valier.magic.sorcery.automata.ItemAutomatonAnima.withKind(anima, c.name);
+        progress = 0;
+        if (--anima.stackSize <= 0) slots[INPUT] = null;
+        slots[OUTPUT] = out;
+        EntityPlayer p = attunerPlayer();
+        if (p != null) {
+            Codex.event(p, "sorcery.anima.attuned." + c.name);
+            Codex.event(p, "sorcery.anima.attuned");
+            Codex.made(p, out);
         }
     }
 

@@ -205,7 +205,7 @@ Core: the Codex screens (frame, widgets, book).
 - `textures/gui/codex/map_sorcery.png`
 - `textures/gui/codex/widgets.png`
 
-### `tools/gen_textures_sorcery.py` (169 files)
+### `tools/gen_textures_sorcery.py` (171 files)
 Sorcery: every block, item, GUI and sky texture of the starlight school.
 
 - `textures/blocks/sorcery/aquamarine_block.png`
@@ -297,6 +297,7 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/blocks/sorcery/starlight_generator_top.png`
 - `textures/blocks/sorcery/starlight_relay_side.png`
 - `textures/blocks/sorcery/starlight_relay_top.png`
+- `textures/blocks/sorcery/starlit_mote.png`
 - `textures/blocks/sorcery/throne_of_stars_side.png`
 - `textures/blocks/sorcery/throne_of_stars_top.png`
 - `textures/blocks/sorcery/world_gate_side.png`
@@ -332,6 +333,7 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/items/sorcery/astral_sigil.png`
 - `textures/items/sorcery/astral_tome.png`
 - `textures/items/sorcery/astrolabe_circlet.png`
+- `textures/items/sorcery/automaton_anima.png`
 - `textures/items/sorcery/confluence_cloak.png`
 - `textures/items/sorcery/constellation_aevitas.png`
 - `textures/items/sorcery/constellation_alcara.png`

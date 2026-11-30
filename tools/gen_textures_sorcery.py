@@ -825,6 +825,29 @@ def star_baubles():
     save(img, 'items', 'eventide_locket.png')
 
 
+def automata_art():
+    """1.4: the Starlit Mote (a tiny four-pointed star, seen only in its breaking particles) and the automaton anima (a
+    pale crystal heart in a Sunsteel cage, a star-blue spark at its core)."""
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.line([(8, 3), (8, 12)], fill=(200, 215, 255, 200))
+    d.line([(4, 8), (12, 8)], fill=(200, 215, 255, 200))
+    d.ellipse([6, 6, 10, 10], fill=(235, 240, 255, 255))
+    img.putpixel((8, 8), (255, 255, 255, 255))
+    save(img, 'blocks', 'starlit_mote.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    sun, sun_dark = (224, 158, 64), (150, 96, 40)
+    d.polygon([(8, 1), (13, 6), (11, 14), (5, 14), (3, 6)], fill=(190, 205, 235, 210), outline=(230, 238, 255, 255))
+    d.polygon([(8, 4), (11, 7), (10, 12), (6, 12), (5, 7)], fill=(120, 150, 220, 230))
+    d.line([(3, 6), (13, 6)], fill=sun + (255,))
+    d.line([(4, 10), (12, 10)], fill=sun_dark + (255,))
+    d.line([(8, 1), (8, 14)], fill=sun_dark + (180,))
+    d.ellipse([6, 7, 9, 10], fill=(150, 200, 255, 255))
+    img.putpixel((7, 8), (255, 255, 255, 255))
+    save(img, 'items', 'automaton_anima.png')
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -1123,6 +1146,7 @@ def main():
     athanor_parts()
     star_vessel()
     star_baubles()
+    automata_art()
     astral_gateway()
     endgame()
     star()
