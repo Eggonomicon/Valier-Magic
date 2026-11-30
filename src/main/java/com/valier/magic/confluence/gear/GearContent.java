@@ -26,12 +26,14 @@ public final class GearContent {
         bow = tab(Content.item(new ConfluenceWeapons.Bow("confluence_bow")));
         gauntlet = tab(Content.item(new ItemConfluenceGauntlet()));
         plate = tab(Content.item(new ItemGauntletPlate()));
+        InvocationItems.register();
     }
 
     /** init: the Forces and the set and trait events. */
     public static void init() {
         ConfluenceForces.register();
         GearRecipes.crafting();
+        InvocationItems.crafting();
         MinecraftForge.EVENT_BUS.register(ConfluenceArmour.INSTANCE);
         FMLCommonHandler.instance()
             .bus()
