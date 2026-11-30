@@ -568,6 +568,108 @@ def endgame():
     save(side, 'blocks', 'throne_of_stars_side.png')
 
 
+def crops():
+    """CropsNH crops (1.2), four growth stages each, drawn on a transparent 16 x 16 like a plant: the Starmetal
+    Oreberry (a dark shrub with deep-blue metal berries), Aquamarina (pale reeds with sea-green crystal buds) and
+    Petrastra (a stony stalk that grows clear rock-crystal points). Also the produce: the Starmetal Oreberry and the
+    Aquamarine Sliver."""
+
+    def leaf_shrub(stage, seed, leaf, dark):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        px = img.load()
+        rnd = random.Random(seed)
+        h = (4, 7, 10, 12)[stage - 1]
+        w = (3, 5, 6, 7)[stage - 1]
+        for y in range(16 - h, 16):
+            span = int(w * min(1.0, (16 - y) / (h * 0.55))) if y > 16 - h else 1
+            for x in range(8 - span, 8 + span):
+                if 0 <= x < 16 and rnd.random() < 0.78:
+                    px[x, y] = shade(leaf if rnd.random() < 0.6 else dark, 0.85 + rnd.random() * 0.3) + (255,)
+        for y in range(16 - max(2, h // 2), 16):  # the woody stem
+            px[7, y] = (70, 56, 44, 255)
+            px[8, y] = (58, 46, 36, 255)
+        return img, h
+
+    def berries(img, h, seed, metal, glint, n):
+        px = img.load()
+        rnd = random.Random(seed)
+        for _ in range(n):
+            x, y = rnd.randrange(3, 13), rnd.randrange(16 - h + 1, 15)
+            if px[x, y][3] == 0:
+                continue
+            px[x, y] = metal + (255,)
+            if x + 1 < 16:
+                px[x + 1, y] = shade(metal, 0.75) + (255,)
+            if y - 1 >= 0:
+                px[x, y - 1] = glint + (255,)
+
+    def stalks(stage, seed, stem, tip, crystal, crystal_hi, count):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        px = img.load()
+        rnd = random.Random(seed)
+        h = (4, 7, 10, 13)[stage - 1]
+        xs = [3 + i * (10 // max(1, count - 1)) for i in range(count)] if count > 1 else [8]
+        for i, x in enumerate(xs):
+            hh = h - rnd.randrange(0, 3)
+            lean = rnd.choice((-1, 0, 1))
+            for k in range(hh):
+                y = 15 - k
+                xx = x + (lean if k > hh // 2 else 0)
+                px[xx, y] = shade(stem, 0.85 + 0.3 * k / max(1, hh)) + (255,)
+            if stage >= 3:
+                ty = 16 - hh
+                tx = x + lean
+                size = 1 if stage == 3 else 2
+                d.polygon([(tx, ty - size - 1), (tx + size, ty), (tx, ty + size), (tx - size, ty)],
+                          fill=crystal + (255,), outline=shade(crystal, 0.7) + (255,))
+                px[tx, ty - size] = crystal_hi + (255,)
+            elif stage == 2:
+                px[x + lean, 16 - hh] = tip + (255,)
+        return img
+
+    star_leaf, star_dark = (52, 70, 88), (34, 44, 66)
+    starmetal, glint = (64, 72, 190), (190, 205, 255)
+    for st in range(1, 5):
+        img, h = leaf_shrub(st, 700 + st, star_leaf, star_dark)
+        if st >= 3:
+            berries(img, h, 710 + st, starmetal, glint, 3 if st == 3 else 7)
+        save(img, 'blocks', 'crops', 'starmetal_oreberry', '%d.png' % st)
+    for st in range(1, 5):
+        save(stalks(st, 720 + st, (150, 196, 186), (120, 220, 200), (90, 210, 190), (220, 255, 248), 4),
+             'blocks', 'crops', 'aquamarina', '%d.png' % st)
+    for st in range(1, 5):
+        save(stalks(st, 730 + st, (128, 124, 120), (180, 180, 186), (226, 232, 244), (255, 255, 255), 3),
+             'blocks', 'crops', 'petrastra', '%d.png' % st)
+
+    # storage blocks: a Block of Aquamarine (sea-green facets) and a Block of Rock Crystal (clear, cold facets)
+    for name, base, hi, lo, seed in (('aquamarine_block', (70, 180, 166), (200, 250, 240), (30, 100, 92), 741),
+                                     ('rock_crystal_block', (206, 214, 230), (255, 255, 255), (130, 140, 162), 742)):
+        img = noise_img(16, base, 0.08, seed)
+        d = ImageDraw.Draw(img)
+        rnd = random.Random(seed + 1)
+        for _ in range(5):  # facets
+            x, y = rnd.randrange(1, 13), rnd.randrange(1, 13)
+            w = rnd.randrange(2, 5)
+            d.polygon([(x, y + w), (x + w, y), (x + w + 1, y + 1), (x + 1, y + w + 1)], fill=hi + (200,))
+        bevel(img, hi, lo)
+        save(img, 'blocks', name + '.png')
+
+    # produce: a Starmetal Oreberry and an Aquamarine Sliver
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse([3, 4, 12, 13], fill=starmetal + (255,), outline=shade(starmetal, 0.55) + (255,))
+    d.ellipse([5, 6, 7, 8], fill=glint + (255,))
+    d.line([(8, 4), (9, 1)], fill=(52, 70, 88, 255))
+    d.point([(10, 1), (11, 2)], fill=star_leaf + (255,))
+    save(img, 'items', 'starmetal_oreberry.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.polygon([(9, 2), (12, 7), (8, 14), (5, 9)], fill=(90, 210, 190, 255), outline=(40, 120, 110, 255))
+    d.line([(9, 3), (7, 10)], fill=(220, 255, 248, 255))
+    save(img, 'items', 'aquamarine_sliver.png')
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -860,6 +962,7 @@ def main():
     celestial_altar()
     starlight_nodes()
     luv_machines()
+    crops()
     astral_gateway()
     endgame()
     star()

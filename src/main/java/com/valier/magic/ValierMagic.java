@@ -59,7 +59,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = "Valier Magic",
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gregtech;after:bartworks;after:serverutilities;after:NotEnoughItems;after:GalacticraftCore;after:personalspace")
+    dependencies = "required-after:gregtech;after:bartworks;after:serverutilities;after:NotEnoughItems;after:GalacticraftCore;after:personalspace;after:cropsnh")
 public class ValierMagic {
 
     public static final String MODID = "valiermagic";
@@ -175,6 +175,7 @@ public class ValierMagic {
         if (Loader.isModLoaded("gregtech")) GtBridge.install();
         proxy.postInit(event);
         for (Module m : modules) m.postInit(event);
+        com.valier.magic.confluence.crops.ConfluenceCrops.postInit(); // CropsNH crops, after its own (1.2)
     }
 
     /** Every mod's recipes exist: Dawnstone comes out of the alloy smelter (Embers' Mixer and GT's LV mixer only). */

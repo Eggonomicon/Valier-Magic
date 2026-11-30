@@ -36,6 +36,7 @@ public final class SorceryModule implements Module {
         com.valier.magic.sorcery.fluid.SorceryFluids.register(); // liquid starlight: fluid, block, bucket
         SorceryBlocks.register();
         SorceryItems.register();
+        com.valier.magic.sorcery.crops.SorceryCrops.preInit(); // 1.2: storage blocks' ore names, the CropsNH crops
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework
         com.valier.magic.sorcery.socket.SorceryTraits.register(); // starlit on forged tools (replaces the Ember art's
                                                                   // fallback)
@@ -82,6 +83,7 @@ public final class SorceryModule implements Module {
         if (cpw.mods.fml.common.Loader.isModLoaded("gregtech"))
             com.valier.magic.sorcery.socket.SorcerySockets.gregTechRecipes();
         com.valier.magic.sorcery.world.OreFeatures.resolveHosts();
+        com.valier.magic.sorcery.crops.SorceryCrops.postInit(); // storage blocks, slivers, oreberry smelting
         com.valier.magic.sorcery.codex.SorceryResearch.register(); // the codex's Basics and Sorcery tabs
     }
 

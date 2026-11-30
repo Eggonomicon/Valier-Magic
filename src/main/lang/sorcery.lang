@@ -271,3 +271,15 @@ valiersorcery.waila.eternal=Making Eternal: %s
 valiersorcery.eternal.wait.output=waiting for the output to be taken
 valiersorcery.eternal.wait.starlight=needs starlight (feed it from a collector)
 valiersorcery.eternal.wait.ember=needs ember (feed it from an emitter)
+
+# 1.2: CropsNH crops, their produce and sub-soils
+tile.valiersorcery.aquamarine_block.name=Block of Aquamarine
+tile.valiersorcery.rock_crystal_block.name=Block of Rock Crystal
+item.valiersorcery.starmetal_oreberry.name=Starmetal Oreberry
+item.valiersorcery.aquamarine_sliver.name=Aquamarine Sliver
+valiermagic.crop.valierStarmetalOreBerry=Starmetal Oreberry
+valiermagic.crop.valierAquamarina=Aquamarina
+valiermagic.crop.valierPetrastra=Petrastra
+cropsnh_growthReq.subSoil.valierStarmetal=Needs a block of Starmetal under it to grow
+cropsnh_growthReq.subSoil.valierAquamarine=Needs a block of Aquamarine under it to grow
+cropsnh_growthReq.subSoil.valierRockCrystal=Needs a block of Rock Crystal under it to grow
