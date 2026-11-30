@@ -284,7 +284,7 @@ public final class WorldRites {
         public int step(ICircle c, long now) {
             ItemStack f = bound(c, ItemConfluenceFocus.BIOME, "Biome");
             if (f == null) return STOP;
-            byte id = (byte) f.getTagCompound()
+            int id = f.getTagCompound()
                 .getInteger("Biome");
             World w = c.world();
             int r = c.reach(tier), side = 2 * r + 1, columns = side * side;
@@ -299,10 +299,8 @@ public final class WorldRites {
                     .chunkExists(x >> 4, z >> 4)) continue;
                 if (!com.valier.magic.confluence.ClaimCheck.allowed(w, x >> 4, z >> 4, c.ownerTeam())) continue;
                 Chunk ch = w.getChunkFromBlockCoords(x, z);
-                byte[] a = ch.getBiomeArray();
                 int i = (z & 15) << 4 | (x & 15);
-                if (a[i] == id) continue;
-                a[i] = id;
+                if (!setBiome(ch, i, id)) continue;
                 ch.setChunkModified();
                 touched.add(ch);
                 ops++;
@@ -312,6 +310,39 @@ public final class WorldRites {
             changed += ops;
             if (w instanceof WorldServer ws) for (Chunk ch : touched) resend(ws, ch);
             return cur >= columns ? STOP : 20;
+        }
+
+        private static java.lang.reflect.Method shortArray;
+        private static boolean looked;
+
+        /**
+         * Sets column i of the chunk to biome id; false if it already was. GTNH's EndlessIDs keeps biomes in a short
+         * array ({@code ChunkBiomeHook.getBiomeShortArray}, by reflection) and refuses the vanilla byte array.
+         */
+        static boolean setBiome(Chunk ch, int i, int id) {
+            if (!looked) {
+                looked = true;
+                try {
+                    shortArray = ch.getClass()
+                        .getMethod("getBiomeShortArray");
+                } catch (ReflectiveOperationException e) {
+                    shortArray = null;
+                }
+            }
+            if (shortArray != null) {
+                try {
+                    short[] a = (short[]) shortArray.invoke(ch);
+                    if (a[i] == (short) id) return false;
+                    a[i] = (short) id;
+                    return true;
+                } catch (ReflectiveOperationException e) {
+                    return false;
+                }
+            }
+            byte[] a = ch.getBiomeArray();
+            if (a[i] == (byte) id) return false;
+            a[i] = (byte) id;
+            return true;
         }
 
         static void resend(WorldServer w, Chunk ch) {
