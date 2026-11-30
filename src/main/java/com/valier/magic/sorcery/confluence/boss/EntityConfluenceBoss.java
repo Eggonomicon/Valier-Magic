@@ -213,7 +213,13 @@ public abstract class EntityConfluenceBoss extends EntityMob
 
     @Override
     public void onUpdate() {
-        long t0 = Cost.start(), gc0 = worldObj.isRemote ? 0 : gcPauseMs();
+        long t0 = Cost.start(), gc0 = 0;
+        int chunks0 = 0;
+        if (!worldObj.isRemote) {
+            gc0 = gcPauseMs();
+            chunks0 = loadedChunks();
+            pathArea = pathAreaLoaded();
+        }
         super.onUpdate();
         long t1 = System.nanoTime();
         if (!worldObj.isRemote && !isDead) {
@@ -222,7 +228,7 @@ public abstract class EntityConfluenceBoss extends EntityMob
         }
         if (!worldObj.isRemote) {
             long d = System.nanoTime() - t0;
-            if (d >= SLOW_NANOS) slowUpdate(d, t1 - t0, gcPauseMs() - gc0);
+            if (d >= SLOW_NANOS) slowUpdate(d, t1 - t0, gcPauseMs() - gc0, loadedChunks() - chunks0);
             Cost.add("Bosses", t0);
         }
     }
@@ -234,7 +240,32 @@ public abstract class EntityConfluenceBoss extends EntityMob
     private static long lastSlowLog;
     private static java.util.List<java.lang.management.GarbageCollectorMXBean> pauseBeans;
 
-    private void slowUpdate(long nanos, long vanillaNanos, long gcMs) {
+    /** Whether every chunk vanilla's path search would read is loaded (checked each update, before the AI runs). */
+    private boolean pathArea = true;
+
+    /**
+     * Vanilla's AI only while the area its path search reads (its follow range and 16 more, around it) is loaded: a
+     * path
+     * search builds a cache of that area and would load, or even generate, a missing chunk inside this tick.
+     */
+    @Override
+    protected void updateAITasks() {
+        if (worldObj.isRemote || pathArea) super.updateAITasks();
+        else getNavigator().clearPathEntity();
+    }
+
+    private boolean pathAreaLoaded() {
+        int r = (int) getEntityAttribute(SharedMonsterAttributes.followRange).getAttributeValue() + 16,
+            x = MathHelper.floor_double(posX), z = MathHelper.floor_double(posZ);
+        return worldObj.checkChunksExist(x - r, 0, z - r, x + r, 0, z + r);
+    }
+
+    private int loadedChunks() {
+        return worldObj instanceof net.minecraft.world.WorldServer ws ? ws.theChunkProviderServer.getLoadedChunkCount()
+            : 0;
+    }
+
+    private void slowUpdate(long nanos, long vanillaNanos, long gcMs, int chunksLoaded) {
         slowUpdates++;
         boolean gc = gcMs * 1_000_000L * 2 >= nanos; // half or more of it was the JVM's collector, not the boss
         if (gc) slowUpdatesGc++;
@@ -242,11 +273,13 @@ public abstract class EntityConfluenceBoss extends EntityMob
         if (now - lastSlowLog < 10_000) return;
         lastSlowLog = now;
         ValierMagic.LOG.warn(
-            "Valier Magic: a {} update took {} ms ({} ms of it vanilla AI and movement, {} ms a GC pause) in dim {} at {} {} {}",
+            "Valier Magic: a {} update took {} ms ({} ms of it vanilla AI and movement, {} ms a GC pause, {} chunks loaded, path area loaded {}) in dim {} at {} {} {}",
             bossId(),
             String.format("%.1f", nanos / 1e6),
             String.format("%.1f", vanillaNanos / 1e6),
             gcMs,
+            chunksLoaded,
+            pathArea,
             worldObj.provider.dimensionId,
             (int) posX,
             (int) posY,

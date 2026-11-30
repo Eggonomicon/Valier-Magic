@@ -579,6 +579,8 @@ public final class ConfluenceSorceryTests {
         @Override
         public void begin() {
             w = TestArea.overworld();
+            slow0 = EntityConfluenceBoss.slowUpdates; // from before the bosses come: their first updates count too
+            slowGc0 = EntityConfluenceBoss.slowUpdatesGc;
             for (int i = 0; i < ids.length; i++) {
                 int x = x0 + i * 40;
                 platform(w, x, y, z0, 12);
@@ -598,10 +600,6 @@ public final class ConfluenceSorceryTests {
         @Override
         public void tick(int t) {
             for (int i = 0; i < ids.length; i++) hold(w, x0 + i * 40, z0, 12);
-            if (t == 1) {
-                slow0 = EntityConfluenceBoss.slowUpdates;
-                slowGc0 = EntityConfluenceBoss.slowUpdatesGc;
-            }
             if (t < 1220) return; // a full minute, so the worst tick is only this step's bosses
             double[] st = Cost.stats("Bosses");
             int slow = EntityConfluenceBoss.slowUpdates - slow0, gcSlow = EntityConfluenceBoss.slowUpdatesGc - slowGc0;
