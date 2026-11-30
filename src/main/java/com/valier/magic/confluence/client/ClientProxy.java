@@ -22,6 +22,12 @@ import cpw.mods.fml.common.Loader;
 public class ClientProxy extends CommonProxy {
 
     @Override
+    public void preInit() {
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS
+            .register(new com.valier.magic.confluence.alchemy.AlchemyContent.Icons());
+    }
+
+    @Override
     public void init() {
         ClientRegistry.bindTileEntitySpecialRenderer(TilePlinth.class, new PlinthRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(TileConfluenceStone.class, new StoneRenderer());
