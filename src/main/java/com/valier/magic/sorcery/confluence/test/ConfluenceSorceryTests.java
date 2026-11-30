@@ -569,11 +569,11 @@ public final class ConfluenceSorceryTests {
         final List<EntityConfluenceBoss> bosses = new ArrayList<>();
         final String[] ids = { "cinder_warden", "starfallen_knight", "hollow_colossus", "starless" };
         final int x0 = AX + 200, y = AY, z0 = AZ;
-        int t0 = -1;
+        int t0 = -1, slow0, slowGc0;
 
         @Override
         public int timeoutTicks() {
-            return 1200;
+            return 1800;
         }
 
         @Override
@@ -598,8 +598,13 @@ public final class ConfluenceSorceryTests {
         @Override
         public void tick(int t) {
             for (int i = 0; i < ids.length; i++) hold(w, x0 + i * 40, z0, 12);
-            if (t < 600) return;
+            if (t == 1) {
+                slow0 = EntityConfluenceBoss.slowUpdates;
+                slowGc0 = EntityConfluenceBoss.slowUpdatesGc;
+            }
+            if (t < 1220) return; // a full minute, so the worst tick is only this step's bosses
             double[] st = Cost.stats("Bosses");
+            int slow = EntityConfluenceBoss.slowUpdates - slow0, gcSlow = EntityConfluenceBoss.slowUpdatesGc - slowGc0;
             log(
                 String.format(
                     "bosses: %.3f ms a tick over the last seconds, %.3f ms over the minute, worst tick %.2f ms",
@@ -607,7 +612,13 @@ public final class ConfluenceSorceryTests {
                     st[1],
                     st[2]));
             check(st[0] < 1.0, String.format("four bosses fighting cost under 1 ms a tick together (%.3f ms)", st[0]));
-            check(st[2] < 10.0, String.format("no boss tick took 10 ms or more (worst %.2f ms)", st[2]));
+            check(
+                slow == gcSlow,
+                String.format(
+                    "no boss update took 10 ms or more but for GC pauses (worst tick %.2f ms; %d slow, %d of them GC)",
+                    st[2],
+                    slow,
+                    gcSlow));
             done();
         }
 

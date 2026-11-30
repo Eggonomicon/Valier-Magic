@@ -108,7 +108,8 @@ public abstract class EntityConfluenceBoss extends EntityMob
         getEntityAttribute(SharedMonsterAttributes.attackDamage)
             .setBaseValue(Math.max(1, d.damage * ConfluenceConfig.damageScale));
         getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(1);
-        getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(40);
+        // its leash: further targets don't matter, and vanilla's path search costs grow with the square of this
+        getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(ConfluenceConfig.leashRadius);
         getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.28);
     }
 
@@ -212,13 +213,58 @@ public abstract class EntityConfluenceBoss extends EntityMob
 
     @Override
     public void onUpdate() {
-        long t0 = Cost.start();
+        long t0 = Cost.start(), gc0 = worldObj.isRemote ? 0 : gcPauseMs();
         super.onUpdate();
+        long t1 = System.nanoTime();
         if (!worldObj.isRemote && !isDead) {
             if (ticksExisted % 20 == 0) slowChecks();
             if (getHealth() > 0) bossTick();
         }
-        if (!worldObj.isRemote) Cost.add("Bosses", t0);
+        if (!worldObj.isRemote) {
+            long d = System.nanoTime() - t0;
+            if (d >= SLOW_NANOS) slowUpdate(d, t1 - t0, gcPauseMs() - gc0);
+            Cost.add("Bosses", t0);
+        }
+    }
+
+    /** An update this long (10 ms) is logged (at most once every 10 s) with where the time went. */
+    static final long SLOW_NANOS = 10_000_000L;
+    /** Updates of 10 ms or more since the server started, and how many of them were mostly a GC pause. */
+    public static int slowUpdates, slowUpdatesGc;
+    private static long lastSlowLog;
+    private static java.util.List<java.lang.management.GarbageCollectorMXBean> pauseBeans;
+
+    private void slowUpdate(long nanos, long vanillaNanos, long gcMs) {
+        slowUpdates++;
+        boolean gc = gcMs * 1_000_000L * 2 >= nanos; // half or more of it was the JVM's collector, not the boss
+        if (gc) slowUpdatesGc++;
+        long now = System.currentTimeMillis();
+        if (now - lastSlowLog < 10_000) return;
+        lastSlowLog = now;
+        ValierMagic.LOG.warn(
+            "Valier Magic: a {} update took {} ms ({} ms of it vanilla AI and movement, {} ms a GC pause) in dim {} at {} {} {}",
+            bossId(),
+            String.format("%.1f", nanos / 1e6),
+            String.format("%.1f", vanillaNanos / 1e6),
+            gcMs,
+            worldObj.provider.dimensionId,
+            (int) posX,
+            (int) posY,
+            (int) posZ);
+    }
+
+    /** The JVM collectors' pause time so far, ms (cheap counters; only pauses stop the server thread). */
+    static long gcPauseMs() {
+        if (pauseBeans == null) {
+            java.util.List<java.lang.management.GarbageCollectorMXBean> all = java.lang.management.ManagementFactory
+                .getGarbageCollectorMXBeans(), pauses = new java.util.ArrayList<>();
+            for (java.lang.management.GarbageCollectorMXBean b : all) if (b.getName()
+                .contains("Pauses")) pauses.add(b);
+            pauseBeans = pauses.isEmpty() ? all : pauses;
+        }
+        long t = 0;
+        for (java.lang.management.GarbageCollectorMXBean b : pauseBeans) t += Math.max(0, b.getCollectionTime());
+        return t;
     }
 
     /** Once a second: the server cap, ward switching, the leash, leaving when lonely. */
