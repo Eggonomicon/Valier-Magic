@@ -321,6 +321,7 @@ public final class AutomatonBlocks {
                 else {
                     if (!p.inventory.addItemStackToInventory(out)) drop(w, x, y, z, out);
                     p.addChatMessage(new ChatComponentTranslation("valiermagic.automaton.bench.made"));
+                    com.valier.magic.codex.Codex.event(p, "confluence.automaton.made");
                 }
             }
             return true;

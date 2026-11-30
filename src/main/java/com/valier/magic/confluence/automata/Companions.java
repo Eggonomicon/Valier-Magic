@@ -239,6 +239,22 @@ public final class Companions {
             getDataWatcher().addObject(20, "");
         }
 
+        public int level() {
+            return level;
+        }
+
+        /** The owner's name (from the server's profile cache), or the start of their id. */
+        public String ownerName() {
+            if (owner == null) return "";
+            net.minecraft.server.MinecraftServer s = net.minecraft.server.MinecraftServer.getServer();
+            com.mojang.authlib.GameProfile g = s == null ? null
+                : s.func_152358_ax()
+                    .func_152652_a(owner);
+            return g != null ? g.getName()
+                : owner.toString()
+                    .substring(0, 8);
+        }
+
         /** The form (ember aspect id), for the renderer. */
         public String form() {
             return getDataWatcher().getWatchableObjectString(20);

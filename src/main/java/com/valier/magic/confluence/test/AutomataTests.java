@@ -224,8 +224,17 @@ public final class AutomataTests {
                     EmberKinds.ferried > ferried0 && in > 1,
                     "the ferry carries cobblestone to the chest that holds it (" + in + ")");
 
-                // fold: back to a stack, owner and buffers kept, out of the roster
+                // WAILA's lines
                 EntityAutomaton d = made.get(0);
+                List<String> tip = new ArrayList<>();
+                com.valier.magic.confluence.compat.AutomataWaila
+                    .lines(com.valier.magic.confluence.compat.AutomataWaila.data(d), tip);
+                check(
+                    tip.size() >= 4 && tip.get(1)
+                        .contains("17"),
+                    "WAILA: kind, workplace, stores and owner " + tip);
+
+                // fold: back to a stack, owner and buffers kept, out of the roster
                 int n0 = Roster.get()
                     .count(me.getUniqueID());
                 ItemStack back = d.fold();
