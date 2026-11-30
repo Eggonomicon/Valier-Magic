@@ -108,6 +108,31 @@ final class AttunementTest {
             SocketType t = SocketTypes.of(gem);
             check(t != null && t.id.equals("sorcery.gem." + c.name), "the gem is the socketable sorcery.gem." + c.name);
 
+            // 1.3: a piece of Confluence gear (here a forged tool) takes a lattice's aspect, at the lattice's age
+            a.setInventorySlotContents(TileAttunementAltar.OUTPUT, null);
+            ItemStack tool = com.valier.magic.embers.forged.ForgedTools.make(0, "Starmetal", "Iron", "Wood");
+            a.setInventorySlotContents(TileAttunementAltar.INPUT, tool);
+            a.work(w.getTotalWorldTime());
+            check("lattice".equals(a.waiting), "gear waits for an Attunement Lattice (" + a.waiting + ")");
+            com.valier.magic.confluence.alchemy.Aspect ca = com.valier.magic.confluence.alchemy.Aspect.byId(c.name);
+            a.setInventorySlotContents(
+                TileAttunementAltar.LATTICE,
+                com.valier.magic.sorcery.athanor.SorceryAthanor.lattice(3, ca));
+            a.addEmber(8000, false);
+            a.starlight.addStarlight(4000, false);
+            calls = 0;
+            while (a.getStackInSlot(TileAttunementAltar.OUTPUT) == null && calls < 200) {
+                a.work(w.getTotalWorldTime());
+                calls++;
+            }
+            ItemStack attuned = a.getStackInSlot(TileAttunementAltar.OUTPUT);
+            check(
+                attuned != null && com.valier.magic.confluence.gear.ConfluenceGear.attunement(attuned) == ca
+                    && com.valier.magic.confluence.gear.ConfluenceGear.attunementLevel(attuned) == 3
+                    && a.getStackInSlot(TileAttunementAltar.LATTICE) == null,
+                "the forged tool is attuned to " + c.name + " at level 3, and the lattice was used");
+            a.setInventorySlotContents(TileAttunementAltar.OUTPUT, null);
+
             // Pipes.
             check(
                 a.canInsertItem(0, SorcerySockets.crystal(3), 1) && !a.canInsertItem(0, SorcerySockets.crystal(3), 0)
