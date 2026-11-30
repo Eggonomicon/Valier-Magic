@@ -83,8 +83,9 @@ public final class FallenStars {
         net.minecraftforge.oredict.OreDictionary.registerOre("dustStarfallCinder", cinder);
     }
 
-    /** init: the dusk roll. */
+    /** init: the dusk roll; Starfall Cinder as a catalyst (IV and later Workings and Athanor runs cost 0.75). */
     public static void init() {
+        com.valier.magic.confluence.Catalysts.register(s -> s != null && s.getItem() == cinder, 0.75);
         Events e = new Events();
         FMLCommonHandler.instance()
             .bus()

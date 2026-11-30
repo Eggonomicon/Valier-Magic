@@ -113,6 +113,47 @@ final class RealmTest {
             check(
                 rt.getStackInSlot(TileStarRetort.OUTPUT) != null,
                 "a Star Retort under a Realm Lens distils Armara at noon, roofed (" + rt.waiting + ")");
+            // Starfall Cinder is a catalyst; the realm's star trophies are Ascension tokens
+            com.valier.magic.confluence.Catalysts.Catalyst cat = com.valier.magic.confluence.Catalysts
+                .of(new ItemStack(com.valier.magic.sorcery.fallen.FallenStars.cinder));
+            check(cat != null && cat.factor == 0.75 && cat.minAge == 5, "Starfall Cinder makes IV+ runs cost 0.75");
+            check(
+                com.valier.magic.confluence.realm.Ascension.tokens()
+                    .contains("trophyDimWarden")
+                    && com.valier.magic.confluence.realm.Ascension.tokens()
+                        .contains("trophyLastLight"),
+                "the Key of the Dim Isle and the Last Light are Ascension tokens");
+
+            // the Ascendant's star half: two more self-infusion slots, an aura on monsters only
+            new net.minecraft.network.NetHandlerPlayServer(
+                net.minecraft.server.MinecraftServer.getServer(),
+                new net.minecraft.network.NetworkManager(false),
+                p);
+            p.setPosition(x + 0.5, y, z + 3.5);
+            int slots0 = com.valier.magic.confluence.alchemy.Infusions.extraSlots(p);
+            com.valier.magic.confluence.realm.Ascension.ascend(p);
+            try {
+                check(
+                    com.valier.magic.confluence.alchemy.Infusions.extraSlots(p) == slots0 + 2,
+                    "an Ascendant has two more self-infusion slots");
+                net.minecraft.entity.monster.EntityZombie zombie = new net.minecraft.entity.monster.EntityZombie(w);
+                zombie.setPosition(x + 2.5, y, z + 3.5);
+                net.minecraft.entity.passive.EntityPig pig = new net.minecraft.entity.passive.EntityPig(w);
+                pig.setPosition(x - 1.5, y, z + 3.5);
+                w.spawnEntityInWorld(zombie);
+                w.spawnEntityInWorld(pig);
+                float hz = zombie.getHealth(), hp = pig.getHealth();
+                int struck = com.valier.magic.sorcery.realm.Ascendant.pulse(p);
+                check(
+                    struck == 1 && zombie.getHealth() < hz && pig.getHealth() == hp,
+                    "the Ascendant's aura strikes the zombie, never the pig");
+                zombie.setDead();
+                pig.setDead();
+            } finally {
+                com.valier.magic.confluence.realm.Ascension.forgetForTests(p);
+                p.playerNetServerHandler = null;
+            }
+
             // last, so the checks above run whatever the realm's generator does: crystals on the Heart isle's turf
             WorldServer r = Realm.registered ? DimensionManager.getWorld(Realm.dimension) : null;
             if (r != null) {
