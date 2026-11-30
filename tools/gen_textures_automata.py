@@ -10,6 +10,10 @@ traced or sampled from Thaumcraft, Thaumic Horizons, Embers, Astral Sorcery or a
 - The Lantern Companion's five forms, one for each ember aspect (Iron hound, Copper moth, Lead tortoise, Silver owl,
   Dawnstone salamander): small glowing spirit sprites drawn as letter grids, with a faint halo, for the billboard
   renderer (textures/entity/confluence/companion_<form>.png).
+- The automata: a body icon and a folded-automaton icon for each body (Sunsteel, Astralite, Dawnforged, Nova,
+  Eventide, Transcendent Sunsteel, in the Athanor alloys' palettes; the folded one has its eyes and core lit), a 64 x 32
+  skin for each in the vanilla biped UV layout, and the Automaton Bench, the Automaton Dock and the three Workplace
+  Markers.
 
 --sheet PATH also writes a contact sheet of everything at 8x to PATH.
 """
@@ -32,6 +36,7 @@ def _load(name):
 
 
 C = _load('gen_textures_confluence')
+A = _load('gen_textures_alchemy')
 mix, step, shade, clamp = C.mix, C.step, C.shade, C.clamp
 DAWN, EMBER, STAR, WHITE = C.DAWN, C.EMBER, C.STAR, C.WHITE
 
@@ -279,13 +284,225 @@ def bell():
     save(img, 'items', 'companion_bell')
 
 
+# ---------------------------------------------------------------- the automata
+
+BODY_AGES = ['sunsteel', 'astralite', 'dawnforged', 'nova', 'eventide', 'transcendent']
+
+
+def alloy(name):
+    for i, (n, pal) in enumerate(A.AGES):
+        if n == name:
+            return i, pal
+    raise KeyError(name)
+
+
+def metal(ti, pal, t, x, y):
+    return P(A.age_colour(ti, pal, max(0.0, min(0.999, t)), x, y))
+
+
+FIGURE = [
+    "........",
+    "......oo",
+    ".....ohl",
+    ".....ovv",
+    ".....obb",
+    "...ooooo",
+    "..ohllll",
+    "..olobbl",
+    "..olobcc",
+    "..olobbb",
+    "..ooobbb",
+    ".....obb",
+    ".....olo",
+    ".....olo",
+    ".....ooo",
+    "........",
+]
+TONE = {'o': 0.04, 'd': 0.3, 'b': 0.52, 'l': 0.74, 'h': 0.95}
+
+
+def figure(name, lit):
+    ti, pal = alloy(name)
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y, half in enumerate(FIGURE):
+        row = half + half[::-1]
+        for x, ch in enumerate(row):
+            if ch == '.':
+                continue
+            if ch in TONE:
+                t = TONE[ch] * (0.82 if x >= 8 else 1.0)
+                px[x, y] = metal(ti, pal, t, x, y)
+            elif ch == 'v':
+                px[x, y] = P((18, 14, 24))
+            elif ch == 'c':
+                px[x, y] = P(EMBER[5] if lit else (60, 40, 30))
+    # the eyes: ember on the left, starlight on the right (dark until it is woken)
+    px[6, 3] = P(EMBER[5] if lit else (40, 30, 30))
+    px[9, 3] = P(STAR[5] if lit else (30, 30, 44))
+    return img
+
+
+def automata_icons():
+    for name in BODY_AGES:
+        save(figure(name, False), 'items', 'automaton_body_' + name)
+        save(figure(name, True), 'items', 'automaton_' + name)
+
+
+# The vanilla biped skin's faces (64 x 32): (x0, y0, x1, y1) of each face, by part.
+HEAD = [(8, 0, 16, 8), (16, 0, 24, 8), (0, 8, 8, 16), (8, 8, 16, 16), (16, 8, 24, 16), (24, 8, 32, 16)]
+BODY = [(20, 16, 28, 20), (28, 16, 36, 20), (16, 20, 20, 32), (20, 20, 28, 32), (28, 20, 32, 32), (32, 20, 40, 32)]
+ARM = [(44, 16, 48, 20), (48, 16, 52, 20), (40, 20, 44, 32), (44, 20, 48, 32), (48, 20, 52, 32), (52, 20, 56, 32)]
+LEG = [(4, 16, 8, 20), (8, 16, 12, 20), (0, 20, 4, 32), (4, 20, 8, 32), (8, 20, 12, 32), (12, 20, 16, 32)]
+
+
+def skin(name):
+    ti, pal = alloy(name)
+    img = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
+    px = img.load()
+    import random
+    rnd = random.Random(sum(map(ord, name)) * 7 + 3)
+    for faces in (HEAD, BODY, ARM, LEG):
+        for (x0, y0, x1, y1) in faces:
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    t = 0.5 + (rnd.random() - 0.5) * 0.1
+                    # light from the top left of each face, panel seams every four pixels
+                    t += 0.12 * (1 - (y - y0) / max(1, y1 - y0 - 1)) - 0.06 * ((x - x0) / max(1, x1 - x0 - 1))
+                    if (y - y0) % 4 == 3 and y1 - y0 > 4:
+                        t -= 0.18
+                    px[x, y] = metal(ti, pal, t, x, y)
+            # edges darker
+            for x in range(x0, x1):
+                px[x, y1 - 1] = metal(ti, pal, 0.18, x, y1 - 1)
+            for y in range(y0, y1):
+                px[x1 - 1, y] = metal(ti, pal, 0.22, x1 - 1, y)
+    # the head: a dark visor with the two eyes
+    for x in range(9, 15):
+        px[x, 11] = P((18, 14, 24))
+        px[x, 12] = P((26, 20, 34))
+    px[10, 11], px[13, 11] = P(EMBER[5]), P(STAR[5])
+    px[10, 12], px[13, 12] = P(EMBER[3]), P(STAR[3])
+    # the chest: a glowing core in a Dawnstone ring
+    for (x, y) in ((22, 23), (25, 23), (22, 26), (25, 26), (23, 22), (24, 22), (23, 27), (24, 27),
+                   (21, 24), (21, 25), (26, 24), (26, 25)):
+        px[x, y] = P(DAWN[4])
+    for (x, y) in ((23, 24), (24, 24), (23, 25), (24, 25)):
+        px[x, y] = P(EMBER[5])
+    for (x, y) in ((22, 24), (22, 25), (25, 24), (25, 25), (23, 23), (24, 23), (23, 26), (24, 26)):
+        px[x, y] = P(EMBER[3])
+    # the back: a small vent of starlight
+    for y in range(23, 29):
+        px[36, y] = P(STAR[4] if y % 2 else STAR[3])
+    # joints: dark bands at the shoulders and hips
+    for x in range(40, 56):
+        px[x, 20] = P((24, 20, 26))
+    for x in range(0, 16):
+        px[x, 20] = P((24, 20, 26))
+    save(img, 'entity', 'automaton_' + name)
+
+
+def plate_face(name, seed, base=0.55):
+    ti, pal = alloy(name)
+    import random
+    rnd = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            px[x, y] = metal(ti, pal, base + (rnd.random() - 0.5) * 0.12, x, y)
+    return img
+
+
+def bench():
+    top = plate_face('sunsteel', 41)
+    px = top.load()
+    # a three by three crafting grid in dark iron, an ember glyph in the middle
+    for i in (1, 5, 10, 14):
+        for j in range(1, 15):
+            px[i, j] = P(A.IRON[1])
+            px[j, i] = P(A.IRON[1])
+    for (x, y) in ((7, 6), (8, 6), (6, 7), (9, 7), (6, 8), (9, 8), (7, 9), (8, 9)):
+        px[x, y] = P(EMBER[4])
+    px[7, 7] = px[8, 8] = P(EMBER[6])
+    C.bevel(top, up=1.3, down=0.6)
+    save(top, 'blocks', 'automaton_bench_top')
+    side = A.athanor_base(42)
+    px = side.load()
+    ti, pal = alloy('sunsteel')
+    for x in range(2, 14):
+        for y in (6, 7, 8, 9):
+            px[x, y] = metal(ti, pal, 0.75 if y < 8 else 0.45, x, y)
+    # three tools hanging on the band: hammer, gear, file
+    for (x, y) in ((4, 7), (4, 8), (3, 7), (5, 7), (8, 7), (7, 8), (9, 8), (8, 9), (11, 7), (12, 8)):
+        px[x, y] = P(A.IRON[2])
+    save(side, 'blocks', 'automaton_bench_side')
+
+
+def dock():
+    top = A.iron_plate(51)
+    px = top.load()
+    for y in range(16):
+        for x in range(16):
+            r = math.hypot(x - 7.5, y - 7.5)
+            if 4.2 < r < 6.4:
+                px[x, y] = P(step(DAWN, 0.55 + 0.3 * (1 if x < 8 else 0)))
+            elif r <= 4.2:
+                warm = x < 8
+                px[x, y] = P(step(EMBER if warm else STAR, 0.3 + 0.5 * (1 - r / 4.2)))
+    C.bevel(top, up=1.35, down=0.6)
+    save(top, 'blocks', 'automaton_dock_top')
+    side = A.athanor_base(52)
+    px = side.load()
+    for y in range(3, 13):
+        for x in (6, 7, 8, 9):
+            warm = x < 8
+            px[x, y] = P(step(EMBER if warm else STAR, 0.35 + 0.4 * (1 - abs(y - 7.5) / 5)))
+    save(side, 'blocks', 'automaton_dock_side')
+
+
+def markers():
+    for m, name in enumerate(('sunsteel', 'dawnforged', 'eventide')):
+        img = C.stone(60 + m)
+        px = img.load()
+        ti, pal = alloy(name)
+        # a crystal in the middle in the marker's alloy
+        for y in range(4, 12):
+            w = 3 - abs(y - 7.5) // 1.5
+            for x in range(int(8 - w), int(8 + w)):
+                px[x, y] = metal(ti, pal, 0.5 + 0.4 * (1 if x < 8 else 0) - 0.05 * abs(y - 7.5), x, y)
+        # corner marks pointing out: the box
+        for (cx, cy, sx, sy) in ((1, 1, 1, 1), (14, 1, -1, 1), (1, 14, 1, -1), (14, 14, -1, -1)):
+            for i in range(3):
+                px[cx + sx * i, cy] = P(step(DAWN, 0.85))
+                px[cx, cy + sy * i] = P(step(DAWN, 0.7))
+        # one pip a size
+        for k in range(m + 1):
+            px[6 + 2 * k, 13] = P(EMBER[5])
+        C.bevel(img, up=1.3, down=0.62)
+        save(img, 'blocks', 'workplace_marker_%d' % m)
+
+
+def automata():
+    automata_icons()
+    for name in BODY_AGES:
+        skin(name)
+    bench()
+    dock()
+    markers()
+
+
 def sheet(path):
     imgs = [Image.open(p) for p in WRITTEN]
-    s = 8
-    out = Image.new('RGBA', (len(imgs) * (16 * s + 8) + 8, 16 * s + 16), (40, 40, 48, 255))
+    s, per = 6, 12
+    cell = 16 * s + 8
+    rows = (len(imgs) + per - 1) // per
+    out = Image.new('RGBA', (per * cell + 8, rows * cell + 8), (40, 40, 48, 255))
     for i, im in enumerate(imgs):
-        big = im.resize((16 * s, 16 * s), Image.NEAREST)
-        out.alpha_composite(big, (8 + i * (16 * s + 8), 8))
+        w, h = im.size
+        f = 16 * s // max(w, h) * (1 if w == h else 1)
+        big = im.resize((w * f, h * f), Image.NEAREST)
+        out.alpha_composite(big, (8 + i % per * cell, 8 + i // per * cell))
     out.save(path)
 
 
@@ -294,6 +511,7 @@ def main():
         lantern(i)
     bell()
     companions()
+    automata()
     if '--sheet' in sys.argv:
         sheet(sys.argv[sys.argv.index('--sheet') + 1])
     for p in WRITTEN:

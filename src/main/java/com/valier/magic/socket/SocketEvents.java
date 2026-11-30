@@ -106,12 +106,33 @@ public final class SocketEvents {
                 e.ammount = dmg;
                 SocketHosts.addHeat(armour, 1);
             }
+            final LivingHurtEvent ev = e;
+            extraHosts(p, host -> {
+                float dmg = ev.ammount;
+                for (SocketHosts.Active a : SocketHosts.effects(host))
+                    dmg = a.effect.defend(p, host, ev.source, dmg, a.power);
+                ev.ammount = dmg;
+                SocketHosts.addHeat(host, 1);
+            });
         }
         Cost.add("Sockets", t0);
     }
 
     /** Self-tests: tick hook calls made. */
     public static long ticked;
+
+    /**
+     * Hosts a player has out in the world that count as worn while out (1.4: the Companion Bell while its companion
+     * is out, an escort automaton's own stack): each gives the host stack for a player, or null.
+     */
+    public static final java.util.List<java.util.function.Function<EntityPlayer, ItemStack>> EXTRA_HOSTS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    static void extraHosts(EntityPlayer p, java.util.function.Consumer<ItemStack> each) {
+        for (java.util.function.Function<EntityPlayer, ItemStack> f : EXTRA_HOSTS) {
+            ItemStack s = f.apply(p);
+            if (s != null && SocketHosts.hasHeat(s)) each.accept(s);
+        }
+    }
 
     /**
      * Once a second per player (offset by entity id, so players spread over the second): {@link SocketEffect#tick} for
@@ -140,6 +161,12 @@ public final class SocketEvents {
                 ticked++;
             }
         }
+        extraHosts(p, host -> {
+            for (SocketHosts.Active a : SocketHosts.effects(host)) {
+                a.effect.tick(p, host, true, a.power);
+                ticked++;
+            }
+        });
         Cost.add("Sockets", t0);
     }
 

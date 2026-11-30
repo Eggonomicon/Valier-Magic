@@ -13,8 +13,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IIcon;
@@ -47,6 +45,7 @@ public final class AutomataContent {
         lantern.setCreativeTab(ConfluenceContent.TAB);
         GameRegistry.registerTileEntity(TileSpiritLantern.class, ValierMagic.MODID + ".spirit_lantern");
         Companions.register();
+        AutomatonBlocks.register();
         Automata.registerJob(Aspect.VICIO, Aspect.COPPER, new Courier());
         Automata.registerJob(Aspect.OCTANS, Aspect.COPPER, new EmberSpirits.Pourer());
         Automata.registerJob(Aspect.FORNAX, Aspect.DAWNSTONE, new EmberSpirits.Stoker());
@@ -65,6 +64,7 @@ public final class AutomataContent {
             "circuitUltimate", "circuitSuperconductor", "circuitInfinite" };
         for (int m = 0; m < AGES.length; m++) com.valier.magic.embers.recipe.EmbersRecipes
             .shaped(new ItemStack(lantern, 1, m), "PGP", "GCG", "PGP", 'P', plates[m], 'G', glass, 'C', circuits[m]);
+        AutomatonBlocks.crafting();
     }
 
     /** The Spirit Lantern block; meta = age - 2. */
@@ -179,20 +179,15 @@ public final class AutomataContent {
         public int work(ILanternView l, long now) {
             World w = l.world();
             if (!(w.getTileEntity(l.x(), l.y() - 1, l.z()) instanceof IInventory src)) return 100;
-            // look for target chests, 64 places a wake
-            NBTTagCompound d = l.data();
-            NBTTagList found = d.getTagList("Targets", 11);
-            List<int[]> targets = new ArrayList<>();
-            for (int i = 0; i < found.tagCount(); i++) targets.add(found.func_150306_c(i));
-            for (int i = 0; i < 64 && targets.size() < 16; i++) {
-                int[] c = l.nextCursor();
-                int x = l.x() + c[0], y = l.y() + c[1], z = l.z() + c[2];
-                if (y == l.y() - 1 && x == l.x() && z == l.z()) continue;
-                if (!w.blockExists(x, y, z) || !(w.getTileEntity(x, y, z) instanceof IInventory)) continue;
-                boolean known = false;
-                for (int[] t : targets) if (t[0] == x && t[1] == y && t[2] == z) known = true;
-                if (!known) targets.add(new int[] { x, y, z });
+            // what the source holds decides which inventories are targets (each target is its own filter)
+            List<ItemStack> kinds = new ArrayList<>();
+            for (int s = 0; s < src.getSizeInventory(); s++) {
+                ItemStack st = src.getStackInSlot(s);
+                if (st != null && !holdsIn(kinds, st)) kinds.add(st);
             }
+            if (kinds.isEmpty()) return 60;
+            List<int[]> targets = Automata
+                .targets(l, "Targets", te -> te != src && te instanceof IInventory inv && holdsAny(inv, kinds));
             int budget = 4 * l.age(), did = 0;
             for (int s = 0; s < src.getSizeInventory() && did < budget; s++) {
                 ItemStack st = src.getStackInSlot(s);
@@ -216,10 +211,23 @@ public final class AutomataContent {
                     }
                 }
             }
-            NBTTagList out = new NBTTagList();
-            for (int[] t : targets) out.appendTag(new net.minecraft.nbt.NBTTagIntArray(t));
-            d.setTag("Targets", out);
             return did > 0 ? 20 : 40;
+        }
+
+        static boolean holdsIn(List<ItemStack> list, ItemStack like) {
+            for (ItemStack s : list) if (s.isItemEqual(like) && ItemStack.areItemStackTagsEqual(s, like)) return true;
+            return false;
+        }
+
+        /** Whether the inventory holds any of these (inventories of more than 216 slots are never targets). */
+        static boolean holdsAny(IInventory inv, List<ItemStack> kinds) {
+            int n = inv.getSizeInventory();
+            if (n > 216) return false;
+            for (int i = 0; i < n; i++) {
+                ItemStack s = inv.getStackInSlot(i);
+                if (s != null && holdsIn(kinds, s)) return true;
+            }
+            return false;
         }
 
         static boolean holds(IInventory inv, ItemStack like) {

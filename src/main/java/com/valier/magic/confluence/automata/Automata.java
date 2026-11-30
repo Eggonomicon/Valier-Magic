@@ -1,8 +1,17 @@
 package com.valier.magic.confluence.automata;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
+
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagIntArray;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.World;
 
 import com.valier.magic.confluence.alchemy.Aspect;
 
@@ -70,6 +79,35 @@ public final class Automata {
     public static final int PER_CHUNK = 8;
 
     /** A lantern's reach by age: 5 at MV, 9 at HV, 13 at EV, 17 at IV, 25 at LuV, 33 at ZPM, 49 at UV, 65 from UHV. */
+    /**
+     * A job's targets, kept in its data under {@code key}: the ones it remembers that still pass {@code isTarget}, plus
+     * new ones from the next chunk of its reach ({@link ILanternView#nextTiles}), up to 16. The lantern and the block
+     * under it are never targets.
+     */
+    public static List<int[]> targets(ILanternView l, String key, Predicate<TileEntity> isTarget) {
+        World w = l.world();
+        NBTTagCompound d = l.data();
+        NBTTagList found = d.getTagList(key, 11);
+        List<int[]> out = new ArrayList<>();
+        for (int i = 0; i < found.tagCount(); i++) {
+            int[] t = found.func_150306_c(i);
+            if (t.length == 3 && w.blockExists(t[0], t[1], t[2]) && isTarget.test(w.getTileEntity(t[0], t[1], t[2])))
+                out.add(t);
+        }
+        if (out.size() < 16) for (TileEntity te : l.nextTiles()) {
+            if (out.size() >= 16) break;
+            if (te.xCoord == l.x() && te.zCoord == l.z() && (te.yCoord == l.y() || te.yCoord == l.y() - 1)) continue;
+            if (!isTarget.test(te)) continue;
+            boolean known = false;
+            for (int[] t : out) if (t[0] == te.xCoord && t[1] == te.yCoord && t[2] == te.zCoord) known = true;
+            if (!known) out.add(new int[] { te.xCoord, te.yCoord, te.zCoord });
+        }
+        NBTTagList save = new NBTTagList();
+        for (int[] t : out) save.appendTag(new NBTTagIntArray(t));
+        d.setTag(key, save);
+        return out;
+    }
+
     public static int radius(int age) {
         int[] r = { 5, 5, 5, 9, 13, 17, 25, 33, 49, 65 };
         return r[Math.max(0, Math.min(r.length - 1, age))];

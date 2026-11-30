@@ -34,6 +34,9 @@ public class ClientProxy extends CommonProxy {
         cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
             com.valier.magic.confluence.automata.Companions.EntityCompanion.class,
             new RenderCompanion());
+        cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
+            com.valier.magic.confluence.automata.EntityAutomaton.class,
+            new RenderAutomaton());
         if (Loader.isModLoaded("NotEnoughItems")) {
             ConfluenceNei.register();
             AthanorNei.register();

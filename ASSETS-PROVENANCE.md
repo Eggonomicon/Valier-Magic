@@ -638,9 +638,13 @@ Combined gear: Confluence Plate armour (icons and armour layers), the blade, gla
 - `textures/models/armor/confluence/plate_layer_1.png`
 - `textures/models/armor/confluence/plate_layer_2.png`
 
-### `tools/gen_textures_automata.py` (14 files)
+### `tools/gen_textures_automata.py` (39 files)
 Automata (1.4): the Spirit Lantern for each age, the Companion Bell and the five Lantern Companion forms.
 
+- `textures/blocks/confluence/automaton_bench_side.png`
+- `textures/blocks/confluence/automaton_bench_top.png`
+- `textures/blocks/confluence/automaton_dock_side.png`
+- `textures/blocks/confluence/automaton_dock_top.png`
 - `textures/blocks/confluence/spirit_lantern_ev.png`
 - `textures/blocks/confluence/spirit_lantern_hv.png`
 - `textures/blocks/confluence/spirit_lantern_iv.png`
@@ -649,11 +653,32 @@ Automata (1.4): the Spirit Lantern for each age, the Companion Bell and the five
 - `textures/blocks/confluence/spirit_lantern_uhv.png`
 - `textures/blocks/confluence/spirit_lantern_uv.png`
 - `textures/blocks/confluence/spirit_lantern_zpm.png`
+- `textures/blocks/confluence/workplace_marker_0.png`
+- `textures/blocks/confluence/workplace_marker_1.png`
+- `textures/blocks/confluence/workplace_marker_2.png`
+- `textures/entity/confluence/automaton_astralite.png`
+- `textures/entity/confluence/automaton_dawnforged.png`
+- `textures/entity/confluence/automaton_eventide.png`
+- `textures/entity/confluence/automaton_nova.png`
+- `textures/entity/confluence/automaton_sunsteel.png`
+- `textures/entity/confluence/automaton_transcendent.png`
 - `textures/entity/confluence/companion_copper.png`
 - `textures/entity/confluence/companion_dawnstone.png`
 - `textures/entity/confluence/companion_iron.png`
 - `textures/entity/confluence/companion_lead.png`
 - `textures/entity/confluence/companion_silver.png`
+- `textures/items/confluence/automaton_astralite.png`
+- `textures/items/confluence/automaton_body_astralite.png`
+- `textures/items/confluence/automaton_body_dawnforged.png`
+- `textures/items/confluence/automaton_body_eventide.png`
+- `textures/items/confluence/automaton_body_nova.png`
+- `textures/items/confluence/automaton_body_sunsteel.png`
+- `textures/items/confluence/automaton_body_transcendent.png`
+- `textures/items/confluence/automaton_dawnforged.png`
+- `textures/items/confluence/automaton_eventide.png`
+- `textures/items/confluence/automaton_nova.png`
+- `textures/items/confluence/automaton_sunsteel.png`
+- `textures/items/confluence/automaton_transcendent.png`
 - `textures/items/confluence/companion_bell.png`
 
 <!-- generated:end -->

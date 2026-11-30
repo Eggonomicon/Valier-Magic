@@ -1,6 +1,5 @@
 package com.valier.magic.confluence.automata;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.block.Block;
@@ -9,9 +8,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagIntArray;
-import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -31,26 +27,9 @@ public final class EmberSpirits {
     /** Self-tests: work done. */
     public static long poured, stoked, handled, broken;
 
-    /** Remembers up to 16 target positions of a kind, finding 64 places a wake. */
+    /** Up to 16 targets of a kind, a chunk of the reach looked at a wake ({@link Automata#targets}). */
     static List<int[]> targets(ILanternView l, String key, java.util.function.Predicate<Object> isTarget) {
-        World w = l.world();
-        NBTTagCompound d = l.data();
-        NBTTagList found = d.getTagList(key, 11);
-        List<int[]> out = new ArrayList<>();
-        for (int i = 0; i < found.tagCount(); i++) out.add(found.func_150306_c(i));
-        for (int i = 0; i < 64 && out.size() < 16; i++) {
-            int[] c = l.nextCursor();
-            int x = l.x() + c[0], y = l.y() + c[1], z = l.z() + c[2];
-            if (x == l.x() && z == l.z() && (y == l.y() - 1 || y == l.y())) continue;
-            if (!w.blockExists(x, y, z) || !isTarget.test(w.getTileEntity(x, y, z))) continue;
-            boolean known = false;
-            for (int[] t : out) if (t[0] == x && t[1] == y && t[2] == z) known = true;
-            if (!known) out.add(new int[] { x, y, z });
-        }
-        NBTTagList save = new NBTTagList();
-        for (int[] t : out) save.appendTag(new NBTTagIntArray(t));
-        d.setTag(key, save);
-        return out;
+        return Automata.targets(l, key, isTarget::test);
     }
 
     /**
@@ -76,7 +55,8 @@ public final class EmberSpirits {
             FluidStack have = src.drain(ForgeDirection.UP, 250 * l.age(), false);
             if (have == null || have.amount <= 0) return 60;
             int done = 0;
-            for (int[] t : targets(l, "Tanks", o -> o instanceof IFluidHandler)) {
+            final FluidStack like = have;
+            for (int[] t : targets(l, "Tanks", o -> o != src && o instanceof IFluidHandler h && holds(h, like))) {
                 if (!(w.getTileEntity(t[0], t[1], t[2]) instanceof IFluidHandler dst) || dst == src) continue;
                 if (!holds(dst, have)) continue;
                 int room = dst.fill(ForgeDirection.UNKNOWN, have, false);

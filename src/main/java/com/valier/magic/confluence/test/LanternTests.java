@@ -130,6 +130,7 @@ public final class LanternTests {
         WorldServer w;
         int x0, z0, y = 5;
         final List<TileSpiritLantern> all = new ArrayList<>();
+        long moved0;
 
         @Override
         public void begin() {
@@ -138,8 +139,14 @@ public final class LanternTests {
             z0 = (1300 << 4) + 8;
             TestArea.keepLoaded(w, 1618, 1298, 1622, 1302);
             TestArea.clear(w, x0 - 16, y - 1, z0 - 16, x0 + 16, y + 1, z0 + 16);
+            // every lantern a Courier over a chest of cobblestone, so each has 255 chests that hold cobblestone in
+            // reach
             for (int i = 0; i < 256; i++) {
-                TileSpiritLantern t = lantern(w, x0 - 16 + i % 16 * 2, y, z0 - 16 + i / 16 * 2, i % 8);
+                int lx = x0 - 16 + i % 16 * 2, lz = z0 - 16 + i / 16 * 2;
+                w.setBlock(lx, y - 1, lz, Blocks.chest, 0, 3);
+                ((TileEntityChest) w.getTileEntity(lx, y - 1, lz))
+                    .setInventorySlotContents(0, new ItemStack(Blocks.cobblestone, 32));
+                TileSpiritLantern t = lantern(w, lx, y, lz, i % 8);
                 t.insertSalt(AthanorRecipesEmbers.salt(Aspect.VICIO, 1));
                 t.insertSalt(AthanorRecipesEmbers.salt(Aspect.COPPER, 1));
                 t.bind();
@@ -149,6 +156,7 @@ public final class LanternTests {
             int bound = 0;
             for (TileSpiritLantern t : all) if (t.job() != null) bound++;
             check(bound == 256, "256 lanterns bound (" + bound + ")");
+            moved0 = AutomataContent.Courier.moved;
         }
 
         @Override
@@ -157,6 +165,9 @@ public final class LanternTests {
             if (t == 260) {
                 double[] c = Cost.stats("Spirit Lanterns");
                 log(String.format("perf: 256 lanterns: %.4f ms a tick, worst %.3f ms", c[0], c[2]));
+                check(
+                    AutomataContent.Courier.moved > moved0,
+                    "... and they work (" + (AutomataContent.Courier.moved - moved0) + " items moved)");
                 check(c[0] < 0.2, String.format("256 lanterns cost under 0.2 ms a tick (%.4f)", c[0]));
                 done();
             }
