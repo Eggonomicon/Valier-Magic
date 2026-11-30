@@ -78,6 +78,72 @@ public final class ConfluenceGear {
         return star == null ? null : ABILITIES.get(star);
     }
 
+    // ---- which items are Confluence pieces; Reinforced and Eternal
+
+    public static final String REINFORCED = "ValierReinforced", ETERNAL = "ValierEternal";
+    public static final int MAX_REINFORCED = com.valier.magic.embers.forged.ForgedTools.MAX_REINFORCED;
+
+    /** True for every piece that takes a core and an attunement: {@link IConfluenceGear} items and forged tools. */
+    public static boolean isGear(ItemStack s) {
+        return s != null && s.getItem() != null
+            && (s.getItem() instanceof IConfluenceGear || com.valier.magic.embers.forged.ForgedTools.isTool(s));
+    }
+
+    static boolean forged(ItemStack s) {
+        return com.valier.magic.embers.forged.ForgedTools.isTool(s);
+    }
+
+    /** Reinforced level, 0 to 3 (forged tools keep theirs in their own tag). */
+    public static int reinforcement(ItemStack s) {
+        if (forged(s)) return com.valier.magic.embers.forged.ForgedTools.reinforcement(s);
+        return s != null && s.hasTagCompound() ? Math.max(
+            0,
+            Math.min(
+                MAX_REINFORCED,
+                s.getTagCompound()
+                    .getInteger(REINFORCED)))
+            : 0;
+    }
+
+    /**
+     * A one-item copy one Reinforced level up, at {@code level}; null unless it is a piece and that is its next level.
+     */
+    public static ItemStack withReinforcement(ItemStack s, int level) {
+        if (forged(s)) return com.valier.magic.embers.forged.ForgedTools.withReinforcement(s, level);
+        if (!isGear(s) || level < 1 || level > MAX_REINFORCED || level != reinforcement(s) + 1) return null;
+        ItemStack out = s.copy();
+        out.stackSize = 1;
+        root(out).setInteger(REINFORCED, level);
+        return out;
+    }
+
+    public static boolean isEternal(ItemStack s) {
+        if (forged(s)) return com.valier.magic.embers.forged.ForgedTools.isUnbreakable(s);
+        return s != null && s.hasTagCompound()
+            && s.getTagCompound()
+                .getBoolean(ETERNAL);
+    }
+
+    /**
+     * A one-item copy made Eternal (it never wears again), wear wiped; null unless it is a piece at Reinforced III and
+     * not Eternal already. Sorcery's Celestial Altar calls it for every piece.
+     */
+    public static ItemStack withEternal(ItemStack s) {
+        if (forged(s)) return com.valier.magic.embers.forged.ForgedTools.withEternal(s);
+        if (!isGear(s) || reinforcement(s) != MAX_REINFORCED || isEternal(s)) return null;
+        ItemStack out = s.copy();
+        out.stackSize = 1;
+        root(out).setBoolean(ETERNAL, true);
+        if (out.isItemStackDamageable()) out.setItemDamage(0);
+        return out;
+    }
+
+    /** The share of wear a piece takes: 1, 0.75, 0.5, 0.25 by Reinforced level, 0 if Eternal. */
+    public static double wearFactor(ItemStack s) {
+        if (isEternal(s)) return 0;
+        return com.valier.magic.embers.forged.ForgedTools.wearFactor(reinforcement(s));
+    }
+
     // ---- the core
 
     /** The core's age (LV = 1), or 0 without a core. */

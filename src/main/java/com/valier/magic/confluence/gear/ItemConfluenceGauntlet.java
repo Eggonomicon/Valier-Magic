@@ -23,7 +23,7 @@ import com.valier.magic.socket.ISocketHost;
  * NBT: {@code Plates [{Form, Force}]}, {@code Active}, {@code Ready} (world time of the next cast). Its age is its
  * ember core's ({@link ConfluenceGear#coreAge}).
  */
-public class ItemConfluenceGauntlet extends Item implements ISocketHost {
+public class ItemConfluenceGauntlet extends Item implements ISocketHost, IConfluenceGear {
 
     public static final String PLATES = "Plates", ACTIVE = "Active", READY = "Ready", FORM = "Form", FORCE = "Force";
     public static final int COOLDOWN = 20;

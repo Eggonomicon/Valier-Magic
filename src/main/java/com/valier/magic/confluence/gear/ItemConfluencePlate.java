@@ -28,7 +28,7 @@ import com.valier.magic.socket.ISocketHost;
  * cores make it stronger ({@link ConfluenceArmour}).</li>
  * </ul>
  */
-public class ItemConfluencePlate extends ItemArmor implements ISpecialArmor, ISocketHost {
+public class ItemConfluencePlate extends ItemArmor implements ISpecialArmor, ISocketHost, IConfluenceGear {
 
     public static final ArmorMaterial MATERIAL = EnumHelper
         .addArmorMaterial("VALIERMAGIC_CONFLUENCE", 33, new int[] { 3, 8, 6, 3 }, 15);
@@ -82,7 +82,15 @@ public class ItemConfluencePlate extends ItemArmor implements ISpecialArmor, ISo
 
     @Override
     public void damageArmor(EntityLivingBase wearer, ItemStack s, DamageSource src, int damage, int slot) {
-        s.setItemDamage(Math.min(getMaxDamage(s), s.getItemDamage() + Math.max(1, damage)));
+        double f = ConfluenceGear.wearFactor(s); // Reinforced wears less, Eternal never
+        if (f <= 0) return;
+        double owed = Math.max(1, damage) * f + (s.hasTagCompound() ? s.getTagCompound()
+            .getDouble("ValierWear") : 0);
+        int whole = (int) Math.floor(owed + 1e-9);
+        if (!s.hasTagCompound()) s.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
+        s.getTagCompound()
+            .setDouble("ValierWear", owed - whole);
+        if (whole > 0) s.setItemDamage(Math.min(getMaxDamage(s), s.getItemDamage() + whole));
     }
 
     @Override
