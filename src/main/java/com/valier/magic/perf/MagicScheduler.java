@@ -58,6 +58,9 @@ public final class MagicScheduler {
         long due;
         long seq;
 
+        /** True while the entry is in the due queue (never twice; its due time only changes outside it). */
+        boolean queued;
+
         Entry(Worker w) {
             this.w = w;
         }
@@ -106,10 +109,11 @@ public final class MagicScheduler {
         if (e == null) {
             e = new Entry(k);
             q.all.put(k, e);
-        } else q.due.remove(e);
+        } else if (e.queued) q.due.remove(e);
         e.due = tick + Math.max(1, delay);
         e.seq = seq++;
         q.due.add(e);
+        e.queued = true;
     }
 
     /** Makes a sleeping (or later) worker run next tick. Cheap when it is already due sooner. Server only. */
@@ -117,7 +121,7 @@ public final class MagicScheduler {
         if (w == null || w.isRemote) return;
         Queue q = queues.get(w);
         Entry e = q == null ? null : q.all.get(k);
-        if (e != null && e.due <= tick + 1 && q.due.contains(e)) return;
+        if (e != null && e.queued && e.due <= tick + 1) return;
         schedule(w, k, 1);
     }
 
@@ -126,7 +130,7 @@ public final class MagicScheduler {
         if (w == null || w.isRemote) return;
         Queue q = queues.get(w);
         Entry e = q == null ? null : q.all.get(k);
-        if (e != null && q.due.contains(e) && e.due <= tick + Math.max(1, delay)) return;
+        if (e != null && e.queued && e.due <= tick + Math.max(1, delay)) return;
         schedule(w, k, delay);
     }
 
@@ -134,13 +138,16 @@ public final class MagicScheduler {
         Queue q = queues.get(w);
         if (q == null) return;
         Entry e = q.all.remove(k);
-        if (e != null) q.due.remove(e);
+        if (e != null && e.queued) {
+            q.due.remove(e);
+            e.queued = false;
+        }
     }
 
     public boolean isScheduled(World w, Worker k) {
         Queue q = queues.get(w);
         Entry e = q == null ? null : q.all.get(k);
-        return e != null && q.due.contains(e);
+        return e != null && e.queued;
     }
 
     public int workers(World w) {
@@ -176,6 +183,7 @@ public final class MagicScheduler {
                     break;
                 }
                 Entry en = q.due.poll();
+                en.queued = false;
                 if (!en.w.isWorkerValid()) {
                     q.all.remove(en.w);
                     continue;
@@ -197,10 +205,19 @@ public final class MagicScheduler {
                         .getSimpleName();
                 }
                 Cost.add(en.w.costPart(), t0);
-                if (next > 0) {
+                if (en.queued) {
+                    // the worker planned a run itself while it worked (wake, soon, schedule): keep the earlier one
+                    if (next > 0 && tick + next < en.due) {
+                        q.due.remove(en);
+                        en.due = tick + next;
+                        en.seq = seq++;
+                        q.due.add(en);
+                    }
+                } else if (next > 0) {
                     en.due = tick + next;
                     en.seq = seq++;
                     q.due.add(en);
+                    en.queued = true;
                 }
             }
         }

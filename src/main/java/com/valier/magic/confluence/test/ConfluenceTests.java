@@ -375,7 +375,11 @@ public final class ConfluenceTests {
                 com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.SOUTH_NORMAL_NONE,
                 com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.NORTH_NORMAL_NONE,
                 com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.EAST_NORMAL_NONE,
-                com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.WEST_NORMAL_NONE }) {
+                com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.WEST_NORMAL_NONE,
+                com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.SOUTH_NORMAL_HORIZONTAL,
+                com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.NORTH_NORMAL_HORIZONTAL,
+                com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.EAST_NORMAL_HORIZONTAL,
+                com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.WEST_NORMAL_HORIZONTAL }) {
                 TestArea.clear(w, sx - 11, y, sz - 11, sx + 11, y + 2, sz + 11);
                 w.setBlock(sx, y, sz, ConfluenceContent.stone, 0, 3);
                 t = (TileConfluenceStone) w.getTileEntity(sx, y, sz);
@@ -558,11 +562,21 @@ public final class ConfluenceTests {
         @Override
         void step(int t) {
             if (t == 40 && fizz != null) {
-                // take one focus mid-way: a fizzle; a Ward Focus elsewhere? no: the team takes the blow
+                // take one focus mid-way: a fizzle (no Ward Focus here, so the team takes the blow)
                 plinth(
                     fizz.plinths()
                         .get(0)).setItem(null);
+                check(
+                    fizz.workingFociCount() == 4 && !fizz.fociIntact(),
+                    "the stone sees the focus gone (started with " + fizz.workingFociCount()
+                        + ", intact "
+                        + fizz.fociIntact()
+                        + ", in the index "
+                        + com.valier.magic.confluence.CircleIndex.near(w, fizz.xCoord, y, fizz.zCoord, 10)
+                            .contains(fizz)
+                        + ")");
             }
+            if (t > 40 && t < 45 && fizz != null) log("fizzle watch t=" + t + ": active " + fizz.active());
             if (t == 45 && fizz != null) {
                 check(fizz.active() == null, "taking a focus fizzles the Working");
                 check(fizz.getCentre() != null, "a fizzle keeps the centre item");
@@ -839,6 +853,33 @@ public final class ConfluenceTests {
                     "Earthshaping fills a hole with blocks from the hatch");
                 shape.stopRite();
                 int br = biome.reach(7);
+                log(
+                    "watch: now " + com.valier.magic.perf.MagicScheduler.INSTANCE.now()
+                        + ", slipped "
+                        + com.valier.magic.perf.MagicScheduler.INSTANCE.slipped
+                        + "; biome runs "
+                        + biome.runs
+                        + " steps "
+                        + biome.steps
+                        + " last "
+                        + biome.lastRun
+                        + "; shape runs "
+                        + shape.runs
+                        + " steps "
+                        + shape.steps
+                        + " last "
+                        + shape.lastRun);
+                log(
+                    "biome watch: active " + biome.active()
+                        + ", cursor "
+                        + biome.riteData()
+                            .getInteger("Cur")
+                        + ", columns changed "
+                        + WorldRites.BiomeShaping.changed
+                        + ", reach "
+                        + br
+                        + ", biome there "
+                        + w.getBiomeGenForCoords(x0, z0 - br).biomeName);
                 check(
                     w.getBiomeGenForCoords(x0, z0 - br).biomeID
                         == net.minecraft.world.biome.BiomeGenBase.mushroomIsland.biomeID,

@@ -70,6 +70,7 @@ public final class CoreSelfTests {
         SelfTests.register("core.gtbridge", GtGen::new);
         SelfTests.register("core.ores", Ores::new);
         SelfTests.register("core.perf", Perf::new);
+        SelfTests.register("core.scheduler", Sched::new);
         SelfTests.register("core.quests", QuestSelfTest::new);
         if (cpw.mods.fml.common.Loader.isModLoaded("betterquesting"))
             SelfTests.register("core.quests.install", com.valier.magic.compat.quests.QuestInstallTests::new);
@@ -618,6 +619,77 @@ public final class CoreSelfTests {
                     MagicConfig.retrogenBudgetMs));
             check(tm[1] <= MagicConfig.retrogenBudgetMs * 4 + 5, String.format("worst tick %.3f ms", tm[1]));
             done();
+        }
+    }
+
+    /**
+     * {@code core.scheduler}: a worker that plans its own next run while it works (as a machine's syncSoon does) stays
+     * queued once, keeps the earlier of the two plans, and never holds back another worker that is due.
+     */
+    static final class Sched extends SelfTestStep {
+
+        net.minecraft.world.WorldServer w;
+        final int[] runsA = new int[1], runsB = new int[1];
+        long start;
+        com.valier.magic.perf.MagicScheduler.Worker a, b;
+
+        @Override
+        public void begin() {
+            w = TestArea.overworld();
+            com.valier.magic.perf.MagicScheduler s = com.valier.magic.perf.MagicScheduler.INSTANCE;
+            a = new com.valier.magic.perf.MagicScheduler.Worker() {
+
+                @Override
+                public int work(long now) {
+                    runsA[0]++;
+                    s.soon(w, this, 5); // plans itself while it works...
+                    return 3; // ...and asks for an earlier run: 3 wins
+                }
+
+                @Override
+                public boolean isWorkerValid() {
+                    return runsA[0] < 4;
+                }
+            };
+            b = new com.valier.magic.perf.MagicScheduler.Worker() {
+
+                @Override
+                public int work(long now) {
+                    runsB[0]++;
+                    return 7;
+                }
+
+                @Override
+                public boolean isWorkerValid() {
+                    return runsB[0] < 4;
+                }
+            };
+            start = s.now();
+            s.schedule(w, a, 1);
+            s.schedule(w, b, 2);
+        }
+
+        @Override
+        public void tick(int t) {
+            com.valier.magic.perf.MagicScheduler s = com.valier.magic.perf.MagicScheduler.INSTANCE;
+            if (t == 2) check(
+                s.isScheduled(w, a) && runsA[0] == 1,
+                "a worker that plans itself while it works stays queued (runs " + runsA[0] + ")");
+            if (t == 30) {
+                check(
+                    runsA[0] == 4 && runsB[0] == 4,
+                    "both workers ran on their own plans (runs " + runsA[0] + ", " + runsB[0] + ")");
+                s.remove(w, a);
+                s.remove(w, b);
+                done();
+            }
+        }
+
+        @Override
+        public void cleanup() {
+            if (w == null) return;
+            com.valier.magic.perf.MagicScheduler.INSTANCE.remove(w, a);
+            com.valier.magic.perf.MagicScheduler.INSTANCE.remove(w, b);
         }
     }
 }

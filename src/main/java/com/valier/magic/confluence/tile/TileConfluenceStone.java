@@ -220,8 +220,14 @@ public class TileConfluenceStone extends TileBase
 
     // ------------------------------------------------------------------------------------------------ the worker
 
+    /** Self-tests: worker runs, rite steps, the last run's tick. */
+    public int runs, steps;
+    public long lastRun;
+
     @Override
     protected int serverWork(long now) {
+        runs++;
+        lastRun = now;
         if (ringDirty) checkRing();
         int next = MagicScheduler.SLEEP;
         // starlight from the sky, through the star inlays' owner's rule
@@ -284,6 +290,7 @@ public class TileConfluenceStone extends TileBase
             lastPaid += secs * 20;
         }
         if (now >= nextStep) {
+            steps++;
             int n = r.step(this, now);
             if (n == IRite.STOP) {
                 endRite(false);
@@ -292,6 +299,15 @@ public class TileConfluenceStone extends TileBase
             nextStep = now + Math.max(20, n);
         }
         return (int) Math.max(1, Math.min(nextStep - now, 20 - (now - lastPaid)));
+    }
+
+    /** Self-tests: whether a running Working still has its foci, and how many it started with. */
+    public boolean fociIntact() {
+        return stillHasFoci();
+    }
+
+    public int workingFociCount() {
+        return workingFoci.size();
     }
 
     private boolean stillHasFoci() {

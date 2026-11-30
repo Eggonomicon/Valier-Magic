@@ -27,7 +27,7 @@ public final class ConfluenceStructure {
     private ConfluenceStructure() {}
 
     /** The facing that lays {@link RingShape}'s rows (north row first) the way the stone checks them. */
-    public static ExtendedFacing facing = ExtendedFacing.SOUTH_NORMAL_NONE;
+    public static ExtendedFacing facing = ExtendedFacing.SOUTH_NORMAL_HORIZONTAL; // checked by confluence.circle
     public static IStructureDefinition<TileConfluenceStone> definition;
     /** Self-tests: StructureLib registration done. */
     public static boolean registered;
