@@ -31,6 +31,10 @@ public final class SorceryGear {
         StarSets.register();
         StarAbilities.register();
         StarForms.register();
+        // two of a grade make the next (Embers' GradeRecipe): larger vessels, faster cloaks, wider circlets, quicker
+        // lockets
+        com.valier.magic.confluence.gear.EmberBaubles.GRADED
+            .addAll(java.util.Arrays.asList(starVessel, StarBaubles.cloak, StarBaubles.circlet, StarBaubles.locket));
         GameRegistry.addRecipe(
             new ShapedOreRecipe(
                 new ItemStack(starVessel),

@@ -42,6 +42,8 @@ public final class EmberBaubles {
 
     public static Item signet, vial, orrery, charm, runeCharm;
     public static final int VIAL_MB = 4000, CAST_QUINT = 5;
+    /** The baubles {@link GradeRecipe} grades: Embers' five here, Sorcery adds its star baubles. */
+    public static final java.util.Set<Item> GRADED = new java.util.HashSet<>();
     /** Self-tests: starlight made, drinks taken. */
     public static double signetStarlight;
     public static long drinks;
@@ -54,6 +56,7 @@ public final class EmberBaubles {
         runeCharm = GearContent.tab(Content.item(new RuneCharm("rune_charm")));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new Events());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new RuneInsert());
+        GRADED.addAll(java.util.Arrays.asList(signet, vial, orrery, charm, runeCharm));
         cpw.mods.fml.common.registry.GameRegistry.addRecipe(new GradeRecipe());
     }
 
@@ -340,7 +343,7 @@ public final class EmberBaubles {
             if (a == null || b == null || a.getItem() != b.getItem() || grade(a) != grade(b) || grade(a) >= 3)
                 return null;
             Item i = a.getItem();
-            if (i != signet && i != vial && i != orrery && i != charm && i != runeCharm) return null;
+            if (!GRADED.contains(i)) return null;
             ItemStack out = a.copy();
             out.stackSize = 1;
             setGrade(out, grade(a) + 1);

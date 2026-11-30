@@ -222,6 +222,29 @@ final class GearTest {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(again);
             check(!again.isCanceled(), "...but only once a day");
             unwear(p);
+
+            // grades: two of a grade make the next (Embers' GradeRecipe), with bigger effects
+            net.minecraft.inventory.InventoryCrafting grid = new net.minecraft.inventory.InventoryCrafting(
+                new net.minecraft.inventory.Container() {
+
+                    @Override
+                    public boolean canInteractWith(EntityPlayer pl) {
+                        return true;
+                    }
+                },
+                3,
+                3);
+            grid.setInventorySlotContents(0, new ItemStack(SorceryGear.starVessel));
+            grid.setInventorySlotContents(1, new ItemStack(SorceryGear.starVessel));
+            ItemStack graded = new com.valier.magic.confluence.gear.EmberBaubles.GradeRecipe().getCraftingResult(grid);
+            check(
+                graded != null && com.valier.magic.confluence.gear.EmberBaubles.grade(graded) == 2
+                    && ItemStarVessel.capacity(graded) == 2 * ItemStarVessel.CAPACITY,
+                "two Star Vessels make a grade II vessel holding twice as much");
+            com.valier.magic.confluence.gear.EmberBaubles.setGrade(locket, 3);
+            check(
+                com.valier.magic.sorcery.gear.StarBaubles.locketRest(locket) == 12000,
+                "a grade III locket rests half a day");
         } finally {
             for (Entity e : spawned) e.setDead();
             System.arraycopy(inv, 0, p.inventory.mainInventory, 0, inv.length);

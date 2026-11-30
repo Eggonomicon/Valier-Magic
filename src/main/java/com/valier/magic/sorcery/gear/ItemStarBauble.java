@@ -27,6 +27,12 @@ public abstract class ItemStarBauble extends Item implements baubles.api.expande
         setCreativeTab(ConfluenceContent.TAB);
     }
 
+    @Override
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    public void addInformation(ItemStack s, EntityPlayer p, java.util.List lines, boolean adv) {
+        StarBaubles.gradeLine(s, lines);
+    }
+
     /** Once a tick while worn (both sides). */
     protected abstract void wornTick(ItemStack s, EntityPlayer p);
 
