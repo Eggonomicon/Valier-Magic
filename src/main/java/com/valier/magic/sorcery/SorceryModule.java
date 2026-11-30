@@ -73,6 +73,7 @@ public final class SorceryModule implements Module {
     public void init(FMLInitializationEvent event) {
         com.valier.magic.sorcery.recipe.SorceryRecipes.registerCrafting();
         com.valier.magic.sorcery.confluence.SorceryConfluence.init();
+        com.valier.magic.sorcery.alchemy.SorceryInfusions.register(); // 1.2: star-picked infusions
         ValierSorcery.proxy.init(event);
         if (cpw.mods.fml.common.Loader.isModLoaded("Waila")) // what the blocks are doing (server data, players' lines)
             cpw.mods.fml.common.event.FMLInterModComms.sendMessage(

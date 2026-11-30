@@ -325,3 +325,12 @@ valiersorcery.athanor.why.not_tonight=that constellation is not in tonight's sky
 tile.valiersorcery.star_retort.name=Star Retort
 valiersorcery.retort.why.paper=needs a Constellation Paper of a major constellation
 valiersorcery.retort.why.input=needs a Rock Crystal or 250 mB of the fraction
+
+# 1.2: star-picked infusions
+valiermagic.tool_trait.sorcery.keen=Keen
+valiermagic.tool_trait.sorcery.swift_dig=Swift Dig
+valiermagic.tool_trait.sorcery.bulwark=Bulwark
+valiermagic.tool_trait.sorcery.mending=Mending
+valiermagic.self_infusion.sorcery.starlit_eyes=Starlit Eyes
+valiermagic.self_infusion.sorcery.fleetfoot=Fleetfoot
+valiermagic.self_infusion.sorcery.starward=Starward

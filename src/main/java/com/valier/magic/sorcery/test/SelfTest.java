@@ -58,6 +58,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.elixirs", () -> new Step(ElixirTest::run)); // 1.2: star elixir effects
         SelfTests.register("sorcery.fractions", () -> new Step(FractionTest::run)); // 1.2: GT starlight distillation
         SelfTests.register("sorcery.athanor", AthanorDistillTest::new); // 1.2: lens hatch, Distillation, Retort
+        SelfTests.register("sorcery.infusions", () -> new Step(StarInfusionTest::run)); // 1.2: star-picked
         com.valier.magic.sorcery.confluence.test.ConfluenceSorceryTests.register(); // sorcery.c11.*: 1.1 circles
         LiveCopyTests.register(); // live.*: only with -Dvaliermagic.livecopy=true, on a copy of Valier's world
     }
