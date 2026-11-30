@@ -47,6 +47,8 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
 
     /** Self-tests: kind steps run, living updates skipped while idle. */
     public static long steps, idleSkips;
+    /** Slow updates logged (at most 20 a run). */
+    static int slowLogs;
     /** Escorts out, by owner (server side). */
     static final java.util.Map<UUID, java.util.List<EntityAutomaton>> ESCORTS = new java.util.HashMap<>();
 
@@ -317,13 +319,23 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
             ticksExisted++;
             idleSkips++;
         }
+        long t1 = System.nanoTime(), t2 = t1;
         if (!isDead && stack != null) {
             if (owner != null && (now + getEntityId()) % 600 == 0) Roster.get()
                 .seen(owner, getUniqueID(), dimension, chunkCoordX, chunkCoordZ);
             if (isEscort()) escort(now);
             else if (now >= nextRefill) refillFromDock(now);
+            t2 = System.nanoTime();
             if (!isDead && now >= nextJob) runJob(now);
         }
+        long t3 = System.nanoTime();
+        if (t3 - t0 > 20_000_000L && slowLogs++ < 20) com.valier.magic.ValierMagic.LOG.warn(
+            "Slow automaton update ({}): {} ms living, {} ms stores, {} ms job (active {})",
+            kind,
+            (t1 - t0) / 1e6,
+            (t2 - t1) / 1e6,
+            (t3 - t2) / 1e6,
+            active);
         Cost.add("Automata", t0);
     }
 

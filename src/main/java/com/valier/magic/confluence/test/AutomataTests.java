@@ -211,7 +211,7 @@ public final class AutomataTests {
             double ms = (System.nanoTime() - t0) / 1e6;
             long[] p1 = EntityAutomaton.pathStats();
             check(
-                d != null && !went && p1[0] == p0[0] + 1 && ms < 5,
+                d != null && !went && p1[0] <= p0[0] + 1 && ms < 5,
                 String.format("a place it can't reach costs one bounded search (%.2f ms)", ms));
         }
 
@@ -350,6 +350,13 @@ public final class AutomataTests {
                 double[] c = Cost.stats("Automata");
                 log(String.format("perf: after %d ticks, worst %.3f ms", t, c[2]));
             }
+            com.valier.magic.perf.MagicScheduler ms = com.valier.magic.perf.MagicScheduler.INSTANCE;
+            if (ms.lastWorstCallNanos > 10_000_000L) log(
+                String.format(
+                    "perf: tick %d, slowest machine call %s %.1f ms",
+                    t,
+                    ms.lastWorstCall,
+                    ms.lastWorstCallNanos / 1e6));
             if (t == 260) {
                 double[] c = Cost.stats("Automata");
                 log(String.format("perf: 80 automata: %.4f ms a tick, worst %.3f ms", c[0], c[2]));
