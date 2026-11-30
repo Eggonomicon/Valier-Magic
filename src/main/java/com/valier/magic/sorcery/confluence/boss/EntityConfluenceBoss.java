@@ -41,9 +41,12 @@ import com.valier.magic.sorcery.confluence.ConfluenceConfig;
  * event {@code confluence.boss.<id>} for those players and the summoner.</li>
  * <li><b>Cost:</b> its whole update counts in {@code /vmagic cost} under "Bosses"; the slow checks run once a
  * second.</li>
+ * <li><b>Exactly as designed:</b> it is an {@link net.minecraft.entity.IEntityOwnable} with no owner, so Infernal Mobs
+ * (in GTNH) never makes it an elite: no random modifiers (Bulwark broke the ward rule) and no Infernal loot.</li>
  * </ul>
  */
-public abstract class EntityConfluenceBoss extends EntityMob implements IBossDisplayData {
+public abstract class EntityConfluenceBoss extends EntityMob
+    implements IBossDisplayData, net.minecraft.entity.IEntityOwnable {
 
     protected static final int DW_WARD = 20, DW_PHASE = 21;
     private static final int HIT_MEMORY_TICKS = 600;
@@ -158,6 +161,17 @@ public abstract class EntityConfluenceBoss extends EntityMob implements IBossDis
     }
 
     // ------------------------------------------------------------------ wards
+
+    /** No owner (Infernal Mobs skips owned mobs, and nothing else treats an ownerless one as a pet). */
+    @Override
+    public String func_152113_b() {
+        return "";
+    }
+
+    @Override
+    public Entity getOwner() {
+        return null;
+    }
 
     /** The art it is warded against now ({@link ArtDamage#EMBER} or {@link ArtDamage#STAR}; 0 none). */
     public int ward() {
