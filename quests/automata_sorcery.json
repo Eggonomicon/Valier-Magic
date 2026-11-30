@@ -1,0 +1,239 @@
+{
+ "line": "valiermagic_confluence",
+ "quests": [
+  {
+   "key": "starauto.reaper",
+   "name": "§bReap and Sow Again",
+   "desc": "§eGoal:§r Bind a Harvester or a Gatherer in an HV lantern.\n\n1. Pelotrum and Iron reap ripe crops in reach and replant them, crop sticks too; the harvest goes into a chest beside the lantern.\n2. Alcara and Iron pick up what lies on the ground and gather experience into one orb on the lantern.\n\nCodex: Star Spirits",
+   "icon": {
+    "id": "valiermagic:spirit_lantern",
+    "damage": 1,
+    "count": 1
+   },
+   "x": 552,
+   "y": 672,
+   "requires": [
+    "automata.lantern"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starauto.grower",
+   "name": "§bEverything Grows",
+   "desc": "§eGoal:§r Bind a Grower or a Sorter.\n\n1. Aevitas and Silver give crops and saplings in reach extra growth.\n2. Mineralis and Silver sort the chest under the lantern into the chests in reach that already hold each kind.\n\nCodex: Star Spirits",
+   "icon": {
+    "id": "valiermagic:spirit_lantern",
+    "damage": 1,
+    "count": 1
+   },
+   "x": 600,
+   "y": 720,
+   "requires": [
+    "starauto.reaper"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starauto.lamplighter",
+   "name": "§bNo Dark Corners",
+   "desc": "§eGoal:§r Bind a Lamplighter or a Herder in an EV lantern.\n\n1. Lucerna and Dawnstone leave Starlit Motes wherever the floor is dark, a few blocks apart.\n2. Bootes and Lead shear the flock and breed pairs on food from the chest under the lantern, up to sixteen of a kind.\n\nCodex: Star Spirits",
+   "icon": {
+    "id": "valiermagic:spirit_lantern",
+    "damage": 2,
+    "count": 1
+   },
+   "x": 720,
+   "y": 672,
+   "requires": [
+    "starauto.grower",
+    "confluence.heartstone_ev"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starauto.warden",
+   "name": "§bA Watch on the Ground",
+   "desc": "§eGoal:§r Bind a Warden in an IV lantern.\n\n1. Armara and Iron strike the monsters in reach. Never a player, a pet or a boss.\n\nCodex: Star Spirits",
+   "icon": {
+    "id": "valiermagic:spirit_lantern",
+    "damage": 3,
+    "count": 1
+   },
+   "x": 888,
+   "y": 720,
+   "requires": [
+    "starauto.lamplighter"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardII",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starauto.anima",
+   "name": "§b§lA Purpose in Crystal",
+   "desc": "§eGoal:§r Make an automaton anima and attune it.\n\n1. An EV Starlit Crystal set in Sunsteel with a lens makes a blank anima.\n2. At an Attunement Altar, under a constellation you know, it takes that constellation as its kind: Vicio, Armara, Aevitas, Evorsio, Discidia or Ulteria. Then wake it at an Ember Kindler.\n\nCodex: The Automaton Anima",
+   "icon": {
+    "id": "valiermagic:automaton_anima",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 648,
+   "y": 624,
+   "requires": [
+    "confluence.heartstone_ev",
+    "alchemy.lattice"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:automaton_anima",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starauto.fields",
+   "name": "§bFields That Tend Themselves",
+   "desc": "§eGoal:§r Set an Aevitas automaton to work.\n\n1. Use it on a Workplace Marker: it plants its Dock's seeds on empty farmland, tends what grows and reaps what is ripe into the Dock. An Armara worker guards its workplace instead.\n\nCodex: Star Automata",
+   "icon": {
+    "id": "valiermagic:automaton",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 984,
+   "y": 720,
+   "requires": [
+    "automata.workplace"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardII",
+       "damage": 0,
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starauto.escort",
+   "name": "§bAt Your Side",
+   "desc": "§eGoal:§r Take an escort of the stars out.\n\n1. Use a Discidia, Ulteria, Armara or Aevitas automaton away from any marker: it follows you. Discidia strikes, Ulteria shoots, Armara draws monsters onto itself, Aevitas mends you.\n2. Escorts draw their starlight from your Star Vessels.\n\nCodex: Star Automata",
+   "icon": {
+    "id": "valiermagic:automaton",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 1056,
+   "y": 672,
+   "requires": [
+    "automata.automaton",
+    "confluence.heartstone_luv"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIII",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
