@@ -1,0 +1,601 @@
+{
+ "line": "valiermagic_confluence",
+ "quests": [
+  {
+   "key": "gear.plate",
+   "name": "§b§lPlate Around a Heart",
+   "desc": "§eGoal:§r Make a piece of Confluence Plate.\n\n1. Lay plates of an age's alloy round a Kindled Core of that age. The piece takes the core's age and ember aspect.\n2. A full set takes off 56% of damage at LV, up to 80% at UXV.\n\nCodex: Confluence Plate",
+   "icon": {
+    "id": "valiermagic:confluence_plate_chestplate",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 216,
+   "y": 480,
+   "requires": [
+    "alchemy.kindled_core"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:confluence_plate_chestplate",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 4
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.weapons",
+   "name": "§bEdge and Arc",
+   "desc": "§eGoal:§r Make a Confluence weapon.\n\n1. The blade, the sweeping glaive or the bow, each around a Kindled Core.\n\nCodex: Confluence Weapons",
+   "icon": {
+    "id": "valiermagic:confluence_blade",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 264,
+   "y": 528,
+   "requires": [
+    "gear.plate"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:confluence_blade",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.gauntlet",
+   "name": "§b§lThe Casting Hand",
+   "desc": "§eGoal:§r Make a Confluence Gauntlet.\n\n1. It holds plates: one at LV, six from LuV. Use it to cast, sneak-use to choose a plate.\n\nCodex: The Confluence Gauntlet",
+   "icon": {
+    "id": "valiermagic:confluence_gauntlet",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 312,
+   "y": 480,
+   "requires": [
+    "gear.plate"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:confluence_gauntlet",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.first_plate",
+   "name": "§bCut in Light",
+   "desc": "§eGoal:§r Cut a Gauntlet Plate at the Rune Scribe.\n\n1. Make a Form glyph and a Force glyph, and join them with paper into an Invocation Stencil.\n2. The Rune Scribe keeps the stencil and cuts a plate from two plates of a rune metal.\n\nCodex: The Confluence Gauntlet",
+   "icon": {
+    "id": "valiermagic:gauntlet_plate",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 360,
+   "y": 528,
+   "requires": [
+    "gear.gauntlet"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:gauntlet_plate",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.vessel",
+   "name": "§bBottled Night",
+   "desc": "§eGoal:§r Make a Star Vessel.\n\n1. It holds 16,000 starlight and fills under the night sky. Star abilities draw on it.\n\nCodex: Star Baubles",
+   "icon": {
+    "id": "valiermagic:star_vessel",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 216,
+   "y": 576,
+   "requires": [
+    "gear.plate"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:star_vessel",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.signet",
+   "name": "§bBalance of Fires",
+   "desc": "§eGoal:§r Make a Confluence Signet.\n\n1. Worn, it turns Mantle Jar ember into starlight in a low Star Vessel.\n\nCodex: Ember Baubles",
+   "icon": {
+    "id": "valiermagic:confluence_signet",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 408,
+   "y": 480,
+   "requires": [
+    "gear.vessel",
+    "confluence.heartstone_mv"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:confluence_signet",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.set",
+   "name": "§bUnder One Sign",
+   "desc": "§eGoal:§r Wear four Confluence Plate pieces attuned to one constellation.\n\n1. Attune each piece at the Attunement Altar with an Attunement Lattice, under its constellation.\n2. Four of one constellation wake its set; cores of one age make it a level stronger.\n\nCodex: Constellation Sets",
+   "icon": {
+    "id": "valiermagic:confluence_plate_helmet",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 576,
+   "y": 480,
+   "requires": [
+    "gear.plate",
+    "alchemy.lattice",
+    "confluence.ring_2"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 6
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.vial",
+   "name": "§bA Belt of Light",
+   "desc": "§eGoal:§r Make a Quintessence Vial.\n\n1. It holds 4,000 mB. From ZPM, Gauntlet casts draw Quintessence from it.\n\nCodex: Ember Baubles",
+   "icon": {
+    "id": "valiermagic:quintessence_vial",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 624,
+   "y": 480,
+   "requires": [
+    "gear.signet"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:quintessence_vial",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.orrery",
+   "name": "§bDrink at Need",
+   "desc": "§eGoal:§r Make an Orrery Belt.\n\n1. Carry Ampoules: it drinks Aevitas when you are hurt, Fornax when you burn, Octans when you drown.\n\nCodex: Ember Baubles",
+   "icon": {
+    "id": "valiermagic:orrery_belt",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 624,
+   "y": 528,
+   "requires": [
+    "gear.signet",
+    "alchemy.essences"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:orrery_belt",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.homeward",
+   "name": "§bHomeward",
+   "desc": "§eGoal:§r Bind a Waymark.\n\n1. Lay a Waymark Stone on an EV circle's stone and stand on it: the circle becomes your Waymark.\n2. A Recall plate in the Gauntlet takes you back.\n\nCodex: Homeward",
+   "icon": {
+    "id": "valiermagic:waymark_stone",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 720,
+   "y": 480,
+   "requires": [
+    "confluence.heartstone_ev",
+    "gear.gauntlet"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:waymark_stone",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.charm",
+   "name": "§bA Warm Charm",
+   "desc": "§eGoal:§r Make a Kindled Charm.\n\n1. Worn, it makes every Gauntlet cast a fifth cheaper.\n\nCodex: Ember Baubles",
+   "icon": {
+    "id": "valiermagic:kindled_charm",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 768,
+   "y": 480,
+   "requires": [
+    "gear.homeward"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:kindled_charm",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.cloak",
+   "name": "§bWrapped in Stars",
+   "desc": "§eGoal:§r Make a Confluence Cloak.\n\n1. Slow fall, and your Star Vessels fill at night.\n\nCodex: Star Baubles",
+   "icon": {
+    "id": "valiermagic:confluence_cloak",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 768,
+   "y": 528,
+   "requires": [
+    "gear.homeward"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:confluence_cloak",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.circlet",
+   "name": "§bReading the Sky",
+   "desc": "§eGoal:§r Make an Astrolabe Circlet.\n\n1. Tonight's constellations on your HUD; Star Retorts and Attunement Altars near you work twice as fast.\n\nCodex: Star Baubles",
+   "icon": {
+    "id": "valiermagic:astrolabe_circlet",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 864,
+   "y": 480,
+   "requires": [
+    "gear.cloak",
+    "confluence.ring_3"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:astrolabe_circlet",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardII",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.locket",
+   "name": "§bNot Tonight",
+   "desc": "§eGoal:§r Make an Eventide Locket.\n\n1. Once a day it turns a killing blow aside and blinks you to your bed.\n\nCodex: Star Baubles",
+   "icon": {
+    "id": "valiermagic:eventide_locket",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 1296,
+   "y": 480,
+   "requires": [
+    "gear.circlet",
+    "confluence.heartstone_uv"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:eventide_locket",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gear.eternal",
+   "name": "§bNever to Wear",
+   "desc": "§eGoal:§r Make a Confluence piece Eternal.\n\n1. Reinforce it three times at the Dawnstone Anvil, then take it to the Celestial Altar.\n\nCodex: Eternal Gear",
+   "icon": {
+    "id": "valiermagic:confluence_blade",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 1344,
+   "y": 528,
+   "requires": [
+    "gear.locket"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

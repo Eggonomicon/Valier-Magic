@@ -47,10 +47,10 @@ public final class EmberBaubles {
     public static long drinks;
 
     public static void register() {
-        signet = GearContent.tab(Content.item(new Signet()));
-        vial = GearContent.tab(Content.item(new Vial()));
-        orrery = GearContent.tab(Content.item(new Orrery()));
-        charm = GearContent.tab(Content.item(new Charm()));
+        signet = GearContent.tab(Content.item(new Signet("confluence_signet")));
+        vial = GearContent.tab(Content.item(new Vial("quintessence_vial")));
+        orrery = GearContent.tab(Content.item(new Orrery("orrery_belt")));
+        charm = GearContent.tab(Content.item(new Charm("kindled_charm")));
     }
 
     public static boolean worn(EntityPlayer p, Item i) {
@@ -147,8 +147,8 @@ public final class EmberBaubles {
 
     public static final class Signet extends Bauble {
 
-        Signet() {
-            super("confluence_signet", "ring");
+        Signet(String name) {
+            super(name, "ring");
         }
 
         @Override
@@ -180,10 +180,10 @@ public final class EmberBaubles {
     @Optional.Interface(iface = "baubles.api.expanded.IBaubleExpanded", modid = "Baubles")
     public static final class Vial extends ItemFluidContainer implements baubles.api.expanded.IBaubleExpanded {
 
-        Vial() {
+        Vial(String name) {
             super(0, VIAL_MB);
-            setUnlocalizedName("valiermagic.quintessence_vial");
-            setTextureName("valiermagic:confluence/quintessence_vial");
+            setUnlocalizedName("valiermagic." + name);
+            setTextureName("valiermagic:confluence/" + name);
             setMaxStackSize(1);
         }
 
@@ -244,8 +244,8 @@ public final class EmberBaubles {
 
         static final String LAST = "ValierOrrery";
 
-        Orrery() {
-            super("orrery_belt", "belt");
+        Orrery(String name) {
+            super(name, "belt");
         }
 
         @Override
@@ -283,8 +283,8 @@ public final class EmberBaubles {
 
     public static final class Charm extends Bauble {
 
-        Charm() {
-            super("kindled_charm", "charm");
+        Charm(String name) {
+            super(name, "charm");
         }
     }
 }
