@@ -24,7 +24,8 @@ import com.valier.magic.sorcery.socket.ItemConstellationGem;
  * The Crystal Growth Pool (LuV): a crystal (a Rock Crystal, a Starlit Crystal or a constellation gem) laid in liquid
  * starlight grows: every {@value #CYCLE} ticks it drinks {@value #MB_PER_CYCLE} mB and gains {@value #SIZE_STEP} size
  * (up to {@link ItemRockCrystal#CULTIVATED_MAX}, twice what the ground grows), a point of purity and a point of cut
- * (up to 100). Under the open night sky it grows twice as fast. A fully grown crystal waits to be taken.
+ * (up to 100). Under the open night sky it grows twice as fast, and inside a Confluence Kindling Vigil 1.25 times as
+ * fast again. A fully grown crystal waits to be taken.
  * <p>
  * Liquid starlight comes in by pipe on any side; pipes put a crystal in from the top and sides (when the pool is empty)
  * and take it from the bottom once fully grown. Runs on {@link MagicScheduler}, once a second, asleep without a
@@ -156,7 +157,9 @@ public class TileCrystalPool extends TileEntity implements MagicScheduler.Worker
         if (!growable(crystal) || fullyGrown(crystal) || tank.getFluidAmount() < MB_PER_CYCLE)
             return MagicScheduler.SLEEP;
         boolean sky = Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 1) > 0;
-        progress += sky ? 2 * STEP : STEP;
+        progress += (int) Math.round((sky ? 2 : 1) * STEP * com.valier.magic.confluence.Kindling.factor(this)); // Kindling:
+                                                                                                                // 1.25x
+
         if (progress >= CYCLE) {
             progress -= CYCLE;
             grow();

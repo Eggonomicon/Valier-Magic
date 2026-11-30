@@ -365,6 +365,8 @@ public final class ConfluenceSorceryTests {
                 d.id + ": " + b.getMaxHealth() + " health (" + d.ageName + ")");
             check(b.ward() == ArtDamage.EMBER || b.ward() == ArtDamage.STAR, d.id + ": warded against one art");
             check(b.homeX() == x && b.homeZ() == z, d.id + ": its home is the stone");
+            String infernal = infernal(b);
+            if (infernal != null) check(infernal.isEmpty(), d.id + ": Infernal Mobs leaves it alone" + infernal);
             dummy = new EntityBossDummy(w);
             dummy.setLocationAndAngles(x + 4.5, y, z + 0.5, 0, 0);
             w.spawnEntityInWorld(dummy);
@@ -447,6 +449,27 @@ public final class ConfluenceSorceryTests {
                     next();
                 }
                 default -> {}
+            }
+        }
+
+        /**
+         * Whether Infernal Mobs (in GTNH) would make the boss an elite: null without Infernal Mobs, "" when it may not
+         * and
+         * isn't one, else why (Infernal's random modifiers, Bulwark for one, would break the boss's rules).
+         */
+        String infernal(EntityConfluenceBoss b) {
+            if (!cpw.mods.fml.common.Loader.isModLoaded("InfernalMobs")) return null;
+            try {
+                Class<?> c = Class.forName("atomicstryker.infernalmobs.common.InfernalMobsCore");
+                Object core = c.getMethod("instance")
+                    .invoke(null);
+                boolean allowed = (Boolean) c.getMethod("isClassAllowed", net.minecraft.entity.EntityLivingBase.class)
+                    .invoke(core, b);
+                boolean rare = (Boolean) c.getMethod("getIsRareEntity", net.minecraft.entity.EntityLivingBase.class)
+                    .invoke(null, b);
+                return allowed || rare ? " (allowed " + allowed + ", elite " + rare + ")" : "";
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                return " (" + e + ")";
             }
         }
 

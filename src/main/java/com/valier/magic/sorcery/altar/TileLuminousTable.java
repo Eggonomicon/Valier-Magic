@@ -20,7 +20,9 @@ import com.valier.magic.sorcery.sky.Starlight;
  * <li>Every 4 ticks it gathers 4 x {@link SorceryConfig#tableRate} x {@link Starlight#at} starlight, up to
  * {@link SorceryConfig#tableBuffer}.</li>
  * <li>While the grid matches a recipe, the output slot has room and the table holds at least the recipe's starlight,
- * the craft advances one tick per tick. When it is done, one of each input and the starlight are used up and the result
+ * the craft advances one tick per tick (1.25 inside a Confluence Kindling Vigil's reach, read once a second). When it
+ * is
+ * done, one of each input and the starlight are used up and the result
  * goes into the output slot. Changing the grid starts the craft over.</li>
  * <li>The first craft opens the Basic Craft chapter for the player who last used the table.</li>
  * </ul>
@@ -43,6 +45,8 @@ public class TileLuminousTable extends TileEntity
     private boolean spread = true;
     public double starlight;
     public int progress;
+    /** Confluence Kindling: how many times as fast it crafts (read once a second), and the part of a tick carried. */
+    private double kindling = 1, carry;
     /** What the sky gave at the last gather, per tick, x1000 (for the menu). */
     public int lastGather;
     private AltarRecipe recipe;
@@ -200,13 +204,33 @@ public class TileLuminousTable extends TileEntity
             spreadCells();
         }
         if (worldObj.getTotalWorldTime() % 4 == 0) gather(4);
+        if (worldObj.getTotalWorldTime() % 20 == 0) refreshKindling();
         if (craftSpecial()) return;
         AltarRecipe r = recipe();
         if (r == null || starlight < r.starlight || !roomFor(r.output)) {
             if (r == null) progress = 0;
             return;
         }
-        if (++progress >= r.ticks) finish(r);
+        progress += advance();
+        if (progress >= r.ticks) finish(r);
+    }
+
+    /** Craft ticks to add this tick: 1 normally, on average the Kindling factor inside a Kindling area. */
+    protected final int advance() {
+        carry += kindling;
+        int n = (int) carry;
+        carry -= n;
+        return n;
+    }
+
+    /** Reads Confluence Kindling again (once a second from {@link #updateEntity()}). */
+    public void refreshKindling() {
+        kindling = com.valier.magic.confluence.Kindling.factor(this);
+    }
+
+    /** How many times as fast it crafts now (Confluence Kindling); WAILA and self-tests. */
+    public double kindling() {
+        return kindling;
     }
 
     /**

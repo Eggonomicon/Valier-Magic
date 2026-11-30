@@ -66,8 +66,10 @@ public class TileCelestialAltar extends TileLuminousTable
             eternalWaiting = "output";
             return true;
         }
-        double sl = EternalCraft.STARLIGHT / (double) EternalCraft.TICKS,
-            em = EternalCraft.EMBER / (double) EternalCraft.TICKS;
+        int n = Math.min(advance(), EternalCraft.TICKS - progress); // Confluence Kindling: 2 steps some ticks
+        if (n <= 0) return true;
+        double sl = n * EternalCraft.STARLIGHT / (double) EternalCraft.TICKS,
+            em = n * EternalCraft.EMBER / (double) EternalCraft.TICKS;
         // (a hair of slack: 1,200 steps of a third leave float dust, and the last step must still fit)
         if (starlight + 1e-6 < sl) {
             eternalWaiting = "starlight";
@@ -80,8 +82,9 @@ public class TileCelestialAltar extends TileLuminousTable
         eternalWaiting = "";
         starlight = Math.max(0, starlight - sl);
         ember.setEmber(Math.max(0, ember.getEmber() - em));
-        if (++progress >= EternalCraft.TICKS) finishEternal(grid);
-        else if (progress % 20 == 0) markDirty();
+        progress += n;
+        if (progress >= EternalCraft.TICKS) finishEternal(grid);
+        else if (progress / 20 != (progress - n) / 20) markDirty();
         return true;
     }
 
