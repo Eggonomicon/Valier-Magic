@@ -37,7 +37,7 @@ SYSTEMS = {
     "rituals": "Rituals", "sockets": "Sockets", "runes": "Runes", "augments": "Augments", "sets": "Sets",
     "forged-tools": "Forged tools", "conversion": "Ember, starlight and EU", "eu-links": "EU links",
     "weapons": "Weapons and armour", "world": "World", "research": "Research", "quests": "Quests",
-    "multiblocks": "Multiblocks", "power": "Power",
+    "multiblocks": "Multiblocks", "power": "Power", "alchemy": "Alchemy",
 }
 
 
