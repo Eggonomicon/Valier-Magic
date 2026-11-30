@@ -220,6 +220,19 @@ final class AthanorDistillTest extends SelfTestStep {
         r.setInventorySlotContents(TileStarRetort.INPUT, new ItemStack(SorceryItems.rockCrystal));
         r.work(w.getTotalWorldTime());
         check("paper".equals(r.waiting), "it leaves the minor constellations to the Athanor (" + r.waiting + ")");
+        // WAILA: both show their starlight; the Retort says why it waits
+        java.util.List<String> lensLines = new java.util.ArrayList<>(), retortLines = new java.util.ArrayList<>();
+        com.valier.magic.sorcery.compat.SorceryWaila.lines(
+            SorceryAthanor.lensHatch,
+            0,
+            com.valier.magic.sorcery.compat.SorceryWaila.data(lens),
+            lensLines,
+            false);
+        com.valier.magic.sorcery.compat.SorceryWaila
+            .lines(SorceryAthanor.retort, 0, com.valier.magic.sorcery.compat.SorceryWaila.data(r), retortLines, false);
+        check(
+            lensLines.size() >= 2 && retortLines.size() >= 2,
+            "WAILA shows the lens hatch " + lensLines + " and the Retort " + retortLines);
     }
 
     static int count(IInventory inv, ItemStack want) {
