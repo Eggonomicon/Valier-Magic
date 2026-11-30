@@ -3,8 +3,8 @@ title: Confluence rites
 school: hybrid
 ages: [lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev]
 systems: [rituals]
-items: []
-shots: []
+items: [valiermagic:rite_sigil, valiermagic:confluence_focus, valiermagic:rite_focus, valiermagic:boss_trophy]
+shots: [wiki-codex-page-confluence.hearthward.png, wiki-codex-page-confluence.callings.png]
 ---
 A circle runs one rite at a time. Its kind decides how it is paid:
 - **Vigils** last, and are paid every second.

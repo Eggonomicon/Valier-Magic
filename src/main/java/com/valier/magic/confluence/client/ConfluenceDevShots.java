@@ -23,21 +23,22 @@ public final class ConfluenceDevShots {
     private ConfluenceDevShots() {}
 
     public static void add() {
-        DevClient.add(new Ring("confluence-1-ring1.png", 1, 1, 6, 30f));
-        DevClient.add(new Ring("confluence-2-grand-ring.png", 5, 9, 18, 50f));
+        DevClient.add(new Ring("confluence-1-ring1.png", 1, 1, 5, 5, 42f));
+        DevClient.add(new Ring("confluence-2-grand-ring.png", 5, 9, 13, 21, 58f));
     }
 
     static final class Ring implements DevClient.Shot {
 
         final String file;
-        final int ring, tier, back;
+        final int ring, tier, back, up;
         final float pitch;
 
-        Ring(String file, int ring, int tier, int back, float pitch) {
+        Ring(String file, int ring, int tier, int back, int up, float pitch) {
             this.file = file;
             this.ring = ring;
             this.tier = tier;
             this.back = back;
+            this.up = up;
             this.pitch = pitch;
         }
 
@@ -48,7 +49,7 @@ public final class ConfluenceDevShots {
 
         @Override
         public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
-            w.setWorldTime(18000);
+            w.setWorldTime(6000); // daylight, so the inlays read
             int r = RingShape.RADIUS[ring] + 2;
             for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++)
                 w.setBlock(x + dx, y - 1, z + dz, (dx + dz & 1) == 0 ? Content.archaicBricks : Content.ashenTile, 0, 3);
@@ -86,7 +87,7 @@ public final class ConfluenceDevShots {
 
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
-            DevClient.camera(mc, x + 0.5, y + 2 + back / 3.0, z - back + 0.5, 0F, pitch);
+            DevClient.camera(mc, x + 0.5, y + up, z - back + 0.5, 0F, pitch);
             return t >= 120 && mc.theWorld.getBlock(x, y, z) == ConfluenceContent.stone;
         }
     }

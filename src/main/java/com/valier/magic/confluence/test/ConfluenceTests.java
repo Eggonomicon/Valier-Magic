@@ -474,6 +474,19 @@ public final class ConfluenceTests {
                     .isEmpty()) badOre.add(o);
             check(badOre.isEmpty(), "every heartstone Working's circuit and plates exist " + badOre);
             log("deep ties that fell back to light: " + com.valier.magic.confluence.CrossMod.FELL_BACK);
+            // the cross-mod path: the EV heartstone takes Void Metal on the deep path, twice the Quintessence on light
+            Workings.Heartstone ev = (Workings.Heartstone) ConfluenceRites.get("confluence.heartstone_ev");
+            boolean hasVoid = ev.foci()
+                .contains("plateVoid");
+            int q = ev.quintessence(null);
+            if (ConfluenceConfig.deep() && !OreDictionary.getOres("plateVoid")
+                .isEmpty())
+                check(
+                    hasVoid && q == 800,
+                    "deep path: the EV heartstone takes Void Metal and 800 mB (" + hasVoid + ", " + q + ")");
+            else check(
+                !hasVoid && q == 1600,
+                "light path: the EV heartstone takes twice the Quintessence instead (" + hasVoid + ", " + q + ")");
         }
     }
 

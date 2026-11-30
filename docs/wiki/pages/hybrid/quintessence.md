@@ -3,8 +3,8 @@ title: Quintessence and the Workings
 school: hybrid
 ages: [lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv]
 systems: [rituals, conversion]
-items: []
-shots: []
+items: [valiermagic:quintessence_crystal, valiermagic:quintessence_cluster, valiermagic:quintessence_bucket, valiermagic:heartstone]
+shots: [wiki-block-quintessence_cluster.png, wiki-codex-page-confluence.quintessence.png, wiki-codex-page-confluence.heartstone_ev.png]
 ---
 Quintessence is the third resource: neither ember nor starlight, made only by fusing both. Advanced Confluence pieces
 run on it.

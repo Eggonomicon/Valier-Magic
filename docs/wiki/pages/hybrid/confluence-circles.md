@@ -3,8 +3,8 @@ title: Confluence Circles
 school: hybrid
 ages: [lv, hv, iv, zpm, uhv]
 systems: [rituals]
-items: []
-shots: []
+items: [valiermagic:confluence_stone, valiermagic:ember_inlay, valiermagic:star_inlay, valiermagic:focus_plinth, valiermagic:ring_joint, valiermagic:confluence_hatch, valiermagic:heartstone, valiermagic:ward_focus]
+shots: [wiki-block-confluence_stone.png, wiki-block-ember_inlay.png, wiki-block-star_inlay.png, wiki-block-focus_plinth.png, wiki-block-ring_joint.png, wiki-block-confluence_hatch.png, wiki-codex-page-confluence.circles.png]
 ---
 A Confluence Circle joins ember and starlight in one place (Valier Magic 1.1). It is a ring of ember and star inlays
 round a **Confluence Stone**, with **Focus Plinths** on the ring. The circle fuses Quintessence, crafts by Workings and
