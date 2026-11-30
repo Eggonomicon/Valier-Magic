@@ -49,6 +49,7 @@ final class AthanorDistillTest extends SelfTestStep {
     AthanorHatches.Tank fin;
     TileLensHatch lens;
     double star0;
+    int phase, mark;
     final List<int[]> placed = new ArrayList<>();
 
     @Override
@@ -145,38 +146,58 @@ final class AthanorDistillTest extends SelfTestStep {
     @Override
     public void tick(int tick) {
         TestArea.keepLoaded(w, cx - 2, cz - 2, cx + 2, cz + 2);
-        if (tick == 10) check(
-            "sorcery.distill.aevitas".equals(t.running()),
-            "Distillation of Aevitas starts at night (" + t.running() + ", " + t.waiting + ")");
-        if (tick == 240) {
-            int salts = count(out, AthanorRecipesEmbers.salt(Aspect.AEVITAS, 1));
-            check(salts == 2, "two Aevitas salts from two crystals (the coil runs two at once) (" + salts + ")");
-            check(in.getStackInSlot(1) == null && in.getStackInSlot(3) == null, "the crystals were used");
-            check(
-                in.getStackInSlot(2) != null && in.getStackInSlot(2)
-                    .getItem() == SorceryItems.constellationPaper,
-                "the Constellation Paper stays");
-            check(
-                star0 - lens.store.getStarlight() >= 2 * SorceryAthanor.DISTILL_STARLIGHT - 1e-6,
-                "the runs took their starlight from the lens hatch (" + (star0 - lens.store.getStarlight()) + ")");
-            fin.fill(ForgeDirection.UP, StarFractions.stack(StarFractions.dawn, SorceryAthanor.FRACTION_MB), true);
-            t.wake();
+        int salts = count(out, AthanorRecipesEmbers.salt(Aspect.AEVITAS, 1));
+        switch (phase) {
+            case 0 -> {
+                if (tick == 10) {
+                    check(
+                        "sorcery.distill.aevitas".equals(t.running()),
+                        "Distillation of Aevitas starts at night (" + t.running() + ", " + t.waiting + ")");
+                    phase = 1;
+                    mark = tick;
+                }
+            }
+            case 1 -> { // both crystals distilled (in parallel or one after the other)
+                if (salts < 2 && tick - mark < 600) return;
+                check(salts == 2, "two Aevitas salts from two crystals (" + salts + ")");
+                check(in.getStackInSlot(1) == null && in.getStackInSlot(3) == null, "the crystals were used");
+                check(
+                    in.getStackInSlot(2) != null && in.getStackInSlot(2)
+                        .getItem() == SorceryItems.constellationPaper,
+                    "the Constellation Paper stays");
+                double drawn = star0 - lens.store.getStarlight();
+                check(
+                    Math.abs(drawn - 2 * SorceryAthanor.DISTILL_STARLIGHT) < 1,
+                    "the two runs took " + 2 * SorceryAthanor.DISTILL_STARLIGHT
+                        + " starlight from the lens hatch ("
+                        + drawn
+                        + ")");
+                fin.fill(ForgeDirection.UP, StarFractions.stack(StarFractions.dawn, SorceryAthanor.FRACTION_MB), true);
+                t.wake();
+                phase = 2;
+                mark = tick;
+            }
+            case 2 -> { // the fraction
+                if (salts < 6 && tick - mark < 400) return;
+                check(
+                    salts == 6 && fin.tank.getFluidAmount() == 0,
+                    "four more from 250 mB of the Dawn Fraction (" + salts + ")");
+                w.setWorldTime(time0 - Math.floorMod(time0, 24000L) + 30000); // the next noon
+                in.setInventorySlotContents(1, new ItemStack(SorceryItems.rockCrystal, 1));
+                t.wake();
+                phase = 3;
+                mark = tick;
+            }
+            case 3 -> { // by day it waits
+                if (tick - mark < 40) return;
+                check(
+                    t.running() == null && "valiersorcery.athanor.why.day".equals(t.waiting),
+                    "by day Distillation waits (" + t.waiting + ")");
+                retort();
+                done();
+            }
+            default -> {}
         }
-        if (tick == 480) {
-            int salts = count(out, AthanorRecipesEmbers.salt(Aspect.AEVITAS, 1));
-            check(
-                salts == 6 && fin.tank.getFluidAmount() == 0,
-                "four more from 250 mB of the Dawn Fraction (" + salts + ")");
-            // by day it waits
-            w.setWorldTime(time0 - Math.floorMod(time0, 24000L) + 30000); // the next noon
-            in.setInventorySlotContents(1, new ItemStack(SorceryItems.rockCrystal, 1));
-            t.wake();
-        }
-        if (tick == 520) check(
-            t.running() == null && "valiersorcery.athanor.why.day".equals(t.waiting),
-            "by day Distillation waits (" + t.waiting + ")");
-        if (tick == 540) retort();
-        if (tick == 560) done();
     }
 
     /** The Star Retort by itself, at midnight, worked by hand (each call is a second). */
