@@ -40,6 +40,7 @@ public final class SorceryModule implements Module {
         com.valier.magic.sorcery.crops.SorceryCrops.preInit(); // 1.2: storage blocks' ore names, the CropsNH crops
         com.valier.magic.sorcery.alchemy.StarEffects.register(); // 1.2: the star elixirs' effects and boons
         com.valier.magic.sorcery.athanor.SorceryAthanor.register(); // 1.2: the lens hatch, Attunement Lattices
+        com.valier.magic.sorcery.gear.SorceryGear.preInit(); // 1.3: the Star Vessel
         com.valier.magic.confluence.alchemy.Essences
             .setStarEffects(new com.valier.magic.sorcery.alchemy.SorceryStarEffects()); // Embers' elixirs call it
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework
@@ -74,6 +75,7 @@ public final class SorceryModule implements Module {
         com.valier.magic.sorcery.recipe.SorceryRecipes.registerCrafting();
         com.valier.magic.sorcery.confluence.SorceryConfluence.init();
         com.valier.magic.sorcery.alchemy.SorceryInfusions.register(); // 1.2: star-picked infusions
+        com.valier.magic.sorcery.gear.SorceryGear.init(); // 1.3: armour sets, weapon abilities, gauntlet Forms
         ValierSorcery.proxy.init(event);
         if (cpw.mods.fml.common.Loader.isModLoaded("Waila")) // what the blocks are doing (server data, players' lines)
             cpw.mods.fml.common.event.FMLInterModComms.sendMessage(

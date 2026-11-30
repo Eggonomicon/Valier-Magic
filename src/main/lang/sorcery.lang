@@ -342,3 +342,26 @@ valiersorcery.retort.why.sky=needs open sky above it
 valiersorcery.retort.why.day=distils only at night
 valiersorcery.retort.why.not_tonight=that constellation is not in tonight's sky
 valiersorcery.retort.why.starlight=gathering starlight
+
+# 1.3: Sorcery gear
+item.valiermagic.star_vessel.name=Star Vessel
+valiersorcery.star_vessel.holds=Starlight: %s / %s
+valiersorcery.ability.no_starlight=Your Star Vessels hold too little starlight for that
+valiermagic.invocation.sorcery.bolt=Bolt
+valiermagic.invocation.sorcery.touch=Touch
+valiermagic.invocation.sorcery.beam=Beam
+valiermagic.invocation.sorcery.ward=Ward
+valiermagic.invocation.sorcery.burst=Burst
+valiermagic.invocation.sorcery.mark=Mark
+valiermagic.invocation.sorcery.wave=Wave
+valiermagic.invocation.sorcery.skyfall=Skyfall
+valiermagic.invocation.sorcery.chain=Chain
+valiermagic.invocation.sorcery.snare=Snare
+valiermagic.invocation.sorcery.orbit=Orbit
+valiermagic.invocation.sorcery.nova=Nova
+item.valiermagic.confluence_cloak.name=Confluence Cloak
+item.valiermagic.astrolabe_circlet.name=Astrolabe Circlet
+item.valiermagic.eventide_locket.name=Eventide Locket
+valiersorcery.astrolabe.tonight=Tonight's sky:
+valiersorcery.locket.saved=The Eventide Locket turns the blow aside, and you wake where you sleep.
+valiersorcery.attunement.wait.lattice=needs an Attunement Lattice for the gear

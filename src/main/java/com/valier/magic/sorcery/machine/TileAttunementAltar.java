@@ -84,12 +84,12 @@ public class TileAttunementAltar extends TileEntity
         return slots[INPUT] != null ? slots[INPUT] : slots[OUTPUT];
     }
 
-    public static final int INPUT = 0, OUTPUT = 1, TICKS = 1200, STEP = 20;
+    public static final int INPUT = 0, OUTPUT = 1, LATTICE = 2, TICKS = 1200, STEP = 20;
     /** Over a whole attunement: ember and starlight. */
     public static final double EMBER_COST = 4000, STARLIGHT_COST = 2000;
-    private static final int[] IN = { INPUT }, OUT = { OUTPUT };
+    private static final int[] IN = { INPUT, LATTICE }, OUT = { OUTPUT };
 
-    private final ItemStack[] slots = new ItemStack[2];
+    private final ItemStack[] slots = new ItemStack[3];
     public final EmberStorage ember = new EmberStorage(8000);
     public final StarlightStorage starlight = new StarlightStorage(4000, Double.MAX_VALUE, 0) {
 
@@ -156,7 +156,30 @@ public class TileAttunementAltar extends TileEntity
     /** What it can attune: a Starlit Crystal of tier 3 (HV) or higher, or a forged-tool part. */
     public static boolean attunable(ItemStack s) {
         return s != null && (s.getItem() == SorceryItems.starlitCrystal && s.getItemDamage() >= 3
-            || com.valier.magic.sorcery.socket.SorceryTraits.isPart(s));
+            || com.valier.magic.sorcery.socket.SorceryTraits.isPart(s)
+            || isGear(s));
+    }
+
+    /**
+     * 1.3: a piece of Confluence gear (plate armour, the gauntlet, a forged tool): with an Attunement Lattice in the
+     * lattice slot it takes the lattice's star aspect as its attunement, at the lattice's age.
+     */
+    public static boolean isGear(ItemStack s) {
+        return com.valier.magic.confluence.gear.ConfluenceGear.isGear(s);
+    }
+
+    public static boolean isLattice(ItemStack s) {
+        return s != null && com.valier.magic.sorcery.athanor.SorceryAthanor.lattice != null
+            && s.getItem() == com.valier.magic.sorcery.athanor.SorceryAthanor.lattice
+            && s.hasTagCompound();
+    }
+
+    /** The constellation a lattice carries. */
+    static Constellation latticeConstellation(ItemStack l) {
+        return isLattice(l) ? Constellations.byName(
+            l.getTagCompound()
+                .getString("Aspect"))
+            : null;
     }
 
     /** The level of the attuned trait it gives a tool part. */
@@ -166,6 +189,7 @@ public class TileAttunementAltar extends TileEntity
 
     /** The constellation it would attune to now: the target, or the first one in tonight's sky the attuner knows. */
     public Constellation constellation() {
+        if (isGear(slots[INPUT])) return latticeConstellation(slots[LATTICE]); // a lattice picks for gear
         if (target >= 0 && target < Constellations.ALL.size()) return Constellations.ALL.get(target);
         EntityPlayer p = attunerPlayer();
         List<Constellation> tonight = Discovery.tonight(worldObj);
@@ -191,14 +215,16 @@ public class TileAttunementAltar extends TileEntity
         String why = "";
         if (needsSky() && Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 1) <= 0)
             why = "day";
+        else if (isGear(in) && !isLattice(slots[LATTICE])) why = "lattice";
         else if (c == null) why = "unknown";
         else if (needsSky() && !Discovery.tonight(worldObj)
             .contains(c)) why = "not_tonight";
         else if (!knownByAttuner(c)) why = "unknown";
         else if (com.valier.magic.sorcery.socket.SorceryTraits.isPart(in)
             && com.valier.magic.sorcery.socket.SorceryTraits.attune(in, c, partLevel()) == null) why = "part_full";
-        double rate = speed() * com.valier.magic.confluence.Kindling.factor(this); // Confluence Kindling: faster, the
-                                                                                   // same cost per crystal
+        // Confluence Kindling and an Astrolabe Circlet near: faster, the same cost per crystal
+        double rate = speed() * com.valier.magic.confluence.Kindling.factor(this)
+            * (com.valier.magic.sorcery.gear.StarBaubles.astrolabeNear(worldObj, xCoord, yCoord, zCoord) ? 2 : 1);
         double stepEmber = EMBER_COST * STEP / TICKS * emberFactor() * rate,
             stepStar = STARLIGHT_COST * STEP / TICKS * rate;
         if (why.isEmpty() && ember.getEmber() < stepEmber) why = "ember";
@@ -249,6 +275,10 @@ public class TileAttunementAltar extends TileEntity
     private boolean knownOffline;
 
     private void finish(Constellation c, ItemStack crystal) {
+        if (isGear(crystal)) {
+            finishGear(c, crystal);
+            return;
+        }
         if (com.valier.magic.sorcery.socket.SorceryTraits.isPart(crystal)) {
             finishPart(c, crystal);
             return;
@@ -262,6 +292,25 @@ public class TileAttunementAltar extends TileEntity
             Codex.event(p, "sorcery.attuned." + c.name);
             Codex.event(p, "sorcery.attuned");
             Codex.made(p, gem);
+        }
+    }
+
+    /** 1.3: the piece takes the lattice's aspect as its attunement, at the lattice's age; the lattice is used. */
+    private void finishGear(Constellation c, ItemStack piece) {
+        ItemStack l = slots[LATTICE];
+        progress = 0;
+        if (!isLattice(l)) return;
+        com.valier.magic.confluence.alchemy.Aspect a = com.valier.magic.confluence.alchemy.Aspect.byId(c.name);
+        ItemStack out = piece.copy();
+        out.stackSize = 1;
+        com.valier.magic.confluence.gear.ConfluenceGear.setAttunement(out, a, l.getItemDamage() + 1);
+        if (--piece.stackSize <= 0) slots[INPUT] = null;
+        if (--l.stackSize <= 0) slots[LATTICE] = null;
+        slots[OUTPUT] = out;
+        EntityPlayer p = attunerPlayer();
+        if (p != null) {
+            Codex.event(p, "sorcery.gear.attuned." + c.name);
+            Codex.event(p, "sorcery.gear.attuned");
         }
     }
 
@@ -442,7 +491,7 @@ public class TileAttunementAltar extends TileEntity
 
     @Override
     public boolean isItemValidForSlot(int i, ItemStack s) {
-        return i == INPUT && attunable(s);
+        return i == INPUT && attunable(s) || i == LATTICE && isLattice(s);
     }
 
     @Override
@@ -452,7 +501,8 @@ public class TileAttunementAltar extends TileEntity
 
     @Override
     public boolean canInsertItem(int slot, ItemStack s, int side) {
-        return side != 0 && slot == INPUT && attunable(s);
+        return side != 0
+            && (slot == INPUT && attunable(s) || slot == LATTICE && isLattice(s) && slots[LATTICE] == null);
     }
 
     @Override
@@ -465,7 +515,7 @@ public class TileAttunementAltar extends TileEntity
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
-        for (int i = 0; i < 2; i++) if (slots[i] != null) {
+        for (int i = 0; i < slots.length; i++) if (slots[i] != null) {
             NBTTagCompound s = new NBTTagCompound();
             slots[i].writeToNBT(s);
             tag.setTag("Slot" + i, s);
@@ -484,7 +534,7 @@ public class TileAttunementAltar extends TileEntity
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < slots.length; i++)
             slots[i] = tag.hasKey("Slot" + i) ? ItemStack.loadItemStackFromNBT(tag.getCompoundTag("Slot" + i)) : null;
         ember.readFromNBT(tag, "Ember");
         starlight.readFromNBT(tag, "Starlight");

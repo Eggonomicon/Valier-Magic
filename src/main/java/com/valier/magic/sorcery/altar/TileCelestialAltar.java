@@ -89,7 +89,7 @@ public class TileCelestialAltar extends TileLuminousTable
     }
 
     private void finishEternal(ItemStack[] grid) {
-        ItemStack out = com.valier.magic.embers.forged.ForgedTools.withEternal(grid[EternalCraft.TOOL]);
+        ItemStack out = com.valier.magic.confluence.gear.ConfluenceGear.withEternal(grid[EternalCraft.TOOL]);
         if (out == null) return;
         for (int i = 0; i < 9; i++) {
             if (i == EternalCraft.TOOL) setInventorySlotContents(i, null);

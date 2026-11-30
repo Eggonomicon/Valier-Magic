@@ -103,6 +103,34 @@ public final class StarEffectsClient {
         return ore;
     }
 
+    /** The Astrolabe Circlet: tonight's constellations, top left, while worn. */
+    @SubscribeEvent
+    public void overlay(net.minecraftforge.client.event.RenderGameOverlayEvent.Post e) {
+        if (e.type != net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType.ALL) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.thePlayer == null || mc.theWorld == null || mc.gameSettings.showDebugInfo || mc.gameSettings.hideGUI)
+            return;
+        if (com.valier.magic.sorcery.gear.StarBaubles.circlet == null
+            || com.valier.magic.bauble.Trinkets.worn(mc.thePlayer, com.valier.magic.sorcery.gear.StarBaubles.circlet)
+                == null)
+            return;
+        int y = 4;
+        mc.fontRenderer.drawStringWithShadow(
+            net.minecraft.util.StatCollector.translateToLocal("valiersorcery.astrolabe.tonight"),
+            4,
+            y,
+            0xC8D2FF);
+        for (com.valier.magic.sorcery.sky.Constellation c : com.valier.magic.sorcery.sky.Discovery
+            .tonight(mc.theWorld)) {
+            y += 10;
+            mc.fontRenderer.drawStringWithShadow(
+                net.minecraft.util.StatCollector.translateToLocal("valiersorcery.constellation." + c.name),
+                8,
+                y,
+                c.colour);
+        }
+    }
+
     @SubscribeEvent
     public void render(RenderWorldLastEvent e) {
         Minecraft mc = Minecraft.getMinecraft();

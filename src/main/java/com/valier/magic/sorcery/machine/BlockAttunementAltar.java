@@ -105,6 +105,12 @@ public class BlockAttunementAltar extends BlockContainer implements com.valier.m
         if (w.isRemote) return true;
         TileAttunementAltar a = (TileAttunementAltar) te;
         ItemStack held = player.getHeldItem();
+        if (held != null && TileAttunementAltar.isLattice(held)) { // 1.3: a lattice for the gear on the altar
+            if (a.getStackInSlot(TileAttunementAltar.LATTICE) != null) return true;
+            a.setInventorySlotContents(TileAttunementAltar.LATTICE, held.splitStack(1));
+            a.setAttuner(player);
+            return true;
+        }
         if (held != null && TileAttunementAltar.attunable(held)) {
             ItemStack in = a.getStackInSlot(TileAttunementAltar.INPUT);
             if (in != null && !(in.isItemEqual(held) && ItemStack.areItemStackTagsEqual(in, held))) return true;

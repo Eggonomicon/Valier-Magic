@@ -786,6 +786,45 @@ def athanor_parts():
         save(img, 'blocks', 'star_retort_' + kind + '.png')
 
 
+def star_vessel():
+    """The Star Vessel (1.3): a stoppered crystal flask with starlight swirling inside."""
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([6, 1, 9, 3], fill=(120, 90, 60, 255))
+    d.rectangle([6, 3, 9, 5], fill=(190, 215, 235, 160), outline=(220, 235, 250, 220))
+    d.ellipse([2, 5, 13, 15], fill=(60, 80, 180, 200), outline=(220, 235, 250, 230))
+    d.ellipse([4, 8, 10, 13], fill=(150, 190, 255, 220))
+    for xy in ((5, 9), (9, 10), (7, 12), (11, 8)):
+        img.putpixel(xy, (255, 255, 255, 255))
+    save(img, 'items', 'star_vessel.png')
+
+
+def star_baubles():
+    """The star baubles (1.3): a night-blue cloak with a star clasp, a silver circlet set with a lens, a dark locket with
+    a pale crescent."""
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.polygon([(4, 2), (11, 2), (14, 14), (1, 14)], fill=(30, 36, 90, 255), outline=(70, 80, 160, 255))
+    for xy in ((5, 8), (9, 6), (11, 11), (6, 12), (8, 10)):
+        img.putpixel(xy, (220, 230, 255, 255))
+    d.ellipse([6, 1, 9, 4], fill=(230, 200, 90, 255))
+    save(img, 'items', 'confluence_cloak.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse([1, 4, 14, 13], outline=(200, 205, 220, 255))
+    d.ellipse([2, 5, 13, 12], outline=(140, 145, 165, 255))
+    d.ellipse([6, 2, 9, 6], fill=(150, 190, 255, 255), outline=(64, 72, 190, 255))
+    save(img, 'items', 'astrolabe_circlet.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.line([(7, 0), (5, 4)], fill=(180, 180, 190, 255))
+    d.line([(8, 0), (10, 4)], fill=(180, 180, 190, 255))
+    d.ellipse([3, 4, 12, 14], fill=(40, 34, 70, 255), outline=(150, 140, 200, 255))
+    d.ellipse([5, 6, 10, 12], fill=(230, 230, 250, 255))
+    d.ellipse([7, 6, 11, 11], fill=(40, 34, 70, 255))
+    save(img, 'items', 'eventide_locket.png')
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -1082,6 +1121,8 @@ def main():
     boon_icons()
     star_fractions()
     athanor_parts()
+    star_vessel()
+    star_baubles()
     astral_gateway()
     endgame()
     star()

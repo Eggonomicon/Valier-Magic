@@ -76,13 +76,14 @@ public class TileStarRetort extends TileEntity
             if (progress > 0 && ("paper".equals(waiting) || "input".equals(waiting))) progress = 0;
             return STEP * 2;
         }
-        double step = SorceryAthanor.DISTILL_STARLIGHT * STEP / TICKS;
+        int speed = com.valier.magic.sorcery.gear.StarBaubles.astrolabeNear(worldObj, xCoord, yCoord, zCoord) ? 2 : 1;
+        double step = SorceryAthanor.DISTILL_STARLIGHT * STEP * speed / TICKS; // the same starlight a salt
         if (store.getStarlight() + 1e-9 < step) {
             waiting = "starlight";
             return STEP * 2;
         }
         store.removeStarlight(step, false);
-        progress += STEP;
+        progress += STEP * speed;
         if (progress >= TICKS) {
             progress = 0;
             Aspect a = Aspect.byId(c.name);
