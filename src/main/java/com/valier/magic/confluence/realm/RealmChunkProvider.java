@@ -34,8 +34,9 @@ public class RealmChunkProvider implements IChunkProvider {
         byte[] metas = new byte[65536];
         fill(cx, cz, blocks, metas);
         Chunk c = new Chunk(world, blocks, metas, cx, cz);
-        byte[] biomes = c.getBiomeArray();
-        java.util.Arrays.fill(biomes, (byte) BiomeGenBase.sky.biomeID);
+        // through the EndlessIDs-safe setter: GTNH refuses the vanilla biome array
+        for (int i = 0; i < 256; i++)
+            com.valier.magic.confluence.rite.WorldRites.BiomeShaping.setBiome(c, i, BiomeGenBase.sky.biomeID);
         c.generateSkylightMap();
         built++;
         return c;
