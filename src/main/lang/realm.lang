@@ -18,6 +18,6 @@ item.valiermagic.rite_sigil.ascension.name=Sigil of Ascension
 valiermagic.confluence.kind.worldbridge=Worldbridge
 valiermagic.confluence.kind.ascension=Ascension
 valiermagic.confluence.rite.worldbridge.name=Worldbridge
-valiermagic.confluence.rite.worldbridge.tip=Vigil: two Grand Rings in any two worlds share one pool and carry goods between them
+valiermagic.confluence.rite.worldbridge.tip=Vigil (UEV): two Grand Rings in any two worlds share one pool and carry goods between them
 valiermagic.research.confluence.worldbridge=Worldbridge
 valiermagic.research.confluence.worldbridge.1=On a Grand Ring of UEV, lay a Link focus bound to another Grand Ring of UEV or later, of your team, in any world. While the Worldbridge runs the two are one: a rite at either ring that runs short pays the rest from the other, the bridging ring's output goes to the far ring, and fluid crosses both ways, sixteen times what a Confluence Link carries. Both rings must be loaded; the bridge never loads a chunk.

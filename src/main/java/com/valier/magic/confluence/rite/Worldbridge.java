@@ -31,7 +31,7 @@ import com.valier.magic.confluence.tile.TileConfluenceStone;
 public final class Worldbridge extends ConfluenceRite {
 
     public Worldbridge() {
-        super("worldbridge", 16, RiteKind.VIGIL, 12, 5, 1.0 / 64, WorldRites.focusStack(ItemConfluenceFocus.LINK));
+        super("worldbridge", 16, RiteKind.VIGIL, 10, 5, 0.25, WorldRites.focusStack(ItemConfluenceFocus.LINK));
     }
 
     /** Self-tests: items and mB carried, pays made from the partner. */
@@ -71,7 +71,7 @@ public final class Worldbridge extends ConfluenceRite {
         TileEntity te = w.getTileEntity(x, y, z);
         if (!(te instanceof TileConfluenceStone s) || s == c
             || s.ring() < 5
-            || s.heartTier() < 12
+            || s.heartTier() < 10
             || !c.ownerTeam()
                 .equals(s.ownerTeam()))
             return null;
