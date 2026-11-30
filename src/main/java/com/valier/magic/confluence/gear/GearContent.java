@@ -31,6 +31,7 @@ public final class GearContent {
     /** init: the Forces and the set and trait events. */
     public static void init() {
         ConfluenceForces.register();
+        GearRecipes.crafting();
         MinecraftForge.EVENT_BUS.register(ConfluenceArmour.INSTANCE);
         FMLCommonHandler.instance()
             .bus()
