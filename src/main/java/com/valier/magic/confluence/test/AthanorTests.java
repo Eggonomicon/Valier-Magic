@@ -297,6 +297,21 @@ public final class AthanorTests {
                     g.t.formed() && g.t.grand() && g.t.parallels() == 16,
                     "a Grand Athanor with LuV coils runs 4x the parallels (" + g.t.parallels() + ")");
                 check(Math.abs(g.t.fusionDiscount() - 0.75) < 1e-9, "LuV coils fuse at 75% of the ember and starlight");
+                for (int ct = 4; ct <= 10; ct++) {
+                    com.valier.magic.confluence.athanor.AthanorRecipe cr = com.valier.magic.confluence.athanor.AthanorRecipes
+                        .get("confluence.coil." + ct);
+                    boolean tied = cr != null && cr.inputs.size() == 5;
+                    boolean light = cr != null && cr.inputs.size() == 4
+                        && cr.quintessence == 2 * (int) Math.min(
+                            Integer.MAX_VALUE / 4,
+                            com.valier.magic.confluence.ConfluenceConfig.quintBase * (1L << (ct - 1))) / 8;
+                    check(
+                        tied || light,
+                        "coil " + ct
+                            + ": its deep tie, or twice the Quintessence ("
+                            + (tied ? "deep" : light ? "light" : "neither")
+                            + ")");
+                }
                 done();
             }
         }

@@ -29,6 +29,14 @@ public final class AthanorRecipesEmbers {
     /** The ember salts' source dusts, in Aspect order (iron, copper, lead, silver, dawnstone). */
     static final String[] DUSTS = { "dustIron", "dustCopper", "dustLead", "dustSilver", "dustDawnstone" };
 
+    /**
+     * The coils' deep ties by age (confluence.crossMod = deep): Thaumium (EV), Manasteel (IV), Demonic Slate (LuV),
+     * Elementium (ZPM), Terrasteel (UV), Draconium (UHV), Awakened Draconium (UEV).
+     */
+    public static final String[] COIL_TIE = { null, null, null, null, "plateThaumium", "ingotManasteel",
+        "AWWayofTime:demonicSlate", "ingotElvenElementium", "ingotTerrasteel", "ingotDraconium",
+        "ingotDraconiumAwakened", null, null, null };
+
     public static ItemStack salt(Aspect a, int n) {
         return new ItemStack(ConfluenceContent.aspectSalt, n, a.ordinal());
     }
@@ -103,15 +111,20 @@ public final class AthanorRecipesEmbers {
                 .in("plate" + Workings.ALLOY[t], 4)
                 .in(salt(a, 1), 2)
                 .out(core(t, a)));
-        for (int t = 2; t <= 13; t++) AthanorRecipes.add(
-            new AthanorRecipe("confluence.coil." + t, AthanorMode.CONJUNCTION).coil(t - 1)
+        for (int t = 2; t <= 13; t++) {
+            // the deep tie from EV (light path, or a missing mod: twice the Quintessence)
+            Object tie = COIL_TIE[t] == null ? null : com.valier.magic.confluence.CrossMod.tie(COIL_TIE[t]);
+            int q = quint(t) / 8 * (COIL_TIE[t] != null && tie == null ? 2 : 1);
+            AthanorRecipe r = new AthanorRecipe("confluence.coil." + t, AthanorMode.CONJUNCTION).coil(t - 1)
                 .ticks(200)
-                .costs(ember(t) / 8, ember(t) / 128, quint(t) / 8)
+                .costs(ember(t) / 8, ember(t) / 128, q)
                 .in(new ItemStack(AthanorContent.coil, 1, t - 2), 1)
                 .in("plate" + Workings.GT_MAT[t], 4)
                 .in("plate" + Workings.ALLOY[t], 2)
-                .in(Workings.CIRCUIT[t], 1)
-                .out(new ItemStack(AthanorContent.coil, 1, t - 1)));
+                .in(Workings.CIRCUIT[t], 1);
+            if (tie != null) r.in(tie, 2);
+            AthanorRecipes.add(r.out(new ItemStack(AthanorContent.coil, 1, t - 1)));
+        }
         machines();
     }
 
