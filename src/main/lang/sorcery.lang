@@ -301,3 +301,24 @@ fluid.valiersorcery.dawnfraction=Dawn Fraction
 fluid.valiersorcery.duskfraction=Dusk Fraction
 fluid.valiersorcery.midnightfraction=Midnight Fraction
 item.valiersorcery.stardust.name=Stardust
+
+# 1.2: Sorcery's part of the Athanor
+tile.valiermagic.starlight_lens_hatch.name=Starlight Lens Hatch
+item.valiermagic.attunement_lattice.dawnstone.name=Dawnstone Attunement Lattice
+item.valiermagic.attunement_lattice.duskmetal.name=Duskmetal Attunement Lattice
+item.valiermagic.attunement_lattice.starmetal.name=Starmetal Attunement Lattice
+item.valiermagic.attunement_lattice.sunsteel.name=Sunsteel Attunement Lattice
+item.valiermagic.attunement_lattice.astralite.name=Astralite Attunement Lattice
+item.valiermagic.attunement_lattice.dawnforged.name=Dawnforged Attunement Lattice
+item.valiermagic.attunement_lattice.nova.name=Nova Attunement Lattice
+item.valiermagic.attunement_lattice.eventide.name=Eventide Attunement Lattice
+item.valiermagic.attunement_lattice.cosmic_sunsteel.name=Cosmic Sunsteel Attunement Lattice
+item.valiermagic.attunement_lattice.starforged.name=Starforged Attunement Lattice
+item.valiermagic.attunement_lattice.transcendent.name=Transcendent Attunement Lattice
+item.valiermagic.attunement_lattice.spacetime.name=Spacetime Attunement Lattice
+item.valiermagic.attunement_lattice.confluent.name=Confluent Attunement Lattice
+valiersorcery.lattice.aspect=Attuned to %s
+valiersorcery.athanor.why.lens=needs a Starlight Lens Hatch
+valiersorcery.athanor.why.sky=the lens hatch needs open sky above it
+valiersorcery.athanor.why.day=distils only at night
+valiersorcery.athanor.why.not_tonight=that constellation is not in tonight's sky

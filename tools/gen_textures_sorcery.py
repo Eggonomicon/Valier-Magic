@@ -733,6 +733,41 @@ def star_fractions():
     save(img, 'items', 'stardust.png')
 
 
+def athanor_parts():
+    """Sorcery's Athanor parts: the Starlight Lens Hatch (a dark casing with a starmetal-rimmed lens on top) and the
+    thirteen Attunement Lattices (a woven lattice in each age alloy's colour, with a pale star at the crossing)."""
+    casing = (58, 52, 60)
+    top = noise_img(16, casing, 0.1, 771)
+    d = ImageDraw.Draw(top)
+    d.ellipse([2, 2, 13, 13], fill=(64, 72, 190, 255))
+    d.ellipse([4, 4, 11, 11], fill=(150, 190, 255, 255), outline=(220, 235, 255, 255))
+    d.point([(6, 6), (7, 5)], fill=(255, 255, 255, 255))
+    bevel(top, (110, 100, 112), (30, 26, 32))
+    save(top, 'blocks', 'lens_hatch_top.png')
+    side = noise_img(16, casing, 0.1, 772)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 2], fill=(64, 72, 190, 255))
+    ds.rectangle([5, 6, 10, 11], fill=(150, 190, 255, 255), outline=(64, 72, 190, 255))
+    bevel(side, (110, 100, 112), (30, 26, 32))
+    save(side, 'blocks', 'lens_hatch_side.png')
+    alloys = [(222, 160, 80), (90, 80, 140), (64, 72, 190), (240, 200, 90), (130, 200, 240), (230, 140, 90),
+              (250, 120, 200), (60, 50, 120), (90, 140, 220), (255, 230, 150), (200, 255, 230), (40, 40, 60),
+              (255, 255, 255)]
+    names = ['dawnstone', 'duskmetal', 'starmetal', 'sunsteel', 'astralite', 'dawnforged', 'nova', 'eventide',
+             'cosmic_sunsteel', 'starforged', 'transcendent', 'spacetime', 'confluent']
+    out = os.path.join(ASSETS, 'items', 'confluence')
+    os.makedirs(out, exist_ok=True)
+    for name, col in zip(names, alloys):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        dark = shade(col, 0.55)[:3]
+        for k in (3, 7, 11):
+            d.line([(k, 2), (k + 2, 13)], fill=col + (255,))
+            d.line([(2, k + 2), (13, k)], fill=dark + (255,))
+        d.polygon([(8, 5), (9, 7), (11, 8), (9, 9), (8, 11), (7, 9), (5, 8), (7, 7)], fill=(235, 240, 255, 255))
+        img.save(os.path.join(out, 'lattice_' + name + '.png'))
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -1028,6 +1063,7 @@ def main():
     crops()
     boon_icons()
     star_fractions()
+    athanor_parts()
     astral_gateway()
     endgame()
     star()
