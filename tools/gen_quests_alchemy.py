@@ -128,6 +128,20 @@ quests = [
       'The Grand Athanor', it('athanor_coil', 5), 1008, 288, ['confluence.heartstone_luv', 'alchemy.coils'],
       [get(it('athanor_coil', 5, 48))],
       [bag(41), coins('CoinDarkWizardIII', 5)]),
+    q('dawnstone_oreberry', SIDE + 'Berries of Dawn',
+      'Grow a Dawnstone Oreberry.',
+      ['Breed a Copper Oreberry with a Gold Oreberry on crop sticks.',
+       'It grows over a block of Dawnstone. Each berry smelts into a Dawnstone nugget.'],
+      'Ember Crops', it('dawnstone_oreberry'), 456, 384, ['alchemy.calcination'],
+      [get(it('dawnstone_oreberry'))],
+      [coins('CoinDarkWizard', 12)]),
+    q('quintessence_bloom', SIDE + 'A Garden of Both Arts',
+      'Grow a Quintessence Bloom.',
+      ['Breed Emberina with the Starmetal Oreberry.',
+       'It grows over a Quintessence Cluster under the open sky. A fluid extractor draws 16 mB from each petal.'],
+      'The Quintessence Bloom', it('quintessence_petal'), 624, 384, ['alchemy.dawnstone_oreberry', 'confluence.ring_2'],
+      [get(it('quintessence_petal'))],
+      [coins('CoinDarkWizardI', 2)]),
 ]
 with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
     json.dump({'line': 'valiermagic_confluence', 'quests': quests}, f, indent=1, ensure_ascii=False)

@@ -915,6 +915,22 @@
       "y:3": 288
      },
      "13:10": {
+      "questIDHigh:4": -8520255639846757863,
+      "questIDLow:4": -6947124542938003168,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 456,
+      "y:3": 384
+     },
+     "14:10": {
+      "questIDHigh:4": -2206888631087378376,
+      "questIDLow:4": -6919162617071181728,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 624,
+      "y:3": 384
+     },
+     "15:10": {
       "questIDHigh:4": 8968462268279182465,
       "questIDLow:4": -8297184553470640657,
       "sizeX:3": 24,
@@ -922,7 +938,7 @@
       "x:3": 216,
       "y:3": 0
      },
-     "14:10": {
+     "16:10": {
       "questIDHigh:4": 7004199555691468044,
       "questIDLow:4": -5369911479048263491,
       "sizeX:3": 24,
@@ -930,7 +946,7 @@
       "x:3": 264,
       "y:3": 48
      },
-     "15:10": {
+     "17:10": {
       "questIDHigh:4": -2698879100060346967,
       "questIDLow:4": -4853126538548438342,
       "sizeX:3": 24,
@@ -938,7 +954,7 @@
       "x:3": 312,
       "y:3": 0
      },
-     "16:10": {
+     "18:10": {
       "questIDHigh:4": -2122464767861302905,
       "questIDLow:4": -7551585769507283195,
       "sizeX:3": 24,
@@ -946,7 +962,7 @@
       "x:3": 408,
       "y:3": 0
      },
-     "17:10": {
+     "19:10": {
       "questIDHigh:4": 1688752535279915452,
       "questIDLow:4": -5502503036220269349,
       "sizeX:3": 24,
@@ -954,7 +970,7 @@
       "x:3": 456,
       "y:3": 48
      },
-     "18:10": {
+     "20:10": {
       "questIDHigh:4": -1802006909697892735,
       "questIDLow:4": -5238616234779669428,
       "sizeX:3": 24,
@@ -962,7 +978,7 @@
       "x:3": 504,
       "y:3": 0
      },
-     "19:10": {
+     "21:10": {
       "questIDHigh:4": -6029741535073054609,
       "questIDLow:4": -8245423937178938211,
       "sizeX:3": 24,
@@ -970,7 +986,7 @@
       "x:3": 576,
       "y:3": 0
      },
-     "20:10": {
+     "22:10": {
       "questIDHigh:4": -4644332536195490719,
       "questIDLow:4": -5717565008608555799,
       "sizeX:3": 24,
@@ -978,7 +994,7 @@
       "x:3": 624,
       "y:3": 48
      },
-     "21:10": {
+     "23:10": {
       "questIDHigh:4": -2480126147837275512,
       "questIDLow:4": -7925370103246391774,
       "sizeX:3": 24,
@@ -986,7 +1002,7 @@
       "x:3": 624,
       "y:3": 96
      },
-     "22:10": {
+     "24:10": {
       "questIDHigh:4": 7045505869120888190,
       "questIDLow:4": -7322079850865704270,
       "sizeX:3": 24,
@@ -994,7 +1010,7 @@
       "x:3": 720,
       "y:3": 0
      },
-     "23:10": {
+     "25:10": {
       "questIDHigh:4": 5372384581945153176,
       "questIDLow:4": -5947225479363251129,
       "sizeX:3": 24,
@@ -1002,7 +1018,7 @@
       "x:3": 768,
       "y:3": 48
      },
-     "24:10": {
+     "26:10": {
       "questIDHigh:4": 800715792179222130,
       "questIDLow:4": -6442435768937809635,
       "sizeX:3": 24,
@@ -1010,7 +1026,7 @@
       "x:3": 768,
       "y:3": 96
      },
-     "25:10": {
+     "27:10": {
       "questIDHigh:4": -8852010341166984004,
       "questIDLow:4": -6785168073723882255,
       "sizeX:3": 24,
@@ -1018,7 +1034,7 @@
       "x:3": 864,
       "y:3": 0
      },
-     "26:10": {
+     "28:10": {
       "questIDHigh:4": 2224321234848274912,
       "questIDLow:4": -7447262127382291622,
       "sizeX:3": 24,
@@ -1026,7 +1042,7 @@
       "x:3": 912,
       "y:3": 48
      },
-     "27:10": {
+     "29:10": {
       "questIDHigh:4": -6525802300756830017,
       "questIDLow:4": -5205654311078563308,
       "sizeX:3": 24,
@@ -1034,7 +1050,7 @@
       "x:3": 912,
       "y:3": 96
      },
-     "28:10": {
+     "30:10": {
       "questIDHigh:4": 3039061253149447435,
       "questIDLow:4": -4794421570671779936,
       "sizeX:3": 24,
@@ -1042,7 +1058,7 @@
       "x:3": 1008,
       "y:3": 0
      },
-     "29:10": {
+     "31:10": {
       "questIDHigh:4": -5923942484656761371,
       "questIDLow:4": -5885888704171725073,
       "sizeX:3": 24,
@@ -1050,7 +1066,7 @@
       "x:3": 1056,
       "y:3": 48
      },
-     "30:10": {
+     "32:10": {
       "questIDHigh:4": 5427929038777503939,
       "questIDLow:4": -5208689748320203221,
       "sizeX:3": 24,
@@ -1058,7 +1074,7 @@
       "x:3": 1056,
       "y:3": 96
      },
-     "31:10": {
+     "33:10": {
       "questIDHigh:4": -5878882996923311388,
       "questIDLow:4": -6211236090881167679,
       "sizeX:3": 24,
@@ -1066,7 +1082,7 @@
       "x:3": 1152,
       "y:3": 0
      },
-     "32:10": {
+     "34:10": {
       "questIDHigh:4": -5851537836563276367,
       "questIDLow:4": -5435073096435921124,
       "sizeX:3": 24,
@@ -1074,7 +1090,7 @@
       "x:3": 1200,
       "y:3": 48
      },
-     "33:10": {
+     "35:10": {
       "questIDHigh:4": -4616974396290739140,
       "questIDLow:4": -6825287022696149558,
       "sizeX:3": 24,
@@ -1082,7 +1098,7 @@
       "x:3": 1200,
       "y:3": 96
      },
-     "34:10": {
+     "36:10": {
       "questIDHigh:4": 5616842464720082673,
       "questIDLow:4": -5018626265918877480,
       "sizeX:3": 24,
@@ -1090,7 +1106,7 @@
       "x:3": 1296,
       "y:3": 0
      },
-     "35:10": {
+     "37:10": {
       "questIDHigh:4": 168035433076382071,
       "questIDLow:4": -9121165826058637537,
       "sizeX:3": 24,
@@ -1098,7 +1114,7 @@
       "x:3": 1344,
       "y:3": 48
      },
-     "36:10": {
+     "38:10": {
       "questIDHigh:4": -8140022627956598844,
       "questIDLow:4": -4942046196775312683,
       "sizeX:3": 24,
@@ -1106,7 +1122,7 @@
       "x:3": 1344,
       "y:3": 96
      },
-     "37:10": {
+     "39:10": {
       "questIDHigh:4": 2458465231977994932,
       "questIDLow:4": -5353901080488484703,
       "sizeX:3": 24,
@@ -1114,7 +1130,7 @@
       "x:3": 1440,
       "y:3": 0
      },
-     "38:10": {
+     "40:10": {
       "questIDHigh:4": 5558348392655443053,
       "questIDLow:4": -8382334254374959146,
       "sizeX:3": 24,
@@ -1122,7 +1138,7 @@
       "x:3": 1488,
       "y:3": 48
      },
-     "39:10": {
+     "41:10": {
       "questIDHigh:4": 8975054922039319319,
       "questIDLow:4": -6024076333046911740,
       "sizeX:3": 24,
@@ -1130,7 +1146,7 @@
       "x:3": 1488,
       "y:3": 96
      },
-     "40:10": {
+     "42:10": {
       "questIDHigh:4": -4494640037500070386,
       "questIDLow:4": -6774909398424861273,
       "sizeX:3": 24,
@@ -1138,7 +1154,7 @@
       "x:3": 1584,
       "y:3": 0
      },
-     "41:10": {
+     "43:10": {
       "questIDHigh:4": 2212891345894203150,
       "questIDLow:4": -8610337050093852148,
       "sizeX:3": 24,
@@ -1146,7 +1162,7 @@
       "x:3": 1632,
       "y:3": 96
      },
-     "42:10": {
+     "44:10": {
       "questIDHigh:4": -7917720690573943568,
       "questIDLow:4": -7164550060751765070,
       "sizeX:3": 24,
@@ -1154,7 +1170,7 @@
       "x:3": 1728,
       "y:3": 0
      },
-     "43:10": {
+     "45:10": {
       "questIDHigh:4": 8793116681041498551,
       "questIDLow:4": -7898557900432295881,
       "sizeX:3": 24,
@@ -1162,7 +1178,7 @@
       "x:3": 216,
       "y:3": 144
      },
-     "44:10": {
+     "46:10": {
       "questIDHigh:4": -7353092040882564490,
       "questIDLow:4": -7518805363115886001,
       "sizeX:3": 24,
@@ -1170,7 +1186,7 @@
       "x:3": 720,
       "y:3": 144
      },
-     "45:10": {
+     "47:10": {
       "questIDHigh:4": 7703508291000818092,
       "questIDLow:4": -8509286165879437498,
       "sizeX:3": 24,
@@ -1178,7 +1194,7 @@
       "x:3": 768,
       "y:3": 192
      },
-     "46:10": {
+     "48:10": {
       "questIDHigh:4": 4655231941631040650,
       "questIDLow:4": -5987305638189366194,
       "sizeX:3": 24,
@@ -1186,7 +1202,7 @@
       "x:3": 864,
       "y:3": 144
      },
-     "47:10": {
+     "49:10": {
       "questIDHigh:4": 5212589727821484360,
       "questIDLow:4": -6611425871659056224,
       "sizeX:3": 24,
@@ -12799,6 +12815,202 @@
   {
    "preRequisites:9": {
     "0:10": {
+     "questIDHigh:4": -4064985976935587889,
+     "questIDLow:4": -7773509970358773020
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Grow a Dawnstone Oreberry.\n\n1. Breed a Copper Oreberry with a Gold Oreberry on crop sticks.\n2. It grows over a block of Dawnstone. Each berry smelts into a Dawnstone nugget.\n\nCodex: Ember Crops",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:dawnstone_oreberry"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6Berries of Dawn",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -8520255639846757863,
+   "questIDLow:4": -6947124542938003168,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 12,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:dawnstone_oreberry"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -8520255639846757863,
+     "questIDLow:4": -6947124542938003168
+    },
+    "1:10": {
+     "questIDHigh:4": -6029741535073054609,
+     "questIDLow:4": -8245423937178938211
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Grow a Quintessence Bloom.\n\n1. Breed Emberina with the Starmetal Oreberry.\n2. It grows over a Quintessence Cluster under the open sky. A fluid extractor draws 16 mB from each petal.\n\nCodex: The Quintessence Bloom",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:quintessence_petal"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6A Garden of Both Arts",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2206888631087378376,
+   "questIDLow:4": -6919162617071181728,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 2,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:quintessence_petal"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
      "questIDHigh:4": 0,
      "questIDLow:4": 88
     },
@@ -16626,5 +16838,5 @@
    }
   }
  ],
- "version": "7473fd22160b52ab"
+ "version": "d034e02b92cca306"
 }

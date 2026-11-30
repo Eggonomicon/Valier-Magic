@@ -560,6 +560,85 @@
      ]
     }
    ]
+  },
+  {
+   "key": "alchemy.dawnstone_oreberry",
+   "name": "§6Berries of Dawn",
+   "desc": "§eGoal:§r Grow a Dawnstone Oreberry.\n\n1. Breed a Copper Oreberry with a Gold Oreberry on crop sticks.\n2. It grows over a block of Dawnstone. Each berry smelts into a Dawnstone nugget.\n\nCodex: Ember Crops",
+   "icon": {
+    "id": "valiermagic:dawnstone_oreberry",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 456,
+   "y": 384,
+   "requires": [
+    "alchemy.calcination"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:dawnstone_oreberry",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.quintessence_bloom",
+   "name": "§6A Garden of Both Arts",
+   "desc": "§eGoal:§r Grow a Quintessence Bloom.\n\n1. Breed Emberina with the Starmetal Oreberry.\n2. It grows over a Quintessence Cluster under the open sky. A fluid extractor draws 16 mB from each petal.\n\nCodex: The Quintessence Bloom",
+   "icon": {
+    "id": "valiermagic:quintessence_petal",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 624,
+   "y": 384,
+   "requires": [
+    "alchemy.dawnstone_oreberry",
+    "confluence.ring_2"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:quintessence_petal",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
   }
  ]
 }
