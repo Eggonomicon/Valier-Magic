@@ -285,6 +285,12 @@ public final class ElixirTests {
             int es = 0;
             for (AthanorRecipe x : AthanorRecipes.all()) if (x.id.startsWith("confluence.essence.")) es++;
             check(es == 80, "80 essence recipes (" + es + ")");
+            if (cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft")) check(
+                com.valier.magic.confluence.compat.ThaumcraftAspects
+                    .has(com.valier.magic.confluence.ConfluenceContent.aspectSalt, Aspect.VORUX.ordinal())
+                    && com.valier.magic.confluence.compat.ThaumcraftAspects.has(AlchemyContent.ampoule, 0)
+                    && com.valier.magic.confluence.compat.ThaumcraftAspects.has(AthanorContent.anima, 0),
+                "Thaumcraft sees aspects on the salts, the Ampoule and Anima");
         }
 
         @Override

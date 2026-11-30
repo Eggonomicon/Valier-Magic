@@ -4,6 +4,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import com.valier.magic.confluence.ConfluenceContent;
+import com.valier.magic.confluence.alchemy.AlchemyContent;
+import com.valier.magic.confluence.athanor.AthanorContent;
 import com.valier.magic.confluence.quintessence.Quintessence;
 
 import thaumcraft.api.ThaumcraftApi;
@@ -52,6 +54,38 @@ public final class ThaumcraftAspects {
         for (int m = 0; m < 5; m++) tag(
             new ItemStack(ConfluenceContent.focus, 1, m),
             list(Aspect.MAGIC, 2, Aspect.CRYSTAL, 1, Aspect.ORDER, 1));
+        alchemy();
+    }
+
+    /** 1.2: the Athanor, salts, essences' machines and materials. */
+    static void alchemy() {
+        for (com.valier.magic.confluence.alchemy.Aspect a : com.valier.magic.confluence.alchemy.Aspect.values()) {
+            Aspect tc = Aspect.getAspect(a.thaumcraft);
+            AspectList l = list(Aspect.CRYSTAL, 1, Aspect.MAGIC, 1);
+            if (tc != null) l.add(tc, 2);
+            tag(new ItemStack(ConfluenceContent.aspectSalt, 1, a.ordinal()), l);
+        }
+        tag(new ItemStack(AthanorContent.anima), list(Aspect.LIFE, 4, Aspect.SOUL, 2, Aspect.MAGIC, 2));
+        tag(new ItemStack(AthanorContent.emberglass), list(Aspect.CRYSTAL, 2, Aspect.FIRE, 2, Aspect.MAGIC, 1));
+        for (int t = 1; t <= 13; t++) {
+            tag(
+                new ItemStack(AthanorContent.kindledCore, 1, t - 1),
+                list(Aspect.MAGIC, 2 + t, Aspect.FIRE, 2 + t / 2, Aspect.METAL, 2 + t / 2, Aspect.ENERGY, 1 + t / 2));
+            tag(
+                new ItemStack(AthanorContent.coil, 1, t - 1),
+                list(Aspect.FIRE, 2 + t / 2, Aspect.METAL, 3 + t / 2, Aspect.ENERGY, 1 + t / 3));
+        }
+        tag(new ItemStack(AthanorContent.casing), list(Aspect.METAL, 3, Aspect.FIRE, 1, Aspect.ORDER, 1));
+        tag(new ItemStack(AthanorContent.controller), list(Aspect.FIRE, 4, Aspect.MECHANISM, 3, Aspect.MAGIC, 3));
+        for (int m = 0; m < AthanorContent.HATCHES.length; m++) tag(
+            new ItemStack(AthanorContent.hatch, 1, m),
+            list(Aspect.METAL, 2, Aspect.MECHANISM, 2, m == 4 || m == 5 ? Aspect.ENERGY : Aspect.VOID, 2));
+        tag(new ItemStack(AlchemyContent.ampoule), list(Aspect.CRYSTAL, 2, Aspect.WATER, 1, Aspect.VOID, 1));
+        tag(new ItemStack(AlchemyContent.oil), list(Aspect.WEAPON, 1, Aspect.WATER, 1, Aspect.MAGIC, 1));
+        tag(new ItemStack(AlchemyContent.vessel), list(Aspect.WATER, 3, Aspect.MECHANISM, 2, Aspect.MAGIC, 2));
+        tag(
+            new ItemStack(AlchemyContent.censer),
+            list(Aspect.AIR, 3, Aspect.MECHANISM, 2, Aspect.MAGIC, 2, Aspect.SENSES, 1));
     }
 
     static AspectList list(Object... a) {
