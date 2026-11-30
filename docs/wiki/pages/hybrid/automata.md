@@ -36,7 +36,7 @@ nothing to do.
 | Hand | Horologium + Iron | EV | uses the first item under it on the block above it, as you; 20 ember a use |
 | Breaker | Evorsio + Lead | IV | breaks the block above it as you, drops into the inventory under it; 50 ember a block |
 
-Sorcery's spirits (Gatherer, Harvester, Grower, Sorter, Herder, Lamplighter, Warden) are on their own page. Claims
+Sorcery's spirits (Gatherer, Harvester, Grower, Sorter, Herder, Lamplighter, Warden) are on [their own page](../sorcery/star-automata.md). Claims
 apply to every block a spirit changes.
 
 ## The Lantern Companion
@@ -98,4 +98,4 @@ ember salt on the plinths; the teammate it is for standing on the stone.
 | Evorsio Digger | Evorsio | digs out its workplace below the marker, layer by layer, as you (claims apply). It leaves bedrock, liquids, machines and anything harder than obsidian, and sends what it digs to the Dock. 30 ember a block |
 
 Sorcery's kinds (Armara guard and guardian, Aevitas field worker and mender, Discidia striker, Ulteria archer) are on
-their own page.
+[their own page](../sorcery/star-automata.md).
