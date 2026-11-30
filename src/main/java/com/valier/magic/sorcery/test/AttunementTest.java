@@ -110,7 +110,10 @@ final class AttunementTest {
 
             // 1.3: a piece of Confluence gear (here a forged tool) takes a lattice's aspect, at the lattice's age
             a.setInventorySlotContents(TileAttunementAltar.OUTPUT, null);
-            ItemStack tool = com.valier.magic.embers.forged.ForgedTools.make(0, "Starmetal", "Iron", "Wood");
+            ItemStack tool = com.valier.magic.embers.forged.ForgedTools.make(0, "Steel", "Steel", "Steel");
+            check(
+                tool != null && com.valier.magic.confluence.gear.ConfluenceGear.isGear(tool),
+                "a forged steel tool counts as Confluence gear");
             a.setInventorySlotContents(TileAttunementAltar.INPUT, tool);
             a.work(w.getTotalWorldTime());
             check("lattice".equals(a.waiting), "gear waits for an Attunement Lattice (" + a.waiting + ")");
