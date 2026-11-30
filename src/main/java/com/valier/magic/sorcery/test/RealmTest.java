@@ -50,12 +50,6 @@ final class RealmTest {
                 check(
                     Math.abs(sky - 1.5) < 0.05,
                     String.format("the realm's sky gives 1.5 times a full night (%.2f)", sky));
-                // crystals on the Heart isle's turf, once its chunks are made
-                SelfTest.load(r, -4, -4, 4, 4);
-                int crystals = 0;
-                for (int x = -48; x < 48; x++) for (int z = -48; z < 48; z++)
-                    for (int y = 100; y < 130; y++) if (r.getBlock(x, y, z) == RealmSky.crystal) crystals++;
-                check(crystals > 0, "realm crystals grow on the Heart isle (" + crystals + ")");
             }
         }
 
@@ -104,12 +98,34 @@ final class RealmTest {
             w.setBlock(x - 3, y + 1, z, RealmSky.lens, 0, 3);
             w.setBlock(x - 3, y + 2, z, Blocks.stone, 0, 3);
             TileStarRetort rt = (TileStarRetort) w.getTileEntity(x - 3, y, z);
-            rt.setInventorySlotContents(TileStarRetort.PAPER, ItemConstellationPaper.of(Constellations.byName("gelu")));
+            rt.setInventorySlotContents(
+                TileStarRetort.PAPER,
+                ItemConstellationPaper.of(Constellations.byName("armara")));
             rt.setInventorySlotContents(TileStarRetort.INPUT, new ItemStack(SorceryItems.rockCrystal));
-            for (int i = 0; i < TileStarRetort.TICKS / TileStarRetort.STEP + 2; i++) rt.work(w.getTotalWorldTime());
+            long time0 = w.getWorldTime();
+            w.setWorldTime(time0 - Math.floorMod(time0, 24000L) + 6000); // noon: no stars in the sky
+            try {
+                for (int i = 0; i < TileStarRetort.TICKS / TileStarRetort.STEP + 10; i++)
+                    rt.work(w.getTotalWorldTime());
+            } finally {
+                w.setWorldTime(time0);
+            }
             check(
                 rt.getStackInSlot(TileStarRetort.OUTPUT) != null,
-                "a Star Retort under a Realm Lens distils Gelu whatever the sky (" + rt.waiting + ")");
+                "a Star Retort under a Realm Lens distils Armara at noon, roofed (" + rt.waiting + ")");
+            // last, so the checks above run whatever the realm's generator does: crystals on the Heart isle's turf
+            WorldServer r = Realm.registered ? DimensionManager.getWorld(Realm.dimension) : null;
+            if (r != null) {
+                int crystals = 0;
+                try {
+                    SelfTest.load(r, -4, -4, 4, 4);
+                    for (int cx2 = -48; cx2 < 48; cx2++) for (int cz2 = -48; cz2 < 48; cz2++)
+                        for (int cy = 100; cy < 130; cy++) if (r.getBlock(cx2, cy, cz2) == RealmSky.crystal) crystals++;
+                } catch (RuntimeException e) {
+                    check(false, "the realm's chunks generate (" + e + ")");
+                }
+                check(crystals > 0, "realm crystals grow on the Heart isle (" + crystals + ")");
+            }
         } finally {
             p.inventory.mainInventory = inv;
             for (int dx = -6; dx <= 6; dx++) for (int dz = -6; dz <= 6; dz++)
