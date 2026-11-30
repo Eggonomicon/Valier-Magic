@@ -280,7 +280,7 @@
    "y": 624,
    "requires": [
     "confluence.heartstone_ev",
-    "alchemy.lattice"
+    "starauto.anima"
    ],
    "tasks": [
     {
