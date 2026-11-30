@@ -55,6 +55,32 @@ public final class ThaumcraftAspects {
             new ItemStack(ConfluenceContent.focus, 1, m),
             list(Aspect.MAGIC, 2, Aspect.CRYSTAL, 1, Aspect.ORDER, 1));
         alchemy();
+        automata();
+    }
+
+    /** 1.4: lanterns, the bell, bodies, automata, the bench, markers and the Dock. */
+    static void automata() {
+        for (int m = 0; m < com.valier.magic.confluence.automata.AutomataContent.AGES.length; m++) tag(
+            new ItemStack(com.valier.magic.confluence.automata.AutomataContent.lantern, 1, m),
+            list(Aspect.LIGHT, 2, Aspect.SOUL, 2, Aspect.MECHANISM, 1 + m / 2, Aspect.MAGIC, 2));
+        tag(
+            new ItemStack(com.valier.magic.confluence.automata.Companions.bell),
+            list(Aspect.SENSES, 2, Aspect.SOUL, 2, Aspect.BEAST, 2, Aspect.MAGIC, 2));
+        for (int m = 0; m < com.valier.magic.confluence.automata.AutomatonParts.BODIES.length; m++) tag(
+            new ItemStack(com.valier.magic.confluence.automata.AutomatonParts.body, 1, m),
+            list(Aspect.METAL, 4 + m, Aspect.MECHANISM, 3, Aspect.MAN, 2));
+        tag(
+            new ItemStack(com.valier.magic.confluence.automata.AutomatonParts.automaton),
+            list(Aspect.MECHANISM, 4, Aspect.MAN, 3, Aspect.SOUL, 3, Aspect.MAGIC, 2));
+        tag(
+            new ItemStack(com.valier.magic.confluence.automata.AutomatonBlocks.bench),
+            list(Aspect.CRAFT, 4, Aspect.MECHANISM, 2, Aspect.MAGIC, 1));
+        for (int m = 0; m < 3; m++) tag(
+            new ItemStack(com.valier.magic.confluence.automata.AutomatonBlocks.marker, 1, m),
+            list(Aspect.ORDER, 2 + m, Aspect.TRAVEL, 1, Aspect.MAGIC, 1));
+        tag(
+            new ItemStack(com.valier.magic.confluence.automata.AutomatonBlocks.dock),
+            list(Aspect.VOID, 3, Aspect.MECHANISM, 2, Aspect.ENERGY, 2));
     }
 
     /** 1.2: the Athanor, salts, essences' machines and materials. */

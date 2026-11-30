@@ -80,6 +80,7 @@ Valier Magic's own work under the GPLv3.
 | `src/main/lang/alchemy.lang` | Confluence Alchemy (1.2): the Athanor, aspects and salts, essences, elixir machines and infusions | Valier's own words |
 | `src/main/lang/gear.lang` | Combined gear (1.3, Embers' part): Confluence Plate, the weapons, the Gauntlet, plates, Invocation and its research | Valier's own words |
 | `src/main/lang/automata.lang` | Automata (1.4, Embers' part): the Spirit Lantern, spirits, the Lantern Companion and mobile automata | Valier's own words |
+| `src/main/lang/realm.lang` | The Confluence Realm (1.5, Embers' part): realm blocks, the gates, the realm's messages | Valier's own words |
 | `src/main/lang/embers_forged.lang` | Forged tools, parts and traits | Valier's own words |
 | `src/main/lang/embers_ev.lang` | Embers, EV age | Valier's own words |
 | `src/main/lang/embers_iv.lang` | Embers, IV age | Valier's own words |
@@ -687,5 +688,17 @@ Automata (1.4): the Spirit Lantern for each age, the Companion Bell and the five
 - `textures/items/confluence/automaton_sunsteel.png`
 - `textures/items/confluence/automaton_transcendent.png`
 - `textures/items/confluence/companion_bell.png`
+
+### `tools/gen_textures_realm.py` (8 files)
+The Confluence Realm (1.5): realm stone, soil, turf, riverbed, bricks and the two gates.
+
+- `textures/blocks/confluence/realm_bed.png`
+- `textures/blocks/confluence/realm_bricks.png`
+- `textures/blocks/confluence/realm_gate.png`
+- `textures/blocks/confluence/realm_return_gate.png`
+- `textures/blocks/confluence/realm_soil.png`
+- `textures/blocks/confluence/realm_stone.png`
+- `textures/blocks/confluence/realm_turf.png`
+- `textures/blocks/confluence/realm_turf_top.png`
 
 <!-- generated:end -->

@@ -49,6 +49,8 @@ public class TileSpiritLantern extends TileBase
     public final StarlightStorage starlight = new StarlightStorage(20_000);
     public final FluidTank quint = new FluidTank(1000);
     String job;
+    /** The bound spirit's star and ember aspects (for its wisp's colour). */
+    String spiritStar = "", spiritEmber = "";
     NBTTagCompound data = new NBTTagCompound();
     int cursor;
     /** Self-tests: bindings that took, that failed. */
@@ -61,6 +63,20 @@ public class TileSpiritLantern extends TileBase
     @Override
     public String costPart() {
         return "Spirit Lanterns";
+    }
+
+    /** Client and server: whether a spirit lives here (synced). */
+    public boolean hasSpirit() {
+        return job != null;
+    }
+
+    /** The wisp's colour: its star and ember aspects' colours, mixed. */
+    public int wispColour() {
+        Aspect a = Aspect.byId(spiritStar), b = Aspect.byId(spiritEmber);
+        int ca = a == null ? 0xC8D8FF : a.colour, cb = b == null ? 0xFFB060 : b.colour;
+        int r = ((ca >> 16 & 255) + (cb >> 16 & 255)) / 2, g = ((ca >> 8 & 255) + (cb >> 8 & 255)) / 2,
+            bl = ((ca & 255) + (cb & 255)) / 2;
+        return r << 16 | g << 8 | bl;
     }
 
     public ISpiritJob job() {
@@ -89,7 +105,8 @@ public class TileSpiritLantern extends TileBase
     public String bind() {
         if (job != null) return "valiermagic.lantern.why.bound";
         if (salts[0] == null || salts[1] == null) return "valiermagic.lantern.why.salts";
-        ISpiritJob j = Automata.job(AlchemyTiles.saltAspect(salts[0]), AlchemyTiles.saltAspect(salts[1]));
+        Aspect st = AlchemyTiles.saltAspect(salts[0]), em = AlchemyTiles.saltAspect(salts[1]);
+        ISpiritJob j = Automata.job(st, em);
         salts[0] = salts[1] = null;
         if (j == null || j.opens() > age()) {
             failed++;
@@ -97,6 +114,8 @@ public class TileSpiritLantern extends TileBase
             return j == null ? "valiermagic.lantern.why.nopair" : "valiermagic.lantern.why.age";
         }
         job = j.id();
+        spiritStar = st.id;
+        spiritEmber = em.id;
         data = new NBTTagCompound();
         cursor = 0;
         bound++;
@@ -264,6 +283,8 @@ public class TileSpiritLantern extends TileBase
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
         if (job != null) tag.setString(JOB, job);
+        tag.setString("SpiritStar", spiritStar);
+        tag.setString("SpiritEmber", spiritEmber);
         tag.setTag("Data", data);
         tag.setInteger("Cursor", cursor);
         tag.setDouble("Star", starlight.getStarlight());
@@ -276,6 +297,8 @@ public class TileSpiritLantern extends TileBase
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         job = tag.hasKey(JOB) ? tag.getString(JOB) : null;
+        spiritStar = tag.getString("SpiritStar");
+        spiritEmber = tag.getString("SpiritEmber");
         data = tag.getCompoundTag("Data");
         cursor = tag.getInteger("Cursor");
         starlight.setStarlight(tag.getDouble("Star"));

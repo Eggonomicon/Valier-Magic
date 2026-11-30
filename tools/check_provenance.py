@@ -50,6 +50,7 @@ GENERATORS = {
                             'Stone',
     'gen_textures_automata.py': 'Automata (1.4): the Spirit Lantern for each age, the Companion Bell and the five '
                                 "Lantern Companion forms",
+    'gen_textures_realm.py': 'The Confluence Realm (1.5): realm stone, soil, turf, riverbed, bricks and the two gates',
 }
 
 

@@ -45,11 +45,13 @@ public final class ConfluenceModule implements Module {
     public void preInit(FMLPreInitializationEvent event, Configuration config) {
         proxy = makeProxy();
         ConfluenceConfig.load(config);
+        com.valier.magic.confluence.realm.Realm.load(config); // 1.5
         ConfluenceContent.register();
         com.valier.magic.confluence.athanor.AthanorContent.register(); // 1.2
         com.valier.magic.confluence.alchemy.AlchemyContent.register();
         com.valier.magic.confluence.gear.GearContent.register(); // 1.3
         com.valier.magic.confluence.automata.AutomataContent.register(); // 1.4
+        com.valier.magic.confluence.realm.Realm.register(); // 1.5
         MinecraftForge.EVENT_BUS.register(AreaEffects.EVENTS);
         if (SelfTests.ENABLED) com.valier.magic.confluence.test.ConfluenceTests.register();
         proxy.preInit();
@@ -61,6 +63,7 @@ public final class ConfluenceModule implements Module {
         com.valier.magic.confluence.alchemy.EmbersInfusions.register();
         com.valier.magic.confluence.gear.GearContent.init();
         com.valier.magic.confluence.automata.AutomataContent.init();
+        com.valier.magic.confluence.realm.Realm.init();
         MinecraftForge.EVENT_BUS.register(com.valier.magic.confluence.alchemy.InfusionEvents.INSTANCE);
         FMLCommonHandler.instance()
             .bus()

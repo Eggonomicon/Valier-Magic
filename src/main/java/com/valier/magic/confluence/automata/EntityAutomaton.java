@@ -143,6 +143,11 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
         return a == null ? null : Automata.kind(a);
     }
 
+    /** True when its own navigator is in place (the workplace bound and the wait after a failure). */
+    public boolean ownNavigator() {
+        return getNavigator() instanceof Navigate;
+    }
+
     public String kindId() {
         return kind;
     }

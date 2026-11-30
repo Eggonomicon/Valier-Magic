@@ -109,6 +109,7 @@ public final class ConfluenceTests {
         GearTests.register(); // 1.3
         LanternTests.register(); // 1.4
         AutomataTests.register();
+        RealmTests.register(); // 1.5
     }
 
     static final UUID OWNER = UUID.fromString("00000000-0000-4000-8000-0000000c0f11");
