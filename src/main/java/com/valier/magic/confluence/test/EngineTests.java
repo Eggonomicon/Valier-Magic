@@ -71,6 +71,9 @@ public final class EngineTests {
             weather0 = TileConfluenceEngine.weatherChanges;
             claimKey = w.provider.dimensionId + ":" + (x0 >> 4) + ":" + (z0 >> 4);
             ClaimCheck.TEST_CLAIMS.put(claimKey, team);
+            // the test chunk may still be desert from an earlier run: plains first, so the painting shows
+            net.minecraft.world.chunk.Chunk ch = w.getChunkFromChunkCoords(x0 >> 4, z0 >> 4);
+            for (int i = 0; i < 256; i++) com.valier.magic.confluence.rite.WorldRites.BiomeShaping.setBiome(ch, i, 1);
             wasRaining = w.getWorldInfo()
                 .isRaining();
         }
