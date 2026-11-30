@@ -37,12 +37,12 @@ import com.valier.magic.perf.MagicScheduler;
  * job ({@link Automata#job(Aspect, Aspect)}). A pair with no job (or a job of a later age) loses the Anima.</li>
  * <li><b>Power:</b> ember from emitters (bursts), starlight from Sorcery's network and lenses (an
  * {@link IStarlightHandler}), and from EV Quintessence by pipe (1,000 mB tank).</li>
- * <li><b>Work:</b> a scheduler worker: the job's {@link Automata.SpiritJob#work} says when it runs next, and sleeps
+ * <li><b>Work:</b> a scheduler worker: the job's {@link ISpiritJob#work} says when it runs next, and sleeps
  * when there's nothing to do (anything arriving wakes it).</li>
  * </ul>
  */
 public class TileSpiritLantern extends TileBase
-    implements IEmberStorage, IEmberPacketTarget, IStarlightHandler, IFluidHandler, Automata.LanternView {
+    implements IEmberStorage, IEmberPacketTarget, IStarlightHandler, IFluidHandler, ILanternView {
 
     public static final String JOB = "Job";
     final ItemStack[] salts = new ItemStack[2];
@@ -63,7 +63,7 @@ public class TileSpiritLantern extends TileBase
         return "Spirit Lanterns";
     }
 
-    public Automata.SpiritJob job() {
+    public ISpiritJob job() {
         return job == null ? null : Automata.job(job);
     }
 
@@ -89,7 +89,7 @@ public class TileSpiritLantern extends TileBase
     public String bind() {
         if (job != null) return "valiermagic.lantern.why.bound";
         if (salts[0] == null || salts[1] == null) return "valiermagic.lantern.why.salts";
-        Automata.SpiritJob j = Automata.job(AlchemyTiles.saltAspect(salts[0]), AlchemyTiles.saltAspect(salts[1]));
+        ISpiritJob j = Automata.job(AlchemyTiles.saltAspect(salts[0]), AlchemyTiles.saltAspect(salts[1]));
         salts[0] = salts[1] = null;
         if (j == null || j.opens() > age()) {
             failed++;
@@ -109,7 +109,7 @@ public class TileSpiritLantern extends TileBase
 
     @Override
     protected int serverWork(long now) {
-        Automata.SpiritJob j = job();
+        ISpiritJob j = job();
         if (j == null) return MagicScheduler.SLEEP;
         return j.work(this, now);
     }

@@ -141,7 +141,7 @@ public final class AutomataContent {
      * already hold that item (each target chest is its own filter), 4 items an age a second, 2 ember an item. It looks
      * for targets 64 blocks a wake and remembers up to 16.
      */
-    public static final class Courier implements Automata.SpiritJob {
+    public static final class Courier implements ISpiritJob {
 
         public static final double EMBER_PER_ITEM = 2;
         /** Self-tests: items moved. */
@@ -158,7 +158,7 @@ public final class AutomataContent {
         }
 
         @Override
-        public int work(Automata.LanternView l, long now) {
+        public int work(ILanternView l, long now) {
             World w = l.world();
             if (!(w.getTileEntity(l.x(), l.y() - 1, l.z()) instanceof IInventory src)) return 100;
             // look for target chests, 64 places a wake
