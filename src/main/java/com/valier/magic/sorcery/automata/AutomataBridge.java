@@ -25,7 +25,7 @@ public final class AutomataBridge {
 
     private AutomataBridge() {}
 
-    /** The star aspects of Sorcery's automaton kinds; Discidia and Ulteria are escorts only. */
+    /** The star aspects of Sorcery's automaton kinds: all four escort; Armara and Aevitas also work. */
     public static final String[] KINDS = { "armara", "aevitas", "discidia", "ulteria" };
 
     public static void register() {
@@ -49,7 +49,8 @@ public final class AutomataBridge {
             });
         }
         for (String star : KINDS) {
-            boolean escortOnly = "discidia".equals(star) || "ulteria".equals(star);
+            // Armara and Aevitas work both ways (guard or guardian, fields or mender); Discidia and Ulteria escort only
+            boolean works = "armara".equals(star) || "aevitas".equals(star);
             Automata.registerKind(Aspect.byId(star), new IAutomatonKind() {
 
                 @Override
@@ -59,7 +60,12 @@ public final class AutomataBridge {
 
                 @Override
                 public boolean escort() {
-                    return escortOnly;
+                    return true;
+                }
+
+                @Override
+                public boolean worker() {
+                    return works;
                 }
 
                 @Override
@@ -169,7 +175,7 @@ public final class AutomataBridge {
 
             @Override
             public IInventory store() {
-                return null; // TODO the Dock's inventory, once the automaton view gives it
+                return v.dock();
             }
 
             @Override

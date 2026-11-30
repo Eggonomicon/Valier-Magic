@@ -118,6 +118,17 @@ final class AutomataTest {
     }
 
     static void run() {
+        com.valier.magic.confluence.automata.IAutomatonKind armara = com.valier.magic.confluence.automata.Automata
+            .kind(com.valier.magic.confluence.alchemy.Aspect.ARMARA),
+            discidia = com.valier.magic.confluence.automata.Automata
+                .kind(com.valier.magic.confluence.alchemy.Aspect.DISCIDIA);
+        check(
+            armara != null && armara.worker()
+                && armara.escort()
+                && discidia != null
+                && discidia.escort()
+                && !discidia.worker(),
+            "Armara works or escorts; Discidia only escorts");
         int boons = 0;
         WorldServer w = DimensionManager.getWorld(0);
         int cx = SelfTest.CX + 138, cz = SelfTest.CZ;
