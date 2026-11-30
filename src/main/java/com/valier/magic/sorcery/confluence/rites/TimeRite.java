@@ -56,7 +56,7 @@ final class TimeRite extends SorceryRite {
 
     @Override
     public int ticks() {
-        return WORK_TICKS;
+        return workTicks();
     }
 
     @Override

@@ -15,7 +15,7 @@ public final class SorceryRites {
     private SorceryRites() {}
 
     /** Each star inlay that sees the sky gathers this share of what a starlight gatherer at the stone gets. */
-    public static final double PER_INLAY = 0.25;
+    public static final double PER_INLAY = 0.5;
 
     public static void register() {
         ConfluenceRites.register(new ZoneVigilRite(false)); // Clearsky, HV
@@ -33,7 +33,7 @@ public final class SorceryRites {
     /**
      * Starlight a second the ring's star inlays gather: what a starlight gatherer at the stone gets now (night, moon,
      * the spot's sky, Wards; a lens over the stone counts), times {@link #PER_INLAY} for each star inlay that sees the
-     * sky. Ring I's eight star inlays gather twice a Luminous Crafting Table's rate.
+     * sky. Ring I's four star inlays gather twice a Luminous Crafting Table's rate.
      */
     public static double starIntake(ICircle c) {
         int open = c.openStarInlays();

@@ -59,7 +59,7 @@ final class WeathercallRite extends SorceryRite {
 
     @Override
     public int ticks() {
-        return WORK_TICKS;
+        return workTicks();
     }
 
     @Override

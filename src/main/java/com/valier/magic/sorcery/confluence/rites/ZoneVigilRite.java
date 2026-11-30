@@ -68,6 +68,11 @@ final class ZoneVigilRite extends SorceryRite {
     }
 
     @Override
+    public boolean takesFoci() {
+        return false; // a Vigil never takes what is on the plinths
+    }
+
+    @Override
     public void begin(ICircle c) {
         zones().hold(c.world(), c.x(), c.y(), c.z(), radius(c), c.ownerTeam());
     }
