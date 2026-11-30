@@ -87,6 +87,23 @@ public final class ConfluenceSorceryTests {
         for (Entity e : l) if (!(e instanceof net.minecraft.entity.player.EntityPlayer)) e.setDead();
     }
 
+    /** Dropped items near (x, y, z) matching a boss's drop (its trophy or its own item); none when it has none. */
+    static List<EntityItem> drops(WorldServer w, int x, int y, int z, int r, net.minecraft.item.ItemStack want) {
+        List<EntityItem> out = new ArrayList<>();
+        if (want == null) return out;
+        @SuppressWarnings("unchecked")
+        List<EntityItem> l = w.getEntitiesWithinAABB(
+            EntityItem.class,
+            AxisAlignedBB.getBoundingBox(x - r, y - 8, z - r, x + r, y + 40, z + r));
+        for (EntityItem e : l) if (!e.isDead && e.getEntityItem() != null
+            && e.getEntityItem()
+                .getItem() == want.getItem()
+            && e.getEntityItem()
+                .getItemDamage() == want.getItemDamage())
+            out.add(e);
+        return out;
+    }
+
     static List<EntityItem> trophies(WorldServer w, int x, int y, int z, int r, int meta) {
         @SuppressWarnings("unchecked")
         List<EntityItem> l = w.getEntitiesWithinAABB(
@@ -439,10 +456,9 @@ public final class ConfluenceSorceryTests {
                 case 3 -> {
                     if (--until > 0) return;
                     check(
-                        trophies(w, x, y, z, R + 50, d.trophyMeta).size() == 1,
-                        d.id + ": dropped its trophy ("
-                            + com.valier.magic.sorcery.confluence.ItemBossTrophy.NAMES[d.trophyMeta]
-                            + ")");
+                        ConfluenceBosses.trophy(d.id) == null
+                            || drops(w, x, y, z, R + 50, ConfluenceBosses.trophy(d.id)).size() == 1,
+                        d.id + ": dropped its trophy (" + ConfluenceBosses.trophyName(d.id) + ")");
                     if (b instanceof EntityForgeFather) {
                         int minions = 0;
                         for (Object o : w.loadedEntityList)
@@ -513,7 +529,7 @@ public final class ConfluenceSorceryTests {
                 a.attackEntityFrom(DamageSource.causePlayerDamage(fp), 1e7f);
                 check(a.isDead || a.getHealth() <= 0, "twin_lights: the first twin falls");
                 check(
-                    trophies(w, x, y, z, R + 50, d.trophyMeta).isEmpty(),
+                    drops(w, x, y, z, R + 50, ConfluenceBosses.trophy(d.id)).isEmpty(),
                     "twin_lights: no trophy while its twin lives");
                 b.hurtResistantTime = 0;
                 b.attackEntityFrom(DamageSource.causePlayerDamage(fp), 1e7f);

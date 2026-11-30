@@ -30,15 +30,19 @@ public final class BossDef {
     final Function<World, EntityConfluenceBoss[]> factory;
     /** A realm boss (1.5): it lives in the Confluence Realm and has no Calling. */
     public final boolean realm;
+    /** Its drop when not a Valier trophy (1.5, e.g. Embers' Warden Keys); null: the trophy of {@link #trophyMeta}. */
+    public final java.util.function.Supplier<net.minecraft.item.ItemStack> drop;
 
     BossDef(String id, int age, String ageName, float health, float damage, float armour, int trophyMeta, Sky sky,
         String[] fociNames, Function<World, EntityConfluenceBoss[]> factory) {
-        this(id, age, ageName, health, damage, armour, trophyMeta, sky, fociNames, factory, false);
+        this(id, age, ageName, health, damage, armour, trophyMeta, sky, fociNames, factory, false, null);
     }
 
     BossDef(String id, int age, String ageName, float health, float damage, float armour, int trophyMeta, Sky sky,
-        String[] fociNames, Function<World, EntityConfluenceBoss[]> factory, boolean realm) {
+        String[] fociNames, Function<World, EntityConfluenceBoss[]> factory, boolean realm,
+        java.util.function.Supplier<net.minecraft.item.ItemStack> drop) {
         this.realm = realm;
+        this.drop = drop;
         this.id = id;
         this.age = age;
         this.ageName = ageName;

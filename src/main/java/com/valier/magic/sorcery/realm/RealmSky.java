@@ -90,8 +90,7 @@ public final class RealmSky {
                 'L',
                 ItemComponent.make(ItemComponent.STARMETAL_LENS, 1)));
         GameRegistry.registerWorldGenerator(new Gen(), 50);
-        // the realm's star bosses' drops are Ascension tokens (Embers' rite needs one of every trophy)
-        com.valier.magic.confluence.realm.Ascension.registerToken("trophyDimWarden");
+        // the Last Light is an Ascension token (Embers' rite needs one of every trophy; the Warden Keys are Embers')
         com.valier.magic.confluence.realm.Ascension.registerToken("trophyLastLight");
         Ascendant.init(); // the star half of the Ascendant state
     }

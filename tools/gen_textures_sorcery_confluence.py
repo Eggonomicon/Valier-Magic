@@ -286,14 +286,6 @@ def trophies():
     ring(img, 8, 8, 5.2, (90, 80, 140), 1)
     glow_dot(img.load(), 6, 6, (120, 110, 200), 16, 16, 1.2, 0.6)
     out['starless_core'] = img
-    img = icon()  # 1.5: the Key of the Dim Isle, a pale key with a star bow
-    d = ImageDraw.Draw(img)
-    d.ellipse((2, 2, 8, 8), outline=(200, 210, 240, 255))
-    d.line([(7, 7), (13, 13)], fill=(200, 210, 240, 255))
-    d.line([(11, 11), (13, 9)], fill=(200, 210, 240, 255))
-    d.line([(12, 12), (14, 10)], fill=(200, 210, 240, 255))
-    glow_dot(img.load(), 5, 5, (230, 240, 255), 16, 16, 1.4)
-    out['dim_warden_key'] = img
     img = icon()  # 1.5: the Last Light, a flame of both arts
     d = ImageDraw.Draw(img)
     d.polygon([(8, 1), (12, 8), (10, 14), (6, 14), (4, 8)], fill=(240, 170, 80, 255))

@@ -119,10 +119,8 @@ final class RealmTest {
             check(cat != null && cat.factor == 0.75 && cat.minAge == 5, "Starfall Cinder makes IV+ runs cost 0.75");
             check(
                 com.valier.magic.confluence.realm.Ascension.tokens()
-                    .contains("trophyDimWarden")
-                    && com.valier.magic.confluence.realm.Ascension.tokens()
-                        .contains("trophyLastLight"),
-                "the Key of the Dim Isle and the Last Light are Ascension tokens");
+                    .contains("trophyLastLight"),
+                "the Last Light is an Ascension token");
 
             // the Ascendant's star half: two more self-infusion slots, an aura on monsters only
             new net.minecraft.network.NetHandlerPlayServer(

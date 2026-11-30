@@ -407,7 +407,7 @@ Sorcery: the textures its block models use.
 - `textures/models/sorcery/crystal_celestial.png`
 - `textures/models/sorcery/glow.png`
 
-### `tools/gen_textures_sorcery_confluence.py` (40 files)
+### `tools/gen_textures_sorcery_confluence.py` (39 files)
 Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 
 - `textures/blocks/sorcery/confluence/star_inlay_rock_crystal.png`
@@ -442,7 +442,6 @@ Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 - `textures/items/sorcery/confluence/focus_weather_storm_focus.png`
 - `textures/items/sorcery/confluence/trophy_aurora_scale.png`
 - `textures/items/sorcery/confluence/trophy_colossus_gear.png`
-- `textures/items/sorcery/confluence/trophy_dim_warden_key.png`
 - `textures/items/sorcery/confluence/trophy_dissonant_shard.png`
 - `textures/items/sorcery/confluence/trophy_forge_fathers_hammerhead.png`
 - `textures/items/sorcery/confluence/trophy_last_light.png`
@@ -478,7 +477,7 @@ Sorcery: the JSON block models.
 - `models/block/sorcery/throne_of_stars.json`
 - `models/block/sorcery/world_gate.json`
 
-### `tools/gen_textures_confluence.py` (57 files)
+### `tools/gen_textures_confluence.py` (59 files)
 Confluence Circles: every block, item and fluid texture (stone, inlays, joints, plinth, hatch, Quintessence, heartstones, sigils, foci).
 
 - `textures/blocks/confluence/confluence_hatch.png`
@@ -521,6 +520,7 @@ Confluence Circles: every block, item and fluid texture (stone, inlays, joints, 
 - `textures/items/confluence/heartstone_zpm.png`
 - `textures/items/confluence/quintessence_bucket.png`
 - `textures/items/confluence/quintessence_crystal.png`
+- `textures/items/confluence/sigil_ascension.png`
 - `textures/items/confluence/sigil_biome_shaping.png`
 - `textures/items/confluence/sigil_calling.png`
 - `textures/items/confluence/sigil_confluence_field.png`
@@ -537,6 +537,7 @@ Confluence Circles: every block, item and fluid texture (stone, inlays, joints, 
 - `textures/items/confluence/sigil_stillness.png`
 - `textures/items/confluence/sigil_tempering.png`
 - `textures/items/confluence/sigil_veinsight.png`
+- `textures/items/confluence/sigil_worldbridge.png`
 - `textures/items/confluence/ward_focus.png`
 
 ### `tools/gen_textures_alchemy.py` (86 files)
