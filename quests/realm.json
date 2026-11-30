@@ -222,7 +222,8 @@
    "y": 840,
    "requires": [
     "realm.cinder_key",
-    "realm.forge_key"
+    "realm.forge_key",
+    "starrealm.dim_key"
    ],
    "tasks": [
     {
@@ -341,7 +342,8 @@
    "x": 2232,
    "y": 840,
    "requires": [
-    "realm.engine"
+    "realm.engine",
+    "starrealm.last_light"
    ],
    "tasks": [
     {

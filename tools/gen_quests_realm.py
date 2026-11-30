@@ -69,7 +69,7 @@ quests = [
       [get(it('warden_key', 1))], [bag(14), coins('CoinDarkWizardIV', 5)]),
     q('heart', MAIN + 'The Heart Opens', 'Open the Heart isle for your team.',
       ['Set the three Warden Keys in the Heart Lock on the Heart isle\'s south edge.'],
-      'The Wardens and the Heart', it('realm_altar', 4), col(UIV, 3), 840, ['realm.cinder_key', 'realm.forge_key'],
+      'The Wardens and the Heart', it('realm_altar', 4), col(UIV, 3), 840, ['realm.cinder_key', 'realm.forge_key', 'starrealm.dim_key'],
       [CHECK], [coins('CoinDarkWizardIV', 6)]),
     q('gyre', MAIN + 'Eye of the Storm', 'Take the Gyre Heart.',
       ['Offer a Quintessence cluster at the Altar of the Heart. The Gyre pulls you in; keep your footing.'],
@@ -84,7 +84,7 @@ quests = [
       ['On a Grand Ring with the UXV heartstone: the Sigil of Ascension, one of every token on the plinths, and you on the '
        'stone in a full set of UXV Confluence Plate.',
        'Once, for good: you fly at no cost, never take fall damage, and your circles run at half cost in your claims.'],
-      'Ascension', it('rite_sigil', 17), col(UXV), 840, ['realm.engine'],
+      'Ascension', it('rite_sigil', 17), col(UXV), 840, ['realm.engine', 'starrealm.last_light'],
       [CHECK], [coins('CoinDarkWizardIV', 16)]),
 ]
 with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
