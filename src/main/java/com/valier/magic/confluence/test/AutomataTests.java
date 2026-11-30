@@ -83,6 +83,7 @@ public final class AutomataTests {
         TileEntityChest chest;
         long dug0, ferried0;
         final List<EntityAutomaton> made = new ArrayList<>();
+        EntityAutomaton digr, ferry;
 
         EntityAutomaton newest() {
             EntityAutomaton best = null;
@@ -131,9 +132,9 @@ public final class AutomataTests {
             check(
                 "valiermagic.automaton.why.anima".equals(Roster.kindle(me, blank, k)),
                 "kindling needs an Anima in the pack");
+            me.inventory.setInventorySlotContents(me.inventory.currentItem, blank);
             me.inventory.addItemStackToInventory(new ItemStack(AthanorContent.anima));
             me.inventory.addItemStackToInventory(AthanorRecipesEmbers.salt(Aspect.IRON, 1));
-            me.inventory.setInventorySlotContents(me.inventory.currentItem, blank);
             String why = Roster.kindle(me, blank, k);
             ItemStack kindled = me.inventory.getStackInSlot(me.inventory.currentItem);
             check(
@@ -171,7 +172,7 @@ public final class AutomataTests {
                 "valiermagic.automaton.why.marker".equals(Roster.deploy(digger, me, w, mx + 3, 1, mz)),
                 "a worker needs a Workplace Marker");
             check(Roster.deploy(digger, me, w, mx, y, mz) == null, "the digger goes down on the marker");
-            EntityAutomaton d = newest();
+            EntityAutomaton d = digr = newest();
             check(
                 d != null && d.workplace() != null && d.workplace()[3] - d.workplace()[0] == 16,
                 "... bound to a 17-block workplace");
@@ -195,7 +196,7 @@ public final class AutomataTests {
             check(
                 Roster.deploy(AutomatonParts.fold(0, "vicio", "copper"), mate, w, fx, y, mz) == null,
                 "the mate's Vicio ferry goes down on its marker");
-            EntityAutomaton f = newest();
+            EntityAutomaton f = ferry = newest();
             ferried0 = EmberKinds.ferried;
             // the navigator never leaves the workplace
             check(f != null && f.ownNavigator(), "the automaton's own navigator is in place");
@@ -203,14 +204,6 @@ public final class AutomataTests {
                 f != null && !f.getNavigator()
                     .tryMoveToXYZ(fx + 40, y, mz, 1.0),
                 "a worker never paths out of its workplace");
-
-            // harm: players never; monsters may; Eventide never breaks
-            if (f != null) {
-                check(!f.attackEntityFrom(DamageSource.causePlayerDamage(me), 10), "players never hurt automata");
-                EntityZombie z = new EntityZombie(w);
-                z.setPosition(fx, y + 1, mz + 3);
-                check(f.attackEntityFrom(DamageSource.causeMobDamage(z), 1), "monsters can");
-            }
         }
 
         @Override
@@ -231,7 +224,7 @@ public final class AutomataTests {
                     "the ferry carries cobblestone to the chest that holds it (" + in + ")");
 
                 // WAILA's lines
-                EntityAutomaton d = made.get(0);
+                EntityAutomaton d = digr != null ? digr : ferry;
                 List<String> tip = new ArrayList<>();
                 com.valier.magic.confluence.compat.AutomataWaila
                     .lines(com.valier.magic.confluence.compat.AutomataWaila.data(d), tip);
@@ -251,11 +244,21 @@ public final class AutomataTests {
                             .count(me.getUniqueID()) == n0 - 1,
                     "folding gives the automaton back, owned, and frees its place");
 
+                // harm: players never; monsters may
+                EntityAutomaton f = ferry;
+                check(
+                    f != null && !f.attackEntityFrom(DamageSource.causePlayerDamage(me), 10),
+                    "players never hurt automata");
+                EntityZombie z = new EntityZombie(w);
+                z.setPosition(x0 + 24, y + 1, z0 + 3);
+                check(f != null && f.attackEntityFrom(DamageSource.causeMobDamage(z), 1), "monsters can");
+
                 // breaking: it drops folded
-                EntityAutomaton f = made.get(1);
                 int items0 = TestArea.countItems(w, x0 + 14, 2, z0 - 10, x0 + 34, 20, z0 + 10);
-                f.onDeath(DamageSource.generic);
-                f.setDead();
+                if (f != null) {
+                    f.onDeath(DamageSource.generic);
+                    f.setDead();
+                }
                 int items1 = TestArea.countItems(w, x0 + 14, 2, z0 - 10, x0 + 34, 20, z0 + 10);
                 check(items1 > items0, "a broken automaton drops folded (" + items0 + " -> " + items1 + ")");
 
@@ -334,6 +337,10 @@ public final class AutomataTests {
         @Override
         public void tick(int t) {
             TestArea.keepLoaded(w, 1699, 1299, 1705, 1304);
+            if (t == 2 || t == 40) {
+                double[] c = Cost.stats("Automata");
+                log(String.format("perf: after %d ticks, worst %.3f ms", t, c[2]));
+            }
             if (t == 260) {
                 double[] c = Cost.stats("Automata");
                 log(String.format("perf: 80 automata: %.4f ms a tick, worst %.3f ms", c[0], c[2]));
