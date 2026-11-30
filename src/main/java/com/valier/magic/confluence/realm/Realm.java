@@ -53,6 +53,7 @@ public final class Realm {
             -1000,
             1000,
             "The Confluence Realm's dimension id (must be free; the realm stays shut if another mod has it).");
+        com.valier.magic.confluence.engine.Engine.load(c);
         gateQuintessence = c.getInt(
             "gateQuintessence",
             k,
@@ -65,11 +66,18 @@ public final class Realm {
     /** preInit: blocks. */
     public static void register() {
         RealmBlocks.register();
+        RealmAltars.register();
+        com.valier.magic.confluence.engine.Engine.register();
     }
 
     /** init: the dimension, the gate's recipe, Ascension's tokens and events. */
     public static void init() {
         Ascension.init();
+        Ascension.registerToken(new ItemStack(com.valier.magic.confluence.engine.Engine.gyreHeart));
+        com.valier.magic.confluence.engine.Engine.init();
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new RealmAltars.Events());
         Ascension.Events ev = new Ascension.Events();
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()

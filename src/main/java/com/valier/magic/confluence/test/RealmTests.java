@@ -88,6 +88,29 @@ public final class RealmTests {
                 for (int cz = -1; cz <= 1; cz++) realm.getChunkProvider()
                     .loadChunk(cx, cz);
             check(RealmFeatures.springs > springs0, "a Quintessence spring on the Heart isle");
+            int[] alt = RealmFeatures.altarAt(com.valier.magic.confluence.realm.RealmAltars.CINDER);
+            for (int cx = (alt[0] >> 4) - 1; cx <= (alt[0] >> 4) + 1; cx++)
+                for (int cz = (alt[2] >> 4) - 1; cz <= (alt[2] >> 4) + 1; cz++) realm.getChunkProvider()
+                    .loadChunk(cx, cz);
+            check(
+                realm.getBlock(alt[0], alt[1], alt[2]) == com.valier.magic.confluence.realm.RealmAltars.altar
+                    && realm.getBlockMetadata(alt[0], alt[1], alt[2]) == 0,
+                "the Cinder warden's altar stands on its isle");
+            String team = "test:realm";
+            com.valier.magic.confluence.realm.RealmAltars ra = com.valier.magic.confluence.realm.RealmAltars.get();
+            ra.forgetForTests(team);
+            ra.setKey(team, 0);
+            ra.setKey(team, 1);
+            boolean shut = !ra.unlocked(team);
+            String last = ra.setKey(team, 2);
+            check(
+                shut && ra.unlocked(team) && "valiermagic.realm.lock.open".equals(last),
+                "three Warden Keys in the Heart Lock open the Heart for the team");
+            ra.forgetForTests(team);
+            check(
+                com.valier.magic.confluence.realm.RealmAltars.onHeart(0, 112, 0)
+                    && !com.valier.magic.confluence.realm.RealmAltars.onHeart(a[0], a[1], a[2]),
+                "the seal covers the Heart isle and not the Gate isle");
 
             // gates and return points
             FakePlayer p = FakePlayerFactory.get(

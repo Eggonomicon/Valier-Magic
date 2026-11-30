@@ -35,8 +35,9 @@ public final class RealmBlocks {
 
     private RealmBlocks() {}
 
-    public static final byte STONE = 0, SOIL = 1, TURF = 2, BED = 3, BRICK = 4;
-    static final String[] STONES = { "realm_stone", "realm_soil", "realm_turf", "realm_bed", "realm_bricks" };
+    public static final byte STONE = 0, SOIL = 1, TURF = 2, BED = 3, BRICK = 4, CASING = 5;
+    static final String[] STONES = { "realm_stone", "realm_soil", "realm_turf", "realm_bed", "realm_bricks",
+        "realm_engine_casing" };
 
     public static Block stone, liquidEmber, gate;
 
