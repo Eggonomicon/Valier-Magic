@@ -45,7 +45,10 @@ public final class ClientEvents {
     public void onWorldLoad(WorldEvent.Load event) {
         World w = event.world;
         if (!w.isRemote) return;
-        if (w.provider.dimensionId != 0 && !SkyDims.isPersonalSpace(w.provider)) return; // space skies come later
+        if (w.provider.dimensionId != 0 && !SkyDims.isPersonalSpace(w.provider) && !SkyDims.isRealm(w.provider)) return; // space
+                                                                                                                         // skies
+                                                                                                                         // come
+                                                                                                                         // later
         IRenderHandler old = w.provider.getSkyRenderer();
         if (old instanceof SorcerySkyRenderer) return;
         w.provider.setSkyRenderer(new SorcerySkyRenderer(old));

@@ -47,6 +47,13 @@ public final class ConfluenceClient {
             new RenderBoss(new ModelOrb(true), "dissonant", 1.4f));
         RenderingRegistry.registerEntityRenderingHandler(EntityAuroraSerpent.class, new RenderSerpent());
         RenderingRegistry.registerEntityRenderingHandler(EntityBossBolt.class, new RenderBossBolt());
+        // 1.5: the realm's star bosses
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.valier.magic.sorcery.confluence.boss.EntityDimWarden.class,
+            new RenderBoss(new ModelBiped(0f), "dim_warden", 1.4f));
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.valier.magic.sorcery.confluence.boss.EntityLastLight.class,
+            new RenderBoss(new ModelOrb(true), "last_light", 1.8f));
     }
 
     /** The Twin Lights: one orb model, the texture of each twin's art. */

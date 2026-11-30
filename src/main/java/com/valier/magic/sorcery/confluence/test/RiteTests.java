@@ -41,7 +41,8 @@ final class RiteTests extends SelfTestStep {
         "sorcery.weathercall.storm", "sorcery.skyward", "sorcery.dawncall", "sorcery.duskcall",
         "sorcery.constellation_vigil", "sorcery.calling.cinder_warden", "sorcery.calling.starfallen_knight",
         "sorcery.calling.twin_lights", "sorcery.calling.hollow_colossus", "sorcery.calling.dissonant",
-        "sorcery.calling.starless", "sorcery.calling.aurora_serpent", "sorcery.calling.forge_father" };
+        "sorcery.calling.starless", "sorcery.calling.aurora_serpent", "sorcery.calling.forge_father",
+        "sorcery.timeless_vigil" };
 
     WorldServer w;
     final int x = ConfluenceSorceryTests.AX + 320, y = ConfluenceSorceryTests.AY, z = ConfluenceSorceryTests.AZ;
@@ -74,6 +75,10 @@ final class RiteTests extends SelfTestStep {
         int found = 0;
         for (String id : IDS) if (ConfluenceRites.get(id) != null) found++;
         check(found == IDS.length, "all " + IDS.length + " of Sorcery's rites are registered (" + found + ")");
+        check(
+            ConfluenceRites.get("sorcery.calling.dim_warden") == null
+                && ConfluenceRites.get("sorcery.calling.last_light") == null,
+            "the realm's bosses have no Calling");
         List<ItemStack> none = Arrays.asList(null, null, null, null);
         check(
             id(f("weather_rain_focus"), none).equals("sorcery.weathercall.rain"),

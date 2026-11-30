@@ -21,6 +21,7 @@ public final class SkyDims {
 
     public static boolean isStarlit(WorldProvider p) {
         if (p == null) return false;
+        if (isRealm(p)) return true; // the Confluence Realm (1.5): always night, every constellation up
         int dim = p.dimensionId;
         if (SorceryConfig.darkDims.contains(dim)) return false;
         if (dim == 0 || SorceryConfig.starlitDims.contains(dim)) return true;
@@ -31,7 +32,13 @@ public final class SkyDims {
 
     /** Starlight there, times the Overworld's. */
     public static double factor(WorldProvider p) {
+        if (isRealm(p)) return SorceryConfig.realmFactor;
         return isSpace(p) ? SorceryConfig.spaceFactor : 1.0;
+    }
+
+    /** The Confluence Realm (1.5, Embers' dimension). */
+    public static boolean isRealm(WorldProvider p) {
+        return p instanceof com.valier.magic.confluence.realm.RealmProvider;
     }
 
     public static boolean isPersonalSpace(WorldProvider p) {

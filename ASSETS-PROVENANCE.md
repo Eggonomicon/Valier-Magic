@@ -207,7 +207,7 @@ Core: the Codex screens (frame, widgets, book).
 - `textures/gui/codex/map_sorcery.png`
 - `textures/gui/codex/widgets.png`
 
-### `tools/gen_textures_sorcery.py` (171 files)
+### `tools/gen_textures_sorcery.py` (177 files)
 Sorcery: every block, item, GUI and sky texture of the starlight school.
 
 - `textures/blocks/sorcery/aquamarine_block.png`
@@ -249,6 +249,7 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/blocks/sorcery/duskfraction_still.png`
 - `textures/blocks/sorcery/ember_lens_side.png`
 - `textures/blocks/sorcery/ember_lens_top.png`
+- `textures/blocks/sorcery/fallen_star.png`
 - `textures/blocks/sorcery/firmament_ward_side.png`
 - `textures/blocks/sorcery/firmament_ward_top.png`
 - `textures/blocks/sorcery/lens_hatch_side.png`
@@ -273,6 +274,9 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/blocks/sorcery/observatory_bottom.png`
 - `textures/blocks/sorcery/observatory_side.png`
 - `textures/blocks/sorcery/observatory_top.png`
+- `textures/blocks/sorcery/realm_crystal.png`
+- `textures/blocks/sorcery/realm_crystal_spent.png`
+- `textures/blocks/sorcery/realm_lens.png`
 - `textures/blocks/sorcery/ritual_pedestal_bottom.png`
 - `textures/blocks/sorcery/ritual_pedestal_side.png`
 - `textures/blocks/sorcery/ritual_pedestal_top.png`
@@ -373,10 +377,12 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/items/sorcery/glass_lens.png`
 - `textures/items/sorcery/looking_glass.png`
 - `textures/items/sorcery/parchment.png`
+- `textures/items/sorcery/realm_shard.png`
 - `textures/items/sorcery/resonating_wand.png`
 - `textures/items/sorcery/rock_crystal.png`
 - `textures/items/sorcery/star_vessel.png`
 - `textures/items/sorcery/stardust.png`
+- `textures/items/sorcery/starfall_cinder.png`
 - `textures/items/sorcery/starlight_bucket.png`
 - `textures/items/sorcery/starlit_crystal.png`
 - `textures/items/sorcery/starmetal_lens.png`
@@ -401,7 +407,7 @@ Sorcery: the textures its block models use.
 - `textures/models/sorcery/crystal_celestial.png`
 - `textures/models/sorcery/glow.png`
 
-### `tools/gen_textures_sorcery_confluence.py` (35 files)
+### `tools/gen_textures_sorcery_confluence.py` (39 files)
 Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 
 - `textures/blocks/sorcery/confluence/star_inlay_rock_crystal.png`
@@ -409,9 +415,11 @@ Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 - `textures/blocks/sorcery/confluence/star_inlay_starmetal.png`
 - `textures/entity/sorcery/aurora_serpent.png`
 - `textures/entity/sorcery/cinder_warden.png`
+- `textures/entity/sorcery/dim_warden.png`
 - `textures/entity/sorcery/dissonant.png`
 - `textures/entity/sorcery/forge_father.png`
 - `textures/entity/sorcery/hollow_colossus.png`
+- `textures/entity/sorcery/last_light.png`
 - `textures/entity/sorcery/starfallen_knight.png`
 - `textures/entity/sorcery/starless.png`
 - `textures/entity/sorcery/twin_ember.png`
@@ -426,6 +434,7 @@ Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 - `textures/items/sorcery/confluence/focus_skyward_focus.png`
 - `textures/items/sorcery/confluence/focus_star_focus.png`
 - `textures/items/sorcery/confluence/focus_starmetal_lens_focus.png`
+- `textures/items/sorcery/confluence/focus_timeless_focus.png`
 - `textures/items/sorcery/confluence/focus_unbalanced_focus.png`
 - `textures/items/sorcery/confluence/focus_vigil_focus.png`
 - `textures/items/sorcery/confluence/focus_weather_clear_focus.png`
@@ -435,6 +444,7 @@ Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 - `textures/items/sorcery/confluence/trophy_colossus_gear.png`
 - `textures/items/sorcery/confluence/trophy_dissonant_shard.png`
 - `textures/items/sorcery/confluence/trophy_forge_fathers_hammerhead.png`
+- `textures/items/sorcery/confluence/trophy_last_light.png`
 - `textures/items/sorcery/confluence/trophy_starfallen_crest.png`
 - `textures/items/sorcery/confluence/trophy_starless_core.png`
 - `textures/items/sorcery/confluence/trophy_twin_heart.png`

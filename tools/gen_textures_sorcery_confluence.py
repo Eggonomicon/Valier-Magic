@@ -233,6 +233,15 @@ def foci():
     for (x, y) in pts:
         glow_dot(px, x, y, (240, 245, 255), 16, 16, 1.1)
     out['vigil_focus'] = img
+    img = disc(silver, (40, 90, 60))  # Timeless Vigil: an hourglass over a sprout
+    d = ImageDraw.Draw(img)
+    d.polygon([(5, 3), (11, 3), (8, 8)], fill=(240, 220, 150, 255))
+    d.polygon([(5, 13), (11, 13), (8, 8)], fill=(200, 180, 110, 255))
+    d.line([(5, 3), (11, 3)], fill=(230, 230, 240, 255))
+    d.line([(5, 13), (11, 13)], fill=(230, 230, 240, 255))
+    img.load()[8, 11] = (120, 230, 120, 255)
+    img.load()[7, 10] = (120, 230, 120, 255)
+    out['timeless_focus'] = img
     for name, im in out.items():
         outline(im, (24, 20, 28))
         save(im, 'items', 'confluence', 'focus_' + name + '.png')
@@ -277,6 +286,12 @@ def trophies():
     ring(img, 8, 8, 5.2, (90, 80, 140), 1)
     glow_dot(img.load(), 6, 6, (120, 110, 200), 16, 16, 1.2, 0.6)
     out['starless_core'] = img
+    img = icon()  # 1.5: the Last Light, a flame of both arts
+    d = ImageDraw.Draw(img)
+    d.polygon([(8, 1), (12, 8), (10, 14), (6, 14), (4, 8)], fill=(240, 170, 80, 255))
+    d.polygon([(8, 4), (10, 9), (9, 13), (7, 13), (6, 9)], fill=(190, 210, 255, 255))
+    glow_dot(img.load(), 8, 10, (255, 255, 255), 16, 16, 1.6)
+    out['last_light'] = img
     img = icon()
     d = ImageDraw.Draw(img)
     d.polygon([(3, 3), (13, 5), (12, 12), (5, 13)], fill=(110, 230, 190, 255))
@@ -562,6 +577,9 @@ def bosses():
     orb_tex('twin_star', (70, 110, 230), (190, 220, 255), (90, 100, 170), 83)
     orb_tex('dissonant', (140, 70, 170), (240, 140, 60), (90, 60, 130), 85)
     serpent_tex()
+    # 1.5: the realm's star bosses
+    biped_tex('dim_warden', (40, 44, 78), (170, 180, 230), (200, 220, 255), 87, style='plate')
+    orb_tex('last_light', (255, 245, 210), (190, 210, 255), (240, 170, 80), 89)
 
 
 if __name__ == '__main__':

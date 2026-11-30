@@ -59,7 +59,8 @@ public final class Starlight {
         if (c != null && c[0] == time && c[1] == total && c[2] == rain && c[3] == thunder) return c[4];
         double v = 0;
         if (SkyDims.isStarlit(world.provider)) {
-            v = night(world.getCelestialAngle(1F)) * moon(world.provider.getMoonPhase(time))
+            int phase = SkyDims.isRealm(world.provider) ? 0 : world.provider.getMoonPhase(time); // the realm: full
+            v = night(world.getCelestialAngle(1F)) * moon(phase)
                 * weather(rain, thunder)
                 * SkyDims.factor(world.provider);
         }

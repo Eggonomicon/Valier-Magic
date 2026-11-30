@@ -186,8 +186,9 @@ public final class SorceryAthanor {
         public String blocked(IAthanorView a) {
             ChunkCoordinates l = a.lensHatch();
             if (l == null) return "valiersorcery.athanor.why.lens";
-            if (!a.skyAboveLens()) return "valiersorcery.athanor.why.sky";
             World w = a.world();
+            if (com.valier.magic.sorcery.realm.RealmSky.under(w, l.posX, l.posY, l.posZ)) return null; // a Realm Lens
+            if (!a.skyAboveLens()) return "valiersorcery.athanor.why.sky";
             if (Gathering.rate(w, SkyEvents.seed(w), l.posX, l.posY, l.posZ, 1) <= 0)
                 return "valiersorcery.athanor.why.day";
             if (!Discovery.tonight(w)

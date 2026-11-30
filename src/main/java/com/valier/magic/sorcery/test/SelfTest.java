@@ -62,6 +62,8 @@ public final class SelfTest {
         SelfTests.register("sorcery.gear", () -> new Step(GearTest::run)); // 1.3: sets, abilities, Forms
         SelfTests.register("sorcery.spirits", () -> new Step(SpiritsTest::run)); // 1.4: star-led spirit jobs
         SelfTests.register("sorcery.automata", () -> new Step(AutomataTest::run)); // 1.4: star-led kinds, boons
+        SelfTests.register("sorcery.fallen", () -> new Step(FallenTest::run)); // 1.5: Fallen Stars, Timeless Vigil
+        SelfTests.register("sorcery.realm", () -> new Step(RealmTest::run)); // 1.5: the realm sky, crystals, lens
         com.valier.magic.sorcery.confluence.test.ConfluenceSorceryTests.register(); // sorcery.c11.*: 1.1 circles
         LiveCopyTests.register(); // live.*: only with -Dvaliermagic.livecopy=true, on a copy of Valier's world
     }

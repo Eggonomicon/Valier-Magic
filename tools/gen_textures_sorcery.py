@@ -848,6 +848,63 @@ def automata_art():
     save(img, 'items', 'automaton_anima.png')
 
 
+def fallen_star_art():
+    """1.5: the fallen star (a white-hot five-pointed stone, cooling blue at its tips) and Starfall Cinder (a heap of
+    dark grains with blue-white sparks)."""
+    import math as _m
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    pts = []
+    for k in range(10):
+        a = -_m.pi / 2 + k * _m.pi / 5
+        r = 7.0 if k % 2 == 0 else 3.0
+        pts.append((8 + r * _m.cos(a), 8.5 + r * _m.sin(a)))
+    d.polygon(pts, fill=(150, 190, 255, 255), outline=(90, 120, 220, 255))
+    d.polygon([(8 + (x - 8) * 0.55, 8.5 + (y - 8.5) * 0.55) for x, y in pts], fill=(255, 245, 220, 255))
+    img.putpixel((8, 8), (255, 255, 255, 255))
+    save(img, 'blocks', 'fallen_star.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse([2, 7, 13, 14], fill=(46, 40, 60, 255), outline=(80, 70, 100, 255))
+    d.ellipse([4, 5, 11, 11], fill=(60, 52, 78, 255))
+    for xy in ((5, 9), (8, 7), (10, 10), (7, 12), (11, 8)):
+        img.putpixel(xy, (190, 220, 255, 255))
+    img.putpixel((8, 9), (255, 255, 255, 255))
+    save(img, 'items', 'starfall_cinder.png')
+
+
+def realm_art():
+    """1.5: the realm crystal (pale violet-blue spires, a spent one dim), the Realm Shard and the Realm Lens (a night
+    pane with every star in it)."""
+    for name, bright in (('realm_crystal', True), ('realm_crystal_spent', False)):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        body = (170, 160, 250) if bright else (80, 76, 120)
+        edge = (230, 225, 255) if bright else (120, 115, 160)
+        for (x0, top, w) in ((3, 6, 3), (7, 1, 3), (11, 5, 3)):
+            d.polygon([(x0, 15), (x0 + w, 15), (x0 + w, top + 2), (x0 + w // 2 + 0.5, top), (x0, top + 2)],
+                      fill=body + (235,), outline=edge + (255,))
+        if bright:
+            for xy in ((8, 4), (4, 9), (12, 8)):
+                img.putpixel(xy, (255, 255, 255, 255))
+        save(img, 'blocks', name + '.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.polygon([(8, 1), (12, 8), (8, 15), (4, 8)], fill=(170, 160, 250, 240), outline=(230, 225, 255, 255))
+    d.line([(8, 2), (8, 14)], fill=(210, 205, 255, 255))
+    img.putpixel((7, 6), (255, 255, 255, 255))
+    save(img, 'items', 'realm_shard.png')
+    img = Image.new('RGBA', (16, 16), (12, 10, 36, 210))
+    px = img.load()
+    rnd = random.Random(1501)
+    for _ in range(14):
+        x, y = rnd.randrange(1, 15), rnd.randrange(1, 15)
+        px[x, y] = (235, 235, 255, 255)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 15, 15], outline=(170, 160, 250, 255))
+    save(img, 'blocks', 'realm_lens.png')
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -1147,6 +1204,8 @@ def main():
     star_vessel()
     star_baubles()
     automata_art()
+    fallen_star_art()
+    realm_art()
     astral_gateway()
     endgame()
     star()

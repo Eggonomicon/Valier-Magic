@@ -173,6 +173,14 @@ public final class ConfluenceRecipes {
                 circuits(7, 2),
                 first("gemConstellation", 4),
                 n(lens, 2)));
+        all.add(
+            new Focus(
+                11,
+                "timeless_focus",
+                plate(MagicMaterial.TRANSCENDENT_SUNSTEEL, 4),
+                circuits(11, 2),
+                n(clock, 4),
+                n(lens, 4)));
         for (Focus f : all) {
             List<ItemStack> in = new ArrayList<>();
             boolean ok = true;

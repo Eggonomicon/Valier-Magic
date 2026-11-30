@@ -120,6 +120,49 @@ public final class ConfluenceBosses {
             BossDef.Sky.ANY,
             "reawakened_core",
             w -> one(new EntityForgeFather(w)));
+        // the realm's (1.5): no Calling; the realm spawns them in their arenas (summon(...) with the realm's team).
+        // The Warden of the Dim Isle drops Embers' Warden Key of the Dim Isle (valiermagic:warden_key, meta 2).
+        register(
+            "dim_warden",
+            11,
+            "UIV",
+            5000,
+            34,
+            0.55f,
+            -1,
+            BossDef.Sky.ANY,
+            "",
+            w -> one(new EntityDimWarden(w)),
+            () -> {
+                net.minecraft.item.Item k = cpw.mods.fml.common.registry.GameRegistry
+                    .findItem("valiermagic", "warden_key");
+                return k == null ? null : new ItemStack(k, 1, 2);
+            });
+        register("last_light", 13, "UXV", 8000, 40, 0.60f, 8, BossDef.Sky.ANY, "", w -> one(new EntityLastLight(w)));
+    }
+
+    /**
+     * Adds a boss to the framework (1.5, public for Embers' realm bosses): art wards, the leash to its home, hit rules,
+     * the server cap, its Codex event and its drop. {@code foci} are the Calling's foci (ItemRiteFocus names, comma
+     * separated); empty for a realm boss, which has no Calling (spawn it with {@link #summon}, home = where it stands
+     * guard). {@code trophyMeta} is its Valier trophy, or -1 for none (drop your own in {@code onDeath}, or use the
+     * overload with a drop). Register in preInit or init, before Sorcery's rites are registered.
+     */
+    public static void register(String id, int age, String ageName, float hp, float dmg, float armour, int trophyMeta,
+        BossDef.Sky sky, String foci, java.util.function.Function<World, EntityConfluenceBoss[]> factory) {
+        register(id, age, ageName, hp, dmg, armour, trophyMeta, sky, foci, factory, null);
+    }
+
+    /** As above, with its drop given by {@code drop} (null from it: nothing) instead of a Valier trophy. */
+    public static synchronized void register(String id, int age, String ageName, float hp, float dmg, float armour,
+        int trophyMeta, BossDef.Sky sky, String foci,
+        java.util.function.Function<World, EntityConfluenceBoss[]> factory,
+        java.util.function.Supplier<ItemStack> drop) {
+        if (DEFS.containsKey(id)) throw new IllegalArgumentException("boss " + id + " registered twice");
+        boolean realm = foci == null || foci.trim()
+            .isEmpty();
+        String[] f = realm ? new String[0] : foci.split(",");
+        DEFS.put(id, new BossDef(id, age, ageName, hp, dmg, armour, trophyMeta, sky, f, factory, realm, drop));
     }
 
     private static void def(String id, int age, String ageName, float hp, float dmg, float armour, int trophy,
@@ -140,9 +183,15 @@ public final class ConfluenceBosses {
     }
 
     /** The boss's drop: a plain, tradeable item ({@code valiermagic:boss_trophy}, oredict {@code trophy<Name>}). */
+    /** What the boss drops: its Valier trophy, its own drop, or null for nothing. */
     public static ItemStack trophy(String id) {
         BossDef d = DEFS.get(id);
-        return d == null || SorceryConfluence.trophy == null ? null
+        if (d == null) return null;
+        if (d.drop != null) {
+            ItemStack s = d.drop.get();
+            return s == null ? null : s.copy();
+        }
+        return d.trophyMeta < 0 || SorceryConfluence.trophy == null ? null
             : new ItemStack(SorceryConfluence.trophy, 1, d.trophyMeta);
     }
 
@@ -332,6 +381,8 @@ public final class ConfluenceBosses {
 
     /** Lang key for a trophy, for code that only has the id. */
     public static String trophyName(String id) {
-        return ItemBossTrophy.NAMES[DEFS.get(id).trophyMeta];
+        BossDef d = DEFS.get(id);
+        return d == null || d.trophyMeta < 0 || d.trophyMeta >= ItemBossTrophy.NAMES.length ? id
+            : ItemBossTrophy.NAMES[d.trophyMeta];
     }
 }
