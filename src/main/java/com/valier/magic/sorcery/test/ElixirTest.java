@@ -43,7 +43,7 @@ final class ElixirTest {
         }
         FakePlayer p = FakePlayerFactory
             .get(w, new GameProfile(UUID.fromString("5e1f7e57-0000-4000-8000-0000000e11c5"), "vsorcery_elixirs"));
-        p.setPositionAndUpdate(x + 0.5, y, z + 0.5);
+        p.setPosition(x + 0.5, y, z + 0.5); // a fake player has no connection to update
         p.clearActivePotions();
         Boons.clearAll(p, false);
         java.util.List<net.minecraft.entity.Entity> spawned = new java.util.ArrayList<>();
@@ -122,6 +122,38 @@ final class ElixirTest {
                 spawned.add(cow);
             }
             check(StarEffects.herdForTests(p) >= 1, "bootes: grown animals near the player come into love");
+
+            // oiled weapons (Embers' framework calls onOiledHit once per hit)
+            zombie.setPosition(x + 2.5, y, z + 0.5);
+            zombie.clearActivePotions();
+            zombie.setHealth(zombie.getMaxHealth());
+            float h = zombie.getHealth();
+            StarEffects.onOiledHit(p, zombie, "discidia", 3);
+            check(
+                Math.abs(h - zombie.getHealth() - 3F) < 0.01,
+                "oil, discidia III: 3 more damage (" + (h - zombie.getHealth()) + ")");
+            StarEffects.onOiledHit(p, zombie, "fornax", 2);
+            check(zombie.isBurning(), "oil, fornax: the target burns");
+            StarEffects.onOiledHit(p, zombie, "gelu", 1);
+            PotionEffect slow = zombie.getActivePotionEffect(Potion.moveSlowdown);
+            check(slow != null && slow.getAmplifier() == 1, "oil, gelu: the target is slowed (II)");
+            StarEffects.onOiledHit(p, zombie, "vorux", 1);
+            check(zombie.isPotionActive(Potion.wither), "oil, vorux: the target withers");
+            p.setHealth(10F);
+            StarEffects.onOiledHit(p, zombie, "aevitas", 2);
+            check(
+                Math.abs(p.getHealth() - 11F) < 0.01,
+                "oil, aevitas II: the attacker heals a heart (" + p.getHealth() + ")");
+            EntityZombie second = new EntityZombie(w);
+            second.setPosition(x + 4.5, y, z + 0.5);
+            w.spawnEntityInWorld(second);
+            spawned.add(second);
+            float h2 = second.getHealth();
+            StarEffects.onOiledHit(p, zombie, "ulteria", 2);
+            check(
+                Math.abs(h2 - second.getHealth() - 2F) < 0.01,
+                "oil, ulteria II: 2 arcs to the next monster within 3 blocks");
+            StarEffects.onOiledHit(p, zombie, "nonesuch", 1);
 
             // ulteria: reach through Botania
             if (cpw.mods.fml.common.Loader.isModLoaded("Botania")) {

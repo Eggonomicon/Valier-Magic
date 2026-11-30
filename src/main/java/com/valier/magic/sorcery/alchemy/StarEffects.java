@@ -121,6 +121,77 @@ public final class StarEffects {
         p.addPotionEffect(e);
     }
 
+    /**
+     * A weapon oiled with a star aspect's essence: called by Embers' essence framework once per hit that went through
+     * (claims and PvP have had their say). Small, sure effects, at most level 5:
+     * <ul>
+     * <li>aevitas heals the attacker half a heart a level; armara and vicio give the attacker 2 s of resistance or
+     * speed;</li>
+     * <li>discidia deals 1 more a level, mineralis half a heart a level past armour (magic, so it never counts as a
+     * second hit by the player);</li>
+     * <li>evorsio weakens the target 3 s, horologium and gelu slow it (2 s, 3 s stronger), alcara blinds it 2 s, vorux
+     * withers it 2 s, fornax sets it alight 2 s a level;</li>
+     * <li>octans puts out fire on both and slows a wet target; bootes knocks the target back further; pelotrum may feed
+     * the attacker; lucerna makes foes glow for the attacker 10 s; ulteria arcs 1 a level to the nearest other monster
+     * within 3 blocks (monsters only, never players or pets).</li>
+     * </ul>
+     */
+    public static void onOiledHit(EntityPlayer a, EntityLivingBase t, String aspect, int level) {
+        if (a == null || t == null || a.worldObj.isRemote || level <= 0 || t.isDead) return;
+        int lv = Math.min(level, 5);
+        switch (aspect) {
+            case "aevitas" -> a.heal(0.5F * lv);
+            case "armara" -> a.addPotionEffect(new PotionEffect(Potion.resistance.id, 40, 0));
+            case "discidia" -> extra(t, 1F * lv);
+            case "evorsio" -> t.addPotionEffect(new PotionEffect(Potion.weakness.id, 60, 0));
+            case "vicio" -> a.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 40, 0));
+            case "lucerna" -> Boons.give(a, FOE_GLOW, 1, 200, false);
+            case "mineralis" -> extra(t, 0.5F * lv);
+            case "horologium" -> t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 0));
+            case "octans" -> {
+                t.extinguish();
+                a.extinguish();
+                if (t.isWet()) t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 1));
+            }
+            case "bootes" -> t.knockBack(a, 0, a.posX - t.posX, a.posZ - t.posZ);
+            case "fornax" -> t.setFire(2 * lv);
+            case "pelotrum" -> {
+                if (a.worldObj.rand.nextFloat() < 0.15F * lv) a.getFoodStats()
+                    .addStats(1, 0.3F);
+            }
+            case "gelu" -> t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 1));
+            case "ulteria" -> {
+                EntityLivingBase next = null;
+                double best = 9;
+                for (Object o : t.worldObj
+                    .getEntitiesWithinAABB(EntityLivingBase.class, t.boundingBox.expand(3, 2, 3))) {
+                    EntityLivingBase e = (EntityLivingBase) o;
+                    if (e == t || e == a || !(e instanceof IMob) || e.isDead) continue;
+                    double d = e.getDistanceSqToEntity(t);
+                    if (d < best) {
+                        best = d;
+                        next = e;
+                    }
+                }
+                if (next != null) extra(next, 1F * lv);
+            }
+            case "alcara" -> t.addPotionEffect(new PotionEffect(Potion.blindness.id, 40, 0));
+            case "vorux" -> t.addPotionEffect(new PotionEffect(Potion.wither.id, 40, 0));
+            default -> {}
+        }
+    }
+
+    /**
+     * Extra damage on top of a hit that just landed: magic, with no attacker (so no oil fires again from it), through
+     * the target's hurt pause.
+     */
+    static void extra(EntityLivingBase t, float dmg) {
+        int pause = t.hurtResistantTime;
+        t.hurtResistantTime = 0;
+        t.attackEntityFrom(net.minecraft.util.DamageSource.magic, dmg);
+        t.hurtResistantTime = Math.max(t.hurtResistantTime, pause);
+    }
+
     /** Ability rests are this many times as long (horologium: 15% shorter a level). */
     public static double restFactor(EntityPlayer p) {
         return 1 - 0.15 * Boons.level(p, QUICK_RESTS);
