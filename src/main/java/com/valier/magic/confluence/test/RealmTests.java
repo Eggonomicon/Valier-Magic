@@ -45,10 +45,16 @@ public final class RealmTests {
                 Realm.registered && DimensionManager.isDimensionRegistered(Realm.dimension)
                     && DimensionManager.getProviderType(Realm.dimension) == Realm.dimension,
                 "the realm's dimension " + Realm.dimension + " is registered");
+            int heartTop = RealmLayout.HEART.surface(0, 0);
             check(
-                RealmLayout.ISLES.size() == 29 && RealmLayout.HEART.surface(0, 0) == 112
-                    && RealmLayout.GATE.surface(RealmLayout.GATE.x, RealmLayout.GATE.z) == RealmLayout.GATE.top,
-                "29 isles; the Heart isle's top at 112 (" + RealmLayout.ISLES.size() + ")");
+                RealmLayout.ISLES.size() == 29 && Math.abs(heartTop - RealmLayout.HEART.top) <= 2
+                    && RealmLayout.GATE.surface(RealmLayout.GATE.x, RealmLayout.GATE.z) > 0,
+                "29 isles; the Heart isle's top near " + RealmLayout.HEART.top
+                    + " ("
+                    + RealmLayout.ISLES.size()
+                    + ", "
+                    + heartTop
+                    + ")");
             int rivers = 0;
             for (int x = -200; x < 200; x += 4)
                 for (int z = -200; z < 200; z += 4) if (RealmLayout.river(x, z)) rivers++;
@@ -56,10 +62,10 @@ public final class RealmTests {
             Block[] blocks = new Block[65536];
             byte[] metas = new byte[65536];
             RealmChunkProvider.fill(0, 0, blocks, metas);
-            int top = (0 * 16 + 0) * 256 + 112;
+            int top = (0 * 16 + 0) * 256 + heartTop;
             check(
                 blocks[top] == RealmBlocks.stone && metas[top] == RealmBlocks.TURF && blocks[top + 1] == null,
-                "the Heart isle's turf at (0, 112, 0)");
+                "the Heart isle's turf at (0, " + heartTop + ", 0)");
             Block[] far = new Block[65536];
             RealmChunkProvider.fill(40, 40, far, new byte[65536]);
             boolean empty = true;

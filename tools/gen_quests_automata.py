@@ -80,7 +80,7 @@ quests = [
     q('kindle', MAIN + 'Wake the Anima', 'Kindle an automaton anima.',
       ['Attune a blank automaton anima to a constellation at the Attunement Altar.',
        'Use it on an Ember Kindler with an Anima and an ember salt in your pack: the salt shapes the body.'],
-      'The Automaton Anima', it('automaton_anima'), col(EV), 624, ['confluence.heartstone_ev', 'alchemy.lattice'],
+      'The Automaton Anima', it('automaton_anima'), col(EV), 624, ['confluence.heartstone_ev', 'starauto.anima'],
       [CHECK], [bag(5), coins('CoinDarkWizardI', 5)]),
     q('bench', SIDE + 'The Bench', 'Make an Automaton Bench.',
       ['A body and a kindled anima become an automaton on it, for 1000 ember for each age of the body.'],

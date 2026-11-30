@@ -130,7 +130,7 @@ public class TileSpiritLantern extends TileBase
     protected int serverWork(long now) {
         ISpiritJob j = job();
         if (j == null) return MagicScheduler.SLEEP;
-        if (!Automata.warm(worldObj, owner, "[ValierLantern]")) return 1;
+        if (!Automata.warm(worldObj, owner, "[ValierMagic]")) return 1;
         int r = j.work(this, now);
         // a tick or three of jitter, so lanterns set down together drift apart instead of all waking on one tick
         return r > 0 ? r + (int) ((xCoord * 31L + zCoord * 17L + yCoord + now) & 3) : r;
@@ -191,8 +191,7 @@ public class TileSpiritLantern extends TileBase
     @Override
     public EntityPlayer asOwner() {
         UUID id = owner != null ? owner : new UUID(0, 0);
-        return FakePlayerFactory
-            .get((net.minecraft.world.WorldServer) worldObj, new GameProfile(id, "[ValierLantern]"));
+        return FakePlayerFactory.get((net.minecraft.world.WorldServer) worldObj, new GameProfile(id, "[ValierMagic]"));
     }
 
     @Override

@@ -146,7 +146,7 @@ public class TileConfluenceEngine extends TileBase
         int r = 16, side = 2 * r + 1, total = side * side, cx0 = (xCoord >> 4) - r, cz0 = (zCoord >> 4) - r;
         Set<Chunk> touched = new HashSet<>();
         for (int n = 0, done = 0; n < 64 && done < 4; n++) {
-            int i = paintCursor++ % total;
+            int i = (paintCursor++ + total / 2) % total; // from its own chunk outward in rows
             if (paintCursor >= total) paintCursor = 0;
             int cx = cx0 + i % side, cz = cz0 + i / side;
             if (!worldObj.getChunkProvider()
