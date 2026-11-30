@@ -357,6 +357,7 @@ public final class ConfluenceTests {
             } else if (t == 12) {
                 structureLib();
                 oneAChunk();
+                staleTile();
                 content();
                 done();
             }
@@ -445,6 +446,24 @@ public final class ConfluenceTests {
             start(b, "the second circle once the first stops");
             b.stopRite();
             check(a.coven() == 0, "no coven with nobody in the ring");
+        }
+
+        /** 1.1.1: a stale copy of a stone (its chunk reloaded under it) never runs; the reloaded stone does. */
+        void staleTile() {
+            int scx = cx + 9, scz = cz; // outside what this step keeps loaded
+            int sx = (scx << 4) + 8, sz = (scz << 4) + 8;
+            w.theChunkProviderServer.loadChunk(scx, scz);
+            w.setBlock(sx, y, sz, ConfluenceContent.stone, 0, 3);
+            TileConfluenceStone old = (TileConfluenceStone) w.getTileEntity(sx, y, sz);
+            check(old != null && old.isWorkerValid(), "a placed stone may run");
+            boolean gone = TestArea.unloadChunk(w, scx, scz);
+            w.theChunkProviderServer.loadChunk(scx, scz);
+            TileConfluenceStone fresh = (TileConfluenceStone) w.getTileEntity(sx, y, sz);
+            check(
+                gone && fresh != null && fresh != old,
+                "the chunk unloaded and came back with a new stone (" + gone + ")");
+            check(!old.isWorkerValid() && fresh.isWorkerValid(), "the stale copy may not run; the reloaded stone may");
+            w.setBlockToAir(sx, y, sz);
         }
 
         void content() {

@@ -29,6 +29,8 @@ public final class TestArea {
     public static void keepLoaded(WorldServer w, int cx0, int cz0, int cx1, int cz1) {
         for (int cx = cx0; cx <= cx1; cx++)
             for (int cz = cz0; cz <= cz1; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+        // an empty world stops ticking entities and tile entities after 1,200 ticks: keep it awake while a step runs
+        w.resetUpdateEntityTick();
     }
 
     /** Saves and unloads one chunk now (unless a player is near it); true when it is gone. */

@@ -91,7 +91,12 @@ public abstract class TileBase extends TileEntity implements MagicScheduler.Work
 
     @Override
     public boolean isWorkerValid() {
-        return !isInvalid() && worldObj != null;
+        if (isInvalid() || worldObj == null) return false;
+        // a stale copy (its chunk unloaded and loaded again under it) never runs: the chunk must be loaded (checked
+        // first, so this never loads a chunk) and still hold this very tile
+        if (!worldObj.getChunkProvider()
+            .chunkExists(xCoord >> 4, zCoord >> 4)) return false;
+        return worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
     }
 
     @Override
