@@ -581,3 +581,29 @@ The user answered five open Sorcery questions (asked through the main session). 
      ember;
    - unbreakable belongs to the whole tool, not a part. The step works on a fully reinforced tool, and an Eternal tool
      stays unbreakable through any part swap.
+
+## After 1.0: the dual-art set (1.1 to 1.5)
+
+The user's plan after 1.0.0 is a set of combined systems that use both arts together, under the Confluence name. Every
+age's advanced content runs on **Quintessence**, the fused resource. The full design is the proposal Doc
+"Valier Magic: the dual-art set" (shared notes folder `valier-magic-dual-art-proposal.md`). The user answered every
+question in it.
+
+| Release | System | Status |
+| --- | --- | --- |
+| 1.1 | **Confluence Circles**: rings round a Confluence Stone (5x5 at LV to the 21x21 Grand Ring at UHV), heartstones LV to UXV, Quintessence and the Fusion Working, the Confluence Hatch, 16 Embers rites, Sorcery's sky rites and the eight summoned bosses (HV to UEV) whose trophies make the heartstones | in testing |
+| 1.2 | **Confluence Alchemy**: the Athanor (13 coils), 21 aspects, elixirs, infusions; CropsNH crops | planned |
+| 1.3 | **Combined gear**: the Confluence Gauntlet, armour, weapons, tools and baubles | planned |
+| 1.4 | **Automata**: spirit lanterns, the Lantern Companion, capped mobile automata | planned |
+| 1.5 | **The deep tiers**: the Confluence Realm, the Confluence Engine, Ascension, Fallen Stars | planned |
+
+The rules that carry over:
+- mild risk only;
+- other magic mods' materials from EV up by default (`confluence.crossMod = deep`), with a light path that stands alone;
+- GT parts in every recipe;
+- fully automatable;
+- claims respected everywhere;
+- performance first (circles are scheduler workers; area work walks at most 64 blocks a second).
+
+Ideas came from Thaumcraft, Blood Magic, Witchery and other GTNH magic mods; no code or art was taken from them. The 1.1
+split between the schools is in `valier-magic-1.1-circles-boundary.md` (shared notes).
