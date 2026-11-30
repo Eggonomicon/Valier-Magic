@@ -50,6 +50,13 @@ public final class RealmFeatures {
             int[] a = altarAt(m);
             altar(w, cx, cz, isles[m], a[0], a[2], m);
         }
+        // ember vents: in the riverbed, and one on each warden's isle
+        if (EmberVent.ventAt(cx, cz)) w.setBlock((cx << 4) + 8, RealmLayout.FLOOR, (cz << 4) + 8, EmberVent.vent, 0, 2);
+        for (RealmLayout.Isle is : new RealmLayout.Isle[] { RealmLayout.CINDER, RealmLayout.FORGE, RealmLayout.DIM }) {
+            int vx = is.x - is.radius / 3, vz = is.z;
+            if (inChunk(vx, vz, cx, cz) && is.surface(vx, vz) > 0)
+                w.setBlock(vx, is.surface(vx, vz), vz, EmberVent.vent, 0, 2);
+        }
         // the earlier bosses' arenas: one on each of the first eight stepping isles
         for (int i = 0; i < RealmAltars.EARLIER.length && 5 + i < RealmLayout.ISLES.size(); i++) {
             RealmLayout.Isle is = RealmLayout.ISLES.get(5 + i);

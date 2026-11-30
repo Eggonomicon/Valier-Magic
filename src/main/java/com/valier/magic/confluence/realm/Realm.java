@@ -67,6 +67,7 @@ public final class Realm {
     public static void register() {
         RealmBlocks.register();
         RealmAltars.register();
+        EmberVent.register();
         com.valier.magic.confluence.engine.Engine.register();
         RealmWardens.register();
     }

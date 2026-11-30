@@ -88,6 +88,31 @@ public final class RealmTests {
                 for (int cz = -1; cz <= 1; cz++) realm.getChunkProvider()
                     .loadChunk(cx, cz);
             check(RealmFeatures.springs > springs0, "a Quintessence spring on the Heart isle");
+            int vx = 0, vz = 0;
+            boolean found = false;
+            for (int cx = -6; cx <= 6 && !found; cx++) for (int cz = -6; cz <= 6 && !found; cz++)
+                if (com.valier.magic.confluence.realm.EmberVent.ventAt(cx, cz)) {
+                    vx = cx;
+                    vz = cz;
+                    found = true;
+                }
+            if (found) {
+                for (int cx = vx - 1; cx <= vx + 1; cx++)
+                    for (int cz = vz - 1; cz <= vz + 1; cz++) realm.getChunkProvider()
+                        .loadChunk(cx, cz);
+                int bx = (vx << 4) + 8, bz = (vz << 4) + 8;
+                net.minecraft.tileentity.TileEntity te = realm.getTileEntity(bx, RealmLayout.FLOOR, bz);
+                boolean refills = false;
+                if (te instanceof com.valier.magic.confluence.realm.EmberVent.TileEmberVent v) {
+                    v.removeEmber(v.getEmber(), false);
+                    v.work(realm.getTotalWorldTime());
+                    refills = v.getEmber() > 0;
+                }
+                check(
+                    realm.getBlock(bx, RealmLayout.FLOOR, bz) == com.valier.magic.confluence.realm.EmberVent.vent
+                        && refills,
+                    "an ember vent in the riverbed refills itself");
+            } else check(false, "an ember vent near the middle");
             int[] alt = RealmFeatures.altarAt(com.valier.magic.confluence.realm.RealmAltars.CINDER);
             for (int cx = (alt[0] >> 4) - 1; cx <= (alt[0] >> 4) + 1; cx++)
                 for (int cz = (alt[2] >> 4) - 1; cz <= (alt[2] >> 4) + 1; cz++) realm.getChunkProvider()

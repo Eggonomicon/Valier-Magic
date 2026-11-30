@@ -278,6 +278,29 @@ def boss_skins():
     S.orb_tex('the_gyre', (80, 182, 236), (26, 32, 86), (184, 244, 255), 95)
 
 
+
+def vent():
+    top = C.stone(431, pal=BED)
+    px = top.load()
+    for y in range(16):
+        for x in range(16):
+            r = math.hypot(x - 7.5, y - 7.5)
+            if r < 3.2:
+                px[x, y] = P(step(EMBER, 0.45 + 0.55 * (1 - r / 3.2)))
+            elif r < 4.4:
+                px[x, y] = P(step(EMBER, 0.25))
+    for (x, y) in ((2, 3), (3, 4), (12, 11), (13, 12), (11, 3), (4, 12)):
+        px[x, y] = P(EMBER[3])
+    save(top, 'blocks', 'ember_vent_top')
+    side = C.stone(432, pal=BED)
+    sp = side.load()
+    for x in range(16):
+        h = 3 + int(2 * math.sin(x * 0.9))
+        for y in range(h):
+            sp[x, y] = P(step(EMBER, 0.6 - y * 0.12))
+    save(side, 'blocks', 'ember_vent_side')
+
+
 def sheet(path):
     imgs = [Image.open(p) for p in WRITTEN]
     s = 8
@@ -300,6 +323,7 @@ def main():
     altars(stone)
     keys()
     boss_skins()
+    vent()
     if '--sheet' in sys.argv:
         sheet(sys.argv[sys.argv.index('--sheet') + 1])
     for p in WRITTEN:
