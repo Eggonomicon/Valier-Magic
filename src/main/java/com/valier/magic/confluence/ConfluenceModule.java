@@ -60,6 +60,7 @@ public final class ConfluenceModule implements Module {
         registerRites();
         com.valier.magic.confluence.alchemy.EmbersInfusions.register();
         com.valier.magic.confluence.gear.GearContent.init();
+        com.valier.magic.confluence.automata.AutomataContent.crafting();
         MinecraftForge.EVENT_BUS.register(com.valier.magic.confluence.alchemy.InfusionEvents.INSTANCE);
         FMLCommonHandler.instance()
             .bus()
@@ -110,6 +111,8 @@ public final class ConfluenceModule implements Module {
         ConfluenceRites.register(new com.valier.magic.confluence.alchemy.InfusionRites.Unbinding());
         // 1.3
         ConfluenceRites.register(new com.valier.magic.confluence.gear.Homeward.Binding());
+        // 1.4
+        ConfluenceRites.register(new com.valier.magic.confluence.automata.CompanionRite());
     }
 
     private static CommonProxy makeProxy() {

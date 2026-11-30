@@ -31,6 +31,9 @@ public class ClientProxy extends CommonProxy {
     public void init() {
         ClientRegistry.bindTileEntitySpecialRenderer(TilePlinth.class, new PlinthRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(TileConfluenceStone.class, new StoneRenderer());
+        cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
+            com.valier.magic.confluence.automata.Companions.EntityCompanion.class,
+            new RenderCompanion());
         if (Loader.isModLoaded("NotEnoughItems")) {
             ConfluenceNei.register();
             AthanorNei.register();

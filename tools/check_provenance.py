@@ -48,6 +48,8 @@ GENERATORS = {
     'gen_textures_gear.py': 'Combined gear: Confluence Plate armour (icons and armour layers), the blade, glaive and bow, '
                             'the Confluence Gauntlet, gauntlet plates, glyphs, the Invocation Stencil and the Waymark '
                             'Stone',
+    'gen_textures_automata.py': 'Automata (1.4): the Spirit Lantern for each age, the Companion Bell and the five '
+                                "Lantern Companion forms",
 }
 
 
