@@ -23,7 +23,6 @@ import com.valier.magic.sorcery.automata.StarJobs;
 import com.valier.magic.sorcery.confluence.ItemRiteFocus;
 import com.valier.magic.sorcery.confluence.SorceryConfluence;
 import com.valier.magic.sorcery.confluence.rites.SorceryRites;
-import com.valier.magic.sorcery.fallen.BlockFallenStar;
 import com.valier.magic.sorcery.fallen.FallenStars;
 import com.valier.magic.sorcery.fallen.TileFallenStar;
 
@@ -98,7 +97,10 @@ final class FallenTest {
                 "with Fire Resistance it gives 2 to 4 Starfall Cinder (" + got + ")");
             p.removePotionEffect(Potion.fireResistance.id);
             FallenStars.land(w, x - 20, y, z);
-            check(BlockFallenStar.quench(w, x - 20, y, z), "a Quench cast cools a star");
+            boolean cooled = false;
+            for (com.valier.magic.confluence.gear.ConfluenceForces.QuenchTarget q : com.valier.magic.confluence.gear.ConfluenceForces.QUENCH_TARGETS)
+                cooled |= q.quench(w, x - 20, y, z);
+            check(cooled, "a Quench cast cools a star (through the Quench Force's targets)");
             FallenStars.block.onBlockActivated(w, x - 20, y, z, p, 1, 0.5F, 0.5F, 0.5F);
             check(w.isAirBlock(x - 20, y, z) && cinder(p) > got, "...and then a bare hand takes it");
 

@@ -86,6 +86,8 @@ public final class FallenStars {
     /** init: the dusk roll; Starfall Cinder as a catalyst (IV and later Workings and Athanor runs cost 0.75). */
     public static void init() {
         com.valier.magic.confluence.Catalysts.register(s -> s != null && s.getItem() == cinder, 0.75);
+        // a Quench cast cools a fallen star (Embers' Quench Force calls its targets for the block it reaches)
+        com.valier.magic.confluence.gear.ConfluenceForces.QUENCH_TARGETS.add(BlockFallenStar::quench);
         Events e = new Events();
         FMLCommonHandler.instance()
             .bus()

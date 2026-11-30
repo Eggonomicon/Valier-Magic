@@ -1,0 +1,272 @@
+{
+ "line": "valiermagic_confluence",
+ "quests": [
+  {
+   "key": "starrealm.fallen_star",
+   "name": "§bA Star Too Hot to Hold",
+   "desc": "§eGoal:§r Take Starfall Cinder from a fallen star.\n\n1. Some nights a star falls near a player under the open sky. It glows for ten minutes, then fades.\n2. Drink a Fornax elixir for Fire Resistance, or cast Quench on it, then take it by hand. Starfall Cinder makes IV and later Workings and Athanor runs cheaper.\n\nCodex: Fallen Stars",
+   "icon": {
+    "id": "valiermagic:starfall_cinder",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 888,
+   "y": 912,
+   "requires": [
+    "confluence.ring_3"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:starfall_cinder",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardII",
+       "damage": 0,
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starrealm.timeless",
+   "name": "§bFour Days in One",
+   "desc": "§eGoal:§r Hold a Timeless Vigil.\n\n1. The Timeless Vigil Focus on a Grand Ring's stone (UIV): plants in reach grow as if four times the time had passed.\n\nCodex: Timeless Vigil",
+   "icon": {
+    "id": "valiermagic:rite_focus",
+    "damage": 15,
+    "count": 1
+   },
+   "x": 1896,
+   "y": 912,
+   "requires": [
+    "confluence.heartstone_uiv",
+    "confluence.ring_4"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starrealm.shard",
+   "name": "§bA Piece of the Sky",
+   "desc": "§eGoal:§r Take a Realm Shard from a realm crystal.\n\n1. Realm crystals grow on the realm's turf. A charged one gives a shard and grows another in about twenty minutes.\n\nCodex: The Realm's Sky",
+   "icon": {
+    "id": "valiermagic:realm_shard",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 1944,
+   "y": 912,
+   "requires": [
+    "realm.enter"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:realm_shard",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starrealm.lens",
+   "name": "§bNight Under Glass",
+   "desc": "§eGoal:§r Make a Realm Lens.\n\n1. Eight Realm Shards around a Starmetal Lens.\n2. Set on a Star Retort or an Athanor lens hatch, it gives them the realm's sky: any aspect, any hour.\n\nCodex: The Realm's Sky",
+   "icon": {
+    "id": "valiermagic:realm_lens",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 1992,
+   "y": 912,
+   "requires": [
+    "starrealm.shard"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:realm_lens",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starrealm.dim_key",
+   "name": "§b§lThe Duellist of the Dim Isle",
+   "desc": "§eGoal:§r Defeat the Warden of the Dim Isle.\n\n1. It blinks behind you and parries your blows: strike between its guards, or from range.\n2. It drops the Warden Key of the Dim Isle, one of the three that open the Heart isle.\n\nCodex: The Realm's Sky",
+   "icon": {
+    "id": "valiermagic:warden_key",
+    "damage": 2,
+    "count": 1
+   },
+   "x": 2016,
+   "y": 888,
+   "requires": [
+    "realm.enter"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:warden_key",
+       "damage": 2
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starrealm.regulator",
+   "name": "§bLonger Nights",
+   "desc": "§eGoal:§r Make a Celestial Regulator.\n\n1. Powered by redstone while your team's Confluence Engine runs in that world, it calls dusk at daybreak, under the server's time rules.\n\nCodex: The Realm's Sky",
+   "icon": {
+    "id": "valiermagic:celestial_regulator",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 2064,
+   "y": 888,
+   "requires": [
+    "realm.engine"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:celestial_regulator",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "starrealm.last_light",
+   "name": "§b§lThe Last Light",
+   "desc": "§eGoal:§r Defeat the Last Light.\n\n1. It wards against one art at a time: change your art. When it flares, keep moving; when it dims, close in, or it mends itself.\n2. Its drop, the Last Light, is Ascension's final token.\n\nCodex: The Last Light",
+   "icon": {
+    "id": "valiermagic:boss_trophy",
+    "damage": 8,
+    "count": 1
+   },
+   "x": 2232,
+   "y": 888,
+   "requires": [
+    "realm.heart"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:boss_trophy",
+       "damage": 8
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 6
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
