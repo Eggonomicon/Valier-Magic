@@ -153,6 +153,7 @@ public class ValierMagic {
         if (Loader.isModLoaded("betterquesting")) com.valier.magic.compat.quests.QuestAutoInstall.register();
         MagicMaterials.preInit(); // Dawnstone and Starmetal as GT materials (BartWorks Werkstoffs)
         com.valier.magic.codex.Codex.preInit(); // the shared research map: channel, unlock events, toasts
+        com.valier.magic.boon.Boons.preInit(); // 1.2: Valier boons (timed effects, no potion ids): channel, HUD
         proxy.preInit(event);
         loadModules();
         for (Module m : modules) m.preInit(event, MagicConfig.config);
