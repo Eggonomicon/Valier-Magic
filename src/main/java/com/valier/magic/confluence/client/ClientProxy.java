@@ -31,7 +31,10 @@ public class ClientProxy extends CommonProxy {
     public void init() {
         ClientRegistry.bindTileEntitySpecialRenderer(TilePlinth.class, new PlinthRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(TileConfluenceStone.class, new StoneRenderer());
-        if (Loader.isModLoaded("NotEnoughItems")) ConfluenceNei.register();
+        if (Loader.isModLoaded("NotEnoughItems")) {
+            ConfluenceNei.register();
+            AthanorNei.register();
+        }
         if (Boolean.getBoolean("valiermagic.devclient")) {
             try {
                 Class.forName("com.valier.magic.confluence.client.ConfluenceDevShots")

@@ -192,10 +192,18 @@ public final class ConfluenceNei extends TemplateRecipeHandler {
             0x404040,
             false);
         RiteInfo info = r.info();
-        if (info.conditions != null)
-            GuiDraw.drawStringC(StatCollector.translateToLocal(info.conditions), 83, 84, 0x606060, false);
-        if (r.kind() == RiteKind.VIGIL) GuiDraw
-            .drawStringC(StatCollector.translateToLocal("valiermagic.confluence.nei.vigil"), 83, 96, 0x606060, false);
+        int y = 84;
+        if (info.conditions != null) for (Object line : GuiDraw.fontRenderer
+            .listFormattedStringToWidth(StatCollector.translateToLocal(info.conditions), 160)) {
+                GuiDraw.drawStringC((String) line, 83, y, 0x606060, false);
+                y += 10;
+            }
+        if (r.kind() == RiteKind.VIGIL) GuiDraw.drawStringC(
+            StatCollector.translateToLocal("valiermagic.confluence.nei.vigil"),
+            83,
+            y + 2,
+            0x606060,
+            false);
     }
 
     /** "confluence.hearthward" -> "hearthward"; "sorcery.calling.cinder_warden" -> "sorcery.calling.cinder_warden". */

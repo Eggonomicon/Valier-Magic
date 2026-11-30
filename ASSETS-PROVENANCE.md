@@ -77,6 +77,7 @@ Valier Magic's own work under the GPLv3.
 | `src/main/lang/embers_codex.lang` | Embers Codex additions | Valier's own words |
 | `src/main/lang/embers_confluence.lang` | Confluence (both schools) names and research | Valier's own words |
 | `src/main/lang/confluence.lang` | Confluence Circles: names, messages, WAILA, NEI and the Confluence-tab research | Valier's own words |
+| `src/main/lang/alchemy.lang` | Confluence Alchemy (1.2): the Athanor, aspects and salts, essences, elixir machines and infusions | Valier's own words |
 | `src/main/lang/embers_forged.lang` | Forged tools, parts and traits | Valier's own words |
 | `src/main/lang/embers_ev.lang` | Embers, EV age | Valier's own words |
 | `src/main/lang/embers_iv.lang` | Embers, IV age | Valier's own words |
@@ -466,5 +467,80 @@ Confluence Circles: every block, item and fluid texture (stone, inlays, joints, 
 - `textures/items/confluence/sigil_tempering.png`
 - `textures/items/confluence/sigil_veinsight.png`
 - `textures/items/confluence/ward_focus.png`
+
+### `tools/gen_textures_alchemy.py` (71 files)
+Confluence Alchemy: the Athanor (casing, controller, 13 coils, six hatches), Conjoining Vessel, Vapour Censer, essence and Muddied Essence fluids, Anima, Emberglass, Kindled Cores, aspect salts, Ampoule and Essence Oil.
+
+- `textures/blocks/confluence/athanor_casing.png`
+- `textures/blocks/confluence/athanor_coil_astralite.png`
+- `textures/blocks/confluence/athanor_coil_confluent.png`
+- `textures/blocks/confluence/athanor_coil_cosmic_sunsteel.png`
+- `textures/blocks/confluence/athanor_coil_dawnforged.png`
+- `textures/blocks/confluence/athanor_coil_dawnstone.png`
+- `textures/blocks/confluence/athanor_coil_duskmetal.png`
+- `textures/blocks/confluence/athanor_coil_eventide.png`
+- `textures/blocks/confluence/athanor_coil_nova.png`
+- `textures/blocks/confluence/athanor_coil_spacetime.png`
+- `textures/blocks/confluence/athanor_coil_starforged.png`
+- `textures/blocks/confluence/athanor_coil_starmetal.png`
+- `textures/blocks/confluence/athanor_coil_sunsteel.png`
+- `textures/blocks/confluence/athanor_coil_transcendent.png`
+- `textures/blocks/confluence/athanor_front.png`
+- `textures/blocks/confluence/athanor_hatch_ember.png`
+- `textures/blocks/confluence/athanor_hatch_fluid_in.png`
+- `textures/blocks/confluence/athanor_hatch_fluid_out.png`
+- `textures/blocks/confluence/athanor_hatch_item_in.png`
+- `textures/blocks/confluence/athanor_hatch_item_out.png`
+- `textures/blocks/confluence/athanor_hatch_kindling.png`
+- `textures/blocks/confluence/conjoining_vessel_side.png`
+- `textures/blocks/confluence/conjoining_vessel_top.png`
+- `textures/blocks/confluence/essence_flow.png`
+- `textures/blocks/confluence/essence_flow.png.mcmeta`
+- `textures/blocks/confluence/essence_still.png`
+- `textures/blocks/confluence/essence_still.png.mcmeta`
+- `textures/blocks/confluence/muddied_essence_flow.png`
+- `textures/blocks/confluence/muddied_essence_flow.png.mcmeta`
+- `textures/blocks/confluence/muddied_essence_still.png`
+- `textures/blocks/confluence/muddied_essence_still.png.mcmeta`
+- `textures/blocks/confluence/vapour_censer_side.png`
+- `textures/blocks/confluence/vapour_censer_top.png`
+- `textures/items/confluence/anima.png`
+- `textures/items/confluence/confluence_ampoule.png`
+- `textures/items/confluence/core_astralite.png`
+- `textures/items/confluence/core_confluent.png`
+- `textures/items/confluence/core_cosmic_sunsteel.png`
+- `textures/items/confluence/core_dawnforged.png`
+- `textures/items/confluence/core_dawnstone.png`
+- `textures/items/confluence/core_duskmetal.png`
+- `textures/items/confluence/core_eventide.png`
+- `textures/items/confluence/core_nova.png`
+- `textures/items/confluence/core_spacetime.png`
+- `textures/items/confluence/core_starforged.png`
+- `textures/items/confluence/core_starmetal.png`
+- `textures/items/confluence/core_sunsteel.png`
+- `textures/items/confluence/core_transcendent.png`
+- `textures/items/confluence/emberglass.png`
+- `textures/items/confluence/essence_oil.png`
+- `textures/items/confluence/salt_aevitas.png`
+- `textures/items/confluence/salt_alcara.png`
+- `textures/items/confluence/salt_armara.png`
+- `textures/items/confluence/salt_bootes.png`
+- `textures/items/confluence/salt_copper.png`
+- `textures/items/confluence/salt_dawnstone.png`
+- `textures/items/confluence/salt_discidia.png`
+- `textures/items/confluence/salt_evorsio.png`
+- `textures/items/confluence/salt_fornax.png`
+- `textures/items/confluence/salt_gelu.png`
+- `textures/items/confluence/salt_horologium.png`
+- `textures/items/confluence/salt_iron.png`
+- `textures/items/confluence/salt_lead.png`
+- `textures/items/confluence/salt_lucerna.png`
+- `textures/items/confluence/salt_mineralis.png`
+- `textures/items/confluence/salt_octans.png`
+- `textures/items/confluence/salt_pelotrum.png`
+- `textures/items/confluence/salt_silver.png`
+- `textures/items/confluence/salt_ulteria.png`
+- `textures/items/confluence/salt_vicio.png`
+- `textures/items/confluence/salt_vorux.png`
 
 <!-- generated:end -->
