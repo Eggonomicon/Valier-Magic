@@ -43,14 +43,18 @@ public final class SorceryWailaProvider implements IWailaDataProvider {
             com.valier.magic.sorcery.machine.TileStarlightNode.class,
             com.valier.magic.sorcery.machine.TileCrystalPool.class,
             com.valier.magic.sorcery.machine.TileObservatory.class,
-            com.valier.magic.sorcery.machine.TileAstralGateway.class }) registrar.registerNBTProvider(p, c);
+            com.valier.magic.sorcery.machine.TileAstralGateway.class,
+            com.valier.magic.sorcery.athanor.TileLensHatch.class,
+            com.valier.magic.sorcery.athanor.TileStarRetort.class }) registrar.registerNBTProvider(p, c);
         for (Class<?> c : new Class<?>[] { BlockLuminousTable.class, BlockStarlightGenerator.class,
             BlockLightwell.class, BlockStarlightLens.class, BlockRockCrystalOre.class, BlockAquamarineOre.class,
             com.valier.magic.sorcery.machine.BlockAttunementAltar.class,
             com.valier.magic.sorcery.machine.BlockRitualPedestal.class,
             com.valier.magic.sorcery.machine.BlockStarlightNode.class,
             com.valier.magic.sorcery.machine.BlockLuvMachine.class,
-            com.valier.magic.sorcery.machine.BlockAstralGateway.class }) registrar.registerBodyProvider(p, c);
+            com.valier.magic.sorcery.machine.BlockAstralGateway.class,
+            com.valier.magic.sorcery.athanor.BlockLensHatch.class,
+            com.valier.magic.sorcery.athanor.BlockStarRetort.class }) registrar.registerBodyProvider(p, c);
     }
 
     @Override
