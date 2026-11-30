@@ -613,6 +613,7 @@
    "y": 384,
    "requires": [
     "alchemy.dawnstone_oreberry",
+    "alchemy.sky_berries",
     "confluence.ring_2"
    ],
    "tasks": [
@@ -635,6 +636,202 @@
        "id": "dreamcraft:CoinDarkWizardI",
        "damage": 0,
        "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.star_retort",
+   "name": "§6A Flask of Stars",
+   "desc": "§eGoal:§r Build a Star Retort.\n\n1. Put a Constellation Paper in it to name the constellation, and a Rock Crystal or a star fraction.\n2. Under that constellation's sky it distils one salt every 20 seconds (the major five only).\n\nCodex: The Star Retort",
+   "icon": {
+    "id": "valiermagic:star_retort",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 216,
+   "y": 336,
+   "requires": [
+    "alchemy.athanor"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:star_retort",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.lens_hatch",
+   "name": "§6The Athanor's Eye",
+   "desc": "§eGoal:§r Make a Starlight Lens Hatch.\n\n1. Swap it for a casing on top of the Athanor, where it sees the sky.\n2. Programmed circuit 3 and a Constellation Paper in an input bus: Distillation, only under that constellation.\n\nCodex: Distillation",
+   "icon": {
+    "id": "valiermagic:starlight_lens_hatch",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 312,
+   "y": 336,
+   "requires": [
+    "alchemy.athanor"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:starlight_lens_hatch",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.lattice",
+   "name": "§6A Lattice of Stars",
+   "desc": "§eGoal:§r Join an Attunement Lattice.\n\n1. Four plates of an age's alloy, two salts of one star aspect and Quintessence, by Conjunction.\n\nCodex: Attunement Lattices",
+   "icon": {
+    "id": "valiermagic:attunement_lattice",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 408,
+   "y": 336,
+   "requires": [
+    "alchemy.emberglass",
+    "alchemy.lens_hatch"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:attunement_lattice",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.crystal_garden",
+   "name": "§6Crystal Garden",
+   "desc": "§eGoal:§r Grow Aquamarina.\n\n1. Breed Sapphirum with Glowing Coral over a Block of Aquamarine.\n\nCodex: Sky Crops",
+   "icon": {
+    "id": "valiermagic:sorcery_component",
+    "damage": 5,
+    "count": 1
+   },
+   "x": 264,
+   "y": 432,
+   "requires": [
+    "alchemy.calcination"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:sorcery_component",
+       "damage": 5
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.sky_berries",
+   "name": "§6Sky Metal Berries",
+   "desc": "§eGoal:§r Grow a Starmetal Oreberry.\n\n1. Breed an Iron Oreberry with Shimmerleaf over a block of Starmetal. Each berry smelts into a Starmetal nugget.\n\nCodex: Sky Crops",
+   "icon": {
+    "id": "valiermagic:sorcery_component",
+    "damage": 4,
+    "count": 1
+   },
+   "x": 408,
+   "y": 432,
+   "requires": [
+    "alchemy.crystal_garden"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:sorcery_component",
+       "damage": 4
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
       }
      ]
     }

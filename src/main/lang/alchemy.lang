@@ -228,3 +228,19 @@ fluid.fraction_bright=Bright Fraction
 fluid.fraction_ashen=Ashen Fraction
 fluid.elixir_base=Elixir Base
 fluid.oil_base=Oil Base
+
+# ---- Codex: Sorcery's 1.2 pieces (Sorcery's lines, Embers' layout), rows 12 and 13
+valiermagic.research.confluence.infusion.4=The star infusions (a star salt with an ember salt): Discidia and Iron, Keen (+10% damage a power); Evorsio and Dawnstone, Swift Dig; Armara and Lead, Bulwark (arrows and blows softer); Aevitas and Silver, Mending. Self: Lucerna and Silver, Starlit Eyes; Vicio and Copper, Fleetfoot; Armara and Iron, Starward. All need an HV heartstone.
+valiermagic.research.confluence.star_distillation=Distillation
+valiermagic.research.confluence.star_distillation.1=The Athanor's eye is the Starlight Lens Hatch: it drinks the night sky and the network's starlight, and the stars above it decide what Distillation can make.
+valiermagic.research.confluence.star_distillation.2=Programmed circuit 3: a Constellation Paper in an input bus names the constellation and is never used. A Rock Crystal distils into one salt of it, or 250 mB of its star fraction into four. Only at night, with that constellation in tonight's sky over a lens that sees it, and on coils of the aspect's age.
+valiermagic.research.confluence.star_retort=The Star Retort
+valiermagic.research.confluence.star_retort.1=A flask that turns a crystal into one constellation's salt under its own sky. A paper names the constellation. It distils the major five only, a salt every 20 seconds; pipes feed it from the top and sides and take salts from the bottom.
+valiermagic.research.confluence.attunement_lattices=Attunement Lattices
+valiermagic.research.confluence.attunement_lattices.1=Four plates of an age's alloy, two salts of one star aspect and Quintessence, by Conjunction: an Attunement Lattice, the star half of later gear, carrying its aspect as a Kindled Core carries an ember aspect.
+valiermagic.research.confluence.star_fractions=Star Fractions
+valiermagic.research.confluence.star_fractions.1=GT's distillation tower splits liquid starlight into three fractions: Dawn (the major five), Dusk (the weak seven) and Midnight (the minor four, from EV), with a little Stardust. The Distillery gives one fraction at a time.
+valiermagic.research.confluence.star_fractions.2=The Star Retort and the Athanor turn a fraction into one constellation's salt, only under its sky, four times as much as a crystal gives. A Large Chemical Reactor makes elixir bases from them: Dawn or Dusk with Glycerol, Midnight with Seed Oil.
+valiermagic.research.confluence.sky_crops=Sky Crops
+valiermagic.research.confluence.sky_crops.1=Three sky crops grow from what GTNH farmers already breed. Each needs its material's block under it to mature, and gives a little: a Starmetal Oreberry, an Aquamarine Sliver, a small Rock Crystal. A slow second source; mining and GT processing stay better.
+valiermagic.research.confluence.sky_crops.starmetal=The Starmetal Oreberry: breed an Iron Oreberry with Shimmerleaf over a block of Starmetal. Aquamarina: Sapphirum and Glowing Coral over a Block of Aquamarine. Petrastra: Diareed and Stone Lily over a Block of Rock Crystal.
