@@ -5,11 +5,10 @@ import java.util.List;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.valier.magic.embers.forged.ForgedTools;
-
 /**
- * Eternal: the Starlight art's UV step for the Ember art's forged tools (the user's decision). On the Celestial
- * Crafting Altar, a forged tool at Reinforced III in the middle of the grid, ringed by
+ * Eternal: the Starlight art's UV step for the Ember art's forged tools (the user's decision), and from 1.3 for every
+ * piece of Confluence gear (plate armour, weapons, the gauntlet). On the Celestial Crafting Altar, a forged tool or a
+ * Confluence piece at Reinforced III in the middle of the grid, ringed by
  *
  * <pre>
  *   C F C      C  a UV circuit (circuitSuperconductor)
@@ -17,7 +16,8 @@ import com.valier.magic.embers.forged.ForgedTools;
  *   C F C      P  an Eventide plate (the UV age alloy; Neutronium if Eventide isn't in the pack)
  * </pre>
  *
- * becomes Eternal ({@link ForgedTools#withEternal}): unbreakable from then on, through any part swap. It draws
+ * becomes Eternal ({@link com.valier.magic.confluence.gear.ConfluenceGear#withEternal}): unbreakable from then on,
+ * through any part swap. It draws
  * {@value #STARLIGHT} starlight and {@value #EMBER} ember over {@value #TICKS} ticks, a little each tick, so the
  * altar (16,000 starlight) needs feeding while it works: a Starlight Collector or Celestial Array, and ember
  * emitters. Short of either it pauses and keeps its progress.
@@ -51,7 +51,11 @@ public final class EternalCraft {
 
     /** Whether the grid (cells 0-8) is the Eternal pattern around a tool that can become Eternal. */
     public static boolean matches(ItemStack[] grid) {
-        if (grid == null || grid.length < 9 || ForgedTools.withEternal(grid[TOOL]) == null) return false;
+        if (grid == null || grid.length < 9
+            || com.valier.magic.confluence.gear.ConfluenceGear.withEternal(grid[TOOL]) == null) return false; // 1.3:
+                                                                                                              // any
+                                                                                                              // Confluence
+                                                                                                              // piece
         for (int i : CIRCUITS) if (!isOre(grid[i], CIRCUIT)) return false;
         String plate = plate();
         for (int i : PLATES) if (!isOre(grid[i], plate)) return false;

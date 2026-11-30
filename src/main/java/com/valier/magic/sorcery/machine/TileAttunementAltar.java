@@ -165,9 +165,7 @@ public class TileAttunementAltar extends TileEntity
      * lattice slot it takes the lattice's star aspect as its attunement, at the lattice's age.
      */
     public static boolean isGear(ItemStack s) {
-        return s != null && (s.getItem() instanceof com.valier.magic.confluence.gear.ItemConfluencePlate
-            || s.getItem() instanceof com.valier.magic.confluence.gear.ItemConfluenceGauntlet
-            || com.valier.magic.embers.forged.ForgedTools.isTool(s));
+        return com.valier.magic.confluence.gear.ConfluenceGear.isGear(s);
     }
 
     public static boolean isLattice(ItemStack s) {
