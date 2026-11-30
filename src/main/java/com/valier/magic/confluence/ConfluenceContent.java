@@ -37,7 +37,7 @@ public final class ConfluenceContent {
     };
 
     public static Block stone, emberInlay, plinth, joint, hatch, cluster, testStarInlay;
-    public static Item heartstone, sigil, focus, wardFocus, crystal, coldStarShard;
+    public static Item heartstone, sigil, focus, wardFocus, crystal, coldStarShard, aspectSalt;
 
     /** Embers' rite sigils, by metadata. */
     public static final String[] SIGILS = { "fusion", "hearthward", "tempering", "greening", "lodestar", "kindling",
@@ -92,6 +92,8 @@ public final class ConfluenceContent {
             Content.item(
                 new Item().setUnlocalizedName("valiermagic.cold_star_shard")
                     .setTextureName("valiermagic:confluence/cold_star_shard")));
+        // 1.2: one salt per aspect (meta = Aspect ordinal); ember salts from Calcination, star salts from Distillation
+        aspectSalt = tab(Content.item(new ItemMeta("aspect_salt", "salt_", aspectIds())));
         Quintessence.register();
         // until Sorcery's star inlays are in this build, the self-tests lay rings with a stand-in
         if (SelfTests.ENABLED && GameRegistry.findBlock(ValierMagic.MODID, "star_inlay") == null) testStarInlay = tab(
@@ -106,6 +108,13 @@ public final class ConfluenceContent {
         GameRegistry.registerTileEntity(TileConfluenceStone.class, ValierMagic.MODID + ".confluence_stone");
         GameRegistry.registerTileEntity(TilePlinth.class, ValierMagic.MODID + ".focus_plinth");
         GameRegistry.registerTileEntity(TileConfluenceHatch.class, ValierMagic.MODID + ".confluence_hatch");
+    }
+
+    static String[] aspectIds() {
+        com.valier.magic.confluence.alchemy.Aspect[] v = com.valier.magic.confluence.alchemy.Aspect.values();
+        String[] out = new String[v.length];
+        for (int i = 0; i < v.length; i++) out[i] = v[i].id;
+        return out;
     }
 
     /** Sorcery's star inlay block, or the self-tests' stand-in, or null. */
