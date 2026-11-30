@@ -401,7 +401,7 @@ Sorcery: the textures its block models use.
 - `textures/models/sorcery/crystal_celestial.png`
 - `textures/models/sorcery/glow.png`
 
-### `tools/gen_textures_sorcery_confluence.py` (36 files)
+### `tools/gen_textures_sorcery_confluence.py` (40 files)
 Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 
 - `textures/blocks/sorcery/confluence/star_inlay_rock_crystal.png`
@@ -409,9 +409,11 @@ Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 - `textures/blocks/sorcery/confluence/star_inlay_starmetal.png`
 - `textures/entity/sorcery/aurora_serpent.png`
 - `textures/entity/sorcery/cinder_warden.png`
+- `textures/entity/sorcery/dim_warden.png`
 - `textures/entity/sorcery/dissonant.png`
 - `textures/entity/sorcery/forge_father.png`
 - `textures/entity/sorcery/hollow_colossus.png`
+- `textures/entity/sorcery/last_light.png`
 - `textures/entity/sorcery/starfallen_knight.png`
 - `textures/entity/sorcery/starless.png`
 - `textures/entity/sorcery/twin_ember.png`
@@ -434,8 +436,10 @@ Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 - `textures/items/sorcery/confluence/focus_weather_storm_focus.png`
 - `textures/items/sorcery/confluence/trophy_aurora_scale.png`
 - `textures/items/sorcery/confluence/trophy_colossus_gear.png`
+- `textures/items/sorcery/confluence/trophy_dim_warden_key.png`
 - `textures/items/sorcery/confluence/trophy_dissonant_shard.png`
 - `textures/items/sorcery/confluence/trophy_forge_fathers_hammerhead.png`
+- `textures/items/sorcery/confluence/trophy_last_light.png`
 - `textures/items/sorcery/confluence/trophy_starfallen_crest.png`
 - `textures/items/sorcery/confluence/trophy_starless_core.png`
 - `textures/items/sorcery/confluence/trophy_twin_heart.png`

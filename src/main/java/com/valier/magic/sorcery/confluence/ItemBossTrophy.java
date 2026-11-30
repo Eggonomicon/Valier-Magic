@@ -25,10 +25,12 @@ public class ItemBossTrophy extends Item {
 
     /** By meta, in boss order HV to UEV. */
     public static final String[] NAMES = { "wardens_heart", "starfallen_crest", "twin_heart", "colossus_gear",
-        "dissonant_shard", "starless_core", "aurora_scale", "forge_fathers_hammerhead" };
+        "dissonant_shard", "starless_core", "aurora_scale", "forge_fathers_hammerhead", "dim_warden_key",
+        "last_light" };
     /** Ore dictionary names, by meta. */
     public static final String[] ORES = { "trophyCinderWarden", "trophyStarfallenKnight", "trophyTwinLights",
-        "trophyHollowColossus", "trophyDissonant", "trophyStarless", "trophyAuroraSerpent", "trophyForgeFather" };
+        "trophyHollowColossus", "trophyDissonant", "trophyStarless", "trophyAuroraSerpent", "trophyForgeFather",
+        "trophyDimWarden", "trophyLastLight" };
 
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;

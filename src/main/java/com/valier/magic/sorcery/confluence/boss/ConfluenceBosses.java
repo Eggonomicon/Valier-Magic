@@ -120,6 +120,14 @@ public final class ConfluenceBosses {
             BossDef.Sky.ANY,
             "reawakened_core",
             w -> one(new EntityForgeFather(w)));
+        // the realm's (1.5): no Calling; the realm spawns them in their arenas (summon(...) with the realm's team)
+        realm("dim_warden", 11, "UIV", 5000, 34, 0.55f, 8, w -> one(new EntityDimWarden(w)));
+        realm("last_light", 13, "UXV", 8000, 40, 0.60f, 9, w -> one(new EntityLastLight(w)));
+    }
+
+    private static void realm(String id, int age, String ageName, float hp, float dmg, float armour, int trophy,
+        java.util.function.Function<World, EntityConfluenceBoss[]> f) {
+        DEFS.put(id, new BossDef(id, age, ageName, hp, dmg, armour, trophy, BossDef.Sky.ANY, new String[0], f, true));
     }
 
     private static void def(String id, int age, String ageName, float hp, float dmg, float armour, int trophy,

@@ -57,6 +57,23 @@ public final class SorceryConfluence {
         EntityRegistry.registerModEntity(EntityAuroraSerpent.class, "boss_aurora_serpent", id++, mod, 128, 2, true);
         EntityRegistry.registerModEntity(EntityForgeFather.class, "boss_forge_father", id++, mod, 96, 2, true);
         EntityRegistry.registerModEntity(EntityBossBolt.class, "boss_bolt", id++, mod, 64, 5, true);
+        // 1.5: the realm's star bosses (ids after the bolt's, so saved worlds keep theirs)
+        EntityRegistry.registerModEntity(
+            com.valier.magic.sorcery.confluence.boss.EntityDimWarden.class,
+            "boss_dim_warden",
+            id++,
+            mod,
+            96,
+            2,
+            true);
+        EntityRegistry.registerModEntity(
+            com.valier.magic.sorcery.confluence.boss.EntityLastLight.class,
+            "boss_last_light",
+            id++,
+            mod,
+            96,
+            2,
+            true);
 
         MinecraftForge.EVENT_BUS.register(new Events());
         com.valier.magic.sorcery.confluence.sky.SkyRiteEvents sky = new com.valier.magic.sorcery.confluence.sky.SkyRiteEvents();

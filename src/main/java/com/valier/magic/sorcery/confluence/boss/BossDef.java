@@ -28,9 +28,17 @@ public final class BossDef {
     /** The Calling's foci, as ItemRiteFocus metas (negative: an item named by {@link #fociNames}). */
     public final String[] fociNames;
     final Function<World, EntityConfluenceBoss[]> factory;
+    /** A realm boss (1.5): it lives in the Confluence Realm and has no Calling. */
+    public final boolean realm;
 
     BossDef(String id, int age, String ageName, float health, float damage, float armour, int trophyMeta, Sky sky,
         String[] fociNames, Function<World, EntityConfluenceBoss[]> factory) {
+        this(id, age, ageName, health, damage, armour, trophyMeta, sky, fociNames, factory, false);
+    }
+
+    BossDef(String id, int age, String ageName, float health, float damage, float armour, int trophyMeta, Sky sky,
+        String[] fociNames, Function<World, EntityConfluenceBoss[]> factory, boolean realm) {
+        this.realm = realm;
         this.id = id;
         this.age = age;
         this.ageName = ageName;

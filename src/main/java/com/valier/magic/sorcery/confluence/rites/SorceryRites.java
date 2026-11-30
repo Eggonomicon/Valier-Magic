@@ -27,7 +27,8 @@ public final class SorceryRites {
         ConfluenceRites.register(new TimeRite(false)); // Duskcall, IV
         ConfluenceRites.register(new ConstellationVigilRite()); // ZPM
         ConfluenceRites.register(new TimelessVigilRite()); // UIV (1.5)
-        for (BossDef d : ConfluenceBosses.all()) ConfluenceRites.register(new CallingRite(d)); // HV to UEV
+        for (BossDef d : ConfluenceBosses.all()) if (!d.realm) ConfluenceRites.register(new CallingRite(d)); // HV to
+                                                                                                             // UEV
         ConfluenceRites.setStarIntake(SorceryRites::starIntake);
     }
 
