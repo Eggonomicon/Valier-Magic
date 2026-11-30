@@ -7,10 +7,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
+import com.valier.magic.confluence.CrossMod;
 import com.valier.magic.material.MagicMaterial;
 import com.valier.magic.material.MagicMaterials;
 import com.valier.magic.sorcery.SorceryItems;
 import com.valier.magic.sorcery.ValierSorcery;
+import com.valier.magic.sorcery.confluence.boss.ConfluenceBosses;
 import com.valier.magic.sorcery.item.ItemComponent;
 
 import cpw.mods.fml.common.Loader;
@@ -21,7 +23,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
  * Starmetal, GT plates); the Calling foci in a GT assembler at their age's voltage, with that age's Valier alloy plates
  * and circuits.
  */
-final class ConfluenceRecipes {
+public final class ConfluenceRecipes {
 
     private ConfluenceRecipes() {}
 
@@ -96,7 +98,8 @@ final class ConfluenceRecipes {
                 plate(MagicMaterial.DAWNFORGED_STEEL, 4),
                 circuits(6, 2),
                 motive,
-                first("gearGtHSSG", 2)));
+                first("gearGtHSSG", 2),
+                tie(GAIA_SPIRIT, ConfluenceBosses.trophy("twin_lights"))));
         all.add(
             new Focus(
                 7,
@@ -105,7 +108,14 @@ final class ConfluenceRecipes {
                 starFocus,
                 plate(MagicMaterial.NOVA_ALLOY, 2),
                 circuits(7, 1)));
-        all.add(new Focus(8, "starmetal_lens_focus", plate(MagicMaterial.EVENTIDE, 4), circuits(8, 2), n(lens, 4)));
+        all.add(
+            new Focus(
+                8,
+                "starmetal_lens_focus",
+                plate(MagicMaterial.EVENTIDE, 4),
+                circuits(8, 2),
+                n(lens, 4),
+                tie(PRIMORDIAL_PEARL, ConfluenceBosses.trophy("dissonant"))));
         all.add(
             new Focus(
                 9,
@@ -181,6 +191,24 @@ final class ConfluenceRecipes {
                 .eut((int) Math.min(Integer.MAX_VALUE, gregtech.api.enums.GTValues.VP[f.tier]))
                 .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
         }
+    }
+
+    /**
+     * The deep ties (confluence.crossMod = deep): Botania's Gaia Spirit at LuV, Thaumcraft's Primordial Pearl at UV.
+     */
+    public static final String GAIA_SPIRIT = "Botania:manaResource:5",
+        PRIMORDIAL_PEARL = "Thaumcraft:ItemEldritchObject:3";
+
+    /**
+     * The deep tie's item (Embers' {@link CrossMod}: the other magic mod's material), or on the light path (or when
+     * that
+     * mod left the pack) the Valier route: the previous age's boss trophy.
+     */
+    static Object tie(String id, ItemStack light) {
+        Object o = CrossMod.tie(id);
+        if (o instanceof ItemStack s) return n(s, 1);
+        if (o instanceof String ore) return first(ore, 1);
+        return light;
     }
 
     private static Object plate(MagicMaterial m, int n) {

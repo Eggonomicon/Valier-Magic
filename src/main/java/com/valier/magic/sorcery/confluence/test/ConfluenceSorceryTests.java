@@ -59,6 +59,7 @@ public final class ConfluenceSorceryTests {
         SelfTests.register("sorcery.c11.bosses", Bosses::new);
         SelfTests.register("sorcery.c11.bossperf", BossPerf::new);
         SelfTests.register("sorcery.c11.rites", RiteTests::new);
+        SelfTests.register("sorcery.c11.stone", StoneTests::new);
     }
 
     // ------------------------------------------------------------------ the arena

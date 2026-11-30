@@ -55,7 +55,7 @@ final class ConstellationVigilRite extends SorceryRite {
         if (!same(centre, focus("vigil_focus"))) return false;
         int gems = 0;
         for (ItemStack s : foci) {
-            if (s == null) continue;
+            if (s == null || ward(s)) continue;
             if (!(s.getItem() instanceof ItemConstellationGem)) return false;
             gems++;
         }
@@ -81,6 +81,11 @@ final class ConstellationVigilRite extends SorceryRite {
     public String blocked(ICircle c, EntityPlayer starter) {
         if (c.world().provider.hasNoSky) return "the Constellation Vigil needs a dimension with a sky";
         return null;
+    }
+
+    @Override
+    public boolean takesFoci() {
+        return false; // a Vigil reads its gems and never takes them
     }
 
     @Override
