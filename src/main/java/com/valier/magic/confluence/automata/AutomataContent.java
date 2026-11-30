@@ -53,8 +53,15 @@ public final class AutomataContent {
         Automata.registerJob(Aspect.EVORSIO, Aspect.LEAD, new EmberSpirits.Breaker());
     }
 
-    /** init: the lantern's and the bell's recipes. */
-    public static void crafting() {
+    /** init: recipes; WAILA's entity lines for automata and the companion. */
+    public static void init() {
+        crafting();
+        if (cpw.mods.fml.common.Loader.isModLoaded("Waila")) cpw.mods.fml.common.event.FMLInterModComms
+            .sendMessage("Waila", "register", "com.valier.magic.confluence.compat.AutomataWaila.callbackRegister");
+    }
+
+    /** The lantern's and the bell's recipes, and the automata's. */
+    static void crafting() {
         ItemStack glass = new ItemStack(AthanorContent.emberglass), q = new ItemStack(ConfluenceContent.crystal);
         com.valier.magic.embers.recipe.EmbersRecipes
             .shaped(new ItemStack(Companions.bell), "DGD", "GQG", " D ", 'D', "plateDawnstone", 'G', glass, 'Q', q);
@@ -126,6 +133,7 @@ public final class AutomataContent {
                     if (held.stackSize <= 0) p.inventory.setInventorySlotContents(p.inventory.currentItem, null);
                 }
                 p.addChatMessage(new ChatComponentTranslation(why == null ? "valiermagic.lantern.bound" : why));
+                if (why == null) com.valier.magic.codex.Codex.event(p, "confluence.lantern.bound");
                 return true;
             }
             return false;

@@ -143,6 +143,30 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
         return a == null ? null : Automata.kind(a);
     }
 
+    public String kindId() {
+        return kind;
+    }
+
+    public double storedEmber() {
+        return bufEmber;
+    }
+
+    public double storedStar() {
+        return bufStar;
+    }
+
+    /** The owner's name (from the server's profile cache), or the start of their id. */
+    public String ownerName() {
+        if (owner == null) return "";
+        net.minecraft.server.MinecraftServer s = net.minecraft.server.MinecraftServer.getServer();
+        com.mojang.authlib.GameProfile g = s == null ? null
+            : s.func_152358_ax()
+                .func_152652_a(owner);
+        return g != null ? g.getName()
+            : owner.toString()
+                .substring(0, 8);
+    }
+
     public boolean isEscort() {
         return workplace == null;
     }

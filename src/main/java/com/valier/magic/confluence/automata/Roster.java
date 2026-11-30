@@ -207,6 +207,7 @@ public final class Roster extends WorldSavedData {
         w.spawnEntityInWorld(e);
         r.added(p.getUniqueID(), e.getUniqueID(), b.age, w.provider.dimensionId, cx, cz);
         deployed++;
+        com.valier.magic.codex.Codex.event(p, "confluence.automaton.out");
         return null;
     }
 
@@ -310,6 +311,7 @@ public final class Roster extends WorldSavedData {
         if (held.stackSize <= 0) p.inventory.setInventorySlotContents(p.inventory.currentItem, one);
         else if (!p.inventory.addItemStackToInventory(one)) p.dropPlayerItemWithRandomChoice(one, false);
         kindled++;
+        com.valier.magic.codex.Codex.event(p, "confluence.automaton.kindled");
         return null;
     }
 

@@ -60,7 +60,7 @@ public final class ConfluenceModule implements Module {
         registerRites();
         com.valier.magic.confluence.alchemy.EmbersInfusions.register();
         com.valier.magic.confluence.gear.GearContent.init();
-        com.valier.magic.confluence.automata.AutomataContent.crafting();
+        com.valier.magic.confluence.automata.AutomataContent.init();
         MinecraftForge.EVENT_BUS.register(com.valier.magic.confluence.alchemy.InfusionEvents.INSTANCE);
         FMLCommonHandler.instance()
             .bus()
