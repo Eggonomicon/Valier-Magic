@@ -23,4 +23,9 @@ public interface IAutomatonView {
     boolean take(double ember, double starlight, boolean simulate);
 
     NBTTagCompound data();
+
+    /** The automaton's Dock inventory (seeds in, harvests out), or null without a Dock. */
+    default net.minecraft.inventory.IInventory dock() {
+        return null;
+    }
 }
