@@ -69,6 +69,9 @@ public final class ConfluenceSorceryTests {
         TestArea.keepLoaded(w, (x - r - 48) >> 4, (z - r - 48) >> 4, (x + r + 48) >> 4, (z + r + 48) >> 4);
         TestArea.fill(w, x - r, y - 1, z - r, x + r, y - 1, z + r, Blocks.stone, 0);
         TestArea.fill(w, x - r, y, z - r, x + r, y + 24, z + r, Blocks.air, 0);
+        // ArchaicFix (GTNH) defers light updates to the next light query nearby: ask now, so the platform's lighting
+        // runs here and not inside the first boss's first update (its brightness check paid 53 to 122 ms for it)
+        w.getLightBrightness(x, y + 1, z);
     }
 
     static void hold(WorldServer w, int x, int z, int r) {
@@ -610,13 +613,11 @@ public final class ConfluenceSorceryTests {
                     st[1],
                     st[2]));
             check(st[0] < 1.0, String.format("four bosses fighting cost under 1 ms a tick together (%.3f ms)", st[0]));
-            // A lone slow update (no GC, no chunk loaded) is a JVM stall that lands on whatever runs (seen about once
-            // in
-            // three runs, always a boss's first updates; the watchdog logs where); two or more would be a real cost.
+            // (the lone slow first update seen in 1.1.1 was the platform's deferred lighting; platform() runs it now)
             check(
-                slow - gcSlow <= 1,
+                slow == gcSlow,
                 String.format(
-                    "at most one lone boss update of 10 ms or more in the minute, GC pauses aside (worst tick %.2f ms; %d slow, %d of them GC)",
+                    "no boss update took 10 ms or more, GC pauses aside (worst tick %.2f ms; %d slow, %d of them GC)",
                     st[2],
                     slow,
                     gcSlow));
