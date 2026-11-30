@@ -119,6 +119,7 @@ public final class ConfluenceModule implements Module {
         ConfluenceRites.register(new com.valier.magic.confluence.automata.CompanionRite());
         // 1.5
         ConfluenceRites.register(new Worldbridge());
+        ConfluenceRites.register(new com.valier.magic.confluence.realm.AscensionRite());
     }
 
     private static CommonProxy makeProxy() {

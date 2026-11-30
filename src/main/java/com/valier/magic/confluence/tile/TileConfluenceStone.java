@@ -485,7 +485,10 @@ public class TileConfluenceStone extends TileBase
     }
 
     private double discount() {
-        return Math.max(0.6, 1 - 0.1 * coven());
+        double d = Math.max(0.6, 1 - 0.1 * coven());
+        // an Ascendant's circles run at half cost in their team's own claims
+        if (owner != null && com.valier.magic.confluence.realm.Ascension.halfCost(this)) d *= 0.5;
+        return d;
     }
 
     // ------------------------------------------------------------------------------------------------ hands
