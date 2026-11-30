@@ -47,6 +47,10 @@ public final class AutomataContent {
         lantern.setCreativeTab(ConfluenceContent.TAB);
         GameRegistry.registerTileEntity(TileSpiritLantern.class, ValierMagic.MODID + ".spirit_lantern");
         Automata.registerJob(Aspect.VICIO, Aspect.COPPER, new Courier());
+        Automata.registerJob(Aspect.OCTANS, Aspect.COPPER, new EmberSpirits.Pourer());
+        Automata.registerJob(Aspect.FORNAX, Aspect.DAWNSTONE, new EmberSpirits.Stoker());
+        Automata.registerJob(Aspect.HOROLOGIUM, Aspect.IRON, new EmberSpirits.Hand());
+        Automata.registerJob(Aspect.EVORSIO, Aspect.LEAD, new EmberSpirits.Breaker());
     }
 
     /** The Spirit Lantern block; meta = age - 2. */
