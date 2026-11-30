@@ -49,6 +49,7 @@ public final class ConfluenceModule implements Module {
         com.valier.magic.confluence.athanor.AthanorContent.register(); // 1.2
         com.valier.magic.confluence.alchemy.AlchemyContent.register();
         com.valier.magic.confluence.gear.GearContent.register(); // 1.3
+        com.valier.magic.confluence.automata.AutomataContent.register(); // 1.4
         MinecraftForge.EVENT_BUS.register(AreaEffects.EVENTS);
         if (SelfTests.ENABLED) com.valier.magic.confluence.test.ConfluenceTests.register();
         proxy.preInit();
