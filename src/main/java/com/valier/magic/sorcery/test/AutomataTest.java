@@ -130,6 +130,9 @@ final class AutomataTest {
                 && !discidia.worker(),
             "Armara works or escorts; Discidia only escorts");
         check(com.valier.magic.confluence.automata.Companions.boon != null, "the companion's boon hook is Sorcery's");
+        check(
+            com.valier.magic.confluence.automata.Roster.ownerStarlight != null,
+            "escorts draw starlight from their owner's Star Vessels");
         int boons = 0;
         WorldServer w = DimensionManager.getWorld(0);
         int cx = SelfTest.CX + 138, cz = SelfTest.CZ;

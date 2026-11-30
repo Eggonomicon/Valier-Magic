@@ -59,6 +59,8 @@ public final class Companions {
     }
 
     public static final String OWNER = "Owner", STAR = "Star", EMBER = "Ember", LEVEL = "Level", OUT = "Out";
+    /** Companions out, by owner (server side). */
+    static final java.util.Map<UUID, EntityCompanion> OUT_NOW = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static void register() {
         bell = Content.item(new ItemCompanionBell("companion_bell"));
@@ -74,6 +76,11 @@ public final class Companions {
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
             .register(new Events());
+        // the bell's sockets work for its owner while the companion is out
+        SocketEvents.EXTRA_HOSTS.add(p -> {
+            EntityCompanion c = find(p);
+            return c == null ? null : c.bellIn(p);
+        });
     }
 
     static NBTTagCompound tag(ItemStack s) {
@@ -136,9 +143,15 @@ public final class Companions {
             return s;
         }
 
+        /** One socket at HV, up to four from LuV. */
         @Override
         public int hostTier(ItemStack s) {
-            return Math.max(0, level(s));
+            return Math.max(0, Math.min(3, level(s) - 3));
+        }
+
+        @Override
+        public boolean socketsWork(ItemStack s) {
+            return level(s) >= 3;
         }
 
         @Override
@@ -165,16 +178,19 @@ public final class Companions {
         c.setup(p.getUniqueID(), t.getString(STAR), t.getString(EMBER), t.getInteger(LEVEL));
         c.setPosition(p.posX + 1, p.posY + 1, p.posZ);
         p.worldObj.spawnEntityInWorld(c);
+        OUT_NOW.put(p.getUniqueID(), c);
         return c;
     }
 
     /** The player's companion out in their world, or null. */
     public static EntityCompanion find(EntityPlayer p) {
-        for (Object o : p.worldObj.loadedEntityList) if (o instanceof EntityCompanion c && !c.isDead
-            && p.getUniqueID()
-                .equals(c.owner))
-            return c;
-        return null;
+        EntityCompanion c = OUT_NOW.get(p.getUniqueID());
+        if (c == null) return null;
+        if (c.isDead || c.worldObj != p.worldObj) {
+            if (c.isDead) OUT_NOW.remove(p.getUniqueID(), c);
+            return null;
+        }
+        return c;
     }
 
     /** The companion entity: hovers after its owner, strikes monsters lightly, gathers drops from HV. */
@@ -190,6 +206,25 @@ public final class Companions {
             noClip = true;
         }
 
+        @Override
+        public void setDead() {
+            super.setDead();
+            if (owner != null) OUT_NOW.remove(owner, this);
+        }
+
+        /** The owner's bell for this companion (the first bound bell of theirs they carry), or null. */
+        ItemStack bellIn(EntityPlayer p) {
+            for (ItemStack s : p.inventory.mainInventory) if (s != null && s.getItem() == bell
+                && bound(s)
+                && p.getUniqueID()
+                    .toString()
+                    .equals(
+                        s.getTagCompound()
+                            .getString(OWNER)))
+                return s;
+            return null;
+        }
+
         void setup(UUID owner, String star, String ember, int level) {
             this.owner = owner;
             this.star = star;
@@ -202,6 +237,22 @@ public final class Companions {
         protected void entityInit() {
             super.entityInit();
             getDataWatcher().addObject(20, "");
+        }
+
+        public int level() {
+            return level;
+        }
+
+        /** The owner's name (from the server's profile cache), or the start of their id. */
+        public String ownerName() {
+            if (owner == null) return "";
+            net.minecraft.server.MinecraftServer s = net.minecraft.server.MinecraftServer.getServer();
+            com.mojang.authlib.GameProfile g = s == null ? null
+                : s.func_152358_ax()
+                    .func_152652_a(owner);
+            return g != null ? g.getName()
+                : owner.toString()
+                    .substring(0, 8);
         }
 
         /** The form (ember aspect id), for the renderer. */
