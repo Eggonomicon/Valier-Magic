@@ -67,8 +67,14 @@ public final class Realm {
         RealmBlocks.register();
     }
 
-    /** init: the dimension and the gate's recipe. */
+    /** init: the dimension, the gate's recipe, Ascension's tokens and events. */
     public static void init() {
+        Ascension.init();
+        Ascension.Events ev = new Ascension.Events();
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(ev);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ev);
         EmbersRecipes.shaped(
             new ItemStack(RealmBlocks.gate),
             "PQP",

@@ -357,6 +357,8 @@ public class TileConfluenceStone extends TileBase
         String b = r.blocked(this, starter);
         if (b != null) return b;
         double d = discount();
+        TilePlinth cat = r.kind() == RiteKind.WORKING ? catalystPlinth() : null;
+        if (cat != null) d *= com.valier.magic.confluence.Catalysts.of(cat.item()).factor;
         double e = r.ember(this) * d, s = r.starlight(this) * d;
         int q = (int) Math.ceil(r.quintessence(this) * d);
         if (r.kind() == RiteKind.VIGIL) {
@@ -365,6 +367,13 @@ public class TileConfluenceStone extends TileBase
         } else {
             if (!drain(e, s, q, true)) return "valiermagic.confluence.why.short";
             drain(e, s, q, false);
+        }
+        if (cat != null) {
+            ItemStack left = cat.item()
+                .copy();
+            left.stackSize--;
+            cat.setItem(left.stackSize > 0 ? left : null);
+            catalystsUsed++;
         }
         active = r.id();
         riteData = new NBTTagCompound();
@@ -466,8 +475,8 @@ public class TileConfluenceStone extends TileBase
             TileEntity te = worldObj.getTileEntity(p.posX, p.posY, p.posZ);
             if (te instanceof TilePlinth pl && pl.item() != null
                 && pl.item()
-                    .getItem() != ConfluenceContent.wardFocus)
-                full.add(pl);
+                    .getItem() != ConfluenceContent.wardFocus
+                && !com.valier.magic.confluence.Catalysts.is(pl.item())) full.add(pl);
         }
         int n = share >= 1 ? full.size() : (int) Math.floor(full.size() * share);
         java.util.Collections.shuffle(full, worldObj.rand);
@@ -476,7 +485,10 @@ public class TileConfluenceStone extends TileBase
     }
 
     private double discount() {
-        return Math.max(0.6, 1 - 0.1 * coven());
+        double d = Math.max(0.6, 1 - 0.1 * coven());
+        // an Ascendant's circles run at half cost in their team's own claims
+        if (owner != null && com.valier.magic.confluence.realm.Ascension.halfCost(this)) d *= 0.5;
+        return d;
     }
 
     // ------------------------------------------------------------------------------------------------ hands
@@ -687,12 +699,34 @@ public class TileConfluenceStone extends TileBase
             TileEntity te = worldObj.blockExists(p.posX, p.posY, p.posZ)
                 ? worldObj.getTileEntity(p.posX, p.posY, p.posZ)
                 : null;
-            out.add(
-                te instanceof TilePlinth pl && pl.item() != null ? pl.item()
-                    .copy() : null);
+            ItemStack it = te instanceof TilePlinth pl ? pl.item() : null;
+            // rites never see catalysts among their foci
+            out.add(it != null && !com.valier.magic.confluence.Catalysts.is(it) ? it.copy() : null);
         }
         return out;
     }
+
+    /** The plinth holding the best catalyst for this circle's age, or null. */
+    private TilePlinth catalystPlinth() {
+        TilePlinth best = null;
+        double f = 1;
+        int age = heartTier();
+        for (ChunkCoordinates p : plinths()) {
+            TileEntity te = worldObj.blockExists(p.posX, p.posY, p.posZ)
+                ? worldObj.getTileEntity(p.posX, p.posY, p.posZ)
+                : null;
+            if (!(te instanceof TilePlinth pl)) continue;
+            com.valier.magic.confluence.Catalysts.Catalyst c = com.valier.magic.confluence.Catalysts.of(pl.item());
+            if (c != null && age >= c.minAge && c.factor < f) {
+                f = c.factor;
+                best = pl;
+            }
+        }
+        return best;
+    }
+
+    /** Self-tests: catalysts used up by Workings. */
+    public static long catalystsUsed;
 
     @Override
     public List<ChunkCoordinates> plinths() {
@@ -752,6 +786,8 @@ public class TileConfluenceStone extends TileBase
     /** A stone of the owner's team within 64 blocks running Confluence Field, which shares its stores; or null. */
     private TileConfluenceStone fieldSource() {
         if (worldObj == null) return null;
+        TileConfluenceStone bridged = com.valier.magic.confluence.rite.Worldbridge.partner(this);
+        if (bridged != null) return bridged;
         for (TileConfluenceStone s : CircleIndex.near(worldObj, xCoord, yCoord, zCoord, 64)) {
             if (s == this || !"confluence.confluence_field".equals(s.active)) continue;
             if (Teams.same(s.owner, owner)) return s;

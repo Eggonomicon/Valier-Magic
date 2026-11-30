@@ -98,6 +98,44 @@ public final class RealmTests {
             Realm.setReturn(p, 0, 12.5, 70, -3.5);
             double[] r = Realm.getReturn(p);
             check(r != null && r[0] == 0 && r[1] == 12.5 && r[3] == -3.5, "where a player came from is kept");
+
+            // Ascension
+            java.util.List<Object> tokens = com.valier.magic.confluence.realm.Ascension.tokens();
+            check(tokens.size() >= 8, "every boss trophy is a token of Ascension (" + tokens.size() + ")");
+            java.util.List<net.minecraft.item.ItemStack> on = new java.util.ArrayList<>();
+            for (Object t : tokens) if (t instanceof String ore) {
+                java.util.List<net.minecraft.item.ItemStack> l = net.minecraftforge.oredict.OreDictionary.getOres(ore);
+                if (!l.isEmpty()) on.add(
+                    l.get(0)
+                        .copy());
+            }
+            com.valier.magic.confluence.IRite asc = com.valier.magic.confluence.ConfluenceRites
+                .get("confluence.ascension");
+            net.minecraft.item.ItemStack sigil = new net.minecraft.item.ItemStack(
+                com.valier.magic.confluence.ConfluenceContent.sigil,
+                1,
+                17);
+            check(
+                asc != null && asc.matches(sigil, on),
+                "the sigil and every token match Ascension (" + on.size() + ")");
+            if (!on.isEmpty()) on.remove(0);
+            check(asc != null && !asc.matches(sigil, on), "... one token short, it doesn't");
+            FakePlayer up = FakePlayerFactory.get(
+                TestArea.overworld(),
+                new GameProfile(UUID.fromString("00000000-0000-4000-8000-0000000a7502"), "[Ascendant]"));
+            boolean first = com.valier.magic.confluence.realm.Ascension.ascend(up),
+                again = com.valier.magic.confluence.realm.Ascension.ascend(up);
+            check(
+                first && !again
+                    && com.valier.magic.confluence.realm.Ascension.isAscended(up.getUniqueID())
+                    && up.capabilities.allowFlying,
+                "a player ascends once, for good, and may fly");
+            net.minecraftforge.event.entity.living.LivingFallEvent fall = new net.minecraftforge.event.entity.living.LivingFallEvent(
+                up,
+                20);
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(fall);
+            check(fall.isCanceled(), "an Ascendant takes no fall damage");
+            com.valier.magic.confluence.realm.Ascension.forgetForTests(up);
         }
 
         @Override

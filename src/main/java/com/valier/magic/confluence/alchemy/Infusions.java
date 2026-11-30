@@ -240,6 +240,23 @@ public final class Infusions {
         return r;
     }
 
+    /** Extra self-infusion slots a player has (Sorcery's Ascendant state: two), summed over the sources. */
+    static final java.util.List<java.util.function.Function<EntityPlayer, Integer>> EXTRA_SLOTS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Adds a source of extra self-infusion slots for a player (1.5). */
+    public static void registerExtraSlots(java.util.function.Function<EntityPlayer, Integer> source) {
+        EXTRA_SLOTS.add(source);
+    }
+
+    public static int extraSlots(EntityPlayer p) {
+        int n = 0;
+        if (p != null) for (java.util.function.Function<EntityPlayer, Integer> f : EXTRA_SLOTS) {
+            Integer v = f.apply(p);
+            if (v != null && v > 0) n += v;
+        }
+        return n;
+    }
+
     /** Slots a circle of this heartstone age opens: one per age from HV. */
     public static int selfSlots(int heartTier) {
         return Math.max(0, Math.min(MAX_SELF, heartTier - 2));
@@ -250,7 +267,7 @@ public final class Infusions {
         if (p == null) return "valiermagic.infusion.why.nobody";
         List<String> has = selfOf(p);
         if (has.contains(inf.id)) return "valiermagic.infusion.why.has";
-        if (has.size() >= selfSlots(heartTier)) return "valiermagic.infusion.why.slots";
+        if (has.size() >= selfSlots(heartTier) + extraSlots(p)) return "valiermagic.infusion.why.slots";
         return null;
     }
 

@@ -110,6 +110,7 @@ public final class ConfluenceTests {
         LanternTests.register(); // 1.4
         AutomataTests.register();
         RealmTests.register(); // 1.5
+        CatalystTests.register();
     }
 
     static final UUID OWNER = UUID.fromString("00000000-0000-4000-8000-0000000c0f11");
@@ -483,7 +484,10 @@ public final class ConfluenceTests {
                 .startsWith("confluence.")) rites++;
             // 1.1's 16 rites and the heartstone Workings, 1.2's three infusion Workings, 1.3's Homeward
             check(
-                rites == 16 + Workings.LAST_IN_1_1 - 1 + 3 + 1 + 1 && ConfluenceRites.get("confluence.homeward") != null
+                rites == 16 + Workings.LAST_IN_1_1 - 1 + 3 + 1 + 1 + 2
+                    && ConfluenceRites.get("confluence.homeward") != null
+                    && ConfluenceRites.get("confluence.worldbridge") != null
+                    && ConfluenceRites.get("confluence.ascension") != null
                     && ConfluenceRites.get("confluence.companion") != null
                     && ConfluenceRites.get("confluence.infusion") != null
                     && ConfluenceRites.get("confluence.self_infusion") != null
