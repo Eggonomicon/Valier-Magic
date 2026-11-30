@@ -69,6 +69,23 @@ public class ItemStarVessel extends Item {
         return true;
     }
 
+    /**
+     * Takes up to {@code max} starlight from the player's Star Vessels; returns what it took (all of it in creative).
+     */
+    public static double takeUpTo(EntityPlayer p, double max) {
+        if (p == null || max <= 0) return 0;
+        if (p.capabilities.isCreativeMode) return max;
+        double left = max;
+        for (ItemStack s : p.inventory.mainInventory) {
+            if (left <= 0) break;
+            if (s == null || !(s.getItem() instanceof ItemStarVessel)) continue;
+            double t = Math.min(left, get(s));
+            if (t > 0) set(s, get(s) - t);
+            left -= t;
+        }
+        return max - left;
+    }
+
     @Override
     public void onUpdate(ItemStack s, World w, Entity holder, int slot, boolean held) {
         if (w.isRemote || !(holder instanceof EntityPlayer p) || (p.ticksExisted + slot) % 20 != 0) return;

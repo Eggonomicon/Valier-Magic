@@ -32,6 +32,9 @@ public final class AutomataBridge {
         // the Lantern Companion's boon: its star aspect's elixir effect for its owner, every 5 s while it is out
         com.valier.magic.confluence.automata.Companions.boon = (owner, star, level) -> StarCompanion
             .boon(owner, star, level);
+        // escorts draw their starlight from their owner's Star Vessels
+        com.valier.magic.confluence.automata.Roster.ownerStarlight = (owner,
+            wanted) -> com.valier.magic.sorcery.gear.ItemStarVessel.takeUpTo(owner, wanted);
         for (StarJobs.Job j : StarJobs.ALL) {
             Automata.registerJob(Aspect.byId(j.star()), Aspect.byId(j.ember()), new ISpiritJob() {
 
@@ -133,6 +136,11 @@ public final class AutomataBridge {
             @Override
             public NBTTagCompound data() {
                 return v.data();
+            }
+
+            @Override
+            public java.util.List<net.minecraft.tileentity.TileEntity> nextTiles() {
+                return v.nextTiles();
             }
 
             @Override

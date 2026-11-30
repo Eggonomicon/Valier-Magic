@@ -309,20 +309,23 @@ public final class StarJobs {
 
     /**
      * Sorts the inventory under the lantern into inventories in range that already hold the same kind (a chest is
-     * marked by what is in it). One stack a wake; it finds inventories by walking its range.
+     * marked by what is in it). One stack a wake; it finds inventories a chunk of tile entities at a time.
      */
     static int sort(LanternWork l) {
         Around.State st = Around.state(l);
         World w = l.world();
         IInventory src = Around.source(l);
         long srcPos = sourcePos(l);
-        Around.walk(l, Math.min(l.radius(), 8), WALK, (ww, x, y, z) -> {
-            long p = Around.pack(x, y, z);
-            if (p == srcPos || x == l.x() && y == l.y() && z == l.z()) return true;
-            if (Around.inventory(ww, x, y, z) != null) st.found.add(p);
-            else st.found.remove(p);
-            return true;
-        });
+        // inventories in reach: one chunk of tile entities a wake (no block walk), kept while the lantern is loaded
+        int r = l.radius(), dy = Math.min(r, 8);
+        for (net.minecraft.tileentity.TileEntity te : l.nextTiles()) {
+            if (!(te instanceof IInventory) || te.isInvalid()) continue;
+            if (Math.abs(te.xCoord - l.x()) > r || Math.abs(te.zCoord - l.z()) > r || Math.abs(te.yCoord - l.y()) > dy)
+                continue;
+            long p = Around.pack(te.xCoord, te.yCoord, te.zCoord);
+            if (p == srcPos || te.xCoord == l.x() && te.yCoord == l.y() && te.zCoord == l.z()) continue;
+            st.found.add(p);
+        }
         if (src == null || st.found.isEmpty()) return idle(l);
         int side = 1; // taken from the top, where the lantern is
         int[] ks = Around.slots(src, side);
