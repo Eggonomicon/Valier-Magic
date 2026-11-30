@@ -107,6 +107,8 @@ public final class ConfluenceModule implements Module {
         ConfluenceRites.register(new com.valier.magic.confluence.alchemy.InfusionRites.Gear());
         ConfluenceRites.register(new com.valier.magic.confluence.alchemy.InfusionRites.Self());
         ConfluenceRites.register(new com.valier.magic.confluence.alchemy.InfusionRites.Unbinding());
+        // 1.3
+        ConfluenceRites.register(new com.valier.magic.confluence.gear.Homeward.Binding());
     }
 
     private static CommonProxy makeProxy() {

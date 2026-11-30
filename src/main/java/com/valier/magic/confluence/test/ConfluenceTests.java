@@ -477,9 +477,10 @@ public final class ConfluenceTests {
             int rites = 0;
             for (IRite r : ConfluenceRites.all()) if (r.id()
                 .startsWith("confluence.")) rites++;
-            // 1.1's 16 rites and the heartstone Workings, and 1.2's three infusion Workings
+            // 1.1's 16 rites and the heartstone Workings, 1.2's three infusion Workings, 1.3's Homeward
             check(
-                rites == 16 + Workings.LAST_IN_1_1 - 1 + 3 && ConfluenceRites.get("confluence.infusion") != null
+                rites == 16 + Workings.LAST_IN_1_1 - 1 + 3 + 1 && ConfluenceRites.get("confluence.homeward") != null
+                    && ConfluenceRites.get("confluence.infusion") != null
                     && ConfluenceRites.get("confluence.self_infusion") != null
                     && ConfluenceRites.get("confluence.unbinding") != null,
                 "Embers' rites registered: " + rites);

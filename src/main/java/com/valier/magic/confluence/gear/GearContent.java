@@ -27,6 +27,7 @@ public final class GearContent {
         gauntlet = tab(Content.item(new ItemConfluenceGauntlet()));
         plate = tab(Content.item(new ItemGauntletPlate()));
         InvocationItems.register();
+        Homeward.register();
     }
 
     /** init: the Forces and the set and trait events. */
@@ -34,6 +35,17 @@ public final class GearContent {
         ConfluenceForces.register();
         GearRecipes.crafting();
         InvocationItems.crafting();
+        com.valier.magic.embers.recipe.EmbersRecipes.shaped(
+            new net.minecraft.item.ItemStack(Homeward.waymarkStone),
+            "OEO",
+            "EQE",
+            "OEO",
+            'O',
+            new net.minecraft.item.ItemStack(net.minecraft.init.Blocks.obsidian),
+            'E',
+            new net.minecraft.item.ItemStack(net.minecraft.init.Items.ender_pearl),
+            'Q',
+            new net.minecraft.item.ItemStack(ConfluenceContent.crystal));
         MinecraftForge.EVENT_BUS.register(ConfluenceArmour.INSTANCE);
         FMLCommonHandler.instance()
             .bus()

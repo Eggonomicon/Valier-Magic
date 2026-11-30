@@ -155,14 +155,17 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void apply(EntityPlayer c, Entity t, double p) {}
+            public void apply(EntityPlayer c, Entity t, double p) {
+                if (t == c) applyBlock(c, c.worldObj, 0, 0, 0, p); // a cast on yourself (Ward)
+            }
 
             @Override
             public void applyBlock(EntityPlayer c, World w, int x, int y, int z, double p) {
                 int[] at = waymark.apply(c);
                 if (at == null || at[0] != c.dimension) return; // across dimensions from UHV (Homeward decides)
                 if (!ClaimCheck.allowed(c.worldObj, at[1] >> 4, at[3] >> 4, Teams.of(c.getUniqueID()))) return;
-                c.setPositionAndUpdate(at[1] + 0.5, at[2] + 1, at[3] + 0.5);
+                com.valier.magic.Teleports.move(c, at[1] + 0.5, at[2] + 1, at[3] + 0.5);
+                c.fallDistance = 0;
             }
 
             @Override
