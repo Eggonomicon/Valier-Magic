@@ -39,13 +39,18 @@ import cpw.mods.fml.relauncher.SideOnly;
  * <li><b>The Heart Lock</b> (meta 4) on the Heart isle's south edge takes the three keys, one at a time, for your team.
  * With all three, your team may walk onto the Heart isle; until then the seal sends you back to the Gate isle.</li>
  * <li><b>The Heart Altar</b> (meta 3) at the Heart's middle calls the Gyre.</li>
+ * <li><b>Arena Altars</b> (metas 5 to 12) on eight stepping isles: the earlier bosses wait there, each called for a
+ * Quintessence cluster, as at a circle but without its foci.</li>
  * </ul>
  * The seal is a look once a second at players in the realm, nothing more; it changes no blocks.
  */
 public final class RealmAltars extends WorldSavedData {
 
     public static final String NAME = "valiermagic_realm";
-    public static final int CINDER = 0, FORGE = 1, DIM = 2, HEART = 3, LOCK = 4;
+    public static final int CINDER = 0, FORGE = 1, DIM = 2, HEART = 3, LOCK = 4, ARENA = 5;
+    /** The earlier bosses, one an Arena Altar (meta 5 + i). */
+    public static final String[] EARLIER = { "cinder_warden", "starfallen_knight", "twin_lights", "hollow_colossus",
+        "dissonant", "starless", "aurora_serpent", "forge_father" };
     static final String[] BOSS = { "cinder_warden_realm", "forge_warden_realm", "dim_warden", "the_gyre" };
 
     public static Block altar;
@@ -122,7 +127,7 @@ public final class RealmAltars extends WorldSavedData {
     /** The altars and the Lock. */
     public static final class BlockRealmAltar extends Block {
 
-        private final IIcon[] icons = new IIcon[5];
+        private final IIcon[] icons = new IIcon[6];
 
         BlockRealmAltar(String name) {
             super(Material.rock);
@@ -136,22 +141,22 @@ public final class RealmAltars extends WorldSavedData {
         @Override
         @SideOnly(Side.CLIENT)
         public void registerBlockIcons(IIconRegister reg) {
-            for (int i = 0; i < icons.length; i++)
-                icons[i] = reg.registerIcon("valiermagic:confluence/realm_altar_" + i);
+            for (int i = 0; i < 5; i++) icons[i] = reg.registerIcon("valiermagic:confluence/realm_altar_" + i);
+            icons[5] = reg.registerIcon("valiermagic:confluence/realm_altar_arena");
             blockIcon = icons[0];
         }
 
         @Override
         @SideOnly(Side.CLIENT)
         public IIcon getIcon(int side, int meta) {
-            return icons[Math.max(0, Math.min(icons.length - 1, meta))];
+            return icons[meta >= ARENA ? 5 : Math.max(0, meta)];
         }
 
         @Override
         @SideOnly(Side.CLIENT)
         @SuppressWarnings({ "rawtypes", "unchecked" })
         public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-            for (int i = 0; i < icons.length; i++) list.add(new ItemStack(item, 1, i));
+            for (int i = 0; i < 5 + EARLIER.length; i++) list.add(new ItemStack(item, 1, i));
         }
 
         @Override
@@ -174,7 +179,8 @@ public final class RealmAltars extends WorldSavedData {
                     com.valier.magic.codex.Codex.event(p, "confluence.realm.heart");
                 return true;
             }
-            String why = RealmBosses.call(w, x, y, z, BOSS[Math.min(meta, 3)], p, held);
+            String id = meta >= ARENA ? EARLIER[Math.min(EARLIER.length - 1, meta - ARENA)] : BOSS[Math.min(meta, 3)];
+            String why = RealmBosses.call(w, x, y, z, id, p, held);
             if (why != null) p.addChatMessage(new ChatComponentTranslation(why));
             else if (held != null && held.stackSize <= 0)
                 p.inventory.setInventorySlotContents(p.inventory.currentItem, null);

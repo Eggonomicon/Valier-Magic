@@ -50,6 +50,11 @@ public final class RealmFeatures {
             int[] a = altarAt(m);
             altar(w, cx, cz, isles[m], a[0], a[2], m);
         }
+        // the earlier bosses' arenas: one on each of the first eight stepping isles
+        for (int i = 0; i < RealmAltars.EARLIER.length && 5 + i < RealmLayout.ISLES.size(); i++) {
+            RealmLayout.Isle is = RealmLayout.ISLES.get(5 + i);
+            altar(w, cx, cz, is, is.x, is.z, RealmAltars.ARENA + i);
+        }
         int[] g = RealmLayout.returnGate();
         if (inChunk(g[0], g[2], cx, cz)) {
             for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)
