@@ -284,6 +284,9 @@ public class TileAthanor extends TileBase implements IAthanorView {
             if (p <= 0) continue;
             // the ember and starlight for one run must be there before it starts (it pauses later, it never starts dry)
             double discount = r.mode == AthanorMode.FUSION ? fusionDiscount() : 1;
+            int[] cat = catalyst();
+            if (cat != null) discount *= com.valier.magic.confluence.Catalysts.of(
+                ((AthanorHatches.Bus) hatches(IAthanorHatch.Kind.ITEM_IN).get(cat[0])).getStackInSlot(cat[1])).factor;
             double e = r.ember * discount * p, s = r.starlight * discount * p;
             if (!drawEmber(Math.min(e, emberPerTickNeeded(e, r)), true)
                 || !drawStarlight(Math.min(s, emberPerTickNeeded(s, r)), true)) {
@@ -291,6 +294,10 @@ public class TileAthanor extends TileBase implements IAthanorView {
                 continue;
             }
             take(r, p);
+            if (cat != null) {
+                ((AthanorHatches.Bus) hatches(IAthanorHatch.Kind.ITEM_IN).get(cat[0])).decrStackSize(cat[1], 1);
+                catalystsUsed++;
+            }
             running = r.id;
             parallels = p;
             progress = 0;
@@ -312,6 +319,28 @@ public class TileAthanor extends TileBase implements IAthanorView {
         }
         waiting = lastWhy;
         return MagicScheduler.SLEEP; // the buses and hatches wake it when something arrives
+    }
+
+    /** Self-tests: catalysts used up. */
+    public static long catalystsUsed;
+
+    /** {bus index, slot} of the best catalyst in the input buses for these coils, or null. */
+    private int[] catalyst() {
+        int[] best = null;
+        double f = 1;
+        List<TileEntity> buses = hatches(IAthanorHatch.Kind.ITEM_IN);
+        for (int b = 0; b < buses.size(); b++) {
+            AthanorHatches.Bus bus = (AthanorHatches.Bus) buses.get(b);
+            for (int i = 0; i < bus.getSizeInventory(); i++) {
+                com.valier.magic.confluence.Catalysts.Catalyst c = com.valier.magic.confluence.Catalysts
+                    .of(bus.getStackInSlot(i));
+                if (c != null && coil >= c.minAge && c.factor < f) {
+                    f = c.factor;
+                    best = new int[] { b, i };
+                }
+            }
+        }
+        return best;
     }
 
     private static double emberPerTickNeeded(double total, AthanorRecipe r) {
