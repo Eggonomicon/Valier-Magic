@@ -43,7 +43,9 @@ final class ForgedAnvil implements TileDawnstoneAnvil.Extension {
             if (k == ToolParts.BINDING || k == ToolParts.HANDLE) return true;
             if (tool) return ForgedTools.canSwap(host, s) || ForgedTools.isRepairMaterial(host, s)
                 || ItemReinforcingMesh.level(s) > 0;
-            return false;
+            // 1.3: a Confluence piece takes its next Reinforcing Mesh
+            return host != null && host.getItem() instanceof com.valier.magic.confluence.gear.IConfluenceGear
+                && ItemReinforcingMesh.level(s) > 0;
         }
         return slot == EXTRA && (k == ToolParts.BINDING || k == ToolParts.HANDLE);
     }
@@ -77,6 +79,21 @@ final class ForgedAnvil implements TileDawnstoneAnvil.Extension {
             assembled++;
             EntityPlayer p = striker != null ? striker : anvil.ownerOnline();
             if (p != null) Codex.event(p, "embers.tool.made");
+            return true;
+        }
+        // 1.3: Confluence pieces (Plate armour, the Gauntlet...) take Reinforcing Mesh too
+        if (mat != null && !ForgedTools.isTool(host)
+            && host != null
+            && host.getItem() instanceof com.valier.magic.confluence.gear.IConfluenceGear
+            && ItemReinforcingMesh.level(mat) > 0) {
+            ItemStack up = com.valier.magic.confluence.gear.ConfluenceGear
+                .withReinforcement(host, ItemReinforcingMesh.level(mat));
+            if (up == null) return false;
+            anvil.decrStackSize(MATERIAL, 1);
+            anvil.setInventorySlotContents(HOST, up);
+            reinforced++;
+            EntityPlayer p = striker != null ? striker : anvil.ownerOnline();
+            if (p != null) Codex.event(p, "embers.tool.reinforced");
             return true;
         }
         if (!ForgedTools.isTool(host) || mat == null) return false;
