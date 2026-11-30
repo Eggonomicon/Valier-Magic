@@ -125,7 +125,15 @@ public final class AthanorHatches {
         public void setInventorySlotContents(int i, ItemStack s) {
             slots[i] = s;
             markDirty();
-            AthanorIndex.partFed(worldObj, xCoord, yCoord, zCoord);
+            if (output) AthanorIndex.partFed(worldObj, xCoord, yCoord, zCoord);
+        }
+
+        /** A hopper tops a stack up in place and only calls this: an input bus wakes the Athanor here. */
+        @Override
+        public void markDirty() {
+            super.markDirty();
+            if (!output && worldObj != null && !worldObj.isRemote)
+                AthanorIndex.partFed(worldObj, xCoord, yCoord, zCoord);
         }
 
         @Override

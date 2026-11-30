@@ -468,8 +468,8 @@ Confluence Circles: every block, item and fluid texture (stone, inlays, joints, 
 - `textures/items/confluence/sigil_veinsight.png`
 - `textures/items/confluence/ward_focus.png`
 
-### `tools/gen_textures_alchemy.py` (71 files)
-Confluence Alchemy: the Athanor (casing, controller, 13 coils, six hatches), Conjoining Vessel, Vapour Censer, essence and Muddied Essence fluids, Anima, Emberglass, Kindled Cores, aspect salts, Ampoule and Essence Oil.
+### `tools/gen_textures_alchemy.py` (86 files)
+Confluence Alchemy: the Athanor (casing, controller, 13 coils, six hatches), Conjoining Vessel, Vapour Censer, essence and Muddied Essence fluids, Anima, Emberglass, Kindled Cores, aspect salts, Ampoule and Essence Oil; Embers' crops (Dawnstone Oreberry, Emberina, Quintessence Bloom), their produce and the Block of Ember Crystal.
 
 - `textures/blocks/confluence/athanor_casing.png`
 - `textures/blocks/confluence/athanor_coil_astralite.png`
@@ -494,6 +494,19 @@ Confluence Alchemy: the Athanor (casing, controller, 13 coils, six hatches), Con
 - `textures/blocks/confluence/athanor_hatch_kindling.png`
 - `textures/blocks/confluence/conjoining_vessel_side.png`
 - `textures/blocks/confluence/conjoining_vessel_top.png`
+- `textures/blocks/confluence/crops/dawnstone_oreberry/1.png`
+- `textures/blocks/confluence/crops/dawnstone_oreberry/2.png`
+- `textures/blocks/confluence/crops/dawnstone_oreberry/3.png`
+- `textures/blocks/confluence/crops/dawnstone_oreberry/4.png`
+- `textures/blocks/confluence/crops/emberina/1.png`
+- `textures/blocks/confluence/crops/emberina/2.png`
+- `textures/blocks/confluence/crops/emberina/3.png`
+- `textures/blocks/confluence/crops/emberina/4.png`
+- `textures/blocks/confluence/crops/quintessence_bloom/1.png`
+- `textures/blocks/confluence/crops/quintessence_bloom/2.png`
+- `textures/blocks/confluence/crops/quintessence_bloom/3.png`
+- `textures/blocks/confluence/crops/quintessence_bloom/4.png`
+- `textures/blocks/confluence/ember_crystal_block.png`
 - `textures/blocks/confluence/essence_flow.png`
 - `textures/blocks/confluence/essence_flow.png.mcmeta`
 - `textures/blocks/confluence/essence_still.png`
@@ -519,8 +532,10 @@ Confluence Alchemy: the Athanor (casing, controller, 13 coils, six hatches), Con
 - `textures/items/confluence/core_starmetal.png`
 - `textures/items/confluence/core_sunsteel.png`
 - `textures/items/confluence/core_transcendent.png`
+- `textures/items/confluence/dawnstone_oreberry.png`
 - `textures/items/confluence/emberglass.png`
 - `textures/items/confluence/essence_oil.png`
+- `textures/items/confluence/quintessence_petal.png`
 - `textures/items/confluence/salt_aevitas.png`
 - `textures/items/confluence/salt_alcara.png`
 - `textures/items/confluence/salt_armara.png`

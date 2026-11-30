@@ -45,6 +45,7 @@ public final class AlchemyContent {
         GameRegistry.registerTileEntity(AlchemyTiles.Vessel.class, ValierMagic.MODID + ".conjoining_vessel");
         GameRegistry.registerTileEntity(AlchemyTiles.Censer.class, ValierMagic.MODID + ".vapour_censer");
         MinecraftForge.EVENT_BUS.register(Oils.EVENTS);
+        EmbersCrops.register();
     }
 
     static Item tab(Item i) {

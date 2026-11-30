@@ -125,7 +125,14 @@ public final class AlchemyTiles {
 
         @Override
         protected void onEmberChanged() {
-            wake();
+            if (brewing == null) wake(); // a running brew draws its own ember; only an idle Vessel waits for it
+        }
+
+        /** A hopper tops a stack up in place and only calls this: an idle Vessel looks at its inputs again. */
+        @Override
+        public void markDirty() {
+            super.markDirty();
+            if (brewing == null && worldObj != null && !worldObj.isRemote) wake();
         }
 
         @Override
@@ -243,7 +250,7 @@ public final class AlchemyTiles {
         public int fill(ForgeDirection from, FluidStack res, boolean doFill) {
             if (res == null || res.getFluid() != FluidRegistry.WATER) return 0;
             int n = water.fill(res, doFill);
-            if (doFill && n > 0) wake();
+            if (doFill && n > 0 && brewing == null) wake();
             return n;
         }
 
@@ -256,7 +263,7 @@ public final class AlchemyTiles {
         @Override
         public FluidStack drain(ForgeDirection from, int max, boolean doDrain) {
             FluidStack d = out.drain(max, doDrain);
-            if (doDrain && d != null) wake();
+            if (doDrain && d != null && (brewing == null || progress >= TICKS || spoilt)) wake(); // room for a result
             return d;
         }
 
@@ -340,9 +347,13 @@ public final class AlchemyTiles {
 
         public static final int PERIOD = 400, COST_MB = 50, BASE_TICKS = 900;
         public static final double COST_EMBER = 100;
+        /** Self-tests: the players every Censer's own timed pulses look at (null: the world's). */
+        public static Iterable<?> testPlayers;
         public final FluidTank tank = new FluidTank(8000);
-        /** Players it reached on its last pulse. */
-        public int lastReached;
+        /** Asleep for want of essence, ember or an owner: only then does an arrival wake it (its pulses keep time). */
+        boolean idle = true;
+        /** Players it reached on its last pulse; pulses it made. */
+        public int lastReached, made;
 
         public Censer() {
             ember = new EmberStorage(10_000);
@@ -365,9 +376,13 @@ public final class AlchemyTiles {
         @Override
         protected int serverWork(long now) {
             Essences.Essence e = essence();
-            if (e == null || tank.getFluidAmount() < COST_MB || getEmber() < COST_EMBER || owner == null)
+            if (e == null || tank.getFluidAmount() < COST_MB || getEmber() < COST_EMBER || owner == null) {
+                idle = true;
                 return MagicScheduler.SLEEP;
-            return pulse(e, worldObj.playerEntities) ? PERIOD : 100; // nobody near: look again in 5 s
+            }
+            idle = false;
+            return pulse(e, testPlayers != null ? testPlayers : worldObj.playerEntities) ? PERIOD : 100; // nobody near:
+                                                                                                         // again in 5 s
         }
 
         /** One pulse now over these players; false if none of the team was in reach (nothing spent). */
@@ -387,13 +402,14 @@ public final class AlchemyTiles {
             tank.drain(COST_MB, true);
             removeEmber(COST_EMBER, false);
             pulses++;
+            made++;
             syncSoon();
             return true;
         }
 
         @Override
         protected void onEmberChanged() {
-            wake();
+            if (idle) wake();
         }
 
         @Override
@@ -410,7 +426,7 @@ public final class AlchemyTiles {
         public int fill(ForgeDirection from, FluidStack res, boolean doFill) {
             if (Essences.of(res) == null) return 0;
             int n = tank.fill(res, doFill);
-            if (doFill && n > 0) wake();
+            if (doFill && n > 0 && idle) wake();
             return n;
         }
 

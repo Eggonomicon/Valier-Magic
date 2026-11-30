@@ -85,6 +85,8 @@ public final class ElixirTests {
         Essences.Essence aevIron;
         long brews0, mud0;
         FakePlayer owner, mate, stranger;
+        AlchemyTiles.Censer timed;
+        long pulses0;
 
         @Override
         public void begin() throws Exception {
@@ -213,13 +215,31 @@ public final class ElixirTests {
                     "right-clicking with an Ampoule fills it from the Vessel");
                 v.wake();
             }
+            if (timed != null && t > 330 && t <= 330 + 200) {
+                timed.fill(ForgeDirection.UP, new FluidStack(aevIron, 5), true); // a pipe topping it up
+                timed.addEmber(10, false); // and ember arriving
+                if (t == 330 + 200) {
+                    long n = timed.made;
+                    check(n == 1, "a fed Censer pulses once in 10 s, not every tick (" + n + " pulses)");
+                    AlchemyTiles.Censer.testPlayers = null;
+                    done();
+                }
+            }
             if (t == 330) {
                 check(
                     v.out.getFluidAmount() == 500 && v.out.getFluid()
                         .getFluid() == AthanorContent.muddied,
                     "... then the spoilt batch is 500 mB of Muddied Essence");
                 censerAndOils();
-                done();
+                // a Censer left to its own timing, fed every tick
+                w.setBlock(x0 - 8, y, z0, AlchemyContent.censer, 0, 3);
+                timed = (AlchemyTiles.Censer) w.getTileEntity(x0 - 8, y, z0);
+                timed.owner = OWNER;
+                mate.setPosition(x0 - 7.5, y, z0 + 0.5);
+                AlchemyTiles.Censer.testPlayers = java.util.Arrays.asList(mate);
+                pulses0 = AlchemyTiles.pulses;
+                timed.fill(ForgeDirection.UP, new FluidStack(aevIron, 2000), true);
+                timed.addEmber(5000, false);
             }
         }
 
@@ -295,6 +315,7 @@ public final class ElixirTests {
 
         @Override
         public void cleanup() {
+            AlchemyTiles.Censer.testPlayers = null;
             Essences.setStarEffects(was);
             Teams.TEST_TEAMS.remove(OWNER);
             Teams.TEST_TEAMS.remove(MATE);
@@ -304,7 +325,7 @@ public final class ElixirTests {
 
         @Override
         public int timeoutTicks() {
-            return 600;
+            return 800;
         }
     }
 }

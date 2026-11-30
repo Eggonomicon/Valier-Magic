@@ -10,6 +10,11 @@ smoke). Items: Anima, Emberglass, the 13 Kindled Cores, the 21 aspect salts (col
 Ampoule and Essence Oil. The essence fluids are bright pale-grey strips (each essence tints them in game); Muddied
 Essence is a brown-grey sludge. Fluids are vertical animation strips with a .png.mcmeta beside them.
 
+Embers' CropsNH crops, four stages each, as plants on a clear 16 x 16 standing on the bottom edge (CropsNH shows them
+on crossed planes): the Dawnstone Oreberry bush, the Emberina (a flame-shaped flower) and the Quintessence Bloom; their
+produce (the Dawnstone Oreberry, the Quintessence Petal) and the Block of Ember Crystal. That block takes the eleven
+colour values of Embers' ember crystal so the two match; its pixels, like every other here, are drawn by this script.
+
 The shared helpers and palettes (stone, bevel, sparkle, outline, DAWN, EMBER, STEEL ...) come from
 gen_textures_confluence.py, loaded as a module so its own main does not run.
 
@@ -818,6 +823,365 @@ def essence_oil():
     save(img, 'items', 'essence_oil')
 
 
+# ---------------------------------------------------------------- crops (CropsNH), their produce and soil
+
+# CropsNH shows a crop on crossed planes like wheat: each stage is a plant on a clear 16 x 16, standing on the bottom
+# edge. The Block of Ember Crystal is the Emberina's soil.
+LEAF = [(12, 28, 18), (20, 42, 26), (30, 58, 34), (44, 76, 42), (62, 96, 52), (86, 120, 66)]
+WOOD = [(40, 26, 14), (64, 42, 22), (92, 60, 32), (122, 84, 48)]
+# Embers' ember crystal colour values (the palette only, so the block matches the crystal it stores)
+EMBER_CRYSTAL = [(82, 24, 0), (112, 33, 0), (138, 43, 0), (179, 57, 0), (219, 70, 0), (255, 82, 0), (255, 135, 56),
+                 (255, 170, 92), (255, 201, 125), (255, 243, 168), (255, 255, 199)]
+
+
+def put(px, x, y, c):
+    if 0 <= x < 16 and 0 <= y < 16:
+        px[x, y] = P(c)
+
+
+def bush(px, clumps, seed, ragged=0.25, holes=0, pal=LEAF):
+    """A leafy mass made of round clumps (cx, cy, r): each clump lit on its upper left, dark creases where clumps
+    meet, a ragged edge and a few gaps the light shows through."""
+    rnd = random.Random(seed)
+    m = {}
+    for y in range(16):
+        for x in range(16):
+            ks = []
+            for (cx, cy, r) in clumps:
+                dd = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
+                if dd <= r:
+                    ks.append((1 - dd / r, cx, cy))
+            if ks:
+                ks.sort(reverse=True)
+                crease = len(ks) > 1 and ks[0][0] - ks[1][0] < 0.12 and ks[0][0] < 0.55
+                m[(x, y)] = (ks[0], crease)
+    edge = sorted(p for p in m if any((p[0] + dx, p[1] + dy) not in m for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+    for p in edge:
+        if rnd.random() < ragged:
+            del m[p]
+    inner = sorted(p for p, ((k, _, _), _) in m.items() if 0.25 < k < 0.6)
+    for p in rnd.sample(inner, min(holes, len(inner))):
+        del m[p]
+    for (x, y), ((k, cx, cy), crease) in sorted(m.items()):
+        f = facing(x + 0.5, y + 0.5, cx, cy)
+        t = 0.5 + 0.34 * f * min(1.0, (1 - k) * 1.8) + (rnd.random() - 0.5) * 0.18
+        if crease:
+            t -= 0.3
+        elif f > 0.2 and rnd.random() < 0.14:
+            t += 0.22  # a leaf catching the light
+        px[x, y] = P(step(pal, t))
+    return m
+
+
+def berry(px, x, y, pal=DAWN):
+    """A round 3 x 3 berry, its glint on the upper left."""
+    for (dx, dy), i in {(0, 0): 6, (1, 0): 5, (0, 1): 5, (1, 1): 4, (2, 1): 3, (1, 2): 3, (2, 2): 1}.items():
+        put(px, x + dx, y + dy, pal[i])
+
+
+def stems(px, pts, pal=WOOD):
+    for (x, y, i) in pts:
+        put(px, x, y, pal[i])
+
+
+def dawnstone_oreberry():
+    """An oreberry bush that grows on stone: a woody sprig, a small bush, a bush with green berries, then a full
+    dark-leaved bush hung with five Dawnstone berries."""
+    trunk = [(7, 15, 2), (8, 15, 1), (7, 14, 2), (8, 14, 1), (7, 13, 2), (8, 13, 1)]
+    # stage 1: a woody sprig with a few leaves
+    img = blank()
+    px = img.load()
+    stems(px, [(7, 15, 2), (8, 15, 1), (7, 14, 2), (7, 13, 3), (8, 12, 2), (8, 11, 2), (6, 12, 2), (5, 11, 3),
+               (9, 10, 3), (8, 10, 2)])
+    bush(px, [(4.6, 10.4, 1.5), (10.4, 9.4, 1.5), (8.0, 9.0, 1.3)], 901, ragged=0)
+    save(img, 'blocks', 'crops/dawnstone_oreberry/1')
+    # stage 2: a small bush on a short trunk
+    img = blank()
+    px = img.load()
+    stems(px, trunk + [(6, 12, 2), (9, 12, 1)])
+    bush(px, [(7.6, 9.4, 2.9), (10.2, 10.6, 2.3), (5.2, 10.8, 2.3)], 902, ragged=0.15)
+    save(img, 'blocks', 'crops/dawnstone_oreberry/2')
+    # stage 3: a fuller bush with three green berries
+    img = blank()
+    px = img.load()
+    stems(px, trunk + [(6, 13, 2), (5, 12, 2), (9, 13, 1), (10, 12, 1)])
+    bush(px, [(8.0, 7.6, 3.8), (4.8, 9.8, 3.0), (11.2, 9.8, 3.0), (8.0, 10.6, 3.2)], 903, ragged=0.2, holes=1)
+    unripe = [(70, 72, 26), (98, 100, 34), (128, 126, 44), (156, 150, 58), (184, 176, 80), (206, 198, 110),
+              (226, 220, 150)]
+    for (x, y) in ((6, 6), (10, 9), (4, 10)):
+        for (dx, dy), i in {(0, 0): 5, (1, 0): 3, (0, 1): 3, (1, 1): 1}.items():
+            put(px, x + dx, y + dy, unripe[i])
+    save(img, 'blocks', 'crops/dawnstone_oreberry/3')
+    # stage 4: the full bush, ripe
+    img = blank()
+    px = img.load()
+    stems(px, trunk + [(6, 14, 2), (5, 13, 2), (9, 14, 1), (10, 13, 1)])
+    bush(px, [(8.0, 6.4, 4.6), (4.0, 9.6, 3.6), (12.0, 9.6, 3.6), (8.0, 10.6, 4.0), (5.2, 4.6, 2.6),
+              (10.8, 4.6, 2.6)], 904, ragged=0.22, holes=3)
+    for (x, y) in ((2, 8), (9, 3), (6, 7), (11, 9), (5, 11)):
+        berry(px, x, y)
+    save(img, 'blocks', 'crops/dawnstone_oreberry/4')
+
+
+def flame_mask(cx, base, tip_y, half_w, lean):
+    """A flame tongue standing on y = base: widest low down, narrowing to a tip at tip_y that leans by lean pixels."""
+    m = set()
+    h = base - tip_y
+    for y in range(tip_y, base + 1):
+        v = (base + 0.5 - (y + 0.5)) / h  # 0 at the base, 1 at the tip
+        mid = cx + lean * v * v
+        w = half_w * math.sin(math.pi * min(1.0, 0.35 + 0.65 * (1 - v))) ** 0.9 * (1 - v) ** 0.35
+        for x in range(16):
+            if abs(x + 0.5 - mid) <= max(w, 0.45 if v < 0.98 else 0):
+                m.add((x, y))
+    return m
+
+
+STEM_E = [(40, 34, 14), (62, 54, 20), (88, 78, 28), (116, 104, 40)]
+LEAF_E = [(36, 54, 22), (56, 80, 30), (80, 106, 40), (108, 132, 52)]
+
+
+def ember_bud(px, x, y):
+    """A small ember-crystal point, glowing: 2 wide, 3 tall."""
+    for (dx, dy), i in {(0, 0): 9, (1, 0): 7, (0, 1): 7, (1, 1): 5, (0, 2): 4, (1, 2): 2}.items():
+        put(px, x + dx, y + dy, EMBER_CRYSTAL[i])
+
+
+def emberina():
+    """A flame-shaped flower: a sprout, a closed red bud, a bud opening at its tip, then a red-orange bloom of three
+    flame tongues with small glowing ember-crystal buds on side stems."""
+    def stem(px, top, leaves):
+        for y in range(top, 16):
+            put(px, 7, y, STEM_E[2 if y % 3 else 1])
+            if y >= 13:  # the stem thickens at its foot
+                put(px, 8, y, STEM_E[1])
+        for (x, y, side) in leaves:  # a leaf: three pixels angled up and out, its tip reddened
+            for k in range(3):
+                put(px, x + side * k, y - (k + 1) // 2, LEAF_E[3 - k] if k < 2 else (150, 62, 22))
+
+    img = blank()
+    px = img.load()
+    stem(px, 12, [(6, 13, -1), (9, 13, 1)])
+    put(px, 7, 11, LEAF_E[3])
+    save(img, 'blocks', 'crops/emberina/1')
+
+    img = blank()
+    px = img.load()
+    stem(px, 8, [(6, 13, -1), (9, 12, 1), (6, 10, -1)])
+    for (x, y, c) in ((7, 5, (150, 34, 10)), (7, 6, (118, 26, 8)), (8, 6, (90, 20, 6)), (7, 7, LEAF_E[2]),
+                      (6, 7, LEAF_E[1]), (8, 7, LEAF_E[1])):
+        put(px, x, y, c)
+    save(img, 'blocks', 'crops/emberina/2')
+
+    img = blank()
+    px = img.load()
+    stem(px, 7, [(6, 13, -1), (9, 12, 1), (6, 10, -1), (9, 9, 1)])
+    m = flame_mask(7.5, 6, 1, 2.2, 0.8)
+    dep = layers(m)
+    for (x, y), dd in dep.items():
+        put(px, x, y, step(EMBER, 0.12 + 0.16 * dd + 0.3 * (1 - (6 - y) / 5) * (dd > 1)))
+    for (x, y) in ((6, 6), (9, 6), (7, 7), (8, 7)):  # sepals
+        put(px, x, y, LEAF_E[2])
+    save(img, 'blocks', 'crops/emberina/3')
+
+    img = blank()
+    px = img.load()
+    stem(px, 9, [])
+    for (x, y, i) in ((6, 13, 2), (5, 12, 2), (4, 12, 1), (8, 12, 2), (9, 12, 2), (10, 11, 2), (11, 11, 1)):
+        put(px, x, y, STEM_E[i])  # side stems, each bearing an ember-crystal bud
+    for (x, y, side) in ((6, 15, -1), (8, 15, 1)):
+        put(px, x, y, LEAF_E[2])
+        put(px, x + side, y - 1, LEAF_E[3])
+    ember_bud(px, 2, 9)
+    ember_bud(px, 12, 8)
+    put(px, 2, 8, EMBER_CRYSTAL[10])
+    put(px, 13, 7, EMBER_CRYSTAL[8])
+    # the bloom: a tall central flame and two shorter tongues leaning out, red at the edges, gold at the heart
+    tongues = [(flame_mask(7.5, 8, 0, 2.7, 1.0), 0.0), (flame_mask(5.0, 8, 3, 1.9, -1.8), -0.05),
+               (flame_mask(10.0, 8, 4, 1.9, 1.6), -0.05)]
+    m = set().union(*(t for t, _ in tongues))
+    dep = layers(m)
+    for (x, y), dd in dep.items():
+        lift = max(off for t, off in tongues if (x, y) in t)
+        t = 0.1 + 0.2 * dd + 0.3 * (y / 8.0) * (dd > 1) + lift
+        put(px, x, y, step(EMBER, t))
+    for (x, y) in ((7, 6), (8, 6), (7, 7)):
+        put(px, x, y, EMBER[6] if (x, y) == (7, 6) else EMBER[5])
+    for (x, y) in ((6, 8), (9, 8), (7, 9), (8, 9)):  # sepals
+        put(px, x, y, LEAF_E[2] if x < 8 else LEAF_E[1])
+    save(img, 'blocks', 'crops/emberina/4')
+
+
+STEM_Q = [(36, 66, 54), (58, 100, 78), (92, 140, 108), (146, 186, 156)]
+GOLD_P = [GOLDQ[1], GOLDQ[2], GOLDQ[3], GOLDQ[4]]
+BLUE_P = [(56, 92, 200), (98, 140, 236), (150, 190, 250), (206, 226, 255)]
+SEAM = (255, 246, 214)
+
+
+def mirrored(rows):
+    """Draws a bloom from its left half (8 characters a row): gold on the left, mirrored into pale blue on the right.
+    G g o are light, mid and dark gold (blue on the right); W is the bright seam, S a green sepal."""
+    out = {}
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c == '.':
+                continue
+            for xx, gold in ((x, True), (15 - x, False)):
+                if c in 'Ggo':
+                    i = {'G': 3, 'g': 2, 'o': 1}[c]
+                    col = GOLD_P[i] if gold else BLUE_P[i if c != 'o' else 0]
+                elif c == 'W':
+                    col = SEAM
+                else:
+                    col = STEM_Q[2] if gold else STEM_Q[1]
+                out[(xx, y)] = col
+    return out
+
+
+def quintessence_bloom():
+    """A slender stem: a sprout, a pair of thin leaves, a closed gold-and-blue bud, then an open bloom, gold on one
+    side and pale blue on the other, with a faint sparkle."""
+    def stem(px, top, leaves):
+        for y in range(top, 16):
+            x = 7 if y > 11 or y % 4 else 8  # a slight sway
+            put(px, x, y, STEM_Q[2] if y % 2 else STEM_Q[1])
+        for (x, y, side, n) in leaves:  # thin leaves angled up and out
+            for k in range(n):
+                put(px, x + side * k, y - k, STEM_Q[3] if k == n - 1 else STEM_Q[2])
+
+    img = blank()
+    px = img.load()
+    stem(px, 11, [(8, 13, 1, 2), (6, 12, -1, 2)])
+    save(img, 'blocks', 'crops/quintessence_bloom/1')
+
+    img = blank()
+    px = img.load()
+    stem(px, 7, [(6, 13, -1, 3), (9, 11, 1, 3)])
+    save(img, 'blocks', 'crops/quintessence_bloom/2')
+
+    img = blank()
+    px = img.load()
+    stem(px, 5, [(6, 14, -1, 3), (9, 12, 1, 3), (6, 9, -1, 2)])
+    for (x, y), c in mirrored(["........", ".......G", "......gG", "......og", ".......S"]).items():
+        put(px, x, y + 1, c)
+    save(img, 'blocks', 'crops/quintessence_bloom/3')
+
+    img = blank()
+    px = img.load()
+    stem(px, 7, [(6, 14, -1, 3), (9, 12, 1, 3), (6, 10, -1, 2)])
+    bloom = mirrored([
+        "........",
+        "..G.....",
+        ".gGG..G.",
+        ".ogGGgGW",
+        "..ogGgGW",
+        "...ogGGW",
+        "....ogGW",
+        ".....oSS",
+        "......SS",
+    ])
+    for (x, y), c in bloom.items():
+        put(px, x, y, c)
+    sparkle(px, 13, 1, core=WHITE, arm=BLUE_P[3])
+    put(px, 2, 5, SEAM)
+    save(img, 'blocks', 'crops/quintessence_bloom/4')
+
+
+def ember_crystal_block():
+    """Nine Ember Crystals packed into a block: flat crystal facets lit along their upper left, glinting, in a
+    bevelled dark-iron frame with Dawnstone studs."""
+    seeds = [(3.5, 3.0), (7.5, 2.8), (11.8, 3.4), (5.0, 7.2), (9.6, 6.8), (12.6, 9.0), (3.2, 11.4), (7.4, 11.0),
+             (11.0, 12.6), (7.6, 8.0)]
+    lum = [0.5, 0.36, 0.58, 0.44, 0.62, 0.4, 0.54, 0.46, 0.34, 0.66]
+    img = iron_plate(951)
+    px = img.load()
+
+    def owner(x, y):
+        return min(range(len(seeds)), key=lambda i: (x - seeds[i][0]) ** 2 + 0.6 * (y - seeds[i][1]) ** 2)
+
+    own = {(x, y): owner(x + 0.5, y + 0.5) for y in range(2, 14) for x in range(2, 14)}
+    for (x, y), i in own.items():
+        sx, sy = seeds[i]
+        t = lum[i] - 0.03 * ((x + 0.5 - sx) + (y + 0.5 - sy))
+        up, left = own.get((x, y - 1), -1), own.get((x - 1, y), -1)
+        down, right = own.get((x, y + 1), -1), own.get((x + 1, y), -1)
+        if up != i or left != i:
+            t = 0.8 if up != -1 and left != -1 else t + 0.1
+        elif down != i or right != i:
+            t -= 0.32
+        px[x, y] = P(step(EMBER_CRYSTAL, t))
+    for (x, y) in ((4, 3), (10, 6), (7, 11)):
+        sparkle(px, x, y, core=EMBER_CRYSTAL[10], arm=EMBER_CRYSTAL[8])
+    bevel(img, up=1.5, down=0.55)
+    bevel(img, (1, 1, 14, 14), up=1.2, down=0.7)
+    bevel(img, (2, 2, 13, 13), inset=True, up=1.15, down=0.7)
+    for (x, y) in ((1, 1), (14, 1), (1, 14), (14, 14)):
+        px[x, y] = P(DAWN[5] if (x, y) == (1, 1) else DAWN[4] if x == 1 or y == 1 else DAWN[3])
+    save(img, 'blocks', 'ember_crystal_block')
+
+
+def dawnstone_oreberry_item():
+    """One Dawnstone oreberry: a round metal-gold berry with a glint, a stub of stalk and a dark leaf."""
+    img = blank()
+    px = img.load()
+    m = {(x, y) for y in range(16) for x in range(16) if math.hypot(x + 0.5 - 8, y + 0.5 - 9.2) <= 5.4}
+    dep = layers(m)
+    for (x, y), dd in dep.items():
+        if dd == 1:
+            px[x, y] = P(shade(DAWN[0], 0.8))
+            continue
+        lx, ly = (x + 0.5 - 6.2) / 6, (y + 0.5 - 7.2) / 6
+        t = 0.95 - 0.55 * math.hypot(lx, ly)
+        px[x, y] = P(step(DAWN, t))
+    for (x, y) in ((5, 6), (6, 6), (5, 7)):  # the glint
+        px[x, y] = P(DAWN[6] if (x, y) != (5, 6) else WHITE)
+    for (x, y) in ((9, 11), (11, 8), (7, 12)):  # small dimples in the skin
+        px[x, y] = P(DAWN[2])
+    stems(px, [(8, 3, 1), (8, 2, 2), (7, 1, 2)])
+    for (x, y, i) in ((9, 2, 4), (10, 1, 3), (11, 1, 2), (10, 2, 2), (9, 3, 1)):
+        put(px, x, y, LEAF[i])
+    save(img, 'items', 'dawnstone_oreberry')
+
+
+def quintessence_petal():
+    """One petal of the Quintessence Bloom: a curved teardrop, gold on one side of its seam and pale blue on the
+    other, with a faint sparkle."""
+    img = blank()
+    px = img.load()
+    bx, by, tx, ty = 3.2, 13.2, 11.4, 4.6
+    L = math.hypot(tx - bx, ty - by)
+    ux, uy = (tx - bx) / L, (ty - by) / L
+    side = {}
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x + 0.5 - bx, y + 0.5 - by
+            s = (dx * ux + dy * uy) / L  # 0 at the base; the rounded tip ends past 1
+            if s < 0:
+                continue
+            p = dx * -uy + dy * ux  # across the petal (negative: the upper-left side)
+            p -= 0.6 * math.sin(math.pi * min(s, 1.0))  # a gentle curve
+            # broad and rounded towards the tip, narrowing to a claw at the base
+            w = 4.3 * math.sqrt(max(0.0, 1 - ((s - 0.6) / 0.6) ** 2)) * min(1.0, 0.25 + 1.8 * s)
+            if abs(p) <= w:
+                side[(x, y)] = p
+    dep = layers(set(side))
+    for (x, y), p in side.items():
+        gold = p < 0
+        dd = dep[(x, y)]
+        if dd == 1:
+            c = (120, 64, 6) if gold else (30, 48, 130)
+        elif abs(p) < 0.5:
+            c = SEAM
+        else:
+            f = facing(x + 0.5, y + 0.5, 8, 8)
+            t = 0.4 + 0.3 * f + (0.15 if dd == 2 else 0)
+            c = step(GOLD_P, t) if gold else step(BLUE_P, t + 0.1)
+        px[x, y] = P(c)
+    sparkle(px, 4, 3, core=WHITE, arm=GOLD_P[3])
+    put(px, 12, 9, BLUE_P[3])
+    save(img, 'items', 'quintessence_petal')
+
+
 # ---------------------------------------------------------------- the contact sheet
 
 def contact_sheet(out):
@@ -832,7 +1196,7 @@ def contact_sheet(out):
     fcell = 16 * fscale + 2
     strip_h = sum(14 + ((Image.open(p).size[1] // 16 + per_row - 1) // per_row) * fcell + 6 for p in strips)
     small_h = 2 * (32 + 8) + 16
-    tile_h = 16 * 4 * 3 + 30
+    tile_h = 16 * 4 * 3 + 60 + 140
     width = max(cols * cell, per_row * fcell, len(pngs) * 34 // 2) + 16
     height = 8 + rows * (cell + label_h) + strip_h + small_h + tile_h + 16
     sheet = Image.new('RGBA', (width, height), (40, 40, 48, 255))
@@ -841,10 +1205,10 @@ def contact_sheet(out):
     for i, p in enumerate(pngs):
         t = Image.open(p).convert('RGBA').crop((0, 0, 16, 16)).resize((16 * scale, 16 * scale), Image.NEAREST)
         x, y = 8 + (i % cols) * cell, 8 + (i // cols) * (cell + label_h)
-        if '/items/' in p.replace(os.sep, '/'):
+        if '/items/' in p.replace(os.sep, '/') or '/crops/' in p.replace(os.sep, '/'):
             d.rectangle([x, y, x + 16 * scale - 1, y + 16 * scale - 1], fill=slot)
         sheet.alpha_composite(t, (x, y))
-        d.text((x, y + 16 * scale + 1), os.path.basename(p)[:-4][:22], fill=(220, 220, 228, 255), font=font)
+        d.text((x, y + 16 * scale + 1), label(p)[:22], fill=(220, 220, 228, 255), font=font)
     y0 = 8 + rows * (cell + label_h)
     for p in strips:
         im = Image.open(p).convert('RGBA')
@@ -866,7 +1230,7 @@ def contact_sheet(out):
             sheet.alpha_composite(t, (x, y))
         y0 += ((len(pngs) + per - 1) // per) * (16 * sc + 2) + 8
     # tiled walls: a 3x3 Athanor face (casing, front, hatches) and a ring of coils
-    by = {os.path.basename(p)[:-4]: p for p in pngs}
+    by = {label(p): p for p in pngs}
     wall = [['athanor_casing', 'athanor_hatch_item_in', 'athanor_casing'],
             ['athanor_hatch_fluid_in', 'athanor_front', 'athanor_hatch_item_out'],
             ['athanor_casing', 'athanor_hatch_ember', 'athanor_casing']]
@@ -892,9 +1256,27 @@ def contact_sheet(out):
                 t = Image.open(by[nn]).convert('RGBA').resize((16 * 3, 16 * 3), Image.NEAREST)
                 if c == 0:
                     sheet.alpha_composite(t, (x0 + 170 + k * 60, y0 + 100 + r * 48))
+    # each crop's four stages on its soil, against a pale sky
+    y1 = y0 + 16 * 4 * 3 + 60
+    soils = {'dawnstone_oreberry': C.stone(961, pal=[(60, 60, 64), (78, 78, 82), (96, 96, 100), (114, 114, 118),
+                                                     (132, 132, 136)]),
+             'emberina': Image.open(by['ember_crystal_block']).convert('RGBA'),
+             'quintessence_bloom': C.stone(962, pal=[(58, 38, 24), (74, 50, 32), (92, 64, 40), (110, 78, 50)])}
+    for c, crop in enumerate(('dawnstone_oreberry', 'emberina', 'quintessence_bloom')):
+        for st in range(4):
+            x = 8 + (c * 4 + st) * 68
+            d.rectangle([x, y1, x + 63, y1 + 63], fill=(150, 182, 214, 255))
+            sheet.alpha_composite(soils[crop].resize((64, 64), Image.NEAREST), (x, y1 + 64))
+            path = os.path.join(C.ASSETS, 'blocks', 'confluence', 'crops', crop, '%d.png' % (st + 1))
+            sheet.alpha_composite(Image.open(path).convert('RGBA').resize((64, 64), Image.NEAREST), (x, y1))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     sheet.save(out)
     return out
+
+
+def label(p):
+    """A texture's name for the sheet: its path under confluence/, crops/ dropped."""
+    return p.replace(os.sep, '/').split('/confluence/')[-1][:-4].replace('crops/', '')
 
 
 def main():
@@ -911,6 +1293,12 @@ def main():
     salts()
     confluence_ampoule()
     essence_oil()
+    dawnstone_oreberry()
+    emberina()
+    quintessence_bloom()
+    ember_crystal_block()
+    dawnstone_oreberry_item()
+    quintessence_petal()
     if '--sheet' in sys.argv:
         print('sheet:', contact_sheet(sys.argv[sys.argv.index('--sheet') + 1]))
     print(len(WRITTEN), 'files written to', os.path.join(C.ASSETS, '{blocks,items}', 'confluence'))

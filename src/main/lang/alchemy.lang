@@ -198,3 +198,15 @@ valiermagic.research.confluence.unbinding.1=Four Lead salts on the plinths undo 
 valiermagic.research.confluence.grand_athanor=The Grand Athanor
 valiermagic.research.confluence.grand_athanor.1=With LuV coils the Athanor can be built 5x5x5: three layers of sixteen coils round an empty 3x3 heart, casings above and below. It runs four times the parallels.
 valiermagic.research.confluence.grand_athanor.2=A hologram projector builds either size: stack size 1 to 13 picks an Athanor's coil age, 14 to 21 a Grand Athanor's (LuV to UXV).
+
+# ---- Embers' crops (CropsNH)
+tile.valiermagic.ember_crystal_block.name=Block of Ember Crystal
+item.valiermagic.dawnstone_oreberry.name=Dawnstone Oreberry
+item.valiermagic.quintessence_petal.name=Quintessence Petal
+valiermagic.crop.valierDawnstoneOreBerry=Dawnstone Oreberry
+valiermagic.crop.valierEmberina=Emberina
+valiermagic.crop.valierQuintessenceBloom=Quintessence Bloom
+cropsnh_growthReq.subSoil.valierDawnstone=Needs a block of Dawnstone under it to grow
+cropsnh_growthReq.subSoil.valierEmberCrystal=Needs a Block of Ember Crystal under it to grow
+cropsnh_growthReq.subSoil.valierQuintessence=Needs a Quintessence Cluster under it to grow
+valiermagic.crop.need.sky=Needs the open sky above it

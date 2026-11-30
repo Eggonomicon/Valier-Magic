@@ -43,7 +43,8 @@ GENERATORS = {
                                   'plinth, hatch, Quintessence, heartstones, sigils, foci)',
     'gen_textures_alchemy.py': 'Confluence Alchemy: the Athanor (casing, controller, 13 coils, six hatches), Conjoining '
                                'Vessel, Vapour Censer, essence and Muddied Essence fluids, Anima, Emberglass, Kindled '
-                               'Cores, aspect salts, Ampoule and Essence Oil',
+                               "Cores, aspect salts, Ampoule and Essence Oil; Embers' crops (Dawnstone Oreberry, "
+                               "Emberina, Quintessence Bloom), their produce and the Block of Ember Crystal",
 }
 
 

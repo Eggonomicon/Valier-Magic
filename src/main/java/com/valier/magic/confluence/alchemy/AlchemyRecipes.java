@@ -28,6 +28,7 @@ public final class AlchemyRecipes {
 
     /** init. */
     public static void crafting() {
+        EmbersCrops.crafting();
         ItemStack glass = new ItemStack(AthanorContent.emberglass);
         EmbersRecipes.shaped(new ItemStack(AlchemyContent.ampoule), " R ", "G G", " G ", 'R', "ringSteel", 'G', glass);
         EmbersRecipes.shaped(
@@ -64,6 +65,7 @@ public final class AlchemyRecipes {
 
     /** postInit (after the salts exist). */
     public static void athanor() {
+        EmbersCrops.machines();
         for (Essences.Essence e : Essences.all()) {
             AthanorRecipes.add(
                 new AthanorRecipe("confluence.essence." + e.star.id + "." + e.ember.id, AthanorMode.CONJUNCTION)
