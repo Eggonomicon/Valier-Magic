@@ -69,6 +69,9 @@ public final class ConfluenceSorceryTests {
         TestArea.keepLoaded(w, (x - r - 48) >> 4, (z - r - 48) >> 4, (x + r + 48) >> 4, (z + r + 48) >> 4);
         TestArea.fill(w, x - r, y - 1, z - r, x + r, y - 1, z + r, Blocks.stone, 0);
         TestArea.fill(w, x - r, y, z - r, x + r, y + 24, z + r, Blocks.air, 0);
+        // ArchaicFix (GTNH) defers light updates to the next light query nearby: ask now, so the platform's lighting
+        // runs here and not inside the first boss's first update (its brightness check paid 53 to 122 ms for it)
+        w.getLightBrightness(x, y + 1, z);
     }
 
     static void hold(WorldServer w, int x, int z, int r) {
@@ -569,16 +572,18 @@ public final class ConfluenceSorceryTests {
         final List<EntityConfluenceBoss> bosses = new ArrayList<>();
         final String[] ids = { "cinder_warden", "starfallen_knight", "hollow_colossus", "starless" };
         final int x0 = AX + 200, y = AY, z0 = AZ;
-        int t0 = -1;
+        int t0 = -1, slow0, slowGc0;
 
         @Override
         public int timeoutTicks() {
-            return 1200;
+            return 1800;
         }
 
         @Override
         public void begin() {
             w = TestArea.overworld();
+            slow0 = EntityConfluenceBoss.slowUpdates; // from before the bosses come: their first updates count too
+            slowGc0 = EntityConfluenceBoss.slowUpdatesGc;
             for (int i = 0; i < ids.length; i++) {
                 int x = x0 + i * 40;
                 platform(w, x, y, z0, 12);
@@ -598,8 +603,9 @@ public final class ConfluenceSorceryTests {
         @Override
         public void tick(int t) {
             for (int i = 0; i < ids.length; i++) hold(w, x0 + i * 40, z0, 12);
-            if (t < 600) return;
+            if (t < 1220) return; // a full minute, so the worst tick is only this step's bosses
             double[] st = Cost.stats("Bosses");
+            int slow = EntityConfluenceBoss.slowUpdates - slow0, gcSlow = EntityConfluenceBoss.slowUpdatesGc - slowGc0;
             log(
                 String.format(
                     "bosses: %.3f ms a tick over the last seconds, %.3f ms over the minute, worst tick %.2f ms",
@@ -607,7 +613,14 @@ public final class ConfluenceSorceryTests {
                     st[1],
                     st[2]));
             check(st[0] < 1.0, String.format("four bosses fighting cost under 1 ms a tick together (%.3f ms)", st[0]));
-            check(st[2] < 10.0, String.format("no boss tick took 10 ms or more (worst %.2f ms)", st[2]));
+            // (the lone slow first update seen in 1.1.1 was the platform's deferred lighting; platform() runs it now)
+            check(
+                slow == gcSlow,
+                String.format(
+                    "no boss update took 10 ms or more, GC pauses aside (worst tick %.2f ms; %d slow, %d of them GC)",
+                    st[2],
+                    slow,
+                    gcSlow));
             done();
         }
 

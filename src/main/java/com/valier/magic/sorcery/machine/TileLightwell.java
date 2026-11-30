@@ -112,6 +112,7 @@ public class TileLightwell extends TileEntity
             return 400 + 2 * (p == null ? 200 : p.size);
         }
         if (s.getItem() == SorceryItems.component && s.getItemDamage() == ItemComponent.AQUAMARINE) return 250;
+        if (s.getItem() == SorceryItems.component && s.getItemDamage() == ItemComponent.STARDUST) return 80; // 1.2
         return 0;
     }
 
@@ -140,7 +141,11 @@ public class TileLightwell extends TileEntity
 
     @Override
     public boolean isWorkerValid() {
-        return !isInvalid() && worldObj != null && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
+        // the chunk first, so a stale copy never loads it
+        return !isInvalid() && worldObj != null
+            && worldObj.getChunkProvider()
+                .chunkExists(xCoord >> 4, zCoord >> 4)
+            && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
     }
 
     @Override

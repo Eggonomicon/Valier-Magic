@@ -98,7 +98,11 @@ public class TileSkyField extends TileEntity
 
     @Override
     public boolean isWorkerValid() {
-        return !isInvalid() && worldObj != null && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
+        // the chunk first, so a stale copy never loads it
+        return !isInvalid() && worldObj != null
+            && worldObj.getChunkProvider()
+                .chunkExists(xCoord >> 4, zCoord >> 4)
+            && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
     }
 
     @Override

@@ -34,8 +34,14 @@ public final class SorceryModule implements Module {
         SorceryConfig.load(config);
         ValierSorcery.proxy = makeProxy(event.getSide());
         com.valier.magic.sorcery.fluid.SorceryFluids.register(); // liquid starlight: fluid, block, bucket
+        com.valier.magic.sorcery.fluid.StarFractions.register(); // 1.2: the Dawn, Dusk and Midnight Fractions
         SorceryBlocks.register();
         SorceryItems.register();
+        com.valier.magic.sorcery.crops.SorceryCrops.preInit(); // 1.2: storage blocks' ore names, the CropsNH crops
+        com.valier.magic.sorcery.alchemy.StarEffects.register(); // 1.2: the star elixirs' effects and boons
+        com.valier.magic.sorcery.athanor.SorceryAthanor.register(); // 1.2: the lens hatch, Attunement Lattices
+        com.valier.magic.confluence.alchemy.Essences
+            .setStarEffects(new com.valier.magic.sorcery.alchemy.SorceryStarEffects()); // Embers' elixirs call it
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework
         com.valier.magic.sorcery.socket.SorceryTraits.register(); // starlit on forged tools (replaces the Ember art's
                                                                   // fallback)
@@ -67,6 +73,7 @@ public final class SorceryModule implements Module {
     public void init(FMLInitializationEvent event) {
         com.valier.magic.sorcery.recipe.SorceryRecipes.registerCrafting();
         com.valier.magic.sorcery.confluence.SorceryConfluence.init();
+        com.valier.magic.sorcery.alchemy.SorceryInfusions.register(); // 1.2: star-picked infusions
         ValierSorcery.proxy.init(event);
         if (cpw.mods.fml.common.Loader.isModLoaded("Waila")) // what the blocks are doing (server data, players' lines)
             cpw.mods.fml.common.event.FMLInterModComms.sendMessage(
@@ -82,6 +89,9 @@ public final class SorceryModule implements Module {
         if (cpw.mods.fml.common.Loader.isModLoaded("gregtech"))
             com.valier.magic.sorcery.socket.SorcerySockets.gregTechRecipes();
         com.valier.magic.sorcery.world.OreFeatures.resolveHosts();
+        com.valier.magic.sorcery.crops.SorceryCrops.postInit(); // storage blocks, slivers, oreberry smelting
+        com.valier.magic.sorcery.fluid.StarFractions.recipes(); // GT distillation of liquid starlight
+        com.valier.magic.sorcery.athanor.SorceryAthanor.recipes(); // Distillation, Attunement Lattices, the hatch
         com.valier.magic.sorcery.codex.SorceryResearch.register(); // the codex's Basics and Sorcery tabs
     }
 

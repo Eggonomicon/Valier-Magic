@@ -43,6 +43,7 @@ public class ClientProxy extends CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(events); // client ticks (expiring the wand's finds)
+        StarEffectsClient.register(); // 1.2: the star elixirs' client effects (swim, reach, ore pings, outlines)
         // The machines' 3D models and their live parts (crystals, glow, beams, constellations).
         int model = cpw.mods.fml.client.registry.RenderingRegistry.getNextAvailableRenderId();
         com.valier.magic.sorcery.machine.StarModel.renderId = model;

@@ -271,3 +271,66 @@ valiersorcery.waila.eternal=Making Eternal: %s
 valiersorcery.eternal.wait.output=waiting for the output to be taken
 valiersorcery.eternal.wait.starlight=needs starlight (feed it from a collector)
 valiersorcery.eternal.wait.ember=needs ember (feed it from an emitter)
+
+# 1.2: CropsNH crops, their produce and sub-soils
+tile.valiersorcery.aquamarine_block.name=Block of Aquamarine
+tile.valiersorcery.rock_crystal_block.name=Block of Rock Crystal
+item.valiersorcery.starmetal_oreberry.name=Starmetal Oreberry
+item.valiersorcery.aquamarine_sliver.name=Aquamarine Sliver
+valiermagic.crop.valierStarmetalOreBerry=Starmetal Oreberry
+valiermagic.crop.valierAquamarina=Aquamarina
+valiermagic.crop.valierPetrastra=Petrastra
+cropsnh_growthReq.subSoil.valierStarmetal=Needs a block of Starmetal under it to grow
+cropsnh_growthReq.subSoil.valierAquamarine=Needs a block of Aquamarine under it to grow
+cropsnh_growthReq.subSoil.valierRockCrystal=Needs a block of Rock Crystal under it to grow
+
+# 1.2: Valier boons from the star elixirs
+valiermagic.boon.sorcery.foe_glow=Foes Aglow
+valiermagic.boon.sorcery.ore_sense=Ore Sense
+valiermagic.boon.sorcery.quick_rests=Quick Rests
+valiermagic.boon.sorcery.swift_swim=Swift Swimming
+valiermagic.boon.sorcery.herd_calm=Herd's Calm
+valiermagic.boon.sorcery.hearty=Hearty
+valiermagic.boon.sorcery.frost_ward=Frost Ward
+valiermagic.boon.sorcery.long_reach=Long Reach
+valiermagic.boon.sorcery.quiet_step=Quiet Step
+valiermagic.boon.sorcery.creature_sight=Creature Sight
+
+# 1.2: GT distillation of liquid starlight
+fluid.valiersorcery.dawnfraction=Dawn Fraction
+fluid.valiersorcery.duskfraction=Dusk Fraction
+fluid.valiersorcery.midnightfraction=Midnight Fraction
+item.valiersorcery.stardust.name=Stardust
+
+# 1.2: Sorcery's part of the Athanor
+tile.valiermagic.starlight_lens_hatch.name=Starlight Lens Hatch
+item.valiermagic.attunement_lattice.dawnstone.name=Dawnstone Attunement Lattice
+item.valiermagic.attunement_lattice.duskmetal.name=Duskmetal Attunement Lattice
+item.valiermagic.attunement_lattice.starmetal.name=Starmetal Attunement Lattice
+item.valiermagic.attunement_lattice.sunsteel.name=Sunsteel Attunement Lattice
+item.valiermagic.attunement_lattice.astralite.name=Astralite Attunement Lattice
+item.valiermagic.attunement_lattice.dawnforged.name=Dawnforged Attunement Lattice
+item.valiermagic.attunement_lattice.nova.name=Nova Attunement Lattice
+item.valiermagic.attunement_lattice.eventide.name=Eventide Attunement Lattice
+item.valiermagic.attunement_lattice.cosmic_sunsteel.name=Cosmic Sunsteel Attunement Lattice
+item.valiermagic.attunement_lattice.starforged.name=Starforged Attunement Lattice
+item.valiermagic.attunement_lattice.transcendent.name=Transcendent Attunement Lattice
+item.valiermagic.attunement_lattice.spacetime.name=Spacetime Attunement Lattice
+item.valiermagic.attunement_lattice.confluent.name=Confluent Attunement Lattice
+valiersorcery.lattice.aspect=Attuned to %s
+valiersorcery.athanor.why.lens=needs a Starlight Lens Hatch
+valiersorcery.athanor.why.sky=the lens hatch needs open sky above it
+valiersorcery.athanor.why.day=distils only at night
+valiersorcery.athanor.why.not_tonight=that constellation is not in tonight's sky
+tile.valiersorcery.star_retort.name=Star Retort
+valiersorcery.retort.why.paper=needs a Constellation Paper of a major constellation
+valiersorcery.retort.why.input=needs a Rock Crystal or 250 mB of the fraction
+
+# 1.2: star-picked infusions
+valiermagic.tool_trait.sorcery.keen=Keen
+valiermagic.tool_trait.sorcery.swift_dig=Swift Dig
+valiermagic.tool_trait.sorcery.bulwark=Bulwark
+valiermagic.tool_trait.sorcery.mending=Mending
+valiermagic.self_infusion.sorcery.starlit_eyes=Starlit Eyes
+valiermagic.self_infusion.sorcery.fleetfoot=Fleetfoot
+valiermagic.self_infusion.sorcery.starward=Starward

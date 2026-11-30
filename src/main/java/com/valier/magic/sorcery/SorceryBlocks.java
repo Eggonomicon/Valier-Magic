@@ -37,10 +37,16 @@ public final class SorceryBlocks {
     public static com.valier.magic.sorcery.machine.BlockLuvMachine luvMachine;
     public static com.valier.magic.sorcery.machine.BlockAstralGateway astralGateway;
     public static com.valier.magic.sorcery.machine.BlockEndgameMachine endgame;
+    public static com.valier.magic.sorcery.block.BlockCrystalStorage crystalStorage;
 
     static void register() {
         rockCrystalOre = reg(new BlockRockCrystalOre(), "rock_crystal_ore");
         aquamarineOre = reg(new BlockAquamarineOre(), "aquamarine_ore");
+        crystalStorage = new com.valier.magic.sorcery.block.BlockCrystalStorage(); // 1.2: crop sub-soils
+        GameRegistry.registerBlock(
+            crystalStorage,
+            com.valier.magic.sorcery.block.BlockCrystalStorage.Item_.class,
+            "crystal_storage");
         marble = new BlockMarble("marble", BlockMarble.MARBLE);
         GameRegistry.registerBlock(marble, ItemBlockVariants.class, "marble");
         sootyMarble = new BlockMarble("sooty_marble", BlockMarble.SOOTY);

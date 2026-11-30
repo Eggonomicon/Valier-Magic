@@ -108,7 +108,8 @@ public abstract class EntityConfluenceBoss extends EntityMob
         getEntityAttribute(SharedMonsterAttributes.attackDamage)
             .setBaseValue(Math.max(1, d.damage * ConfluenceConfig.damageScale));
         getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(1);
-        getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(40);
+        // its leash: further targets don't matter, and vanilla's path search costs grow with the square of this
+        getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(ConfluenceConfig.leashRadius);
         getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.28);
     }
 
@@ -212,13 +213,154 @@ public abstract class EntityConfluenceBoss extends EntityMob
 
     @Override
     public void onUpdate() {
-        long t0 = Cost.start();
+        long t0 = Cost.start(), gc0 = 0;
+        int chunks0 = 0;
+        if (!worldObj.isRemote) {
+            gc0 = gcPauseMs();
+            chunks0 = loadedChunks();
+            pathArea = pathAreaLoaded();
+            if (com.valier.magic.test.SelfTests.ENABLED) Watchdog.start(this);
+        }
         super.onUpdate();
+        long t1 = System.nanoTime();
         if (!worldObj.isRemote && !isDead) {
             if (ticksExisted % 20 == 0) slowChecks();
             if (getHealth() > 0) bossTick();
         }
-        if (!worldObj.isRemote) Cost.add("Bosses", t0);
+        if (!worldObj.isRemote) {
+            if (com.valier.magic.test.SelfTests.ENABLED) Watchdog.stop();
+            long d = System.nanoTime() - t0;
+            if (d >= SLOW_NANOS) slowUpdate(d, t1 - t0, gcPauseMs() - gc0, loadedChunks() - chunks0);
+            Cost.add("Bosses", t0);
+        }
+    }
+
+    /** An update this long (10 ms) is logged (at most once every 10 s) with where the time went. */
+    static final long SLOW_NANOS = 10_000_000L;
+    /** Updates of 10 ms or more since the server started, and how many of them were mostly a GC pause. */
+    public static int slowUpdates, slowUpdatesGc;
+    private static long lastSlowLog;
+    private static java.util.List<java.lang.management.GarbageCollectorMXBean> pauseBeans;
+
+    /** Whether every chunk vanilla's path search would read is loaded (checked each update, before the AI runs). */
+    private boolean pathArea = true;
+
+    /**
+     * Vanilla's AI only while the area its path search reads (its follow range and 16 more, around it) is loaded: a
+     * path
+     * search builds a cache of that area and would load, or even generate, a missing chunk inside this tick.
+     */
+    @Override
+    protected void updateAITasks() {
+        long t = System.nanoTime();
+        if (worldObj.isRemote || pathArea) super.updateAITasks();
+        else getNavigator().clearPathEntity();
+        aiNanos = System.nanoTime() - t;
+    }
+
+    /** The last update's vanilla AI time (targeting, path search, steering), for the slow-update log. */
+    private long aiNanos;
+
+    private boolean pathAreaLoaded() {
+        int r = (int) getEntityAttribute(SharedMonsterAttributes.followRange).getAttributeValue() + 16,
+            x = MathHelper.floor_double(posX), z = MathHelper.floor_double(posZ);
+        return worldObj.checkChunksExist(x - r, 0, z - r, x + r, 0, z + r);
+    }
+
+    private int loadedChunks() {
+        return worldObj instanceof net.minecraft.world.WorldServer ws ? ws.theChunkProviderServer.getLoadedChunkCount()
+            : 0;
+    }
+
+    private void slowUpdate(long nanos, long vanillaNanos, long gcMs, int chunksLoaded) {
+        slowUpdates++;
+        boolean gc = gcMs * 1_000_000L * 2 >= nanos; // half or more of it was the JVM's collector, not the boss
+        if (gc) slowUpdatesGc++;
+        long now = System.currentTimeMillis();
+        if (now - lastSlowLog < 10_000) return;
+        lastSlowLog = now;
+        ValierMagic.LOG.warn(
+            "Valier Magic: a {} update took {} ms ({} ms of it vanilla, {} ms of that the AI; age {} ticks; target {} at {} blocks, path {}; {} ms a GC pause, {} chunks loaded, path area loaded {}) in dim {} at {} {} {}",
+            bossId(),
+            String.format("%.1f", nanos / 1e6),
+            String.format("%.1f", vanillaNanos / 1e6),
+            String.format("%.1f", aiNanos / 1e6),
+            ticksExisted,
+            getAttackTarget() == null ? "none"
+                : getAttackTarget().getClass()
+                    .getSimpleName(),
+            getAttackTarget() == null ? "-" : String.format("%.1f", getDistanceToEntity(getAttackTarget())),
+            getNavigator().noPath() ? "none" : "set",
+            gcMs,
+            chunksLoaded,
+            pathArea,
+            worldObj.provider.dimensionId,
+            (int) posX,
+            (int) posY,
+            (int) posZ);
+    }
+
+    /**
+     * Self-test servers only: a daemon thread that, when one boss update has run for 20 ms, logs the server thread's
+     * stack once (where a slow update spends its time).
+     */
+    static final class Watchdog implements Runnable {
+
+        private static volatile long started;
+        private static volatile String who;
+        private static volatile boolean dumped;
+        private static Thread server, dog;
+
+        static void start(EntityConfluenceBoss b) {
+            if (dog == null) {
+                server = Thread.currentThread();
+                dog = new Thread(new Watchdog(), "ValierMagic boss watchdog");
+                dog.setDaemon(true);
+                dog.start();
+            }
+            who = b.bossId() + " (age " + b.ticksExisted + ")";
+            dumped = false;
+            started = System.nanoTime();
+        }
+
+        static void stop() {
+            started = 0;
+        }
+
+        @Override
+        public void run() {
+            while (true) {
+                try {
+                    Thread.sleep(4);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                long s = started;
+                if (s == 0 || dumped || System.nanoTime() - s < 20_000_000L) continue;
+                dumped = true;
+                StringBuilder sb = new StringBuilder("Valier Magic: a ").append(who)
+                    .append(" update is past 20 ms; the server thread is at:");
+                StackTraceElement[] st = server.getStackTrace();
+                for (int i = 0; i < Math.min(45, st.length); i++) sb.append(System.lineSeparator())
+                    .append("    at ")
+                    .append(st[i]);
+                ValierMagic.LOG.warn(sb.toString());
+            }
+        }
+    }
+
+    /** The JVM collectors' pause time so far, ms (cheap counters; only pauses stop the server thread). */
+    static long gcPauseMs() {
+        if (pauseBeans == null) {
+            java.util.List<java.lang.management.GarbageCollectorMXBean> all = java.lang.management.ManagementFactory
+                .getGarbageCollectorMXBeans(), pauses = new java.util.ArrayList<>();
+            for (java.lang.management.GarbageCollectorMXBean b : all) if (b.getName()
+                .contains("Pauses")) pauses.add(b);
+            pauseBeans = pauses.isEmpty() ? all : pauses;
+        }
+        long t = 0;
+        for (java.lang.management.GarbageCollectorMXBean b : pauseBeans) t += Math.max(0, b.getCollectionTime());
+        return t;
     }
 
     /** Once a second: the server cap, ward switching, the leash, leaving when lonely. */
