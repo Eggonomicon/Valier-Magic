@@ -197,8 +197,12 @@ public class TileAttunementAltar extends TileEntity
         else if (!knownByAttuner(c)) why = "unknown";
         else if (com.valier.magic.sorcery.socket.SorceryTraits.isPart(in)
             && com.valier.magic.sorcery.socket.SorceryTraits.attune(in, c, partLevel()) == null) why = "part_full";
-        double rate = speed() * com.valier.magic.confluence.Kindling.factor(this); // Confluence Kindling: faster, the
-                                                                                   // same cost per crystal
+        double rate = speed() * com.valier.magic.confluence.Kindling.factor(this)
+            * (com.valier.magic.sorcery.gear.StarBaubles.astrolabeNear(worldObj, xCoord, yCoord, zCoord) ? 2 : 1); // Confluence
+                                                                                                                   // Kindling:
+                                                                                                                   // faster,
+                                                                                                                   // the
+        // same cost per crystal
         double stepEmber = EMBER_COST * STEP / TICKS * emberFactor() * rate,
             stepStar = STARLIGHT_COST * STEP / TICKS * rate;
         if (why.isEmpty() && ember.getEmber() < stepEmber) why = "ember";

@@ -12,6 +12,7 @@
 // - VisualProspecting: the Veinsight rite marks ore veins on the player's map (only used when it is loaded).
 // - Thaumcraft: aspects on Valier Magic items (only used when Thaumcraft is loaded).
 // - CropsNH: the Confluence crops (1.2; only registered when CropsNH is loaded).
+// - Baubles Expanded: the Confluence baubles' slots (1.3; optional interfaces, so the items load without it).
 // Point -PgtnhInstance=<folder> (or gtnhInstance in ~/.gradle/gradle.properties) at a GTNH server folder; by default
 // ../../test-server next to this repository (Valier Magic is built and tested against the test server).
 def gtnh = project.findProperty("gtnhInstance") ?: "${projectDir}/../../test-server"
@@ -32,5 +33,6 @@ dependencies {
         "${gtnh}/mods/structurelib-1.4.47.jar",
         "${gtnh}/mods/visualprospecting-1.5.42.jar",
         "${gtnh}/mods/Thaumcraft-1.7.10-4.2.3.5.jar",
-        "${gtnh}/mods/cropsnh-2.0.142.jar"))
+        "${gtnh}/mods/cropsnh-2.0.142.jar",
+        "${gtnh}/mods/BaublesExpanded-2.2.29-GTNH.jar"))
 }

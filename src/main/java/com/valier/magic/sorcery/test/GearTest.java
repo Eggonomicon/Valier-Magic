@@ -185,11 +185,78 @@ final class GearTest {
             Invocation.form("sorcery.beam")
                 .cast(p, c, 1);
             check(c.hits.contains(a) && !c.hits.contains(behind), "Beam reaches along the line");
+
+            // baubles
+            ItemStack cloak = new ItemStack(com.valier.magic.sorcery.gear.StarBaubles.cloak);
+            p.motionY = -1;
+            p.onGround = false;
+            p.fallDistance = 8;
+            cloak.getItem()
+                .onUpdate(cloak, w, p, 0, false); // the inventory tick (Baubles' worn tick does the same)
+            if (!com.valier.magic.bauble.Trinkets.baubles()) check(
+                Math.abs(p.motionY + 0.3) < 1e-6 && p.fallDistance == 0,
+                "the Confluence Cloak slows a fall and takes away its damage");
+            ItemStack circlet = new ItemStack(com.valier.magic.sorcery.gear.StarBaubles.circlet),
+                locket = new ItemStack(com.valier.magic.sorcery.gear.StarBaubles.locket);
+            check(wear(p, circlet) && wear(p, locket), "the circlet and the locket can be worn");
+            w.playerEntities.add(p);
+            try {
+                check(
+                    com.valier.magic.sorcery.gear.StarBaubles.astrolabeNear(w, x + 4, y, z)
+                        && !com.valier.magic.sorcery.gear.StarBaubles.astrolabeNear(w, x + 20, y, z),
+                    "machines within 8 blocks of the circlet's wearer see it, not further");
+            } finally {
+                w.playerEntities.remove(p);
+            }
+            p.setHealth(4F);
+            net.minecraftforge.event.entity.living.LivingHurtEvent killing = new net.minecraftforge.event.entity.living.LivingHurtEvent(
+                p,
+                DamageSource.causeMobDamage(a),
+                10F);
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(killing);
+            check(killing.isCanceled() && p.getHealth() == 6F, "the Eventide Locket turns a killing blow aside");
+            net.minecraftforge.event.entity.living.LivingHurtEvent again = new net.minecraftforge.event.entity.living.LivingHurtEvent(
+                p,
+                DamageSource.causeMobDamage(a),
+                10F);
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(again);
+            check(!again.isCanceled(), "...but only once a day");
+            unwear(p);
         } finally {
             for (Entity e : spawned) e.setDead();
             System.arraycopy(inv, 0, p.inventory.mainInventory, 0, inv.length);
             p.clearActivePotions();
             p.playerNetServerHandler = null;
+        }
+    }
+
+    /** Puts a bauble where it counts as worn: a free fitting Baubles slot, else the main inventory. */
+    static boolean wear(EntityPlayer p, ItemStack s) {
+        if (com.valier.magic.bauble.Trinkets.baubles()) {
+            net.minecraft.inventory.IInventory inv = baubles.api.BaublesApi.getBaubles(p);
+            if (inv == null) return false;
+            for (int i = 0; i < inv.getSizeInventory(); i++)
+                if (inv.getStackInSlot(i) == null && inv.isItemValidForSlot(i, s)) {
+                    inv.setInventorySlotContents(i, s);
+                    return com.valier.magic.bauble.Trinkets.worn(p, s.getItem()) != null;
+                }
+            return false;
+        }
+        for (int i = 0; i < p.inventory.mainInventory.length; i++) if (p.inventory.mainInventory[i] == null) {
+            p.inventory.mainInventory[i] = s;
+            return true;
+        }
+        return false;
+    }
+
+    /** Takes every Valier bauble off again. */
+    static void unwear(EntityPlayer p) {
+        if (!com.valier.magic.bauble.Trinkets.baubles()) return;
+        net.minecraft.inventory.IInventory inv = baubles.api.BaublesApi.getBaubles(p);
+        if (inv != null) for (int i = 0; i < inv.getSizeInventory(); i++) {
+            ItemStack s = inv.getStackInSlot(i);
+            if (s != null && s.getItem() instanceof com.valier.magic.sorcery.gear.ItemStarBauble)
+                inv.setInventorySlotContents(i, null);
         }
     }
 
