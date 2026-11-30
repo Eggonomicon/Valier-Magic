@@ -93,7 +93,10 @@ public final class RealmTests {
             for (int cx = (sx >> 4) - 1; cx <= (sx >> 4) + 1; cx++)
                 for (int cz = -1; cz <= 1; cz++) realm.getChunkProvider()
                     .loadChunk(cx, cz);
-            check(RealmFeatures.springs > springs0, "a Quintessence spring on the Heart isle");
+            int sTop = RealmLayout.HEART.surface(sx, 0);
+            check(
+                realm.getBlock(sx, sTop, 0) == com.valier.magic.confluence.quintessence.Quintessence.block,
+                "a Quintessence spring on the Heart isle");
             int vx = 0, vz = 0;
             boolean found = false;
             for (int cx = -6; cx <= 6 && !found; cx++) for (int cz = -6; cz <= 6 && !found; cz++)
@@ -179,11 +182,15 @@ public final class RealmTests {
             java.util.List<Object> tokens = com.valier.magic.confluence.realm.Ascension.tokens();
             check(tokens.size() >= 8, "every boss trophy is a token of Ascension (" + tokens.size() + ")");
             java.util.List<net.minecraft.item.ItemStack> on = new java.util.ArrayList<>();
-            for (Object t : tokens) if (t instanceof String ore) {
-                java.util.List<net.minecraft.item.ItemStack> l = net.minecraftforge.oredict.OreDictionary.getOres(ore);
-                if (!l.isEmpty()) on.add(
-                    l.get(0)
-                        .copy());
+            for (Object t : tokens) {
+                if (t instanceof net.minecraft.item.ItemStack st) on.add(st.copy());
+                else if (t instanceof String ore) {
+                    java.util.List<net.minecraft.item.ItemStack> l = net.minecraftforge.oredict.OreDictionary
+                        .getOres(ore);
+                    if (!l.isEmpty()) on.add(
+                        l.get(0)
+                            .copy());
+                }
             }
             com.valier.magic.confluence.IRite asc = com.valier.magic.confluence.ConfluenceRites
                 .get("confluence.ascension");
