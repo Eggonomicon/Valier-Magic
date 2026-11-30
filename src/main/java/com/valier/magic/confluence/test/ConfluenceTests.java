@@ -103,6 +103,7 @@ public final class ConfluenceTests {
         SelfTests.register("confluence.claims", Claims::new);
         SelfTests.register("confluence.vt", Vt::new);
         SelfTests.register("confluence.perf", Perf::new);
+        AthanorTests.register(); // 1.2
     }
 
     static final UUID OWNER = UUID.fromString("00000000-0000-4000-8000-0000000c0f11");

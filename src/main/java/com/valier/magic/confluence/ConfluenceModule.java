@@ -46,6 +46,7 @@ public final class ConfluenceModule implements Module {
         proxy = makeProxy();
         ConfluenceConfig.load(config);
         ConfluenceContent.register();
+        com.valier.magic.confluence.athanor.AthanorContent.register(); // 1.2
         MinecraftForge.EVENT_BUS.register(AreaEffects.EVENTS);
         if (SelfTests.ENABLED) com.valier.magic.confluence.test.ConfluenceTests.register();
         proxy.preInit();
@@ -55,6 +56,7 @@ public final class ConfluenceModule implements Module {
     public void init(FMLInitializationEvent event) {
         registerRites();
         ConfluenceRecipes.crafting();
+        com.valier.magic.confluence.athanor.AthanorRecipesEmbers.crafting();
         // WAILA: the stone, plinths and hatch are Embers TileBases, so Embers' provider shows their lines
         if (Loader.isModLoaded("structurelib")) com.valier.magic.confluence.compat.ConfluenceStructure.register();
         proxy.init();
@@ -63,6 +65,7 @@ public final class ConfluenceModule implements Module {
     @Override
     public void postInit(FMLPostInitializationEvent event) {
         ConfluenceRecipes.machines();
+        com.valier.magic.confluence.athanor.AthanorRecipesEmbers.register();
         com.valier.magic.confluence.codex.ConfluenceResearch.register();
         if (Loader.isModLoaded("Thaumcraft")) com.valier.magic.confluence.compat.ThaumcraftAspects.register();
         proxy.postInit();
