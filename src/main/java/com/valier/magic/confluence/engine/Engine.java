@@ -66,17 +66,10 @@ public final class Engine {
     }
 
     public static void register() {
-        controller = Content.block(new BlockEngine(), null);
+        controller = Content.block(new BlockConfluenceEngine("confluence_engine"), null);
         controller.setCreativeTab(ConfluenceContent.TAB);
         GameRegistry.registerTileEntity(TileConfluenceEngine.class, ValierMagic.MODID + ".confluence_engine");
-        gyreHeart = Content.item(new Item() {
-
-            {
-                setUnlocalizedName("valiermagic.gyre_heart");
-                setTextureName("valiermagic:confluence/gyre_heart");
-                setMaxStackSize(16);
-            }
-        });
+        gyreHeart = Content.item(new ItemGyreHeart("gyre_heart"));
         gyreHeart.setCreativeTab(ConfluenceContent.TAB);
         net.minecraftforge.oredict.OreDictionary.registerOre("trophyGyre", gyreHeart);
     }
@@ -109,13 +102,13 @@ public final class Engine {
     /**
      * The controller: set the Gyre Heart or a bound Biome focus in it; sneak with an empty hand to change the weather.
      */
-    public static final class BlockEngine extends BlockContainer {
+    public static final class BlockConfluenceEngine extends BlockContainer {
 
         private IIcon top, side;
 
-        BlockEngine() {
+        BlockConfluenceEngine(String name) {
             super(Material.iron);
-            setBlockName("valiermagic.confluence_engine");
+            setBlockName("valiermagic." + name);
             setHardness(8f);
             setResistance(2000f);
             setLightLevel(0.8f);
@@ -199,6 +192,16 @@ public final class Engine {
                     w.spawnEntityInWorld(new EntityItem(w, x + 0.5, y + 0.5, z + 0.5, t.biomeFocus));
             }
             super.breakBlock(w, x, y, z, b, meta);
+        }
+    }
+
+    /** The Gyre Heart: the Gyre's drop; the Engine runs on it, and it is a token of Ascension. */
+    public static final class ItemGyreHeart extends Item {
+
+        ItemGyreHeart(String name) {
+            setUnlocalizedName("valiermagic." + name);
+            setTextureName("valiermagic:confluence/" + name);
+            setMaxStackSize(16);
         }
     }
 }

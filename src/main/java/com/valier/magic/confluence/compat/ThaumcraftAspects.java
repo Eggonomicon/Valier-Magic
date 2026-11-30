@@ -56,6 +56,26 @@ public final class ThaumcraftAspects {
             list(Aspect.MAGIC, 2, Aspect.CRYSTAL, 1, Aspect.ORDER, 1));
         alchemy();
         automata();
+        realm();
+    }
+
+    /** 1.5: realm stone, liquid ember's gate and altars, Warden Keys, the Engine and the Gyre Heart. */
+    static void realm() {
+        for (int m = 0; m < 6; m++) tag(
+            new ItemStack(com.valier.magic.confluence.realm.RealmBlocks.stone, 1, m),
+            list(Aspect.EARTH, 2, Aspect.ELDRITCH, 1, Aspect.MAGIC, 1));
+        tag(
+            new ItemStack(com.valier.magic.confluence.realm.RealmBlocks.gate),
+            list(Aspect.TRAVEL, 6, Aspect.ELDRITCH, 4, Aspect.MAGIC, 4));
+        for (int m = 0; m < 3; m++) tag(
+            new ItemStack(com.valier.magic.confluence.realm.RealmAltars.key, 1, m),
+            list(Aspect.MECHANISM, 3, Aspect.ELDRITCH, 3, Aspect.MAGIC, 3));
+        tag(
+            new ItemStack(com.valier.magic.confluence.engine.Engine.controller),
+            list(Aspect.MECHANISM, 8, Aspect.ENERGY, 8, Aspect.MAGIC, 6, Aspect.WEATHER, 4));
+        tag(
+            new ItemStack(com.valier.magic.confluence.engine.Engine.gyreHeart),
+            list(Aspect.WEATHER, 8, Aspect.AIR, 6, Aspect.ELDRITCH, 4, Aspect.MAGIC, 4));
     }
 
     /** 1.4: lanterns, the bell, bodies, automata, the bench, markers and the Dock. */

@@ -83,6 +83,7 @@ public final class AutomataTests {
         TileEntityChest chest;
         long dug0, ferried0;
         final List<EntityAutomaton> made = new ArrayList<>();
+        EntityAutomaton digr, ferry;
 
         EntityAutomaton newest() {
             EntityAutomaton best = null;
@@ -97,7 +98,7 @@ public final class AutomataTests {
             w = TestArea.overworld();
             x0 = (1660 << 4) + 8;
             z0 = (1300 << 4) + 8;
-            TestArea.keepLoaded(w, 1658, 1298, 1663, 1302);
+            TestArea.keepLoaded(w, 1656, 1296, 1666, 1304);
             TestArea.clear(w, x0 - 12, 2, z0 - 12, x0 + 44, 24, z0 + 12);
             TestArea.fill(w, x0 - 12, 1, z0 - 12, x0 + 44, 1, z0 + 12, Blocks.stone, 0);
             w.getBlockLightValue(x0, y, z0);
@@ -131,9 +132,9 @@ public final class AutomataTests {
             check(
                 "valiermagic.automaton.why.anima".equals(Roster.kindle(me, blank, k)),
                 "kindling needs an Anima in the pack");
+            me.inventory.setInventorySlotContents(me.inventory.currentItem, blank);
             me.inventory.addItemStackToInventory(new ItemStack(AthanorContent.anima));
             me.inventory.addItemStackToInventory(AthanorRecipesEmbers.salt(Aspect.IRON, 1));
-            me.inventory.setInventorySlotContents(me.inventory.currentItem, blank);
             String why = Roster.kindle(me, blank, k);
             ItemStack kindled = me.inventory.getStackInSlot(me.inventory.currentItem);
             check(
@@ -171,7 +172,7 @@ public final class AutomataTests {
                 "valiermagic.automaton.why.marker".equals(Roster.deploy(digger, me, w, mx + 3, 1, mz)),
                 "a worker needs a Workplace Marker");
             check(Roster.deploy(digger, me, w, mx, y, mz) == null, "the digger goes down on the marker");
-            EntityAutomaton d = newest();
+            EntityAutomaton d = digr = newest();
             check(
                 d != null && d.workplace() != null && d.workplace()[3] - d.workplace()[0] == 16,
                 "... bound to a 17-block workplace");
@@ -195,7 +196,7 @@ public final class AutomataTests {
             check(
                 Roster.deploy(AutomatonParts.fold(0, "vicio", "copper"), mate, w, fx, y, mz) == null,
                 "the mate's Vicio ferry goes down on its marker");
-            EntityAutomaton f = newest();
+            EntityAutomaton f = ferry = newest();
             ferried0 = EmberKinds.ferried;
             // the navigator never leaves the workplace
             check(f != null && f.ownNavigator(), "the automaton's own navigator is in place");
@@ -203,19 +204,20 @@ public final class AutomataTests {
                 f != null && !f.getNavigator()
                     .tryMoveToXYZ(fx + 40, y, mz, 1.0),
                 "a worker never paths out of its workplace");
-
-            // harm: players never; monsters may; Eventide never breaks
-            if (f != null) {
-                check(!f.attackEntityFrom(DamageSource.causePlayerDamage(me), 10), "players never hurt automata");
-                EntityZombie z = new EntityZombie(w);
-                z.setPosition(fx, y + 1, mz + 3);
-                check(f.attackEntityFrom(DamageSource.causeMobDamage(z), 1), "monsters can");
-            }
+            long[] p0 = EntityAutomaton.pathStats();
+            long t0 = System.nanoTime();
+            boolean went = d != null && d.getNavigator()
+                .tryMoveToXYZ(x0 + 0.5, y + 6, z0 + 0.5, 1.0);
+            double ms = (System.nanoTime() - t0) / 1e6;
+            long[] p1 = EntityAutomaton.pathStats();
+            check(
+                d != null && !went && p1[0] <= p0[0] + 1 && ms < 5,
+                String.format("a place it can't reach costs one bounded search (%.2f ms)", ms));
         }
 
         @Override
         public void tick(int t) {
-            TestArea.keepLoaded(w, 1658, 1298, 1663, 1302);
+            TestArea.keepLoaded(w, 1656, 1296, 1666, 1304);
             if (t == 160) {
                 check(EmberKinds.dug > dug0, "the digger digs (" + (EmberKinds.dug - dug0) + " blocks)");
                 int cobble = 0;
@@ -231,7 +233,7 @@ public final class AutomataTests {
                     "the ferry carries cobblestone to the chest that holds it (" + in + ")");
 
                 // WAILA's lines
-                EntityAutomaton d = made.get(0);
+                EntityAutomaton d = digr != null ? digr : ferry;
                 List<String> tip = new ArrayList<>();
                 com.valier.magic.confluence.compat.AutomataWaila
                     .lines(com.valier.magic.confluence.compat.AutomataWaila.data(d), tip);
@@ -251,11 +253,21 @@ public final class AutomataTests {
                             .count(me.getUniqueID()) == n0 - 1,
                     "folding gives the automaton back, owned, and frees its place");
 
+                // harm: players never; monsters may
+                EntityAutomaton f = ferry;
+                check(
+                    f != null && !f.attackEntityFrom(DamageSource.causePlayerDamage(me), 10),
+                    "players never hurt automata");
+                EntityZombie z = new EntityZombie(w);
+                z.setPosition(x0 + 24, y + 1, z0 + 3);
+                check(f != null && f.attackEntityFrom(DamageSource.causeMobDamage(z), 1), "monsters can");
+
                 // breaking: it drops folded
-                EntityAutomaton f = made.get(1);
                 int items0 = TestArea.countItems(w, x0 + 14, 2, z0 - 10, x0 + 34, 20, z0 + 10);
-                f.onDeath(DamageSource.generic);
-                f.setDead();
+                if (f != null) {
+                    f.onDeath(DamageSource.generic);
+                    f.setDead();
+                }
                 int items1 = TestArea.countItems(w, x0 + 14, 2, z0 - 10, x0 + 34, 20, z0 + 10);
                 check(items1 > items0, "a broken automaton drops folded (" + items0 + " -> " + items1 + ")");
 
@@ -298,14 +310,14 @@ public final class AutomataTests {
 
         WorldServer w;
         int x0, z0, y = 10;
-        long ferried0, steps0;
+        long ferried0, steps0, lastTotal;
 
         @Override
         public void begin() {
             w = TestArea.overworld();
             x0 = (1700 << 4);
             z0 = (1300 << 4);
-            TestArea.keepLoaded(w, 1699, 1299, 1705, 1304);
+            TestArea.keepLoaded(w, 1697, 1297, 1708, 1307);
             TestArea.clear(w, x0, 2, z0, x0 + 80, 20, z0 + 64);
             TestArea.fill(w, x0, 1, z0, x0 + 80, 1, z0 + 64, Blocks.stone, 0);
             w.getBlockLightValue(x0, y, z0);
@@ -333,7 +345,21 @@ public final class AutomataTests {
 
         @Override
         public void tick(int t) {
-            TestArea.keepLoaded(w, 1699, 1299, 1705, 1304);
+            TestArea.keepLoaded(w, 1697, 1297, 1708, 1307);
+            if (t == 2 || t == 40) {
+                double[] c = Cost.stats("Automata");
+                log(String.format("perf: after %d ticks, worst %.3f ms", t, c[2]));
+            }
+            long upd = EntityAutomaton.totalNanos - lastTotal;
+            lastTotal = EntityAutomaton.totalNanos;
+            if (upd > 5_000_000L) log(String.format("perf: tick %d, automata updates %.1f ms", t, upd / 1e6));
+            com.valier.magic.perf.MagicScheduler ms = com.valier.magic.perf.MagicScheduler.INSTANCE;
+            if (ms.lastWorstCallNanos > 1_000_000L) log(
+                String.format(
+                    "perf: tick %d, slowest machine call %s %.1f ms",
+                    t,
+                    ms.lastWorstCall,
+                    ms.lastWorstCallNanos / 1e6));
             if (t == 260) {
                 double[] c = Cost.stats("Automata");
                 log(String.format("perf: 80 automata: %.4f ms a tick, worst %.3f ms", c[0], c[2]));

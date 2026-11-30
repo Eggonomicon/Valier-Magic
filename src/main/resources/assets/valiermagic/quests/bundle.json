@@ -1537,6 +1537,78 @@
       "sizeY:3": 24,
       "x:3": 1344,
       "y:3": 528
+     },
+     "91:10": {
+      "questIDHigh:4": -8191933615015961609,
+      "questIDLow:4": -7505163723821177646,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1728,
+      "y:3": 816
+     },
+     "92:10": {
+      "questIDHigh:4": -2683696813221586916,
+      "questIDLow:4": -6300661673904852991,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1896,
+      "y:3": 816
+     },
+     "93:10": {
+      "questIDHigh:4": -9169059785289148602,
+      "questIDLow:4": -9190865310806657299,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1944,
+      "y:3": 816
+     },
+     "94:10": {
+      "questIDHigh:4": -1566987141600029448,
+      "questIDLow:4": -7872507424799943679,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1944,
+      "y:3": 864
+     },
+     "95:10": {
+      "questIDHigh:4": -1140874393901379162,
+      "questIDLow:4": -7635423027446510629,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1992,
+      "y:3": 864
+     },
+     "96:10": {
+      "questIDHigh:4": -3540180898773969116,
+      "questIDLow:4": -5264341794885769228,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2040,
+      "y:3": 840
+     },
+     "97:10": {
+      "questIDHigh:4": 7170620867689600563,
+      "questIDLow:4": -8061536905698206822,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2064,
+      "y:3": 840
+     },
+     "98:10": {
+      "questIDHigh:4": -4710560524998190480,
+      "questIDLow:4": -6521570808097592073,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2112,
+      "y:3": 840
+     },
+     "99:10": {
+      "questIDHigh:4": 8784860412009470964,
+      "questIDLow:4": -8354263429141189878,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2232,
+      "y:3": 840
      }
     }
    }
@@ -21060,7 +21132,871 @@
      "taskID:8": "bq_standard:checkbox"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4494640037500070386,
+     "questIDLow:4": -6774909398424861273
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Run a Worldbridge.\n\n1. On a Grand Ring of UEV, lay a Link focus bound to another Grand Ring of UEV or later in another world.\n2. Rites at either ring pay from both; goods cross between them.\n\nCodex: Worldbridge",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 16,
+      "OreDict:8": "",
+      "id:8": "valiermagic:rite_sigil"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§bTwo Worlds, One Pool",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -8191933615015961609,
+   "questIDLow:4": -7505163723821177646,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 3,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -7917720690573943568,
+     "questIDLow:4": -7164550060751765070
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Build a Realm Gate.\n\n1. The Forge-Father's Hammerhead, Quintessence clusters and Transcendent Sunsteel plates.\n\nCodex: The Confluence Realm",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:realm_gate"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lA Door in the Ring",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2683696813221586916,
+   "questIDLow:4": -6300661673904852991,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 4,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:realm_gate"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2683696813221586916,
+     "questIDLow:4": -6300661673904852991
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Step into the Confluence Realm.\n\n1. Build the gate inside an active Grand Ring of UIV or later; each trip costs 1000 mB of its Quintessence.\n2. The Return Gate on the Gate isle takes you home.\n\nCodex: The Confluence Realm",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiermagic:realm_stone"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAlways Midnight",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -9169059785289148602,
+   "questIDLow:4": -9190865310806657299,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 4,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -9169059785289148602,
+     "questIDLow:4": -9190865310806657299
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Take the Warden of Cinders' key.\n\n1. Offer a Quintessence cluster at the altar on the Cinder isle.\n\nCodex: The Wardens and the Heart",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:warden_key"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§bCinders",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1566987141600029448,
+   "questIDLow:4": -7872507424799943679,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:warden_key"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -9169059785289148602,
+     "questIDLow:4": -9190865310806657299
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Take the Warden of the Forge's key.\n\n1. Offer a Quintessence cluster at the altar on the Forge isle. Watch for the sparks where an anvil will fall.\n\nCodex: The Wardens and the Heart",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiermagic:warden_key"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§bThe Forge",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1140874393901379162,
+   "questIDLow:4": -7635423027446510629,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiermagic:warden_key"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -1566987141600029448,
+     "questIDLow:4": -7872507424799943679
+    },
+    "1:10": {
+     "questIDHigh:4": -1140874393901379162,
+     "questIDLow:4": -7635423027446510629
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Open the Heart isle for your team.\n\n1. Set the three Warden Keys in the Heart Lock on the Heart isle's south edge.\n\nCodex: The Wardens and the Heart",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiermagic:realm_altar"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lThe Heart Opens",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -3540180898773969116,
+   "questIDLow:4": -5264341794885769228,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 6,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -3540180898773969116,
+     "questIDLow:4": -5264341794885769228
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Take the Gyre Heart.\n\n1. Offer a Quintessence cluster at the Altar of the Heart. The Gyre pulls you in; keep your footing.\n\nCodex: The Gyre",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:gyre_heart"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lEye of the Storm",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 7170620867689600563,
+   "questIDLow:4": -8061536905698206822,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 8,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:gyre_heart"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 7170620867689600563,
+     "questIDLow:4": -8061536905698206822
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Build a Confluence Engine and set the Gyre Heart in it.\n\n1. A 3x3x3 of Engine Casing with the controller on top. One for your team.\n2. It feeds your circles in that world, makes Quintessence at scale, holds the weather and paints your claims.\n\nCodex: The Confluence Engine",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:confluence_engine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lThe Engine",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -4710560524998190480,
+   "questIDLow:4": -6521570808097592073,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 8,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:confluence_engine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4710560524998190480,
+     "questIDLow:4": -6521570808097592073
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Ascend.\n\n1. On a Grand Ring with the UXV heartstone: the Sigil of Ascension, one of every token on the plinths, and you on the stone in a full set of UXV Confluence Plate.\n2. Once, for good: you fly at no cost, never take fall damage, and your circles run at half cost in your claims.\n\nCodex: Ascension",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 17,
+      "OreDict:8": "",
+      "id:8": "valiermagic:rite_sigil"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAscendant",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8784860412009470964,
+   "questIDLow:4": -8354263429141189878,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
   }
  ],
- "version": "73069c897f1d3f9f"
+ "version": "1aa410491a5b4183"
 }

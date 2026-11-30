@@ -88,6 +88,31 @@ public final class RealmTests {
                 for (int cz = -1; cz <= 1; cz++) realm.getChunkProvider()
                     .loadChunk(cx, cz);
             check(RealmFeatures.springs > springs0, "a Quintessence spring on the Heart isle");
+            int vx = 0, vz = 0;
+            boolean found = false;
+            for (int cx = -6; cx <= 6 && !found; cx++) for (int cz = -6; cz <= 6 && !found; cz++)
+                if (com.valier.magic.confluence.realm.EmberVent.ventAt(cx, cz)) {
+                    vx = cx;
+                    vz = cz;
+                    found = true;
+                }
+            if (found) {
+                for (int cx = vx - 1; cx <= vx + 1; cx++)
+                    for (int cz = vz - 1; cz <= vz + 1; cz++) realm.getChunkProvider()
+                        .loadChunk(cx, cz);
+                int bx = (vx << 4) + 8, bz = (vz << 4) + 8;
+                net.minecraft.tileentity.TileEntity te = realm.getTileEntity(bx, RealmLayout.FLOOR, bz);
+                boolean refills = false;
+                if (te instanceof com.valier.magic.confluence.realm.EmberVent.TileEmberVent v) {
+                    v.removeEmber(v.getEmber(), false);
+                    v.work(realm.getTotalWorldTime());
+                    refills = v.getEmber() > 0;
+                }
+                check(
+                    realm.getBlock(bx, RealmLayout.FLOOR, bz) == com.valier.magic.confluence.realm.EmberVent.vent
+                        && refills,
+                    "an ember vent in the riverbed refills itself");
+            } else check(false, "an ember vent near the middle");
             int[] alt = RealmFeatures.altarAt(com.valier.magic.confluence.realm.RealmAltars.CINDER);
             for (int cx = (alt[0] >> 4) - 1; cx <= (alt[0] >> 4) + 1; cx++)
                 for (int cz = (alt[2] >> 4) - 1; cz <= (alt[2] >> 4) + 1; cz++) realm.getChunkProvider()
@@ -96,6 +121,28 @@ public final class RealmTests {
                 realm.getBlock(alt[0], alt[1], alt[2]) == com.valier.magic.confluence.realm.RealmAltars.altar
                     && realm.getBlockMetadata(alt[0], alt[1], alt[2]) == 0,
                 "the Cinder warden's altar stands on its isle");
+            check(
+                com.valier.magic.sorcery.confluence.boss.ConfluenceBosses.def("cinder_warden_realm") != null
+                    && com.valier.magic.sorcery.confluence.boss.ConfluenceBosses.def("forge_warden_realm") != null
+                    && com.valier.magic.sorcery.confluence.boss.ConfluenceBosses.def("the_gyre") != null
+                    && com.valier.magic.sorcery.confluence.boss.ConfluenceBosses.def("dim_warden") != null,
+                "the realm's four bosses are in the boss framework");
+            FakePlayer caller = FakePlayerFactory.get(
+                TestArea.overworld(),
+                new GameProfile(UUID.fromString("00000000-0000-4000-8000-0000000a7503"), "[RealmCaller]"));
+            net.minecraft.item.ItemStack cluster = new net.minecraft.item.ItemStack(
+                com.valier.magic.confluence.ConfluenceContent.cluster);
+            long called0 = com.valier.magic.confluence.realm.RealmBosses.called;
+            String why = com.valier.magic.confluence.realm.RealmBosses
+                .call(realm, alt[0], alt[1], alt[2], "cinder_warden_realm", caller, cluster);
+            com.valier.magic.sorcery.confluence.boss.EntityConfluenceBoss warden = com.valier.magic.sorcery.confluence.boss.ConfluenceBosses
+                .aliveAt(realm, alt[0], alt[1], alt[2]);
+            check(
+                why == null && warden != null
+                    && cluster.stackSize == 0
+                    && com.valier.magic.confluence.realm.RealmBosses.called == called0 + 1,
+                "a Quintessence cluster at the altar calls the Warden of Cinders (" + why + ")");
+            if (warden != null) warden.setDead();
             String team = "test:realm";
             com.valier.magic.confluence.realm.RealmAltars ra = com.valier.magic.confluence.realm.RealmAltars.get();
             ra.forgetForTests(team);

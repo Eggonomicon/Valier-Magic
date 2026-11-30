@@ -67,7 +67,9 @@ public final class Realm {
     public static void register() {
         RealmBlocks.register();
         RealmAltars.register();
+        EmberVent.register();
         com.valier.magic.confluence.engine.Engine.register();
+        RealmWardens.register();
     }
 
     /** init: the dimension, the gate's recipe, Ascension's tokens and events. */

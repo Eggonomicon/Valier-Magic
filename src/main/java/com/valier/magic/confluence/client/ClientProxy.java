@@ -40,6 +40,16 @@ public class ClientProxy extends CommonProxy {
         cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
             com.valier.magic.confluence.automata.EntityAutomaton.class,
             new RenderAutomaton());
+        // 1.5: the realm's bosses
+        cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
+            com.valier.magic.confluence.realm.RealmWardens.CinderWarden.class,
+            new RenderRealmBoss(new com.valier.magic.embers.client.RenderGolem.Model(), "realm_cinder_warden", 2.2f));
+        cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
+            com.valier.magic.confluence.realm.RealmWardens.ForgeWarden.class,
+            new RenderRealmBoss(new net.minecraft.client.model.ModelBiped(0f), "realm_forge_warden", 1.8f));
+        cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
+            com.valier.magic.confluence.realm.RealmWardens.Gyre.class,
+            new RenderRealmBoss(new com.valier.magic.sorcery.confluence.client.ModelOrb(true), "the_gyre", 2.6f));
         if (Loader.isModLoaded("NotEnoughItems")) {
             ConfluenceNei.register();
             AthanorNei.register();

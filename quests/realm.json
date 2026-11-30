@@ -1,0 +1,365 @@
+{
+ "line": "valiermagic_confluence",
+ "quests": [
+  {
+   "key": "realm.worldbridge",
+   "name": "§bTwo Worlds, One Pool",
+   "desc": "§eGoal:§r Run a Worldbridge.\n\n1. On a Grand Ring of UEV, lay a Link focus bound to another Grand Ring of UEV or later in another world.\n2. Rites at either ring pay from both; goods cross between them.\n\nCodex: Worldbridge",
+   "icon": {
+    "id": "valiermagic:rite_sigil",
+    "damage": 16,
+    "count": 1
+   },
+   "x": 1728,
+   "y": 816,
+   "requires": [
+    "confluence.heartstone_uev"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "realm.gate",
+   "name": "§b§lA Door in the Ring",
+   "desc": "§eGoal:§r Build a Realm Gate.\n\n1. The Forge-Father's Hammerhead, Quintessence clusters and Transcendent Sunsteel plates.\n\nCodex: The Confluence Realm",
+   "icon": {
+    "id": "valiermagic:realm_gate",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 1896,
+   "y": 816,
+   "requires": [
+    "confluence.heartstone_uiv"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:realm_gate",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 14
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "realm.enter",
+   "name": "§b§lAlways Midnight",
+   "desc": "§eGoal:§r Step into the Confluence Realm.\n\n1. Build the gate inside an active Grand Ring of UIV or later; each trip costs 1000 mB of its Quintessence.\n2. The Return Gate on the Gate isle takes you home.\n\nCodex: The Confluence Realm",
+   "icon": {
+    "id": "valiermagic:realm_stone",
+    "damage": 2,
+    "count": 1
+   },
+   "x": 1944,
+   "y": 816,
+   "requires": [
+    "realm.gate"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "realm.cinder_key",
+   "name": "§bCinders",
+   "desc": "§eGoal:§r Take the Warden of Cinders' key.\n\n1. Offer a Quintessence cluster at the altar on the Cinder isle.\n\nCodex: The Wardens and the Heart",
+   "icon": {
+    "id": "valiermagic:warden_key",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 1944,
+   "y": 864,
+   "requires": [
+    "realm.enter"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:warden_key",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 14
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "realm.forge_key",
+   "name": "§bThe Forge",
+   "desc": "§eGoal:§r Take the Warden of the Forge's key.\n\n1. Offer a Quintessence cluster at the altar on the Forge isle. Watch for the sparks where an anvil will fall.\n\nCodex: The Wardens and the Heart",
+   "icon": {
+    "id": "valiermagic:warden_key",
+    "damage": 1,
+    "count": 1
+   },
+   "x": 1992,
+   "y": 864,
+   "requires": [
+    "realm.enter"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:warden_key",
+       "damage": 1
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 14
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "realm.heart",
+   "name": "§b§lThe Heart Opens",
+   "desc": "§eGoal:§r Open the Heart isle for your team.\n\n1. Set the three Warden Keys in the Heart Lock on the Heart isle's south edge.\n\nCodex: The Wardens and the Heart",
+   "icon": {
+    "id": "valiermagic:realm_altar",
+    "damage": 4,
+    "count": 1
+   },
+   "x": 2040,
+   "y": 840,
+   "requires": [
+    "realm.cinder_key",
+    "realm.forge_key"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "realm.gyre",
+   "name": "§b§lEye of the Storm",
+   "desc": "§eGoal:§r Take the Gyre Heart.\n\n1. Offer a Quintessence cluster at the Altar of the Heart. The Gyre pulls you in; keep your footing.\n\nCodex: The Gyre",
+   "icon": {
+    "id": "valiermagic:gyre_heart",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 2064,
+   "y": 840,
+   "requires": [
+    "realm.heart"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:gyre_heart",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 14
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "realm.engine",
+   "name": "§b§lThe Engine",
+   "desc": "§eGoal:§r Build a Confluence Engine and set the Gyre Heart in it.\n\n1. A 3x3x3 of Engine Casing with the controller on top. One for your team.\n2. It feeds your circles in that world, makes Quintessence at scale, holds the weather and paints your claims.\n\nCodex: The Confluence Engine",
+   "icon": {
+    "id": "valiermagic:confluence_engine",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 2112,
+   "y": 840,
+   "requires": [
+    "realm.gyre"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:confluence_engine",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "realm.ascension",
+   "name": "§b§lAscendant",
+   "desc": "§eGoal:§r Ascend.\n\n1. On a Grand Ring with the UXV heartstone: the Sigil of Ascension, one of every token on the plinths, and you on the stone in a full set of UXV Confluence Plate.\n2. Once, for good: you fly at no cost, never take fall damage, and your circles run at half cost in your claims.\n\nCodex: Ascension",
+   "icon": {
+    "id": "valiermagic:rite_sigil",
+    "damage": 17,
+    "count": 1
+   },
+   "x": 2232,
+   "y": 840,
+   "requires": [
+    "realm.engine"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIV",
+       "damage": 0,
+       "count": 16
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

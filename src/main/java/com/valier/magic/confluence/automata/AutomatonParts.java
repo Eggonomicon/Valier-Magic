@@ -65,7 +65,7 @@ public final class AutomatonParts {
         new Body("dawnforged", "DawnforgedSteel", "circuitMaster", 6, 80, 0.29, false),
         new Body("nova", "NovaAlloy", "circuitUltimate", 7, 100, 0.31, false),
         new Body("eventide", "Eventide", "circuitSuperconductor", 8, 140, 0.33, true),
-        new Body("transcendent", "TranscendentSunsteel", "circuitOptical", 10, 200, 0.36, true) };
+        new Body("transcendent", "TranscendentSunsteel", "circuitOptical", 11, 200, 0.36, true) };
 
     public static final String BODY = "Body", KIND = "Kind", EMBER = "Ember", OWNER = "Owner", HEALTH = "Health",
         BUF_EMBER = "BufEmber", BUF_STAR = "BufStar";

@@ -47,6 +47,10 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
 
     /** Self-tests: kind steps run, living updates skipped while idle. */
     public static long steps, idleSkips;
+    /** Slow updates logged (at most 20 a run). */
+    static int slowLogs;
+    /** Self-tests: nanoseconds spent in automata updates, all told. */
+    public static long totalNanos;
     /** Escorts out, by owner (server side). */
     static final java.util.Map<UUID, java.util.List<EntityAutomaton>> ESCORTS = new java.util.HashMap<>();
 
@@ -141,6 +145,11 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
     public IAutomatonKind kindOf() {
         Aspect a = Aspect.byId(kind);
         return a == null ? null : Automata.kind(a);
+    }
+
+    /** Self-tests: path searches run, searches that hit the 256-place ceiling. */
+    public static long[] pathStats() {
+        return new long[] { BoundedPathFinder.searches, BoundedPathFinder.capped };
     }
 
     /** True when its own navigator is in place (the workplace bound and the wait after a failure). */
@@ -312,17 +321,32 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
             ticksExisted++;
             idleSkips++;
         }
+        long t1 = System.nanoTime(), t2 = t1;
         if (!isDead && stack != null) {
             if (owner != null && (now + getEntityId()) % 600 == 0) Roster.get()
                 .seen(owner, getUniqueID(), dimension, chunkCoordX, chunkCoordZ);
             if (isEscort()) escort(now);
             else if (now >= nextRefill) refillFromDock(now);
+            t2 = System.nanoTime();
             if (!isDead && now >= nextJob) runJob(now);
         }
+        long t3 = System.nanoTime();
+        totalNanos += t3 - t0;
+        if (t3 - t0 > 20_000_000L && slowLogs++ < 20) com.valier.magic.ValierMagic.LOG.warn(
+            "Slow automaton update ({}): {} ms living, {} ms stores, {} ms job (active {})",
+            kind,
+            (t1 - t0) / 1e6,
+            (t2 - t1) / 1e6,
+            (t3 - t2) / 1e6,
+            active);
         Cost.add("Automata", t0);
     }
 
     void runJob(long now) {
+        if (!Automata.warm(worldObj, owner, "[ValierAutomaton]")) {
+            nextJob = now + 1;
+            return;
+        }
         IAutomatonKind k = kindOf();
         int wait = k == null ? MagicScheduler.SLEEP : k.tick(this, now);
         steps++;
@@ -504,6 +528,20 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
         Navigate(EntityAutomaton a, World w) {
             super(a, w);
             this.a = a;
+        }
+
+        /** Paths come from the bounded finder: 256 places at most, loaded chunks only, inside the workplace. */
+        @Override
+        public net.minecraft.pathfinding.PathEntity getPathToXYZ(double x, double y, double z) {
+            if (!a.onGround && !a.isInWater()) return null;
+            return new BoundedPathFinder(a.worldObj, true, a.workplace).find(a, x, y, z, getPathSearchRange());
+        }
+
+        @Override
+        public net.minecraft.pathfinding.PathEntity getPathToEntityLiving(net.minecraft.entity.Entity e) {
+            if (!a.onGround && !a.isInWater()) return null;
+            return new BoundedPathFinder(a.worldObj, true, a.workplace)
+                .find(a, e.posX, e.boundingBox.minY, e.posZ, getPathSearchRange());
         }
 
         boolean waiting() {

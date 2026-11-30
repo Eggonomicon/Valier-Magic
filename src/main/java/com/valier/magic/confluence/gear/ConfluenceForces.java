@@ -192,6 +192,8 @@ public final class ConfluenceForces {
 
             @Override
             public void applyBlock(EntityPlayer c, World w, int x, int y, int z, double p) {
+                // other mods' hot things the cast reached cool (1.5: Sorcery's fallen stars)
+                for (QuenchTarget q : QUENCH_TARGETS) q.quench(w, x, y, z);
                 // fire and lava beside the block the cast reached (six places at most)
                 for (net.minecraftforge.common.util.ForgeDirection d : net.minecraftforge.common.util.ForgeDirection.VALID_DIRECTIONS) {
                     int fx = x + d.offsetX, fy = y + d.offsetY, fz = z + d.offsetZ;
@@ -352,4 +354,14 @@ public final class ConfluenceForces {
         MinecraftForge.EVENT_BUS.post(ev);
         return !ev.isCanceled();
     }
+
+    /** Something a Quench cast cools when it reaches it (1.5: Sorcery's fallen stars). */
+    public interface QuenchTarget {
+
+        /** True if something there cooled. */
+        boolean quench(World w, int x, int y, int z);
+    }
+
+    /** Quench targets, called for the block a Quench cast reaches ({@code BlockFallenStar::quench}). */
+    public static final java.util.List<QuenchTarget> QUENCH_TARGETS = new java.util.concurrent.CopyOnWriteArrayList<>();
 }

@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.3.0
+title: Installing Valier Magic 1.4.0
 ages: [steam]
 systems: [world]
 ---
@@ -42,6 +42,14 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.4.0** (from 1.3.x, replace the jar): automata. Spirit Lanterns from MV (twelve spirits, each from a star salt
+and an ember salt and Anima: the Courier, Pourer, Stoker, Hand and Breaker, the Gatherer, Harvester, Grower, Sorter,
+Herder, Lamplighter and Warden); the Lantern Companion, bound into a Companion Bell at a circle (five forms, a boon from
+its star salt, sockets from HV); mobile automata from EV, built at the Automaton Bench from a body and a kindled
+automaton anima: workers on Workplace Markers with a Dock (Vicio ferry, Evorsio digger, Armara guard, Aevitas fields)
+and escorts beside you (Armara guardian, Discidia striker, Ulteria archer, Aevitas mender), one out at EV up to four
+from UV. A fifth quest set and a new Codex row. No world generation changes.
 
 **1.3.0** (from 1.2.x, replace the jar): combined gear. Confluence Plate armour, the blade, glaive and bow, each made
 around a Kindled Core (its age and ember trait) and attuned with a lattice (its constellation's set and ability); the

@@ -9,6 +9,9 @@ traced or sampled from any other mod. Run from the repo root:
 - The Realm Gate: a dark frame in the Confluence colours round a swirl of gold and blue; the Return Gate the same
   with the swirl turned the other way and a pale ring.
 - The realm's altars (the Cinder, Forge and Dim wardens', the Heart's, the Heart Lock) and the three Warden Keys.
+- The realm's bosses' skins, drawn with Sorcery's boss skin painters (gen_textures_sorcery_confluence.py, loaded as a
+  module, its saving pointed at Confluence's folder): the Warden of Cinders on the golem model's layout, the Warden of
+  the Forge on the biped's, the Gyre on Sorcery's orb model's.
 - The Confluence Engine: Engine Casing (dark spacetime metal, cyan seams), the controller's top (a turning core of
   both arts) and sides (casing with a lit vent), and the Gyre Heart (a storm caught in a sphere).
 """
@@ -258,6 +261,46 @@ def keys():
         save(img, 'items', 'warden_key_%d' % m)
 
 
+
+def boss_skins():
+    S = _load('gen_textures_sorcery_confluence')
+
+    def to_confluence(img, kind, *path):
+        out = os.path.join(C.ASSETS, kind, 'confluence', *path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        WRITTEN.append(out)
+        return out
+
+    S.save = to_confluence
+    S.golem_tex('realm_cinder_warden', (40, 22, 18), (255, 150, 40), 91)
+    S.biped_tex('realm_forge_warden', (70, 70, 82), (230, 180, 70), (255, 140, 40), 93, style='smith')
+    S.orb_tex('the_gyre', (80, 182, 236), (26, 32, 86), (184, 244, 255), 95)
+
+
+
+def vent():
+    top = C.stone(431, pal=BED)
+    px = top.load()
+    for y in range(16):
+        for x in range(16):
+            r = math.hypot(x - 7.5, y - 7.5)
+            if r < 3.2:
+                px[x, y] = P(step(EMBER, 0.45 + 0.55 * (1 - r / 3.2)))
+            elif r < 4.4:
+                px[x, y] = P(step(EMBER, 0.25))
+    for (x, y) in ((2, 3), (3, 4), (12, 11), (13, 12), (11, 3), (4, 12)):
+        px[x, y] = P(EMBER[3])
+    save(top, 'blocks', 'ember_vent_top')
+    side = C.stone(432, pal=BED)
+    sp = side.load()
+    for x in range(16):
+        h = 3 + int(2 * math.sin(x * 0.9))
+        for y in range(h):
+            sp[x, y] = P(step(EMBER, 0.6 - y * 0.12))
+    save(side, 'blocks', 'ember_vent_side')
+
+
 def sheet(path):
     imgs = [Image.open(p) for p in WRITTEN]
     s = 8
@@ -279,6 +322,8 @@ def main():
     gyre_heart()
     altars(stone)
     keys()
+    boss_skins()
+    vent()
     if '--sheet' in sys.argv:
         sheet(sys.argv[sys.argv.index('--sheet') + 1])
     for p in WRITTEN:

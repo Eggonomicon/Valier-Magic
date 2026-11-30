@@ -22,9 +22,35 @@ Rivers of liquid ember run in a stone floor far below; past that floor there is 
   - three **outer isles** 224 blocks out, each a warden's: the Cinder isle, the Forge isle and the Dim isle;
   - two dozen small stepping isles between them.
 - **Springs:** Quintessence springs on the Heart isle and each outer isle.
+- **Ember vents** rise through the riverbed (about one chunk in six) and on each warden's isle. A vent can't be broken;
+  it refills 200 ember a second, up to 4000, for Ember Emitters set against it.
+- **The wardens:** offer a Quintessence cluster at a warden's altar to call it.
+  - The **Warden of Cinders** hurls homing ember bolts, slams the ground and burns it; when hurt, it rains bolts.
+  - The **Warden of the Forge** drops anvils where you stood a breath earlier (watch for sparks), and when hurt it
+    tempers itself against both arts for a few seconds.
+  - The **Warden of the Dim Isle** is Sorcery's: a starlight duellist.
+  - Each drops its **Warden Key**.
+- **The Heart Lock** on the Heart isle's south edge takes the three keys, one at a time. Once your team has set all
+  three, the Heart is open to you; until then its seal sends you back to the Gate isle.
+- **The Gyre** (UMV) waits at the Heart's altar: a storm that flies round its arena, strikes the nearest of you with
+  light and pulls everyone in, harder as it weakens. It drops the **Gyre Heart**.
+- **Arenas:** on eight of the stepping isles, Arena Altars call the earlier bosses, each for a Quintessence cluster.
 - **Rules:** claims work there as anywhere. The realm loads only while someone is in it, has no weather, and nobody
   respawns there (you wake at home). Liquid ember burns: 4 a second, and fire.
 - **The realm's id** is a config value (default -37), checked free when the server starts.
+
+## The Confluence Engine (UMV)
+
+A team's one Engine: a 3x3x3 of Engine Casing with the controller on top (the middle may be anything). Set the Gyre
+Heart in it and it runs:
+
+- **The pool:** a deep store of ember, starlight and Quintessence. Your team's circles in that world draw on it when
+  they run short, and Sorcery's starlight devices draw starlight from it.
+- **Quintessence:** 100,000 mB a second, from 16 ember and 1 starlight each.
+- **Weather:** sneak with an empty hand to choose left alone, clear, rain or storm. It holds that every 30 seconds, at
+  most one change in ten minutes, and never when the server's switch is off. Only the Overworld keeps its own weather.
+- **Biome painting:** set a bound Biome focus in it, and it paints your team's own claimed chunks within 16 chunks with
+  that biome.
 
 ## Worldbridge (UEV)
 
