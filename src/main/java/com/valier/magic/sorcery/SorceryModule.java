@@ -44,6 +44,7 @@ public final class SorceryModule implements Module {
         com.valier.magic.sorcery.gear.SorceryGear.preInit(); // 1.3: the Star Vessel
         com.valier.magic.sorcery.automata.SorceryAutomata.preInit(); // 1.4: the Starlit Mote, the automaton anima
         com.valier.magic.sorcery.fallen.FallenStars.preInit(); // 1.5: the fallen star, Starfall Cinder
+        com.valier.magic.sorcery.realm.RealmSky.preInit(); // 1.5: realm crystals, shards, the Realm Lens
         com.valier.magic.confluence.alchemy.Essences
             .setStarEffects(new com.valier.magic.sorcery.alchemy.SorceryStarEffects()); // Embers' elixirs call it
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework
@@ -81,6 +82,7 @@ public final class SorceryModule implements Module {
         com.valier.magic.sorcery.gear.SorceryGear.init(); // 1.3: armour sets, weapon abilities, gauntlet Forms
         com.valier.magic.sorcery.automata.SorceryAutomata.init(); // 1.4: anima recipe, spirit jobs, kinds, boons
         com.valier.magic.sorcery.fallen.FallenStars.init(); // 1.5: the dusk roll
+        com.valier.magic.sorcery.realm.RealmSky.init(); // 1.5: the Realm Lens recipe, crystals on realm turf
         ValierSorcery.proxy.init(event);
         if (cpw.mods.fml.common.Loader.isModLoaded("Waila")) // what the blocks are doing (server data, players' lines)
             cpw.mods.fml.common.event.FMLInterModComms.sendMessage(

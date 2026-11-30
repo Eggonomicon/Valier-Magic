@@ -61,15 +61,18 @@ public class TileStarRetort extends TileEntity
             && tank.getFluid()
                 .getFluid() == SorceryAthanor.fraction(c);
         boolean crystal = slots[INPUT] != null && slots[INPUT].getItem() == SorceryItems.rockCrystal;
+        boolean realm = com.valier.magic.sorcery.realm.RealmSky.under(worldObj, xCoord, yCoord, zCoord);
         if (c == null) waiting = "paper";
         else if (!fraction && !crystal) waiting = "input";
         else if (!roomFor(fraction ? 4 : 1, c)) waiting = "output";
+        else if (realm) waiting = ""; // under a Realm Lens: any aspect, any hour
         else if (!worldObj.canBlockSeeTheSky(xCoord, yCoord + 1, zCoord)) waiting = "sky";
         else if (Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 1) <= 0) waiting = "day";
         else if (!Discovery.tonight(worldObj)
             .contains(c)) waiting = "not_tonight";
         else waiting = "";
-        if (worldObj.canBlockSeeTheSky(xCoord, yCoord + 1, zCoord)) store.addStarlight(
+        if (realm) store.addStarlight(com.valier.magic.sorcery.realm.RealmSky.RATE * STEP, false);
+        else if (worldObj.canBlockSeeTheSky(xCoord, yCoord + 1, zCoord)) store.addStarlight(
             Math.max(0, Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, STEP)) * STEP,
             false);
         if (!waiting.isEmpty()) {

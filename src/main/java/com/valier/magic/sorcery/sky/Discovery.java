@@ -40,6 +40,7 @@ public final class Discovery {
 
     /** The constellations in {@code world}'s sky tonight. */
     public static List<Constellation> tonight(World world) {
+        if (SkyDims.isRealm(world.provider)) return Constellations.ALL; // every constellation is up in the realm
         long day = world.getWorldTime() / 24000L;
         return Constellations.visible(SkyEvents.seed(world), day, world.provider.getMoonPhase(world.getWorldTime()));
     }

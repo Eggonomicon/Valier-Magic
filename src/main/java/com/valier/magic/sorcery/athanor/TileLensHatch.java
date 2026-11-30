@@ -62,10 +62,12 @@ public class TileLensHatch extends TileEntity implements IAthanorHatch, IStarlig
     /** One second of sky (public for self-tests). */
     public void gather() {
         if (worldObj == null || worldObj.isRemote || !skyForTests) return;
-        double r = worldObj.canBlockSeeTheSky(xCoord, yCoord + 1, zCoord)
-            ? Math.max(0, Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 20)) * 20
-                * SKY_RATE
-            : 0;
+        double r = com.valier.magic.sorcery.realm.RealmSky.under(worldObj, xCoord, yCoord, zCoord)
+            ? com.valier.magic.sorcery.realm.RealmSky.RATE * 20 * SKY_RATE // a Realm Lens: the realm's sky, any hour
+            : worldObj.canBlockSeeTheSky(xCoord, yCoord + 1, zCoord)
+                ? Math.max(0, Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 20)) * 20
+                    * SKY_RATE
+                : 0;
         lastSky = r;
         if (r > 0) store.addStarlight(r, false);
     }

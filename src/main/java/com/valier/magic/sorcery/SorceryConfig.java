@@ -21,6 +21,8 @@ public final class SorceryConfig {
     public static boolean spaceStarlit = true;
     /** How much more starlight falls in space (no air in the way). */
     public static double spaceFactor = 1.25;
+    /** Starlight in the Confluence Realm, times the Overworld's (1.5). */
+    public static double realmFactor = 1.5;
     /** Client: draw the night's constellations in the sky. */
     public static boolean drawConstellations = true;
 
@@ -81,6 +83,9 @@ public final class SorceryConfig {
         darkDims = ints(
             c.get("sorcery.sky", "darkDims", new int[0], "Dimension ids that never get starlight")
                 .getIntList());
+        realmFactor = c
+            .get("sorcery.sky", "realmFactor", 1.5, "Starlight in the Confluence Realm, times the Overworld's")
+            .getDouble();
         personalSpaceStarlit = c
             .getBoolean("personalSpaceStarlit", "sorcery.sky", true, "Personal Space dimensions have starlight");
         spaceStarlit = c.getBoolean(

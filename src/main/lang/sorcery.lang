@@ -391,3 +391,6 @@ valiermagic.research.confluence.automaton_anima.2=Then wake it at an Ember Kindl
 valiermagic.research.confluence.star_automata=Star Automata
 valiermagic.research.confluence.star_automata.1=Armara and Aevitas serve either way. Bound to a workplace, Armara guards it against monsters, and Aevitas plants its Dock's seeds on empty farmland, tends what grows and reaps what is ripe into the Dock. Bound to you as escorts, Armara draws monsters off you onto itself and Aevitas mends your wounds.
 valiermagic.research.confluence.star_automata.2=Discidia and Ulteria only escort: Discidia strikes the monsters near you, Ulteria shoots them from where it stands, with arrows no one can pick up. None of them ever strikes a player or a pet. Escorts draw their starlight from your Star Vessels.
+tile.valiermagic.realm_crystal.name=Realm Crystal
+tile.valiermagic.realm_lens.name=Realm Lens
+item.valiermagic.realm_shard.name=Realm Shard
