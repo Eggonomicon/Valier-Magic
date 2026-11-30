@@ -228,6 +228,12 @@ public final class RealmWardens {
             return true;
         }
 
+        /** Its attack target while alive and within 24 blocks (in play only ever a player), else the nearest player. */
+        net.minecraft.entity.EntityLivingBase strikeTarget() {
+            net.minecraft.entity.EntityLivingBase a = getAttackTarget();
+            return a != null && a.isEntityAlive() && getDistanceSqToEntity(a) < 576 ? a : nearestPlayer(24);
+        }
+
         @Override
         protected void bossTick() {
             int t = ticksExisted;
@@ -236,7 +242,7 @@ public final class RealmWardens {
             if (hp < 0.25f && phase() == 1) setPhase(2);
             if (t % 40 == 0) pickFlyingTarget(10);
             if (t % 40 == 20) {
-                EntityPlayer p = nearestPlayer(24);
+                net.minecraft.entity.EntityLivingBase p = strikeTarget();
                 if (p != null) {
                     p.attackEntityFrom(DamageSource.causeMobDamage(this), damage() * 0.7f);
                     worldObj.spawnParticle("fireworksSpark", p.posX, p.posY + 1, p.posZ, 0, 0.3, 0);
@@ -255,7 +261,7 @@ public final class RealmWardens {
                 }
             }
             if (phase() >= 2 && t % 20 == 5) {
-                EntityPlayer p = nearestPlayer(24);
+                net.minecraft.entity.EntityLivingBase p = strikeTarget();
                 if (p != null)
                     bolt(p, (t / 20) % 2 == 0 ? ArtDamage.EMBER : ArtDamage.STAR, damage() * 0.5f, 0.9, true);
             }
