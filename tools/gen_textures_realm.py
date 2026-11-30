@@ -9,6 +9,9 @@ traced or sampled from any other mod. Run from the repo root:
 - The Realm Gate: a dark frame in the Confluence colours round a swirl of gold and blue; the Return Gate the same
   with the swirl turned the other way and a pale ring.
 - The realm's altars (the Cinder, Forge and Dim wardens', the Heart's, the Heart Lock) and the three Warden Keys.
+- The realm's bosses' skins, drawn with Sorcery's boss skin painters (gen_textures_sorcery_confluence.py, loaded as a
+  module, its saving pointed at Confluence's folder): the Warden of Cinders on the golem model's layout, the Warden of
+  the Forge on the biped's, the Gyre on Sorcery's orb model's.
 - The Confluence Engine: Engine Casing (dark spacetime metal, cyan seams), the controller's top (a turning core of
   both arts) and sides (casing with a lit vent), and the Gyre Heart (a storm caught in a sphere).
 """
@@ -258,6 +261,23 @@ def keys():
         save(img, 'items', 'warden_key_%d' % m)
 
 
+
+def boss_skins():
+    S = _load('gen_textures_sorcery_confluence')
+
+    def to_confluence(img, kind, *path):
+        out = os.path.join(C.ASSETS, kind, 'confluence', *path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        WRITTEN.append(out)
+        return out
+
+    S.save = to_confluence
+    S.golem_tex('realm_cinder_warden', (40, 22, 18), (255, 150, 40), 91)
+    S.biped_tex('realm_forge_warden', (70, 70, 82), (230, 180, 70), (255, 140, 40), 93, style='smith')
+    S.orb_tex('the_gyre', (80, 182, 236), (26, 32, 86), (184, 244, 255), 95)
+
+
 def sheet(path):
     imgs = [Image.open(p) for p in WRITTEN]
     s = 8
@@ -279,6 +299,7 @@ def main():
     gyre_heart()
     altars(stone)
     keys()
+    boss_skins()
     if '--sheet' in sys.argv:
         sheet(sys.argv[sys.argv.index('--sheet') + 1])
     for p in WRITTEN:
