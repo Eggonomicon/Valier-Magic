@@ -1,0 +1,36 @@
+# Valier Magic 1.3, combined gear (Embers' part): Confluence Plate, the Gauntlet, plates and Forces.
+
+item.valiermagic.confluence_plate_helmet.name=Confluence Plate Helm
+item.valiermagic.confluence_plate_chestplate.name=Confluence Plate Cuirass
+item.valiermagic.confluence_plate_leggings.name=Confluence Plate Greaves
+item.valiermagic.confluence_plate_boots.name=Confluence Plate Sabatons
+item.valiermagic.confluence_gauntlet.name=Confluence Gauntlet
+item.valiermagic.gauntlet_plate.name=Gauntlet Plate
+valiermagic.gauntlet_plate.named=Gauntlet Plate: %s %s
+valiermagic.gauntlet_plate.tip=Use it to set it into the Confluence Gauntlet in the hotbar slot to its right.
+valiermagic.gear.age=Age: %s
+valiermagic.gear.core=Ember core: %s
+valiermagic.gear.core.none=No ember core
+valiermagic.gear.attune=Attuned: %s (level %d)
+valiermagic.gear.attune.none=Not attuned
+valiermagic.gauntlet.plates=Plates: %d of %d
+valiermagic.gauntlet.active=Casting: %s %s (sneak-use to choose another)
+valiermagic.gauntlet.chosen=Casting %s %s.
+valiermagic.gauntlet.noember=Not enough ember in your Mantle Jars.
+valiermagic.gauntlet.nogauntlet=Put a Confluence Gauntlet in the hotbar slot to the right of the plate.
+valiermagic.gauntlet.inserted=The plate is set into the gauntlet.
+valiermagic.gauntlet.full=The gauntlet has no room for it, or holds that plate already.
+valiermagic.invocation.confluence.flame=Flame
+valiermagic.invocation.confluence.mending=Mending
+valiermagic.invocation.confluence.concussion=Concussion
+valiermagic.invocation.confluence.light=Light
+valiermagic.invocation.confluence.heat=Heat
+valiermagic.invocation.confluence.pull=Pull
+valiermagic.invocation.confluence.binding=Binding
+valiermagic.invocation.confluence.lift=Lift
+valiermagic.invocation.confluence.shatter=Shatter
+valiermagic.invocation.confluence.recall=Recall
+valiermagic.invocation.confluence.quench=Quench
+valiermagic.invocation.confluence.siphon=Siphon
+valiermagic.invocation.confluence.phase=Phase
+valiermagic.invocation.confluence.gravity=Gravity
