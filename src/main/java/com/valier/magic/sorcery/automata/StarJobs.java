@@ -175,7 +175,7 @@ public final class StarJobs {
         EntityPlayer actor = l.actor();
         Around.walk(l, Math.min(l.radius(), 4), WALK, (w, x, y, z) -> {
             if (done[0] >= max) return false;
-            List<ItemStack> drops = reap(w, x, y, z, actor, l);
+            List<ItemStack> drops = reap(w, x, y, z, actor, () -> Around.pay(l, EMBER, STAR));
             if (drops == null) return true;
             for (ItemStack d : drops) Around.storeOrDrop(l, d);
             done[0]++;
@@ -184,18 +184,19 @@ public final class StarJobs {
         return done[0] > 0 ? Around.interval(l.age()) : idle(l);
     }
 
-    /** Reaps one block if it is a ripe crop the owner may change and the lantern can pay; null otherwise. */
-    static List<ItemStack> reap(World w, int x, int y, int z, EntityPlayer actor, LanternWork l) {
+    /** Reaps one block if it is a ripe crop the owner may change and {@code pay} pays; null otherwise. */
+    public static List<ItemStack> reap(World w, int x, int y, int z, EntityPlayer actor,
+        java.util.function.BooleanSupplier pay) {
         Block b = w.getBlock(x, y, z);
         if (b == Blocks.air) return null;
         int meta = w.getBlockMetadata(x, y, z);
         if (CROPSNH && b.hasTileEntity(meta) && CropSticks.isStick(w, x, y, z)) {
             // a crop stick: only a ripe crop, and the plant stays
-            if (!CropSticks.ripe(w, x, y, z) || !mayAndPay(w, x, y, z, actor, l)) return null;
+            if (!CropSticks.ripe(w, x, y, z) || !mayAndPay(w, x, y, z, actor, pay)) return null;
             return CropSticks.harvest(w, x, y, z);
         }
         if (b == Blocks.nether_wart) {
-            if (meta < 3 || !mayAndPay(w, x, y, z, actor, l)) return null;
+            if (meta < 3 || !mayAndPay(w, x, y, z, actor, pay)) return null;
             ArrayList<ItemStack> out = b.getDrops(w, x, y, z, meta, 0);
             takeOne(out, st -> st.getItem() == Items.nether_wart);
             w.setBlockMetadataWithNotify(x, y, z, 0, 3);
@@ -204,7 +205,7 @@ public final class StarJobs {
         if (b instanceof BlockReed || b instanceof BlockCactus) {
             // the part above the base: everything from here up
             if (w.getBlock(x, y - 1, z) != b || w.getBlock(x, y - 2, z) == b) return null;
-            if (!mayAndPay(w, x, y, z, actor, l)) return null;
+            if (!mayAndPay(w, x, y, z, actor, pay)) return null;
             int top = y;
             while (top < 255 && w.getBlock(x, top + 1, z) == b) top++;
             List<ItemStack> out = new ArrayList<>();
@@ -215,13 +216,13 @@ public final class StarJobs {
             return out;
         }
         if (b == Blocks.melon_block || b == Blocks.pumpkin) {
-            if (!nextToStem(w, x, y, z) || !mayAndPay(w, x, y, z, actor, l)) return null;
+            if (!nextToStem(w, x, y, z) || !mayAndPay(w, x, y, z, actor, pay)) return null;
             ArrayList<ItemStack> out = b.getDrops(w, x, y, z, meta, 0);
             w.setBlock(x, y, z, Blocks.air, 0, 3);
             return out;
         }
         if (b instanceof BlockCocoa) {
-            if (BlockCocoa.func_149987_c(meta) < 2 || !mayAndPay(w, x, y, z, actor, l)) return null;
+            if (BlockCocoa.func_149987_c(meta) < 2 || !mayAndPay(w, x, y, z, actor, pay)) return null;
             ArrayList<ItemStack> out = b.getDrops(w, x, y, z, meta, 0);
             takeOne(out, s -> s.getItem() == Items.dye && s.getItemDamage() == 3);
             w.setBlockMetadataWithNotify(x, y, z, meta & 3, 3);
@@ -234,7 +235,7 @@ public final class StarJobs {
         if (g.func_149851_a(w, x, y, z, false)) return null; // still growing
         ArrayList<ItemStack> out = b.getDrops(w, x, y, z, meta, 0);
         // replant: one seed that plants this block goes back
-        if (!hasSeedFor(out, w, x, y, z, b) || !mayAndPay(w, x, y, z, actor, l)) return null;
+        if (!hasSeedFor(out, w, x, y, z, b) || !mayAndPay(w, x, y, z, actor, pay)) return null;
         takeOne(out, s -> s.getItem() instanceof IPlantable p && p.getPlant(w, x, y, z) == b);
         w.setBlockMetadataWithNotify(x, y, z, 0, 3);
         return out;
@@ -261,8 +262,8 @@ public final class StarJobs {
             || w.getBlock(x, y, z - 1) instanceof BlockStem;
     }
 
-    static boolean mayAndPay(World w, int x, int y, int z, EntityPlayer actor, LanternWork l) {
-        return ConfluenceForces.mayChange(actor, x, y, z) && Around.pay(l, EMBER, STAR);
+    static boolean mayAndPay(World w, int x, int y, int z, EntityPlayer actor, java.util.function.BooleanSupplier pay) {
+        return ConfluenceForces.mayChange(actor, x, y, z) && pay.getAsBoolean();
     }
 
     // ---------------------------------------------------------------- Grower
