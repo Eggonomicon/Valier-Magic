@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.4.0
+title: Installing Valier Magic 1.5.0
 ages: [steam]
 systems: [world]
 ---
@@ -42,6 +42,14 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.5.0** (from 1.4.x, replace the jar): the late ages and the capstone. The Confluence Realm (UIV): a new dimension
+of floating isles under an always-night sky, reached through a Realm Gate inside a Grand Ring, with wardens, Warden
+Keys, the sealed Heart, the Gyre (UMV) and the Last Light (UXV), realm crystals, ember vents and arenas where the
+earlier bosses wait. Worldbridge (UEV), Timeless Vigil (UIV), the Confluence Engine (UMV, one per team), Fallen Stars
+(IV) with Starfall Cinder, and Ascension (UXV, once per player). Server operators: the realm takes dimension id -37 by
+default (config `realm.dimension`; it stays shut if the id is taken) and generates only inside that dimension; nothing
+changes in existing worlds.
 
 **1.4.0** (from 1.3.x, replace the jar): automata. Spirit Lanterns from MV (twelve spirits, each from a star salt
 and an ember salt and Anima: the Courier, Pourer, Stoker, Hand and Breaker, the Gatherer, Harvester, Grower, Sorter,
