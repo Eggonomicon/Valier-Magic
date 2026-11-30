@@ -343,7 +343,7 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
     }
 
     void runJob(long now) {
-        if (!Automata.warm(worldObj, owner, "[ValierAutomaton]")) {
+        if (!Automata.warm(worldObj, owner, "[ValierMagic]")) {
             nextJob = now + 1;
             return;
         }
@@ -435,7 +435,7 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
     @Override
     public EntityPlayer asOwner() {
         UUID id = owner != null ? owner : new UUID(0, 0);
-        return FakePlayerFactory.get((WorldServer) worldObj, new GameProfile(id, "[ValierAutomaton]"));
+        return FakePlayerFactory.get((WorldServer) worldObj, new GameProfile(id, "[ValierMagic]"));
     }
 
     @Override
