@@ -7,6 +7,7 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.WorldServer;
@@ -23,6 +24,7 @@ import com.valier.magic.confluence.item.ItemHeartstone;
 import com.valier.magic.confluence.quintessence.Quintessence;
 import com.valier.magic.confluence.tile.TileConfluenceStone;
 import com.valier.magic.confluence.tile.TilePlinth;
+import com.valier.magic.perf.MagicScheduler;
 import com.valier.magic.sorcery.confluence.ConfluenceRecipes;
 import com.valier.magic.sorcery.confluence.ItemRiteFocus;
 import com.valier.magic.sorcery.confluence.SorceryConfluence;
@@ -45,6 +47,8 @@ import gregtech.api.util.GTRecipe;
  * ring's star inlays and intake, a Ward Focus beside every kind of rite (never taken), the Vigils keeping their centre
  * and gems, Weathercall and Dawncall as timed Workings (the centre stays until they finish), the dimension cooldown,
  * two Callings (the centre and the Calling's foci used up), the stone's claim check, and the focus recipes' deep ties.
+ * The stone's chunk is unloaded and loaded again in the middle of Dawncall: the new tile finishes it once and the old
+ * copy never runs again. The circle's chunks are held loaded every tick, and the step follows the live tile.
  */
 final class StoneTests extends SelfTestStep {
 
@@ -53,10 +57,11 @@ final class StoneTests extends SelfTestStep {
 
     WorldServer w;
     final int x = ConfluenceSorceryTests.AX + 640, y = ConfluenceSorceryTests.AY, z = ConfluenceSorceryTests.AZ;
-    TileConfluenceStone s;
+    TileConfluenceStone s, stale;
     long time0, day, timeAtStart;
     boolean rain0, thunder0;
     int rainTime0, thunderTime0, workTicks0, phase, mark, steps0;
+    boolean reloaded, staleWoken;
 
     static ItemStack f(String n) {
         return new ItemStack(SorceryConfluence.focus, 1, ItemRiteFocus.meta(n));
@@ -119,7 +124,8 @@ final class StoneTests extends SelfTestStep {
 
     @Override
     public void tick(int t) throws Exception {
-        if (t % 20 == 0) ConfluenceSorceryTests.hold(w, x, z, 44);
+        ConfluenceSorceryTests.hold(w, x, z, 44); // every tick: a chunk dropped between holds reloads the stone
+        follow(t);
         switch (phase) {
             case 1: {
                 double got = s.starlightStore()
@@ -143,7 +149,9 @@ final class StoneTests extends SelfTestStep {
                 }
                 break;
             case 4:
-                if (s.active() == null || t - mark > 240) {
+                if (!reloaded && t - mark == 10) reloadMidWorking();
+                else if (reloaded && !staleWoken && t - mark == 15) wakeStale();
+                else if (s.active() == null || t - mark > 240) {
                     dawncallDone();
                     constellationVigil();
                     mark = t;
@@ -255,12 +263,46 @@ final class StoneTests extends SelfTestStep {
         check(f("dawn_focus").isItemEqual(s.getCentre()), "the dawn focus stays on the stone while Dawncall runs");
     }
 
+    /** Unloads the stone's chunk in the middle of Dawncall and loads it again at once. */
+    void reloadMidWorking() {
+        reloaded = true;
+        TileConfluenceStone old = s;
+        check("sorcery.dawncall".equals(old.active()), "Dawncall is still running before the reload");
+        check(TestArea.unloadChunk(w, x >> 4, z >> 4), "the stone's chunk unloads in the middle of Dawncall");
+        ConfluenceSorceryTests.hold(w, x, z, 44);
+        TileEntity te = w.getTileEntity(x, y, z);
+        check(te instanceof TileConfluenceStone && te != old, "the chunk loads again with a new stone tile");
+        if (te instanceof TileConfluenceStone n) s = n;
+        check(
+            "sorcery.dawncall".equals(s.active()) && f("dawn_focus").isItemEqual(s.getCentre()),
+            "the reloaded stone carries on with Dawncall, its focus still on it (" + s.active() + ")");
+        stale = old;
+    }
+
+    /**
+     * A few ticks after the reload (the world calls the old tile's onChunkUnload at its next tile update), a stale
+     * reference wakes the old copy: it must not run the rite a second time.
+     */
+    void wakeStale() {
+        staleWoken = true;
+        check(
+            !MagicScheduler.INSTANCE.isScheduled(w, stale),
+            "after the world's next tile update the unloaded copy is off the scheduler");
+        stale.wake();
+    }
+
     void dawncallDone() {
         long now = w.getWorldTime();
         check(s.active() == null && s.getCentre() == null, "Dawncall finished and used its focus");
         check(
-            now > timeAtStart && Math.floorMod(now, 24000L) < 400,
-            "time moved on to the next dawn (" + timeAtStart + " -> " + now + ")");
+            now > timeAtStart && now - timeAtStart < 24000 && Math.floorMod(now, 24000L) < 400,
+            "time moved on once, to the next dawn (" + timeAtStart + " -> " + now + ")");
+        check(
+            stale != null && "sorcery.dawncall".equals(stale.active())
+                && !MagicScheduler.INSTANCE.isScheduled(w, stale),
+            "the old copy, woken by a stale reference, never ran again (" + (stale == null ? null : stale.active())
+                + ")");
+        stale = null;
         SkyRites.clearCooldowns();
         fill();
     }
@@ -366,6 +408,15 @@ final class StoneTests extends SelfTestStep {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /** Follows the live stone at (x, y, z): if its chunk was ever reloaded, the old tile is a stale copy. */
+    void follow(int t) {
+        TileEntity te = w.getTileEntity(x, y, z);
+        if (te != s && te instanceof TileConfluenceStone n) {
+            log("tick " + t + ": the stone's chunk was reloaded outside the test; following the new tile");
+            s = n;
+        }
+    }
 
     static boolean has(GTRecipe r, ItemStack want) {
         if (want == null || r.mInputs == null) return false;
