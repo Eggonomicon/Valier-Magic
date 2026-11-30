@@ -15,8 +15,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 /**
  * Confluence Plate sets and core traits (1.3), once a second per player and on damage taken:
  * <ul>
- * <li><b>Set:</b> four pieces of one attunement run that constellation's {@link ConfluenceGear.SetEffect} with power =
- * the pieces' mean age, a quarter more when all four cores share an ember aspect.</li>
+ * <li><b>Set:</b> four pieces of one attunement run that constellation's {@link ConfluenceGear.SetEffect} at
+ * {@link #level}.</li>
  * <li><b>Core traits</b> (each piece): Iron 2% less damage; Dawnstone 10% less fire damage; Silver 5% less damage from
  * the undead; Lead and Copper act through the Gauntlet and charging.</li>
  * </ul>
@@ -30,34 +30,38 @@ public final class ConfluenceArmour {
 
     private ConfluenceArmour() {}
 
-    /** The set a player wears: its attunement and power, or null without four pieces of one attunement. */
+    /** The set a player wears: its attunement and level, or null without four pieces of one attunement. */
     public static final class Worn {
 
         public final Aspect star;
-        public final double power;
+        public final int level;
 
-        Worn(Aspect star, double power) {
+        Worn(Aspect star, int level) {
             this.star = star;
-            this.power = power;
+            this.level = level;
         }
     }
 
+    /** 1 + the lowest piece's age / 3, one more when all four cores are of one age (Sorcery's rule). */
+    public static int level(int lowestAge, boolean sameAge) {
+        return 1 + lowestAge / 3 + (sameAge ? 1 : 0);
+    }
+
     public static Worn worn(EntityPlayer p) {
-        Aspect star = null, core = null;
-        boolean sameCore = true;
-        int ages = 0;
+        Aspect star = null;
+        int lowest = Integer.MAX_VALUE, firstAge = -1;
+        boolean sameAge = true;
         for (ItemStack s : p.inventory.armorInventory) {
             if (s == null || !(s.getItem() instanceof ItemConfluencePlate)) return null;
             Aspect a = ConfluenceGear.attunement(s);
             if (a == null || star != null && a != star) return null;
             star = a;
-            Aspect c = ConfluenceGear.coreAspect(s);
-            if (core == null) core = c;
-            else if (c != core) sameCore = false;
-            ages += ItemConfluencePlate.age(s);
+            int age = ConfluenceGear.coreAge(s);
+            if (firstAge < 0) firstAge = age;
+            else if (age != firstAge) sameAge = false;
+            lowest = Math.min(lowest, ItemConfluencePlate.age(s));
         }
-        double power = ages / 4.0 * (sameCore && core != null ? 1.25 : 1);
-        return new Worn(star, power);
+        return new Worn(star, level(lowest, sameAge && firstAge > 0));
     }
 
     @SubscribeEvent
@@ -68,7 +72,7 @@ public final class ConfluenceArmour {
         Worn w = worn(e.player);
         ConfluenceGear.SetEffect fx = w == null ? null : ConfluenceGear.set(w.star);
         if (fx != null) {
-            fx.tick(e.player, w.power);
+            fx.tick(e.player, w.level);
             setTicks++;
         }
         Cost.add("Confluence gear", t0);
@@ -91,7 +95,7 @@ public final class ConfluenceArmour {
         if (!any) return;
         Worn w = worn(p);
         ConfluenceGear.SetEffect fx = w == null ? null : ConfluenceGear.set(w.star);
-        if (fx != null) dmg = fx.hurt(p, e.source, dmg, w.power);
+        if (fx != null) dmg = fx.hurt(p, e.source, dmg, w.level);
         e.ammount = dmg;
     }
 }

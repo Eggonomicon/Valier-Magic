@@ -28,32 +28,33 @@ public final class ConfluenceGear {
     public static final String CORE = "ValierCore", ATTUNE = "ValierAttune", AGE = "Age", ASPECT = "Aspect",
         LEVEL = "Level";
 
-    /** What four armour pieces of one attunement do together. Keep both cheap. */
+    /**
+     * What four armour pieces of one attunement do together. Keep both cheap. {@code level} = 1 + the lowest piece's
+     * age / 3, one more when all four cores are of one age ({@link ConfluenceArmour#level}).
+     */
     public interface SetEffect {
 
-        /** Once a second while worn; {@code power} grows with the cores' ages and matching cores. */
-        default void tick(EntityPlayer p, double power) {}
+        /** Once a second while worn. */
+        default void tick(EntityPlayer p, int level) {}
 
         /** Damage the wearer takes; returns the new damage. */
-        default float hurt(EntityPlayer p, DamageSource source, float damage, double power) {
+        default float hurt(EntityPlayer p, DamageSource source, float damage, int level) {
             return damage;
         }
     }
 
-    /** A weapon's right-click ability, from its attunement. */
+    /** A weapon's right-click ability, from its attunement. It takes its own costs (starlight). */
     public interface Ability {
 
         /**
          * Server side; {@code level} is the attunement's (the lattice's) level. Returns false if it did nothing (no
-         * cooldown, no cost). Bounded: one entity box query.
+         * rest
+         * starts, nothing taken). Bounded: one entity box query.
          */
         boolean use(EntityPlayer p, ItemStack weapon, int level);
 
-        /** Ticks before it can be used again. */
+        /** Ticks it rests after a use. */
         int cooldown();
-
-        /** Ember it costs from the weapon's store. */
-        double ember();
     }
 
     private static final Map<Aspect, SetEffect> SETS = new EnumMap<>(Aspect.class);
