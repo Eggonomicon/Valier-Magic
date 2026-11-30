@@ -40,6 +40,12 @@ public interface LanternWork {
     /** The job's own data, saved with the lantern (the walk's cursor, Quintessence owed). */
     net.minecraft.nbt.NBTTagCompound data();
 
+    /**
+     * The tile entities in reach, one chunk of it a call (Embers' {@code ILanternView.nextTiles}): how jobs find
+     * inventories and machines without walking blocks.
+     */
+    java.util.List<net.minecraft.tileentity.TileEntity> nextTiles();
+
     /** An identity for per-lantern working state (a cursor, found inventories); the lantern itself. */
     Object key();
 }

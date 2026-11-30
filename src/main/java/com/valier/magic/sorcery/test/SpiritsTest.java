@@ -121,6 +121,18 @@ final class SpiritsTest {
         public net.minecraft.nbt.NBTTagCompound data() {
             return data;
         }
+
+        @Override
+        public List<net.minecraft.tileentity.TileEntity> nextTiles() {
+            // the stand-in sees all of its box at once
+            List<net.minecraft.tileentity.TileEntity> out = new ArrayList<>();
+            for (Object o : w.loadedTileEntityList) {
+                net.minecraft.tileentity.TileEntity t = (net.minecraft.tileentity.TileEntity) o;
+                if (Math.abs(t.xCoord - x) <= radius && Math.abs(t.zCoord - z) <= radius
+                    && Math.abs(t.yCoord - y) <= radius) out.add(t);
+            }
+            return out;
+        }
     }
 
     static int count(IInventory i, Item item) {
