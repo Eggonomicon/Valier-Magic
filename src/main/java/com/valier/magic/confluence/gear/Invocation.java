@@ -5,7 +5,6 @@ import java.util.Map;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.MovingObjectPosition;
 
 /**
  * The Confluence Gauntlet's casting (1.3), a public API for both schools. A plate pairs a star <b>Form</b> (how a cast
@@ -47,11 +46,15 @@ public final class Invocation {
         /** School-prefixed id: "confluence.flame". */
         String id();
 
-        /** A hit on an entity. */
-        void onEntity(EntityPlayer caster, Entity target, double power);
+        /** A hit on an entity (the Force checks team, PvP and claims itself). */
+        void apply(EntityPlayer caster, Entity target, double power);
 
-        /** A hit on a block (a beam's end, a burst's centre); may do nothing. */
-        default void onBlock(EntityPlayer caster, MovingObjectPosition hit, double power) {}
+        /**
+         * A cast that lands on a place: (x, y, z) is the solid block it reached (a beam's end, a burst's or skyfall's
+         * centre). May do nothing. The Force checks claims itself.
+         */
+        default void applyBlock(EntityPlayer caster, net.minecraft.world.World world, int x, int y, int z,
+            double power) {}
 
         /** True for Forces that only ever help (mending, light): they reach the caster's team only. */
         default boolean helpful() {

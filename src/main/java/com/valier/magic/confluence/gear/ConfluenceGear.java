@@ -43,8 +43,11 @@ public final class ConfluenceGear {
     /** A weapon's right-click ability, from its attunement. */
     public interface Ability {
 
-        /** Server side; returns false if it did nothing (no cooldown, no cost). Bounded: one entity box query. */
-        boolean use(EntityPlayer p, ItemStack weapon, double power);
+        /**
+         * Server side; {@code level} is the attunement's (the lattice's) level. Returns false if it did nothing (no
+         * cooldown, no cost). Bounded: one entity box query.
+         */
+        boolean use(EntityPlayer p, ItemStack weapon, int level);
 
         /** Ticks before it can be used again. */
         int cooldown();

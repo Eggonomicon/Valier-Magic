@@ -11,7 +11,6 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.world.BlockEvent;
@@ -77,7 +76,7 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void onEntity(EntityPlayer c, Entity t, double p) {
+            public void apply(EntityPlayer c, Entity t, double p) {
                 if (mayHarm(c, t)) hurt(
                     c,
                     t,
@@ -87,15 +86,14 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void onBlock(EntityPlayer c, MovingObjectPosition hit, double p) {
-                World w = c.worldObj;
-                Block b = w.getBlock(hit.blockX, hit.blockY, hit.blockZ);
-                int meta = w.getBlockMetadata(hit.blockX, hit.blockY, hit.blockZ);
+            public void applyBlock(EntityPlayer c, World w, int x, int y, int z, double p) {
+                Block b = w.getBlock(x, y, z);
+                int meta = w.getBlockMetadata(x, y, z);
                 ItemStack out = FurnaceRecipes.smelting()
                     .getSmeltingResult(new ItemStack(b, 1, meta));
                 if (out == null || !(out.getItem() instanceof net.minecraft.item.ItemBlock ib)) return;
-                if (!mayChange(c, hit.blockX, hit.blockY, hit.blockZ)) return;
-                w.setBlock(hit.blockX, hit.blockY, hit.blockZ, ib.field_150939_a, out.getItemDamage(), 3);
+                if (!mayChange(c, x, y, z)) return;
+                w.setBlock(x, y, z, ib.field_150939_a, out.getItemDamage(), 3);
             }
 
             @Override
@@ -125,7 +123,7 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void onEntity(EntityPlayer c, Entity t, double p) {
+            public void apply(EntityPlayer c, Entity t, double p) {
                 if (mayHarm(c, t)) hurt(
                     c,
                     t,
@@ -135,9 +133,7 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void onBlock(EntityPlayer c, MovingObjectPosition hit, double p) {
-                World w = c.worldObj;
-                int x = hit.blockX, y = hit.blockY, z = hit.blockZ;
+            public void applyBlock(EntityPlayer c, World w, int x, int y, int z, double p) {
                 Block b = w.getBlock(x, y, z);
                 float hard = b.getBlockHardness(w, x, y, z);
                 if (hard < 0 || hard > Blocks.obsidian.getBlockHardness(w, x, y, z)) return; // never bedrock or harder
@@ -159,10 +155,10 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void onEntity(EntityPlayer c, Entity t, double p) {}
+            public void apply(EntityPlayer c, Entity t, double p) {}
 
             @Override
-            public void onBlock(EntityPlayer c, MovingObjectPosition hit, double p) {
+            public void applyBlock(EntityPlayer c, World w, int x, int y, int z, double p) {
                 int[] at = waymark.apply(c);
                 if (at == null || at[0] != c.dimension) return; // across dimensions from UHV (Homeward decides)
                 if (!ClaimCheck.allowed(c.worldObj, at[1] >> 4, at[3] >> 4, Teams.of(c.getUniqueID()))) return;
@@ -187,22 +183,24 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void onEntity(EntityPlayer c, Entity t, double p) {
+            public void apply(EntityPlayer c, Entity t, double p) {
                 if (t instanceof EntityPlayer o && Teams.same(c.getUniqueID(), o.getUniqueID())) o.extinguish();
             }
 
             @Override
-            public void onBlock(EntityPlayer c, MovingObjectPosition hit, double p) {
-                World w = c.worldObj;
-                int x = hit.blockX, y = hit.blockY, z = hit.blockZ;
-                // the face the cast hit: fire and lava sit there
-                net.minecraftforge.common.util.ForgeDirection d = net.minecraftforge.common.util.ForgeDirection
-                    .getOrientation(hit.sideHit);
-                int fx = x + d.offsetX, fy = y + d.offsetY, fz = z + d.offsetZ;
-                Block b = w.getBlock(fx, fy, fz);
-                if (b == Blocks.fire && mayChange(c, fx, fy, fz)) w.setBlockToAir(fx, fy, fz);
-                else if ((b == Blocks.lava || b == Blocks.flowing_lava) && mayChange(c, fx, fy, fz))
-                    w.setBlock(fx, fy, fz, w.getBlockMetadata(fx, fy, fz) == 0 ? Blocks.obsidian : Blocks.cobblestone);
+            public void applyBlock(EntityPlayer c, World w, int x, int y, int z, double p) {
+                // fire and lava beside the block the cast reached (six places at most)
+                for (net.minecraftforge.common.util.ForgeDirection d : net.minecraftforge.common.util.ForgeDirection.VALID_DIRECTIONS) {
+                    int fx = x + d.offsetX, fy = y + d.offsetY, fz = z + d.offsetZ;
+                    if (!w.blockExists(fx, fy, fz)) continue;
+                    Block b = w.getBlock(fx, fy, fz);
+                    if (b == Blocks.fire && mayChange(c, fx, fy, fz)) w.setBlockToAir(fx, fy, fz);
+                    else if ((b == Blocks.lava || b == Blocks.flowing_lava) && mayChange(c, fx, fy, fz)) w.setBlock(
+                        fx,
+                        fy,
+                        fz,
+                        w.getBlockMetadata(fx, fy, fz) == 0 ? Blocks.obsidian : Blocks.cobblestone);
+                }
             }
 
             @Override
@@ -232,20 +230,16 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void onEntity(EntityPlayer c, Entity t, double p) {}
+            public void apply(EntityPlayer c, Entity t, double p) {}
 
             @Override
-            public void onBlock(EntityPlayer c, MovingObjectPosition hit, double p) {
-                net.minecraftforge.common.util.ForgeDirection d = net.minecraftforge.common.util.ForgeDirection
-                    .getOrientation(hit.sideHit);
-                double x = hit.blockX + d.offsetX + 0.5, y = hit.blockY + d.offsetY, z = hit.blockZ + d.offsetZ + 0.5;
-                if (c.getDistanceSq(x, y, z) > 16 * 16) return;
-                if (!ClaimCheck
-                    .allowed(c.worldObj, (int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4, Teams.of(c.getUniqueID())))
-                    return;
-                if (!c.worldObj.isAirBlock((int) Math.floor(x), (int) y, (int) Math.floor(z))
-                    || !c.worldObj.isAirBlock((int) Math.floor(x), (int) y + 1, (int) Math.floor(z))) return;
-                c.setPositionAndUpdate(x, y, z);
+            public void applyBlock(EntityPlayer c, World w, int x, int y, int z, double p) {
+                // stand on the block the cast reached, if there's room
+                double px = x + 0.5, py = y + 1, pz = z + 0.5;
+                if (c.getDistanceSq(px, py, pz) > 16 * 16) return;
+                if (!ClaimCheck.allowed(w, x >> 4, z >> 4, Teams.of(c.getUniqueID()))) return;
+                if (!w.isAirBlock(x, y + 1, z) || !w.isAirBlock(x, y + 2, z)) return;
+                c.setPositionAndUpdate(px, py, pz);
                 c.fallDistance = 0;
             }
 
@@ -280,7 +274,7 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void onEntity(EntityPlayer c, Entity t, double p) {
+            public void apply(EntityPlayer c, Entity t, double p) {
                 if (mayHarm(c, t)) hit.apply(c, t, p);
             }
 
@@ -301,7 +295,7 @@ public final class ConfluenceForces {
             }
 
             @Override
-            public void onEntity(EntityPlayer c, Entity t, double p) {
+            public void apply(EntityPlayer c, Entity t, double p) {
                 if (t instanceof EntityPlayer o && Teams.same(c.getUniqueID(), o.getUniqueID())) hit.apply(c, t, p);
             }
 
