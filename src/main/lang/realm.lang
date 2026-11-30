@@ -1,0 +1,15 @@
+# Valier Magic 1.5, the Confluence Realm (Embers' part): realm blocks, the gates, the realm's messages.
+
+tile.valiermagic.realm_stone.0.name=Realm Stone
+tile.valiermagic.realm_stone.1.name=Realm Soil
+tile.valiermagic.realm_stone.2.name=Realm Turf
+tile.valiermagic.realm_stone.3.name=Realm Riverbed
+tile.valiermagic.realm_stone.4.name=Realm Bricks
+tile.valiermagic.realm_gate.0.name=Realm Gate
+tile.valiermagic.realm_gate.1.name=Return Gate
+tile.valiermagic.liquid_ember.name=Liquid Ember
+valiermagic.realm.why.shut=The Confluence Realm is shut on this server.
+valiermagic.realm.why.inside=You are already in the realm.
+valiermagic.realm.why.ring=The gate needs an active Grand Ring of UIV or later around it.
+valiermagic.realm.why.team=This ring belongs to another team.
+valiermagic.realm.why.quint=The ring needs 1000 mB of Quintessence to open the way.

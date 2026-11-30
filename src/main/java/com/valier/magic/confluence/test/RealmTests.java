@@ -1,0 +1,117 @@
+package com.valier.magic.confluence.test;
+
+import java.util.UUID;
+
+import net.minecraft.block.Block;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.WorldServer;
+import net.minecraftforge.common.DimensionManager;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.common.util.FakePlayerFactory;
+
+import com.mojang.authlib.GameProfile;
+import com.valier.magic.confluence.realm.Realm;
+import com.valier.magic.confluence.realm.RealmBlocks;
+import com.valier.magic.confluence.realm.RealmChunkProvider;
+import com.valier.magic.confluence.realm.RealmFeatures;
+import com.valier.magic.confluence.realm.RealmLayout;
+import com.valier.magic.confluence.realm.RealmProvider;
+import com.valier.magic.test.SelfTestStep;
+import com.valier.magic.test.SelfTests;
+import com.valier.magic.test.TestArea;
+
+/**
+ * The Confluence Realm's self-test (1.5): {@code confluence.realm}. The dimension is registered and free; the layout's
+ * isles and rivers; a chunk built from the layout; the realm world loaded: always midnight, no respawning, the Gate
+ * isle with its Return Gate and the springs; a gate with no Grand Ring refuses; where a player came from is kept; and
+ * the realm unloads again with nobody in it.
+ */
+public final class RealmTests {
+
+    private RealmTests() {}
+
+    public static void register() {
+        SelfTests.register("confluence.realm", Main::new);
+    }
+
+    static final class Main extends SelfTestStep {
+
+        WorldServer realm;
+        int[] a;
+
+        @Override
+        public void begin() {
+            check(
+                Realm.registered && DimensionManager.isDimensionRegistered(Realm.dimension)
+                    && DimensionManager.getProviderType(Realm.dimension) == Realm.dimension,
+                "the realm's dimension " + Realm.dimension + " is registered");
+            check(
+                RealmLayout.ISLES.size() == 29 && RealmLayout.HEART.surface(0, 0) == 112
+                    && RealmLayout.GATE.surface(RealmLayout.GATE.x, RealmLayout.GATE.z) == RealmLayout.GATE.top,
+                "29 isles; the Heart isle's top at 112 (" + RealmLayout.ISLES.size() + ")");
+            int rivers = 0;
+            for (int x = -200; x < 200; x += 4)
+                for (int z = -200; z < 200; z += 4) if (RealmLayout.river(x, z)) rivers++;
+            check(rivers > 50 && rivers < 4000, "ember rivers run through the floor (" + rivers + " of 10000 samples)");
+            Block[] blocks = new Block[65536];
+            byte[] metas = new byte[65536];
+            RealmChunkProvider.fill(0, 0, blocks, metas);
+            int top = (0 * 16 + 0) * 256 + 112;
+            check(
+                blocks[top] == RealmBlocks.stone && metas[top] == RealmBlocks.TURF && blocks[top + 1] == null,
+                "the Heart isle's turf at (0, 112, 0)");
+            Block[] far = new Block[65536];
+            RealmChunkProvider.fill(40, 40, far, new byte[65536]);
+            boolean empty = true;
+            for (Block b : far) if (b != null) empty = false;
+            check(empty, "past the floor there is nothing");
+
+            // the realm world
+            long springs0 = RealmFeatures.springs;
+            realm = MinecraftServer.getServer()
+                .worldServerForDimension(Realm.dimension);
+            check(
+                RealmProvider.isRealm(realm) && realm.provider.calculateCelestialAngle(6000, 0) == 0.5f
+                    && !realm.provider.canRespawnHere(),
+                "the realm loads: always midnight, no respawning there");
+            a = RealmLayout.arrival();
+            int[] g = RealmLayout.returnGate();
+            for (int cx = (g[0] >> 4) - 1; cx <= (g[0] >> 4) + 1; cx++)
+                for (int cz = (g[2] >> 4) - 1; cz <= (g[2] >> 4) + 1; cz++) realm.getChunkProvider()
+                    .loadChunk(cx, cz);
+            check(realm.getBlock(a[0], a[1] - 1, a[2]) == RealmBlocks.stone, "the Gate isle is there to arrive on");
+            check(
+                realm.getBlock(g[0], g[1], g[2]) == RealmBlocks.gate && realm.getBlockMetadata(g[0], g[1], g[2]) == 1,
+                "the Return Gate stands on it");
+            int sx = RealmLayout.HEART.x + RealmLayout.HEART.radius / 3;
+            for (int cx = (sx >> 4) - 1; cx <= (sx >> 4) + 1; cx++)
+                for (int cz = -1; cz <= 1; cz++) realm.getChunkProvider()
+                    .loadChunk(cx, cz);
+            check(RealmFeatures.springs > springs0, "a Quintessence spring on the Heart isle");
+
+            // gates and return points
+            FakePlayer p = FakePlayerFactory.get(
+                TestArea.overworld(),
+                new GameProfile(UUID.fromString("00000000-0000-4000-8000-0000000a7501"), "[Realm]"));
+            WorldServer o = TestArea.overworld();
+            check(Realm.ringFor(o, 20000 * 16, 64, 1300 * 16) == null, "a gate with no Grand Ring finds none");
+            Realm.setReturn(p, 0, 12.5, 70, -3.5);
+            double[] r = Realm.getReturn(p);
+            check(r != null && r[0] == 0 && r[1] == 12.5 && r[3] == -3.5, "where a player came from is kept");
+        }
+
+        @Override
+        public void tick(int t) {
+            if (t == 2) DimensionManager.unloadWorld(Realm.dimension);
+            if (t == 80) {
+                check(DimensionManager.getWorld(Realm.dimension) == null, "with nobody in it, the realm unloads");
+                done();
+            }
+        }
+
+        @Override
+        public int timeoutTicks() {
+            return 200;
+        }
+    }
+}
