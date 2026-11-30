@@ -129,7 +129,8 @@ public final class ConfluenceRecipes {
             new ItemStack(Items.ender_eye), new ItemStack(Items.ender_pearl), new ItemStack(Blocks.soul_sand),
             new ItemStack(Items.golden_apple, 1, WILD), new ItemStack(Items.diamond_shovel),
             new ItemStack(Blocks.grass), new ItemStack(Items.nether_star), "gemDiamond",
-            new ItemStack(Items.nether_star), new ItemStack(Items.skull, 1, WILD) };
+            new ItemStack(Items.nether_star), new ItemStack(Items.skull, 1, WILD), new ItemStack(Blocks.ender_chest),
+            new ItemStack(Blocks.beacon) };
         for (int i = 0; i < ConfluenceContent.SIGILS.length; i++) {
             ConfluenceRite r = (ConfluenceRite) ConfluenceRites.get("confluence." + ConfluenceContent.SIGILS[i]);
             int t = r == null ? 1 : r.tier();

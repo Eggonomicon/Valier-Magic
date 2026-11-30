@@ -12,6 +12,7 @@ import com.valier.magic.confluence.rite.OreSeeding;
 import com.valier.magic.confluence.rite.Vigils;
 import com.valier.magic.confluence.rite.Workings;
 import com.valier.magic.confluence.rite.WorldRites;
+import com.valier.magic.confluence.rite.Worldbridge;
 import com.valier.magic.test.SelfTests;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -116,6 +117,8 @@ public final class ConfluenceModule implements Module {
         ConfluenceRites.register(new com.valier.magic.confluence.gear.Homeward.Binding());
         // 1.4
         ConfluenceRites.register(new com.valier.magic.confluence.automata.CompanionRite());
+        // 1.5
+        ConfluenceRites.register(new Worldbridge());
     }
 
     private static CommonProxy makeProxy() {

@@ -42,7 +42,7 @@ public final class ConfluenceContent {
     /** Embers' rite sigils, by metadata. */
     public static final String[] SIGILS = { "fusion", "hearthward", "tempering", "greening", "lodestar", "kindling",
         "veinsight", "confluence_link", "stillness", "sanctuary", "earthshaping", "biome_shaping", "eventide_watch",
-        "ore_seeding", "confluence_field", "calling" };
+        "ore_seeding", "confluence_field", "calling", "worldbridge", "ascension" };
 
     public static void register() {
         // through Embers' registration helpers (names from the unlocalised names; the quest builder reads these calls)

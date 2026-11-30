@@ -783,6 +783,8 @@ public class TileConfluenceStone extends TileBase
     /** A stone of the owner's team within 64 blocks running Confluence Field, which shares its stores; or null. */
     private TileConfluenceStone fieldSource() {
         if (worldObj == null) return null;
+        TileConfluenceStone bridged = com.valier.magic.confluence.rite.Worldbridge.partner(this);
+        if (bridged != null) return bridged;
         for (TileConfluenceStone s : CircleIndex.near(worldObj, xCoord, yCoord, zCoord, 64)) {
             if (s == this || !"confluence.confluence_field".equals(s.active)) continue;
             if (Teams.same(s.owner, owner)) return s;
