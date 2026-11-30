@@ -46,6 +46,7 @@ public final class AlchemyContent {
         GameRegistry.registerTileEntity(AlchemyTiles.Censer.class, ValierMagic.MODID + ".vapour_censer");
         MinecraftForge.EVENT_BUS.register(Oils.EVENTS);
         EmbersCrops.register();
+        EmberDistillation.register();
     }
 
     static Item tab(Item i) {
@@ -155,6 +156,7 @@ public final class AlchemyContent {
             IIcon still = e.map.registerIcon("valiermagic:confluence/essence_still"),
                 flow = e.map.registerIcon("valiermagic:confluence/essence_flow");
             Essences.setIcons(still, flow);
+            for (net.minecraftforge.fluids.Fluid f : EmberDistillation.all()) f.setIcons(still, flow);
             com.valier.magic.confluence.athanor.AthanorContent.muddied.setIcons(
                 e.map.registerIcon("valiermagic:confluence/muddied_essence_still"),
                 e.map.registerIcon("valiermagic:confluence/muddied_essence_flow"));

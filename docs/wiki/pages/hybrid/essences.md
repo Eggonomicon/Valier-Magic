@@ -15,7 +15,7 @@ what it does (Sorcery's sixteen effects); the ember aspect sets how.
 |---|---|---|
 | Iron | long | twice the duration |
 | Copper | spread | a splash or vapour reaches your team within 8 blocks (16 from a censer) |
-| Lead | steady | milk and damage don't clear it |
+| Lead | steady | milk doesn't clear it (damage never clears an elixir) |
 | Silver | pure | one level stronger |
 | Dawnstone | quick | half the duration, one level stronger |
 

@@ -36,6 +36,14 @@ public class NEIValierMagicSorceryConfig implements IConfigureNEI {
         API.addRecipeCatalyst(new ItemStack(SorceryBlocks.celestialAltar), table);
         API.addRecipeCatalyst(new ItemStack(SorceryBlocks.starlightAltar), table); // the altar makes the table's
                                                                                    // recipes too
+        // 1.2: Distillation's page (Embers' Athanor handler) also shows the Star Retort (the major five) and the lens
+        // hatch
+        API.addRecipeCatalyst(
+            new ItemStack(com.valier.magic.sorcery.athanor.SorceryAthanor.retort),
+            "valiermagic.athanor.distillation");
+        API.addRecipeCatalyst(
+            new ItemStack(com.valier.magic.sorcery.athanor.SorceryAthanor.lensHatch),
+            "valiermagic.athanor.distillation");
     }
 
     @Override

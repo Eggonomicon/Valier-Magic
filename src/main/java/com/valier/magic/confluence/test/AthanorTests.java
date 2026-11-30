@@ -42,6 +42,60 @@ public final class AthanorTests {
         SelfTests.register("confluence.athanor", Main::new);
         SelfTests.register("confluence.athanor.perf", Perf::new);
         SelfTests.register("confluence.athanor.structure", Holo::new);
+        SelfTests.register("confluence.athanor.cables", Cables::new);
+    }
+
+    /**
+     * GT6-style cables: placing a Kindling Hatch or an Ember Kindler beside a GT cable connects the cable (as Valier
+     * Tweaks' Grid blocks do), and a wire cutter's connect works on them.
+     */
+    static final class Cables extends AStep {
+
+        Cables() {
+            super(1540, 1340, 8);
+        }
+
+        @Override
+        void setUp() {
+            net.minecraftforge.common.util.FakePlayer p = net.minecraftforge.common.util.FakePlayerFactory.get(
+                w,
+                new com.mojang.authlib.GameProfile(
+                    java.util.UUID.fromString("00000000-0000-4000-8000-0000000ab1e5"),
+                    "[CableTest]"));
+            ItemStack cableItem = gregtech.api.util.GTOreDictUnificator
+                .get(gregtech.api.enums.OrePrefixes.cableGt01, gregtech.api.enums.Materials.Tin, 1);
+            if (cableItem == null) {
+                log("no GT tin cable item: skipped");
+                done();
+                return;
+            }
+            Object[][] cases = { { new ItemStack(AthanorContent.hatch, 1, 5), "a Kindling Hatch" },
+                { new ItemStack(com.valier.magic.embers.Content.emberKindler), "an Ember Kindler" } };
+            for (int i = 0; i < cases.length; i++) {
+                int x = x0 - 4 + i * 4, z = z0;
+                cableItem.copy()
+                    .tryPlaceItemIntoWorld(p, w, x, y - 1, z, 1, 0.5f, 1f, 0.5f);
+                TileEntity te = w.getTileEntity(x, y, z);
+                gregtech.api.metatileentity.implementations.MTECable cable = te instanceof gregtech.api.interfaces.tileentity.IGregTechTileEntity g
+                    && g.getMetaTileEntity() instanceof gregtech.api.metatileentity.implementations.MTECable c ? c
+                        : null;
+                check(cable != null, "a GT tin cable is placed (" + i + ")");
+                if (cable == null) continue;
+                net.minecraftforge.common.util.ForgeDirection east = net.minecraftforge.common.util.ForgeDirection.EAST;
+                if (cable.isConnectedAtSide(east)) cable.disconnect(east);
+                ((ItemStack) cases[i][0]).copy()
+                    .tryPlaceItemIntoWorld(p, w, x + 1, y - 1, z, 1, 0.5f, 1f, 0.5f);
+                check(
+                    w.getTileEntity(x + 1, y, z) instanceof gregtech.api.interfaces.tileentity.IEnergyConnected,
+                    cases[i][1] + " is placed beside it");
+                check(cable.isConnectedAtSide(east), "placing " + cases[i][1] + " connects the cable");
+                cable.disconnect(east);
+                check(
+                    !cable.isConnectedAtSide(east) && cable.connect(east) > 0 && cable.isConnectedAtSide(east),
+                    "a wire cutter's connect works on " + cases[i][1]);
+            }
+            done();
+        }
     }
 
     /** The hologram projector's build (StructureLib): both sizes come out the way the controller checks them. */

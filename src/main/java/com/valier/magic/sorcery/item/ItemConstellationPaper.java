@@ -41,7 +41,7 @@ public class ItemConstellationPaper extends Item {
         return new ItemStack(SorceryItems.constellationPaper, 1, c.index);
     }
 
-    static Constellation of(ItemStack s) {
+    public static Constellation of(ItemStack s) {
         int i = s.getItemDamage();
         return i >= 0 && i < Constellations.ALL.size() ? Constellations.ALL.get(i) : null;
     }

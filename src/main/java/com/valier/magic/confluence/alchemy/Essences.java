@@ -18,7 +18,7 @@ import com.valier.magic.confluence.Teams;
  * <ul>
  * <li><b>Iron</b>, long: twice the duration;</li>
  * <li><b>Copper</b>, spread: splash and vapour also reach the team within 8 blocks;</li>
- * <li><b>Lead</b>, steady: milk and damage don't clear it;</li>
+ * <li><b>Lead</b>, steady: milk doesn't clear it (no elixir is ever cleared by damage);</li>
  * <li><b>Silver</b>, pure: one level stronger;</li>
  * <li><b>Dawnstone</b>, quick: half the duration, one level stronger.</li>
  * </ul>

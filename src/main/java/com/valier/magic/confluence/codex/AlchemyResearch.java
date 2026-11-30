@@ -95,7 +95,8 @@ public final class AlchemyResearch {
             .pages(
                 ConfluenceResearch.text("infusion", 1),
                 ConfluenceResearch.text("infusion", 2),
-                ConfluenceResearch.text("infusion", 3));
+                ConfluenceResearch.text("infusion", 3),
+                ConfluenceResearch.text("infusion", 4));
         ConfluenceResearch.entry("self_infusion", hv + 1, 10, new ItemStack(AthanorContent.anima))
             .requires(P + "infusion")
             .unlock(Unlock.event("confluence.self_infusion"), Unlock.gtTier(3))
@@ -109,6 +110,52 @@ public final class AlchemyResearch {
             .unlock(Unlock.gtTier(6))
             .pages(ConfluenceResearch.text("grand_athanor", 1), ConfluenceResearch.text("grand_athanor", 2));
         crops(mv, hv);
+        sorcery(lv, mv, hv);
+    }
+
+    /**
+     * Sorcery's 1.2 pieces (its texts, Embers' layout), row 12: Distillation with the Starlight Lens Hatch and the Star
+     * Retort at LV, Attunement Lattices at MV, the GT star fractions at HV; row 13 its sky crops (CropsNH only).
+     * Skipped in a build without Sorcery.
+     */
+    static void sorcery(int lv, int mv, int hv) {
+        net.minecraft.block.Block lens = cpw.mods.fml.common.registry.GameRegistry
+            .findBlock("valiermagic", "starlight_lens_hatch"),
+            retort = cpw.mods.fml.common.registry.GameRegistry.findBlock("valiermagic", "star_retort");
+        net.minecraft.item.Item lattice = cpw.mods.fml.common.registry.GameRegistry
+            .findItem("valiermagic", "attunement_lattice"),
+            component = cpw.mods.fml.common.registry.GameRegistry.findItem("valiermagic", "sorcery_component");
+        if (lens == null || retort == null || lattice == null) return;
+        ConfluenceResearch.entry("star_distillation", lv + 1, 12, new ItemStack(lens))
+            .requires(P + "athanor")
+            .unlock(Unlock.gtTier(1))
+            .pages(
+                ConfluenceResearch.text("star_distillation", 1),
+                Page.recipe(new ItemStack(lens)),
+                ConfluenceResearch.text("star_distillation", 2),
+                Page.recipe(salt(Aspect.AEVITAS), "Athanor: Distillation"));
+        ConfluenceResearch.entry("star_retort", lv, 12, new ItemStack(retort))
+            .requires(P + "star_distillation")
+            .unlock(Unlock.gtTier(1))
+            .pages(ConfluenceResearch.text("star_retort", 1), Page.recipe(new ItemStack(retort)));
+        ConfluenceResearch.entry("attunement_lattices", mv, 12, new ItemStack(lattice, 1, 1))
+            .requires(P + "conjunction", P + "star_distillation")
+            .unlock(Unlock.gtTier(2))
+            .pages(
+                ConfluenceResearch.text("attunement_lattices", 1),
+                Page.recipe(new ItemStack(lattice, 1, 1), "Athanor: Conjunction"));
+        ConfluenceResearch
+            .entry("star_fractions", hv, 12, component != null ? new ItemStack(component, 1, 6) : new ItemStack(lens))
+            .requires(P + "star_distillation")
+            .unlock(Unlock.gtTier(3))
+            .pages(ConfluenceResearch.text("star_fractions", 1), ConfluenceResearch.text("star_fractions", 2));
+        if (cpw.mods.fml.common.Loader.isModLoaded("cropsnh") && component != null)
+            ConfluenceResearch.entry("sky_crops", lv, 13, new ItemStack(component, 1, 5))
+                .requires(P + "star_distillation")
+                .unlock(Unlock.gtTier(1))
+                .pages(
+                    ConfluenceResearch.text("sky_crops", 1),
+                    Page.item(new ItemStack(component, 1, 4), "valiermagic.research.confluence.sky_crops.starmetal"));
     }
 
     /** Row 13, with CropsNH only: Embers' three crops (Sorcery's sit beside them). */

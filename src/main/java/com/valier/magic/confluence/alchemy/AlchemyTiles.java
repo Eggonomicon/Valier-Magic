@@ -57,6 +57,13 @@ public final class AlchemyTiles {
         public int progress;
         /** The brew lost its ember: it comes out as Muddied Essence. */
         public boolean spoilt;
+        /** What the brew underway makes: 500 mB from water, 1,000 from Elixir Base. */
+        public int batch = YIELD;
+
+        /** 1,000 mB of essence from Elixir Base, 500 from water. */
+        public static int yieldOf(FluidStack base) {
+            return base != null && base.getFluid() == EmberDistillation.elixirBase ? 2 * YIELD : YIELD;
+        }
 
         public Vessel() {
             ember = new EmberStorage(4000);
@@ -84,7 +91,7 @@ public final class AlchemyTiles {
                     }
                 }
                 FluidStack made = spoilt ? new FluidStack(AthanorContent.muddied, YIELD)
-                    : new FluidStack(brewing, YIELD);
+                    : new FluidStack(brewing, batch);
                 if (!emit(made)) return MagicScheduler.SLEEP; // waits while the output is full (a drain wakes it)
                 if (!spoilt) brews++;
                 brewing = null;
@@ -96,11 +103,13 @@ public final class AlchemyTiles {
             if (next == null) return MagicScheduler.SLEEP;
             if (out.getFluidAmount() > 0 && out.getFluid()
                 .getFluid() != next) return MagicScheduler.SLEEP;
-            if (out.getCapacity() - out.getFluidAmount() < YIELD) return MagicScheduler.SLEEP;
+            int yield = yieldOf(water.getFluid());
+            if (out.getCapacity() - out.getFluidAmount() < yield) return MagicScheduler.SLEEP;
             if (getEmber() < EMBER_PER_TICK * 20) return MagicScheduler.SLEEP; // a second of ember to start
             decrStackSize(0, 1);
             decrStackSize(1, 1);
             water.drain(WATER, true);
+            batch = yield;
             brewing = next;
             progress = 0;
             syncSoon();
@@ -248,7 +257,8 @@ public final class AlchemyTiles {
         // ---- fluids: water in, essence (or muddied) out
         @Override
         public int fill(ForgeDirection from, FluidStack res, boolean doFill) {
-            if (res == null || res.getFluid() != FluidRegistry.WATER) return 0;
+            if (res == null || res.getFluid() != FluidRegistry.WATER && res.getFluid() != EmberDistillation.elixirBase)
+                return 0;
             int n = water.fill(res, doFill);
             if (doFill && n > 0 && brewing == null) wake();
             return n;
@@ -269,7 +279,7 @@ public final class AlchemyTiles {
 
         @Override
         public boolean canFill(ForgeDirection from, Fluid f) {
-            return f == FluidRegistry.WATER;
+            return f == FluidRegistry.WATER || f == EmberDistillation.elixirBase;
         }
 
         @Override
@@ -317,6 +327,7 @@ public final class AlchemyTiles {
             if (brewing != null) tag.setString("Brewing", brewing.getName());
             tag.setInteger("Progress", progress);
             tag.setBoolean("Spoilt", spoilt);
+            tag.setInteger("Batch", batch);
         }
 
         @Override
@@ -335,6 +346,7 @@ public final class AlchemyTiles {
             brewing = b instanceof Essences.Essence e ? e : null;
             progress = tag.getInteger("Progress");
             spoilt = tag.getBoolean("Spoilt");
+            batch = tag.hasKey("Batch") ? tag.getInteger("Batch") : YIELD;
         }
     }
 
@@ -352,6 +364,8 @@ public final class AlchemyTiles {
         public final FluidTank tank = new FluidTank(8000);
         /** Asleep for want of essence, ember or an owner: only then does an arrival wake it (its pulses keep time). */
         boolean idle = true;
+        /** World time of the next pulse: it never pulses sooner, however it is woken (syncs, arrivals). */
+        long nextPulse;
         /** Players it reached on its last pulse; pulses it made. */
         public int lastReached, made;
 
@@ -381,8 +395,10 @@ public final class AlchemyTiles {
                 return MagicScheduler.SLEEP;
             }
             idle = false;
-            return pulse(e, testPlayers != null ? testPlayers : worldObj.playerEntities) ? PERIOD : 100; // nobody near:
-                                                                                                         // again in 5 s
+            if (now < nextPulse) return (int) Math.min(PERIOD, nextPulse - now);
+            boolean hit = pulse(e, testPlayers != null ? testPlayers : worldObj.playerEntities);
+            nextPulse = now + (hit ? PERIOD : 100); // nobody near: look again in 5 s
+            return (int) (nextPulse - now);
         }
 
         /** One pulse now over these players; false if none of the team was in reach (nothing spent). */

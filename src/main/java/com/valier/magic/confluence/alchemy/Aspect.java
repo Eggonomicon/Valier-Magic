@@ -16,23 +16,24 @@ public enum Aspect {
     LEAD("lead", Art.EMBER, 1, 0x5A5A78, "vinculum"),
     SILVER("silver", Art.EMBER, 1, 0xDCE6F0, "praecantatio"),
     DAWNSTONE("dawnstone", Art.EMBER, 1, 0xE0A040, "ignis"),
-    // star aspects (Sorcery: one per constellation, in the order of Constellations.ALL)
-    AEVITAS("aevitas", Art.STAR, 1, 0x60E070, "victus"),
-    ARMARA("armara", Art.STAR, 1, 0xC0C8D8, "tutamen"),
-    DISCIDIA("discidia", Art.STAR, 1, 0xE04040, "telum"),
-    EVORSIO("evorsio", Art.STAR, 1, 0xC08040, "perfodio"),
-    VICIO("vicio", Art.STAR, 1, 0x60D0E0, "motus"),
-    LUCERNA("lucerna", Art.STAR, 2, 0xFFF0A0, "lux"),
-    MINERALIS("mineralis", Art.STAR, 2, 0xA08060, "terra"),
-    HOROLOGIUM("horologium", Art.STAR, 2, 0xD0B0FF, "potentia"),
-    OCTANS("octans", Art.STAR, 2, 0x4080E0, "aqua"),
-    BOOTES("bootes", Art.STAR, 2, 0x90C060, "bestia"),
-    FORNAX("fornax", Art.STAR, 2, 0xFF7030, "ignis"),
-    PELOTRUM("pelotrum", Art.STAR, 2, 0xE0C080, "fames"),
-    GELU("gelu", Art.STAR, 3, 0xB0E0FF, "gelum"),
-    ULTERIA("ulteria", Art.STAR, 3, 0x9070E0, "iter"),
-    ALCARA("alcara", Art.STAR, 3, 0x404060, "tenebrae"),
-    VORUX("vorux", Art.STAR, 3, 0x80A0C0, "sensus");
+    // star aspects (Sorcery's table: one per constellation, in the order of Constellations.ALL; colour from
+    // Constellation.colour)
+    AEVITAS("aevitas", Art.STAR, 1, 0x3FD46A, "victus"),
+    ARMARA("armara", Art.STAR, 1, 0x8FA6C9, "tutamen"),
+    DISCIDIA("discidia", Art.STAR, 1, 0xE0453A, "telum"),
+    EVORSIO("evorsio", Art.STAR, 1, 0xC9772E, "perfodio"),
+    VICIO("vicio", Art.STAR, 1, 0x4FD8E8, "motus"),
+    LUCERNA("lucerna", Art.STAR, 2, 0xF3E06B, "lux"),
+    MINERALIS("mineralis", Art.STAR, 2, 0xB65FE0, "metallum"),
+    HOROLOGIUM("horologium", Art.STAR, 2, 0xE8B83A, "ordo"),
+    OCTANS("octans", Art.STAR, 2, 0x2F6FE0, "aqua"),
+    BOOTES("bootes", Art.STAR, 2, 0xA9805A, "bestia"),
+    FORNAX("fornax", Art.STAR, 2, 0xF07A2A, "ignis"),
+    PELOTRUM("pelotrum", Art.STAR, 2, 0x9BDB3A, "fames"),
+    GELU("gelu", Art.STAR, 3, 0xBFEFFF, "gelum"),
+    ULTERIA("ulteria", Art.STAR, 3, 0xD8D8F0, "iter"),
+    ALCARA("alcara", Art.STAR, 3, 0x8A3FD8, "tenebrae"),
+    VORUX("vorux", Art.STAR, 3, 0xC0303A, "sensus");
 
     public enum Art {
         EMBER,

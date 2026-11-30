@@ -330,7 +330,12 @@ public class TileAthanor extends TileBase implements IAthanorView {
         int p = Integer.MAX_VALUE;
         for (AthanorRecipe.Ingredient in : r.inputs) {
             int have = countItem(in.item);
-            p = Math.min(p, have / Math.max(1, in.count));
+            if (in.count <= 0) { // a catalyst (Sorcery's Constellation Paper): needed once, never used, no parallel
+                                 // limit
+                if (have <= 0) return 0;
+                continue;
+            }
+            p = Math.min(p, have / in.count);
         }
         for (FluidStack f : allFluidInputs(r)) {
             int have = countFluid(f);

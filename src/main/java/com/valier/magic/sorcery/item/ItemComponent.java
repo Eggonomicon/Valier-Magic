@@ -16,8 +16,14 @@ import cpw.mods.fml.relauncher.SideOnly;
 /** Crafting parts: Aquamarine, Glass Lens, Starlit Parchment, Starmetal Lens (HV, from the laser engraver). */
 public class ItemComponent extends Item {
 
-    public static final int AQUAMARINE = 0, GLASS_LENS = 1, PARCHMENT = 2, STARMETAL_LENS = 3;
-    static final String[] NAMES = { "aquamarine", "glass_lens", "parchment", "starmetal_lens" };
+    public static final int AQUAMARINE = 0, GLASS_LENS = 1, PARCHMENT = 2, STARMETAL_LENS = 3,
+        // 1.2, from CropsNH crops: a Starmetal Oreberry (smelts to a Starmetal nugget), an Aquamarine Sliver (nine make
+        // an Aquamarine)
+        STARMETAL_OREBERRY = 4, AQUAMARINE_SLIVER = 5,
+        // 1.2, from GT's distillation of liquid starlight: Stardust (a Lightwell catalyst at a tenth of a crystal)
+        STARDUST = 6;
+    static final String[] NAMES = { "aquamarine", "glass_lens", "parchment", "starmetal_lens", "starmetal_oreberry",
+        "aquamarine_sliver", "stardust" };
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;
 

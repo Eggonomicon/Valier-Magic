@@ -568,6 +568,224 @@ def endgame():
     save(side, 'blocks', 'throne_of_stars_side.png')
 
 
+def crops():
+    """CropsNH crops (1.2), four growth stages each, drawn on a transparent 16 x 16 like a plant: the Starmetal
+    Oreberry (a dark shrub with deep-blue metal berries), Aquamarina (pale reeds with sea-green crystal buds) and
+    Petrastra (a stony stalk that grows clear rock-crystal points). Also the produce: the Starmetal Oreberry and the
+    Aquamarine Sliver."""
+
+    def leaf_shrub(stage, seed, leaf, dark):
+        """A round, low bush (like an oreberry bush), growing from a tuft to a full dome."""
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        px = img.load()
+        rnd = random.Random(seed)
+        rx = (2.5, 4.0, 5.5, 7.0)[stage - 1]
+        ry = (2.0, 3.5, 5.0, 6.5)[stage - 1]
+        cy = 15.5 - ry
+        for y in range(16):
+            for x in range(16):
+                dx, dy = (x + 0.5 - 8) / rx, (y + 0.5 - cy) / ry
+                d = dx * dx + dy * dy
+                if d <= 1.0 and (d < 0.75 or rnd.random() < 0.6):
+                    lit = 1.15 - 0.35 * (y + 0.5 - (cy - ry)) / (2 * ry)  # lighter on top
+                    base = leaf if rnd.random() < 0.65 else dark
+                    px[x, y] = shade(base, lit * (0.9 + rnd.random() * 0.2)) + (255,)
+        return img, int(2 * ry)
+
+    def berries(img, h, seed, metal, glint, n):
+        px = img.load()
+        rnd = random.Random(seed)
+        for _ in range(n):
+            x, y = rnd.randrange(3, 13), rnd.randrange(16 - h + 1, 15)
+            if px[x, y][3] == 0:
+                continue
+            px[x, y] = metal + (255,)
+            if x + 1 < 16:
+                px[x + 1, y] = shade(metal, 0.75) + (255,)
+            if y - 1 >= 0:
+                px[x, y - 1] = glint + (255,)
+
+    def stalks(stage, seed, stem, tip, crystal, crystal_hi, count):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        px = img.load()
+        rnd = random.Random(seed)
+        h = (4, 7, 10, 13)[stage - 1]
+        xs = [3 + i * (10 // max(1, count - 1)) for i in range(count)] if count > 1 else [8]
+        for i, x in enumerate(xs):
+            hh = h - rnd.randrange(0, 3)
+            lean = rnd.choice((-1, 0, 1))
+            for k in range(hh):
+                y = 15 - k
+                xx = x + (lean if k > hh // 2 else 0)
+                px[xx, y] = shade(stem, 0.85 + 0.3 * k / max(1, hh)) + (255,)
+            if stage >= 3:
+                ty = 16 - hh
+                tx = x + lean
+                size = 1 if stage == 3 else 2
+                d.polygon([(tx, ty - size - 1), (tx + size, ty), (tx, ty + size), (tx - size, ty)],
+                          fill=crystal + (255,), outline=shade(crystal, 0.7) + (255,))
+                px[tx, ty - size] = crystal_hi + (255,)
+            elif stage == 2:
+                px[x + lean, 16 - hh] = tip + (255,)
+        return img
+
+    star_leaf, star_dark = (70, 104, 118), (44, 66, 86)
+    starmetal, glint = (64, 72, 190), (190, 205, 255)
+    for st in range(1, 5):
+        img, h = leaf_shrub(st, 700 + st, star_leaf, star_dark)
+        if st >= 3:
+            berries(img, h, 710 + st, starmetal, glint, 3 if st == 3 else 7)
+        save(img, 'blocks', 'crops', 'starmetal_oreberry', '%d.png' % st)
+    for st in range(1, 5):
+        save(stalks(st, 720 + st, (150, 196, 186), (120, 220, 200), (90, 210, 190), (220, 255, 248), 4),
+             'blocks', 'crops', 'aquamarina', '%d.png' % st)
+    for st in range(1, 5):
+        save(stalks(st, 730 + st, (128, 124, 120), (180, 180, 186), (226, 232, 244), (255, 255, 255), 3),
+             'blocks', 'crops', 'petrastra', '%d.png' % st)
+
+    # storage blocks: a Block of Aquamarine (sea-green facets) and a Block of Rock Crystal (clear, cold facets)
+    for name, base, hi, lo, seed in (('aquamarine_block', (70, 180, 166), (200, 250, 240), (30, 100, 92), 741),
+                                     ('rock_crystal_block', (206, 214, 230), (255, 255, 255), (130, 140, 162), 742)):
+        img = noise_img(16, base, 0.08, seed)
+        d = ImageDraw.Draw(img)
+        rnd = random.Random(seed + 1)
+        for _ in range(5):  # facets
+            x, y = rnd.randrange(1, 13), rnd.randrange(1, 13)
+            w = rnd.randrange(2, 5)
+            d.polygon([(x, y + w), (x + w, y), (x + w + 1, y + 1), (x + 1, y + w + 1)], fill=hi + (200,))
+        bevel(img, hi, lo)
+        save(img, 'blocks', name + '.png')
+
+    # produce: a Starmetal Oreberry and an Aquamarine Sliver
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse([3, 4, 12, 13], fill=starmetal + (255,), outline=shade(starmetal, 0.55) + (255,))
+    d.ellipse([5, 6, 7, 8], fill=glint + (255,))
+    d.line([(8, 4), (9, 1)], fill=(52, 70, 88, 255))
+    d.point([(10, 1), (11, 2)], fill=star_leaf + (255,))
+    save(img, 'items', 'starmetal_oreberry.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.polygon([(9, 2), (12, 7), (8, 14), (5, 9)], fill=(90, 210, 190, 255), outline=(40, 120, 110, 255))
+    d.line([(9, 3), (7, 10)], fill=(220, 255, 248, 255))
+    save(img, 'items', 'aquamarine_sliver.png')
+
+
+def boon_icons():
+    """HUD icons for the star elixirs' Valier boons (textures/boons/sorcery_<name>.png): a dark round badge in the
+    constellation's colour with a small sign drawn on it."""
+    out = os.path.join(ASSETS, 'boons')
+    os.makedirs(out, exist_ok=True)
+
+    def badge(colour):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.ellipse([0, 0, 15, 15], fill=(20, 22, 36, 230), outline=colour + (255,))
+        return img, d
+
+    signs = {
+        'foe_glow': ((243, 224, 107), lambda d, c: (d.ellipse([5, 4, 10, 9], outline=c), d.line([(7, 9), (7, 12)], fill=c),
+                                                    d.point([(3, 3), (12, 3), (3, 12), (12, 12)], fill=c))),
+        'ore_sense': ((182, 95, 224), lambda d, c: (d.polygon([(7, 3), (11, 7), (7, 12), (4, 7)], outline=c),
+                                                     d.point([(7, 7)], fill=c))),
+        'quick_rests': ((232, 184, 58), lambda d, c: (d.ellipse([3, 3, 12, 12], outline=c), d.line([(7, 7), (7, 4)], fill=c),
+                                                       d.line([(7, 7), (10, 8)], fill=c))),
+        'swift_swim': ((47, 111, 224), lambda d, c: (d.line([(3, 6), (6, 4), (9, 6), (12, 4)], fill=c),
+                                                      d.line([(3, 10), (6, 8), (9, 10), (12, 8)], fill=c))),
+        'herd_calm': ((169, 128, 90), lambda d, c: (d.polygon([(7, 4), (9, 7), (12, 7), (9, 10), (10, 13), (7, 11), (4, 13), (5, 10), (2, 7), (5, 7)], outline=c),)),
+        'hearty': ((155, 219, 58), lambda d, c: (d.polygon([(7, 12), (3, 7), (4, 4), (7, 5), (10, 4), (11, 7)], fill=c),)),
+        'frost_ward': ((191, 239, 255), lambda d, c: (d.line([(7, 2), (7, 13)], fill=c), d.line([(2, 7), (13, 7)], fill=c),
+                                                       d.line([(4, 4), (11, 11)], fill=c), d.line([(4, 11), (11, 4)], fill=c))),
+        'long_reach': ((216, 216, 240), lambda d, c: (d.line([(3, 12), (12, 3)], fill=c), d.line([(9, 3), (12, 3), (12, 6)], fill=c))),
+        'quiet_step': ((138, 63, 216), lambda d, c: (d.ellipse([4, 6, 7, 12], outline=c), d.ellipse([8, 3, 11, 9], outline=c))),
+        'creature_sight': ((192, 48, 58), lambda d, c: (d.ellipse([2, 5, 13, 10], outline=c), d.ellipse([6, 6, 9, 9], fill=c))),
+    }
+    for name, (colour, draw) in signs.items():
+        img, d = badge(colour)
+        draw(d, colour + (255,))
+        img.save(os.path.join(out, 'sorcery_' + name + '.png'))
+
+
+def star_fractions():
+    """The fractions of liquid starlight (still and flowing, 16 x 16) and the Stardust item."""
+    for name, base, glint, seed in (('dawnfraction', (246, 213, 138), (255, 246, 214), 761),
+                                    ('duskfraction', (138, 123, 224), (214, 206, 255), 762),
+                                    ('midnightfraction', (42, 47, 110), (150, 160, 240), 763)):
+        for kind, sd in (('still', 0), ('flow', 1)):
+            img = noise_img(16, base, 0.12, seed * 3 + sd)
+            px = img.load()
+            rnd = random.Random(seed * 7 + sd)
+            for _ in range(9):
+                x, y = rnd.randrange(16), rnd.randrange(16)
+                px[x, y] = glint + (255,)
+            if kind == 'flow':  # streaks downwards
+                for x in range(0, 16, 4):
+                    for y in range(16):
+                        px[x, y] = mix(px[x, y], glint + (255,), 0.25)
+            save(img, 'blocks', name + '_' + kind + '.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    rnd = random.Random(764)
+    for _ in range(26):
+        x, y = rnd.randrange(3, 13), rnd.randrange(6, 14)
+        px[x, y] = rnd.choice(((210, 220, 255, 255), (150, 160, 240, 255), (246, 213, 138, 255), (255, 255, 255, 255)))
+    save(img, 'items', 'stardust.png')
+
+
+def athanor_parts():
+    """Sorcery's Athanor parts: the Starlight Lens Hatch (a dark casing with a starmetal-rimmed lens on top) and the
+    thirteen Attunement Lattices (a woven lattice in each age alloy's colour, with a pale star at the crossing)."""
+    casing = (58, 52, 60)
+    top = noise_img(16, casing, 0.1, 771)
+    d = ImageDraw.Draw(top)
+    d.ellipse([2, 2, 13, 13], fill=(64, 72, 190, 255))
+    d.ellipse([4, 4, 11, 11], fill=(150, 190, 255, 255), outline=(220, 235, 255, 255))
+    d.point([(6, 6), (7, 5)], fill=(255, 255, 255, 255))
+    bevel(top, (110, 100, 112), (30, 26, 32))
+    save(top, 'blocks', 'lens_hatch_top.png')
+    side = noise_img(16, casing, 0.1, 772)
+    ds = ImageDraw.Draw(side)
+    ds.rectangle([0, 0, 15, 2], fill=(64, 72, 190, 255))
+    ds.rectangle([5, 6, 10, 11], fill=(150, 190, 255, 255), outline=(64, 72, 190, 255))
+    bevel(side, (110, 100, 112), (30, 26, 32))
+    save(side, 'blocks', 'lens_hatch_side.png')
+    alloys = [(222, 160, 80), (90, 80, 140), (64, 72, 190), (240, 200, 90), (130, 200, 240), (230, 140, 90),
+              (250, 120, 200), (60, 50, 120), (90, 140, 220), (255, 230, 150), (200, 255, 230), (40, 40, 60),
+              (255, 255, 255)]
+    names = ['dawnstone', 'duskmetal', 'starmetal', 'sunsteel', 'astralite', 'dawnforged', 'nova', 'eventide',
+             'cosmic_sunsteel', 'starforged', 'transcendent', 'spacetime', 'confluent']
+    out = os.path.join(ASSETS, 'items', 'confluence')
+    os.makedirs(out, exist_ok=True)
+    for name, col in zip(names, alloys):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        dark = shade(col, 0.55)[:3]
+        for k in (3, 7, 11):
+            d.line([(k, 2), (k + 2, 13)], fill=col + (255,))
+            d.line([(2, k + 2), (13, k)], fill=dark + (255,))
+        d.polygon([(8, 5), (9, 7), (11, 8), (9, 9), (8, 11), (7, 9), (5, 8), (7, 7)], fill=(235, 240, 255, 255))
+        img.save(os.path.join(out, 'lattice_' + name + '.png'))
+    # the Star Retort: a glass flask on a steel stand, starlight swirling in it
+    glass = (180, 210, 230)
+    for kind, seed in (('top', 781), ('side', 782), ('bottom', 783)):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        if kind == 'bottom':
+            img = noise_img(16, (110, 110, 118), 0.08, seed)
+            bevel(img, (160, 160, 170), (60, 60, 66))
+        elif kind == 'top':
+            d.rectangle([0, 0, 15, 15], fill=glass + (90,), outline=(200, 225, 240, 200))
+            d.ellipse([5, 5, 10, 10], fill=(150, 190, 255, 230), outline=(64, 72, 190, 255))
+        else:
+            d.rectangle([0, 13, 15, 15], fill=(110, 110, 118, 255))
+            d.ellipse([3, 4, 12, 13], fill=glass + (110,), outline=(200, 225, 240, 220))
+            d.rectangle([6, 0, 9, 4], fill=glass + (110,), outline=(200, 225, 240, 220))
+            d.ellipse([5, 7, 10, 11], fill=(150, 190, 255, 200))
+            d.point([(6, 8), (9, 9)], fill=(255, 255, 255, 255))
+        save(img, 'blocks', 'star_retort_' + kind + '.png')
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -860,6 +1078,10 @@ def main():
     celestial_altar()
     starlight_nodes()
     luv_machines()
+    crops()
+    boon_icons()
+    star_fractions()
+    athanor_parts()
     astral_gateway()
     endgame()
     star()

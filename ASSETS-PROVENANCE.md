@@ -204,9 +204,10 @@ Core: the Codex screens (frame, widgets, book).
 - `textures/gui/codex/map_sorcery.png`
 - `textures/gui/codex/widgets.png`
 
-### `tools/gen_textures_sorcery.py` (114 files)
+### `tools/gen_textures_sorcery.py` (165 files)
 Sorcery: every block, item, GUI and sky texture of the starlight school.
 
+- `textures/blocks/sorcery/aquamarine_block.png`
 - `textures/blocks/sorcery/aquamarine_ore.png`
 - `textures/blocks/sorcery/astral_gateway_side.png`
 - `textures/blocks/sorcery/astral_gateway_top.png`
@@ -222,15 +223,33 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/blocks/sorcery/celestial_array_top.png`
 - `textures/blocks/sorcery/celestial_engine_side.png`
 - `textures/blocks/sorcery/celestial_engine_top.png`
+- `textures/blocks/sorcery/crops/aquamarina/1.png`
+- `textures/blocks/sorcery/crops/aquamarina/2.png`
+- `textures/blocks/sorcery/crops/aquamarina/3.png`
+- `textures/blocks/sorcery/crops/aquamarina/4.png`
+- `textures/blocks/sorcery/crops/petrastra/1.png`
+- `textures/blocks/sorcery/crops/petrastra/2.png`
+- `textures/blocks/sorcery/crops/petrastra/3.png`
+- `textures/blocks/sorcery/crops/petrastra/4.png`
+- `textures/blocks/sorcery/crops/starmetal_oreberry/1.png`
+- `textures/blocks/sorcery/crops/starmetal_oreberry/2.png`
+- `textures/blocks/sorcery/crops/starmetal_oreberry/3.png`
+- `textures/blocks/sorcery/crops/starmetal_oreberry/4.png`
 - `textures/blocks/sorcery/crystal_pool_bottom.png`
 - `textures/blocks/sorcery/crystal_pool_side.png`
 - `textures/blocks/sorcery/crystal_pool_top.png`
+- `textures/blocks/sorcery/dawnfraction_flow.png`
+- `textures/blocks/sorcery/dawnfraction_still.png`
 - `textures/blocks/sorcery/dawnstone_lens_side.png`
 - `textures/blocks/sorcery/dawnstone_lens_top.png`
+- `textures/blocks/sorcery/duskfraction_flow.png`
+- `textures/blocks/sorcery/duskfraction_still.png`
 - `textures/blocks/sorcery/ember_lens_side.png`
 - `textures/blocks/sorcery/ember_lens_top.png`
 - `textures/blocks/sorcery/firmament_ward_side.png`
 - `textures/blocks/sorcery/firmament_ward_top.png`
+- `textures/blocks/sorcery/lens_hatch_side.png`
+- `textures/blocks/sorcery/lens_hatch_top.png`
 - `textures/blocks/sorcery/lightwell_bottom.png`
 - `textures/blocks/sorcery/lightwell_side.png`
 - `textures/blocks/sorcery/lightwell_top.png`
@@ -246,12 +265,15 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/blocks/sorcery/marble_pillar.png`
 - `textures/blocks/sorcery/marble_pillar_top.png`
 - `textures/blocks/sorcery/marble_runed.png`
+- `textures/blocks/sorcery/midnightfraction_flow.png`
+- `textures/blocks/sorcery/midnightfraction_still.png`
 - `textures/blocks/sorcery/observatory_bottom.png`
 - `textures/blocks/sorcery/observatory_side.png`
 - `textures/blocks/sorcery/observatory_top.png`
 - `textures/blocks/sorcery/ritual_pedestal_bottom.png`
 - `textures/blocks/sorcery/ritual_pedestal_side.png`
 - `textures/blocks/sorcery/ritual_pedestal_top.png`
+- `textures/blocks/sorcery/rock_crystal_block.png`
 - `textures/blocks/sorcery/rock_crystal_ore.png`
 - `textures/blocks/sorcery/sooty_marble_arch.png`
 - `textures/blocks/sorcery/sooty_marble_bricks.png`
@@ -261,6 +283,9 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/blocks/sorcery/sooty_marble_pillar_top.png`
 - `textures/blocks/sorcery/sooty_marble_raw.png`
 - `textures/blocks/sorcery/sooty_marble_runed.png`
+- `textures/blocks/sorcery/star_retort_bottom.png`
+- `textures/blocks/sorcery/star_retort_side.png`
+- `textures/blocks/sorcery/star_retort_top.png`
 - `textures/blocks/sorcery/starlight_altar_bottom.png`
 - `textures/blocks/sorcery/starlight_altar_side.png`
 - `textures/blocks/sorcery/starlight_altar_top.png`
@@ -275,10 +300,34 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/blocks/sorcery/throne_of_stars_top.png`
 - `textures/blocks/sorcery/world_gate_side.png`
 - `textures/blocks/sorcery/world_gate_top.png`
+- `textures/boons/sorcery_creature_sight.png`
+- `textures/boons/sorcery_foe_glow.png`
+- `textures/boons/sorcery_frost_ward.png`
+- `textures/boons/sorcery_hearty.png`
+- `textures/boons/sorcery_herd_calm.png`
+- `textures/boons/sorcery_long_reach.png`
+- `textures/boons/sorcery_ore_sense.png`
+- `textures/boons/sorcery_quick_rests.png`
+- `textures/boons/sorcery_quiet_step.png`
+- `textures/boons/sorcery_swift_swim.png`
 - `textures/environment/sorcery/line.png`
 - `textures/environment/sorcery/star.png`
 - `textures/gui/sorcery/luminous_table.png`
+- `textures/items/confluence/lattice_astralite.png`
+- `textures/items/confluence/lattice_confluent.png`
+- `textures/items/confluence/lattice_cosmic_sunsteel.png`
+- `textures/items/confluence/lattice_dawnforged.png`
+- `textures/items/confluence/lattice_dawnstone.png`
+- `textures/items/confluence/lattice_duskmetal.png`
+- `textures/items/confluence/lattice_eventide.png`
+- `textures/items/confluence/lattice_nova.png`
+- `textures/items/confluence/lattice_spacetime.png`
+- `textures/items/confluence/lattice_starforged.png`
+- `textures/items/confluence/lattice_starmetal.png`
+- `textures/items/confluence/lattice_sunsteel.png`
+- `textures/items/confluence/lattice_transcendent.png`
 - `textures/items/sorcery/aquamarine.png`
+- `textures/items/sorcery/aquamarine_sliver.png`
 - `textures/items/sorcery/astral_sigil.png`
 - `textures/items/sorcery/astral_tome.png`
 - `textures/items/sorcery/constellation_aevitas.png`
@@ -318,9 +367,11 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/items/sorcery/parchment.png`
 - `textures/items/sorcery/resonating_wand.png`
 - `textures/items/sorcery/rock_crystal.png`
+- `textures/items/sorcery/stardust.png`
 - `textures/items/sorcery/starlight_bucket.png`
 - `textures/items/sorcery/starlit_crystal.png`
 - `textures/items/sorcery/starmetal_lens.png`
+- `textures/items/sorcery/starmetal_oreberry.png`
 
 ### `tools/gen_textures_sorcery_models.py` (15 files)
 Sorcery: the textures its block models use.

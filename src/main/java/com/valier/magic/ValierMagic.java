@@ -59,7 +59,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = "Valier Magic",
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gregtech;after:bartworks;after:serverutilities;after:NotEnoughItems;after:GalacticraftCore;after:personalspace")
+    dependencies = "required-after:gregtech;after:bartworks;after:serverutilities;after:NotEnoughItems;after:GalacticraftCore;after:personalspace;after:cropsnh")
 public class ValierMagic {
 
     public static final String MODID = "valiermagic";
@@ -136,6 +136,7 @@ public class ValierMagic {
             .bus()
             .register(Cost.TICKER);
         MinecraftForge.EVENT_BUS.register(SocketEvents.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(com.valier.magic.energy.GtCables.INSTANCE); // GT6-style cables (VT 2.4.3)
         FMLCommonHandler.instance()
             .bus()
             .register(SocketEvents.INSTANCE); // the once-a-second tick hook (PlayerTickEvent is on the FML bus)
@@ -152,6 +153,7 @@ public class ValierMagic {
         if (Loader.isModLoaded("betterquesting")) com.valier.magic.compat.quests.QuestAutoInstall.register();
         MagicMaterials.preInit(); // Dawnstone and Starmetal as GT materials (BartWorks Werkstoffs)
         com.valier.magic.codex.Codex.preInit(); // the shared research map: channel, unlock events, toasts
+        com.valier.magic.boon.Boons.preInit(); // 1.2: Valier boons (timed effects, no potion ids): channel, HUD
         proxy.preInit(event);
         loadModules();
         for (Module m : modules) m.preInit(event, MagicConfig.config);
@@ -174,6 +176,7 @@ public class ValierMagic {
         if (Loader.isModLoaded("gregtech")) GtBridge.install();
         proxy.postInit(event);
         for (Module m : modules) m.postInit(event);
+        com.valier.magic.confluence.crops.ConfluenceCrops.postInit(); // CropsNH crops, after its own (1.2)
     }
 
     /** Every mod's recipes exist: Dawnstone comes out of the alloy smelter (Embers' Mixer and GT's LV mixer only). */

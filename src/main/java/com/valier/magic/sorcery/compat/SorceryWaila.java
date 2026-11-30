@@ -154,6 +154,18 @@ public final class SorceryWaila {
             if (t.constellation >= 0)
                 s.setString("Tuned", com.valier.magic.sorcery.sky.Constellations.ALL.get(t.constellation).name);
             s.setString("Owner", t.ownerName);
+        } else if (te instanceof com.valier.magic.sorcery.athanor.TileLensHatch t) {
+            s.setDouble("Starlight", t.store.getStarlight());
+            s.setDouble("Max", t.store.getMaxStarlight());
+            s.setDouble("Sky", t.lastSky);
+        } else if (te instanceof com.valier.magic.sorcery.athanor.TileStarRetort t) {
+            s.setDouble("Starlight", t.store.getStarlight());
+            s.setDouble("Max", t.store.getMaxStarlight());
+            com.valier.magic.sorcery.sky.Constellation c = t.constellation();
+            if (c != null) s.setString("Picks", c.name);
+            s.setString("Wait", t.waiting);
+            s.setInteger("Progress", t.progress);
+            s.setInteger("Fluid", t.tank.getFluidAmount());
         } else if (te instanceof TileEmberLens) {
             TileEmberLens t = (TileEmberLens) te;
             s.setDouble("Ember", t.getEmber());
@@ -178,9 +190,40 @@ public final class SorceryWaila {
         else if (block == SorceryBlocks.starlightNode) node(tag, out, sneaking);
         else if (block == SorceryBlocks.luvMachine) luv(meta, tag, out, sneaking);
         else if (block == SorceryBlocks.astralGateway) gateway(tag, out, sneaking);
+        else if (block == com.valier.magic.sorcery.athanor.SorceryAthanor.lensHatch) lensHatch(tag, out);
+        else if (block == com.valier.magic.sorcery.athanor.SorceryAthanor.retort) retort(tag, out, sneaking);
         else if (block == SorceryBlocks.rockCrystalOre || block == SorceryBlocks.aquamarineOre) {
             if (sneaking) out.add(GREY + tr("valiersorcery.waila.ore_hint"));
         }
+    }
+
+    /** 1.2: the Starlight Lens Hatch: its starlight, and what the sky gives it now. */
+    static void lensHatch(NBTTagCompound t, List<String> out) {
+        if (t == null) return;
+        out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+        double sky = t.getDouble("Sky");
+        out.add(
+            sky > 0 ? GREY + tr("valiersorcery.waila.lens_sky", WHITE + whole(sky) + GREY)
+                : GREY + tr("valiersorcery.waila.no_sky"));
+    }
+
+    /** 1.2: the Star Retort: the constellation its paper picks, its progress or why it waits, its starlight. */
+    static void retort(NBTTagCompound t, List<String> out, boolean sneaking) {
+        if (t == null) return;
+        String picks = t.getString("Picks"), wait = t.getString("Wait");
+        if (!picks.isEmpty()) out.add(
+            GREY + tr(
+                "valiersorcery.waila.retort",
+                AQUA + tr("valiersorcery.constellation." + picks) + GREY,
+                WHITE + (100 * t.getInteger("Progress") / com.valier.magic.sorcery.athanor.TileStarRetort.TICKS)
+                    + "%"));
+        if (!wait.isEmpty()) out.add(YELLOW + tr("valiersorcery.retort.why." + wait));
+        out.add(starlight(t.getDouble("Starlight"), t.getDouble("Max")));
+        if (sneaking || t.getInteger("Fluid") > 0) out.add(
+            GREY + tr(
+                "valiersorcery.waila.fraction",
+                WHITE + String.format("%,d", t.getInteger("Fluid")) + GREY,
+                String.format("%,d", com.valier.magic.sorcery.athanor.TileStarRetort.TANK)));
     }
 
     static void table(NBTTagCompound t, List<String> out, boolean sneaking) {

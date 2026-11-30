@@ -11,6 +11,7 @@
 // - StructureLib: Confluence Circles' rings for GT's hologram projector and NEI previews (always in GTNH).
 // - VisualProspecting: the Veinsight rite marks ore veins on the player's map (only used when it is loaded).
 // - Thaumcraft: aspects on Valier Magic items (only used when Thaumcraft is loaded).
+// - CropsNH: the Confluence crops (1.2; only registered when CropsNH is loaded).
 // Point -PgtnhInstance=<folder> (or gtnhInstance in ~/.gradle/gradle.properties) at a GTNH server folder; by default
 // ../../test-server next to this repository (Valier Magic is built and tested against the test server).
 def gtnh = project.findProperty("gtnhInstance") ?: "${projectDir}/../../test-server"
@@ -30,5 +31,6 @@ dependencies {
         "${gtnh}/mods/BetterQuesting-3.8.94-GTNH.jar",
         "${gtnh}/mods/structurelib-1.4.47.jar",
         "${gtnh}/mods/visualprospecting-1.5.42.jar",
-        "${gtnh}/mods/Thaumcraft-1.7.10-4.2.3.5.jar"))
+        "${gtnh}/mods/Thaumcraft-1.7.10-4.2.3.5.jar",
+        "${gtnh}/mods/cropsnh-2.0.142.jar"))
 }
