@@ -54,6 +54,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.eternal", () -> new Step(EternalTest::run));
         SelfTests.register("sorcery.tiles", () -> new Step(TileMappingTest::run));
         SelfTests.register("sorcery.kindling", () -> new Step(KindlingTest::run)); // 1.1.1: Confluence Kindling
+        SelfTests.register("sorcery.crops", () -> new Step(CropTest::run)); // 1.2: CropsNH crops
         com.valier.magic.sorcery.confluence.test.ConfluenceSorceryTests.register(); // sorcery.c11.*: 1.1 circles
         LiveCopyTests.register(); // live.*: only with -Dvaliermagic.livecopy=true, on a copy of Valier's world
     }

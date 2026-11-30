@@ -64,6 +64,11 @@ public final class SorceryCrops {
         }
     }
 
+    /** The self-test's CropsNH checks (only call when CropsNH is loaded). */
+    public static void checks(java.util.function.BiConsumer<Boolean, String> check) {
+        CropChecks.run(check);
+    }
+
     static ItemStack block(int meta) {
         return new ItemStack(SorceryBlocks.crystalStorage, 1, meta);
     }
