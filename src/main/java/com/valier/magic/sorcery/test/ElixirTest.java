@@ -93,8 +93,13 @@ final class ElixirTest {
                 "horologium: ability rests 15% shorter at level 1");
 
             // pelotrum: more from food
+            // setFoodLevel is client-only in 1.7.10: through the food stats' own NBT instead
+            net.minecraft.nbt.NBTTagCompound food = new net.minecraft.nbt.NBTTagCompound();
             p.getFoodStats()
-                .setFoodLevel(10);
+                .writeNBT(food);
+            food.setInteger("foodLevel", 10);
+            p.getFoodStats()
+                .readNBT(food);
             Boons.give(p, StarEffects.HEARTY, 2, 600, false);
             MinecraftForge.EVENT_BUS.post(new PlayerUseItemEvent.Finish(p, new ItemStack(Items.apple), 32, null));
             check(

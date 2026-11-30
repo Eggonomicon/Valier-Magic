@@ -128,15 +128,16 @@ final class AthanorDistillTest extends SelfTestStep {
         lens.store.setStarlight(0);
         lens.gather();
         check(lens.lastSky > 0 && lens.store.getStarlight() > 0, "at midnight the lens hatch gathers starlight");
+        TileLensHatch.skyForTests = false; // from here the lens holds only what it is given, so a run's draw counts
         lens.store.setStarlight(10000);
         star0 = lens.store.getStarlight();
 
         // Distillation: two crystals and an Aevitas paper, circuit 3
         in.setInventorySlotContents(0, gregtech.api.util.GTUtility.getIntegratedCircuit(3));
-        in.setInventorySlotContents(
-            1,
-            ItemRockCrystal
-                .withProps(new ItemStack(SorceryItems.rockCrystal, 2), new ItemRockCrystal.Props(100, 50, 0)));
+        // crystals don't stack: one in each of two slots
+        for (int slot : new int[] { 1, 3 }) in.setInventorySlotContents(
+            slot,
+            ItemRockCrystal.withProps(new ItemStack(SorceryItems.rockCrystal), new ItemRockCrystal.Props(100, 50, 0)));
         in.setInventorySlotContents(2, ItemConstellationPaper.of(Constellations.byName("aevitas")));
         t.wake();
     }
@@ -150,7 +151,7 @@ final class AthanorDistillTest extends SelfTestStep {
         if (tick == 240) {
             int salts = count(out, AthanorRecipesEmbers.salt(Aspect.AEVITAS, 1));
             check(salts == 2, "two Aevitas salts from two crystals (the coil runs two at once) (" + salts + ")");
-            check(in.getStackInSlot(1) == null, "the crystals were used");
+            check(in.getStackInSlot(1) == null && in.getStackInSlot(3) == null, "the crystals were used");
             check(
                 in.getStackInSlot(2) != null && in.getStackInSlot(2)
                     .getItem() == SorceryItems.constellationPaper,
@@ -211,6 +212,7 @@ final class AthanorDistillTest extends SelfTestStep {
 
     @Override
     public void cleanup() {
+        TileLensHatch.skyForTests = true;
         if (w == null) return;
         for (int[] p : placed) if (w.getTileEntity(p[0], p[1], p[2]) instanceof IInventory inv)
             for (int i = 0; i < inv.getSizeInventory(); i++) inv.setInventorySlotContents(i, null);

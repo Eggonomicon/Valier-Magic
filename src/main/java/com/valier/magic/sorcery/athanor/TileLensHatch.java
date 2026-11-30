@@ -22,6 +22,8 @@ import com.valier.magic.sorcery.sky.SkyEvents;
 public class TileLensHatch extends TileEntity implements IAthanorHatch, IStarlightHandler, MagicScheduler.Worker {
 
     public static final double CAPACITY = 64000, SKY_RATE = 2.0;
+    /** Self-tests: false stops every lens hatch gathering from the sky (so a test can count what a run draws). */
+    public static boolean skyForTests = true;
 
     public final StarlightStorage store = new StarlightStorage(CAPACITY) {
 
@@ -59,7 +61,7 @@ public class TileLensHatch extends TileEntity implements IAthanorHatch, IStarlig
 
     /** One second of sky (public for self-tests). */
     public void gather() {
-        if (worldObj == null || worldObj.isRemote) return;
+        if (worldObj == null || worldObj.isRemote || !skyForTests) return;
         double r = worldObj.canBlockSeeTheSky(xCoord, yCoord + 1, zCoord)
             ? Math.max(0, Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, 20)) * 20
                 * SKY_RATE
