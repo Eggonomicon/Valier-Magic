@@ -51,6 +51,7 @@ public final class SorceryAthanor {
     private SorceryAthanor() {}
 
     public static BlockLensHatch lensHatch;
+    public static BlockStarRetort retort;
     public static ItemMeta lattice;
 
     /** preInit. */
@@ -58,6 +59,9 @@ public final class SorceryAthanor {
         lensHatch = new BlockLensHatch();
         GameRegistry.registerBlock(lensHatch, "starlight_lens_hatch");
         GameRegistry.registerTileEntity(TileLensHatch.class, "valiermagic.starlight_lens_hatch");
+        retort = new BlockStarRetort();
+        GameRegistry.registerBlock(retort, "star_retort");
+        GameRegistry.registerTileEntity(TileStarRetort.class, "valiermagic.star_retort");
         lattice = new ItemMeta("attunement_lattice", "lattice_", AthanorContent.COILS) {
 
             @Override
@@ -101,6 +105,22 @@ public final class SorceryAthanor {
                 "circuitBasic",
                 'H',
                 new ItemStack(AthanorContent.casing)));
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                new ItemStack(retort),
+                "GLG",
+                "GBG",
+                "PCP",
+                'G',
+                "blockGlass",
+                'L',
+                ItemComponent.make(ItemComponent.GLASS_LENS, 1),
+                'B',
+                net.minecraft.init.Items.glass_bottle,
+                'P',
+                "plateSteel",
+                'C',
+                "circuitBasic"));
         for (Aspect a : Aspect.values()) {
             if (a.art != Aspect.Art.STAR) continue;
             Constellation c = Constellations.byName(a.id);

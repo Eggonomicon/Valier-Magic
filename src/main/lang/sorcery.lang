@@ -322,3 +322,6 @@ valiersorcery.athanor.why.lens=needs a Starlight Lens Hatch
 valiersorcery.athanor.why.sky=the lens hatch needs open sky above it
 valiersorcery.athanor.why.day=distils only at night
 valiersorcery.athanor.why.not_tonight=that constellation is not in tonight's sky
+tile.valiersorcery.star_retort.name=Star Retort
+valiersorcery.retort.why.paper=needs a Constellation Paper of a major constellation
+valiersorcery.retort.why.input=needs a Rock Crystal or 250 mB of the fraction

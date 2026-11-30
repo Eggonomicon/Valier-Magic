@@ -766,6 +766,24 @@ def athanor_parts():
             d.line([(2, k + 2), (13, k)], fill=dark + (255,))
         d.polygon([(8, 5), (9, 7), (11, 8), (9, 9), (8, 11), (7, 9), (5, 8), (7, 7)], fill=(235, 240, 255, 255))
         img.save(os.path.join(out, 'lattice_' + name + '.png'))
+    # the Star Retort: a glass flask on a steel stand, starlight swirling in it
+    glass = (180, 210, 230)
+    for kind, seed in (('top', 781), ('side', 782), ('bottom', 783)):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        if kind == 'bottom':
+            img = noise_img(16, (110, 110, 118), 0.08, seed)
+            bevel(img, (160, 160, 170), (60, 60, 66))
+        elif kind == 'top':
+            d.rectangle([0, 0, 15, 15], fill=glass + (90,), outline=(200, 225, 240, 200))
+            d.ellipse([5, 5, 10, 10], fill=(150, 190, 255, 230), outline=(64, 72, 190, 255))
+        else:
+            d.rectangle([0, 13, 15, 15], fill=(110, 110, 118, 255))
+            d.ellipse([3, 4, 12, 13], fill=glass + (110,), outline=(200, 225, 240, 220))
+            d.rectangle([6, 0, 9, 4], fill=glass + (110,), outline=(200, 225, 240, 220))
+            d.ellipse([5, 7, 10, 11], fill=(150, 190, 255, 200))
+            d.point([(6, 8), (9, 9)], fill=(255, 255, 255, 255))
+        save(img, 'blocks', 'star_retort_' + kind + '.png')
 
 
 def ritual_pedestal():
