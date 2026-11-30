@@ -99,14 +99,20 @@ public class ItemConfluenceGauntlet extends Item implements ISocketHost, IConflu
         if (now < s.getTagCompound()
             .getLong(READY)) return 0;
         int age = age(s);
-        double cost = force.ember() * form.costMult() * (1 + 0.25 * (age - 1));
+        double cost = EmberBaubles.castCost(p, force.ember() * form.costMult() * (1 + 0.25 * (age - 1)));
         if (!EmberItems.take(p, cost, true)) {
             p.addChatMessage(new ChatComponentTranslation("valiermagic.gauntlet.noember"));
+            return 0;
+        }
+        boolean quint = age >= 7; // from ZPM a cast also draws Quintessence from a worn Vial
+        if (quint && !p.capabilities.isCreativeMode && !EmberBaubles.drawQuint(p, EmberBaubles.CAST_QUINT, true)) {
+            p.addChatMessage(new ChatComponentTranslation("valiermagic.gauntlet.noquint"));
             return 0;
         }
         int hits = form.cast(p, force, power(s));
         if (hits <= 0) return 0;
         EmberItems.take(p, cost, false);
+        if (quint && !p.capabilities.isCreativeMode) EmberBaubles.drawQuint(p, EmberBaubles.CAST_QUINT, false);
         s.getTagCompound()
             .setLong(READY, now + COOLDOWN);
         casts++;

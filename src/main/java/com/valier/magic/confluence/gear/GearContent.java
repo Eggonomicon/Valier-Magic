@@ -28,6 +28,7 @@ public final class GearContent {
         plate = tab(Content.item(new ItemGauntletPlate()));
         InvocationItems.register();
         Homeward.register();
+        EmberBaubles.register();
     }
 
     /** init: the Forces and the set and trait events. */
@@ -35,6 +36,7 @@ public final class GearContent {
         ConfluenceForces.register();
         GearRecipes.crafting();
         InvocationItems.crafting();
+        baubleRecipes();
         com.valier.magic.embers.recipe.EmbersRecipes.shaped(
             new net.minecraft.item.ItemStack(Homeward.waymarkStone),
             "OEO",
@@ -51,6 +53,57 @@ public final class GearContent {
         FMLCommonHandler.instance()
             .bus()
             .register(ConfluenceArmour.INSTANCE);
+    }
+
+    static void baubleRecipes() {
+        net.minecraft.item.ItemStack q = new net.minecraft.item.ItemStack(ConfluenceContent.crystal),
+            glass = new net.minecraft.item.ItemStack(com.valier.magic.confluence.athanor.AthanorContent.emberglass);
+        com.valier.magic.embers.recipe.EmbersRecipes.shaped(
+            new net.minecraft.item.ItemStack(EmberBaubles.signet),
+            " D ",
+            "SQS",
+            " D ",
+            'D',
+            "plateDawnstone",
+            'S',
+            "plateStarmetal",
+            'Q',
+            q);
+        com.valier.magic.embers.recipe.EmbersRecipes.shaped(
+            new net.minecraft.item.ItemStack(EmberBaubles.vial),
+            "GRG",
+            "GQG",
+            " G ",
+            'G',
+            glass,
+            'R',
+            "ringStainlessSteel",
+            'Q',
+            q);
+        com.valier.magic.embers.recipe.EmbersRecipes.shaped(
+            new net.minecraft.item.ItemStack(EmberBaubles.orrery),
+            "LAL",
+            "SCS",
+            "LAL",
+            'L',
+            new net.minecraft.item.ItemStack(net.minecraft.init.Items.leather),
+            'A',
+            new net.minecraft.item.ItemStack(com.valier.magic.confluence.alchemy.AlchemyContent.ampoule),
+            'S',
+            "plateStainlessSteel",
+            'C',
+            "circuitAdvanced");
+        com.valier.magic.embers.recipe.EmbersRecipes.shaped(
+            new net.minecraft.item.ItemStack(EmberBaubles.charm),
+            "TKT",
+            "KCK",
+            "TKT",
+            'T',
+            "plateTitanium",
+            'K',
+            new net.minecraft.item.ItemStack(com.valier.magic.confluence.athanor.AthanorContent.kindledCore, 1, 3),
+            'C',
+            "circuitData");
     }
 
     static Item tab(Item i) {
