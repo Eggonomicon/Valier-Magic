@@ -575,20 +575,22 @@ def crops():
     Aquamarine Sliver."""
 
     def leaf_shrub(stage, seed, leaf, dark):
+        """A round, low bush (like an oreberry bush), growing from a tuft to a full dome."""
         img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
         px = img.load()
         rnd = random.Random(seed)
-        h = (4, 7, 10, 12)[stage - 1]
-        w = (3, 5, 6, 7)[stage - 1]
-        for y in range(16 - h, 16):
-            span = int(w * min(1.0, (16 - y) / (h * 0.55))) if y > 16 - h else 1
-            for x in range(8 - span, 8 + span):
-                if 0 <= x < 16 and rnd.random() < 0.78:
-                    px[x, y] = shade(leaf if rnd.random() < 0.6 else dark, 0.85 + rnd.random() * 0.3) + (255,)
-        for y in range(16 - max(2, h // 2), 16):  # the woody stem
-            px[7, y] = (70, 56, 44, 255)
-            px[8, y] = (58, 46, 36, 255)
-        return img, h
+        rx = (2.5, 4.0, 5.5, 7.0)[stage - 1]
+        ry = (2.0, 3.5, 5.0, 6.5)[stage - 1]
+        cy = 15.5 - ry
+        for y in range(16):
+            for x in range(16):
+                dx, dy = (x + 0.5 - 8) / rx, (y + 0.5 - cy) / ry
+                d = dx * dx + dy * dy
+                if d <= 1.0 and (d < 0.75 or rnd.random() < 0.6):
+                    lit = 1.15 - 0.35 * (y + 0.5 - (cy - ry)) / (2 * ry)  # lighter on top
+                    base = leaf if rnd.random() < 0.65 else dark
+                    px[x, y] = shade(base, lit * (0.9 + rnd.random() * 0.2)) + (255,)
+        return img, int(2 * ry)
 
     def berries(img, h, seed, metal, glint, n):
         px = img.load()
@@ -628,7 +630,7 @@ def crops():
                 px[x + lean, 16 - hh] = tip + (255,)
         return img
 
-    star_leaf, star_dark = (52, 70, 88), (34, 44, 66)
+    star_leaf, star_dark = (70, 104, 118), (44, 66, 86)
     starmetal, glint = (64, 72, 190), (190, 205, 255)
     for st in range(1, 5):
         img, h = leaf_shrub(st, 700 + st, star_leaf, star_dark)
