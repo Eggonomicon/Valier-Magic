@@ -219,6 +219,7 @@ public abstract class EntityConfluenceBoss extends EntityMob
             gc0 = gcPauseMs();
             chunks0 = loadedChunks();
             pathArea = pathAreaLoaded();
+            if (com.valier.magic.test.SelfTests.ENABLED) Watchdog.start(this);
         }
         super.onUpdate();
         long t1 = System.nanoTime();
@@ -227,6 +228,7 @@ public abstract class EntityConfluenceBoss extends EntityMob
             if (getHealth() > 0) bossTick();
         }
         if (!worldObj.isRemote) {
+            if (com.valier.magic.test.SelfTests.ENABLED) Watchdog.stop();
             long d = System.nanoTime() - t0;
             if (d >= SLOW_NANOS) slowUpdate(d, t1 - t0, gcPauseMs() - gc0, loadedChunks() - chunks0);
             Cost.add("Bosses", t0);
@@ -250,9 +252,14 @@ public abstract class EntityConfluenceBoss extends EntityMob
      */
     @Override
     protected void updateAITasks() {
+        long t = System.nanoTime();
         if (worldObj.isRemote || pathArea) super.updateAITasks();
         else getNavigator().clearPathEntity();
+        aiNanos = System.nanoTime() - t;
     }
+
+    /** The last update's vanilla AI time (targeting, path search, steering), for the slow-update log. */
+    private long aiNanos;
 
     private boolean pathAreaLoaded() {
         int r = (int) getEntityAttribute(SharedMonsterAttributes.followRange).getAttributeValue() + 16,
@@ -273,10 +280,17 @@ public abstract class EntityConfluenceBoss extends EntityMob
         if (now - lastSlowLog < 10_000) return;
         lastSlowLog = now;
         ValierMagic.LOG.warn(
-            "Valier Magic: a {} update took {} ms ({} ms of it vanilla AI and movement, {} ms a GC pause, {} chunks loaded, path area loaded {}) in dim {} at {} {} {}",
+            "Valier Magic: a {} update took {} ms ({} ms of it vanilla, {} ms of that the AI; age {} ticks; target {} at {} blocks, path {}; {} ms a GC pause, {} chunks loaded, path area loaded {}) in dim {} at {} {} {}",
             bossId(),
             String.format("%.1f", nanos / 1e6),
             String.format("%.1f", vanillaNanos / 1e6),
+            String.format("%.1f", aiNanos / 1e6),
+            ticksExisted,
+            getAttackTarget() == null ? "none"
+                : getAttackTarget().getClass()
+                    .getSimpleName(),
+            getAttackTarget() == null ? "-" : String.format("%.1f", getDistanceToEntity(getAttackTarget())),
+            getNavigator().noPath() ? "none" : "set",
             gcMs,
             chunksLoaded,
             pathArea,
@@ -284,6 +298,55 @@ public abstract class EntityConfluenceBoss extends EntityMob
             (int) posX,
             (int) posY,
             (int) posZ);
+    }
+
+    /**
+     * Self-test servers only: a daemon thread that, when one boss update has run for 20 ms, logs the server thread's
+     * stack once (where a slow update spends its time).
+     */
+    static final class Watchdog implements Runnable {
+
+        private static volatile long started;
+        private static volatile String who;
+        private static volatile boolean dumped;
+        private static Thread server, dog;
+
+        static void start(EntityConfluenceBoss b) {
+            if (dog == null) {
+                server = Thread.currentThread();
+                dog = new Thread(new Watchdog(), "ValierMagic boss watchdog");
+                dog.setDaemon(true);
+                dog.start();
+            }
+            who = b.bossId() + " (age " + b.ticksExisted + ")";
+            dumped = false;
+            started = System.nanoTime();
+        }
+
+        static void stop() {
+            started = 0;
+        }
+
+        @Override
+        public void run() {
+            while (true) {
+                try {
+                    Thread.sleep(4);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                long s = started;
+                if (s == 0 || dumped || System.nanoTime() - s < 20_000_000L) continue;
+                dumped = true;
+                StringBuilder sb = new StringBuilder("Valier Magic: a ").append(who)
+                    .append(" update is past 20 ms; the server thread is at:");
+                StackTraceElement[] st = server.getStackTrace();
+                for (int i = 0; i < Math.min(45, st.length); i++) sb.append(System.lineSeparator())
+                    .append("    at ")
+                    .append(st[i]);
+                ValierMagic.LOG.warn(sb.toString());
+            }
+        }
     }
 
     /** The JVM collectors' pause time so far, ms (cheap counters; only pauses stop the server thread). */
