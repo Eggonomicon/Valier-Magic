@@ -36,6 +36,19 @@ public final class AthanorNei extends TemplateRecipeHandler {
 
     AthanorNei(AthanorMode mode) {
         this.mode = mode;
+        loadTransferRects(); // NEI's constructor asked before the mode was set
+    }
+
+    /** NEI copies a handler for every lookup; the default copy needs a no-argument constructor. */
+    @Override
+    public TemplateRecipeHandler newInstance() {
+        return new AthanorNei(mode);
+    }
+
+    /** One id per mode: NEI keeps only the first handler of each id, and the default id is the class name. */
+    @Override
+    public String getHandlerId() {
+        return id();
     }
 
     public static void register() {
@@ -135,6 +148,7 @@ public final class AthanorNei extends TemplateRecipeHandler {
 
     @Override
     public void loadTransferRects() {
+        if (mode == null) return; // called from NEI's constructor, before the mode is set
         transferRects.add(new RecipeTransferRect(new java.awt.Rectangle(70, 24, 30, 18), id()));
     }
 

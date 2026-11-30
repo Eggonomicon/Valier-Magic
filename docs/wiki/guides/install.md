@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.5.0
+title: Installing Valier Magic 1.5.1
 ages: [steam]
 systems: [world]
 ---
@@ -42,6 +42,11 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.5.1** (from 1.5.0, replace the jar; players should update their client too): an NEI fix. The Athanor's NEI
+pages work again, one tab per mode (Fusion, Calcination, Distillation, Conjunction). Before, NEI logged an error for the
+Athanor on every recipe or usage lookup. Looking up the Luminous Crafting Table, Starlight Altar or Celestial Altar as a
+catalyst no longer errors. Nothing else changes.
 
 **1.5.0** (from 1.4.x, replace the jar): the late ages and the capstone. The Confluence Realm (UIV): a new dimension
 of floating isles under an always-night sky, reached through a Realm Gate inside a Grand Ring, with wardens, Warden

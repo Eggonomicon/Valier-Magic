@@ -40,6 +40,7 @@ public class LuminousTableNei extends TemplateRecipeHandler {
         this.nameKey = "tile.valiersorcery."
             + (tier == 1 ? "luminous_table" : tier == 2 ? "starlight_altar" : "celestial_altar")
             + ".name";
+        loadTransferRects(); // NEI's constructor asked before the id was set
     }
 
     final class Cached extends CachedRecipe {
@@ -90,6 +91,7 @@ public class LuminousTableNei extends TemplateRecipeHandler {
 
     @Override
     public void loadTransferRects() {
+        if (id == null) return; // called from NEI's constructor, before the id is set
         transferRects.add(new RecipeTransferRect(new Rectangle(68, 24, 22, 15), id));
     }
 

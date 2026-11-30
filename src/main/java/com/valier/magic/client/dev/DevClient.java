@@ -88,6 +88,7 @@ public final class DevClient {
 
     public static void register() {
         if (DevShots.WIKI) DevStubs.register(); // stand-ins for the quest rewards' GTNH items
+        NeiProbe.add(); // only with -PvalierShots=neiprobe
         DevClient d = new DevClient();
         instance = d;
         FMLCommonHandler.instance()
