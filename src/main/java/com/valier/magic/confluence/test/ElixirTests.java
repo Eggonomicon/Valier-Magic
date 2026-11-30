@@ -17,6 +17,7 @@ import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.oredict.OreDictionary;
 
 import com.mojang.authlib.GameProfile;
 import com.valier.magic.confluence.Teams;
@@ -50,6 +51,36 @@ public final class ElixirTests {
     public static void register() {
         SelfTests.register("confluence.elixirs", Main::new);
         SelfTests.register("confluence.distillation", Distil::new);
+        SelfTests.register("confluence.crops", Crops::new);
+    }
+
+    /** Embers' crops: the blocks and produce always; the CropsNH cards when CropsNH is in the pack. */
+    static final class Crops extends SelfTestStep {
+
+        @Override
+        public void begin() {
+            check(
+                OreDictionary.getOres("blockEmberCrystal")
+                    .size() > 0
+                    && OreDictionary.getOres("blockQuintessence")
+                        .size() > 0,
+                "the Block of Ember Crystal and the Quintessence Cluster are blockEmberCrystal and blockQuintessence");
+            check(
+                net.minecraft.item.crafting.FurnaceRecipes.smelting()
+                    .getSmeltingResult(new ItemStack(com.valier.magic.confluence.alchemy.EmbersCrops.dawnstoneOreberry))
+                    != null,
+                "a Dawnstone Oreberry smelts");
+            if (!com.valier.magic.confluence.crops.ConfluenceCrops.available()) {
+                log("no CropsNH: the crop cards are skipped");
+                done();
+                return;
+            }
+            // a lambda: the checks class touches CropsNH, so it loads only here
+            Runnable r = () -> com.valier.magic.confluence.alchemy.crops.EmbersCropChecks
+                .run((ok, what) -> check(ok, what));
+            r.run();
+            done();
+        }
     }
 
     /**

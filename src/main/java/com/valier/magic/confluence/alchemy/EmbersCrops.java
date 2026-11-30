@@ -46,6 +46,9 @@ public final class EmbersCrops {
         OreDictionary.registerOre("blockEmberCrystal", emberCrystalBlock);
         // the Quintessence Bloom's soil
         OreDictionary.registerOre("blockQuintessence", com.valier.magic.confluence.ConfluenceContent.cluster);
+        // the crop cards: registered in postInit, only with CropsNH (a lambda, so the CropsNH classes load only then)
+        com.valier.magic.confluence.crops.ConfluenceCrops
+            .add(() -> com.valier.magic.confluence.alchemy.crops.EmbersCropCards.register());
     }
 
     /** init: the block's crafting both ways. */
