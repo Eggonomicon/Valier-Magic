@@ -398,7 +398,8 @@ public final class ElixirTests {
                         .getItem() == AlchemyContent.oil,
                 "an oil Conjunction: four oils");
             int es = 0;
-            for (AthanorRecipe x : AthanorRecipes.all()) if (x.id.startsWith("confluence.essence.")) es++;
+            for (AthanorRecipe x : AthanorRecipes.all())
+                if (x.id.startsWith("confluence.essence.") && !x.id.endsWith(".base")) es++;
             check(es == 80, "80 essence recipes (" + es + ")");
             if (cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft")) check(
                 com.valier.magic.confluence.compat.ThaumcraftAspects
