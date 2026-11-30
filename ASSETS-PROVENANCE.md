@@ -467,7 +467,7 @@ Sorcery: the JSON block models.
 - `models/block/sorcery/throne_of_stars.json`
 - `models/block/sorcery/world_gate.json`
 
-### `tools/gen_textures_confluence.py` (57 files)
+### `tools/gen_textures_confluence.py` (59 files)
 Confluence Circles: every block, item and fluid texture (stone, inlays, joints, plinth, hatch, Quintessence, heartstones, sigils, foci).
 
 - `textures/blocks/confluence/confluence_hatch.png`
@@ -510,6 +510,7 @@ Confluence Circles: every block, item and fluid texture (stone, inlays, joints, 
 - `textures/items/confluence/heartstone_zpm.png`
 - `textures/items/confluence/quintessence_bucket.png`
 - `textures/items/confluence/quintessence_crystal.png`
+- `textures/items/confluence/sigil_ascension.png`
 - `textures/items/confluence/sigil_biome_shaping.png`
 - `textures/items/confluence/sigil_calling.png`
 - `textures/items/confluence/sigil_confluence_field.png`
@@ -526,6 +527,7 @@ Confluence Circles: every block, item and fluid texture (stone, inlays, joints, 
 - `textures/items/confluence/sigil_stillness.png`
 - `textures/items/confluence/sigil_tempering.png`
 - `textures/items/confluence/sigil_veinsight.png`
+- `textures/items/confluence/sigil_worldbridge.png`
 - `textures/items/confluence/ward_focus.png`
 
 ### `tools/gen_textures_alchemy.py` (86 files)
@@ -682,16 +684,20 @@ Automata (1.4): the Spirit Lantern for each age, the Companion Bell and the five
 - `textures/items/confluence/automaton_transcendent.png`
 - `textures/items/confluence/companion_bell.png`
 
-### `tools/gen_textures_realm.py` (8 files)
+### `tools/gen_textures_realm.py` (12 files)
 The Confluence Realm (1.5): realm stone, soil, turf, riverbed, bricks and the two gates.
 
+- `textures/blocks/confluence/confluence_engine_side.png`
+- `textures/blocks/confluence/confluence_engine_top.png`
 - `textures/blocks/confluence/realm_bed.png`
 - `textures/blocks/confluence/realm_bricks.png`
+- `textures/blocks/confluence/realm_engine_casing.png`
 - `textures/blocks/confluence/realm_gate.png`
 - `textures/blocks/confluence/realm_return_gate.png`
 - `textures/blocks/confluence/realm_soil.png`
 - `textures/blocks/confluence/realm_stone.png`
 - `textures/blocks/confluence/realm_turf.png`
 - `textures/blocks/confluence/realm_turf_top.png`
+- `textures/items/confluence/gyre_heart.png`
 
 <!-- generated:end -->

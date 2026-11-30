@@ -61,8 +61,8 @@ import com.valier.magic.perf.MagicScheduler;
  * Quintessence
  * in and out; while Link runs, other fluids in to send. Only the owner's team works the stone by hand.
  */
-public class TileConfluenceStone extends TileBase
-    implements ICircle, IEmberStorage, IEmberPacketTarget, IStarlightHandler, IFluidHandler, ISidedInventory {
+public class TileConfluenceStone extends TileBase implements com.valier.magic.confluence.IConfluencePool, ICircle,
+    IEmberStorage, IEmberPacketTarget, IStarlightHandler, IFluidHandler, ISidedInventory {
 
     public static final int OUT = 9, LINK = 9;
 
@@ -761,14 +761,13 @@ public class TileConfluenceStone extends TileBase
         boolean selfOk = ember.getEmber() >= e - 1e-9 && starlight.getStarlight() >= s - 1e-9
             && quint.getFluidAmount() >= q;
         if (!selfOk) {
-            TileConfluenceStone src = fieldSource();
+            com.valier.magic.confluence.IConfluencePool src = poolSource();
             if (src == null) return false;
             double te = Math.max(0, e - ember.getEmber()), ts = Math.max(0, s - starlight.getStarlight());
             int tq = Math.max(0, q - quint.getFluidAmount());
-            if (src.ember.getEmber() < te - 1e-9 || src.starlight.getStarlight() < ts - 1e-9
-                || src.quint.getFluidAmount() < tq) return false;
+            if (!src.takePool(te, ts, tq, true)) return false;
             if (simulate) return true;
-            src.takeOwn(te, ts, tq);
+            src.takePool(te, ts, tq, false);
             takeOwn(e - te, s - ts, q - tq);
             return true;
         }
@@ -784,6 +783,37 @@ public class TileConfluenceStone extends TileBase
     }
 
     /** A stone of the owner's team within 64 blocks running Confluence Field, which shares its stores; or null. */
+    /** Where a rite that runs short draws the rest: a Field or Worldbridge partner, else the team's Engine here. */
+    private com.valier.magic.confluence.IConfluencePool poolSource() {
+        TileConfluenceStone f = fieldSource();
+        if (f != null) return f;
+        return worldObj == null ? null
+            : com.valier.magic.confluence.engine.EngineRegistry.poolFor(worldObj, ownerTeam());
+    }
+
+    @Override
+    public double poolEmber() {
+        return ember.getEmber();
+    }
+
+    @Override
+    public double poolStarlight() {
+        return starlight.getStarlight();
+    }
+
+    @Override
+    public int poolQuint() {
+        return quint.getFluidAmount();
+    }
+
+    @Override
+    public boolean takePool(double e, double s, int q, boolean simulate) {
+        if (ember.getEmber() < e - 1e-9 || starlight.getStarlight() < s - 1e-9 || quint.getFluidAmount() < q)
+            return false;
+        if (!simulate) takeOwn(e, s, q);
+        return true;
+    }
+
     private TileConfluenceStone fieldSource() {
         if (worldObj == null) return null;
         TileConfluenceStone bridged = com.valier.magic.confluence.rite.Worldbridge.partner(this);

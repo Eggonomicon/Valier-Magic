@@ -319,7 +319,7 @@ public final class WorldRites {
          * Sets column i of the chunk to biome id; false if it already was. GTNH's EndlessIDs keeps biomes in a short
          * array ({@code ChunkBiomeHook.getBiomeShortArray}, by reflection) and refuses the vanilla byte array.
          */
-        static boolean setBiome(Chunk ch, int i, int id) {
+        public static boolean setBiome(Chunk ch, int i, int id) {
             if (!looked) {
                 looked = true;
                 try {
@@ -345,7 +345,7 @@ public final class WorldRites {
             return true;
         }
 
-        static void resend(WorldServer w, Chunk ch) {
+        public static void resend(WorldServer w, Chunk ch) {
             S21PacketChunkData p = new S21PacketChunkData(ch, true, 65535);
             for (Object o : w.playerEntities) if (o instanceof EntityPlayerMP pl && w.getPlayerManager()
                 .isPlayerWatchingChunk(pl, ch.xPosition, ch.zPosition)) pl.playerNetServerHandler.sendPacket(p);
