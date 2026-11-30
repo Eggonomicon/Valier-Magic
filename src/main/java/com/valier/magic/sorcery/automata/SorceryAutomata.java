@@ -31,6 +31,7 @@ public final class SorceryAutomata {
     /** init: recipes. */
     public static void init() {
         if (SorceryItems.starlitCrystal == null) throw new IllegalStateException("Sorcery items first");
+        AutomataBridge.register(); // the star-led jobs and kinds on Embers' Automata registries
         // EV, when mobile automata open: an EV Starlit Crystal set in Sunsteel with a lens and an EV circuit
         GameRegistry.addRecipe(
             new ShapedOreRecipe(

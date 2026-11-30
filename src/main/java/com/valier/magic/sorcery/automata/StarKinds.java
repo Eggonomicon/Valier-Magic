@@ -40,6 +40,8 @@ public final class StarKinds {
 
     /** Starlight and ember per action (tunable). */
     public static final double STAR = 6, EMBER = 3;
+    /** Ticks it waits after finding no path (10 s). */
+    public static final int NO_PATH = 200;
     /** How near the owner an escort looks for monsters, and how near it keeps. */
     public static final double GUARD = 10, HEEL = 4;
 
@@ -116,13 +118,10 @@ public final class StarKinds {
 
     /** Walks to the foe and strikes it when in reach (once a second). */
     static int fight(AutomatonWork a, EntityLivingBase foe, long now) {
-        EntityCreature b = a.body();
+        EntityLiving b = a.body();
         State s = state(a);
         double reach = 2.0 + b.width;
-        if (b.getDistanceSqToEntity(foe) > reach * reach) {
-            a.moveTo(foe.posX, foe.posY, foe.posZ);
-            return 5;
-        }
+        if (b.getDistanceSqToEntity(foe) > reach * reach) return a.moveTo(foe.posX, foe.posY, foe.posZ) ? 5 : NO_PATH;
         if (now < s.nextAct) return (int) Math.max(1, s.nextAct - now);
         if (!pay(a, 1)) return 40;
         b.swingItem();
@@ -179,7 +178,7 @@ public final class StarKinds {
         if (owner == null) return 40;
         EntityLivingBase foe = foe(a, around(owner, GUARD + 6), owner);
         if (foe == null) return heel(a, owner);
-        EntityCreature b = a.body();
+        EntityLiving b = a.body();
         State s = state(a);
         if (!b.canEntityBeSeen(foe)) {
             a.moveTo(foe.posX, foe.posY, foe.posZ);
@@ -219,13 +218,14 @@ public final class StarKinds {
      */
     static int fields(AutomatonWork a, long now) {
         State s = state(a);
-        EntityCreature b = a.body();
+        EntityLiving b = a.body();
         World w = b.worldObj;
         if (s.goal != null) {
             int[] g = s.goal;
             if (b.getDistanceSq(g[0] + 0.5, g[1] + 0.5, g[2] + 0.5) > 9) {
-                if (!a.moveTo(g[0] + 0.5, g[1], g[2] + 0.5)) s.goal = null;
-                return 10;
+                if (a.moveTo(g[0] + 0.5, g[1], g[2] + 0.5)) return 10;
+                s.goal = null;
+                return NO_PATH;
             }
             s.goal = null;
             if (!w.blockExists(g[0], g[1], g[2])) return 10;
@@ -299,7 +299,7 @@ public final class StarKinds {
         IInventory store = a.store();
         ItemStack left = store == null ? s : Around.insert(store, s, 1);
         if (left == null || left.stackSize <= 0) return;
-        EntityCreature b = a.body();
+        EntityLiving b = a.body();
         b.worldObj.spawnEntityInWorld(new EntityItem(b.worldObj, b.posX, b.posY + 0.5, b.posZ, left));
     }
 }

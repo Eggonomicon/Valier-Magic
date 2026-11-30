@@ -35,7 +35,10 @@ public interface LanternWork {
      * Takes ember, starlight and Quintessence from the lantern's buffer; with {@code simulate}, only says if it has
      * them.
      */
-    boolean take(double ember, double star, double quint, boolean simulate);
+    boolean take(double ember, double star, int quintMb, boolean simulate);
+
+    /** The job's own data, saved with the lantern (the walk's cursor, Quintessence owed). */
+    net.minecraft.nbt.NBTTagCompound data();
 
     /** An identity for per-lantern working state (a cursor, found inventories); the lantern itself. */
     Object key();

@@ -25,8 +25,6 @@ public final class Around {
     /** Per-lantern working state, kept while the lantern is loaded (rebuilt by walking after a reload). */
     public static final class State {
 
-        /** The cursor's place in the box. */
-        public long cursor;
         /** Inventories found in range (packed positions), for the Sorter. */
         public final java.util.Set<Long> found = new java.util.LinkedHashSet<>();
     }
@@ -37,22 +35,28 @@ public final class Around {
         return STATES.computeIfAbsent(l.key(), k -> new State());
     }
 
-    /** Ticks between wakes: 40 at MV down to 4 from UHV. */
+    /** Ticks between busy wakes: 40 at MV, 30 at HV, 20 from EV (larger lanterns do more each wake instead). */
     public static int interval(int age) {
-        int[] t = { 40, 40, 40, 30, 20, 15, 10, 8, 5, 4 };
+        int[] t = { 40, 40, 40, 30, 20 };
         return t[Math.max(0, Math.min(t.length - 1, age))];
     }
 
-    /** What one action costs: a little Quintessence from EV up. */
+    /** What one action costs: a quarter of a mB of Quintessence from EV up (paid a whole mB at a time). */
     public static double quint(int age) {
         return age >= 4 ? 0.25 : 0;
     }
 
+    static final String QUINT = "SorceryQuint", CURSOR = "SorceryCursor";
+
     /** Pays for one action, or says it can't. */
     public static boolean pay(LanternWork l, double ember, double star) {
-        double q = quint(l.age());
-        if (!l.take(ember, star, q, true)) return false;
-        return l.take(ember, star, q, false);
+        double owed = l.data()
+            .getDouble(QUINT) + quint(l.age());
+        int q = (int) owed;
+        if (!l.take(ember, star, q, true) || !l.take(ember, star, q, false)) return false;
+        l.data()
+            .setDouble(QUINT, owed - q);
+        return true;
     }
 
     public interface BlockVisitor {
@@ -66,17 +70,22 @@ public final class Around {
      * stopped. Positions in chunks that aren't loaded are skipped, never loaded.
      */
     public static void walk(LanternWork l, int dy, int budget, BlockVisitor v) {
-        State s = state(l);
+        net.minecraft.nbt.NBTTagCompound data = l.data();
+        long cursor = data.getLong(CURSOR);
         int r = l.radius(), side = 2 * r + 1, height = 2 * dy + 1;
         long size = (long) side * side * height;
         World w = l.world();
-        for (int i = 0; i < budget; i++) {
-            long c = Math.floorMod(s.cursor, size);
-            s.cursor = c + 1;
-            int ox = (int) (c % side), oz = (int) ((c / side) % side), oy = (int) (c / ((long) side * side));
-            int x = l.x() - r + ox, z = l.z() - r + oz, y = l.y() - dy + oy;
-            if (y < 0 || y > 255 || !w.blockExists(x, y, z)) continue;
-            if (!v.visit(w, x, y, z)) return;
+        try {
+            for (int i = 0; i < budget; i++) {
+                long c = Math.floorMod(cursor, size);
+                cursor = c + 1;
+                int ox = (int) (c % side), oz = (int) ((c / side) % side), oy = (int) (c / ((long) side * side));
+                int x = l.x() - r + ox, z = l.z() - r + oz, y = l.y() - dy + oy;
+                if (y < 0 || y > 255 || !w.blockExists(x, y, z)) continue;
+                if (!v.visit(w, x, y, z)) return;
+            }
+        } finally {
+            data.setLong(CURSOR, cursor); // kept with the lantern, so a reload resumes the walk
         }
     }
 

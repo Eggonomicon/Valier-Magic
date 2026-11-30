@@ -1,6 +1,6 @@
 package com.valier.magic.sorcery.automata;
 
-import net.minecraft.entity.EntityCreature;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 
@@ -11,7 +11,7 @@ import net.minecraft.inventory.IInventory;
 public interface AutomatonWork {
 
     /** The automaton itself. */
-    EntityCreature body();
+    EntityLiving body();
 
     /** Its owner when online (escorts follow and guard them); may be null for a worker. */
     EntityPlayer owner();

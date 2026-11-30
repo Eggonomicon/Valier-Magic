@@ -65,8 +65,8 @@ public final class StarJobs {
         int work(LanternWork l, long now);
     }
 
-    /** Cheap block checks a walk may make each wake. */
-    public static final int WALK = 256;
+    /** Blocks a walk may look at each wake (the agreed lantern rule). */
+    public static final int WALK = 64;
     /** Starlight and ember per action (tunable). */
     public static final double STAR = 4, EMBER = 2;
 

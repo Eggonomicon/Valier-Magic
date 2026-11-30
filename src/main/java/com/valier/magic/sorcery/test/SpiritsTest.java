@@ -48,7 +48,9 @@ final class SpiritsTest {
         final World w;
         final int x, y, z;
         int age = 3, radius = 5;
-        double ember, star, quint;
+        double ember, star;
+        int quint;
+        final net.minecraft.nbt.NBTTagCompound data = new net.minecraft.nbt.NBTTagCompound();
         final EntityPlayer actor;
 
         TestLantern(World w, int x, int y, int z, EntityPlayer actor) {
@@ -60,7 +62,8 @@ final class SpiritsTest {
         }
 
         void fill() {
-            ember = star = quint = 1e6;
+            ember = star = 1e6;
+            quint = 1_000_000;
         }
 
         @Override
@@ -99,8 +102,8 @@ final class SpiritsTest {
         }
 
         @Override
-        public boolean take(double e, double s, double q, boolean simulate) {
-            if (ember + 1e-9 < e || star + 1e-9 < s || quint + 1e-9 < q) return false;
+        public boolean take(double e, double s, int q, boolean simulate) {
+            if (ember + 1e-9 < e || star + 1e-9 < s || quint < q) return false;
             if (!simulate) {
                 ember -= e;
                 star -= s;
@@ -112,6 +115,11 @@ final class SpiritsTest {
         @Override
         public Object key() {
             return this;
+        }
+
+        @Override
+        public net.minecraft.nbt.NBTTagCompound data() {
+            return data;
         }
     }
 
@@ -171,7 +179,7 @@ final class SpiritsTest {
                 w.getBlock(x + 3, y, z + 2) == Blocks.wheat && w.getBlockMetadata(x + 3, y, z + 2) == 0,
                 "the Harvester reaps the ripe wheat and replants it");
             check(count(out, Items.wheat) >= 1 && count(src, Items.wheat) == 0, "the wheat goes beside the lantern");
-            check(l.star < 1e6 && l.quint == 1e6, "the harvest took starlight (no Quintessence below EV)");
+            check(l.star < 1e6 && l.quint == 1_000_000, "the harvest took starlight (no Quintessence below EV)");
 
             // Grower: young wheat under a light grows
             w.setBlock(x - 3, y - 1, z - 2, Blocks.farmland, 7, 3);
@@ -274,11 +282,48 @@ final class SpiritsTest {
                 spawned.add(e);
             }
             float hz = zombie.getHealth(), hp = pig.getHealth(), hw = wolf.getHealth();
-            double q = l.quint;
+            l.data.setDouble("SorceryQuint", 0.9); // the next action owes a whole mB
+            int q = l.quint;
             StarJobs.WARDEN.work(l, 0);
             check(zombie.getHealth() < hz, "the Warden strikes the zombie");
             check(pig.getHealth() == hp && wolf.getHealth() == hw, "...never the pig or the tame wolf");
             check(l.quint < q, "an IV lantern spends a little Quintessence");
+
+            // a real Spirit Lantern (Embers'): Pelotrum and Iron bind the Harvester, which reaps for its ember
+            com.valier.magic.confluence.alchemy.Aspect pel = com.valier.magic.confluence.alchemy.Aspect.PELOTRUM,
+                iron = com.valier.magic.confluence.alchemy.Aspect.IRON;
+            check(
+                com.valier.magic.confluence.automata.Automata.job(pel, iron) != null
+                    && "sorcery.harvester".equals(
+                        com.valier.magic.confluence.automata.Automata.job(pel, iron)
+                            .id())
+                    && com.valier.magic.confluence.automata.Automata
+                        .kind(com.valier.magic.confluence.alchemy.Aspect.ULTERIA) != null,
+                "Sorcery's spirits and kinds are on the Automata registries");
+            clear(out);
+            w.setBlock(x, y, z, Blocks.air);
+            w.setBlock(x, y, z, com.valier.magic.confluence.automata.AutomataContent.lantern, 1, 3); // HV
+            com.valier.magic.confluence.automata.TileSpiritLantern real = (com.valier.magic.confluence.automata.TileSpiritLantern) w
+                .getTileEntity(x, y, z);
+            real.owner = p.getUniqueID();
+            real.insertSalt(com.valier.magic.confluence.athanor.AthanorRecipesEmbers.salt(pel, 1));
+            real.insertSalt(com.valier.magic.confluence.athanor.AthanorRecipesEmbers.salt(iron, 1));
+            String why = real.bind();
+            check(
+                why == null && "sorcery.harvester".equals(
+                    real.job()
+                        .id()),
+                "a real lantern binds the Harvester (" + why + ")");
+            real.addEmber(10_000, false);
+            real.starlight.addStarlight(10_000, false);
+            w.setBlock(x - 2, y - 1, z + 4, Blocks.farmland, 7, 3);
+            w.setBlock(x - 2, y, z + 4, Blocks.wheat, 7, 3);
+            for (int i = 0; i < 80 && w.getBlockMetadata(x - 2, y, z + 4) == 7; i++) real.job()
+                .work(real, i);
+            check(
+                w.getBlockMetadata(x - 2, y, z + 4) == 0 && count(out, Items.wheat) >= 1 && real.getEmber() < 10_000,
+                "...and it reaps and replants, for the lantern's ember");
+            w.setBlock(x, y, z, Blocks.air);
 
             // idle lanterns: what a walk that finds nothing costs
             l.age = 9;

@@ -57,7 +57,7 @@ final class AutomataTest {
         }
 
         @Override
-        public EntityCreature body() {
+        public net.minecraft.entity.EntityLiving body() {
             return body;
         }
 
