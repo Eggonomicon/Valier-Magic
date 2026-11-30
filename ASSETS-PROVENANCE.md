@@ -78,6 +78,7 @@ Valier Magic's own work under the GPLv3.
 | `src/main/lang/embers_confluence.lang` | Confluence (both schools) names and research | Valier's own words |
 | `src/main/lang/confluence.lang` | Confluence Circles: names, messages, WAILA, NEI and the Confluence-tab research | Valier's own words |
 | `src/main/lang/alchemy.lang` | Confluence Alchemy (1.2): the Athanor, aspects and salts, essences, elixir machines and infusions | Valier's own words |
+| `src/main/lang/gear.lang` | Combined gear (1.3, Embers' part): Confluence Plate, the weapons, the Gauntlet, plates, Invocation and its research | Valier's own words |
 | `src/main/lang/embers_forged.lang` | Forged tools, parts and traits | Valier's own words |
 | `src/main/lang/embers_ev.lang` | Embers, EV age | Valier's own words |
 | `src/main/lang/embers_iv.lang` | Embers, IV age | Valier's own words |
@@ -204,7 +205,7 @@ Core: the Codex screens (frame, widgets, book).
 - `textures/gui/codex/map_sorcery.png`
 - `textures/gui/codex/widgets.png`
 
-### `tools/gen_textures_sorcery.py` (165 files)
+### `tools/gen_textures_sorcery.py` (169 files)
 Sorcery: every block, item, GUI and sky texture of the starlight school.
 
 - `textures/blocks/sorcery/aquamarine_block.png`
@@ -330,6 +331,8 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/items/sorcery/aquamarine_sliver.png`
 - `textures/items/sorcery/astral_sigil.png`
 - `textures/items/sorcery/astral_tome.png`
+- `textures/items/sorcery/astrolabe_circlet.png`
+- `textures/items/sorcery/confluence_cloak.png`
 - `textures/items/sorcery/constellation_aevitas.png`
 - `textures/items/sorcery/constellation_alcara.png`
 - `textures/items/sorcery/constellation_armara.png`
@@ -346,6 +349,7 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/items/sorcery/constellation_ulteria.png`
 - `textures/items/sorcery/constellation_vicio.png`
 - `textures/items/sorcery/constellation_vorux.png`
+- `textures/items/sorcery/eventide_locket.png`
 - `textures/items/sorcery/gem_aevitas.png`
 - `textures/items/sorcery/gem_alcara.png`
 - `textures/items/sorcery/gem_armara.png`
@@ -367,6 +371,7 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/items/sorcery/parchment.png`
 - `textures/items/sorcery/resonating_wand.png`
 - `textures/items/sorcery/rock_crystal.png`
+- `textures/items/sorcery/star_vessel.png`
 - `textures/items/sorcery/stardust.png`
 - `textures/items/sorcery/starlight_bucket.png`
 - `textures/items/sorcery/starlit_crystal.png`
@@ -608,5 +613,26 @@ Confluence Alchemy: the Athanor (casing, controller, 13 coils, six hatches), Con
 - `textures/items/confluence/salt_ulteria.png`
 - `textures/items/confluence/salt_vicio.png`
 - `textures/items/confluence/salt_vorux.png`
+
+### `tools/gen_textures_gear.py` (17 files)
+Combined gear: Confluence Plate armour (icons and armour layers), the blade, glaive and bow, the Confluence Gauntlet, gauntlet plates, glyphs, the Invocation Stencil and the Waymark Stone.
+
+- `textures/items/confluence/confluence_blade.png`
+- `textures/items/confluence/confluence_bow_pulling_0.png`
+- `textures/items/confluence/confluence_bow_pulling_1.png`
+- `textures/items/confluence/confluence_bow_pulling_2.png`
+- `textures/items/confluence/confluence_bow_standby.png`
+- `textures/items/confluence/confluence_gauntlet.png`
+- `textures/items/confluence/confluence_glaive.png`
+- `textures/items/confluence/confluence_plate_boots.png`
+- `textures/items/confluence/confluence_plate_chestplate.png`
+- `textures/items/confluence/confluence_plate_helmet.png`
+- `textures/items/confluence/confluence_plate_leggings.png`
+- `textures/items/confluence/gauntlet_plate.png`
+- `textures/items/confluence/invocation_glyph.png`
+- `textures/items/confluence/invocation_stencil.png`
+- `textures/items/confluence/waymark_stone.png`
+- `textures/models/armor/confluence/plate_layer_1.png`
+- `textures/models/armor/confluence/plate_layer_2.png`
 
 <!-- generated:end -->

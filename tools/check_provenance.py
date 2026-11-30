@@ -45,6 +45,9 @@ GENERATORS = {
                                'Vessel, Vapour Censer, essence and Muddied Essence fluids, Anima, Emberglass, Kindled '
                                "Cores, aspect salts, Ampoule and Essence Oil; Embers' crops (Dawnstone Oreberry, "
                                "Emberina, Quintessence Bloom), their produce and the Block of Ember Crystal",
+    'gen_textures_gear.py': 'Combined gear: Confluence Plate armour (icons and armour layers), the blade, glaive and bow, '
+                            'the Confluence Gauntlet, gauntlet plates, glyphs, the Invocation Stencil and the Waymark '
+                            'Stone',
 }
 
 
