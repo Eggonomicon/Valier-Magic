@@ -51,10 +51,10 @@ public final class StarBaubles {
                 World w = p.worldObj;
                 int x = (int) Math.floor(p.posX), y = (int) Math.floor(p.posY + 1), z = (int) Math.floor(p.posZ);
                 if (!w.canBlockSeeTheSky(x, y, z)) return;
-                double r = Math.max(0, Gathering.rate(w, SkyEvents.seed(w), x, y, z, 20)) * 20;
+                double r = Math.max(0, Gathering.rate(w, SkyEvents.seed(w), x, y, z, 20)) * 20 * grade(s);
                 if (r <= 0) return;
                 for (ItemStack v : p.inventory.mainInventory) if (v != null && v.getItem() instanceof ItemStarVessel
-                    && ItemStarVessel.get(v) < ItemStarVessel.CAPACITY) {
+                    && ItemStarVessel.get(v) < ItemStarVessel.capacity(v)) {
                         ItemStarVessel.set(v, ItemStarVessel.get(v) + r);
                         break;
                     }
@@ -86,9 +86,31 @@ public final class StarBaubles {
         if (w == null || circlet == null) return false;
         for (Object o : w.playerEntities) {
             EntityPlayer p = (EntityPlayer) o;
-            if (p.getDistanceSq(x + 0.5, y + 0.5, z + 0.5) <= 64 && Trinkets.worn(p, circlet) != null) return true;
+            ItemStack c = Trinkets.worn(p, circlet);
+            if (c == null) continue;
+            double r = 4 + 4 * grade(c); // 8, 12, 16 blocks by grade
+            if (p.getDistanceSq(x + 0.5, y + 0.5, z + 0.5) <= r * r) return true;
         }
         return false;
+    }
+
+    /** A bauble's grade (1 to 3; two of a grade make the next at a crafting table, Embers' GradeRecipe). */
+    public static int grade(ItemStack s) {
+        return com.valier.magic.confluence.gear.EmberBaubles.grade(s);
+    }
+
+    /** The Eventide Locket's rest: a day, three quarters of one at grade II, half at grade III. */
+    public static long locketRest(ItemStack l) {
+        return LOCKET_REST * (5 - grade(l)) / 4;
+    }
+
+    /** Adds "Grade II" (or III) to a star bauble's tooltip. */
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    static void gradeLine(ItemStack s, java.util.List lines) {
+        int g = grade(s);
+        if (g > 1) lines.add(
+            net.minecraft.util.StatCollector
+                .translateToLocalFormatted("valiersorcery.bauble.grade", g == 2 ? "II" : "III"));
     }
 
     /** The Eventide Locket's turned-aside blow. */
@@ -101,7 +123,7 @@ public final class StarBaubles {
             if (l == null) return;
             long now = p.worldObj.getTotalWorldTime();
             NBTTagCompound t = l.hasTagCompound() ? l.getTagCompound() : new NBTTagCompound();
-            if (t.hasKey(LOCKET_USED) && now - t.getLong(LOCKET_USED) < LOCKET_REST) return;
+            if (t.hasKey(LOCKET_USED) && now - t.getLong(LOCKET_USED) < locketRest(l)) return;
             t.setLong(LOCKET_USED, now);
             l.setTagCompound(t);
             e.setCanceled(true);

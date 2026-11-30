@@ -39,7 +39,12 @@ public class ItemStarVessel extends Item {
     public static void set(ItemStack s, double v) {
         if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
         s.getTagCompound()
-            .setDouble(TAG, Math.max(0, Math.min(CAPACITY, v)));
+            .setDouble(TAG, Math.max(0, Math.min(capacity(s), v)));
+    }
+
+    /** What it holds: {@value #CAPACITY}, doubled at grade II and again at grade III (two vessels make the next). */
+    public static double capacity(ItemStack s) {
+        return CAPACITY * (1 << (com.valier.magic.confluence.gear.EmberBaubles.grade(s) - 1));
     }
 
     /**
@@ -67,7 +72,7 @@ public class ItemStarVessel extends Item {
     @Override
     public void onUpdate(ItemStack s, World w, Entity holder, int slot, boolean held) {
         if (w.isRemote || !(holder instanceof EntityPlayer p) || (p.ticksExisted + slot) % 20 != 0) return;
-        if (get(s) >= CAPACITY) return;
+        if (get(s) >= capacity(s)) return;
         int x = (int) Math.floor(p.posX), y = (int) Math.floor(p.posY + 1), z = (int) Math.floor(p.posZ);
         if (!w.canBlockSeeTheSky(x, y, z)) return;
         double r = Math.max(0, Gathering.rate(w, SkyEvents.seed(w), x, y, z, 20)) * 20;
@@ -81,7 +86,7 @@ public class ItemStarVessel extends Item {
 
     @Override
     public double getDurabilityForDisplay(ItemStack s) {
-        return 1 - get(s) / CAPACITY;
+        return 1 - get(s) / capacity(s);
     }
 
     @Override
@@ -91,6 +96,7 @@ public class ItemStarVessel extends Item {
             StatCollector.translateToLocalFormatted(
                 "valiersorcery.star_vessel.holds",
                 String.format("%,.0f", get(s)),
-                String.format("%,.0f", CAPACITY)));
+                String.format("%,.0f", capacity(s))));
+        StarBaubles.gradeLine(s, lines);
     }
 }
