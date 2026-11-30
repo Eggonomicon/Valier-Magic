@@ -17,7 +17,39 @@ public final class RealmFeatures {
         return x >> 4 == cx && z >> 4 == cz;
     }
 
+    /** An altar of this meta on a brick dais at (x, surface + 1, z), if that column is in this chunk. */
+    static void altar(World w, int cx, int cz, RealmLayout.Isle is, int x, int z, int meta) {
+        if (!inChunk(x, z, cx, cz)) return;
+        int top = is.surface(x, z);
+        if (top < 0) return;
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++) w.setBlock(x + dx, top, z + dz, RealmBlocks.stone, RealmBlocks.BRICK, 2);
+        w.setBlock(x, top + 1, z, RealmAltars.altar, meta, 2);
+        altars++;
+    }
+
+    /**
+     * Where each altar stands: the three wardens' in the middle of their isles, the Heart's in its middle, the Lock on
+     * the Heart's south edge.
+     */
+    public static int[] altarAt(int meta) {
+        RealmLayout.Isle is = meta == RealmAltars.CINDER ? RealmLayout.CINDER
+            : meta == RealmAltars.FORGE ? RealmLayout.FORGE
+                : meta == RealmAltars.DIM ? RealmLayout.DIM : RealmLayout.HEART;
+        int x = is.x, z = meta == RealmAltars.LOCK ? is.z + is.radius - 4 : is.z;
+        return new int[] { x, is.surface(x, z) + 1, z };
+    }
+
+    /** Self-tests: altars placed. */
+    public static long altars;
+
     public static void populate(World w, int cx, int cz) {
+        RealmLayout.Isle[] isles = { RealmLayout.CINDER, RealmLayout.FORGE, RealmLayout.DIM, RealmLayout.HEART,
+            RealmLayout.HEART };
+        for (int m = 0; m < 5; m++) {
+            int[] a = altarAt(m);
+            altar(w, cx, cz, isles[m], a[0], a[2], m);
+        }
         int[] g = RealmLayout.returnGate();
         if (inChunk(g[0], g[2], cx, cz)) {
             for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)

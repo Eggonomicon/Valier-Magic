@@ -8,6 +8,7 @@ traced or sampled from any other mod. Run from the repo root:
   realm bricks (realm stone laid in Dawnstone mortar).
 - The Realm Gate: a dark frame in the Confluence colours round a swirl of gold and blue; the Return Gate the same
   with the swirl turned the other way and a pale ring.
+- The realm's altars (the Cinder, Forge and Dim wardens', the Heart's, the Heart Lock) and the three Warden Keys.
 - The Confluence Engine: Engine Casing (dark spacetime metal, cyan seams), the controller's top (a turning core of
   both arts) and sides (casing with a lit vent), and the Gyre Heart (a storm caught in a sphere).
 """
@@ -201,6 +202,62 @@ def gyre_heart():
     save(img, 'items', 'gyre_heart')
 
 
+ALTAR_COLOURS = [EMBER, DAWN, STAR, C.GOLDQ, C.SILVER]
+
+
+def altars(stone):
+    for m, pal in enumerate(ALTAR_COLOURS):
+        img = stone.copy()
+        px = img.load()
+        # a carved ring with the altar's own fire in the middle
+        for y in range(16):
+            for x in range(16):
+                r = math.hypot(x - 7.5, y - 7.5)
+                if 5.2 < r < 6.4:
+                    px[x, y] = P(step(DAWN, 0.5 + 0.3 * (1 if (x + y) % 2 else 0)))
+                elif r <= 3.6:
+                    px[x, y] = P(step(pal, 0.35 + 0.6 * (1 - r / 3.6)))
+        if m == 4:  # the Lock: three keyholes
+            for (x, y) in ((4, 11), (8, 12), (12, 11)):
+                px[x, y] = px[x, y - 1] = P((10, 8, 14))
+        C.bevel(img, up=1.3, down=0.6)
+        save(img, 'blocks', 'realm_altar_%d' % m)
+
+
+def keys():
+    rows = [
+        "................",
+        "................",
+        "...oooo.........",
+        "..ollllo........",
+        ".olc..clo.......",
+        ".ol....lo.......",
+        ".olc..clo.......",
+        "..ollllooooooo..",
+        "...oooo.llllllo.",
+        "........oooolo..",
+        "...........olo..",
+        "...........oo...",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    for m, pal in enumerate((EMBER, DAWN, STAR)):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        px = img.load()
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch == 'o':
+                    px[x, y] = P(step(C.STEEL, 0.15))
+                elif ch == 'l':
+                    px[x, y] = P(step(C.STEEL, 0.7))
+                elif ch == 'c':
+                    px[x, y] = P(step(pal, 0.85))
+        px[3, 5] = px[4, 5] = P(step(pal, 0.95))
+        save(img, 'items', 'warden_key_%d' % m)
+
+
 def sheet(path):
     imgs = [Image.open(p) for p in WRITTEN]
     s = 8
@@ -220,6 +277,8 @@ def main():
     gate('realm_return_gate', -1, True)
     engine(casing())
     gyre_heart()
+    altars(stone)
+    keys()
     if '--sheet' in sys.argv:
         sheet(sys.argv[sys.argv.index('--sheet') + 1])
     for p in WRITTEN:

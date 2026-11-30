@@ -66,6 +66,7 @@ public final class Realm {
     /** preInit: blocks. */
     public static void register() {
         RealmBlocks.register();
+        RealmAltars.register();
         com.valier.magic.confluence.engine.Engine.register();
     }
 
@@ -74,6 +75,9 @@ public final class Realm {
         Ascension.init();
         Ascension.registerToken(new ItemStack(com.valier.magic.confluence.engine.Engine.gyreHeart));
         com.valier.magic.confluence.engine.Engine.init();
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new RealmAltars.Events());
         Ascension.Events ev = new Ascension.Events();
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()

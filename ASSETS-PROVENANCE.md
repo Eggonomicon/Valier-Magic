@@ -684,11 +684,16 @@ Automata (1.4): the Spirit Lantern for each age, the Companion Bell and the five
 - `textures/items/confluence/automaton_transcendent.png`
 - `textures/items/confluence/companion_bell.png`
 
-### `tools/gen_textures_realm.py` (12 files)
+### `tools/gen_textures_realm.py` (20 files)
 The Confluence Realm (1.5): realm stone, soil, turf, riverbed, bricks and the two gates.
 
 - `textures/blocks/confluence/confluence_engine_side.png`
 - `textures/blocks/confluence/confluence_engine_top.png`
+- `textures/blocks/confluence/realm_altar_0.png`
+- `textures/blocks/confluence/realm_altar_1.png`
+- `textures/blocks/confluence/realm_altar_2.png`
+- `textures/blocks/confluence/realm_altar_3.png`
+- `textures/blocks/confluence/realm_altar_4.png`
 - `textures/blocks/confluence/realm_bed.png`
 - `textures/blocks/confluence/realm_bricks.png`
 - `textures/blocks/confluence/realm_engine_casing.png`
@@ -699,5 +704,8 @@ The Confluence Realm (1.5): realm stone, soil, turf, riverbed, bricks and the tw
 - `textures/blocks/confluence/realm_turf.png`
 - `textures/blocks/confluence/realm_turf_top.png`
 - `textures/items/confluence/gyre_heart.png`
+- `textures/items/confluence/warden_key_0.png`
+- `textures/items/confluence/warden_key_1.png`
+- `textures/items/confluence/warden_key_2.png`
 
 <!-- generated:end -->
