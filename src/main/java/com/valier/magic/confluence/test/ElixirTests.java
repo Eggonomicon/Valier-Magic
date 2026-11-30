@@ -23,6 +23,7 @@ import com.valier.magic.confluence.Teams;
 import com.valier.magic.confluence.alchemy.AlchemyContent;
 import com.valier.magic.confluence.alchemy.AlchemyTiles;
 import com.valier.magic.confluence.alchemy.Aspect;
+import com.valier.magic.confluence.alchemy.EmberDistillation;
 import com.valier.magic.confluence.alchemy.Essences;
 import com.valier.magic.confluence.alchemy.IStarEffects;
 import com.valier.magic.confluence.alchemy.ItemAmpoule;
@@ -48,6 +49,100 @@ public final class ElixirTests {
 
     public static void register() {
         SelfTests.register("confluence.elixirs", Main::new);
+        SelfTests.register("confluence.distillation", Distil::new);
+    }
+
+    /**
+     * GT distillation, ember side: the five fluids, the extractor, tower and distillery recipes, the fraction
+     * Calcinations, the Elixir and Oil Base Conjunctions, and a Conjoining Vessel brewing 1,000 mB from Elixir Base.
+     */
+    static final class Distil extends SelfTestStep {
+
+        WorldServer w;
+        int x0, z0, y = 4;
+        AlchemyTiles.Vessel v;
+        Essences.Essence ess;
+
+        @Override
+        public void begin() {
+            w = TestArea.overworld();
+            x0 = (1560 << 4) + 8;
+            z0 = (1320 << 4) + 8;
+            TestArea.keepLoaded(w, 1559, 1319, 1561, 1321);
+            TestArea.clear(w, x0 - 4, y, z0 - 4, x0 + 4, y + 3, z0 + 4);
+            String[] ids = { "liquid_ember", "fraction_bright", "fraction_ashen", "elixir_base", "oil_base" };
+            int found = 0;
+            for (String id : ids) if (FluidRegistry.getFluid(id) != null) found++;
+            check(found == 5, "the five ember-side fluids are registered (" + found + ")");
+            check(
+                has(gregtech.api.recipe.RecipeMaps.distillationTowerRecipes, "liquid_ember")
+                    && has(gregtech.api.recipe.RecipeMaps.distilleryRecipes, "liquid_ember"),
+                "Liquid Ember distils in the tower and the distillery");
+            check(
+                AthanorRecipes.get("confluence.calcine.iron.fraction") != null
+                    && AthanorRecipes.get("confluence.calcine.iron.fraction").outputs.get(0).stackSize == 4,
+                "a dust and 250 mB of Bright Fraction calcine into four iron salts");
+            AthanorRecipe base = AthanorRecipes.get("confluence.essence.aevitas.iron.base");
+            check(
+                base != null && base.fluidOutputs.get(0).amount == 2000,
+                "Elixir Base doubles an essence Conjunction");
+            AthanorRecipe oil = AthanorRecipes.get("confluence.oil.aevitas.iron.base");
+            check(oil != null && oil.outputs.get(0).stackSize == 8, "Oil Base doubles the oils");
+            boolean sorcery = FluidRegistry.getFluid("dawnfraction") != null;
+            if (sorcery) check(
+                has(gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes, "elixir_base"),
+                "the LCR makes Elixir Base from a star fraction and Glycerol");
+            else log("no star fractions in this build: the LCR recipes are left out");
+            // a Vessel on Elixir Base
+            ess = Essences.get(Aspect.AEVITAS, Aspect.IRON);
+            w.setBlock(x0, y, z0, AlchemyContent.vessel, 0, 3);
+            v = (AlchemyTiles.Vessel) w.getTileEntity(x0, y, z0);
+            check(
+                v.fill(ForgeDirection.UP, new FluidStack(EmberDistillation.elixirBase, 1000), true) == 1000,
+                "the Vessel takes Elixir Base");
+            v.setInventorySlotContents(0, AthanorRecipesEmbers.salt(Aspect.AEVITAS, 1));
+            v.setInventorySlotContents(1, AthanorRecipesEmbers.salt(Aspect.IRON, 1));
+            v.addEmber(4000, false);
+            v.wake();
+        }
+
+        static boolean has(gregtech.api.recipe.RecipeMap<?> map, String fluidOut) {
+            for (gregtech.api.util.GTRecipe r : map.getAllRecipes()) {
+                if (r.mFluidOutputs != null) for (FluidStack f : r.mFluidOutputs) if (f != null && f.getFluid() != null
+                    && fluidOut.equals(
+                        f.getFluid()
+                            .getName()))
+                    return true;
+                if (r.mFluidInputs != null) for (FluidStack f : r.mFluidInputs) if (f != null && f.getFluid() != null
+                    && fluidOut.equals(
+                        f.getFluid()
+                            .getName())
+                    && "liquid_ember".equals(fluidOut)) return true;
+            }
+            return false;
+        }
+
+        @Override
+        public void tick(int t) {
+            TestArea.keepLoaded(w, 1559, 1319, 1561, 1321);
+            if (t == 240) {
+                check(
+                    v.out.getFluidAmount() == 1000 && v.out.getFluid()
+                        .getFluid() == ess,
+                    "the Vessel brews 1,000 mB from Elixir Base (" + v.out.getFluidAmount() + ")");
+                done();
+            }
+        }
+
+        @Override
+        public void cleanup() {
+            if (w != null) TestArea.clear(w, x0 - 4, y, z0 - 4, x0 + 4, y + 3, z0 + 4);
+        }
+
+        @Override
+        public int timeoutTicks() {
+            return 400;
+        }
     }
 
     /** Records what the framework asked for. */
@@ -303,7 +398,8 @@ public final class ElixirTests {
                         .getItem() == AlchemyContent.oil,
                 "an oil Conjunction: four oils");
             int es = 0;
-            for (AthanorRecipe x : AthanorRecipes.all()) if (x.id.startsWith("confluence.essence.")) es++;
+            for (AthanorRecipe x : AthanorRecipes.all())
+                if (x.id.startsWith("confluence.essence.") && !x.id.endsWith(".base")) es++;
             check(es == 80, "80 essence recipes (" + es + ")");
             if (cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft")) check(
                 com.valier.magic.confluence.compat.ThaumcraftAspects

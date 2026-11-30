@@ -216,3 +216,15 @@ valiermagic.research.confluence.embers_crops.dawnstone=The Dawnstone Oreberry: b
 valiermagic.research.confluence.embers_crops.emberina=Emberina: breed Ember Moss with Cinderpearl, and grow it over a Block of Ember Crystal. It gives an Ember Shard each harvest.
 valiermagic.research.confluence.quintessence_bloom=The Quintessence Bloom
 valiermagic.research.confluence.quintessence_bloom.1=Where the two arts meet in a garden: breed Emberina with the Starmetal Oreberry, and grow it over a Quintessence Cluster under the open sky. Each harvest gives a Quintessence Petal, which a fluid extractor draws 16 mB of Quintessence from.
+
+# ---- GT distillation of the magic fluids (ember side)
+fluid.valiermagic.liquid_ember=Liquid Ember
+fluid.valiermagic.fraction_bright=Bright Fraction
+fluid.valiermagic.fraction_ashen=Ashen Fraction
+fluid.valiermagic.elixir_base=Elixir Base
+fluid.valiermagic.oil_base=Oil Base
+fluid.liquid_ember=Liquid Ember
+fluid.fraction_bright=Bright Fraction
+fluid.fraction_ashen=Ashen Fraction
+fluid.elixir_base=Elixir Base
+fluid.oil_base=Oil Base

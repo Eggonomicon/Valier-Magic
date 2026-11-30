@@ -87,5 +87,6 @@ public final class AlchemyRecipes {
                     .in(new ItemStack(AthanorContent.emberglass), 1)
                     .out(oils));
         }
+        EmberDistillation.machines(); // after the essences' own recipes, so those match first
     }
 }
