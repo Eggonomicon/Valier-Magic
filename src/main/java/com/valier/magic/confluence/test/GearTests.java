@@ -214,6 +214,35 @@ public final class GearTests {
                 Invocation.forces()
                     .size() >= 14,
                 "14 Forces");
+            // ember baubles
+            ItemStack vessel = new ItemStack(com.valier.magic.sorcery.gear.SorceryGear.starVessel);
+            me.inventory.setInventorySlotContents(6, vessel);
+            double sl = com.valier.magic.confluence.gear.EmberBaubles.Signet.balance(me);
+            check(
+                sl > 0 && com.valier.magic.sorcery.gear.ItemStarVessel.get(me.inventory.getStackInSlot(6)) > 0,
+                "the Signet turns Mantle Jar ember into starlight in a low Star Vessel (" + sl + ")");
+            ItemStack amp = new ItemStack(com.valier.magic.confluence.alchemy.AlchemyContent.ampoule);
+            ((com.valier.magic.confluence.alchemy.ItemAmpoule) com.valier.magic.confluence.alchemy.AlchemyContent.ampoule)
+                .fill(
+                    amp,
+                    new net.minecraftforge.fluids.FluidStack(
+                        com.valier.magic.confluence.alchemy.Essences.get(Aspect.AEVITAS, Aspect.IRON),
+                        1000),
+                    true);
+            me.inventory.setInventorySlotContents(7, amp);
+            ItemStack belt = new ItemStack(com.valier.magic.confluence.gear.EmberBaubles.orrery);
+            me.setHealth(me.getMaxHealth());
+            check(
+                com.valier.magic.confluence.gear.EmberBaubles.Orrery.atNeed(me, belt) == null,
+                "the Orrery Belt drinks nothing while all is well");
+            me.setHealth(4);
+            check(
+                com.valier.magic.confluence.gear.EmberBaubles.Orrery.atNeed(me, belt) == Aspect.AEVITAS
+                    && com.valier.magic.confluence.gear.EmberBaubles.Orrery.atNeed(me, belt) == null,
+                "below half health it drinks Aevitas once, then rests");
+            check(
+                Math.abs(com.valier.magic.confluence.gear.EmberBaubles.castCost(me, 100) - 100) < 1e-9,
+                "no Kindled Charm worn, no discount");
             for (Entity e : new Entity[] { a, b, c }) e.setDead();
             Teams.TEST_TEAMS.remove(ME);
             Teams.TEST_TEAMS.remove(MATE);
