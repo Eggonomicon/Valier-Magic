@@ -29,6 +29,9 @@ public final class AutomataBridge {
     public static final String[] KINDS = { "armara", "aevitas", "discidia", "ulteria" };
 
     public static void register() {
+        // the Lantern Companion's boon: its star aspect's elixir effect for its owner, every 5 s while it is out
+        com.valier.magic.confluence.automata.Companions.boon = (owner, star, level) -> StarCompanion
+            .boon(owner, star, level);
         for (StarJobs.Job j : StarJobs.ALL) {
             Automata.registerJob(Aspect.byId(j.star()), Aspect.byId(j.ember()), new ISpiritJob() {
 

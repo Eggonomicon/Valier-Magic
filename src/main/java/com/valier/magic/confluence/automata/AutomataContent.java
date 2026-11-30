@@ -46,7 +46,25 @@ public final class AutomataContent {
         lantern = Content.block(new BlockSpiritLantern("spirit_lantern"), ItemBlockNamed.class);
         lantern.setCreativeTab(ConfluenceContent.TAB);
         GameRegistry.registerTileEntity(TileSpiritLantern.class, ValierMagic.MODID + ".spirit_lantern");
+        Companions.register();
         Automata.registerJob(Aspect.VICIO, Aspect.COPPER, new Courier());
+        Automata.registerJob(Aspect.OCTANS, Aspect.COPPER, new EmberSpirits.Pourer());
+        Automata.registerJob(Aspect.FORNAX, Aspect.DAWNSTONE, new EmberSpirits.Stoker());
+        Automata.registerJob(Aspect.HOROLOGIUM, Aspect.IRON, new EmberSpirits.Hand());
+        Automata.registerJob(Aspect.EVORSIO, Aspect.LEAD, new EmberSpirits.Breaker());
+    }
+
+    /** init: the lantern's and the bell's recipes. */
+    public static void crafting() {
+        ItemStack glass = new ItemStack(AthanorContent.emberglass), q = new ItemStack(ConfluenceContent.crystal);
+        com.valier.magic.embers.recipe.EmbersRecipes
+            .shaped(new ItemStack(Companions.bell), "DGD", "GQG", " D ", 'D', "plateDawnstone", 'G', glass, 'Q', q);
+        String[] plates = { "plateAluminium", "plateStainlessSteel", "plateTitanium", "plateTungstenSteel", "plateHSSG",
+            "plateNaquadahAlloy", "plateNeutronium", "plateCosmicNeutronium" };
+        String[] circuits = { "circuitGood", "circuitAdvanced", "circuitData", "circuitElite", "circuitMaster",
+            "circuitUltimate", "circuitSuperconductor", "circuitInfinite" };
+        for (int m = 0; m < AGES.length; m++) com.valier.magic.embers.recipe.EmbersRecipes
+            .shaped(new ItemStack(lantern, 1, m), "PGP", "GCG", "PGP", 'P', plates[m], 'G', glass, 'C', circuits[m]);
     }
 
     /** The Spirit Lantern block; meta = age - 2. */

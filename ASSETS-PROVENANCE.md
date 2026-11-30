@@ -79,6 +79,7 @@ Valier Magic's own work under the GPLv3.
 | `src/main/lang/confluence.lang` | Confluence Circles: names, messages, WAILA, NEI and the Confluence-tab research | Valier's own words |
 | `src/main/lang/alchemy.lang` | Confluence Alchemy (1.2): the Athanor, aspects and salts, essences, elixir machines and infusions | Valier's own words |
 | `src/main/lang/gear.lang` | Combined gear (1.3, Embers' part): Confluence Plate, the weapons, the Gauntlet, plates, Invocation and its research | Valier's own words |
+| `src/main/lang/automata.lang` | Automata (1.4, Embers' part): the Spirit Lantern, spirits, the Lantern Companion and mobile automata | Valier's own words |
 | `src/main/lang/embers_forged.lang` | Forged tools, parts and traits | Valier's own words |
 | `src/main/lang/embers_ev.lang` | Embers, EV age | Valier's own words |
 | `src/main/lang/embers_iv.lang` | Embers, IV age | Valier's own words |
@@ -643,5 +644,23 @@ Combined gear: Confluence Plate armour (icons and armour layers), the blade, gla
 - `textures/items/confluence/waymark_stone.png`
 - `textures/models/armor/confluence/plate_layer_1.png`
 - `textures/models/armor/confluence/plate_layer_2.png`
+
+### `tools/gen_textures_automata.py` (14 files)
+Automata (1.4): the Spirit Lantern for each age, the Companion Bell and the five Lantern Companion forms.
+
+- `textures/blocks/confluence/spirit_lantern_ev.png`
+- `textures/blocks/confluence/spirit_lantern_hv.png`
+- `textures/blocks/confluence/spirit_lantern_iv.png`
+- `textures/blocks/confluence/spirit_lantern_luv.png`
+- `textures/blocks/confluence/spirit_lantern_mv.png`
+- `textures/blocks/confluence/spirit_lantern_uhv.png`
+- `textures/blocks/confluence/spirit_lantern_uv.png`
+- `textures/blocks/confluence/spirit_lantern_zpm.png`
+- `textures/entity/confluence/companion_copper.png`
+- `textures/entity/confluence/companion_dawnstone.png`
+- `textures/entity/confluence/companion_iron.png`
+- `textures/entity/confluence/companion_lead.png`
+- `textures/entity/confluence/companion_silver.png`
+- `textures/items/confluence/companion_bell.png`
 
 <!-- generated:end -->
