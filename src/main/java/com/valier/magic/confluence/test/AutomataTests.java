@@ -98,7 +98,7 @@ public final class AutomataTests {
             w = TestArea.overworld();
             x0 = (1660 << 4) + 8;
             z0 = (1300 << 4) + 8;
-            TestArea.keepLoaded(w, 1658, 1298, 1663, 1302);
+            TestArea.keepLoaded(w, 1656, 1296, 1666, 1304);
             TestArea.clear(w, x0 - 12, 2, z0 - 12, x0 + 44, 24, z0 + 12);
             TestArea.fill(w, x0 - 12, 1, z0 - 12, x0 + 44, 1, z0 + 12, Blocks.stone, 0);
             w.getBlockLightValue(x0, y, z0);
@@ -204,11 +204,20 @@ public final class AutomataTests {
                 f != null && !f.getNavigator()
                     .tryMoveToXYZ(fx + 40, y, mz, 1.0),
                 "a worker never paths out of its workplace");
+            long[] p0 = EntityAutomaton.pathStats();
+            long t0 = System.nanoTime();
+            boolean went = d != null && d.getNavigator()
+                .tryMoveToXYZ(x0 + 0.5, y + 6, z0 + 0.5, 1.0);
+            double ms = (System.nanoTime() - t0) / 1e6;
+            long[] p1 = EntityAutomaton.pathStats();
+            check(
+                d != null && !went && p1[0] == p0[0] + 1 && ms < 5,
+                String.format("a place it can't reach costs one bounded search (%.2f ms)", ms));
         }
 
         @Override
         public void tick(int t) {
-            TestArea.keepLoaded(w, 1658, 1298, 1663, 1302);
+            TestArea.keepLoaded(w, 1656, 1296, 1666, 1304);
             if (t == 160) {
                 check(EmberKinds.dug > dug0, "the digger digs (" + (EmberKinds.dug - dug0) + " blocks)");
                 int cobble = 0;
@@ -308,7 +317,7 @@ public final class AutomataTests {
             w = TestArea.overworld();
             x0 = (1700 << 4);
             z0 = (1300 << 4);
-            TestArea.keepLoaded(w, 1699, 1299, 1705, 1304);
+            TestArea.keepLoaded(w, 1697, 1297, 1708, 1307);
             TestArea.clear(w, x0, 2, z0, x0 + 80, 20, z0 + 64);
             TestArea.fill(w, x0, 1, z0, x0 + 80, 1, z0 + 64, Blocks.stone, 0);
             w.getBlockLightValue(x0, y, z0);
@@ -336,7 +345,7 @@ public final class AutomataTests {
 
         @Override
         public void tick(int t) {
-            TestArea.keepLoaded(w, 1699, 1299, 1705, 1304);
+            TestArea.keepLoaded(w, 1697, 1297, 1708, 1307);
             if (t == 2 || t == 40) {
                 double[] c = Cost.stats("Automata");
                 log(String.format("perf: after %d ticks, worst %.3f ms", t, c[2]));

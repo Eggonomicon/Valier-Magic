@@ -143,6 +143,11 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
         return a == null ? null : Automata.kind(a);
     }
 
+    /** Self-tests: path searches run, searches that hit the 256-place ceiling. */
+    public static long[] pathStats() {
+        return new long[] { BoundedPathFinder.searches, BoundedPathFinder.capped };
+    }
+
     /** True when its own navigator is in place (the workplace bound and the wait after a failure). */
     public boolean ownNavigator() {
         return getNavigator() instanceof Navigate;
@@ -504,6 +509,20 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
         Navigate(EntityAutomaton a, World w) {
             super(a, w);
             this.a = a;
+        }
+
+        /** Paths come from the bounded finder: 256 places at most, loaded chunks only, inside the workplace. */
+        @Override
+        public net.minecraft.pathfinding.PathEntity getPathToXYZ(double x, double y, double z) {
+            if (!a.onGround && !a.isInWater()) return null;
+            return new BoundedPathFinder(a.worldObj, true, a.workplace).find(a, x, y, z, getPathSearchRange());
+        }
+
+        @Override
+        public net.minecraft.pathfinding.PathEntity getPathToEntityLiving(net.minecraft.entity.Entity e) {
+            if (!a.onGround && !a.isInWater()) return null;
+            return new BoundedPathFinder(a.worldObj, true, a.workplace)
+                .find(a, e.posX, e.boundingBox.minY, e.posZ, getPathSearchRange());
         }
 
         boolean waiting() {
