@@ -283,3 +283,15 @@ valiermagic.crop.valierPetrastra=Petrastra
 cropsnh_growthReq.subSoil.valierStarmetal=Needs a block of Starmetal under it to grow
 cropsnh_growthReq.subSoil.valierAquamarine=Needs a block of Aquamarine under it to grow
 cropsnh_growthReq.subSoil.valierRockCrystal=Needs a block of Rock Crystal under it to grow
+
+# 1.2: Valier boons from the star elixirs
+valiermagic.boon.sorcery.foe_glow=Foes Aglow
+valiermagic.boon.sorcery.ore_sense=Ore Sense
+valiermagic.boon.sorcery.quick_rests=Quick Rests
+valiermagic.boon.sorcery.swift_swim=Swift Swimming
+valiermagic.boon.sorcery.herd_calm=Herd's Calm
+valiermagic.boon.sorcery.hearty=Hearty
+valiermagic.boon.sorcery.frost_ward=Frost Ward
+valiermagic.boon.sorcery.long_reach=Long Reach
+valiermagic.boon.sorcery.quiet_step=Quiet Step
+valiermagic.boon.sorcery.creature_sight=Creature Sight

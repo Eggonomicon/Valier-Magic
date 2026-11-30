@@ -672,6 +672,41 @@ def crops():
     save(img, 'items', 'aquamarine_sliver.png')
 
 
+def boon_icons():
+    """HUD icons for the star elixirs' Valier boons (textures/boons/sorcery_<name>.png): a dark round badge in the
+    constellation's colour with a small sign drawn on it."""
+    out = os.path.join(ASSETS, 'boons')
+    os.makedirs(out, exist_ok=True)
+
+    def badge(colour):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.ellipse([0, 0, 15, 15], fill=(20, 22, 36, 230), outline=colour + (255,))
+        return img, d
+
+    signs = {
+        'foe_glow': ((243, 224, 107), lambda d, c: (d.ellipse([5, 4, 10, 9], outline=c), d.line([(7, 9), (7, 12)], fill=c),
+                                                    d.point([(3, 3), (12, 3), (3, 12), (12, 12)], fill=c))),
+        'ore_sense': ((182, 95, 224), lambda d, c: (d.polygon([(7, 3), (11, 7), (7, 12), (4, 7)], outline=c),
+                                                     d.point([(7, 7)], fill=c))),
+        'quick_rests': ((232, 184, 58), lambda d, c: (d.ellipse([3, 3, 12, 12], outline=c), d.line([(7, 7), (7, 4)], fill=c),
+                                                       d.line([(7, 7), (10, 8)], fill=c))),
+        'swift_swim': ((47, 111, 224), lambda d, c: (d.line([(3, 6), (6, 4), (9, 6), (12, 4)], fill=c),
+                                                      d.line([(3, 10), (6, 8), (9, 10), (12, 8)], fill=c))),
+        'herd_calm': ((169, 128, 90), lambda d, c: (d.polygon([(7, 4), (9, 7), (12, 7), (9, 10), (10, 13), (7, 11), (4, 13), (5, 10), (2, 7), (5, 7)], outline=c),)),
+        'hearty': ((155, 219, 58), lambda d, c: (d.polygon([(7, 12), (3, 7), (4, 4), (7, 5), (10, 4), (11, 7)], fill=c),)),
+        'frost_ward': ((191, 239, 255), lambda d, c: (d.line([(7, 2), (7, 13)], fill=c), d.line([(2, 7), (13, 7)], fill=c),
+                                                       d.line([(4, 4), (11, 11)], fill=c), d.line([(4, 11), (11, 4)], fill=c))),
+        'long_reach': ((216, 216, 240), lambda d, c: (d.line([(3, 12), (12, 3)], fill=c), d.line([(9, 3), (12, 3), (12, 6)], fill=c))),
+        'quiet_step': ((138, 63, 216), lambda d, c: (d.ellipse([4, 6, 7, 12], outline=c), d.ellipse([8, 3, 11, 9], outline=c))),
+        'creature_sight': ((192, 48, 58), lambda d, c: (d.ellipse([2, 5, 13, 10], outline=c), d.ellipse([6, 6, 9, 9], fill=c))),
+    }
+    for name, (colour, draw) in signs.items():
+        img, d = badge(colour)
+        draw(d, colour + (255,))
+        img.save(os.path.join(out, 'sorcery_' + name + '.png'))
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -965,6 +1000,7 @@ def main():
     starlight_nodes()
     luv_machines()
     crops()
+    boon_icons()
     astral_gateway()
     endgame()
     star()

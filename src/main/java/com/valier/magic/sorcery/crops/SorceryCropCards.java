@@ -26,6 +26,7 @@ import com.valier.magic.sorcery.item.ItemRockCrystal;
  */
 public final class SorceryCropCards {
 
+    /** The crops' ids before CropsNH's {@code cropsnh:} prefix (the full id is what seeds carry). */
     public static final String STARMETAL = "valierStarmetalOreBerry", AQUAMARINA = "valierAquamarina",
         PETRASTRA = "valierPetrastra";
     /** Petrastra's crystal: small, so a mined crystal stays better. */

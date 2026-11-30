@@ -49,7 +49,7 @@ final class CropChecks {
             CropsNHCrops.Diareed,
             CropsNHCrops.StoneLily,
             null);
-        ICropCard p = CropRegistry.instance.get(SorceryCropCards.PETRASTRA);
+        ICropCard p = card(SorceryCropCards.PETRASTRA);
         ItemStack crystal = p == null || p.getDropTable()
             .isEmpty() ? null
                 : p.getDropTable()
@@ -64,7 +64,7 @@ final class CropChecks {
 
     static void crop(BiConsumer<Boolean, String> check, String id, String name, ItemStack below, ICropCard a,
         ICropCard b, ItemStack drop) {
-        ICropCard c = CropRegistry.instance.get(id);
+        ICropCard c = card(id);
         check.accept(c != null, name + " is a CropsNH crop (" + id + ")");
         if (c == null) return;
         String shown = StatCollector.translateToLocal(c.getUnlocalizedName());
@@ -93,6 +93,12 @@ final class CropChecks {
             c.getDuplicationCatalysts()
                 .isEmpty(),
             name + ": no ore duplication");
+    }
+
+    /** CropsNH's crop with this id ({@code NHCropCard} prefixes {@code cropsnh:}). */
+    static ICropCard card(String id) {
+        ICropCard c = CropRegistry.instance.get(id);
+        return c != null ? c : CropRegistry.instance.get("cropsnh:" + id);
     }
 
     static ItemStack oreBlock(String ore) {

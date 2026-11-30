@@ -37,6 +37,7 @@ public final class SorceryModule implements Module {
         SorceryBlocks.register();
         SorceryItems.register();
         com.valier.magic.sorcery.crops.SorceryCrops.preInit(); // 1.2: storage blocks' ore names, the CropsNH crops
+        com.valier.magic.sorcery.alchemy.StarEffects.register(); // 1.2: the star elixirs' effects and boons
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework
         com.valier.magic.sorcery.socket.SorceryTraits.register(); // starlit on forged tools (replaces the Ember art's
                                                                   // fallback)
