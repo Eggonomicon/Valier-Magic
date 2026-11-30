@@ -477,7 +477,12 @@ public final class ConfluenceTests {
             int rites = 0;
             for (IRite r : ConfluenceRites.all()) if (r.id()
                 .startsWith("confluence.")) rites++;
-            check(rites == 16 + Workings.LAST_IN_1_1 - 1, "Embers' rites registered: " + rites);
+            // 1.1's 16 rites and the heartstone Workings, and 1.2's three infusion Workings
+            check(
+                rites == 16 + Workings.LAST_IN_1_1 - 1 + 3 && ConfluenceRites.get("confluence.infusion") != null
+                    && ConfluenceRites.get("confluence.self_infusion") != null
+                    && ConfluenceRites.get("confluence.unbinding") != null,
+                "Embers' rites registered: " + rites);
             if (Loader.isModLoaded("Thaumcraft")) check(
                 com.valier.magic.confluence.compat.ThaumcraftAspects
                     .has(net.minecraft.item.Item.getItemFromBlock(ConfluenceContent.stone), 0),
