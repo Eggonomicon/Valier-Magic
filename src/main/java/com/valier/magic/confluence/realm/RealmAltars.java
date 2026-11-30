@@ -46,7 +46,7 @@ public final class RealmAltars extends WorldSavedData {
 
     public static final String NAME = "valiermagic_realm";
     public static final int CINDER = 0, FORGE = 1, DIM = 2, HEART = 3, LOCK = 4;
-    static final String[] BOSS = { "cinder_warden_realm", "forge_warden_realm", "dim_warden_realm", "the_gyre" };
+    static final String[] BOSS = { "cinder_warden_realm", "forge_warden_realm", "dim_warden", "the_gyre" };
 
     public static Block altar;
     public static Item key;

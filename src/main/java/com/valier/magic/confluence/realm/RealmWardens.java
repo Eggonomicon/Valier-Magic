@@ -7,7 +7,6 @@ import net.minecraft.entity.ai.EntityAIMoveTowardsRestriction;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -32,29 +31,56 @@ public final class RealmWardens {
         RealmBoss(World w) {
             super(w);
         }
-
-        /** The reward dropped on death (when a player struck it lately). */
-        abstract ItemStack reward();
-
-        @Override
-        protected boolean dropsTrophy() {
-            return false;
-        }
-
-        @Override
-        public void onDeath(DamageSource s) {
-            super.onDeath(s);
-            if (!worldObj.isRemote && recentlyHit > 0) {
-                EntityItem it = new EntityItem(worldObj, posX, posY + 1, posZ, reward());
-                it.delayBeforeCanPickup = 20;
-                worldObj.spawnEntityInWorld(it);
-                rewards++;
-            }
-        }
     }
 
-    /** Self-tests: rewards dropped. */
-    public static long rewards;
+    /**
+     * preInit: the three bosses in Sorcery's framework (their drops given there), and their entities (ids 50 to 52).
+     */
+    static void register() {
+        com.valier.magic.sorcery.confluence.boss.ConfluenceBosses.register(
+            "cinder_warden_realm",
+            11,
+            "UIV",
+            5000,
+            34,
+            0.55f,
+            -1,
+            com.valier.magic.sorcery.confluence.boss.BossDef.Sky.ANY,
+            "",
+            w -> new EntityConfluenceBoss[] { new CinderWarden(w) },
+            () -> new ItemStack(RealmAltars.key, 1, RealmAltars.CINDER));
+        com.valier.magic.sorcery.confluence.boss.ConfluenceBosses.register(
+            "forge_warden_realm",
+            11,
+            "UIV",
+            5200,
+            36,
+            0.55f,
+            -1,
+            com.valier.magic.sorcery.confluence.boss.BossDef.Sky.ANY,
+            "",
+            w -> new EntityConfluenceBoss[] { new ForgeWarden(w) },
+            () -> new ItemStack(RealmAltars.key, 1, RealmAltars.FORGE));
+        com.valier.magic.sorcery.confluence.boss.ConfluenceBosses.register(
+            "the_gyre",
+            12,
+            "UMV",
+            6500,
+            38,
+            0.58f,
+            -1,
+            com.valier.magic.sorcery.confluence.boss.BossDef.Sky.ANY,
+            "",
+            w -> new EntityConfluenceBoss[] { new Gyre(w) },
+            () -> new ItemStack(Engine.gyreHeart));
+        Object mod = com.valier.magic.ValierMagic.instance;
+        cpw.mods.fml.common.registry.EntityRegistry
+            .registerModEntity(CinderWarden.class, "boss_realm_cinder_warden", 50, mod, 96, 2, true);
+        cpw.mods.fml.common.registry.EntityRegistry
+            .registerModEntity(ForgeWarden.class, "boss_realm_forge_warden", 51, mod, 96, 2, true);
+        cpw.mods.fml.common.registry.EntityRegistry
+            .registerModEntity(Gyre.class, "boss_the_gyre", 52, mod, 128, 2, true);
+    }
 
     /** Players within r of a place (creative ones count; the attacks skip them where it matters). */
     @SuppressWarnings("unchecked")
@@ -100,11 +126,6 @@ public final class RealmWardens {
         }
 
         @Override
-        ItemStack reward() {
-            return new ItemStack(RealmAltars.key, 1, RealmAltars.CINDER);
-        }
-
-        @Override
         protected void bossTick() {
             int t = ticksExisted;
             boolean low = getHealth() < getMaxHealth() / 2;
@@ -142,11 +163,6 @@ public final class RealmWardens {
         @Override
         public String bossId() {
             return "forge_warden_realm";
-        }
-
-        @Override
-        ItemStack reward() {
-            return new ItemStack(RealmAltars.key, 1, RealmAltars.FORGE);
         }
 
         @Override
@@ -210,11 +226,6 @@ public final class RealmWardens {
         @Override
         protected boolean fireproof() {
             return true;
-        }
-
-        @Override
-        ItemStack reward() {
-            return new ItemStack(Engine.gyreHeart);
         }
 
         @Override
