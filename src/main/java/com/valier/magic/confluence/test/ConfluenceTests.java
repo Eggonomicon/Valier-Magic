@@ -40,6 +40,7 @@ import com.valier.magic.confluence.compat.ConfluenceStructure;
 import com.valier.magic.confluence.item.ItemConfluenceFocus;
 import com.valier.magic.confluence.item.ItemHeartstone;
 import com.valier.magic.confluence.quintessence.Quintessence;
+import com.valier.magic.confluence.rite.AreaEffects;
 import com.valier.magic.confluence.rite.OreSeeding;
 import com.valier.magic.confluence.rite.Vigils;
 import com.valier.magic.confluence.rite.Workings;
@@ -379,8 +380,32 @@ public final class ConfluenceTests {
                 w.setBlock(sx, y, sz, ConfluenceContent.stone, 0, 3);
                 t = (TileConfluenceStone) w.getTileEntity(sx, y, sz);
                 stones.add(t);
-                ConfluenceStructure.build(t, new ItemStack(ConfluenceContent.stone, 3), false, f);
+                boolean built = ConfluenceStructure.build(t, new ItemStack(ConfluenceContent.stone, 3), false, f);
                 t.checkRing();
+                int[] n = new int[5];
+                for (int dx = -7; dx <= 7; dx++) for (int dz = -7; dz <= 7; dz++) {
+                    Block b = w.getBlock(sx + dx, y, sz + dz);
+                    if (b == ConfluenceContent.emberInlay) n[0]++;
+                    else if (b == ConfluenceContent.starInlay()) n[1]++;
+                    else if (b == ConfluenceContent.plinth) n[2]++;
+                    else if (b == ConfluenceContent.joint) n[3]++;
+                    else if (!b.isAir(w, sx + dx, y, sz + dz)) n[4]++;
+                }
+                int off = 0;
+                for (int dx = -7; dx <= 7; dx++) for (int dz = -7; dz <= 7; dz++)
+                    for (int dy = 1; dy <= 14; dy++) if (!w.isAirBlock(sx + dx, y + dy, sz + dz)) off++;
+                log(
+                    "StructureLib " + f
+                        + ": built "
+                        + built
+                        + ", ring "
+                        + t.ring()
+                        + ", stone kept "
+                        + (w.getTileEntity(sx, y, sz) == t)
+                        + ", ember/star/plinth/joint/other at its level "
+                        + java.util.Arrays.toString(n)
+                        + ", blocks above "
+                        + off);
                 if (t.ring() == 3) {
                     found = f;
                     break;
@@ -605,8 +630,8 @@ public final class ConfluenceTests {
             if (t == 10) {
                 check(
                     s.quintTank()
-                        .getFluidAmount() == 288,
-                    "crystals in the hatch melt into the stone (" + s.quintTank()
+                        .getFluidAmount() == 288 - 200, // two crystals melted in; the MV Working took 200 mB
+                    "crystals in the hatch melt into the stone, then pay the Working (" + s.quintTank()
                         .getFluidAmount() + " mB)");
                 check(
                     "confluence.heartstone_mv".equals(s.active()) && h.started == 1,
@@ -672,7 +697,7 @@ public final class ConfluenceTests {
             FakePlayer p = player("ConfluenceTest", OWNER);
             p.setPosition(x0 + 5.5, y, z0 + 5.5);
             LivingHurtEvent ev = new LivingHurtEvent(p, DamageSource.generic, 10f);
-            MinecraftForge.EVENT_BUS.post(ev);
+            AreaEffects.EVENTS.hurt(ev); // straight to the handler: other mods' hurt hooks talk to the fake player
             check(
                 Math.abs(ev.ammount - 10f * (1 - ConfluenceConfig.sanctuaryCut)) < 1e-4,
                 "Sanctuary cuts the team's damage (" + ev.ammount + ")");
@@ -815,7 +840,7 @@ public final class ConfluenceTests {
                 shape.stopRite();
                 int br = biome.reach(7);
                 check(
-                    w.getBiomeGenForCoords(x0 + 30, z0 + 30 - br).biomeID
+                    w.getBiomeGenForCoords(x0, z0 - br).biomeID
                         == net.minecraft.world.biome.BiomeGenBase.mushroomIsland.biomeID,
                     "Biome Shaping changes the first column in reach");
                 biome.stopRite();

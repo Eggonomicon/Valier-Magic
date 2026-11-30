@@ -749,6 +749,7 @@ public class TileConfluenceStone extends TileBase
         if (!worldObj.getChunkProvider()
             .chunkExists(x >> 4, z >> 4)) return false;
         if (!ClaimCheck.allowed(worldObj, x >> 4, z >> 4, ownerTeam())) return false;
+        if (worldObj.isAirBlock(x, y, z)) return true; // nothing there to break: the claim decides
         EntityPlayer p = asOwner();
         BlockEvent.BreakEvent ev = new BlockEvent.BreakEvent(
             x,
@@ -1108,8 +1109,7 @@ public class TileConfluenceStone extends TileBase
                     : com.valier.magic.confluence.item.ItemHeartstone.AGES[tier - 1].toUpperCase()));
         if (t.hasKey("Rite")) {
             String id = t.getString("Rite");
-            String key = "valiermagic.confluence.rite." + (id.startsWith("confluence.") ? id.substring(11) : id)
-                + ".name";
+            String key = riteNameKey(id);
             tip.add(tr("rite", net.minecraft.util.StatCollector.translateToLocal(key)));
             if (t.hasKey("Progress")) tip.add(tr("progress", pct(t.getDouble("Progress"))));
             NBTTagList l = t.getTagList("Lines", 8);
@@ -1129,6 +1129,14 @@ public class TileConfluenceStone extends TileBase
             tip.add(tr("owner", t.getString("Owner")));
         }
         super.wailaLines(t, tip, sneaking);
+    }
+
+    /**
+     * The lang key of a rite's name: Embers' {@code confluence.<x>}, else the school's {@code valiermagic.rite.<id>}.
+     */
+    public static String riteNameKey(String id) {
+        return id.startsWith("confluence.") ? "valiermagic.confluence.rite." + id.substring(11) + ".name"
+            : "valiermagic.rite." + id;
     }
 
     static String tr(String key, Object... args) {

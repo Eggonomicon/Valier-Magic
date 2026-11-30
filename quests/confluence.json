@@ -401,10 +401,11 @@
     {
       "key": "confluence.boss.cinder_warden",
       "name": "§5§lThe Cinder Warden",
-      "desc": "§eGoal:§r Call and defeat The Cinder Warden.\n\n1. Lay its Calling focus, an Ancient Motive Core, at night, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Cinder Warden is an Ancient Golem overfed with ember. It slams the ground and leaves it burning.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Warden's Heart, a tradeable trophy that the EV heartstone needs.\n\nCodex: Summoned bosses",
+      "desc": "§eGoal:§r Call and defeat The Cinder Warden.\n\n1. Call it with an Ancient Motive Core at a circle with this age's heartstone. The arena must be unclaimed land or your team's claims, on open ground.\n2. The Cinder Warden is an Ancient Golem overfed with ember. The ground around it burns; it slams and fires ember bolts. The world's fire cannot hurt it, but ember weapons can.\n3. Bosses ward against one art at a time: switch between ember and starlight when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Warden's Heart, a tradeable trophy that the EV heartstone needs.\n\nCodex: The Cinder Warden",
       "icon": {
-        "id": "valiermagic:heartstone",
-        "damage": 3
+        "id": "valiermagic:boss_trophy",
+        "damage": 0,
+        "count": 1
       },
       "x": 624,
       "y": 96,
@@ -418,8 +419,7 @@
             {
               "id": "valiermagic:boss_trophy",
               "damage": 0,
-              "ore": "trophyCinderWarden",
-              "pending": true
+              "ore": "trophyCinderWarden"
             }
           ],
           "consume": false
@@ -543,10 +543,11 @@
     {
       "key": "confluence.boss.starfallen_knight",
       "name": "§8§lThe Starfallen Knight",
-      "desc": "§eGoal:§r Call and defeat The Starfallen Knight.\n\n1. Lay its Calling focus, a Celestial crystal focus, under a full moon, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Starfallen Knight is a suit of armour moved by a fallen star. It blinks along starlight and is shielded at night.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Starfallen Crest, a tradeable trophy that the IV heartstone needs.\n\nCodex: Summoned bosses",
+      "desc": "§eGoal:§r Call and defeat The Starfallen Knight.\n\n1. Call it with a Celestial Focus, under a full moon at a circle with this age's heartstone. The arena must be unclaimed land or your team's claims, on open ground.\n2. The Starfallen Knight is a suit of armour moved by a fallen star. It blinks behind you, and at night only starlight bites fully.\n3. Bosses ward against one art at a time: switch between ember and starlight when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Starfallen Crest, a tradeable trophy that the IV heartstone needs.\n\nCodex: The Starfallen Knight",
       "icon": {
-        "id": "valiermagic:heartstone",
-        "damage": 4
+        "id": "valiermagic:boss_trophy",
+        "damage": 1,
+        "count": 1
       },
       "x": 768,
       "y": 96,
@@ -560,8 +561,7 @@
             {
               "id": "valiermagic:boss_trophy",
               "damage": 1,
-              "ore": "trophyStarfallenKnight",
-              "pending": true
+              "ore": "trophyStarfallenKnight"
             }
           ],
           "consume": false
@@ -696,10 +696,11 @@
     {
       "key": "confluence.boss.twin_lights",
       "name": "§9§lThe Twin Lights",
-      "desc": "§eGoal:§r Call and defeat The Twin Lights.\n\n1. Lay its Calling focus, one ember focus and one star focus, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Twin Lights is two bosses, one of each art. Each heals while the other lives, so bring both down together.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Twin Heart, a tradeable trophy that the LuV heartstone needs.\n\nCodex: Summoned bosses",
+      "desc": "§eGoal:§r Call and defeat The Twin Lights.\n\n1. Call it with an Ember Focus on the stone and a Star Focus on a plinth at a circle with this age's heartstone. The arena must be unclaimed land or your team's claims, on open ground.\n2. The Twin Lights is two bosses, one of each art. Each heals while the other lives: ember fells the star twin, starlight the ember twin.\n3. Bosses ward against one art at a time: switch between ember and starlight when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Twin Heart, a tradeable trophy that the LuV heartstone needs.\n\nCodex: The Twin Lights",
       "icon": {
-        "id": "valiermagic:heartstone",
-        "damage": 5
+        "id": "valiermagic:boss_trophy",
+        "damage": 2,
+        "count": 1
       },
       "x": 912,
       "y": 96,
@@ -713,8 +714,7 @@
             {
               "id": "valiermagic:boss_trophy",
               "damage": 2,
-              "ore": "trophyTwinLights",
-              "pending": true
+              "ore": "trophyTwinLights"
             }
           ],
           "consume": false
@@ -839,10 +839,11 @@
     {
       "key": "confluence.boss.hollow_colossus",
       "name": "§d§lThe Hollow Colossus",
-      "desc": "§eGoal:§r Call and defeat The Hollow Colossus.\n\n1. Lay its Calling focus, a broken automaton core, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Hollow Colossus is a giant automaton gone wrong: slow, with weak spots that open on its core.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Colossus Gear, a tradeable trophy that the ZPM heartstone needs.\n\nCodex: Summoned bosses",
+      "desc": "§eGoal:§r Call and defeat The Hollow Colossus.\n\n1. Call it with a Broken Automaton Core at a circle with this age's heartstone. The arena must be unclaimed land or your team's claims, on open ground.\n2. The Hollow Colossus is a giant automaton gone wrong. Strike when its core opens: every fifteen seconds, for five.\n3. Bosses ward against one art at a time: switch between ember and starlight when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Colossus Gear, a tradeable trophy that the ZPM heartstone needs.\n\nCodex: The Hollow Colossus",
       "icon": {
-        "id": "valiermagic:heartstone",
-        "damage": 6
+        "id": "valiermagic:boss_trophy",
+        "damage": 3,
+        "count": 1
       },
       "x": 1056,
       "y": 96,
@@ -856,8 +857,7 @@
             {
               "id": "valiermagic:boss_trophy",
               "damage": 3,
-              "ore": "trophyHollowColossus",
-              "pending": true
+              "ore": "trophyHollowColossus"
             }
           ],
           "consume": false
@@ -982,10 +982,11 @@
     {
       "key": "confluence.boss.dissonant",
       "name": "§c§lThe Dissonant",
-      "desc": "§eGoal:§r Call and defeat The Dissonant.\n\n1. Lay its Calling focus, an unbalanced focus pair, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Dissonant is unbalanced magic. Its shield takes only the art it is not using.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Dissonant Shard, a tradeable trophy that the UV heartstone needs.\n\nCodex: Summoned bosses",
+      "desc": "§eGoal:§r Call and defeat The Dissonant.\n\n1. Call it with an Unbalanced Focus on the stone and another on a plinth at a circle with this age's heartstone. The arena must be unclaimed land or your team's claims, on open ground.\n2. The Dissonant is unbalanced magic. Its own art does nothing to it; use the other one.\n3. Bosses ward against one art at a time: switch between ember and starlight when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Dissonant Shard, a tradeable trophy that the UV heartstone needs.\n\nCodex: The Dissonant",
       "icon": {
-        "id": "valiermagic:heartstone",
-        "damage": 7
+        "id": "valiermagic:boss_trophy",
+        "damage": 4,
+        "count": 1
       },
       "x": 1200,
       "y": 96,
@@ -999,8 +1000,7 @@
             {
               "id": "valiermagic:boss_trophy",
               "damage": 4,
-              "ore": "trophyDissonant",
-              "pending": true
+              "ore": "trophyDissonant"
             }
           ],
           "consume": false
@@ -1125,10 +1125,11 @@
     {
       "key": "confluence.boss.starless",
       "name": "§3§lThe Starless",
-      "desc": "§eGoal:§r Call and defeat The Starless.\n\n1. Lay its Calling focus, a Starmetal lens focus, on a moonless night, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Starless is a dark that eats starlight. Keep the arena lit.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Starless Core, a tradeable trophy that the UHV heartstone needs.\n\nCodex: Summoned bosses",
+      "desc": "§eGoal:§r Call and defeat The Starless.\n\n1. Call it with a Starmetal Lens Focus, on a moonless night at a circle with this age's heartstone. The arena must be unclaimed land or your team's claims, on open ground.\n2. The Starless is a dark that eats starlight. Keep the arena lit: in the dark it heals and shrugs off blows.\n3. Bosses ward against one art at a time: switch between ember and starlight when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Starless Core, a tradeable trophy that the UHV heartstone needs.\n\nCodex: The Starless",
       "icon": {
-        "id": "valiermagic:heartstone",
-        "damage": 8
+        "id": "valiermagic:boss_trophy",
+        "damage": 5,
+        "count": 1
       },
       "x": 1344,
       "y": 96,
@@ -1142,8 +1143,7 @@
             {
               "id": "valiermagic:boss_trophy",
               "damage": 5,
-              "ore": "trophyStarless",
-              "pending": true
+              "ore": "trophyStarless"
             }
           ],
           "consume": false
@@ -1268,10 +1268,11 @@
     {
       "key": "confluence.boss.aurora_serpent",
       "name": "§4§lThe Aurora Serpent",
-      "desc": "§eGoal:§r Call and defeat The Aurora Serpent.\n\n1. Lay its Calling focus, an Aurora focus, under open sky, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Aurora Serpent is a sky wyrm. The fight is in the air.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Aurora Scale, a tradeable trophy that the UEV heartstone needs.\n\nCodex: Summoned bosses",
+      "desc": "§eGoal:§r Call and defeat The Aurora Serpent.\n\n1. Call it with an Aurora Focus, under open sky at a circle with this age's heartstone. The arena must be unclaimed land or your team's claims, on open ground.\n2. The Aurora Serpent is a sky wyrm. It circles high and dives: fight it in the air, or when it dives.\n3. Bosses ward against one art at a time: switch between ember and starlight when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Aurora Scale, a tradeable trophy that the UEV heartstone needs.\n\nCodex: The Aurora Serpent",
       "icon": {
-        "id": "valiermagic:heartstone",
-        "damage": 9
+        "id": "valiermagic:boss_trophy",
+        "damage": 6,
+        "count": 1
       },
       "x": 1488,
       "y": 96,
@@ -1285,8 +1286,7 @@
             {
               "id": "valiermagic:boss_trophy",
               "damage": 6,
-              "ore": "trophyAuroraSerpent",
-              "pending": true
+              "ore": "trophyAuroraSerpent"
             }
           ],
           "consume": false
@@ -1367,10 +1367,11 @@
     {
       "key": "confluence.boss.forge_father",
       "name": "§5§lThe Forge-Father",
-      "desc": "§eGoal:§r Call and defeat The Forge-Father.\n\n1. Lay its Calling focus, a Reawakened Motive Core, at a circle with this age's heartstone and begin the Calling. The arena must be unclaimed land or your own claim, on open ground.\n2. The Forge-Father is the spirit of the old dwarven smith-king of the Embers lore.\n3. Bosses ward against one art at a time: switch between ember and star attacks when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Forge-Father's Hammerhead, a tradeable trophy that the UIV heartstone needs.\n\nCodex: Summoned bosses",
+      "desc": "§eGoal:§r Call and defeat The Forge-Father.\n\n1. Call it with a Reawakened Motive Core at a circle with this age's heartstone. The arena must be unclaimed land or your team's claims, on open ground.\n2. The Forge-Father is the spirit of the old dwarven smith-king. It wakes Ancient Golems, and at half health it rages.\n3. Bosses ward against one art at a time: switch between ember and starlight when your blows stop biting. Players without either art can still win, more slowly.\n4. It drops the Forge-Father's Hammerhead, a tradeable trophy that the UIV heartstone needs.\n\nCodex: The Forge-Father",
       "icon": {
-        "id": "valiermagic:heartstone",
-        "damage": 10
+        "id": "valiermagic:boss_trophy",
+        "damage": 7,
+        "count": 1
       },
       "x": 1632,
       "y": 96,
@@ -1384,8 +1385,7 @@
             {
               "id": "valiermagic:boss_trophy",
               "damage": 7,
-              "ore": "trophyForgeFather",
-              "pending": true
+              "ore": "trophyForgeFather"
             }
           ],
           "consume": false
@@ -1458,6 +1458,217 @@
               "id": "dreamcraft:CoinDarkWizardIV",
               "damage": 0,
               "count": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.under_one_sky",
+      "name": "§2§lUnder One Sky",
+      "desc": "§eGoal:§r Make the starlight half of a ring.\n\n1. Craft 8 Rock Crystal Star Inlays: glass panes round a Rock Crystal, with steel plates.\n2. Half of every ring is starlight. Each star inlay that sees the sky gathers starlight for the stone at night; rings III and up need Starmetal Star Inlays.\n\nCodex: Star Inlays",
+      "icon": {
+        "id": "valiermagic:star_inlay",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 216,
+      "y": 144,
+      "requires": [
+        "gtnh:88",
+        "starlight.discovery"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:star_inlay",
+              "damage": 0,
+              "count": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.rainmaker",
+      "name": "§8§lRainmaker",
+      "desc": "§eGoal:§r Call the weather.\n\n1. Make a Weathercall Focus (clear, rain or storm) in an EV assembler and lay it on the stone.\n2. The Working sets the weather over the whole dimension for 10 to 20 minutes. It can run once every 20 minutes per dimension, and operators can turn it off.\n\nCodex: Weathercall",
+      "icon": {
+        "id": "valiermagic:rite_focus",
+        "damage": 8,
+        "count": 1
+      },
+      "x": 720,
+      "y": 144,
+      "requires": [
+        "confluence.heartstone_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_focus",
+              "damage": 8
+            },
+            {
+              "id": "valiermagic:rite_focus",
+              "damage": 9
+            },
+            {
+              "id": "valiermagic:rite_focus",
+              "damage": 10
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.skyward",
+      "name": "§8§lAbove the Rooftops",
+      "desc": "§eGoal:§r Fly near your circle.\n\n1. Make a Skyward Focus and run the Vigil: your team flies within 32 blocks of the stone.\n2. Leave the zone and you float down safely.\n\nCodex: Skyward",
+      "icon": {
+        "id": "valiermagic:rite_focus",
+        "damage": 13,
+        "count": 1
+      },
+      "x": 768,
+      "y": 192,
+      "requires": [
+        "confluence.heartstone_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_focus",
+              "damage": 13
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.turn_of_day",
+      "name": "§9§lTurn of the Day",
+      "desc": "§eGoal:§r Move the dimension on to dawn or dusk.\n\n1. Make a Dawncall or a Duskcall Focus and run the Working under open sky.\n2. Time only ever moves forward, once every 30 minutes per dimension; operators can turn it off.\n\nCodex: Dawncall and Duskcall",
+      "icon": {
+        "id": "valiermagic:rite_focus",
+        "damage": 11,
+        "count": 1
+      },
+      "x": 864,
+      "y": 144,
+      "requires": [
+        "confluence.ring_3"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_focus",
+              "damage": 11
+            },
+            {
+              "id": "valiermagic:rite_focus",
+              "damage": 12
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confluence.whole_sky",
+      "name": "§c§lThe Whole Sky at Once",
+      "desc": "§eGoal:§r Hold a Constellation Vigil.\n\n1. Make a Constellation Vigil Focus and lay constellation gems on the plinths.\n2. Each gem works as its Ritual Pedestal ritual over the whole reach, at night while its constellation is up. Nothing changes in other teams' claims.\n\nCodex: The Constellation Vigil",
+      "icon": {
+        "id": "valiermagic:rite_focus",
+        "damage": 14,
+        "count": 1
+      },
+      "x": 1152,
+      "y": 144,
+      "requires": [
+        "confluence.ring_4"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:rite_focus",
+              "damage": 14
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
             }
           ]
         }

@@ -19,6 +19,7 @@ import com.valier.magic.confluence.RingShape;
 import com.valier.magic.confluence.RiteInfo;
 import com.valier.magic.confluence.RiteKind;
 import com.valier.magic.confluence.item.ItemHeartstone;
+import com.valier.magic.confluence.tile.TileConfluenceStone;
 
 import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.NEIServerUtils;
@@ -173,7 +174,7 @@ public final class ConfluenceNei extends TemplateRecipeHandler {
     public void drawExtras(int recipe) {
         Cached c = (Cached) arecipes.get(recipe);
         IRite r = c.rite;
-        String name = StatCollector.translateToLocal("valiermagic.confluence.rite." + shortId(r) + ".name");
+        String name = StatCollector.translateToLocal(TileConfluenceStone.riteNameKey(r.id()));
         GuiDraw.drawStringC(name, 83, 60, 0x404040, false);
         String kind = StatCollector.translateToLocal(
             "valiermagic.confluence.kind." + r.kind()

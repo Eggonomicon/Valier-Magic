@@ -109,6 +109,7 @@ public final class ConfluenceResearch {
             } else pages.add(Page.note("valiermagic.research.confluence.heartstone.later"));
             r.pages(pages.toArray(new Page[0]));
         }
+        sorcery();
         // Embers' rites: rows 5 and 6 by age
         Map<Integer, Integer> used = new HashMap<>();
         for (IRite rite : ConfluenceRites.all()) {
@@ -127,6 +128,85 @@ public final class ConfluenceResearch {
                     Page.item(cr.sigilStack(), "valiermagic.confluence.rite." + cr.name() + ".tip"),
                     Page.recipe(cr.sigilStack()));
         }
+    }
+
+    /**
+     * Sorcery's 1.1 pieces on the tab (its texts, Embers' layout): star inlays beside the circle, the sky rites on row
+     * 7,
+     * the Callings and the bosses (hidden until called) on row 9. Skipped in a build without Sorcery.
+     */
+    static void sorcery() {
+        net.minecraft.item.Item focus = cpw.mods.fml.common.registry.GameRegistry.findItem("valiermagic", "rite_focus");
+        net.minecraft.item.Item trophy = cpw.mods.fml.common.registry.GameRegistry
+            .findItem("valiermagic", "boss_trophy");
+        net.minecraft.block.Block star = cpw.mods.fml.common.registry.GameRegistry
+            .findBlock("valiermagic", "star_inlay");
+        if (focus == null || trophy == null || star == null) return;
+        entry("star_inlays", col(1) + 1, 3, new ItemStack(star)).requires(P + "circles")
+            .unlock(Unlock.crafted(new ItemStack(star, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE)))
+            .pages(
+                text("star_inlays", 1),
+                Page.recipe(new ItemStack(star, 1, 0)),
+                Page.recipe(new ItemStack(star, 1, 1)));
+        sky("clearsky", 3, 0, new ItemStack(focus, 1, 7), new String[] { P + "star_inlays" }, "sorcery.clearsky");
+        sky(
+            "weathercall",
+            4,
+            0,
+            new ItemStack(focus, 1, 9),
+            new String[] { P + "clearsky" },
+            "sorcery.weathercall.clear",
+            "sorcery.weathercall.rain",
+            "sorcery.weathercall.storm");
+        sky("skyward", 4, 1, new ItemStack(focus, 1, 13), new String[] { P + "weathercall" }, "sorcery.skyward");
+        sky(
+            "timecall",
+            5,
+            0,
+            new ItemStack(focus, 1, 11),
+            new String[] { P + "weathercall" },
+            "sorcery.dawncall",
+            "sorcery.duskcall");
+        sky(
+            "constellation_vigil",
+            7,
+            0,
+            new ItemStack(focus, 1, 14),
+            new String[] { P + "timecall", "sorcery.rituals" },
+            "sorcery.constellation_vigil");
+        entry("callings", col(3), 9, new ItemStack(trophy, 1, 0)).requires(P + "ring_2")
+            .unlock(Unlock.event("confluence.boss.cinder_warden.called"), Unlock.gtTier(3))
+            .pages(text("callings", 1), text("callings", 2));
+        String[] bosses = { "cinder_warden", "starfallen_knight", "twin_lights", "hollow_colossus", "dissonant",
+            "starless", "aurora_serpent", "forge_father" };
+        int[] focusMeta = { -1, 0, 1, 3, 4, 5, 6, -1 };
+        String prev = P + "callings";
+        for (int i = 0; i < bosses.length; i++) {
+            String id = "boss." + bosses[i];
+            int t = 3 + i;
+            ItemStack calledWith = i == 0 ? new ItemStack(com.valier.magic.embers.Content.ancientMotiveCore)
+                : focusMeta[i] >= 0 ? new ItemStack(focus, 1, focusMeta[i])
+                    : new ItemStack(com.valier.magic.embers.uev.UevContent.reawakenedCore);
+            entry(id, col(t) + (i == 0 ? 1 : 0), 9, new ItemStack(trophy, 1, i)).requires(prev)
+                .unlock(
+                    Unlock.event("confluence.boss." + bosses[i] + ".called"),
+                    Unlock.event("confluence.boss." + bosses[i]))
+                .hidden()
+                .pages(
+                    text(id, 1),
+                    Page.item(calledWith, "valiermagic.research.confluence." + id + ".called"),
+                    Page.item(new ItemStack(trophy, 1, i), "valiermagic.research.confluence." + id + ".trophy"));
+            prev = P + id;
+        }
+    }
+
+    static void sky(String id, int t, int dc, ItemStack icon, String[] parents, String... rites) {
+        Unlock[] u = new Unlock[rites.length + 1];
+        for (int i = 0; i < rites.length; i++) u[i] = Unlock.event("confluence.rite." + rites[i]);
+        u[rites.length] = Unlock.gtTier(t);
+        entry(id, col(t) + dc, 7, icon).requires(parents)
+            .unlock(u)
+            .pages(text(id, 1), Page.recipe(icon));
     }
 
     /** A page drawing ring n round its stone. */

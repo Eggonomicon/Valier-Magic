@@ -141,22 +141,17 @@ public final class RingShape {
         List<Integer> rest = new ArrayList<>();
         for (int i = 0; i < n; i++) if (kind[i] == null) rest.add(i);
         int m = rest.size();
-        if (b >= 2) {
-            // eight joints evenly through the rest; the arcs lie between them
-            int[] joint = new int[8];
-            for (int j = 0; j < 8; j++) {
-                joint[j] = (int) Math.round(j * m / 8.0);
-                kind[rest.get(joint[j])] = Kind.JOINT;
-            }
-            for (int j = 0; j < 8; j++) {
-                int from = joint[j] + 1, to = j < 7 ? joint[j + 1] : m;
-                for (int q = from; q < to; q++) kind[rest.get(q)] = j % 2 == 0 ? Kind.EMBER : Kind.STAR;
-            }
-        } else {
-            for (int j = 0; j < 8; j++) {
-                int from = (int) Math.round(j * m / 8.0), to = (int) Math.round((j + 1) * m / 8.0);
-                for (int q = from; q < to; q++) kind[rest.get(q)] = j % 2 == 0 ? Kind.EMBER : Kind.STAR;
-            }
+        // the inlay cells split into 8 arcs, alternately ember and star; extra cells go out in ember/star pairs
+        // (arcs 0, 1, 4, 5, 2, 3, 6, 7), so a band is always half of each art
+        int joints = b >= 2 ? 8 : 0, inlays = m - joints;
+        int[] len = new int[8];
+        int[] order = { 0, 1, 4, 5, 2, 3, 6, 7 };
+        for (int j = 0; j < 8; j++) len[j] = inlays / 8;
+        for (int e = 0; e < inlays % 8; e++) len[order[e]]++;
+        int q = 0;
+        for (int j = 0; j < 8; j++) {
+            if (joints > 0) kind[rest.get(q++)] = Kind.JOINT;
+            for (int c = 0; c < len[j]; c++) kind[rest.get(q++)] = j % 2 == 0 ? Kind.EMBER : Kind.STAR;
         }
         List<Cell> out = new ArrayList<>();
         for (int i = 0; i < n; i++) out.add(new Cell(cells.get(i)[0], cells.get(i)[1], b, kind[i], index[i]));
