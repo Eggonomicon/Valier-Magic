@@ -34,6 +34,7 @@ public final class SorceryModule implements Module {
         SorceryConfig.load(config);
         ValierSorcery.proxy = makeProxy(event.getSide());
         com.valier.magic.sorcery.fluid.SorceryFluids.register(); // liquid starlight: fluid, block, bucket
+        com.valier.magic.sorcery.fluid.StarFractions.register(); // 1.2: the Dawn, Dusk and Midnight Fractions
         SorceryBlocks.register();
         SorceryItems.register();
         com.valier.magic.sorcery.crops.SorceryCrops.preInit(); // 1.2: storage blocks' ore names, the CropsNH crops
@@ -85,6 +86,7 @@ public final class SorceryModule implements Module {
             com.valier.magic.sorcery.socket.SorcerySockets.gregTechRecipes();
         com.valier.magic.sorcery.world.OreFeatures.resolveHosts();
         com.valier.magic.sorcery.crops.SorceryCrops.postInit(); // storage blocks, slivers, oreberry smelting
+        com.valier.magic.sorcery.fluid.StarFractions.recipes(); // GT distillation of liquid starlight
         com.valier.magic.sorcery.codex.SorceryResearch.register(); // the codex's Basics and Sorcery tabs
     }
 

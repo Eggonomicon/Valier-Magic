@@ -56,6 +56,7 @@ public final class SelfTest {
         SelfTests.register("sorcery.kindling", () -> new Step(KindlingTest::run)); // 1.1.1: Confluence Kindling
         SelfTests.register("sorcery.crops", () -> new Step(CropTest::run)); // 1.2: CropsNH crops
         SelfTests.register("sorcery.elixirs", () -> new Step(ElixirTest::run)); // 1.2: star elixir effects
+        SelfTests.register("sorcery.fractions", () -> new Step(FractionTest::run)); // 1.2: GT starlight distillation
         com.valier.magic.sorcery.confluence.test.ConfluenceSorceryTests.register(); // sorcery.c11.*: 1.1 circles
         LiveCopyTests.register(); // live.*: only with -Dvaliermagic.livecopy=true, on a copy of Valier's world
     }

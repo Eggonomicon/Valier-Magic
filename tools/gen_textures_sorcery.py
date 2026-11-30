@@ -707,6 +707,32 @@ def boon_icons():
         img.save(os.path.join(out, 'sorcery_' + name + '.png'))
 
 
+def star_fractions():
+    """The fractions of liquid starlight (still and flowing, 16 x 16) and the Stardust item."""
+    for name, base, glint, seed in (('dawnfraction', (246, 213, 138), (255, 246, 214), 761),
+                                    ('duskfraction', (138, 123, 224), (214, 206, 255), 762),
+                                    ('midnightfraction', (42, 47, 110), (150, 160, 240), 763)):
+        for kind, sd in (('still', 0), ('flow', 1)):
+            img = noise_img(16, base, 0.12, seed * 3 + sd)
+            px = img.load()
+            rnd = random.Random(seed * 7 + sd)
+            for _ in range(9):
+                x, y = rnd.randrange(16), rnd.randrange(16)
+                px[x, y] = glint + (255,)
+            if kind == 'flow':  # streaks downwards
+                for x in range(0, 16, 4):
+                    for y in range(16):
+                        px[x, y] = mix(px[x, y], glint + (255,), 0.25)
+            save(img, 'blocks', name + '_' + kind + '.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    rnd = random.Random(764)
+    for _ in range(26):
+        x, y = rnd.randrange(3, 13), rnd.randrange(6, 14)
+        px[x, y] = rnd.choice(((210, 220, 255, 255), (150, 160, 240, 255), (246, 213, 138, 255), (255, 255, 255, 255)))
+    save(img, 'items', 'stardust.png')
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -1001,6 +1027,7 @@ def main():
     luv_machines()
     crops()
     boon_icons()
+    star_fractions()
     astral_gateway()
     endgame()
     star()

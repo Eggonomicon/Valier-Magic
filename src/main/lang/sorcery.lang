@@ -295,3 +295,9 @@ valiermagic.boon.sorcery.frost_ward=Frost Ward
 valiermagic.boon.sorcery.long_reach=Long Reach
 valiermagic.boon.sorcery.quiet_step=Quiet Step
 valiermagic.boon.sorcery.creature_sight=Creature Sight
+
+# 1.2: GT distillation of liquid starlight
+fluid.valiersorcery.dawnfraction=Dawn Fraction
+fluid.valiersorcery.duskfraction=Dusk Fraction
+fluid.valiersorcery.midnightfraction=Midnight Fraction
+item.valiersorcery.stardust.name=Stardust

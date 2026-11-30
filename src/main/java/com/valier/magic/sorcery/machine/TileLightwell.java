@@ -112,6 +112,7 @@ public class TileLightwell extends TileEntity
             return 400 + 2 * (p == null ? 200 : p.size);
         }
         if (s.getItem() == SorceryItems.component && s.getItemDamage() == ItemComponent.AQUAMARINE) return 250;
+        if (s.getItem() == SorceryItems.component && s.getItemDamage() == ItemComponent.STARDUST) return 80; // 1.2
         return 0;
     }
 
