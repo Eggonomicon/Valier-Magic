@@ -45,11 +45,17 @@ public final class AthanorContent {
 
     public static void register() {
         casing = tab(Content.block(new BlockPart("athanor_casing", Material.iron, "athanor_casing"), null));
-        coil = tab(Content.block(new BlockCoil(), ItemBlockNamed.class));
-        controller = tab(Content.block(new BlockController(), null));
+        coil = tab(Content.block(new BlockCoil("athanor_coil"), ItemBlockNamed.class));
+        controller = tab(Content.block(new BlockController("athanor"), null));
         hatch = tab(Content.block(new BlockHatch(), ItemBlockNamed.class));
-        anima = ConfluenceContentHelper.item("anima");
-        emberglass = ConfluenceContentHelper.item("emberglass");
+        anima = tab(
+            Content.item(
+                new Item().setUnlocalizedName("valiermagic.anima")
+                    .setTextureName("valiermagic:confluence/anima")));
+        emberglass = tab(
+            Content.item(
+                new Item().setUnlocalizedName("valiermagic.emberglass")
+                    .setTextureName("valiermagic:confluence/emberglass")));
         kindledCore = tab(Content.item(new com.valier.magic.confluence.item.ItemMeta("kindled_core", "core_", COILS) {
 
             @Override
@@ -117,8 +123,8 @@ public final class AthanorContent {
 
         private IIcon[] icons;
 
-        public BlockCoil() {
-            super("athanor_coil", Material.iron, "athanor_coil_dawnstone");
+        public BlockCoil(String name) {
+            super(name, Material.iron, "athanor_coil_dawnstone");
             setLightLevel(0.4f);
         }
 
@@ -155,9 +161,9 @@ public final class AthanorContent {
 
         private IIcon front, side;
 
-        public BlockController() {
+        public BlockController(String name) {
             super(Material.iron);
-            setBlockName("valiermagic.athanor");
+            setBlockName("valiermagic." + name);
             setHardness(4f);
             setResistance(20f);
             setStepSound(soundTypeMetal);
@@ -175,7 +181,10 @@ public final class AthanorContent {
             int l = MathHelper.floor_double(by.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
             int facing = l == 0 ? 2 : l == 1 ? 5 : l == 2 ? 3 : 4; // faces the player
             w.setBlockMetadataWithNotify(x, y, z, facing, 2);
-            if (w.getTileEntity(x, y, z) instanceof TileAthanor t) t.structureChanged();
+            if (w.getTileEntity(x, y, z) instanceof TileAthanor t) {
+                if (by instanceof net.minecraft.entity.player.EntityPlayer p) t.owner = p.getUniqueID();
+                t.structureChanged();
+            }
         }
 
         @Override
@@ -266,17 +275,6 @@ public final class AthanorContent {
         @SideOnly(Side.CLIENT)
         public IIcon getIcon(int side, int meta) {
             return icons[Math.min(meta, icons.length - 1)];
-        }
-    }
-
-    /** Plain items with a confluence texture. */
-    static final class ConfluenceContentHelper {
-
-        static Item item(String name) {
-            return tab(
-                Content.item(
-                    new Item().setUnlocalizedName("valiermagic." + name)
-                        .setTextureName("valiermagic:confluence/" + name)));
         }
     }
 

@@ -1,0 +1,565 @@
+{
+ "line": "valiermagic_confluence",
+ "quests": [
+  {
+   "key": "alchemy.athanor",
+   "name": "§6§lThe Alchemist's Furnace",
+   "desc": "§eGoal:§r Build an Athanor.\n\n1. Make the LV Athanor Coil in a GT assembler (steel and Dawnstone plates, an LV circuit). You need eight.\n2. Craft the controller and casings. Behind the controller: a floor of casings, a ring of eight coils round an empty heart, a roof of casings. The Codex page shows it layer by layer, and a hologram projector builds it.\n3. Swap casings for hatches: an input bus, an output bus, and an Ember Receptor or Kindling Hatch for power.\n\nCodex: The Athanor",
+   "icon": {
+    "id": "valiermagic:athanor",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 216,
+   "y": 288,
+   "requires": [
+    "confluence.first_quintessence"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:athanor",
+       "damage": 0
+      },
+      {
+       "id": "valiermagic:athanor_coil",
+       "damage": 0,
+       "count": 8
+      },
+      {
+       "id": "valiermagic:athanor_casing",
+       "damage": 0,
+       "count": 10
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 4
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.calcination",
+   "name": "§6Salt of the Earth",
+   "desc": "§eGoal:§r Calcine a metal into its ember aspect.\n\n1. Put programmed circuit 2 in an input bus: the Athanor calcines.\n2. Four iron, copper, lead, silver or Dawnstone dusts make one salt of that aspect.\n\nCodex: Calcination",
+   "icon": {
+    "id": "valiermagic:aspect_salt",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 264,
+   "y": 336,
+   "requires": [
+    "alchemy.athanor"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:aspect_salt",
+       "damage": 0
+      },
+      {
+       "id": "valiermagic:aspect_salt",
+       "damage": 1
+      },
+      {
+       "id": "valiermagic:aspect_salt",
+       "damage": 2
+      },
+      {
+       "id": "valiermagic:aspect_salt",
+       "damage": 3
+      },
+      {
+       "id": "valiermagic:aspect_salt",
+       "damage": 4
+      }
+     ],
+     "consume": false,
+     "anyOne": true
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.fusion",
+   "name": "§6Fusion at Scale",
+   "desc": "§eGoal:§r Run Fusion in the Athanor.\n\n1. Programmed circuit 1: the Athanor makes 144 mB of Quintessence a parallel every five seconds.\n2. Keep its ember and starlight steady: a Fusion run cut short is lost as sparks.\n\nCodex: Fusion in the Athanor",
+   "icon": {
+    "id": "valiermagic:quintessence_crystal",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 312,
+   "y": 288,
+   "requires": [
+    "alchemy.athanor"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.emberglass",
+   "name": "§6§lGlass of Embers",
+   "desc": "§eGoal:§r Make Emberglass by Conjunction.\n\n1. Programmed circuit 4: the Athanor joins aspects with Quintessence.\n2. Four glass, a Dawnstone salt and 50 mB of Quintessence make four Emberglass.\n\nCodex: Conjunction",
+   "icon": {
+    "id": "valiermagic:emberglass",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 408,
+   "y": 288,
+   "requires": [
+    "alchemy.calcination",
+    "confluence.heartstone_mv"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:emberglass",
+       "damage": 0,
+       "count": 4
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 5
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.coils",
+   "name": "§6A Second Coil",
+   "desc": "§eGoal:§r Join eight Duskmetal Athanor Coils.\n\n1. Each coil is the one below it, joined with its age's plates, alloy and circuit.\n2. All of an Athanor's coils must be of one age; better coils open recipes and more parallels.\n\nCodex: Athanor Coils",
+   "icon": {
+    "id": "valiermagic:athanor_coil",
+    "damage": 1,
+    "count": 1
+   },
+   "x": 456,
+   "y": 336,
+   "requires": [
+    "alchemy.emberglass"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:athanor_coil",
+       "damage": 1,
+       "count": 8
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.essences",
+   "name": "§6The First Essence",
+   "desc": "§eGoal:§r Brew an essence.\n\n1. Distil a star salt (Sorcery's Distillation) and calcine an ember salt.\n2. The Conjoining Vessel brews them with water into 500 mB of essence; the Athanor makes 1,000 mB with salt dust and Quintessence.\n3. Fill a Confluence Ampoule and drink. Sneak and use it to splash your team.\n\nCodex: Essences",
+   "icon": {
+    "id": "valiermagic:confluence_ampoule",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 456,
+   "y": 288,
+   "requires": [
+    "alchemy.emberglass"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:conjoining_vessel",
+       "damage": 0
+      },
+      {
+       "id": "valiermagic:confluence_ampoule",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.kindled_core",
+   "name": "§6A Kindled Heart",
+   "desc": "§eGoal:§r Join a Kindled Core.\n\n1. Four plates of an age's alloy and two salts of one ember aspect, by Conjunction.\n\nCodex: Conjunction",
+   "icon": {
+    "id": "valiermagic:kindled_core",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 504,
+   "y": 336,
+   "requires": [
+    "alchemy.emberglass"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:kindled_core",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.oils",
+   "name": "§6Oiled Blades",
+   "desc": "§eGoal:§r Make Essence Oils.\n\n1. Join 250 mB of an essence with Emberglass: four oils.\n2. Use an oil from your hotbar to oil the weapon in the slot to its right: 64 hits carry its star aspect.\n\nCodex: Essences",
+   "icon": {
+    "id": "valiermagic:essence_oil",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 504,
+   "y": 288,
+   "requires": [
+    "alchemy.essences"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:essence_oil",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizard",
+       "damage": 0,
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.anima",
+   "name": "§6§lAnima",
+   "desc": "§eGoal:§r Join Anima.\n\n1. On HV coils, an Aevitas salt and a Silver salt make two Anima.\n\nCodex: Anima",
+   "icon": {
+    "id": "valiermagic:anima",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 576,
+   "y": 288,
+   "requires": [
+    "confluence.ring_2",
+    "alchemy.kindled_core"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:anima",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 6
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.censer",
+   "name": "§6Sweet Smoke",
+   "desc": "§eGoal:§r Build a Vapour Censer.\n\n1. Pipe an essence in and feed it ember. Every 20 seconds it gives the essence to your team within 8 blocks.\n2. With nobody near, it spends nothing.\n\nCodex: The Vapour Censer",
+   "icon": {
+    "id": "valiermagic:vapour_censer",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 576,
+   "y": 336,
+   "requires": [
+    "alchemy.essences",
+    "confluence.ring_2"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:vapour_censer",
+       "damage": 0
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.infusion",
+   "name": "§6Written in the Steel",
+   "desc": "§eGoal:§r Infuse a tool, weapon or armour.\n\n1. Lay it on the stone of a ring II circle, two aspect salts on the plinths, and run the Infusion Working.\n2. Two of one ember salt: Iron Sturdy, Copper Conductive, Lead Heavy, Silver Hallowed, Dawnstone Kindling.\n3. Four Lead salts unbind the last infusion.\n\nCodex: Infusion",
+   "icon": {
+    "id": "valiermagic:aspect_salt",
+    "damage": 3,
+    "count": 1
+   },
+   "x": 624,
+   "y": 288,
+   "requires": [
+    "alchemy.anima"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.self_infusion",
+   "name": "§6Emberblood",
+   "desc": "§eGoal:§r Take a self-infusion.\n\n1. Anima on the stone, two salts on the plinths, and you standing on the stone alone.\n2. Two Dawnstone salts: Emberblood, fire and lava can't hurt you. One slot per age from HV.\n\nCodex: Self-infusion",
+   "icon": {
+    "id": "valiermagic:anima",
+    "damage": 0,
+    "count": 1
+   },
+   "x": 624,
+   "y": 336,
+   "requires": [
+    "alchemy.infusion"
+   ],
+   "tasks": [
+    {
+     "type": "checkbox"
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardI",
+       "damage": 0,
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alchemy.grand_athanor",
+   "name": "§6§lThe Grand Athanor",
+   "desc": "§eGoal:§r Build a Grand Athanor.\n\n1. Forty-eight LuV coils: three rings of sixteen round an empty 3x3 heart, casings above and below.\n2. It runs four times the parallels. A hologram projector builds it from stack size 14.\n\nCodex: The Grand Athanor",
+   "icon": {
+    "id": "valiermagic:athanor_coil",
+    "damage": 5,
+    "count": 1
+   },
+   "x": 1008,
+   "y": 288,
+   "requires": [
+    "confluence.heartstone_luv",
+    "alchemy.coils"
+   ],
+   "tasks": [
+    {
+     "type": "retrieval",
+     "items": [
+      {
+       "id": "valiermagic:athanor_coil",
+       "damage": 5,
+       "count": 48
+      }
+     ],
+     "consume": false
+    }
+   ],
+   "rewards": [
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "enhancedlootbags:lootbag",
+       "damage": 41
+      }
+     ]
+    },
+    {
+     "type": "item",
+     "items": [
+      {
+       "id": "dreamcraft:CoinDarkWizardIII",
+       "damage": 0,
+       "count": 5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

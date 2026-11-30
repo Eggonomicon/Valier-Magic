@@ -104,9 +104,25 @@ public class TileAthanor extends TileBase implements IAthanorView {
         if (!formed) {
             coil = 0;
             hatches.clear();
+            byKind.clear();
             lens = null;
         }
-        if (was != formed) syncSoon();
+        if (was != formed) {
+            syncSoon();
+            if (formed) codexForOwner(grand ? "confluence.athanor.grand" : "confluence.athanor.formed");
+        }
+    }
+
+    /** A Codex event for the owner, if they are online. */
+    void codexForOwner(String event) {
+        if (owner == null || worldObj == null || worldObj.isRemote) return;
+        net.minecraft.server.MinecraftServer srv = net.minecraft.server.MinecraftServer.getServer();
+        if (srv == null) return;
+        for (Object o : srv.getConfigurationManager().playerEntityList)
+            if (o instanceof net.minecraft.entity.player.EntityPlayerMP p && owner.equals(p.getUniqueID())) {
+                com.valier.magic.codex.Codex.event(p, event);
+                return;
+            }
     }
 
     private boolean check(boolean big) {

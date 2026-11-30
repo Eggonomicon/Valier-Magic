@@ -110,6 +110,7 @@ public final class ConfluenceResearch {
             r.pages(pages.toArray(new Page[0]));
         }
         sorcery();
+        AlchemyResearch.register(); // 1.2
         // Embers' rites: rows 5 and 6 by age
         Map<Integer, Integer> used = new HashMap<>();
         for (IRite rite : ConfluenceRites.all()) {
