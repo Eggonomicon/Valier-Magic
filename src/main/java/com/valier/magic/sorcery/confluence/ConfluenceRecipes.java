@@ -199,6 +199,18 @@ public final class ConfluenceRecipes {
                 .eut((int) Math.min(Integer.MAX_VALUE, gregtech.api.enums.GTValues.VP[f.tier]))
                 .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
         }
+        // 1.5: the Celestial Regulator (UMV), more night for an Engine's world
+        Object[] reg = { plate(MagicMaterial.SPACETIME_ASTRALITE, 4), circuits(12, 2), n(clock, 4), n(lens, 2) };
+        List<ItemStack> regIn = new ArrayList<>();
+        for (Object o : reg) if (o instanceof ItemStack s) regIn.add(s);
+        if (regIn.size() == reg.length && com.valier.magic.sorcery.realm.EngineStar.regulator != null)
+            gregtech.api.enums.GTValues.RA.stdBuilder()
+                .itemInputs(regIn.toArray(new ItemStack[0]))
+                .itemOutputs(new ItemStack(com.valier.magic.sorcery.realm.EngineStar.regulator))
+                .duration(60 * 20)
+                .eut((int) Math.min(Integer.MAX_VALUE, gregtech.api.enums.GTValues.VP[12]))
+                .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
+        else ValierSorcery.LOG.warn("Celestial Regulator: a part is missing from the pack; no recipe");
     }
 
     /**

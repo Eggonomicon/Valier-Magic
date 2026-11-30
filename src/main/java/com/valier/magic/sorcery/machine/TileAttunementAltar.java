@@ -251,6 +251,10 @@ public class TileAttunementAltar extends TileEntity
         // The sky's starlight on top of what neighbours gave.
         double sky = Gathering.rate(worldObj, SkyEvents.seed(worldObj), xCoord, yCoord, zCoord, STEP) * STEP;
         starlight.addStarlight(sky, false);
+        if (starlight.getStarlight() < stepStar && attuner != null) // 1.5: the attuner's team Engine makes up the rest
+            starlight.addStarlight(
+                com.valier.magic.sorcery.realm.EngineStar.draw(worldObj, attuner, stepStar - starlight.getStarlight()),
+                false);
         if (starlight.getStarlight() < stepStar) {
             waiting = "starlight";
             return STEP * 2;

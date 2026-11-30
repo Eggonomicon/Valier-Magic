@@ -139,6 +139,12 @@ public final class SkyRites extends WorldSavedData {
 
     // ------------------------------------------------------------------ time
 
+    /** Self-tests only: lifts this dimension's time cooldown. */
+    public static void clearTimeCooldownForTests(World w) {
+        SkyRites d = get();
+        if (d != null) d.timeReady.remove(keyDim(w));
+    }
+
     /** Null when a Dawncall or Duskcall may run in this world now, else why not. */
     public static String timeBlocked(World w) {
         if (!timeOn()) return "time rites are off on this server";

@@ -905,6 +905,26 @@ def realm_art():
     save(img, 'blocks', 'realm_lens.png')
 
 
+def regulator_art():
+    """1.5: the Celestial Regulator: a dark SpaceTime Astralite case; on top an orrery dial with the moon at its
+    hand."""
+    side = noise_img(16, (40, 60, 140), 0.08, 1511)
+    d = ImageDraw.Draw(side)
+    d.rectangle([0, 0, 15, 15], outline=(120, 150, 230, 255))
+    d.rectangle([3, 5, 12, 10], fill=(16, 18, 48, 255), outline=(90, 110, 200, 255))
+    for x in (5, 8, 11):
+        side.putpixel((x, 7), (220, 230, 255, 255))
+    save(side, 'blocks', 'celestial_regulator_side.png')
+    top = noise_img(16, (40, 60, 140), 0.08, 1512)
+    d = ImageDraw.Draw(top)
+    d.rectangle([0, 0, 15, 15], outline=(120, 150, 230, 255))
+    d.ellipse([2, 2, 13, 13], fill=(16, 18, 48, 255), outline=(150, 170, 240, 255))
+    d.line([(8, 8), (11, 4)], fill=(200, 210, 255, 255))
+    d.ellipse([10, 2, 13, 5], fill=(235, 235, 250, 255))
+    top.putpixel((8, 8), (255, 220, 120, 255))
+    save(top, 'blocks', 'celestial_regulator_top.png')
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -1206,6 +1226,7 @@ def main():
     automata_art()
     fallen_star_art()
     realm_art()
+    regulator_art()
     astral_gateway()
     endgame()
     star()

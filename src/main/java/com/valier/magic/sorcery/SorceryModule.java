@@ -45,6 +45,7 @@ public final class SorceryModule implements Module {
         com.valier.magic.sorcery.automata.SorceryAutomata.preInit(); // 1.4: the Starlit Mote, the automaton anima
         com.valier.magic.sorcery.fallen.FallenStars.preInit(); // 1.5: the fallen star, Starfall Cinder
         com.valier.magic.sorcery.realm.RealmSky.preInit(); // 1.5: realm crystals, shards, the Realm Lens
+        com.valier.magic.sorcery.realm.EngineStar.preInit(); // 1.5: the Celestial Regulator
         com.valier.magic.confluence.alchemy.Essences
             .setStarEffects(new com.valier.magic.sorcery.alchemy.SorceryStarEffects()); // Embers' elixirs call it
         com.valier.magic.sorcery.socket.SorcerySockets.register(); // Starlit Crystal on the core socket framework

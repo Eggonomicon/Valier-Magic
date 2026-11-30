@@ -44,6 +44,8 @@ public class TileStarRetort extends TileEntity
     public int progress;
     /** Why it waits (a lang key suffix for WAILA), empty while it works. */
     public String waiting = "";
+    /** Who placed it (1.5: their team's Engine tops it up). */
+    public java.util.UUID owner;
 
     /** The constellation its paper picks, if it is one the Retort can distil (the major five). */
     public Constellation constellation() {
@@ -81,6 +83,9 @@ public class TileStarRetort extends TileEntity
         }
         int speed = com.valier.magic.sorcery.gear.StarBaubles.astrolabeNear(worldObj, xCoord, yCoord, zCoord) ? 2 : 1;
         double step = SorceryAthanor.DISTILL_STARLIGHT * STEP * speed / TICKS; // the same starlight a salt
+        if (store.getStarlight() + 1e-9 < step && owner != null) store.addStarlight(
+            com.valier.magic.sorcery.realm.EngineStar.draw(worldObj, owner, step - store.getStarlight()),
+            false);
         if (store.getStarlight() + 1e-9 < step) {
             waiting = "starlight";
             return STEP * 2;
@@ -289,6 +294,7 @@ public class TileStarRetort extends TileEntity
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        if (owner != null) tag.setString("Owner", owner.toString());
         for (int i = 0; i < slots.length; i++)
             if (slots[i] != null) tag.setTag("Slot" + i, slots[i].writeToNBT(new NBTTagCompound()));
         tank.writeToNBT(tag);
@@ -299,6 +305,8 @@ public class TileStarRetort extends TileEntity
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
+        owner = tag.getString("Owner")
+            .isEmpty() ? null : java.util.UUID.fromString(tag.getString("Owner"));
         for (int i = 0; i < slots.length; i++)
             slots[i] = tag.hasKey("Slot" + i) ? ItemStack.loadItemStackFromNBT(tag.getCompoundTag("Slot" + i)) : null;
         tank.readFromNBT(tag);

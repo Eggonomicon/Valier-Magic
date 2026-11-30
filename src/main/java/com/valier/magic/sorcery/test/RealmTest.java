@@ -152,6 +152,74 @@ final class RealmTest {
                 p.playerNetServerHandler = null;
             }
 
+            // the Engine's star side: a team's devices draw on its pool; the Regulator calls dusk at daybreak
+            java.util.function.BiFunction<net.minecraft.world.World, String, com.valier.magic.confluence.IConfluencePool> pool0 = com.valier.magic.sorcery.realm.EngineStar.poolFor;
+            java.util.function.BiPredicate<net.minecraft.world.World, String> runs0 = com.valier.magic.sorcery.realm.EngineStar.engineRuns;
+            double[] held = { 1000 };
+            com.valier.magic.confluence.IConfluencePool stub = new com.valier.magic.confluence.IConfluencePool() {
+
+                @Override
+                public double poolEmber() {
+                    return 0;
+                }
+
+                @Override
+                public double poolStarlight() {
+                    return held[0];
+                }
+
+                @Override
+                public int poolQuint() {
+                    return 0;
+                }
+
+                @Override
+                public boolean takePool(double e, double st, int q, boolean simulate) {
+                    if (st > held[0] + 1e-9) return false;
+                    if (!simulate) held[0] -= st;
+                    return true;
+                }
+            };
+            long etime0 = w.getWorldTime();
+            try {
+                check(
+                    com.valier.magic.sorcery.realm.EngineStar.draw(w, p.getUniqueID(), 300) == 0,
+                    "no Engine, no starlight");
+                com.valier.magic.sorcery.realm.EngineStar.poolFor = (ww, team) -> stub;
+                double got = com.valier.magic.sorcery.realm.EngineStar.draw(w, p.getUniqueID(), 300);
+                check(got == 300 && held[0] == 700, "a team's device draws starlight from its Engine's pool");
+                // the Regulator
+                w.setBlock(x, y, z - 4, com.valier.magic.sorcery.realm.EngineStar.regulator, 0, 3);
+                com.valier.magic.sorcery.realm.EngineStar.TileRegulator reg = (com.valier.magic.sorcery.realm.EngineStar.TileRegulator) w
+                    .getTileEntity(x, y, z - 4);
+                reg.owner = p.getUniqueID();
+                com.valier.magic.sorcery.realm.EngineStar.engineRuns = (ww, team) -> true;
+                w.setWorldTime(etime0 - Math.floorMod(etime0, 24000L) + 24000 + 1000); // morning, a day on
+                com.valier.magic.sorcery.confluence.sky.SkyRites.clearTimeCooldownForTests(w);
+                reg.work(0);
+                check(
+                    "unpowered".equals(reg.why) && Math.floorMod(w.getWorldTime(), 24000L) == 1000,
+                    "an unpowered Regulator leaves the day alone");
+                w.setBlock(x + 1, y, z - 4, Blocks.redstone_block, 0, 3);
+                long d0 = com.valier.magic.sorcery.realm.EngineStar.TileRegulator.dusks;
+                reg.work(0);
+                check(
+                    Math.floorMod(w.getWorldTime(), 24000L) == 12000
+                        && com.valier.magic.sorcery.realm.EngineStar.TileRegulator.dusks == d0 + 1,
+                    "a powered Regulator calls dusk at daybreak (" + reg.why + ")");
+                w.setWorldTime(w.getWorldTime() + 13000); // the next morning
+                reg.work(0);
+                check("cooldown".equals(reg.why), "...then waits out the server's time cooldown");
+                com.valier.magic.sorcery.realm.EngineStar.engineRuns = (ww, team) -> false;
+                com.valier.magic.sorcery.confluence.sky.SkyRites.clearTimeCooldownForTests(w);
+                reg.work(0);
+                check("engine".equals(reg.why), "without its team's running Engine it does nothing");
+            } finally {
+                com.valier.magic.sorcery.realm.EngineStar.poolFor = pool0;
+                com.valier.magic.sorcery.realm.EngineStar.engineRuns = runs0;
+                com.valier.magic.sorcery.confluence.sky.SkyRites.clearTimeCooldownForTests(w);
+            }
+
             // last, so the checks above run whatever the realm's generator does: crystals on the Heart isle's turf
             WorldServer r = Realm.registered ? DimensionManager.getWorld(Realm.dimension) : null;
             if (r != null) {

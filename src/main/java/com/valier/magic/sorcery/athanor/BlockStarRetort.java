@@ -35,6 +35,18 @@ public class BlockStarRetort extends BlockContainer {
         setLightLevel(0.3F);
     }
 
+    /** 1.5: the placer's team Engine tops the Retort up with starlight. */
+    @Override
+    public void onBlockPlacedBy(World w, int x, int y, int z, net.minecraft.entity.EntityLivingBase by,
+        net.minecraft.item.ItemStack s) {
+        super.onBlockPlacedBy(w, x, y, z, by, s);
+        if (!w.isRemote && by instanceof net.minecraft.entity.player.EntityPlayer p
+            && w.getTileEntity(x, y, z) instanceof TileStarRetort t) {
+            t.owner = p.getUniqueID();
+            t.markDirty();
+        }
+    }
+
     @Override
     public TileEntity createNewTileEntity(World w, int meta) {
         return new TileStarRetort();
