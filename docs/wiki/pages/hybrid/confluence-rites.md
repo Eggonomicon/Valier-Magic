@@ -24,7 +24,7 @@ the plinths. Rites below the heartstone's age reach further, 1.6 times a tier, u
 | Tempering | Vigil | LV, I | Socket hosts on the plinths fill with heat |
 | Greening | Vigil | MV, I | Crops and saplings within reach grow about twice as fast |
 | Lodestar | Vigil | MV, I | Dropped items within reach go into the stone or its hatch |
-| Kindling | Vigil | MV, I | Embers machines within reach that take accelerators run a quarter faster (never GT machines) |
+| Kindling | Vigil | MV, I | Valier Magic machines within reach work a quarter faster: Embers machines that take accelerators and Sorcery's crafting altars, table and pool (never generators or GT machines) |
 | Veinsight | Binding | HV, II | The GT ore veins within four chunks are marked on your map (VisualProspecting) |
 | Confluence Link | Vigil | EV, II | Items and fluids put into the stone go to the stone a Link Focus is bound to (any dimension on a UV heartstone) |
 | Stillness | Vigil | IV, III | Monsters within reach move at half speed and cannot teleport |

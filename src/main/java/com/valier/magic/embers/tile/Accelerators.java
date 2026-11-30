@@ -61,13 +61,7 @@ public final class Accelerators {
 
     /** Confluence Circles' Kindling Vigil: Embers machines within its reach run faster (never GT machines). */
     public static double kindling(TileEntity machine) {
-        com.valier.magic.confluence.rite.AreaEffects.Area a = com.valier.magic.confluence.rite.AreaEffects.at(
-            machine.getWorldObj(),
-            com.valier.magic.confluence.rite.AreaEffects.Kind.KINDLING,
-            machine.xCoord + 0.5,
-            machine.yCoord + 0.5,
-            machine.zCoord + 0.5);
-        return a == null ? 1 : com.valier.magic.confluence.ConfluenceConfig.kindlingFactor;
+        return com.valier.magic.confluence.Kindling.factor(machine);
     }
 
     private static double scan(TileEntity machine, int ticks, boolean simulate) {

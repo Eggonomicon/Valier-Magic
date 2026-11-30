@@ -128,8 +128,11 @@ public final class ConfluenceConfig {
             "Ticks between Ore Seeding's ore blocks at UV (it never beats a GT void miner of the age).");
         linkItems = c.getInt("linkItems", k, linkItems, 1, 4096, "Items Confluence Link carries a second.");
         linkFluid = c.getInt("linkFluid", k, linkFluid, 1, 1_000_000, "mB Confluence Link carries a second.");
-        kindlingFactor = c
-            .get(k, "kindlingFactor", kindlingFactor, "Speed Kindling gives Embers machines within reach.")
+        kindlingFactor = c.get(
+            k,
+            "kindlingFactor",
+            kindlingFactor,
+            "Speed Kindling gives Valier Magic machines within reach: Embers machines that take accelerators and Sorcery's crafting machines (never GT machines or generators).")
             .getDouble();
         sanctuaryCut = c.get(k, "sanctuaryCut", sanctuaryCut, "Damage share Sanctuary takes off the team.")
             .getDouble();
