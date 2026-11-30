@@ -136,6 +136,7 @@ public class ValierMagic {
             .bus()
             .register(Cost.TICKER);
         MinecraftForge.EVENT_BUS.register(SocketEvents.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(com.valier.magic.energy.GtCables.INSTANCE); // GT6-style cables (VT 2.4.3)
         FMLCommonHandler.instance()
             .bus()
             .register(SocketEvents.INSTANCE); // the once-a-second tick hook (PlayerTickEvent is on the FML bus)
