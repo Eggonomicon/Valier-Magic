@@ -116,6 +116,11 @@ public final class AutomataTests {
                     && !Automata.kind(Aspect.EVORSIO)
                         .escort(),
                 "the Vicio ferry and the Evorsio digger are workers");
+            check(
+                com.valier.magic.confluence.compat.ThaumcraftAspects.has(AutomatonParts.automaton, 0)
+                    && com.valier.magic.confluence.compat.ThaumcraftAspects
+                        .has(net.minecraft.item.Item.getItemFromBlock(AutomatonBlocks.dock), 0),
+                "Thaumcraft aspects on automata and the Dock");
 
             // kindling at the Ember Kindler
             w.setBlock(x0 - 6, y, z0 - 6, Content.emberKindler, 0, 3);
