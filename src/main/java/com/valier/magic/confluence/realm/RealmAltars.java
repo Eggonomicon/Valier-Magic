@@ -69,9 +69,9 @@ public final class RealmAltars extends WorldSavedData {
     }
 
     static void register() {
-        altar = Content.block(new BlockAltar(), ItemBlockNamed.class);
+        altar = Content.block(new BlockRealmAltar("realm_altar"), ItemBlockNamed.class);
         altar.setCreativeTab(ConfluenceContent.TAB);
-        key = Content.item(new ItemKey());
+        key = Content.item(new ItemWardenKey("warden_key"));
         key.setCreativeTab(ConfluenceContent.TAB);
     }
 
@@ -120,13 +120,13 @@ public final class RealmAltars extends WorldSavedData {
     }
 
     /** The altars and the Lock. */
-    public static final class BlockAltar extends Block {
+    public static final class BlockRealmAltar extends Block {
 
         private final IIcon[] icons = new IIcon[5];
 
-        BlockAltar() {
+        BlockRealmAltar(String name) {
             super(Material.rock);
-            setBlockName("valiermagic.realm_altar");
+            setBlockName("valiermagic." + name);
             setBlockUnbreakable();
             setResistance(6_000_000f);
             setLightLevel(0.7f);
@@ -183,12 +183,12 @@ public final class RealmAltars extends WorldSavedData {
     }
 
     /** Warden Keys: meta 0 Cinder, 1 Forge, 2 Dim. */
-    public static final class ItemKey extends Item {
+    public static final class ItemWardenKey extends Item {
 
         private final IIcon[] icons = new IIcon[3];
 
-        ItemKey() {
-            setUnlocalizedName("valiermagic.warden_key");
+        ItemWardenKey(String name) {
+            setUnlocalizedName("valiermagic." + name);
             setHasSubtypes(true);
             setMaxDamage(0);
         }

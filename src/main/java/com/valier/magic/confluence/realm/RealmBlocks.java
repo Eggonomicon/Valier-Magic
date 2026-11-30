@@ -42,10 +42,10 @@ public final class RealmBlocks {
     public static Block stone, liquidEmber, gate;
 
     static void register() {
-        stone = Content.block(new BlockRealmStone(), ItemBlockNamed.class);
+        stone = Content.block(new BlockRealmStone("realm_stone"), ItemBlockNamed.class);
         stone.setCreativeTab(ConfluenceContent.TAB);
-        liquidEmber = Content.block(new BlockLiquidEmber(), null);
-        gate = Content.block(new BlockRealmGate(), ItemBlockNamed.class);
+        liquidEmber = Content.block(new BlockLiquidEmber("liquid_ember"), null);
+        gate = Content.block(new BlockRealmGate("realm_gate"), ItemBlockNamed.class);
         gate.setCreativeTab(ConfluenceContent.TAB);
     }
 
@@ -54,9 +54,9 @@ public final class RealmBlocks {
         private final IIcon[] icons = new IIcon[STONES.length];
         private IIcon turfTop;
 
-        BlockRealmStone() {
+        BlockRealmStone(String name) {
             super(Material.rock);
-            setBlockName("valiermagic.realm_stone");
+            setBlockName("valiermagic." + name);
             setHardness(2.5f);
             setResistance(20f);
             setStepSound(soundTypeStone);
@@ -100,9 +100,9 @@ public final class RealmBlocks {
     /** Liquid ember: the realm's rivers. It glows, flows slowly, and burns what falls in (4 a second and fire). */
     public static final class BlockLiquidEmber extends BlockFluidClassic {
 
-        BlockLiquidEmber() {
+        BlockLiquidEmber(String name) {
             super(EmberDistillation.liquidEmber, Material.lava);
-            setBlockName("valiermagic.liquid_ember");
+            setBlockName("valiermagic." + name);
             setLightLevel(1f);
             setQuantaPerBlock(4);
             setTickRate(30);
@@ -144,9 +144,9 @@ public final class RealmBlocks {
 
         private final IIcon[] icons = new IIcon[2];
 
-        BlockRealmGate() {
+        BlockRealmGate(String name) {
             super(Material.rock);
-            setBlockName("valiermagic.realm_gate");
+            setBlockName("valiermagic." + name);
             setHardness(5f);
             setResistance(2000f);
             setLightLevel(0.9f);
