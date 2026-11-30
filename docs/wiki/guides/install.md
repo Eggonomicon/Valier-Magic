@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.2.0
+title: Installing Valier Magic 1.3.0
 ages: [steam]
 systems: [world]
 ---
@@ -42,6 +42,12 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.3.0** (from 1.2.x, replace the jar): combined gear. Confluence Plate armour, the blade, glaive and bow, each made
+around a Kindled Core (its age and ember trait) and attuned with a lattice (its constellation's set and ability); the
+Confluence Gauntlet with 168 plates (12 star Forms x 14 ember Forces) cut at the Rune Scribe; nine baubles (Baubles
+Expanded slots, or the inventory without it) with grades; Homeward and Recall; area mining for Evorsio-attuned tools;
+Reinforced and Eternal for every piece. A fourth quest set and new Codex rows. No world generation changes.
 
 **1.2.0** (from 1.1.x, replace the jar): Confluence Alchemy. The Athanor (a 3x3x3 furnace multiblock, 5x5x5 Grand
 from LuV) with its 13 coils, hatches and four modes (Fusion, Calcination, Distillation, Conjunction); 21 aspects and
