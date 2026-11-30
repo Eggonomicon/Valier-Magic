@@ -49,6 +49,8 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
     public static long steps, idleSkips;
     /** Slow updates logged (at most 20 a run). */
     static int slowLogs;
+    /** Self-tests: nanoseconds spent in automata updates, all told. */
+    public static long totalNanos;
     /** Escorts out, by owner (server side). */
     static final java.util.Map<UUID, java.util.List<EntityAutomaton>> ESCORTS = new java.util.HashMap<>();
 
@@ -329,6 +331,7 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
             if (!isDead && now >= nextJob) runJob(now);
         }
         long t3 = System.nanoTime();
+        totalNanos += t3 - t0;
         if (t3 - t0 > 20_000_000L && slowLogs++ < 20) com.valier.magic.ValierMagic.LOG.warn(
             "Slow automaton update ({}): {} ms living, {} ms stores, {} ms job (active {})",
             kind,
@@ -340,6 +343,10 @@ public class EntityAutomaton extends EntityCreature implements IAutomatonView {
     }
 
     void runJob(long now) {
+        if (!Automata.warm(worldObj, owner, "[ValierAutomaton]")) {
+            nextJob = now + 1;
+            return;
+        }
         IAutomatonKind k = kindOf();
         int wait = k == null ? MagicScheduler.SLEEP : k.tick(this, now);
         steps++;
