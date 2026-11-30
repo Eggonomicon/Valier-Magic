@@ -310,7 +310,7 @@ public final class AutomataTests {
 
         WorldServer w;
         int x0, z0, y = 10;
-        long ferried0, steps0;
+        long ferried0, steps0, lastTotal;
 
         @Override
         public void begin() {
@@ -350,8 +350,11 @@ public final class AutomataTests {
                 double[] c = Cost.stats("Automata");
                 log(String.format("perf: after %d ticks, worst %.3f ms", t, c[2]));
             }
+            long upd = EntityAutomaton.totalNanos - lastTotal;
+            lastTotal = EntityAutomaton.totalNanos;
+            if (upd > 5_000_000L) log(String.format("perf: tick %d, automata updates %.1f ms", t, upd / 1e6));
             com.valier.magic.perf.MagicScheduler ms = com.valier.magic.perf.MagicScheduler.INSTANCE;
-            if (ms.lastWorstCallNanos > 10_000_000L) log(
+            if (ms.lastWorstCallNanos > 1_000_000L) log(
                 String.format(
                     "perf: tick %d, slowest machine call %s %.1f ms",
                     t,

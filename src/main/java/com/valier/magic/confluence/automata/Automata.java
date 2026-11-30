@@ -108,6 +108,30 @@ public final class Automata {
         return out;
     }
 
+    private static final java.util.Set<String> WARM = new java.util.HashSet<>();
+    private static long warmTick = -1;
+    /** Self-tests: owners' stand-in players made ahead of their first job. */
+    public static long warmed;
+
+    /**
+     * True once the owner's stand-in player (named {@code name}) exists. Making one reads that player's stats file, so
+     * at most one is made a tick across the server: a spirit or automaton waits a tick or two before its first job
+     * rather than all of them making theirs on the same tick after a restart.
+     */
+    public static boolean warm(net.minecraft.world.World w, java.util.UUID owner, String name) {
+        if (owner == null || w == null || w.isRemote) return true;
+        String key = owner + name;
+        if (WARM.contains(key)) return true;
+        long now = w.getTotalWorldTime();
+        if (warmTick == now) return false;
+        warmTick = now;
+        net.minecraftforge.common.util.FakePlayerFactory
+            .get((net.minecraft.world.WorldServer) w, new com.mojang.authlib.GameProfile(owner, name));
+        WARM.add(key);
+        warmed++;
+        return true;
+    }
+
     public static int radius(int age) {
         int[] r = { 5, 5, 5, 9, 13, 17, 25, 33, 49, 65 };
         return r[Math.max(0, Math.min(r.length - 1, age))];
