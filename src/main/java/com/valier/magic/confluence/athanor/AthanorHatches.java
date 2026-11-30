@@ -52,6 +52,12 @@ public final class AthanorHatches {
             return "Athanors";
         }
 
+        @Override
+        public void onChunkUnload() {
+            super.onChunkUnload();
+            AthanorIndex.partChanged(worldObj, xCoord, yCoord, zCoord);
+        }
+
         /** Puts as much of s as fits; returns what's left (null if all went in). */
         public ItemStack insert(ItemStack s, boolean simulate) {
             if (s == null) return null;
@@ -203,6 +209,12 @@ public final class AthanorHatches {
         }
 
         @Override
+        public void onChunkUnload() {
+            super.onChunkUnload();
+            AthanorIndex.partChanged(worldObj, xCoord, yCoord, zCoord);
+        }
+
+        @Override
         public int fill(ForgeDirection from, FluidStack res, boolean doFill) {
             if (output || res == null) return 0;
             int n = tank.fill(res, doFill);
@@ -297,9 +309,18 @@ public final class AthanorHatches {
             return false;
         }
 
+        /** Only ember arriving wakes the Athanor (its own draws must not, or it would work every tick). */
         @Override
-        protected void onEmberChanged() {
-            AthanorIndex.partFed(worldObj, xCoord, yCoord, zCoord);
+        public double addEmber(double amount, boolean simulate) {
+            double a = super.addEmber(amount, simulate);
+            if (a > 0 && !simulate) AthanorIndex.partFed(worldObj, xCoord, yCoord, zCoord);
+            return a;
+        }
+
+        @Override
+        public void onChunkUnload() {
+            super.onChunkUnload();
+            AthanorIndex.partChanged(worldObj, xCoord, yCoord, zCoord);
         }
     }
 
@@ -317,8 +338,9 @@ public final class AthanorHatches {
         }
 
         @Override
-        protected void onEmberChanged() {
-            AthanorIndex.partFed(worldObj, xCoord, yCoord, zCoord);
+        public void onChunkUnload() {
+            super.onChunkUnload();
+            AthanorIndex.partChanged(worldObj, xCoord, yCoord, zCoord);
         }
     }
 

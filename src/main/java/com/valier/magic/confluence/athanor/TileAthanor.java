@@ -39,6 +39,11 @@ public class TileAthanor extends TileBase implements IAthanorView {
     private boolean dirty = true, formed, grand;
     private int coil;
     private final List<ChunkCoordinates> hatches = new ArrayList<>();
+    /**
+     * The hatches' tiles by kind, found when the structure is checked (a part that changes or unloads re-checks it).
+     */
+    private final java.util.EnumMap<IAthanorHatch.Kind, List<TileEntity>> byKind = new java.util.EnumMap<>(
+        IAthanorHatch.Kind.class);
     private ChunkCoordinates lens;
 
     private String running;
@@ -137,19 +142,25 @@ public class TileAthanor extends TileBase implements IAthanorView {
         coil = Math.max(0, tier);
         hatches.clear();
         hatches.addAll(found);
+        byKind.clear();
+        for (ChunkCoordinates p : found) if (worldObj.getTileEntity(p.posX, p.posY, p.posZ) instanceof IAthanorHatch h)
+            byKind.computeIfAbsent(h.hatchKind(), k -> new ArrayList<>())
+                .add((TileEntity) h);
         lens = lensAt;
         return true;
     }
 
     private List<TileEntity> hatches(IAthanorHatch.Kind k) {
-        List<TileEntity> out = new ArrayList<>();
-        for (ChunkCoordinates p : hatches) {
-            TileEntity te = worldObj.blockExists(p.posX, p.posY, p.posZ)
-                ? worldObj.getTileEntity(p.posX, p.posY, p.posZ)
-                : null;
-            if (te instanceof IAthanorHatch h && h.hatchKind() == k) out.add(te);
+        List<TileEntity> l = byKind.get(k);
+        if (l == null) return java.util.Collections.emptyList();
+        for (TileEntity te : l) if (te.isInvalid()) {
+            // a hatch was broken or replaced: use the rest now, check the structure on the next work
+            dirty = true;
+            List<TileEntity> ok = new ArrayList<>();
+            for (TileEntity t : l) if (!t.isInvalid()) ok.add(t);
+            return ok;
         }
-        return out;
+        return l;
     }
 
     // ------------------------------------------------------------------------------------------------ the worker
@@ -370,35 +381,34 @@ public class TileAthanor extends TileBase implements IAthanorView {
 
     private boolean drawEmber(double e, boolean simulate) {
         if (e <= 0) return true;
+        List<TileEntity> a = hatches(IAthanorHatch.Kind.EMBER), b = hatches(IAthanorHatch.Kind.EU);
         double have = 0;
-        List<IEmberStorage> src = new ArrayList<>();
-        for (TileEntity te : hatches(IAthanorHatch.Kind.EMBER)) src.add((IEmberStorage) te);
-        for (TileEntity te : hatches(IAthanorHatch.Kind.EU)) src.add((IEmberStorage) te);
-        for (IEmberStorage s : src) have += s.getEmber();
+        for (TileEntity te : a) have += ((IEmberStorage) te).getEmber();
+        for (TileEntity te : b) have += ((IEmberStorage) te).getEmber();
         if (have < e - 1e-9) return false;
         if (simulate) return true;
         double left = e;
-        for (IEmberStorage s : src) {
-            if (left <= 0) break;
-            left -= s.removeEmber(left, false);
-        }
+        for (TileEntity te : a) if (left > 0) left -= ((IEmberStorage) te).removeEmber(left, false);
+        for (TileEntity te : b) if (left > 0) left -= ((IEmberStorage) te).removeEmber(left, false);
         return true;
     }
 
     private boolean drawStarlight(double s, boolean simulate) {
         if (s <= 0) return true;
+        List<TileEntity> l = hatches(IAthanorHatch.Kind.STARLIGHT);
         double have = 0;
-        List<IStarlightStorage> src = new ArrayList<>();
-        for (TileEntity te : hatches(IAthanorHatch.Kind.STARLIGHT))
-            if (te instanceof IStarlightHandler h && h.getStarlightStorage(ForgeDirection.UNKNOWN) != null)
-                src.add(h.getStarlightStorage(ForgeDirection.UNKNOWN));
-        for (IStarlightStorage st : src) have += st.getStarlight();
+        for (TileEntity te : l) {
+            IStarlightStorage st = te instanceof IStarlightHandler h ? h.getStarlightStorage(ForgeDirection.UNKNOWN)
+                : null;
+            if (st != null) have += st.getStarlight();
+        }
         if (have < s - 1e-9) return false;
         if (simulate) return true;
         double left = s;
-        for (IStarlightStorage st : src) {
-            if (left <= 0) break;
-            left -= st.removeStarlight(left, false);
+        for (TileEntity te : l) {
+            IStarlightStorage st = te instanceof IStarlightHandler h ? h.getStarlightStorage(ForgeDirection.UNKNOWN)
+                : null;
+            if (st != null && left > 0) left -= st.removeStarlight(left, false);
         }
         return true;
     }

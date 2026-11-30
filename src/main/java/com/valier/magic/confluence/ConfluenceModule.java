@@ -56,11 +56,19 @@ public final class ConfluenceModule implements Module {
     @Override
     public void init(FMLInitializationEvent event) {
         registerRites();
+        com.valier.magic.confluence.alchemy.EmbersInfusions.register();
+        MinecraftForge.EVENT_BUS.register(com.valier.magic.confluence.alchemy.InfusionEvents.INSTANCE);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(com.valier.magic.confluence.alchemy.InfusionEvents.INSTANCE);
         ConfluenceRecipes.crafting();
         com.valier.magic.confluence.athanor.AthanorRecipesEmbers.crafting();
         com.valier.magic.confluence.alchemy.AlchemyRecipes.crafting();
         // WAILA: the stone, plinths and hatch are Embers TileBases, so Embers' provider shows their lines
-        if (Loader.isModLoaded("structurelib")) com.valier.magic.confluence.compat.ConfluenceStructure.register();
+        if (Loader.isModLoaded("structurelib")) {
+            com.valier.magic.confluence.compat.ConfluenceStructure.register();
+            com.valier.magic.confluence.compat.AthanorStructure.register();
+        }
         proxy.init();
     }
 
@@ -93,6 +101,10 @@ public final class ConfluenceModule implements Module {
         ConfluenceRites.register(new OreSeeding());
         ConfluenceRites.register(new Vigils.ConfluenceField());
         ConfluenceRites.register(new WorldRites.MobCalling());
+        // 1.2: infusions
+        ConfluenceRites.register(new com.valier.magic.confluence.alchemy.InfusionRites.Gear());
+        ConfluenceRites.register(new com.valier.magic.confluence.alchemy.InfusionRites.Self());
+        ConfluenceRites.register(new com.valier.magic.confluence.alchemy.InfusionRites.Unbinding());
     }
 
     private static CommonProxy makeProxy() {

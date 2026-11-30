@@ -41,6 +41,49 @@ public final class AthanorTests {
     public static void register() {
         SelfTests.register("confluence.athanor", Main::new);
         SelfTests.register("confluence.athanor.perf", Perf::new);
+        SelfTests.register("confluence.athanor.structure", Holo::new);
+    }
+
+    /** The hologram projector's build (StructureLib): both sizes come out the way the controller checks them. */
+    static final class Holo extends AStep {
+
+        Holo() {
+            super(1540, 1320, 12);
+        }
+
+        @Override
+        void setUp() {
+            if (!cpw.mods.fml.common.Loader.isModLoaded("structurelib")) {
+                log("StructureLib is not loaded: skipped");
+                done();
+                return;
+            }
+            check(
+                com.valier.magic.confluence.compat.AthanorStructure.registered,
+                "the Athanor is registered with StructureLib");
+            int[][] at = { { x0 - 6, z0 }, { x0 + 2, z0 } };
+            int[] sizes = { 1, 14 }, facings = { 2, 5 };
+            for (int i = 0; i < 2; i++) {
+                w.setBlock(at[i][0], y, at[i][1], AthanorContent.controller, facings[i], 3);
+                TileAthanor t = (TileAthanor) w.getTileEntity(at[i][0], y, at[i][1]);
+                com.valier.magic.confluence.compat.AthanorStructure
+                    .build(t, new ItemStack(Blocks.stone, sizes[i]), false);
+                t.checkStructure();
+                if (i == 0) check(
+                    t.formed() && !t.grand() && t.coilTier() == 1,
+                    "a hologram build of size 1: an Athanor with LV coils (formed " + t.formed()
+                        + ", coil "
+                        + t.coilTier()
+                        + ")");
+                else check(
+                    t.formed() && t.grand() && t.coilTier() == 6,
+                    "size 14 facing east: a Grand Athanor with LuV coils (formed " + t.formed()
+                        + ", coil "
+                        + t.coilTier()
+                        + ")");
+            }
+            done();
+        }
     }
 
     /** One built Athanor and its hatches. */
