@@ -74,7 +74,9 @@ public final class GearResearch {
                 Page.recipe(new ItemStack(EmberBaubles.signet)),
                 Page.recipe(new ItemStack(EmberBaubles.vial)),
                 Page.recipe(new ItemStack(EmberBaubles.orrery)),
-                Page.recipe(new ItemStack(EmberBaubles.charm)));
+                Page.recipe(new ItemStack(EmberBaubles.charm)),
+                text("ember_baubles", 2),
+                Page.recipe(new ItemStack(EmberBaubles.runeCharm)));
         Item vessel = cpw.mods.fml.common.registry.GameRegistry.findItem("valiermagic", "star_vessel");
         if (vessel != null) ConfluenceResearch.entry("star_baubles", mv + 1, 15, new ItemStack(vessel))
             .requires(P + "confluence_gauntlet")

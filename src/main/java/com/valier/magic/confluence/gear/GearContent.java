@@ -104,6 +104,17 @@ public final class GearContent {
             new net.minecraft.item.ItemStack(com.valier.magic.confluence.athanor.AthanorContent.kindledCore, 1, 3),
             'C',
             "circuitData");
+        com.valier.magic.embers.recipe.EmbersRecipes.shaped(
+            new net.minecraft.item.ItemStack(EmberBaubles.runeCharm),
+            "TCT",
+            "CKC",
+            "TCT",
+            'T',
+            "plateTungstenSteel",
+            'C',
+            "circuitElite",
+            'K',
+            new net.minecraft.item.ItemStack(com.valier.magic.confluence.athanor.AthanorContent.kindledCore, 1, 4));
     }
 
     static Item tab(Item i) {

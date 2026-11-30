@@ -90,3 +90,7 @@ valiermagic.research.confluence.homeward.1=A Waymark Stone on the stone of an EV
 valiermagic.research.confluence.homeward.2=A Recall plate in the Gauntlet takes you back to your newest Waymark in the dimension. It never lands in another team's claim.
 valiermagic.research.confluence.eternal_gear=Eternal Gear
 valiermagic.research.confluence.eternal_gear.1=At UV, the Celestial Altar makes any Confluence piece at Reinforced III Eternal: it never wears again, as forged tools are made Eternal.
+item.valiermagic.rune_charm.name=Rune Charm
+item.valiermagic.rune_charm.tip=Holds Rune Scribe runes (one a grade) and works them as if socketed in worn gear. Use a rune from your hotbar to set it into the charm to its right.
+valiermagic.rune_charm.inserted=The rune is set into the charm.
+valiermagic.research.confluence.ember_baubles.2=Two baubles of one kind and grade, crafted together, make one of the next grade (up to 3): the Signet balances faster, the Vial holds 4,000 mB more, the Orrery Belt rests less, the Kindled Charm saves more, and the Rune Charm holds a rune a grade. Grade 3 is the highest.

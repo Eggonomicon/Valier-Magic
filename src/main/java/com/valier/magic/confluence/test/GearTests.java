@@ -243,6 +243,33 @@ public final class GearTests {
             check(
                 Math.abs(com.valier.magic.confluence.gear.EmberBaubles.castCost(me, 100) - 100) < 1e-9,
                 "no Kindled Charm worn, no discount");
+            ItemStack rc = new ItemStack(com.valier.magic.confluence.gear.EmberBaubles.runeCharm);
+            ItemStack rune = new ItemStack(Content.runeWarding);
+            check(
+                com.valier.magic.confluence.gear.EmberBaubles.RuneCharm.insert(rc, rune)
+                    && !com.valier.magic.confluence.gear.EmberBaubles.RuneCharm.insert(rc, rune),
+                "a grade-1 Rune Charm holds one rune");
+            check(
+                !com.valier.magic.confluence.gear.EmberBaubles.RuneCharm.insert(
+                    new ItemStack(com.valier.magic.confluence.gear.EmberBaubles.runeCharm),
+                    new ItemStack(Content.emberJar)),
+                "only runes go in");
+            net.minecraft.inventory.InventoryCrafting grid = new net.minecraft.inventory.InventoryCrafting(
+                new net.minecraft.inventory.Container() {
+
+                    @Override
+                    public boolean canInteractWith(EntityPlayer pl) {
+                        return true;
+                    }
+                },
+                3,
+                3);
+            grid.setInventorySlotContents(0, new ItemStack(com.valier.magic.confluence.gear.EmberBaubles.signet));
+            grid.setInventorySlotContents(1, new ItemStack(com.valier.magic.confluence.gear.EmberBaubles.signet));
+            ItemStack g2s = new com.valier.magic.confluence.gear.EmberBaubles.GradeRecipe().getCraftingResult(grid);
+            check(
+                g2s != null && com.valier.magic.confluence.gear.EmberBaubles.grade(g2s) == 2,
+                "two Signets make a grade-2 Signet");
             for (Entity e : new Entity[] { a, b, c }) e.setDead();
             Teams.TEST_TEAMS.remove(ME);
             Teams.TEST_TEAMS.remove(MATE);

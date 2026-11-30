@@ -40,7 +40,7 @@ public final class EmberBaubles {
 
     private EmberBaubles() {}
 
-    public static Item signet, vial, orrery, charm;
+    public static Item signet, vial, orrery, charm, runeCharm;
     public static final int VIAL_MB = 4000, CAST_QUINT = 5;
     /** Self-tests: starlight made, drinks taken. */
     public static double signetStarlight;
@@ -51,6 +51,10 @@ public final class EmberBaubles {
         vial = GearContent.tab(Content.item(new Vial("quintessence_vial")));
         orrery = GearContent.tab(Content.item(new Orrery("orrery_belt")));
         charm = GearContent.tab(Content.item(new Charm("kindled_charm")));
+        runeCharm = GearContent.tab(Content.item(new RuneCharm("rune_charm")));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new Events());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new RuneInsert());
+        cpw.mods.fml.common.registry.GameRegistry.addRecipe(new GradeRecipe());
     }
 
     public static boolean worn(EntityPlayer p, Item i) {
@@ -59,7 +63,8 @@ public final class EmberBaubles {
 
     /** The Gauntlet's ember cost with a Kindled Charm on. */
     public static double castCost(EntityPlayer p, double cost) {
-        return worn(p, charm) ? cost * 0.8 : cost;
+        ItemStack c = Trinkets.worn(p, charm);
+        return c == null ? cost : cost * (1 - 0.1 * (1 + grade(c))); // grade 1: a fifth, 2: 30%, 3: 40%
     }
 
     /** Takes {@code mb} Quintessence from a worn Vial; false (nothing taken) if it holds less. */
@@ -162,7 +167,8 @@ public final class EmberBaubles {
                 if (v == null || !(v.getItem() instanceof ItemStarVessel)) continue;
                 double have = ItemStarVessel.get(v);
                 if (have >= ItemStarVessel.CAPACITY / 4) continue;
-                double want = Math.min(50, ItemStarVessel.CAPACITY / 4 - have),
+                ItemStack sig = Trinkets.worn(p, signet);
+                double want = Math.min(50 * grade(sig), ItemStarVessel.CAPACITY / 4 - have),
                     rate = EmbersConfig.emberPerStarlightOut;
                 double sl = want;
                 while (sl > 0.5 && !EmberItems.take(p, sl * rate, true)) sl /= 2;
@@ -190,6 +196,12 @@ public final class EmberBaubles {
         @Override
         public int fill(ItemStack c, FluidStack r, boolean doFill) {
             return r == null || r.getFluid() != Quintessence.fluid ? 0 : super.fill(c, r, doFill);
+        }
+
+        /** 4,000 mB a grade. */
+        @Override
+        public int getCapacity(ItemStack c) {
+            return VIAL_MB * grade(c);
         }
 
         @Override
@@ -262,7 +274,7 @@ public final class EmberBaubles {
             if (!belt.hasTagCompound()) belt.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
             String key = LAST + need.id;
             if (now - belt.getTagCompound()
-                .getLong(key) < 600 && belt.getTagCompound()
+                .getLong(key) < 600 / grade(belt) && belt.getTagCompound()
                     .hasKey(key))
                 return null;
             for (ItemStack a : p.inventory.mainInventory) {
@@ -287,4 +299,157 @@ public final class EmberBaubles {
             super(name, "charm");
         }
     }
+
+    /** The grade of a bauble (1 to 3): two of one grade, crafted together, make the next ({@link GradeRecipe}). */
+    public static int grade(ItemStack s) {
+        return s != null && s.hasTagCompound() ? Math.max(
+            1,
+            Math.min(
+                3,
+                s.getTagCompound()
+                    .getInteger("ValierGrade")))
+            : 1;
+    }
+
+    public static void setGrade(ItemStack s, int g) {
+        if (!s.hasTagCompound()) s.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
+        s.getTagCompound()
+            .setInteger("ValierGrade", Math.max(1, Math.min(3, g)));
+    }
+
+    /**
+     * Two baubles of one kind and grade (below 3) in the grid: one of the next grade (contents kept from the first).
+     */
+    public static final class GradeRecipe implements net.minecraft.item.crafting.IRecipe {
+
+        @Override
+        public boolean matches(net.minecraft.inventory.InventoryCrafting grid, net.minecraft.world.World w) {
+            return getCraftingResult(grid) != null;
+        }
+
+        @Override
+        public ItemStack getCraftingResult(net.minecraft.inventory.InventoryCrafting grid) {
+            ItemStack a = null, b = null;
+            for (int i = 0; i < grid.getSizeInventory(); i++) {
+                ItemStack s = grid.getStackInSlot(i);
+                if (s == null) continue;
+                if (a == null) a = s;
+                else if (b == null) b = s;
+                else return null;
+            }
+            if (a == null || b == null || a.getItem() != b.getItem() || grade(a) != grade(b) || grade(a) >= 3)
+                return null;
+            Item i = a.getItem();
+            if (i != signet && i != vial && i != orrery && i != charm && i != runeCharm) return null;
+            ItemStack out = a.copy();
+            out.stackSize = 1;
+            setGrade(out, grade(a) + 1);
+            return out;
+        }
+
+        @Override
+        public int getRecipeSize() {
+            return 2;
+        }
+
+        @Override
+        public ItemStack getRecipeOutput() {
+            return null;
+        }
+    }
+
+    /**
+     * The Rune Charm (charm, IV): holds Rune Scribe runes (one a grade, at most 3) and works them as if socketed in
+     * worn
+     * gear: their once-a-second effects and their damage-taken effects. Use a rune from your hotbar to set it into the
+     * charm in the slot to its right. NBT {@code Runes [stacks]}.
+     */
+    public static final class RuneCharm extends Bauble {
+
+        RuneCharm(String name) {
+            super(name, "charm");
+        }
+
+        public static java.util.List<ItemStack> runes(ItemStack charm) {
+            java.util.List<ItemStack> l = new java.util.ArrayList<>();
+            if (charm == null || !charm.hasTagCompound()) return l;
+            net.minecraft.nbt.NBTTagList t = charm.getTagCompound()
+                .getTagList("Runes", 10);
+            for (int i = 0; i < t.tagCount(); i++) {
+                ItemStack r = ItemStack.loadItemStackFromNBT(t.getCompoundTagAt(i));
+                if (r != null) l.add(r);
+            }
+            return l;
+        }
+
+        /** Sets a rune in; false if it isn't a rune or the charm is full. */
+        public static boolean insert(ItemStack charm, ItemStack rune) {
+            com.valier.magic.socket.SocketType t = com.valier.magic.socket.SocketTypes.of(rune);
+            if (t == null || t.kind != com.valier.magic.socket.SocketKind.RUNE) return false;
+            if (runes(charm).size() >= grade(charm)) return false;
+            if (!charm.hasTagCompound()) charm.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
+            net.minecraft.nbt.NBTTagList l = charm.getTagCompound()
+                .getTagList("Runes", 10);
+            ItemStack one = rune.copy();
+            one.stackSize = 1;
+            l.appendTag(one.writeToNBT(new net.minecraft.nbt.NBTTagCompound()));
+            charm.getTagCompound()
+                .setTag("Runes", l);
+            return true;
+        }
+
+        static double power(ItemStack rune) {
+            return com.valier.magic.socket.SocketPower.power(com.valier.magic.socket.SocketHosts.tierOf(rune), 0, 5);
+        }
+
+        @Override
+        void wornSecond(ItemStack s, EntityPlayer p) {
+            for (ItemStack r : runes(s)) {
+                com.valier.magic.socket.SocketType t = com.valier.magic.socket.SocketTypes.of(r);
+                if (t != null) t.effect.tick(p, s, true, power(r));
+            }
+        }
+
+        @Override
+        public ItemStack onItemRightClick(ItemStack s, net.minecraft.world.World w, EntityPlayer p) {
+            return s;
+        }
+    }
+
+    /** Damage taken by a player wearing a Rune Charm: its runes' defend effects. */
+    public static final class Events {
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent(priority = cpw.mods.fml.common.eventhandler.EventPriority.LOW)
+        public void hurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+            if (!(e.entityLiving instanceof EntityPlayer p) || p.worldObj.isRemote || runeCharm == null) return;
+            ItemStack c = Trinkets.worn(p, runeCharm);
+            if (c == null) return;
+            float d = e.ammount;
+            for (ItemStack r : RuneCharm.runes(c)) {
+                com.valier.magic.socket.SocketType t = com.valier.magic.socket.SocketTypes.of(r);
+                if (t != null) d = t.effect.defend(p, c, e.source, d, RuneCharm.power(r));
+            }
+            e.ammount = d;
+        }
+    }
+
+    /** A rune used from the hotbar goes into the Rune Charm to its right. */
+    public static final class RuneInsert {
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void use(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {
+            if (e.action != net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.RIGHT_CLICK_AIR
+                || e.entityPlayer.worldObj.isRemote) return;
+            EntityPlayer p = e.entityPlayer;
+            ItemStack held = p.getCurrentEquippedItem(),
+                next = p.inventory.getStackInSlot((p.inventory.currentItem + 1) % 9);
+            if (held == null || next == null || next.getItem() != runeCharm) return;
+            if (RuneCharm.insert(next, held)) {
+                held.stackSize--;
+                if (held.stackSize <= 0) p.inventory.setInventorySlotContents(p.inventory.currentItem, null);
+                p.addChatMessage(new net.minecraft.util.ChatComponentTranslation("valiermagic.rune_charm.inserted"));
+            }
+        }
+    }
+
 }
