@@ -26,7 +26,8 @@ public class ItemRiteFocus extends Item {
     /** By meta: 0-6 the Callings' foci, 7-14 the sky rites' centres. Never reorder (metas are saved in worlds). */
     public static final String[] NAMES = { "celestial_focus", "ember_focus", "star_focus", "broken_automaton_core",
         "unbalanced_focus", "starmetal_lens_focus", "aurora_focus", "clearsky_focus", "weather_clear_focus",
-        "weather_rain_focus", "weather_storm_focus", "dawn_focus", "dusk_focus", "skyward_focus", "vigil_focus" };
+        "weather_rain_focus", "weather_storm_focus", "dawn_focus", "dusk_focus", "skyward_focus", "vigil_focus",
+        "timeless_focus" };
 
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;

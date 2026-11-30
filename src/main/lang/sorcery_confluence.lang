@@ -93,3 +93,5 @@ death.attack.valiermagic.ember=%1$s was burnt by %2$s's ember
 death.attack.valiermagic.ember.player=%1$s was burnt by %2$s's ember
 death.attack.valiermagic.star=%1$s was struck down by %2$s's starlight
 death.attack.valiermagic.star.player=%1$s was struck down by %2$s's starlight
+item.valiermagic.focus.timeless_focus.name=Timeless Vigil Focus
+item.valiermagic.focus.timeless_focus.desc=Timeless Vigil (UIV, ring IV): plants within reach grow as if four times the time had passed

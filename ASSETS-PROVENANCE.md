@@ -205,7 +205,7 @@ Core: the Codex screens (frame, widgets, book).
 - `textures/gui/codex/map_sorcery.png`
 - `textures/gui/codex/widgets.png`
 
-### `tools/gen_textures_sorcery.py` (171 files)
+### `tools/gen_textures_sorcery.py` (173 files)
 Sorcery: every block, item, GUI and sky texture of the starlight school.
 
 - `textures/blocks/sorcery/aquamarine_block.png`
@@ -247,6 +247,7 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/blocks/sorcery/duskfraction_still.png`
 - `textures/blocks/sorcery/ember_lens_side.png`
 - `textures/blocks/sorcery/ember_lens_top.png`
+- `textures/blocks/sorcery/fallen_star.png`
 - `textures/blocks/sorcery/firmament_ward_side.png`
 - `textures/blocks/sorcery/firmament_ward_top.png`
 - `textures/blocks/sorcery/lens_hatch_side.png`
@@ -375,6 +376,7 @@ Sorcery: every block, item, GUI and sky texture of the starlight school.
 - `textures/items/sorcery/rock_crystal.png`
 - `textures/items/sorcery/star_vessel.png`
 - `textures/items/sorcery/stardust.png`
+- `textures/items/sorcery/starfall_cinder.png`
 - `textures/items/sorcery/starlight_bucket.png`
 - `textures/items/sorcery/starlit_crystal.png`
 - `textures/items/sorcery/starmetal_lens.png`
@@ -399,7 +401,7 @@ Sorcery: the textures its block models use.
 - `textures/models/sorcery/crystal_celestial.png`
 - `textures/models/sorcery/glow.png`
 
-### `tools/gen_textures_sorcery_confluence.py` (35 files)
+### `tools/gen_textures_sorcery_confluence.py` (36 files)
 Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 
 - `textures/blocks/sorcery/confluence/star_inlay_rock_crystal.png`
@@ -424,6 +426,7 @@ Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses.
 - `textures/items/sorcery/confluence/focus_skyward_focus.png`
 - `textures/items/sorcery/confluence/focus_star_focus.png`
 - `textures/items/sorcery/confluence/focus_starmetal_lens_focus.png`
+- `textures/items/sorcery/confluence/focus_timeless_focus.png`
 - `textures/items/sorcery/confluence/focus_unbalanced_focus.png`
 - `textures/items/sorcery/confluence/focus_vigil_focus.png`
 - `textures/items/sorcery/confluence/focus_weather_clear_focus.png`

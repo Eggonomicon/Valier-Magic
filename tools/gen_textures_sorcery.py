@@ -848,6 +848,31 @@ def automata_art():
     save(img, 'items', 'automaton_anima.png')
 
 
+def fallen_star_art():
+    """1.5: the fallen star (a white-hot five-pointed stone, cooling blue at its tips) and Starfall Cinder (a heap of
+    dark grains with blue-white sparks)."""
+    import math as _m
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    pts = []
+    for k in range(10):
+        a = -_m.pi / 2 + k * _m.pi / 5
+        r = 7.0 if k % 2 == 0 else 3.0
+        pts.append((8 + r * _m.cos(a), 8.5 + r * _m.sin(a)))
+    d.polygon(pts, fill=(150, 190, 255, 255), outline=(90, 120, 220, 255))
+    d.polygon([(8 + (x - 8) * 0.55, 8.5 + (y - 8.5) * 0.55) for x, y in pts], fill=(255, 245, 220, 255))
+    img.putpixel((8, 8), (255, 255, 255, 255))
+    save(img, 'blocks', 'fallen_star.png')
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse([2, 7, 13, 14], fill=(46, 40, 60, 255), outline=(80, 70, 100, 255))
+    d.ellipse([4, 5, 11, 11], fill=(60, 52, 78, 255))
+    for xy in ((5, 9), (8, 7), (10, 10), (7, 12), (11, 8)):
+        img.putpixel(xy, (190, 220, 255, 255))
+    img.putpixel((8, 9), (255, 255, 255, 255))
+    save(img, 'items', 'starfall_cinder.png')
+
+
 def ritual_pedestal():
     """A runed marble column, a Duskmetal cup on top with a starry inlay where the gem sits."""
     dusk = (96, 72, 120)
@@ -1147,6 +1172,7 @@ def main():
     star_vessel()
     star_baubles()
     automata_art()
+    fallen_star_art()
     astral_gateway()
     endgame()
     star()

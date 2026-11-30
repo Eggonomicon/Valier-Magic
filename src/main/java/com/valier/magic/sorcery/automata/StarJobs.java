@@ -293,6 +293,24 @@ public final class StarJobs {
         return done[0] > 0 ? Around.interval(l.age()) : idle(l);
     }
 
+    /**
+     * One growth tick for the plant at a block (a crop stick's growth tick, or the block's random tick); false if
+     * nothing
+     * grows there.
+     */
+    public static boolean growTick(World w, int x, int y, int z) {
+        Block b = w.getBlock(x, y, z);
+        if (b == Blocks.air) return false;
+        if (CROPSNH && b.hasTileEntity(w.getBlockMetadata(x, y, z)) && CropSticks.isStick(w, x, y, z)) {
+            if (!CropSticks.growing(w, x, y, z)) return false;
+            CropSticks.grow(w, x, y, z);
+            return true;
+        }
+        if (!growable(w, x, y, z, b)) return false;
+        b.updateTick(w, x, y, z, w.rand);
+        return true;
+    }
+
     /** Crops and saplings that grow on random ticks and still can; never grass or flowers. */
     static boolean growable(World w, int x, int y, int z, Block b) {
         if (!b.getTickRandomly() || b instanceof BlockGrass

@@ -233,6 +233,15 @@ def foci():
     for (x, y) in pts:
         glow_dot(px, x, y, (240, 245, 255), 16, 16, 1.1)
     out['vigil_focus'] = img
+    img = disc(silver, (40, 90, 60))  # Timeless Vigil: an hourglass over a sprout
+    d = ImageDraw.Draw(img)
+    d.polygon([(5, 3), (11, 3), (8, 8)], fill=(240, 220, 150, 255))
+    d.polygon([(5, 13), (11, 13), (8, 8)], fill=(200, 180, 110, 255))
+    d.line([(5, 3), (11, 3)], fill=(230, 230, 240, 255))
+    d.line([(5, 13), (11, 13)], fill=(230, 230, 240, 255))
+    img.load()[8, 11] = (120, 230, 120, 255)
+    img.load()[7, 10] = (120, 230, 120, 255)
+    out['timeless_focus'] = img
     for name, im in out.items():
         outline(im, (24, 20, 28))
         save(im, 'items', 'confluence', 'focus_' + name + '.png')

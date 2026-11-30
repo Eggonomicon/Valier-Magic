@@ -26,6 +26,7 @@ public final class SorceryRites {
         ConfluenceRites.register(new TimeRite(true)); // Dawncall, IV
         ConfluenceRites.register(new TimeRite(false)); // Duskcall, IV
         ConfluenceRites.register(new ConstellationVigilRite()); // ZPM
+        ConfluenceRites.register(new TimelessVigilRite()); // UIV (1.5)
         for (BossDef d : ConfluenceBosses.all()) ConfluenceRites.register(new CallingRite(d)); // HV to UEV
         ConfluenceRites.setStarIntake(SorceryRites::starIntake);
     }
@@ -41,6 +42,16 @@ public final class SorceryRites {
         World w = c.world();
         double perTick = Gathering.rate(w, SkyEvents.seed(w), c.x(), c.y(), c.z(), 20);
         return Math.max(0, perTick) * 20 * PER_INLAY * open;
+    }
+
+    /** Self-tests: growth ticks Timeless Vigils have given. */
+    public static long timelessTicksGiven() {
+        return TimelessVigilRite.ticksGiven;
+    }
+
+    /** Self-tests: growth ticks a Timeless Vigil owes a plant for one pass over this many columns. */
+    public static double timelessOwed(int columns) {
+        return TimelessVigilRite.owed(columns);
     }
 
     /** Self-tests: the Constellation Vigil treats every constellation as up. */
