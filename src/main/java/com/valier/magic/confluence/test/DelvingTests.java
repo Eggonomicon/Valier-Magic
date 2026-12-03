@@ -56,7 +56,8 @@ import gregtech.api.enums.Materials;
  * logs by wood); what is never taken (bedrock, a chest, water, obsidian below the tier); the caps and tool numbers of
  * every tier; and how long a 256-block search takes.</li>
  * <li>{@code delving.break}: uses by a player: the shape broken over ticks, at most blocksPerTick a tick, drops and XP
- * into the player's bag, 4 ember a block; a claimed block kept; a chest kept; a GT copper vein; the Steam cap; an
+ * into the player's bag, 4 ember a block past the first (which is free); a claimed block kept; a chest kept; a GT
+ * copper vein; the Steam cap; an
  * empty wand digs one block; the charge tops up from a shard and a Mantle Jar, fills at a Copper Cell; creative pays
  * nothing; one job at a time, and putting the wand away ends it; the tier-up keeps shape and charge; recipes and
  * codex entry; no sockets, so neither Starbore nor area mining can stack with it.</li>
@@ -501,8 +502,9 @@ public final class DelvingTests {
                         "16 cobblestone went into the bag, none on the ground (bag " + count(
                             Item.getItemFromBlock(Blocks.cobblestone)) + ", loose " + loose() + ")");
                     check(
-                        Math.abs(ItemDelvingWand.charge(wand) - (1000 - 16 * DelvingConfig.emberPerBlock)) < 1e-6,
-                        "16 blocks cost 64 ember (" + ItemDelvingWand.charge(wand) + " left of 1000)");
+                        Math.abs(ItemDelvingWand.charge(wand) - (1000 - 15 * DelvingConfig.emberPerBlock)) < 1e-6,
+                        "the block broken is free and the other 15 cost 60 ember (" + ItemDelvingWand.charge(wand)
+                            + " left of 1000)");
                     check(
                         DelvingJobs.mostInATick <= DelvingConfig.blocksPerTick && DelvingJobs.mostInATick > 0,
                         "no more than " + DelvingConfig.blocksPerTick
@@ -644,12 +646,12 @@ public final class DelvingTests {
                             && w.getBlock(bx + 1, by, bz) == Blocks.stone,
                         "an empty wand breaks only the block itself");
                     check(
-                        count(Item.getItemFromBlock(Blocks.cobblestone)) == 0,
-                        "and gets nothing from stone, as a bare hand");
+                        count(Item.getItemFromBlock(Blocks.cobblestone)) == 1,
+                        "and gets its cobblestone, as a tool of its tier");
                     check(
-                        ItemDelvingWand.harvestLevel(0) >= 0
-                            && ((Item) DelvingContent.wand).getHarvestLevel(wand, "pickaxe") == -1,
-                        "an empty wand harvests nothing");
+                        ((Item) DelvingContent.wand).getHarvestLevel(wand, "pickaxe") == ItemDelvingWand.harvestLevel(0)
+                            && ItemDelvingWand.charge(wand) == 0,
+                        "an empty wand still harvests at its tier's level, and the block it broke cost nothing");
                 }
             });
             cases.add(new Case() {
@@ -664,7 +666,7 @@ public final class DelvingTests {
 
                 @Override
                 public void finish() {
-                    double expect = 400 - 16 * DelvingConfig.emberPerBlock;
+                    double expect = 400 - 15 * DelvingConfig.emberPerBlock;
                     check(
                         count(Content.shardEmber) == 1 && Math.abs(ItemDelvingWand.charge(wand) - expect) < 1e-6
                             && w.isAirBlock(bx + 15, by, bz),
@@ -846,8 +848,9 @@ public final class DelvingTests {
                 "it tills the connected grass to the Steam cap: 16 asked, the claimed block left (" + farm + ")");
             check(w.getBlock(fx + 1, fy, fz + 1) == Blocks.grass, "the claimed block stays grass");
             check(
-                Math.abs(ItemDelvingWand.charge(wand) - (1000 - 15 * DelvingConfig.emberPerBlock)) < 1e-6,
-                "tilling costs ember a block (" + ItemDelvingWand.charge(wand) + ")");
+                Math.abs(ItemDelvingWand.charge(wand) - (1000 - 14 * DelvingConfig.emberPerBlock)) < 1e-6,
+                "the clicked block is free; the other 14 tilled cost ember a block (" + ItemDelvingWand.charge(wand)
+                    + ")");
             protect.blocks.clear();
 
             field(Blocks.grass, 0);

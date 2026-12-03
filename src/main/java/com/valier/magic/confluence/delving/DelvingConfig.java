@@ -41,7 +41,12 @@ public final class DelvingConfig {
         if (got.length == def.length) {
             for (int i = 0; i < got.length; i++) caps[i] = Math.max(1, Math.min(1024, got[i]));
         }
-        emberPerBlock = c.get(k, "emberPerBlock", emberPerBlock, "Ember each block costs (the first one too).")
+        emberPerBlock = c
+            .get(
+                k,
+                "emberPerBlock",
+                emberPerBlock,
+                "Ember each block of a shape costs, past the one you break (that one is free).")
             .getDouble();
         emberPerBlock = Math.max(0, emberPerBlock);
         chargeBase = Math.max(

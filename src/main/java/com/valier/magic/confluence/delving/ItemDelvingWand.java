@@ -34,10 +34,10 @@ import cpw.mods.fml.relauncher.SideOnly;
  * The Delving Wand (1.6): a mining wand with shapes ({@link DelvingShape}), Steam to UXV by damage value. It is a
  * pickaxe, shovel and axe at once, as a GT tool of its tier's material (Steam Bronze, then the age alloys).
  * <p>
- * Every block costs ember from the wand's own charge (NBT {@code Ember}); the charge fills from an ember source when
- * you right-click it (as a Mantle Jar does) and tops itself up from Mantle Jars, then Ember Shards and Crystals, in
- * your
- * inventory. An empty wand mines like a bare hand. The chosen shape is NBT {@code Shape}; a tier-up keeps both.
+ * The block you break is free: it digs as a tool of its tier, charged or not. Every other block of a shape costs ember
+ * from the wand's own charge (NBT {@code Ember}); the charge fills from an ember source when you right-click it (as a
+ * Mantle Jar does) and tops itself up from Mantle Jars, then Ember Shards and Crystals, in your inventory. An empty
+ * wand digs one block at a time. The chosen shape is NBT {@code Shape}; a tier-up keeps both.
  * <p>
  * It takes no sockets, infusions or augments ({@code SocketHosts.isHostItem} turns it away): its power is its tier.
  */
@@ -231,16 +231,8 @@ public class ItemDelvingWand extends Item {
 
     @Override
     public int getHarvestLevel(ItemStack stack, String toolClass) {
-        if (!ShapeSearch.CLASSES.contains(toolClass) || !hasEmber(stack)) return -1;
-        return harvestLevel(age(stack));
-    }
-
-    /**
-     * Charge for a block (both sides read the stack). A held wand tops itself up from the inventory every half second
-     * ({@link #onUpdate}), so it reads empty only when the inventory has nothing left either.
-     */
-    static boolean hasEmber(ItemStack stack) {
-        return charge(stack) + 1e-9 >= DelvingConfig.emberPerBlock || DelvingConfig.emberPerBlock <= 0;
+        if (!ShapeSearch.CLASSES.contains(toolClass)) return -1;
+        return harvestLevel(age(stack)); // charged or not: the block you break is free (user, 2 Dec)
     }
 
     public static boolean effectiveOn(Block block, int meta) {
@@ -263,7 +255,7 @@ public class ItemDelvingWand extends Item {
 
     @Override
     public float getDigSpeed(ItemStack stack, Block block, int meta) {
-        if (!hasEmber(stack) || !effectiveOn(block, meta)) return 1f;
+        if (!effectiveOn(block, meta)) return 1f;
         int age = age(stack);
         if (block.getHarvestLevel(meta) > harvestLevel(age)) return 1f;
         return speed(age);
@@ -276,7 +268,6 @@ public class ItemDelvingWand extends Item {
 
     @Override
     public boolean canHarvestBlock(Block block, ItemStack stack) {
-        if (!hasEmber(stack)) return false;
         Material m = block.getMaterial();
         return m == Material.rock || m == Material.iron
             || m == Material.anvil
@@ -284,16 +275,13 @@ public class ItemDelvingWand extends Item {
             || block == Blocks.snow;
     }
 
-    /** The block itself costs ember too (blocks that break at once, such as grass, do not). */
+    /** The block you break costs nothing; a job pays for the rest of the shape, once at its end. */
     @Override
     public boolean onBlockDestroyed(ItemStack stack, World w, Block block, int x, int y, int z, EntityLivingBase by) {
-        // a job's blocks are paid by the job, once at its end (DelvingJobs.settle)
-        if (!w.isRemote && !DelvingJobs.busy && by instanceof EntityPlayer p && block.getBlockHardness(w, x, y, z) != 0)
-            pay(stack, p);
         return true;
     }
 
-    /** Keeps a little charge ready while it is carried, so it never reads empty with ember in the bag. */
+    /** Keeps a little charge ready while it is carried, so a shape never waits for ember that is in the bag. */
     @Override
     public void onUpdate(ItemStack stack, World w, Entity e, int slot, boolean held) {
         if (w.isRemote || !held || !(e instanceof EntityPlayer p) || (w.getTotalWorldTime() + slot) % 10 != 0) return;

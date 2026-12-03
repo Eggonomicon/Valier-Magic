@@ -29,7 +29,8 @@ import cpw.mods.fml.common.registry.GameRegistry;
  * mycelium);</li>
  * <li>logs: stripped (Et Futurum's stripped logs, read from its StrippedLogRegistry; nothing without it).</li>
  * </ul>
- * Each block is checked as a break first (BreakEvent: claims) and costs a block's ember. Returns how many blocks
+ * Each block is checked as a break first (BreakEvent: claims); each past the clicked one costs a block's ember. Returns
+ * how many blocks
  * changed, or -1 if it was such a block but nothing could be done (so no other tool handling runs on it).
  */
 public final class DelvingActions {
@@ -55,8 +56,11 @@ public final class DelvingActions {
         int cap = ItemDelvingWand.shape(wand) == DelvingShape.SINGLE ? 1 : DelvingConfig.cap(ItemDelvingWand.age(wand));
         List<int[]> area = area(w, kind, b, meta, x, y, z, cap);
         int done = 0;
+        boolean first = true; // the clicked block is free, as a broken one is
         for (int[] c : area) {
-            if (!ItemDelvingWand.charged(wand, p)) {
+            boolean free = first;
+            first = false;
+            if (!free && !ItemDelvingWand.charged(wand, p)) {
                 ItemDelvingWand.refill(wand, p);
                 if (!ItemDelvingWand.charged(wand, p)) {
                     p.addChatComponentMessage(
@@ -66,7 +70,7 @@ public final class DelvingActions {
             }
             if (!allowed(p, c[0], c[1], c[2])) continue;
             if (!apply(p, kind, c[0], c[1], c[2])) continue;
-            ItemDelvingWand.pay(wand, p);
+            if (!free) ItemDelvingWand.pay(wand, p);
             done++;
         }
         if (done > 0) sound(w, kind, x, y, z);

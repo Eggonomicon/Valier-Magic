@@ -118,7 +118,7 @@ public final class DelvingJobs {
         DelvingShape shape = ItemDelvingWand.shape(held);
         if (shape == DelvingShape.SINGLE) return;
         if (!ItemDelvingWand.charged(held, p)) ItemDelvingWand.refill(held, p);
-        if (!ItemDelvingWand.charged(held, p)) return; // an empty wand digs one block, as a hand
+        if (!ItemDelvingWand.charged(held, p)) return; // an empty wand digs the block you break, and no more
         long t0 = Cost.start();
         int age = ItemDelvingWand.age(held);
         List<int[]> found = ShapeSearch.find(
@@ -247,7 +247,7 @@ public final class DelvingJobs {
             j.empty = true;
             return false;
         }
-        busy = true; // the wand's own onBlockDestroyed leaves the paying to the job
+        busy = true; // a job's own break is no new use
         try {
             if (p.theItemInWorldManager.tryHarvestBlock(c[0], c[1], c[2])) {
                 broken++;

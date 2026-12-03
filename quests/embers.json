@@ -790,7 +790,7 @@
     {
       "key": "embers.delving_wand",
       "name": "§c§lThe Delving Wand",
-      "desc": "§eGoal:§r Make a Delving Wand.\n\n1. Two Dawnstone plates round an Ember Crystal, on two bronze rods.\n2. Break a block with it and the rest of its shape follows: a vein, a line, tunnels, stairs or a flat layer. Sneak and turn the mouse wheel to change the shape; the outline shows every block that will go, and the drops go into your bag.\n3. Every block costs 4 ember. Right-click an ember source with the wand to fill it, as you fill a Mantle Jar; it also burns an Ember Shard from your bag when it runs dry.\n4. Each GT age makes a better wand from the last, with that age's Kindled Core and alloy plates.\n\nCodex: The Delving Wand\nWiki: Delving Wand",
+      "desc": "§eGoal:§r Make a Delving Wand.\n\n1. Two Dawnstone plates round an Ember Crystal, on two bronze rods.\n2. Break a block with it and the rest of its shape follows: a vein, a line, tunnels, stairs or a flat layer. Sneak and turn the mouse wheel to change the shape; the outline shows every block that will go, and the drops go into your bag.\n3. The block you break is free; every other block of the shape costs 4 ember. Right-click an ember source with the wand to fill it, as you fill a Mantle Jar; it also burns an Ember Shard from your bag when it runs dry.\n4. Each GT age makes a better wand from the last, with that age's Kindled Core and alloy plates.\n\nCodex: The Delving Wand\nWiki: Delving Wand",
       "icon": {
         "id": "valiermagic:delving_wand",
         "damage": 0

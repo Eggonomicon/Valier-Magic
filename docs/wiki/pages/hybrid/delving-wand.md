@@ -33,12 +33,12 @@ a block the wand's tier can't harvest.
 
 ## Ember
 
-- **Cost:** every block costs 4 ember, the first one too.
+- **Cost:** the block you break is free; every other block of the shape costs 4 ember.
 - **Charge:** the wand holds 1,000 ember at Steam and 500 more each age.
 - **Filling:** right-click an ember source with it (a Copper Cell, an Activator ...), as you fill a Mantle Jar. It also
   tops itself up from the Mantle Jars in your bag. When it can't pay for a block, it burns an Ember Shard or Crystal
   from your bag.
-- **Empty:** it digs one block at a time, like a bare hand.
+- **Empty:** it still digs as a tool of its tier, one block at a time; the shape waits for ember.
 - **Creative mode:** costs nothing.
 
 ## Tiers
@@ -57,7 +57,7 @@ material: Steam as Bronze, LV as Steel, MV as Stainless Steel, HV as Titanium, t
 ## Right-click
 
 Right-click acts on the clicked block and the connected blocks of its kind, up to the use's cap (in Single shape, the
-clicked block only). Each block costs 4 ember and is checked against claims.
+clicked block only). The clicked block is free and every other one costs 4 ember; each is checked against claims.
 
 - **Mature crops:** harvested and replanted.
 - **Grass and dirt:** tilled to farmland.
