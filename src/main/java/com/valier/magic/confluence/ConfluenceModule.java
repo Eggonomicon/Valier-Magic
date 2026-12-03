@@ -53,6 +53,7 @@ public final class ConfluenceModule implements Module {
         com.valier.magic.confluence.gear.GearContent.register(); // 1.3
         com.valier.magic.confluence.automata.AutomataContent.register(); // 1.4
         com.valier.magic.confluence.realm.Realm.register(); // 1.5
+        com.valier.magic.confluence.delving.DelvingContent.register(config); // 1.6
         MinecraftForge.EVENT_BUS.register(AreaEffects.EVENTS);
         if (SelfTests.ENABLED) com.valier.magic.confluence.test.ConfluenceTests.register();
         proxy.preInit();
@@ -65,6 +66,7 @@ public final class ConfluenceModule implements Module {
         com.valier.magic.confluence.gear.GearContent.init();
         com.valier.magic.confluence.automata.AutomataContent.init();
         com.valier.magic.confluence.realm.Realm.init();
+        com.valier.magic.confluence.delving.DelvingContent.init();
         MinecraftForge.EVENT_BUS.register(com.valier.magic.confluence.alchemy.InfusionEvents.INSTANCE);
         FMLCommonHandler.instance()
             .bus()

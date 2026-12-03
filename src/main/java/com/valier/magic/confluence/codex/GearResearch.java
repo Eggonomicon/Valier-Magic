@@ -102,5 +102,18 @@ public final class GearResearch {
             .requires(P + "star_weapons")
             .unlock(Unlock.gtTier(8))
             .pages(text("eternal_gear", 1));
+        // 1.6: the Delving Wand, from Steam (Embers' Dawnstone), left of the Gauntlet
+        ItemStack wand = com.valier.magic.confluence.delving.ItemDelvingWand.of(0);
+        ConfluenceResearch.entry("delving_wand", ConfluenceResearch.col(0), 15, wand)
+            .requires("embers.mixer")
+            .unlock(Unlock.seen(wand), Unlock.pickedUp("ingotDawnstone"))
+            .pages(
+                text("delving_wand", 1),
+                text("delving_wand", 2),
+                Page.recipe(wand),
+                text("delving_wand", 3),
+                text("delving_wand", 4),
+                Page.recipe(com.valier.magic.confluence.delving.ItemDelvingWand.of(1)),
+                text("delving_wand", 5));
     }
 }

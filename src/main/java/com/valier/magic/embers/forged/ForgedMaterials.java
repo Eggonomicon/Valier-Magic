@@ -104,6 +104,11 @@ public final class ForgedMaterials {
         return o != null ? o : lift(colour(name));
     }
 
+    /** {@link #renderColour}'s lift for a colour from elsewhere (a material with no tool numbers here). */
+    public static int liftColour(int rgb) {
+        return lift(rgb);
+    }
+
     static int lift(int rgb) {
         double r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
         double max = Math.max(1, Math.max(r, Math.max(g, b)));

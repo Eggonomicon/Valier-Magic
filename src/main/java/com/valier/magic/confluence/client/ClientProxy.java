@@ -54,13 +54,19 @@ public class ClientProxy extends CommonProxy {
             ConfluenceNei.register();
             AthanorNei.register();
         }
+        // 1.6: the Delving Wand's wheel, outline and label
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS
+            .register(com.valier.magic.confluence.delving.client.DelvingClient.INSTANCE);
         if (Boolean.getBoolean("valiermagic.devclient")) {
-            try {
-                Class.forName("com.valier.magic.confluence.client.ConfluenceDevShots")
-                    .getMethod("add")
-                    .invoke(null);
-            } catch (ReflectiveOperationException ignored) {
-                // not in a release jar
+            for (String c : new String[] { "com.valier.magic.confluence.client.ConfluenceDevShots",
+                "com.valier.magic.confluence.delving.client.DelvingDevShots" }) {
+                try {
+                    Class.forName(c)
+                        .getMethod("add")
+                        .invoke(null);
+                } catch (ReflectiveOperationException ignored) {
+                    // not in a release jar
+                }
             }
         }
     }

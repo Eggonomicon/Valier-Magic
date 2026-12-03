@@ -123,9 +123,14 @@ public final class SocketHosts {
     // ---- what can be a host
 
     /** Tools, weapons, bows and armour (vanilla, GregTech, Tinkers: anything with a tool class) that don't stack. */
+    /** Items that are never hosts though they are tools (1.6: the Delving Wand; its power is its tier). */
+    public static final java.util.Set<Item> NOT_HOSTS = java.util.Collections
+        .newSetFromMap(new java.util.IdentityHashMap<>());
+
     public static boolean isHostItem(ItemStack s) {
         if (s == null || s.getItem() == null || s.getMaxStackSize() != 1) return false;
         Item i = s.getItem();
+        if (NOT_HOSTS.contains(i)) return false;
         if (i instanceof ItemTool || i instanceof ItemSword
             || i instanceof ItemArmor
             || i instanceof ItemBow

@@ -35,6 +35,7 @@ GENERATORS = {
     'gen_textures_embers_iv.py': 'Embers: IV items',
     'gen_textures_embers_uxv.py': 'Embers: UXV blocks and items',
     'gen_textures_codex.py': 'Core: the Codex screens (frame, widgets, book)',
+    'gen_textures_delving.py': 'Confluence 1.6: the Delving Wand (shaft and gem, and the claw the tier tints)',
     'gen_textures_sorcery.py': 'Sorcery: every block, item, GUI and sky texture of the starlight school',
     'gen_textures_sorcery_models.py': 'Sorcery: the textures its block models use',
     'gen_textures_sorcery_confluence.py': 'Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses',

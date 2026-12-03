@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.5.1
+title: Installing Valier Magic 1.6.0
 ages: [steam]
 systems: [world]
 ---
@@ -42,6 +42,11 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.6.0** (from 1.5.x, replace the jar; players must update their client too, it adds an item): the
+[Delving Wand](/pages/hybrid/delving-wand.html), a mining wand with shapes (vein, line, tunnels, stairs, flat layer),
+Steam to UXV. Every block it takes is broken as the player, so claims hold, and a use is dug over a few ticks within a
+time budget. Config category `delving`.
 
 **1.5.1** (from 1.5.0, replace the jar; players should update their client too): an NEI fix. The Athanor's NEI
 pages work again, one tab per mode (Fusion, Calcination, Distillation, Conjunction). Before, NEI logged an error for the

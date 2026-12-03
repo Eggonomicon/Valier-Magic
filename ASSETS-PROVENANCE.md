@@ -81,6 +81,7 @@ Valier Magic's own work under the GPLv3.
 | `src/main/lang/gear.lang` | Combined gear (1.3, Embers' part): Confluence Plate, the weapons, the Gauntlet, plates, Invocation and its research | Valier's own words |
 | `src/main/lang/automata.lang` | Automata (1.4, Embers' part): the Spirit Lantern, spirits, the Lantern Companion and mobile automata | Valier's own words |
 | `src/main/lang/realm.lang` | The Confluence Realm (1.5, Embers' part): realm blocks, the gates, the realm's messages | Valier's own words |
+| `src/main/lang/delving.lang` | The Delving Wand (1.6): its name, shapes, messages, tooltip, HUD and research | Valier's own words |
 | `src/main/lang/embers_forged.lang` | Forged tools, parts and traits | Valier's own words |
 | `src/main/lang/embers_ev.lang` | Embers, EV age | Valier's own words |
 | `src/main/lang/embers_iv.lang` | Embers, IV age | Valier's own words |
@@ -206,6 +207,12 @@ Core: the Codex screens (frame, widgets, book).
 - `textures/gui/codex/map_shared.png`
 - `textures/gui/codex/map_sorcery.png`
 - `textures/gui/codex/widgets.png`
+
+### `tools/gen_textures_delving.py` (2 files)
+Confluence 1.6: the Delving Wand (shaft and gem, and the claw the tier tints).
+
+- `textures/items/confluence/delving_wand.png`
+- `textures/items/confluence/delving_wand_head.png`
 
 ### `tools/gen_textures_sorcery.py` (179 files)
 Sorcery: every block, item, GUI and sky texture of the starlight school.

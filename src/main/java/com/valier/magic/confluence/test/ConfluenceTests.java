@@ -107,6 +107,7 @@ public final class ConfluenceTests {
         ElixirTests.register();
         InfusionTests.register();
         GearTests.register(); // 1.3
+        DelvingTests.register(); // 1.6
         LanternTests.register(); // 1.4
         AutomataTests.register();
         RealmTests.register(); // 1.5
