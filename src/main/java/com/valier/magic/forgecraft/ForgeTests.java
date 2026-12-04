@@ -763,7 +763,45 @@ public final class ForgeTests {
                 st == null || com.valier.magic.embers.umv.UmvEffects.Worldline.isSpacetime(st[2])
                     && !com.valier.magic.embers.umv.UmvEffects.Worldline.isSpacetime(set("Steel", 0, 0)[2]),
                 "forged armour plated in SpaceTime Astralite counts as Spacetime armour for Worldline");
+            if (st != null) worldline(st);
             done();
+        }
+
+        /**
+         * Four forged SpaceTime pieces, heated and tempered to five sockets at their own tier, each holding one of the
+         * four Spacetime sets, wake Worldline as the Spacetime armour does.
+         */
+        void worldline(ItemStack[] set) {
+            String[][] types = com.valier.magic.embers.umv.UmvContent.SET_TYPES;
+            int woke = 0, tier = 0;
+            for (int t = 0; t < 4; t++) {
+                ItemStack s = set[t];
+                tier = com.valier.magic.socket.SocketHosts.hostTier(s);
+                com.valier.magic.socket.SocketHosts.enableHeat(s);
+                for (int lv = 0; lv < 5; lv++) {
+                    com.valier.magic.socket.SocketHosts.addHeat(
+                        s,
+                        com.valier.magic.socket.SocketHosts.heatToTemper(com.valier.magic.socket.SocketHosts.level(s)));
+                    if (!com.valier.magic.socket.SocketHosts.temper(s)) break;
+                    while (com.valier.magic.socket.SocketHosts.raiseSocket(s, tier) >= 0) {}
+                }
+                boolean all = true;
+                for (String id : types[t]) {
+                    com.valier.magic.socket.SocketType type = com.valier.magic.socket.SocketTypes.get(id);
+                    all &= type != null && com.valier.magic.socket.SocketHosts.insert(s, type.stack(tier, 1, 0));
+                }
+                if (all) woke++;
+                p.inventory.armorInventory[3 - t] = s;
+            }
+            if (woke < 4 && com.valier.magic.socket.SocketTypes.get(types[0][0]) == null) {
+                log("NOTE the Spacetime sets' gems are not registered here (Sorcery's): Worldline not woken");
+            } else check(
+                woke == 4 && com.valier.magic.embers.umv.UmvEffects.Worldline.active(p),
+                "four forged SpaceTime pieces (host tier " + tier
+                    + ") take the four Spacetime sets and wake Worldline ("
+                    + woke
+                    + " of 4 sets set)");
+            for (int i = 0; i < 4; i++) p.inventory.armorInventory[i] = null;
         }
 
         ItemStack lined(int lining) {

@@ -96,8 +96,8 @@ stays on the anvil. New pieces are Knight. The cut is only the look: protection 
   - The confluence core (UXV), the Last Plate: every forged trait.
   - No core adds protection.
 - **Timeless plates (UIV):** Transcendent Sunsteel platings take half the wear.
-- **Spacetime plates (UMV):** forged armour plated in SpaceTime Astralite counts as Spacetime armour, so four pieces
-  holding the four Spacetime sets wake Worldline.
+- **Spacetime plates (UMV):** forged armour plated in SpaceTime Astralite counts as Spacetime armour. Four such pieces,
+  each holding one of the four Spacetime socket sets, wake Worldline.
 
 ## The Confluence Plate on the curve
 

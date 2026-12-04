@@ -37,7 +37,7 @@ GENERATORS = {
     'gen_textures_codex.py': 'Core: the Codex screens (frame, widgets, book)',
     'gen_textures_delving.py': 'Confluence 1.6: the Delving Wand (shaft and gem, and the claw the tier tints)',
     'gen_armour_models.py': 'Forgecraft 1.7.1: the Knight, Robed and Mage armour models (boxes and UVs as JSON), their '
-                            'first-pass layer sheets and the Armour Cut pattern icons',
+                            'first-pass layer sheets (and a cloth sheet per lining) and the Armour Cut pattern icons',
     'gen_textures_sorcery.py': 'Sorcery: every block, item, GUI and sky texture of the starlight school',
     'gen_textures_sorcery_models.py': 'Sorcery: the textures its block models use',
     'gen_textures_sorcery_confluence.py': 'Sorcery 1.1: star inlays, Calling foci, boss trophies and the bosses',

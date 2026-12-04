@@ -17,7 +17,8 @@ Writes:
   (the UV layout is W x H texels; the sheets are 2W x 2H pixels). Every layer draws every box; a pixel belongs to one
   layer only. The game tints three of them: metal by the plating's metal, cloth by the lining (or a dye), trim by the
   fittings' metal; detail is drawn untinted (leather, the dark of a visor or hood) and glow untinted at full brightness
-  (an ember rune, an eye slit). Once tools/gen_armour_art.py (the final art) exists, this script leaves the sheets and
+  (an ember rune, an eye slit). Each lining also gets its own cloth sheet, <sheet>_cloth_<lining>.png: the cloth with that
+  lining's pattern (weave, char flecks, quilting, foil panels, chevrons, smooth rubber), still grey. Once tools/gen_armour_art.py (the final art) exists, this script leaves the sheets and
   the cut icons to it.
 - docs/armour-171/uv-guide-<sheet>.png (x8): each face of each box, coloured by material and labelled.
 
@@ -484,6 +485,72 @@ def deco(sh, p, face, rect):
                 sh.put('trim', qx + 1, qy + 1, 140)
 
 
+LININGS = ['wool', 'ashen', 'bio', 'frost', 'heat', 'radio', 'electric']
+MARKS = {  # our own marks for the sealed linings, on big cloth faces
+    'bio': ['...#...', '..###..', '...#...', '.#...#.', '###.###', '.#...#.'],
+    'frost': ['#..#..#', '.#.#.#.', '..###..', '#######', '..###..', '.#.#.#.', '#..#..#'],
+    'electric': ['...##', '..##.', '.####', '..##.', '.##..', '##...'],
+}
+
+
+def lining_value(lining, v, xx, yy, pw, ph, side, rnd):
+    """A cloth pixel's grey under a lining's pattern (face-local xx, yy)."""
+    if lining == 'wool':  # a plain weave, an embroidered line above the hem
+        v += 5 if (xx + yy) % 2 == 0 else -3
+        if side and ph >= 12 and yy == ph - 5 and xx % 2 == 0:
+            v += 38
+    elif lining == 'ashen':  # charred cloth: dark flecks, ash flecks, a burnt hem
+        r = rnd.random()
+        v += -62 if r < 0.06 else 36 if r < 0.09 else 0
+        if side and yy >= ph - 2:
+            v -= 34
+    elif lining == 'bio':  # a quilted sealed sheet
+        if (xx + yy) % 8 == 0 or (xx - yy) % 8 == 0:
+            v -= 26
+    elif lining == 'frost':  # diamond quilting with light seams
+        if (xx + yy) % 6 == 0 or (xx - yy) % 6 == 0:
+            v += 24
+    elif lining == 'heat':  # panels of reflective foil
+        panel = (xx // 6) % 2
+        v = 150 + (v - 150) // 2 + (30 if panel else -8)
+        if xx % 6 == 0:
+            v += 46
+    elif lining == 'radio':  # bold chevron bands pointing up
+        if side and ((yy + abs(xx - pw // 2)) // 4) % 2 == 0:
+            v -= 52
+    elif lining == 'electric':  # smooth rubber
+        v = 140 + (v - 140) // 3
+    return v
+
+
+def linings(sheet, parts, uv, sh):
+    """Each lining's cloth sheet: the cloth layer with that lining's pattern, still grey (the game tints it)."""
+    for lining in LININGS:
+        im = sh.im['cloth'].copy()
+        px = im.load()
+        for p in parts:
+            rnd = random.Random(f'armour-171/{sheet}/{p["name"]}/{lining}')
+            u, v0 = uv[p['name']]
+            for face, (fx, fy, fw, fh) in faces(u, v0, *dims(p)).items():
+                x0, y0, pw, ph = fx * K, fy * K, fw * K, fh * K
+                side = face in ('front', 'back', 'right', 'left')
+                for yy in range(ph):
+                    for xx in range(pw):
+                        c = px[x0 + xx, y0 + yy]
+                        if c[3]:
+                            g = max(0, min(255, lining_value(lining, c[0], xx, yy, pw, ph, side, rnd)))
+                            px[x0 + xx, y0 + yy] = (g, g, g, 255)
+                mark = MARKS.get(lining)
+                if mark and face in ('front', 'back') and pw >= 12 and ph >= 14:
+                    gx, gy = x0 + (pw - len(mark[0])) // 2, y0 + ph // 2 - len(mark) // 2
+                    for dy, row in enumerate(mark):
+                        for dx, ch in enumerate(row):
+                            if ch == '#' and px[gx + dx, gy + dy][3]:
+                                g = 60 if lining == 'bio' else 236
+                                px[gx + dx, gy + dy] = (g, g, g, 255)
+        im.save(os.path.join(TEX, f'{sheet}_cloth_{lining}.png'))
+
+
 def paint(sheet, parts, uv, H):
     sh = Sheet(H)
     for p in parts:
@@ -495,6 +562,7 @@ def paint(sheet, parts, uv, H):
             trim(sh, p, face, rect)
             deco(sh, p, face, rect)
     sh.save(sheet)
+    linings(sheet, parts, uv, sh)
 
 
 def guide(sheet, parts, uv, H):

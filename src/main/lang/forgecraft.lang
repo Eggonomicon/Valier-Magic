@@ -227,4 +227,4 @@ valiermagic.research.forge.armour_cores=Armour Cores
 valiermagic.research.forge.armour_cores.1=A forged chestplate takes the cores a forged tool takes, at the Dawnstone Anvil: the ember core (ZPM) as a fourth part, its material's traits at half and its own trait in full; the starlight core (UHV) as a fifth.
 valiermagic.research.forge.armour_cores.2=At UXV the confluence core makes the Last Plate: a chestplate carrying every forged trait. No core adds protection; the curve stays the curve.
 valiermagic.research.forge.late_plates=Timeless and Spacetime Plates
-valiermagic.research.forge.late_plates.1=Transcendent Sunsteel platings carry timeless: the armour takes half its wear (UIV). Forged armour plated in SpaceTime Astralite (UMV) counts as Spacetime armour, so four such pieces holding the four Spacetime sets wake Worldline.
+valiermagic.research.forge.late_plates.1=Transcendent Sunsteel platings carry timeless: the armour takes half its wear (UIV). Forged armour plated in SpaceTime Astralite (UMV) counts as Spacetime armour: four such pieces, each holding one of the four Spacetime socket sets, wake Worldline.

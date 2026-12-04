@@ -69,7 +69,7 @@ and leave it fully transparent on the others; hard alpha only, 0 or 255)
 - <sheet>_metal.png: greys, tinted by the plating's metal (bronze, steel, Astralite ...).
 - <sheet>_cloth.png: greys, tinted by the cloth colour (the lining's, or a dye).
 - <sheet>_cloth_<lining>.png, one per lining, the cloth pixels of <sheet>_cloth.png with that lining's pattern, still in
-  greys (the game tints it too): wool (plain weave, an embroidered hem), ashen (charred cloth, scattered flecks), bio
+  greys (the game tints it too; the generator's linings() draws a first pass you replace): wool (plain weave, an embroidered hem), ashen (charred cloth, scattered flecks), bio
   (a quilted sealed sheet with a trefoil of your own design), frost (diamond quilting and a frost sigil), heat (panels of
   reflective foil), radio (bold chevron bands), electric (smooth rubber with a lightning sigil).
 - <sheet>_trim.png: greys, tinted by the fittings' metal: every outline, hem, rim, rivet, buckle, clasp, setting.

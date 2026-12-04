@@ -65,67 +65,92 @@ public final class ForgeDevShots {
         return s;
     }
 
+    /** 1.7.1: one set per lining (steel plate, gold fittings, the lining's own colour and pattern). */
+    static final Object[][] LINING_OUTFITS = new Object[ItemLining.TYPES][];
+
+    static {
+        for (int i = 0; i < ItemLining.TYPES; i++) LINING_OUTFITS[i] = new Object[] { "Steel", "Gold", i, -1 };
+    }
+
     /**
-     * 1.7.1: both cuts on four players (client-side stand-ins in the Steve skin), front, side, back and walking, for
-     * the user's look at the models before the final art.
+     * 1.7.1: every cut on four players (client-side stand-ins in the Steve skin), front, side, back and walking, and
+     * the
+     * Knight and Robed cuts in each lining, for the user's look at the models before the final art.
      */
     static void armour171() {
         String[] views = { "1-front", "2-side", "3-back", "4-walking" };
         float[] yaws = { 90F, 0F, -90F, 55F };
-        for (int c = 0; c < ForgedGear.CUTS; c++) for (int v = 0; v < views.length; v++) {
-            final int cut = c, view = v;
-            DevClient.add(new DevClient.Shot() {
+        for (int c = 0; c < ForgedGear.CUTS; c++) for (int v = 0; v < views.length; v++) armourShot(
+            "armour171-" + ForgedGear.CUT_NAMES[c] + "-" + views[v] + ".png",
+            OUTFITS,
+            c,
+            yaws[v],
+            v == 3,
+            1.7,
+            0.9);
+        for (int c : new int[] { ForgedGear.CUT_KNIGHT, ForgedGear.CUT_ROBED }) armourShot(
+            "armour171-linings-" + ForgedGear.CUT_NAMES[c] + ".png",
+            LINING_OUTFITS,
+            c,
+            90F,
+            false,
+            1.25,
+            -0.9);
+    }
 
-                final java.util.List<net.minecraft.client.entity.EntityOtherPlayerMP> players = new java.util.ArrayList<>();
+    /** Players in a row facing {@code yaw}, each dressed in one outfit of the cut; the camera {@code camX} east. */
+    static void armourShot(String file, Object[][] outfits, int cut, float yaw, boolean walk, double spacing,
+        double camX) {
+        DevClient.add(new DevClient.Shot() {
 
-                @Override
-                public String file() {
-                    return "armour171-" + ForgedGear.CUT_NAMES[cut] + "-" + views[view] + ".png";
+            final java.util.List<net.minecraft.client.entity.EntityOtherPlayerMP> players = new java.util.ArrayList<>();
+
+            @Override
+            public String file() {
+                return file;
+            }
+
+            @Override
+            public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+                w.setWorldTime(6000);
+                for (int dz = -7; dz <= 7; dz++)
+                    for (int dy = 0; dy < 4; dy++) w.setBlock(x + 9, y + dy, z + dz, Blocks.stonebrick);
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 4 && players.isEmpty()) for (int i = 0; i < outfits.length; i++) {
+                    net.minecraft.client.entity.EntityOtherPlayerMP p = new net.minecraft.client.entity.EntityOtherPlayerMP(
+                        mc.theWorld,
+                        new com.mojang.authlib.GameProfile(
+                            java.util.UUID.nameUUIDFromBytes(("armour171" + i).getBytes()),
+                            (String) outfits[i][0]));
+                    p.setPosition(x + 4.5, y, z + 0.5 + (i - (outfits.length - 1) / 2.0) * spacing);
+                    for (int tp = 0; tp < 4; tp++) p.inventory.armorInventory[3 - tp] = outfit(tp, outfits[i], cut);
+                    mc.theWorld.addEntityToWorld(-7100 - i, p);
+                    players.add(p);
                 }
-
-                @Override
-                public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
-                    w.setWorldTime(6000);
-                    for (int dz = -6; dz <= 6; dz++)
-                        for (int dy = 0; dy < 4; dy++) w.setBlock(x + 9, y + dy, z + dz, Blocks.stonebrick);
+                for (net.minecraft.client.entity.EntityOtherPlayerMP p : players) {
+                    p.rotationYaw = p.prevRotationYaw = yaw;
+                    p.renderYawOffset = p.prevRenderYawOffset = yaw;
+                    p.rotationYawHead = p.prevRotationYawHead = yaw;
+                    p.rotationPitch = p.prevRotationPitch = 0;
+                    if (walk) { // mid-stride
+                        p.limbSwing = 4.7f; // the stride's widest point, at a walk
+                        p.limbSwingAmount = p.prevLimbSwingAmount = 0.55f;
+                    } else p.limbSwing = p.limbSwingAmount = p.prevLimbSwingAmount = 0;
                 }
+                DevClient.camera(mc, x + camX, y + 1.05, z + 0.5, -90F, 0F);
+                return t >= 70;
+            }
 
-                @Override
-                public boolean client(Minecraft mc, int t, int x, int y, int z) {
-                    if (t == 4 && players.isEmpty()) for (int i = 0; i < OUTFITS.length; i++) {
-                        net.minecraft.client.entity.EntityOtherPlayerMP p = new net.minecraft.client.entity.EntityOtherPlayerMP(
-                            mc.theWorld,
-                            new com.mojang.authlib.GameProfile(
-                                java.util.UUID.nameUUIDFromBytes(("armour171" + i).getBytes()),
-                                (String) OUTFITS[i][0]));
-                        p.setPosition(x + 4.5, y, z - 2.05 + 1.7 * i);
-                        for (int tp = 0; tp < 4; tp++) p.inventory.armorInventory[3 - tp] = outfit(tp, OUTFITS[i], cut);
-                        mc.theWorld.addEntityToWorld(-7100 - i, p);
-                        players.add(p);
-                    }
-                    float yaw = yaws[view];
-                    for (net.minecraft.client.entity.EntityOtherPlayerMP p : players) {
-                        p.rotationYaw = p.prevRotationYaw = yaw;
-                        p.renderYawOffset = p.prevRenderYawOffset = yaw;
-                        p.rotationYawHead = p.prevRotationYawHead = yaw;
-                        p.rotationPitch = p.prevRotationPitch = 0;
-                        if (view == 3) { // mid-stride
-                            p.limbSwing = 4.7f; // the stride's widest point, at a walk
-                            p.limbSwingAmount = p.prevLimbSwingAmount = 0.55f;
-                        } else p.limbSwing = p.limbSwingAmount = p.prevLimbSwingAmount = 0;
-                    }
-                    DevClient.camera(mc, x + 0.9, y + 1.05, z + 0.5, -90F, 0F);
-                    return t >= 70;
-                }
-
-                @Override
-                public void after(Minecraft mc) {
-                    for (int i = 0; i < players.size(); i++) mc.theWorld.removeEntityFromWorld(-7100 - i);
-                    players.clear();
-                    DevClient.Shot.super.after(mc);
-                }
-            });
-        }
+            @Override
+            public void after(Minecraft mc) {
+                for (int i = 0; i < players.size(); i++) mc.theWorld.removeEntityFromWorld(-7100 - i);
+                players.clear();
+                DevClient.Shot.super.after(mc);
+            }
+        });
     }
 
     static void dress(EntityLiving e, String metal, String fittings, int lining) {

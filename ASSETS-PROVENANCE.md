@@ -224,8 +224,8 @@ Confluence 1.6: the Delving Wand (shaft and gem, and the claw the tier tints).
 - `textures/items/confluence/delving_wand.png`
 - `textures/items/confluence/delving_wand_head.png`
 
-### `tools/gen_armour_models.py` (16 files)
-Forgecraft 1.7.1: the Knight, Robed and Mage armour models (boxes and UVs as JSON), their first-pass layer sheets and the Armour Cut pattern icons.
+### `tools/gen_armour_models.py` (30 files)
+Forgecraft 1.7.1: the Knight, Robed and Mage armour models (boxes and UVs as JSON), their first-pass layer sheets (and a cloth sheet per lining) and the Armour Cut pattern icons.
 
 - `models/forgecraft/armour_knight.json`
 - `models/forgecraft/armour_mage.json`
@@ -234,11 +234,25 @@ Forgecraft 1.7.1: the Knight, Robed and Mage armour models (boxes and UVs as JSO
 - `textures/items/forgecraft/armour_cut_mage.png`
 - `textures/items/forgecraft/armour_cut_robed.png`
 - `textures/models/armor/forgecraft/knight_cloth.png`
+- `textures/models/armor/forgecraft/knight_cloth_ashen.png`
+- `textures/models/armor/forgecraft/knight_cloth_bio.png`
+- `textures/models/armor/forgecraft/knight_cloth_electric.png`
+- `textures/models/armor/forgecraft/knight_cloth_frost.png`
+- `textures/models/armor/forgecraft/knight_cloth_heat.png`
+- `textures/models/armor/forgecraft/knight_cloth_radio.png`
+- `textures/models/armor/forgecraft/knight_cloth_wool.png`
 - `textures/models/armor/forgecraft/knight_detail.png`
 - `textures/models/armor/forgecraft/knight_glow.png`
 - `textures/models/armor/forgecraft/knight_metal.png`
 - `textures/models/armor/forgecraft/knight_trim.png`
 - `textures/models/armor/forgecraft/robed_cloth.png`
+- `textures/models/armor/forgecraft/robed_cloth_ashen.png`
+- `textures/models/armor/forgecraft/robed_cloth_bio.png`
+- `textures/models/armor/forgecraft/robed_cloth_electric.png`
+- `textures/models/armor/forgecraft/robed_cloth_frost.png`
+- `textures/models/armor/forgecraft/robed_cloth_heat.png`
+- `textures/models/armor/forgecraft/robed_cloth_radio.png`
+- `textures/models/armor/forgecraft/robed_cloth_wool.png`
 - `textures/models/armor/forgecraft/robed_detail.png`
 - `textures/models/armor/forgecraft/robed_glow.png`
 - `textures/models/armor/forgecraft/robed_metal.png`

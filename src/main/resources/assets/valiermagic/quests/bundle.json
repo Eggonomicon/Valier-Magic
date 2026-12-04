@@ -1787,6 +1787,38 @@
       "sizeY:3": 24,
       "x:3": 48,
       "y:3": 48
+     },
+     "11:10": {
+      "questIDHigh:4": -3979015887704727764,
+      "questIDLow:4": -6495848852409358679,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 408,
+      "y:3": 48
+     },
+     "12:10": {
+      "questIDHigh:4": 6026526349961419327,
+      "questIDLow:4": -5606889874058497589,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 744,
+      "y:3": 0
+     },
+     "13:10": {
+      "questIDHigh:4": -6777144409974352033,
+      "questIDLow:4": -5249308715753001182,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 912,
+      "y:3": 0
+     },
+     "14:10": {
+      "questIDHigh:4": 1815246216065408380,
+      "questIDLow:4": -6450127198091896183,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1080,
+      "y:3": 0
      }
     }
    }
@@ -24060,7 +24092,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make an Armour Cut pattern.\n\n1. Paper round an iron ingot makes the Knight pattern; paper round wool, the Robed one.\n2. Put it beside a forged armour piece on the Dawnstone Anvil and strike: the piece takes that cut, and the pattern stays. Only the look changes.\n3. The plating colours the metal, the fittings the trims, the lining the cloth. A dye beside a piece dyes its cloth.\n\nCodex: Armour Cuts",
+     "desc:8": "§eGoal:§r Make an Armour Cut pattern.\n\n1. Paper round an iron ingot makes the Knight pattern; paper round wool, the Robed one; paper round a feather, the Mage one.\n2. Put it beside a forged armour piece on the Dawnstone Anvil and strike: the piece takes that cut, and the pattern stays. Only the look changes.\n3. The plating colours the metal, the fittings the trims, the lining the cloth. A dye beside a piece dyes its cloth.\n\nCodex: Armour Cuts",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -24150,12 +24182,418 @@
        "Damage:2": 0,
        "OreDict:8": "",
        "id:8": "valiermagic:armour_cut"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
       }
      },
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 1148
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Layer a forged part with a second metal.\n\n1. Put a head, plating, shield plate or limbs on the Dawnstone Anvil with a plate of another metal beside it, and strike: the plate is beaten on.\n2. The next fold at the Starforge, or in a Grand Forge, takes it in. The part keeps its own metal's numbers and gains the second metal's traits at half.\n3. One layer per part, never of a metal from a later age than its own.\n\nThis quest is a checkbox: tick it when a layered part has been folded.\n\nCodex: Layering",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:tinker_hammer"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lBeaten On",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -3979015887704727764,
+   "questIDLow:4": -6495848852409358679,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 25,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -9054271956372336135,
+     "questIDLow:4": -7899807064130278174
+    },
+    "1:10": {
+     "questIDHigh:4": -1419611820366737077,
+     "questIDLow:4": -5761471554626271472
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Set an ember core into a forged chestplate.\n\n1. Put a forged chestplate on the Dawnstone Anvil with an ember core beside it, and strike: it takes the core as a tool does.\n2. The ember core gives its material's traits at half and its own trait in full; the starlight core (UHV) follows as a fifth part. No core adds protection.\n\nThis quest is a checkbox: tick it when a chestplate holds a core.\n\nCodex: Armour Cores",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:ember_core"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lA Heart in the Plate",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 6026526349961419327,
+   "questIDLow:4": -5606889874058497589,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 42,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 6026526349961419327,
+     "questIDLow:4": -5606889874058497589
+    },
+    "1:10": {
+     "questIDHigh:4": -4905166588837212996,
+     "questIDLow:4": -5694412901591210156
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Plate forged armour in Transcendent Sunsteel or SpaceTime Astralite.\n\n1. Transcendent Sunsteel platings (UIV) are timeless: the armour takes half its wear.\n2. Forged armour plated in SpaceTime Astralite (UMV) counts as Spacetime armour for Worldline, so a full forged set can stand in for the Spacetime pieces.\n\nThis quest is a checkbox: tick it when you wear either.\n\nCodex: Timeless and Spacetime Plates",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:spacetime_helm"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§9§lTimeless and Spacetime",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6777144409974352033,
+   "questIDLow:4": -5249308715753001182,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 20,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6777144409974352033,
+     "questIDLow:4": -5249308715753001182
+    },
+    "1:10": {
+     "questIDHigh:4": -1224350904333220370,
+     "questIDLow:4": -6509950608256890330
+    },
+    "2:10": {
+     "questIDHigh:4": -4085705736373773154,
+     "questIDLow:4": -8908382862891373171
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Set a confluence core into a forged chestplate.\n\n1. The confluence core (UXV) in a forged chestplate makes the Last Plate: a chestplate carrying every forged trait.\n2. Protection stays on the curve; the core adds none.\n\nThis quest is a checkbox: tick it when you wear the Last Plate.\n\nCodex: Armour Cores",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:confluence_helm"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§4§lThe Last Plate",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 1815246216065408380,
+   "questIDLow:4": -6450127198091896183,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 32,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIV"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
   }
  ],
- "version": "968c9ce3bfa88970"
+ "version": "88d621a1ff2afbaf"
 }
