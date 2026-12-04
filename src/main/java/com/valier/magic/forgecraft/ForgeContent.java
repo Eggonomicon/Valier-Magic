@@ -93,6 +93,7 @@ public final class ForgeContent {
         ItemLining.item = reg(new ItemLining(), "armour_lining");
         ItemBrace.item = reg(new ItemBrace(), "armour_brace");
         ItemForgePattern.item = reg(new ItemForgePattern(), "forge_pattern");
+        ItemArmourCut.item = reg(new ItemArmourCut(), "armour_cut"); // 1.7.1
         ForgedTools.TOOLS[6] = reg(new ItemForgedTool(6), "forged_felling_axe");
         ForgedTools.TOOLS[7] = reg(new ItemForgedTool(7), "forged_scythe");
         forgeCasing = Content.block(new ForgeBlocks.Part("forge_casing", "grand_forge_casing"), null);
@@ -172,6 +173,27 @@ public final class ForgeContent {
 
     /** The wool lining (Steam) and the Ashen lining (EV, from Ashen Cloth); sealed linings are the platform's. */
     static void linings() {
+        // 1.7.1: the armour cuts, paper patterns: Knight (an iron plate's outline), Robed (a cloth's)
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                ItemArmourCut.of(ForgedGear.CUT_KNIGHT),
+                " P ",
+                "PIP",
+                " P ",
+                'P',
+                Items.paper,
+                'I',
+                "ingotIron"));
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                ItemArmourCut.of(ForgedGear.CUT_ROBED),
+                " P ",
+                "PWP",
+                " P ",
+                'P',
+                Items.paper,
+                'W',
+                "blockWool"));
         GameRegistry.addRecipe(
             new ShapedOreRecipe(ItemLining.of(ItemLining.WOOL), "S S", "WWW", 'S', Items.string, 'W', "blockWool"));
         Item ashen = com.valier.magic.embers.ev.EvContent.ashenCloth;

@@ -32,6 +32,11 @@ public class ItemLining extends Item {
     /** The age each lining's recipe opens at. */
     public static final int[] AGE = { ForgeAges.STEAM, ForgeAges.EV, ForgeAges.MV, ForgeAges.EV, ForgeAges.EV,
         ForgeAges.IV, ForgeAges.LUV };
+    /**
+     * The colour each lining gives the worn armour's cloth (1.7.1): crimson wool, ash grey, a sealed sheet's hazard
+     * colour. A dye struck in at the anvil overrides it.
+     */
+    public static final int[] CLOTH = { 0x8E1C26, 0x4C4648, 0x3F6B3B, 0x86AFCB, 0xB5522B, 0xC4A43C, 0x2E2E3E };
     /** The colour a lining tints the armour icon's lining layer. */
     public static final int[] COLOUR = { 0xF2EEE4, 0x5A5450, 0x6FBF4A, 0xA8D8F0, 0xE0642C, 0xE8D040, 0x303034 };
 

@@ -34,7 +34,29 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
         EXTRA = TileDawnstoneAnvil.EXTRA;
 
     /** Self-tests: work done. */
-    static int assembled, swapped, braced, repaired, reinforced, marked;
+    static int assembled, swapped, braced, repaired, reinforced, marked, cuts, dyed;
+
+    /** The ore names of the 16 dyes, in vanilla's dye order (black ... white). */
+    static final String[] DYES = { "dyeBlack", "dyeRed", "dyeGreen", "dyeBrown", "dyeBlue", "dyePurple", "dyeCyan",
+        "dyeLightGray", "dyeGray", "dyePink", "dyeLime", "dyeYellow", "dyeLightBlue", "dyeMagenta", "dyeOrange",
+        "dyeWhite" };
+
+    /** A dye's cloth colour (vanilla's dye colours), or -1 if the stack isn't a dye. */
+    static int dyeColour(ItemStack s) {
+        if (s == null || s.getItem() == null) return -1;
+        int[] ids;
+        try {
+            ids = net.minecraftforge.oredict.OreDictionary.getOreIDs(s);
+        } catch (RuntimeException e) {
+            return -1;
+        }
+        for (int id : ids) {
+            String n = net.minecraftforge.oredict.OreDictionary.getOreName(id);
+            for (int i = 0; i < DYES.length; i++)
+                if (DYES[i].equals(n)) return net.minecraft.item.ItemDye.field_150922_c[i];
+        }
+        return -1;
+    }
 
     /** A face part that starts a piece on the anvil. */
     static boolean isFace(ItemStack s) {
@@ -61,7 +83,8 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
         if (slot != MATERIAL) return false;
         if (isSideItem(s)) return true;
         if (ForgedGear.isPiece(host)) return ForgedGear.canSwap(host, s) || ForgedGear.isRepairMaterial(host, s)
-            || ItemReinforcingMesh.level(s) > 0;
+            || ItemReinforcingMesh.level(s) > 0
+            || ForgedGear.isArmour(host) && (ItemArmourCut.cut(s) >= 0 || dyeColour(s) >= 0);
         return host != null && host.getItem() instanceof ItemConfluencePlate && ItemBrace.tier(s) > 0;
     }
 
@@ -129,6 +152,27 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
             anvil.setInventorySlotContents(HOST, host);
             braced++;
             return true;
+        }
+        // 1.7.1: the look of armour, a cut (the pattern stays) or a dye on the cloth (used up)
+        if (ForgedGear.isArmour(host) && mat != null) {
+            int cut = ItemArmourCut.cut(mat);
+            if (cut >= 0) {
+                if (ForgedGear.cut(host) == cut) return false;
+                ForgedGear.setCut(host, cut);
+                anvil.setInventorySlotContents(HOST, host);
+                cuts++;
+                if (owner != null) Codex.event(owner, "forge.cut");
+                return true;
+            }
+            int dye = dyeColour(mat);
+            if (dye >= 0) {
+                if (ForgedGear.clothColour(host) == dye) return false;
+                ForgedGear.setCloth(host, dye);
+                anvil.decrStackSize(MATERIAL, 1);
+                anvil.setInventorySlotContents(HOST, host);
+                dyed++;
+                return true;
+            }
         }
         if (ForgedGear.isPiece(host) && mat != null) {
             if (ForgedGear.canSwap(host, mat)) {
@@ -217,6 +261,8 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
         if (ForgedGear.isPiece(host)) {
             if (ForgedGear.piece(host) == ForgedGear.BOW && mat != null && extra != null && assembly(anvil) != null)
                 return "forge_crossbow";
+            if (ForgedGear.isArmour(host) && ItemArmourCut.cut(mat) >= 0) return "forge_cut";
+            if (ForgedGear.isArmour(host) && dyeColour(mat) >= 0) return "forge_dye";
             if (mat != null && ForgedGear.canSwap(host, mat)) return ItemBrace.tier(mat) > 0 ? "forge_brace" : "swap";
             if (mat != null && ForgedGear.isRepairMaterial(host, mat))
                 return ForgedGear.needsRepair(host) ? "repair" : "repaired";

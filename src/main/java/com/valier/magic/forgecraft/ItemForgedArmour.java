@@ -220,6 +220,11 @@ public class ItemForgedArmour extends ItemArmor implements ISpecialArmor, ISocke
                 "valiermagic.forge.armour.needs_brace",
                 StatCollector
                     .translateToLocal("item.valiermagic.armour_brace." + ItemBrace.NAMES[need - 1] + ".name")));
+        lines.add(
+            EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocalFormatted(
+                "valiermagic.forge.armour.cut",
+                StatCollector.translateToLocal(
+                    "item.valiermagic.armour_cut." + ForgedGear.CUT_NAMES[ForgedGear.cut(s)] + ".name")));
         Tooltips.wear(s, st, lines);
         Tooltips.traits(st, lines, s);
         Mastery.tooltip(s, lines);
@@ -286,11 +291,20 @@ public class ItemForgedArmour extends ItemArmor implements ISpecialArmor, ISocke
         return ForgedGear.isBroken(s) ? (c >> 1) & 0x7F7F7F : c;
     }
 
-    /** Worn: the plating's colour (Forge applies an armour item's colour to any armour, not only leather). */
+    /**
+     * Worn (1.7.1): no vanilla tint, because the cut's 3D model tints its own layers (metal, cloth, trim). Returning -1
+     * also skips vanilla's second, overlay pass.
+     */
     @Override
     public int getColor(ItemStack s) {
-        PieceStats st = ForgedGear.stats(s);
-        return st == null ? 0xFFFFFF : ForgedMaterials.renderColour(st.face);
+        return -1;
+    }
+
+    /** Worn (1.7.1): the piece's cut as a 3D model (Knight plate or Robed), tinted for this piece. */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public net.minecraft.client.model.ModelBiped getArmorModel(EntityLivingBase e, ItemStack s, int slot) {
+        return com.valier.magic.forgecraft.client.ForgeArmourModels.get(s, armorType);
     }
 
     @Override

@@ -34,7 +34,11 @@ public final class ForgedGear {
 
     public static final String TAG = "ValierMagic.Forge", PARTS = "Parts", DAMAGE = "Damage", BROKEN = "Broken",
         WEAR = "Wear", REINFORCED = "Reinforced", ETERNAL = "Eternal", LINING = "Lining", BRACE = "Brace",
-        STRING = "String", LOADED = "Loaded";
+        STRING = "String", LOADED = "Loaded",
+        /** 1.7.1: the armour's cut (0 Knight, 1 Robed), and a dye's colour on its cloth (absent: the lining's). */
+        CUT = "Cut", CLOTH = "Cloth";
+    public static final int CUT_KNIGHT = 0, CUT_ROBED = 1, CUTS = 2;
+    public static final String[] CUT_NAMES = { "knight", "robed" };
     public static final int HELMET = 0, CHEST = 1, LEGS = 2, BOOTS = 3, SHIELD = 4, BOW = 5, CROSSBOW = 6, PIECES = 7;
     public static final String[] NAMES = { "helmet", "chestplate", "leggings", "boots", "shield", "bow", "crossbow" };
 
@@ -138,6 +142,36 @@ public final class ForgedGear {
         PieceStats st = stats(s);
         if (st == null || isBroken(s) || !isArmour(s)) return 0;
         return ForgeAges.figure(st.age, st.grade, brace(s));
+    }
+
+    // ---- the look (1.7.1): purely visual, the same protection whatever the cut or colour
+
+    /** The armour's cut: Knight plate (the default) or Robed. */
+    public static int cut(ItemStack s) {
+        NBTTagCompound t = tag(s);
+        int c = t == null ? 0 : t.getInteger(CUT);
+        return c >= 0 && c < CUTS ? c : 0;
+    }
+
+    public static void setCut(ItemStack s, int cut) {
+        NBTTagCompound t = tag(s);
+        if (t != null) t.setInteger(CUT, Math.max(0, Math.min(CUTS - 1, cut)));
+    }
+
+    /** The cloth's colour: a dye's if one was struck in, else the lining's (crimson for wool). */
+    public static int clothColour(ItemStack s) {
+        NBTTagCompound t = tag(s);
+        if (t != null && t.hasKey(CLOTH)) return t.getInteger(CLOTH);
+        int l = lining(s);
+        return l >= 0 && l < ItemLining.CLOTH.length ? ItemLining.CLOTH[l] : ItemLining.CLOTH[ItemLining.WOOL];
+    }
+
+    /** Dyes the cloth (or, with -1, gives it back the lining's colour). */
+    public static void setCloth(ItemStack s, int colour) {
+        NBTTagCompound t = tag(s);
+        if (t == null) return;
+        if (colour < 0) t.removeTag(CLOTH);
+        else t.setInteger(CLOTH, colour & 0xFFFFFF);
     }
 
     // ---- assembling
