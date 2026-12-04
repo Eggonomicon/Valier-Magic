@@ -29,6 +29,12 @@ armour from the user's own game (kept outside the repository), and the pack's pr
 sampled: the boxes, their sizes and places, the UV layout and every pixel are this script's own, and no image was read
 to make them. Thaumcraft's art is all rights reserved.
 
+The final art for those models is `tools/gen_armour_art.py`, written by Codex (4 Dec 2026) from the written brief in
+`docs/armour-171/codex-armour-171.md`, which names no other mod's art and forbids copying, tracing or imitating any. The
+script places every pixel itself: it reads only the three model JSON files, loads no image, font, asset pack or other
+painter, and seeds its noise per sheet and box, so a rerun is byte-identical. Its notes (palette, method, checks) are in
+`docs/armour-171/ART-NOTES.md`.
+
 **Rule:** a new texture goes into a script. A file made any other way gets a row below, with what it is and where it
 came from, before it is committed.
 
@@ -224,15 +230,67 @@ Confluence 1.6: the Delving Wand (shaft and gem, and the claw the tier tints).
 - `textures/items/confluence/delving_wand.png`
 - `textures/items/confluence/delving_wand_head.png`
 
-### `tools/gen_armour_models.py` (30 files)
-Forgecraft 1.7.1: the Knight, Robed and Mage armour models (boxes and UVs as JSON), their first-pass layer sheets (and a cloth sheet per lining) and the Armour Cut pattern icons.
+### `tools/gen_armour_models.py` (3 files)
+Forgecraft 1.7.1: the Knight, Robed and Mage armour models (boxes and UVs as JSON); its first-pass sheets and icons gave way to the final art below.
 
 - `models/forgecraft/armour_knight.json`
 - `models/forgecraft/armour_mage.json`
 - `models/forgecraft/armour_robed.json`
+
+### `tools/gen_armour_art.py` (75 files)
+Forgecraft 1.7.1: the final armour art, drawn by Codex from code (Pillow) for these models: the Knight and Robed layer sheets (metal, cloth, trim, detail, glow), a cloth sheet per lining, the per-cut armour icons (plate, fittings, lining, shine) and the Armour Cut pattern cards. It reads only the model JSON files.
+
+- `textures/items/forgecraft/armour_boots_knight_fittings.png`
+- `textures/items/forgecraft/armour_boots_knight_lining.png`
+- `textures/items/forgecraft/armour_boots_knight_plate.png`
+- `textures/items/forgecraft/armour_boots_knight_shine.png`
+- `textures/items/forgecraft/armour_boots_mage_fittings.png`
+- `textures/items/forgecraft/armour_boots_mage_lining.png`
+- `textures/items/forgecraft/armour_boots_mage_plate.png`
+- `textures/items/forgecraft/armour_boots_mage_shine.png`
+- `textures/items/forgecraft/armour_boots_robed_fittings.png`
+- `textures/items/forgecraft/armour_boots_robed_lining.png`
+- `textures/items/forgecraft/armour_boots_robed_plate.png`
+- `textures/items/forgecraft/armour_boots_robed_shine.png`
+- `textures/items/forgecraft/armour_chestplate_knight_fittings.png`
+- `textures/items/forgecraft/armour_chestplate_knight_lining.png`
+- `textures/items/forgecraft/armour_chestplate_knight_plate.png`
+- `textures/items/forgecraft/armour_chestplate_knight_shine.png`
+- `textures/items/forgecraft/armour_chestplate_mage_fittings.png`
+- `textures/items/forgecraft/armour_chestplate_mage_lining.png`
+- `textures/items/forgecraft/armour_chestplate_mage_plate.png`
+- `textures/items/forgecraft/armour_chestplate_mage_shine.png`
+- `textures/items/forgecraft/armour_chestplate_robed_fittings.png`
+- `textures/items/forgecraft/armour_chestplate_robed_lining.png`
+- `textures/items/forgecraft/armour_chestplate_robed_plate.png`
+- `textures/items/forgecraft/armour_chestplate_robed_shine.png`
 - `textures/items/forgecraft/armour_cut_knight.png`
 - `textures/items/forgecraft/armour_cut_mage.png`
 - `textures/items/forgecraft/armour_cut_robed.png`
+- `textures/items/forgecraft/armour_helmet_knight_fittings.png`
+- `textures/items/forgecraft/armour_helmet_knight_lining.png`
+- `textures/items/forgecraft/armour_helmet_knight_plate.png`
+- `textures/items/forgecraft/armour_helmet_knight_shine.png`
+- `textures/items/forgecraft/armour_helmet_mage_fittings.png`
+- `textures/items/forgecraft/armour_helmet_mage_lining.png`
+- `textures/items/forgecraft/armour_helmet_mage_plate.png`
+- `textures/items/forgecraft/armour_helmet_mage_shine.png`
+- `textures/items/forgecraft/armour_helmet_robed_fittings.png`
+- `textures/items/forgecraft/armour_helmet_robed_lining.png`
+- `textures/items/forgecraft/armour_helmet_robed_plate.png`
+- `textures/items/forgecraft/armour_helmet_robed_shine.png`
+- `textures/items/forgecraft/armour_leggings_knight_fittings.png`
+- `textures/items/forgecraft/armour_leggings_knight_lining.png`
+- `textures/items/forgecraft/armour_leggings_knight_plate.png`
+- `textures/items/forgecraft/armour_leggings_knight_shine.png`
+- `textures/items/forgecraft/armour_leggings_mage_fittings.png`
+- `textures/items/forgecraft/armour_leggings_mage_lining.png`
+- `textures/items/forgecraft/armour_leggings_mage_plate.png`
+- `textures/items/forgecraft/armour_leggings_mage_shine.png`
+- `textures/items/forgecraft/armour_leggings_robed_fittings.png`
+- `textures/items/forgecraft/armour_leggings_robed_lining.png`
+- `textures/items/forgecraft/armour_leggings_robed_plate.png`
+- `textures/items/forgecraft/armour_leggings_robed_shine.png`
 - `textures/models/armor/forgecraft/knight_cloth.png`
 - `textures/models/armor/forgecraft/knight_cloth_ashen.png`
 - `textures/models/armor/forgecraft/knight_cloth_bio.png`
