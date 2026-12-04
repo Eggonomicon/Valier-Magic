@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Grand Forge — Valier Magic</title>
+<link rel="stylesheet" href="../../style.css"></head><body>
+<header><a class="brand" href="../../index.html">Valier Magic</a><nav><a href="../../index.html">Home</a><a href="../../guides.html">Guides</a><a href="../../schools.html">By school</a><a href="../../ages.html">By age</a><a href="../../systems.html">By system</a><a href="../../items.html">All items</a><a href="../../research.html">Research</a><a href="../../quests.html">Quests</a></nav>
+<input id="q" placeholder="Search" aria-label="Search"><div id="hits"></div></header>
+<main><h1>Grand Forge</h1>
+<div class="tags"><a href="../../schools.html#hybrid"><span>Both arts</span></a><a href="../../ages.html#hv"><span>HV</span></a><a href="../../ages.html#iv"><span>IV</span></a><a href="../../ages.html#luv"><span>LuV</span></a><a href="../../ages.html#zpm"><span>ZPM</span></a><a href="../../ages.html#uev"><span>UEV</span></a><a href="../../systems.html#forged-tools"><span>Forged tools</span></a><a href="../../systems.html#multiblocks"><span>Multiblocks</span></a></div>
+<p>The Grand Forge (1.7, HV) does every Dawnstone Anvil step without a player: assembling, swapping parts, repairing, reinforcing and folding.</p>
+<h3 id="building-it">Building it</h3>
+<p>It is a 3x3x3 of <strong>Forge Casings</strong> round a <strong>Forge Anvil Core</strong> in the middle layer's centre. The <strong>Grand Forge</strong> controller sits at the front centre of the bottom layer, facing out. Any casing may be one of the Athanor's hatches:</p>
+<ul><li>item buses in and out (Valier pipes, GT pipes and AE2 work with them);</li><li>an Ember Receptor Hatch, or a Kindling Hatch for EU;</li><li>a Starlight Lens Hatch, which folding needs.</li></ul>
+<p>It checks its shape only when a block next to it changes, and sleeps until a bus or hatch is fed.</p>
+<h3 id="running-it">Running it</h3>
+<p>A <strong>Forge Pattern</strong> in an input bus sets its work. It is not used up.</p>
+<table><thead><tr><th>Pattern</th><th>What it does</th></tr></thead><tbody><tr><td>Assemble</td><td>builds forged tools, armour pieces, shields and bows from their parts, and a bow, a stock and a spring into a crossbow</td></tr><tr><td>Swap</td><td>puts a part, lining, string or better brace into a tool or piece; the old one comes out</td></tr><tr><td>Repair</td><td>mends a tool or piece with plates of its face's metal</td></tr><tr><td>Reinforce</td><td>weaves in the next Reinforcing Mesh</td></tr><tr><td>Fold</td><td>folds a head, plating, shield plate or limbs once (starlight from the lens hatch)</td></tr></tbody></table>
+<ul><li><strong>Parallels:</strong> the core's tier sets how many it does at once: 1 at HV, 2 at IV, 4 at LuV, 8 at ZPM, 16 at UEV.</li><li><strong>Time:</strong> a run takes 5 seconds (config <code>forgeTicks</code>), whatever its parallels.</li><li><strong>Ember:</strong> each step costs 200 ember. A fold costs 2,000 ember and 400 starlight, 1.6 times more for each grade the part already has.</li><li><strong>Limits:</strong> Eternal stays the Celestial Altar's step, and mastery is only earned by use.</li></ul>
+<div class="shots"><figure><a href="../../images/wiki-forge-2-grand-forge.webp"><img src="../../images/wiki-forge-2-grand-forge.webp" alt="" loading="lazy"></a></figure></div>
+<h2>Items and recipes</h2></main><footer>Valier Magic for GT New Horizons 2.9.2. Embers art from Embers Rekindled (MIT); Astral Sorcery
+art and code under GPLv3.</footer>
+<script>var ROOT="../../";</script><script src="../../search.js"></script><script src="../../app.js"></script></body></html>
