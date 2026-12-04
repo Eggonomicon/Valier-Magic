@@ -54,6 +54,7 @@ public final class ConfluenceModule implements Module {
         com.valier.magic.confluence.automata.AutomataContent.register(); // 1.4
         com.valier.magic.confluence.realm.Realm.register(); // 1.5
         com.valier.magic.confluence.delving.DelvingContent.register(config); // 1.6
+        com.valier.magic.forgecraft.ForgeContent.register(config); // 1.7: Forgecraft
         MinecraftForge.EVENT_BUS.register(AreaEffects.EVENTS);
         if (SelfTests.ENABLED) com.valier.magic.confluence.test.ConfluenceTests.register();
         proxy.preInit();
@@ -67,6 +68,7 @@ public final class ConfluenceModule implements Module {
         com.valier.magic.confluence.automata.AutomataContent.init();
         com.valier.magic.confluence.realm.Realm.init();
         com.valier.magic.confluence.delving.DelvingContent.init();
+        com.valier.magic.forgecraft.ForgeContent.init();
         MinecraftForge.EVENT_BUS.register(com.valier.magic.confluence.alchemy.InfusionEvents.INSTANCE);
         FMLCommonHandler.instance()
             .bus()
@@ -88,6 +90,7 @@ public final class ConfluenceModule implements Module {
         com.valier.magic.confluence.athanor.AthanorRecipesEmbers.register();
         com.valier.magic.confluence.alchemy.AlchemyRecipes.athanor();
         com.valier.magic.confluence.codex.ConfluenceResearch.register();
+        com.valier.magic.forgecraft.ForgeContent.postInit(); // 1.7
         if (Loader.isModLoaded("Thaumcraft")) com.valier.magic.confluence.compat.ThaumcraftAspects.register();
         proxy.postInit();
     }

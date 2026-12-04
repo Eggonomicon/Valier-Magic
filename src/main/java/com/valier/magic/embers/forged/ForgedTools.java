@@ -39,13 +39,15 @@ public final class ForgedTools {
      * The tool items by kind (0 pickaxe, 1 axe, 2 shovel, 3 sword: set in preInit by the forged age; 4 hammer, 5
      * excavator: by the LuV age, null while it isn't in the build).
      */
-    public static final Item[] TOOLS = new Item[6];
+    public static final Item[] TOOLS = new Item[8];
 
     /** The tool kind a head kind makes (pickaxe ... sword the same; hammer head 4, excavator head 5), or -1. */
     public static int toolKind(int headKind) {
         if (headKind >= ToolParts.HEAD_PICKAXE && headKind <= ToolParts.HEAD_SWORD) return headKind;
         if (headKind == ToolParts.HEAD_HAMMER) return 4;
         if (headKind == ToolParts.HEAD_EXCAVATOR) return 5;
+        if (headKind == ToolParts.HEAD_FELLING) return 6; // 1.7: Forgecraft
+        if (headKind == ToolParts.HEAD_SCYTHE) return 7;
         return -1;
     }
 
@@ -54,6 +56,8 @@ public final class ForgedTools {
         if (toolKind >= 0 && toolKind <= 3) return toolKind;
         if (toolKind == 4) return ToolParts.HEAD_HAMMER;
         if (toolKind == 5) return ToolParts.HEAD_EXCAVATOR;
+        if (toolKind == 6) return ToolParts.HEAD_FELLING;
+        if (toolKind == 7) return ToolParts.HEAD_SCYTHE;
         return -1;
     }
 
@@ -165,7 +169,8 @@ public final class ForgedTools {
         int k = ToolParts.kind(part), tk = kind(tool);
         if (tk < 0 || k < 0 || tag(tool) == null) return false;
         if (ToolParts.isHead(k)) return k == headKind(tk) && ToolParts.isPartItem(part);
-        return true;
+        // 1.7: only a tool's own kinds (Forgecraft's platings, fittings and springs are other pieces' parts)
+        return k == ToolParts.BINDING || k == ToolParts.HANDLE || k == ToolParts.CORE || ToolParts.isCore(k);
     }
 
     /**
@@ -278,6 +283,7 @@ public final class ForgedTools {
         double keep = 1;
         for (ToolStats.Active a : st.actives)
             if (a.effect instanceof WearSaver ws) keep *= 1 - Math.max(0, Math.min(1, ws.wearSaved(tool, a.power)));
+        keep *= 1 - com.valier.magic.forgecraft.Mastery.wearSaved(tool); // 1.7: the Steady mark
         return 1 - keep;
     }
 

@@ -96,6 +96,8 @@ public final class ConfluenceGear {
     /** Reinforced level, 0 to 3 (forged tools keep theirs in their own tag). */
     public static int reinforcement(ItemStack s) {
         if (forged(s)) return com.valier.magic.embers.forged.ForgedTools.reinforcement(s);
+        if (com.valier.magic.forgecraft.ForgedGear.isPiece(s))
+            return com.valier.magic.forgecraft.ForgedGear.reinforcement(s); // 1.7: Forgecraft's pieces
         return s != null && s.hasTagCompound() ? Math.max(
             0,
             Math.min(
@@ -110,6 +112,8 @@ public final class ConfluenceGear {
      */
     public static ItemStack withReinforcement(ItemStack s, int level) {
         if (forged(s)) return com.valier.magic.embers.forged.ForgedTools.withReinforcement(s, level);
+        if (com.valier.magic.forgecraft.ForgedGear.isPiece(s))
+            return com.valier.magic.forgecraft.ForgedGear.withReinforcement(s, level);
         if (!isGear(s) || level < 1 || level > MAX_REINFORCED || level != reinforcement(s) + 1) return null;
         ItemStack out = s.copy();
         out.stackSize = 1;
@@ -119,6 +123,8 @@ public final class ConfluenceGear {
 
     public static boolean isEternal(ItemStack s) {
         if (forged(s)) return com.valier.magic.embers.forged.ForgedTools.isUnbreakable(s);
+        if (com.valier.magic.forgecraft.ForgedGear.isPiece(s))
+            return com.valier.magic.forgecraft.ForgedGear.isEternal(s);
         return s != null && s.hasTagCompound()
             && s.getTagCompound()
                 .getBoolean(ETERNAL);
@@ -130,6 +136,9 @@ public final class ConfluenceGear {
      */
     public static ItemStack withEternal(ItemStack s) {
         if (forged(s)) return com.valier.magic.embers.forged.ForgedTools.withEternal(s);
+        // 1.7: Forgecraft's armour, shields, bows and crossbows become Eternal at the Celestial Altar too
+        if (com.valier.magic.forgecraft.ForgedGear.isPiece(s))
+            return com.valier.magic.forgecraft.ForgedGear.withEternal(s);
         if (!isGear(s) || reinforcement(s) != MAX_REINFORCED || isEternal(s)) return null;
         ItemStack out = s.copy();
         out.stackSize = 1;

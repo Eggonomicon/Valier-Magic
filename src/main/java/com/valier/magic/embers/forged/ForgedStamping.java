@@ -23,6 +23,8 @@ final class ForgedStamping implements StampingRecipes.Extra {
         "Dawnstone" };
 
     static int mb(int kind) {
+        if (kind >= ToolParts.PLATING_HELMET && kind <= ToolParts.SHIELD_PLATE)
+            return 144 * ToolParts.PLATING_INGOTS[kind - ToolParts.PLATING_HELMET];
         return ToolParts.isHead(kind) ? ForgedConfig.headMb
             : kind == ToolParts.BINDING ? ForgedConfig.bindingMb : ForgedConfig.handleMb;
     }
@@ -36,7 +38,7 @@ final class ForgedStamping implements StampingRecipes.Extra {
     public StampingRecipes.Recipe find(ItemStack stamp, ItemStack input, FluidStack fluid) {
         if (!isStamp(stamp) || input != null || fluid == null) return null;
         int kind = stamp.getItemDamage();
-        if (kind < 0 || kind >= ToolParts.KINDS) return null;
+        if (!ToolParts.isCast(kind)) return null;
         int need = mb(kind);
         if (fluid.amount < need) return null;
         String metal = MeltingRecipes.metalOf(fluid.getFluid());
@@ -45,13 +47,13 @@ final class ForgedStamping implements StampingRecipes.Extra {
             ToolParts.make(kind, metal),
             need,
             false,
-            "embers.tool.part." + ToolParts.KIND_NAMES[kind]);
+            "embers.tool.part." + ToolParts.kindName(kind));
     }
 
     /** NEI: every part cast, as {stamp, molten metal, part}. */
     static List<Object[]> listing() {
         List<Object[]> l = new ArrayList<>();
-        for (int k = 0; k < ToolParts.KINDS; k++) for (String metal : METALS) {
+        for (int k : ToolParts.CAST) for (String metal : METALS) {
             Fluid f = MeltingRecipes.fluidOf(metal);
             if (f == null || !ForgedMaterials.known(metal)) continue;
             l.add(

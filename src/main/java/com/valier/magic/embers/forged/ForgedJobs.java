@@ -47,7 +47,7 @@ final class ForgedJobs {
 
     /** The head folded once more, or null. */
     static ItemStack folded(ItemStack head) {
-        if (!ToolParts.isPartItem(head) || !ToolParts.isHead(ToolParts.kind(head))) return null;
+        if (!ToolParts.isPartItem(head) || !ToolParts.isFace(ToolParts.kind(head))) return null; // 1.7: platings too
         int g = ToolParts.grade(head);
         if (g >= ForgedConfig.maxGrade) return null;
         ItemStack out = head.copy();

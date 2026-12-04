@@ -15,6 +15,14 @@
       "icon": {"id": "valiermagic:confluence_stone", "damage": 0},
       "visibility": "UNLOCKED",
       "after": "Valier Magic"
+    },
+    {
+      "key": "valiermagic_forgecraft",
+      "name": "Valier Magic: Forgecraft",
+      "desc": "Forging, taken further: armour, shields, bows and crossbows built from parts, the felling axe and the scythe, a trait for every GT metal, mastery earned by use, and the Grand Forge to do it all without you.",
+      "icon": {"id": "valiermagic:forged_chestplate", "damage": 0},
+      "visibility": "UNLOCKED",
+      "after": "Valier Magic: Confluence"
     }
   ]
 }

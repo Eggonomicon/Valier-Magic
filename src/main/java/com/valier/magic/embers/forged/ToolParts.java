@@ -39,12 +39,30 @@ public final class ToolParts {
         KINDS = 6,
         // later ages' heads (LuV), made in GregTech machines only; kinds 6 and 7 are cores (ZPM's ember core is its own
         // item, UHV's starlight core a tool_part of kind 7), so the heads are 8 and 9
-        HEAD_HAMMER = 8, HEAD_EXCAVATOR = 9, ALL_KINDS = 10;
+        HEAD_HAMMER = 8, HEAD_EXCAVATOR = 9,
+        // 1.7 (Forgecraft), from 20 (10 to 19 are left to cores: UXV's confluence core is 13): the felling axe's and
+        // scythe's heads (LV, GT assembler); the four armour platings and the shield plate (cast at Steam, assembled
+        // from LV); bow limbs (LV); fittings (a GT screw, as a ring is a binding); a crossbow spring (a GT spring)
+        HEAD_FELLING = 20, HEAD_SCYTHE = 21, PLATING_HELMET = 22, PLATING_CHEST = 23, PLATING_LEGS = 24,
+        PLATING_BOOTS = 25, SHIELD_PLATE = 26, LIMBS = 27, FITTINGS = 28, SPRING = 29, ALL_KINDS = 30;
+    /**
+     * Plates (or ingots) an armour plating (helmet, chestplate, leggings, boots) and a shield plate take (1.7): as many
+     * as a vanilla piece's ingots, 4 for the shield.
+     */
+    public static final int[] PLATING_INGOTS = { 5, 8, 7, 4, 4 };
+    /** Kinds that have a part stamp (cast in the Stamper, or the GT assembler's mould). */
+    public static final int[] STAMPED = { 0, 1, 2, 3, 4, 5, HEAD_FELLING, HEAD_SCYTHE, PLATING_HELMET, PLATING_CHEST,
+        PLATING_LEGS, PLATING_BOOTS, SHIELD_PLATE, LIMBS };
+    /** Kinds the Stamper casts from molten metal (the rest are made in GT assemblers over their stamp). */
+    public static final int[] CAST = { 0, 1, 2, 3, 4, 5, PLATING_HELMET, PLATING_CHEST, PLATING_LEGS, PLATING_BOOTS,
+        SHIELD_PLATE };
     /** The ember core (see the class comment): not a {@code tool_part} kind, so {@code CORE >= KINDS}. */
     public static final int CORE = 6;
     /** Kind names, as in the research events {@code embers.tool.part.<name>} and lang keys. */
     public static final String[] KIND_NAMES = { "head_pickaxe", "head_axe", "head_shovel", "head_sword", "binding",
-        "handle", "ember_core", "core_starlight", "head_hammer", "head_excavator" };
+        "handle", "ember_core", "core_starlight", "head_hammer", "head_excavator", null, null, null, null, null, null,
+        null, null, null, null, "head_felling", "head_scythe", "plating_helmet", "plating_chestplate",
+        "plating_leggings", "plating_boots", "shield_plate", "limbs", "fittings", "spring" };
     /** Materials whose hammer and excavator heads are listed in the creative tab and NEI (the ages add theirs). */
     public static final java.util.List<String> EXTRA_HEAD_SAMPLES = new java.util.concurrent.CopyOnWriteArrayList<>();
     public static final String KIND = "Kind", MATERIAL = "Material", TRAITS = "Traits", ID = "Id", LEVEL = "Level",
@@ -56,7 +74,45 @@ public final class ToolParts {
     public static Item coreItem;
 
     public static boolean isHead(int kind) {
-        return kind >= HEAD_PICKAXE && kind <= HEAD_SWORD || kind == HEAD_HAMMER || kind == HEAD_EXCAVATOR;
+        return kind >= HEAD_PICKAXE && kind <= HEAD_SWORD || kind == HEAD_HAMMER
+            || kind == HEAD_EXCAVATOR
+            || kind == HEAD_FELLING
+            || kind == HEAD_SCYTHE;
+    }
+
+    /** An armour plating (1.7): helmet, chestplate, leggings or boots. */
+    public static boolean isPlating(int kind) {
+        return kind >= PLATING_HELMET && kind <= PLATING_BOOTS;
+    }
+
+    /**
+     * The part that carries a piece's numbers and folds at the Starforge: a tool head, an armour plating, a shield
+     * plate or bow limbs.
+     */
+    public static boolean isFace(int kind) {
+        return isHead(kind) || kind >= PLATING_HELMET && kind <= LIMBS;
+    }
+
+    /** A kind of the {@code tool_part} item (not the ember core's own item). */
+    public static boolean isItemKind(int kind) {
+        return isPartKind(kind) || isCore(kind);
+    }
+
+    /** A part kind that is not a core: the cast kinds, the LuV heads and Forgecraft's kinds. */
+    public static boolean isPartKind(int kind) {
+        return kind >= 0 && kind < KINDS || kind == HEAD_HAMMER
+            || kind == HEAD_EXCAVATOR
+            || kind >= HEAD_FELLING && kind < ALL_KINDS;
+    }
+
+    public static boolean isStamped(int kind) {
+        for (int k : STAMPED) if (k == kind) return true;
+        return false;
+    }
+
+    public static boolean isCast(int kind) {
+        for (int k : CAST) if (k == kind) return true;
+        return false;
     }
 
     /** A new part of {@code material} with no traits (an ember core for {@link #CORE}; null if there is none). */
@@ -81,16 +137,17 @@ public final class ToolParts {
         return s != null && coreItem != null && s.getItem() == coreItem;
     }
 
-    /** The part kind: our part's, 5 for a GT rod, 4 for a GT ring; -1 if the stack is not a part. */
+    /**
+     * The part kind: our part's, 5 for a GT rod, 4 for a GT ring, {@link #FITTINGS} for a GT screw, {@link #SPRING} for
+     * a GT spring; -1 if the stack is not a part.
+     */
     public static int kind(ItemStack s) {
         if (s == null || s.getItem() == null) return -1;
         if (isPartItem(s)) {
             int k = s.hasTagCompound() && s.getTagCompound()
                 .hasKey(KIND) ? s.getTagCompound()
                     .getInteger(KIND) : s.getItemDamage();
-            return (k >= 0 && k < KINDS || k == HEAD_HAMMER || k == HEAD_EXCAVATOR || isCore(k)) && material(s) != null
-                ? k
-                : -1;
+            return isItemKind(k) && material(s) != null ? k : -1;
         }
         if (isCoreItem(s)) return material(s) != null ? CORE : -1;
         String[] gt = gtPart(s);
@@ -141,7 +198,7 @@ public final class ToolParts {
     }
 
     /** The part as it is kept inside a tool: {Kind, Material, Traits, Grade?, Worn?}. */
-    static NBTTagCompound toolEntry(ItemStack part) {
+    public static NBTTagCompound toolEntry(ItemStack part) {
         ItemStack p = asPart(part);
         if (p == null) return null;
         NBTTagCompound t = (NBTTagCompound) p.getTagCompound()
@@ -152,13 +209,10 @@ public final class ToolParts {
     }
 
     /** A part item back from a tool's entry. */
-    static ItemStack fromEntry(NBTTagCompound e) {
+    public static ItemStack fromEntry(NBTTagCompound e) {
         int k = e.getInteger(KIND);
         ItemStack s = k == CORE && coreItem != null ? new ItemStack(coreItem)
-            : new ItemStack(
-                item,
-                1,
-                isCore(k) || k == HEAD_HAMMER || k == HEAD_EXCAVATOR ? k : Math.max(0, Math.min(KINDS - 1, k)));
+            : new ItemStack(item, 1, isItemKind(k) ? k : Math.max(0, Math.min(KINDS - 1, k)));
         s.setTagCompound((NBTTagCompound) e.copy());
         return s;
     }
@@ -190,7 +244,7 @@ public final class ToolParts {
 
     /** Registers a core kind (lang {@code item.valiermagic.tool_part.<name>.of}, icon {@code part_<name>}). */
     public static synchronized Core addCore(int kind, String name, String traitId, int level) {
-        if (kind < KINDS || CORES.containsKey(kind))
+        if (kind < KINDS || isPartKind(kind) || CORES.containsKey(kind))
             throw new IllegalArgumentException("tool part core kind " + kind + " is taken");
         Core c = new Core(kind, name, traitId, level);
         CORES.put(kind, c);
@@ -215,7 +269,7 @@ public final class ToolParts {
      * The kind's name: {@link #KIND_NAMES} for the cast kinds and heads, the core's name for a core ("?" otherwise).
      */
     public static String kindName(int kind) {
-        if (kind >= 0 && kind < KINDS || kind == HEAD_HAMMER || kind == HEAD_EXCAVATOR) return KIND_NAMES[kind];
+        if (isPartKind(kind)) return KIND_NAMES[kind];
         Core c = CORES.get(kind);
         if (c != null) return c.name;
         return kind == CORE ? KIND_NAMES[CORE] : "?";
@@ -254,6 +308,12 @@ public final class ToolParts {
             } else if (n.startsWith("ring")) {
                 m = n.substring(4);
                 kind = BINDING;
+            } else if (n.startsWith("screw")) { // 1.7: a GT screw is plain armour fittings
+                m = n.substring(5);
+                kind = FITTINGS;
+            } else if (n.startsWith("spring") && !n.startsWith("springSmall")) { // 1.7: a crossbow's spring
+                m = n.substring(6);
+                kind = SPRING;
             }
             if (m != null && ForgedMaterials.known(m)) return new String[] { String.valueOf(kind), m };
         }

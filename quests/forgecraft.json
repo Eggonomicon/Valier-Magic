@@ -1,0 +1,477 @@
+{
+  "line": "valiermagic_forgecraft",
+  "quests": [
+    {
+      "key": "forge.armour",
+      "name": "§c§lPlate, Lining, Fittings",
+      "desc": "§eGoal:§r Make a forged chestplate.\n\n1. Cast a chestplate plating in the Stamper with its new stamp (8 ingots of molten bronze, iron or Dawnstone), or make one from plates in a GT assembler from LV.\n2. Make a wool lining (wool and string), and take a GT screw for the fittings.\n3. On the Dawnstone Anvil: the plating on it, the lining and the screw beside it, and a strike of the Tinker's Hammer.\n\nA full set takes off 60% of damage at Steam, rising with the plating's age to 100% from UHV, as GT's Mechanical Armor frames do. A plain plating gives 85% of that; fold it at the Starforge for more.\n\nCodex: Forged Armour",
+      "icon": {
+        "id": "valiermagic:forged_chestplate",
+        "damage": 0
+      },
+      "x": 0,
+      "y": 0,
+      "requires": [
+        "embers.forged_tools"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:forged_chestplate",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "main": true
+    },
+    {
+      "key": "forge.shield",
+      "name": "§c§lA Forged Shield",
+      "desc": "§eGoal:§r Make a forged shield.\n\n1. A shield plate (cast in the Stamper), a GT ring for its rim and a GT rod for its grip, on the Dawnstone Anvil.\n2. Hold use to raise it: it takes half a blow from the front with bronze, and up to nine tenths at the top.\n\nCodex: Forged Shield",
+      "icon": {
+        "id": "valiermagic:forged_shield",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 0,
+      "requires": [
+        "forge.armour"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:forged_shield",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.mastery",
+      "name": "§c§lMastery",
+      "desc": "§eGoal:§r Bring a forged tool or piece to mastery 1, and choose its mark.\n\n1. Forged gear learns from use: 100 blocks, 50 hits, 50 hearts of blows taken, or 50 arrows that hit.\n2. Put it alone on the Dawnstone Anvil. Sneak-strike to see the marks it offers, and strike to take the one shown.\n\nThis quest is a checkbox: tick it when you have taken a mark.\n\nCodex: Mastery",
+      "icon": {
+        "id": "valiermagic:tinker_hammer",
+        "damage": 0
+      },
+      "x": 0,
+      "y": 48,
+      "requires": [
+        "forge.armour"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.bow",
+      "name": "§2§lForged Bow and Arrows",
+      "desc": "§eGoal:§r Make a forged bow and some forged arrows.\n\n1. Bow limbs come from a GT assembler: two rods and a plate over the limbs stamp. Add a grip (a GT rod) and a string (string, or a GT fine wire that draws faster) at the Dawnstone Anvil.\n2. Forged arrows: a GT arrowhead, a stick and a feather make four. Their damage comes from the head's metal.\n\nCodex: Forged Bow",
+      "icon": {
+        "id": "valiermagic:forged_bow",
+        "damage": 0
+      },
+      "x": 216,
+      "y": 0,
+      "requires": [
+        "forge.shield",
+        "gtnh:88"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:forged_bow",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.felling",
+      "name": "§2§lThe Felling Axe",
+      "desc": "§eGoal:§r Make a forged felling axe.\n\n1. A felling axe head (four plates in a GT assembler), a binding and a handle at the Dawnstone Anvil.\n2. Break a tree's lowest log and the tree comes down, log by log. Sneak to cut a single log.\n\nCodex: Felling Axe",
+      "icon": {
+        "id": "valiermagic:forged_felling_axe",
+        "damage": 0
+      },
+      "x": 216,
+      "y": 48,
+      "requires": [
+        "forge.armour",
+        "gtnh:88"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:forged_felling_axe",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.scythe",
+      "name": "§2§lThe Scythe",
+      "desc": "§eGoal:§r Make a forged scythe.\n\n1. A scythe blade (three plates in a GT assembler), a binding and a handle.\n2. Right-click a crop: the ripe crops round it are reaped and planted again, CropsNH crop sticks too.\n\nCodex: Scythe",
+      "icon": {
+        "id": "valiermagic:forged_scythe",
+        "damage": 0
+      },
+      "x": 264,
+      "y": 48,
+      "requires": [
+        "forge.felling"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:forged_scythe",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.sealed",
+      "name": "§6§lSealed Against Sickness",
+      "desc": "§eGoal:§r Make a biologically sealed lining.\n\n1. A wool lining, rubber and plastic sheets in an MV assembler.\n2. Line all four pieces with it and GT counts the set as a biohazard suit. Frost and heat linings follow at EV, radiation at IV, electricity at LuV.\n\nCodex: Sealed Linings",
+      "icon": {
+        "id": "valiermagic:armour_lining",
+        "damage": 2
+      },
+      "x": 408,
+      "y": 0,
+      "requires": [
+        "forge.armour",
+        "gtnh:1148"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_lining",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.brace",
+      "name": "§5§lThe First Brace",
+      "desc": "§eGoal:§r Make an HV Armour Brace.\n\n1. It costs what GT's Heavy Armor Frame costs, plus Starmetal plates, in an HV assembler.\n2. Set it into a twice-folded forged piece of HV or EV at the Dawnstone Anvil: the set reaches 75%, as GT's HV frames do. It braces Confluence Plate too.\n\nCodex: Armour Braces",
+      "icon": {
+        "id": "valiermagic:armour_brace",
+        "damage": 0
+      },
+      "x": 576,
+      "y": 0,
+      "requires": [
+        "forge.armour",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_brace",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "main": true
+    },
+    {
+      "key": "forge.crossbow",
+      "name": "§5§lForged Crossbow",
+      "desc": "§eGoal:§r Make a forged crossbow.\n\n1. Put a forged bow on the Dawnstone Anvil with a stock (a GT rod) and a GT spring beside it.\n2. Load a forged bolt (a GT bolt, a stick and a feather make two) and shoot: slower than a bow, harder hitting.\n\nCodex: Forged Crossbow",
+      "icon": {
+        "id": "valiermagic:forged_crossbow",
+        "damage": 0
+      },
+      "x": 624,
+      "y": 0,
+      "requires": [
+        "forge.bow",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:forged_crossbow",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.grand",
+      "name": "§5§lThe Grand Forge",
+      "desc": "§eGoal:§r Build a Grand Forge.\n\n1. A 3x3x3 of Forge Casings round a Forge Anvil Core, the controller at the front of the bottom layer. Any casing may be one of the Athanor's hatches: item buses, an ember or Kindling Hatch, a Starlight Lens Hatch.\n2. A Forge Pattern in an input bus sets its work: assemble, swap, repair, reinforce or fold.\n\nCodex: The Grand Forge",
+      "icon": {
+        "id": "valiermagic:grand_forge",
+        "damage": 0
+      },
+      "x": 576,
+      "y": 48,
+      "requires": [
+        "forge.mastery",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:grand_forge",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "main": true
+    }
+  ]
+}

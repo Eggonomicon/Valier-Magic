@@ -1,0 +1,72 @@
+---
+title: Forged armour and braces
+school: hybrid
+ages: [steam, lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
+systems: [forged-tools, weapons, sockets]
+items: [valiermagic:forged_helmet, valiermagic:forged_chestplate, valiermagic:forged_leggings, valiermagic:forged_boots, valiermagic:armour_lining, valiermagic:armour_brace]
+shots: []
+---
+Forged armour (1.7, Forgecraft) is built from parts, as forged tools are: a **plating**, a **lining** and **fittings**.
+
+- **Assembly:** at the Dawnstone Anvil, the plating on it and the lining and fittings beside it, then a strike of the
+  Tinker's Hammer.
+- **Platings** are cast in the Stamper at Steam from 5, 8, 7 or 4 ingots of molten metal (helmet, chestplate,
+  leggings, boots). From LV they are made in a GT assembler from the same number of plates, over their stamp.
+- **Fittings** are a GT screw, or a fittings part from the Rune Scribe.
+- **Linings** decide what else the piece does (below).
+
+## How strong
+
+Protection follows one curve, keyed to the plating metal's age: Steam for what the Stamper casts (bronze, iron,
+Dawnstone and the Melter's other metals), else the GT age of its plates and voltage.
+
+| Age | Steam | LV | MV | HV | EV | IV | LuV | ZPM | UV | UHV to UXV |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A full set at full strength | 60% | 65% | 70% | 75% | 75% | 85% | 85% | 95% | 95% | 100% |
+| GT's best Mechanical Armor frame | - | - | - | 75% | 75% | 85% | 85% | 95% | 95% | 100% |
+
+- **Folds:** a plain plating gives 85% of its age's figure. One fold at the Starforge gives 95%, and a second fold
+  the whole figure. Further folds add uses only.
+- **Braces:** from HV, the second fold needs that age's brace (below).
+- **Shares:** helmet 15%, chestplate 40%, leggings 30%, boots 15%, so the whole figure needs all four pieces.
+- **What doesn't add protection:** no trait, mark, socket or lining, and no enchanting (it takes none).
+- **What still hurts:** damage that bypasses armour (the void, starving, `/kill`), as it does through GT's suit.
+- **Uses:** the plating metal's GT durability (helmet 11/16 of it, chestplate all of it, leggings 15/16, boots 13/16),
+  plus a quarter of the fittings', and 10% more for each fold. A broken piece protects nothing until it is repaired
+  with plates of its metal at the anvil.
+- **Reinforcing Mesh, Eternal and sockets** work as on forged tools.
+
+## Braces
+
+| Brace | Lets a set reach | Its recipe copies GT's |
+|---|---|---|
+| HV Armour Brace | 75% (HV, EV) | Heavy Armor Frame, plus 4 Starmetal plates |
+| IV Armour Brace | 85% (IV, LuV) | Tough Armor Frame (with the HV brace in place of the Heavy frame), plus 4 Astralite plates |
+| ZPM Armour Brace | 95% (ZPM, UV) | Bulwark Armor Frame (with the IV brace), plus 4 Nova Alloy plates |
+| UHV Armour Brace | 100% (UHV on) | Infinity Armor Frame: 96 ZPM braces in place of its 32 of each ZPM frame, plus 4 Cosmic Sunsteel plates |
+
+The recipes are read from GT's own frame recipes in the pack when the game loads, so a brace always costs at least
+what GT's frame costs, at its voltage. Set a brace into a piece at the Dawnstone Anvil; a better brace replaces a worse
+one and the old one comes back. The **Confluence Plate** takes the same braces (below).
+
+## Linings
+
+| Lining | Age | What it does |
+|---|---|---|
+| Wool | Steam | each piece takes a tenth less knockback |
+| Ashen | EV | each piece takes a tenth less fire damage (Ashen Cloth on a wool lining) |
+| Sealed: biological | MV | seals out GT's biological hazard |
+| Sealed: frost, heat | EV | seal out frost or heat |
+| Sealed: radiological | IV | seals out radiation |
+| Sealed: electrical | LuV | seals out electricity |
+
+Sealed linings are made in a GT assembler at their age's voltage, from a wool lining, rubber and plastic sheets (as
+GT's own hazmat is) and what the hazard asks. GT checks every armour slot, so a set is sealed only when all four
+pieces are. Swap a lining at the anvil; the old one comes back.
+
+## The Confluence Plate on the curve
+
+From 1.7 each Confluence Plate piece takes this curve's figure for its core's age: 65% at LV, up to 95% at ZPM and
+UV, and 100% from UHV. From HV it needs the same brace as forged armour, set at the Dawnstone Anvil; without one it
+gives 95% of the figure. The two lines stay equals: the Plate for its core and attunement sets, forged armour for its
+linings, part swaps and metal traits.

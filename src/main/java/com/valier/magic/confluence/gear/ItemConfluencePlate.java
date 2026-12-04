@@ -19,9 +19,10 @@ import com.valier.magic.socket.ISocketHost;
  * Confluence Plate armour (1.3): four pieces, each one item for every age. A piece's age is its ember core's
  * ({@link ConfluenceGear#coreAge}); an uncored piece counts as LV.
  * <ul>
- * <li><b>Protection:</b> a full set takes off 56% of damage at LV, rising evenly to 80% at UXV (iron to diamond), so it
- * never beats GT's armour of the same material; the edge is the set, the sockets and the abilities. Unblockable
- * damage goes through. Shares: helmet 15%, chestplate 40%, leggings 30%, boots 15%.</li>
+ * <li><b>Protection</b> (1.7): forged armour's curve by the core's age, 65% at LV to 95% at ZPM and UV and 100% from
+ * UHV, as GT's Mechanical Armor frames; from HV a piece needs that age's brace (set at the Dawnstone Anvil), else it
+ * gives 95% of the figure. Unblockable damage goes through. Shares: helmet 15%, chestplate 40%, leggings 30%, boots
+ * 15%.</li>
  * <li><b>Durability:</b> 33 x 15 x age hits a piece (diamond's factor 33 at LV x 15 ... ).</li>
  * <li><b>Sockets:</b> each piece is a socket host of its age's tier.</li>
  * <li><b>Sets:</b> four pieces of one attunement wake that constellation's {@link ConfluenceGear.SetEffect}; matching
@@ -48,9 +49,13 @@ public class ItemConfluencePlate extends ItemArmor implements ISpecialArmor, ISo
         return Math.max(1, ConfluenceGear.coreAge(s));
     }
 
-    /** A full set's damage reduction at this age: 56% at LV to 80% at UXV. */
+    /**
+     * A full set's damage reduction at this age, braced (1.7: forged armour's curve, 65% at LV to 100% from UHV; from
+     * HV
+     * a piece needs that age's brace, else it gives 95% of the figure: {@code ForgeArmourHooks}).
+     */
     public static double setReduction(int age) {
-        return 0.56 + 0.24 * (Math.max(1, Math.min(13, age)) - 1) / 12.0;
+        return com.valier.magic.forgecraft.ForgeAges.plateFigure(age, com.valier.magic.forgecraft.ForgeAges.BRACES);
     }
 
     public static int durability(int age) {
@@ -71,13 +76,13 @@ public class ItemConfluencePlate extends ItemArmor implements ISpecialArmor, ISo
     public ArmorProperties getProperties(EntityLivingBase wearer, ItemStack s, DamageSource src, double damage,
         int slot) {
         if (src.isUnblockable() || s.getItemDamage() >= getMaxDamage(s)) return new ArmorProperties(0, 0, 0);
-        double ratio = setReduction(age(s)) * SHARE[armorType];
+        double ratio = com.valier.magic.forgecraft.ForgeArmourHooks.plateFigure(s) * SHARE[armorType];
         return new ArmorProperties(0, ratio, Integer.MAX_VALUE);
     }
 
     @Override
     public int getArmorDisplay(EntityPlayer p, ItemStack s, int slot) {
-        return (int) Math.round(setReduction(age(s)) * SHARE[armorType] * 25);
+        return (int) Math.round(com.valier.magic.forgecraft.ForgeArmourHooks.plateFigure(s) * SHARE[armorType] * 25);
     }
 
     @Override

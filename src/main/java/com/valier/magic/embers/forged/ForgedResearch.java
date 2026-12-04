@@ -31,7 +31,8 @@ final class ForgedResearch {
     static void register() {
         String tab = EmbersResearch.CONFLUENCE;
         List<Unlock> parts = new ArrayList<>();
-        for (String k : ToolParts.KIND_NAMES) parts.add(event("embers.tool.part." + k, "embers.tool.part"));
+        for (String k : ToolParts.KIND_NAMES)
+            if (k != null) parts.add(event("embers.tool.part." + k, "embers.tool.part")); // 1.7: kinds 10-19 unused
         for (int k = 0; k < ToolParts.KINDS; k++) parts.add(Unlock.seen(new ItemStack(ToolParts.item, 1, k)));
         r(tab, "confluence.forged_parts", 0, 3, ToolParts.make(ToolParts.HEAD_PICKAXE, "Bronze"), true)
             .requires("embers.stamper", "embers.dawnstone_anvil")

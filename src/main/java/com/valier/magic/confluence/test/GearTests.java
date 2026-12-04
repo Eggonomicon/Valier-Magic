@@ -103,9 +103,10 @@ public final class GearTests {
 
             // armour
             check(
-                Math.abs(ItemConfluencePlate.setReduction(1) - 0.56) < 1e-9
-                    && Math.abs(ItemConfluencePlate.setReduction(13) - 0.80) < 1e-9,
-                "a Plate set takes off 56% at LV, 80% at UXV");
+                Math.abs(ItemConfluencePlate.setReduction(1) - 0.65) < 1e-9
+                    && Math.abs(ItemConfluencePlate.setReduction(7) - 0.95) < 1e-9
+                    && Math.abs(ItemConfluencePlate.setReduction(13) - 1.0) < 1e-9,
+                "1.7: a braced Plate set takes off 65% at LV, 95% at ZPM, 100% at UXV (forged armour's curve)");
             ItemStack helm = piece(GearContent.helmet, 4, Aspect.IRON, Aspect.ARMARA);
             check(
                 helm.getMaxDamage() == ItemConfluencePlate.durability(4) && ConfluenceGear.isGear(helm),

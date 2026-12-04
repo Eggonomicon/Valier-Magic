@@ -82,6 +82,7 @@ Valier Magic's own work under the GPLv3.
 | `src/main/lang/automata.lang` | Automata (1.4, Embers' part): the Spirit Lantern, spirits, the Lantern Companion and mobile automata | Valier's own words |
 | `src/main/lang/realm.lang` | The Confluence Realm (1.5, Embers' part): realm blocks, the gates, the realm's messages | Valier's own words |
 | `src/main/lang/delving.lang` | The Delving Wand (1.6): its name, shapes, messages, tooltip, HUD and research | Valier's own words |
+| `src/main/lang/forgecraft.lang` | Forgecraft (1.7): the creative tab, Codex tab, forged armour, weapons, parts and the Grand Forge | Valier's own words |
 | `src/main/lang/embers_forged.lang` | Forged tools, parts and traits | Valier's own words |
 | `src/main/lang/embers_ev.lang` | Embers, EV age | Valier's own words |
 | `src/main/lang/embers_iv.lang` | Embers, IV age | Valier's own words |
@@ -731,5 +732,114 @@ The Confluence Realm (1.5): realm stone, soil, turf, riverbed, bricks and the tw
 - `textures/items/confluence/warden_key_0.png`
 - `textures/items/confluence/warden_key_1.png`
 - `textures/items/confluence/warden_key_2.png`
+
+### `tools/gen_textures_forgecraft.py` (105 files)
+Forgecraft (1.7): the felling axe and scythe heads (with their shine and starlit overlays), the new tool parts and their stamps, the forged armour (layered icons and the armour layers with their brass overlay), shield, bow, crossbow, arrow and bolt, the seven linings, the four braces, the forge patterns and the Grand Forge blocks.
+
+- `textures/blocks/forgecraft/forge_core_hv.png`
+- `textures/blocks/forgecraft/forge_core_iv.png`
+- `textures/blocks/forgecraft/forge_core_luv.png`
+- `textures/blocks/forgecraft/forge_core_uev.png`
+- `textures/blocks/forgecraft/forge_core_zpm.png`
+- `textures/blocks/forgecraft/grand_forge_casing.png`
+- `textures/blocks/forgecraft/grand_forge_controller.png`
+- `textures/blocks/forgecraft/grand_forge_controller_active.png`
+- `textures/items/embers/forged/overlay_shine_felling.png`
+- `textures/items/embers/forged/overlay_shine_felling_broken.png`
+- `textures/items/embers/forged/overlay_shine_scythe.png`
+- `textures/items/embers/forged/overlay_shine_scythe_broken.png`
+- `textures/items/embers/forged/overlay_starlit_felling.png`
+- `textures/items/embers/forged/overlay_starlit_scythe.png`
+- `textures/items/embers/forged/part_fittings.png`
+- `textures/items/embers/forged/part_head_felling.png`
+- `textures/items/embers/forged/part_head_scythe.png`
+- `textures/items/embers/forged/part_limbs.png`
+- `textures/items/embers/forged/part_plating_boots.png`
+- `textures/items/embers/forged/part_plating_chestplate.png`
+- `textures/items/embers/forged/part_plating_helmet.png`
+- `textures/items/embers/forged/part_plating_leggings.png`
+- `textures/items/embers/forged/part_shield_plate.png`
+- `textures/items/embers/forged/part_spring.png`
+- `textures/items/embers/forged/stamp_head_felling.png`
+- `textures/items/embers/forged/stamp_head_felling_raw.png`
+- `textures/items/embers/forged/stamp_head_scythe.png`
+- `textures/items/embers/forged/stamp_head_scythe_raw.png`
+- `textures/items/embers/forged/stamp_limbs.png`
+- `textures/items/embers/forged/stamp_limbs_raw.png`
+- `textures/items/embers/forged/stamp_plating_boots.png`
+- `textures/items/embers/forged/stamp_plating_boots_raw.png`
+- `textures/items/embers/forged/stamp_plating_chestplate.png`
+- `textures/items/embers/forged/stamp_plating_chestplate_raw.png`
+- `textures/items/embers/forged/stamp_plating_helmet.png`
+- `textures/items/embers/forged/stamp_plating_helmet_raw.png`
+- `textures/items/embers/forged/stamp_plating_leggings.png`
+- `textures/items/embers/forged/stamp_plating_leggings_raw.png`
+- `textures/items/embers/forged/stamp_shield_plate.png`
+- `textures/items/embers/forged/stamp_shield_plate_raw.png`
+- `textures/items/embers/forged/tool_felling_head.png`
+- `textures/items/embers/forged/tool_felling_head_broken.png`
+- `textures/items/embers/forged/tool_scythe_head.png`
+- `textures/items/embers/forged/tool_scythe_head_broken.png`
+- `textures/items/forgecraft/armour_boots_fittings.png`
+- `textures/items/forgecraft/armour_boots_lining.png`
+- `textures/items/forgecraft/armour_boots_plate.png`
+- `textures/items/forgecraft/armour_boots_shine.png`
+- `textures/items/forgecraft/armour_chestplate_fittings.png`
+- `textures/items/forgecraft/armour_chestplate_lining.png`
+- `textures/items/forgecraft/armour_chestplate_plate.png`
+- `textures/items/forgecraft/armour_chestplate_shine.png`
+- `textures/items/forgecraft/armour_helmet_fittings.png`
+- `textures/items/forgecraft/armour_helmet_lining.png`
+- `textures/items/forgecraft/armour_helmet_plate.png`
+- `textures/items/forgecraft/armour_helmet_shine.png`
+- `textures/items/forgecraft/armour_leggings_fittings.png`
+- `textures/items/forgecraft/armour_leggings_lining.png`
+- `textures/items/forgecraft/armour_leggings_plate.png`
+- `textures/items/forgecraft/armour_leggings_shine.png`
+- `textures/items/forgecraft/arrow_head.png`
+- `textures/items/forgecraft/arrow_shaft.png`
+- `textures/items/forgecraft/bolt_head.png`
+- `textures/items/forgecraft/bolt_shaft.png`
+- `textures/items/forgecraft/bow_arrow_pulling_0.png`
+- `textures/items/forgecraft/bow_arrow_pulling_1.png`
+- `textures/items/forgecraft/bow_arrow_pulling_2.png`
+- `textures/items/forgecraft/bow_grip.png`
+- `textures/items/forgecraft/bow_limbs.png`
+- `textures/items/forgecraft/bow_limbs_pulling_0.png`
+- `textures/items/forgecraft/bow_limbs_pulling_1.png`
+- `textures/items/forgecraft/bow_limbs_pulling_2.png`
+- `textures/items/forgecraft/bow_string.png`
+- `textures/items/forgecraft/bow_string_pulling_0.png`
+- `textures/items/forgecraft/bow_string_pulling_1.png`
+- `textures/items/forgecraft/bow_string_pulling_2.png`
+- `textures/items/forgecraft/brace_hv.png`
+- `textures/items/forgecraft/brace_iv.png`
+- `textures/items/forgecraft/brace_uhv.png`
+- `textures/items/forgecraft/brace_zpm.png`
+- `textures/items/forgecraft/crossbow_bolt.png`
+- `textures/items/forgecraft/crossbow_limbs.png`
+- `textures/items/forgecraft/crossbow_stock.png`
+- `textures/items/forgecraft/crossbow_string.png`
+- `textures/items/forgecraft/crossbow_string_drawn.png`
+- `textures/items/forgecraft/forge_pattern_assemble.png`
+- `textures/items/forgecraft/forge_pattern_fold.png`
+- `textures/items/forgecraft/forge_pattern_reinforce.png`
+- `textures/items/forgecraft/forge_pattern_repair.png`
+- `textures/items/forgecraft/forge_pattern_swap.png`
+- `textures/items/forgecraft/lining_ashen.png`
+- `textures/items/forgecraft/lining_bio.png`
+- `textures/items/forgecraft/lining_electric.png`
+- `textures/items/forgecraft/lining_frost.png`
+- `textures/items/forgecraft/lining_heat.png`
+- `textures/items/forgecraft/lining_radio.png`
+- `textures/items/forgecraft/lining_wool.png`
+- `textures/items/forgecraft/shield_grip.png`
+- `textures/items/forgecraft/shield_plate.png`
+- `textures/items/forgecraft/shield_rim.png`
+- `textures/items/forgecraft/shield_shine.png`
+- `textures/models/armor/forgecraft/forged_layer_1.png`
+- `textures/models/armor/forgecraft/forged_layer_1_overlay.png`
+- `textures/models/armor/forgecraft/forged_layer_2.png`
+- `textures/models/armor/forgecraft/forged_layer_2_overlay.png`
 
 <!-- generated:end -->

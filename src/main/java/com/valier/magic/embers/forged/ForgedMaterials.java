@@ -206,6 +206,19 @@ public final class ForgedMaterials {
                 { "Steel", 1 }, { "Aluminium", 2 }, { "Starmetal", 2 }, { "Duskmetal", 2 }, { "BlackSteel", 2 },
                 { "StainlessSteel", 3 }, { "Titanium", 4 }, { "Sunsteel", 4 } }));
 
+    /** The voltage tier of the metal's GT assembler head recipe (1 LV ...), or -1 if it has none (1.7). */
+    public static synchronized int assembledTier(String metal) {
+        for (Object[] m : ASSEMBLED) if (m[0].equals(metal)) return (Integer) m[1];
+        return -1;
+    }
+
+    /** The metals with GT assembler heads, in order (1.7: Forgecraft makes its parts of them too). */
+    public static synchronized java.util.List<String> assembledMetals() {
+        java.util.List<String> l = new ArrayList<>();
+        for (Object[] m : ASSEMBLED) l.add((String) m[0]);
+        return l;
+    }
+
     /** Sample materials for the creative tab and NEI, low to high; later ages add theirs with {@link #addSample}. */
     static final List<String> SAMPLES = new ArrayList<>(
         java.util.Arrays.asList(

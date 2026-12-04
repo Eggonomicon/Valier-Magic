@@ -36,19 +36,24 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class ItemForgedTool extends Item implements ISocketHost {
 
-    /** By tool kind: 0-3 the v1 tools, 4 and 5 the LuV hammer and excavator (their items are the LuV age's). */
+    /**
+     * By tool kind: 0-3 the v1 tools, 4 and 5 the LuV hammer and excavator (their items are the LuV age's), 6 and 7
+     * Forgecraft's felling axe and scythe (1.7, LV).
+     */
     public static final String[] NAMES = { "forged_pickaxe", "forged_axe", "forged_shovel", "forged_sword",
-        "forged_hammer", "forged_excavator" };
-    public static final String[] TOOL_CLASS = { "pickaxe", "axe", "shovel", "sword", "pickaxe", "shovel" };
+        "forged_hammer", "forged_excavator", "forged_felling_axe", "forged_scythe" };
+    public static final String[] TOOL_CLASS = { "pickaxe", "axe", "shovel", "sword", "pickaxe", "shovel", "axe",
+        "scythe" };
     /** The head layer's icon, {@code tool_<icon>_head}. */
-    static final String[] ICON = { "pickaxe", "axe", "shovel", "sword", "hammer", "excavator" };
+    static final String[] ICON = { "pickaxe", "axe", "shovel", "sword", "hammer", "excavator", "felling", "scythe" };
     private static final Material[] ROCK = { Material.rock, Material.iron, Material.anvil, Material.glass, Material.ice,
         Material.packedIce },
         GROUND = { Material.ground, Material.grass, Material.sand, Material.snow, Material.craftedSnow, Material.clay };
-    private static final Material[][] EFFECTIVE = { ROCK,
-        { Material.wood, Material.plants, Material.vine, Material.gourd, Material.leaves }, GROUND,
-        { Material.web, Material.plants, Material.vine, Material.coral, Material.leaves, Material.gourd }, ROCK,
-        GROUND };
+    private static final Material[] WOOD = { Material.wood, Material.plants, Material.vine, Material.gourd,
+        Material.leaves };
+    private static final Material[][] EFFECTIVE = { ROCK, WOOD, GROUND,
+        { Material.web, Material.plants, Material.vine, Material.coral, Material.leaves, Material.gourd }, ROCK, GROUND,
+        WOOD, { Material.plants, Material.vine, Material.leaves, Material.gourd, Material.cactus, Material.web } };
 
     /** 0 pickaxe, 1 axe, 2 shovel, 3 sword, 4 hammer, 5 excavator ({@link ForgedTools#headKind}: its head). */
     public final int kind;
@@ -71,7 +76,9 @@ public class ItemForgedTool extends Item implements ISocketHost {
     @Override
     public int hostTier(ItemStack stack) {
         ToolStats st = ForgedTools.stats(stack);
-        return st == null ? 0 : st.hostTier;
+        if (st == null) return 0;
+        // 1.7: Thaumium's bridging trait opens one more socket (a host tier)
+        return Math.min(10, st.hostTier + (st.traits.containsKey("forge.thaumium") ? 1 : 0));
     }
 
     @Override
@@ -97,7 +104,7 @@ public class ItemForgedTool extends Item implements ISocketHost {
         String tool = block.getHarvestTool(meta);
         if (tool != null && tool.equals(TOOL_CLASS[kind])) return true;
         Material m = block.getMaterial();
-        for (Material e : EFFECTIVE[kind]) if (m == e) return tool == null || kind == 3;
+        for (Material e : EFFECTIVE[kind]) if (m == e) return tool == null || kind == 3 || kind == 7;
         return false;
     }
 

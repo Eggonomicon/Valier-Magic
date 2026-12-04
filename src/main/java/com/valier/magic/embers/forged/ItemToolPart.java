@@ -59,7 +59,7 @@ public class ItemToolPart extends Item {
             return;
         }
         ForgedMaterials.Stats st = ForgedMaterials.stats(m);
-        if (ToolParts.isHead(k)) {
+        if (ToolParts.isFace(k)) {
             lines.add(
                 EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
                     "valiermagic.embers.forged.part.head",
@@ -79,7 +79,7 @@ public class ItemToolPart extends Item {
                     c.level));
             com.valier.magic.socket.SocketEffect eff = ToolTraits.effect(c.traitId);
             if (eff != null) eff.tooltip(s, ToolTraits.power(c.level, 0), lines);
-        } else if (k == ToolParts.BINDING) lines.add(
+        } else if (k == ToolParts.BINDING || k == ToolParts.FITTINGS || k == ToolParts.SPRING) lines.add(
             EnumChatFormatting.GRAY
                 + StatCollector.translateToLocalFormatted("valiermagic.embers.forged.part.binding", st.durability / 4));
         else lines.add(
@@ -127,6 +127,9 @@ public class ItemToolPart extends Item {
             ItemStack s = c.sample();
             if (s != null) list.add(s);
         }
+        // 1.7: Forgecraft's parts, in the materials that make them
+        for (int k = ToolParts.HEAD_FELLING; k < ToolParts.ALL_KINDS; k++)
+            for (String m : FORGE_SAMPLES) if (ForgedMaterials.known(m)) list.add(ToolParts.make(k, m));
         // the later ages' heads (hammer, excavator), only in the materials that make them
         for (int k : new int[] { ToolParts.HEAD_HAMMER, ToolParts.HEAD_EXCAVATOR })
             for (String m : ToolParts.EXTRA_HEAD_SAMPLES)
@@ -140,6 +143,9 @@ public class ItemToolPart extends Item {
         ItemStack sample();
     }
 
+    /** Forgecraft's sample materials for its parts in the creative tab (1.7; set by Forgecraft). */
+    public static final java.util.List<String> FORGE_SAMPLES = new java.util.concurrent.CopyOnWriteArrayList<>();
+
     /** Later ages add their cores' samples here. */
     public static final java.util.List<CoreSamples> CORE_SAMPLES = new java.util.ArrayList<>();
 
@@ -152,7 +158,7 @@ public class ItemToolPart extends Item {
             coreIcons.put(c.kind, r.registerIcon("valiermagic:embers/forged/part_" + c.name));
         for (int k = 0; k < ToolParts.ALL_KINDS; k++) {
             // kinds 6 and 7 are cores: the ember core is its own item, the starlight core has its icon above
-            boolean part = k < ToolParts.KINDS || k == ToolParts.HEAD_HAMMER || k == ToolParts.HEAD_EXCAVATOR;
+            boolean part = ToolParts.isPartKind(k);
             icons[k] = part ? r.registerIcon("valiermagic:embers/forged/part_" + ToolParts.KIND_NAMES[k]) : null;
         }
         for (int k = 0; k < ToolParts.ALL_KINDS; k++) if (icons[k] == null) icons[k] = icons[0];

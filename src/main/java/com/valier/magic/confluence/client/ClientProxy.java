@@ -54,6 +54,10 @@ public class ClientProxy extends CommonProxy {
             ConfluenceNei.register();
             AthanorNei.register();
         }
+        // 1.7: Forgecraft's arrows and bolts fly as arrows
+        cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
+            com.valier.magic.forgecraft.EntityForgedArrow.class,
+            new net.minecraft.client.renderer.entity.RenderArrow());
         // 1.6: the Delving Wand's wheel, outline and label
         net.minecraftforge.common.MinecraftForge.EVENT_BUS
             .register(com.valier.magic.confluence.delving.client.DelvingClient.INSTANCE);

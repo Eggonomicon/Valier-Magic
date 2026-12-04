@@ -183,6 +183,8 @@ public class ValierMagic {
     @Mod.EventHandler
     public void loadComplete(FMLLoadCompleteEvent event) {
         MagicMaterials.afterRecipes();
+        if (hasModule("confluence")) com.valier.magic.forgecraft.ForgeContent.loadComplete(); // 1.7: braces from GT's
+                                                                                              // frames
         com.valier.magic.codex.Codex.index(); // every school's research is registered
     }
 

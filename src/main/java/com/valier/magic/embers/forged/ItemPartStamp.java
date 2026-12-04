@@ -36,7 +36,7 @@ public class ItemPartStamp extends Item {
 
     @Override
     public String getItemStackDisplayName(ItemStack s) {
-        int k = Math.max(0, Math.min(ToolParts.KINDS - 1, s.getItemDamage()));
+        int k = ToolParts.isStamped(s.getItemDamage()) ? s.getItemDamage() : 0;
         return StatCollector.translateToLocalFormatted(
             getUnlocalizedName() + ".name",
             StatCollector.translateToLocal("valiermagic.embers.forged.kind." + ToolParts.KIND_NAMES[k]));
@@ -49,7 +49,7 @@ public class ItemPartStamp extends Item {
             lines.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("valiermagic.embers.forged.stamp.raw"));
             return;
         }
-        int k = Math.max(0, Math.min(ToolParts.KINDS - 1, s.getItemDamage()));
+        int k = ToolParts.isStamped(s.getItemDamage()) ? s.getItemDamage() : 0;
         lines.add(
             EnumChatFormatting.GRAY
                 + StatCollector.translateToLocalFormatted("valiermagic.embers.forged.stamp.tip", ForgedStamping.mb(k)));
@@ -58,14 +58,14 @@ public class ItemPartStamp extends Item {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (int k = 0; k < ToolParts.KINDS; k++) list.add(new ItemStack(item, 1, k));
+        for (int k : ToolParts.STAMPED) list.add(new ItemStack(item, 1, k));
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister r) {
-        icons = new IIcon[ToolParts.KINDS];
-        for (int k = 0; k < ToolParts.KINDS; k++) icons[k] = r
+        icons = new IIcon[ToolParts.ALL_KINDS];
+        for (int k : ToolParts.STAMPED) icons[k] = r
             .registerIcon("valiermagic:embers/forged/stamp_" + ToolParts.KIND_NAMES[k] + (raw ? "_raw" : ""));
         itemIcon = icons[0];
     }
@@ -73,6 +73,6 @@ public class ItemPartStamp extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int damage) {
-        return icons[Math.max(0, Math.min(ToolParts.KINDS - 1, damage))];
+        return icons[ToolParts.isStamped(damage) ? damage : 0];
     }
 }

@@ -24,7 +24,7 @@ takes the core's age and ember aspect.
 
 | | |
 |---|---|
-| Protection | a full set takes off 56% of damage at LV, rising evenly to 80% at UXV (never above GT armour of the same metal) |
+| Protection | from 1.7 forged armour's curve: a full set takes off 65% at LV, 75% at HV and EV, 85% at IV and LuV, 95% at ZPM and UV, and 100% from UHV; from HV each piece needs an Armour Brace (see Forged armour and braces), else it gives 95% of the figure |
 | Durability | 495 hits a piece an age |
 | Core traits (each piece) | Iron 2% off every blow; Dawnstone a tenth off fire; Silver a twentieth off the undead's blows |
 | Sets | four pieces of one attunement wake that constellation's set, at level 1 + the lowest piece's age / 3, one more when all four cores are of one age |

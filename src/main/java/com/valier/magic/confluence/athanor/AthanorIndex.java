@@ -56,11 +56,13 @@ public final class AthanorIndex {
     public static void partChanged(World w, int x, int y, int z) {
         if (w == null || w.isRemote) return;
         for (TileAthanor t : near(w, x, y, z, 5)) t.structureChanged();
+        com.valier.magic.forgecraft.GrandForgeIndex.partChanged(w, x, y, z); // 1.7: the Grand Forge uses these hatches
     }
 
     /** Something arrived in a part at (x, y, z) (items, fluid, ember): the controllers near it wake. */
     public static void partFed(World w, int x, int y, int z) {
         if (w == null || w.isRemote) return;
         for (TileAthanor t : near(w, x, y, z, 5)) t.wake();
+        com.valier.magic.forgecraft.GrandForgeIndex.partFed(w, x, y, z);
     }
 }

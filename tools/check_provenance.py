@@ -52,6 +52,10 @@ GENERATORS = {
     'gen_textures_automata.py': 'Automata (1.4): the Spirit Lantern for each age, the Companion Bell and the five '
                                 "Lantern Companion forms",
     'gen_textures_realm.py': 'The Confluence Realm (1.5): realm stone, soil, turf, riverbed, bricks and the two gates',
+    'gen_textures_forgecraft.py': 'Forgecraft (1.7): the felling axe and scythe heads (with their shine and starlit '
+                                  'overlays), the new tool parts and their stamps, the forged armour (layered icons and '
+                                  'the armour layers with their brass overlay), shield, bow, crossbow, arrow and bolt, '
+                                  'the seven linings, the four braces, the forge patterns and the Grand Forge blocks',
 }
 
 

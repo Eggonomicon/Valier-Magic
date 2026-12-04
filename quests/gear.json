@@ -4,7 +4,7 @@
   {
    "key": "gear.plate",
    "name": "§b§lPlate Around a Heart",
-   "desc": "§eGoal:§r Make a piece of Confluence Plate.\n\n1. Lay plates of an age's alloy round a Kindled Core of that age. The piece takes the core's age and ember aspect.\n2. A full set takes off 56% of damage at LV, up to 80% at UXV.\n\nCodex: Confluence Plate",
+   "desc": "§eGoal:§r Make a piece of Confluence Plate.\n\n1. Lay plates of an age's alloy round a Kindled Core of that age. The piece takes the core's age and ember aspect.\n2. A full set takes off 65% of damage at LV, 95% at ZPM and all of it from UHV (from HV each piece needs an Armour Brace).\n\nCodex: Confluence Plate",
    "icon": {
     "id": "valiermagic:confluence_plate_chestplate",
     "damage": 0,

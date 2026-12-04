@@ -108,6 +108,7 @@ public final class ConfluenceTests {
         InfusionTests.register();
         GearTests.register(); // 1.3
         DelvingTests.register(); // 1.6
+        com.valier.magic.forgecraft.ForgeTests.register(); // 1.7
         LanternTests.register(); // 1.4
         AutomataTests.register();
         RealmTests.register(); // 1.5

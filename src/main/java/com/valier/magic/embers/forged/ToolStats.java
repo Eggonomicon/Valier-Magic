@@ -41,14 +41,17 @@ public final class ToolStats {
      * excavator as the pickaxe and shovel).
      */
     public static final String[] GT_TOOL = { "HARDHAMMER", "SAW", "HARDHAMMER", "HARDHAMMER", "HARDHAMMER",
-        "HARDHAMMER" };
+        "HARDHAMMER", "SAW", "SENSE" };
     /**
      * GT speed multipliers of those tools (hammer 0.75, saw 1.0; the sword cuts webs and leaves like GT's knife); the
      * LuV hammer and excavator break up to 9 and 25 blocks a swing, so they swing at a third of the pickaxe's speed.
      */
-    public static final float[] SPEED = { 0.75f, 1.0f, 0.75f, 0.5f, 0.25f, 0.25f };
-    /** Attack damage before the material's quality: below or at the GT tool's (hammer 3, saw 1.75). */
-    public static final float[] DAMAGE = { 2.0f, 1.75f, 1.0f, 3.0f, 3.0f, 1.0f };
+    public static final float[] SPEED = { 0.75f, 1.0f, 0.75f, 0.5f, 0.25f, 0.25f, 0.5f, 0.5f };
+    /**
+     * Attack damage before the material's quality: below or at the GT tool's (hammer 3, saw 1.75). 1.7: the felling
+     * axe (half an axe's swing: it fells the whole tree) and the scythe (GT's sense).
+     */
+    public static final float[] DAMAGE = { 2.0f, 1.75f, 1.0f, 3.0f, 3.0f, 1.0f, 2.0f, 1.5f };
     /** A GT tool's durability in blocks: 100 x material durability, 50 a block. */
     public static final double GT_USES = 2.0;
 
@@ -70,7 +73,7 @@ public final class ToolStats {
         public final SocketEffect effect;
         public final double power;
 
-        Active(String id, SocketEffect effect, double power) {
+        public Active(String id, SocketEffect effect, double power) {
             this.id = id;
             this.effect = effect;
             this.power = power;
