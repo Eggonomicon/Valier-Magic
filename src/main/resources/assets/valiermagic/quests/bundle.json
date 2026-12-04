@@ -24092,7 +24092,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make an Armour Cut pattern.\n\n1. Paper round an iron ingot makes the Knight pattern; paper round wool, the Robed one; paper round a feather, the Mage one.\n2. Put it beside a forged armour piece on the Dawnstone Anvil and strike: the piece takes that cut, and the pattern stays. Only the look changes.\n3. The plating colours the metal, the fittings the trims, the lining the cloth. A dye beside a piece dyes its cloth.\n\nCodex: Armour Cuts",
+     "desc:8": "§eGoal:§r Make an Armour Cut pattern.\n\n1. Paper round an iron ingot makes the Knight pattern; paper round wool, the Robed one; paper round a feather, the Mage one.\n2. Put it beside a forged armour piece on the Dawnstone Anvil and strike: the piece takes that cut, and the pattern stays. Only the look changes.\n3. The plating colours the metal, the fittings the trims, the lining the cloth.\n4. Dye a piece in a crafting grid: dyes alone colour the plate, with a gold nugget the trim, with a string the cloth. A cauldron with water washes the dyes out.\n\nCodex: Armour Cuts",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -24595,5 +24595,5 @@
    }
   }
  ],
- "version": "88d621a1ff2afbaf"
+ "version": "7a3f340b8a93e1b9"
 }

@@ -69,8 +69,8 @@
    ],
    "inflate": 0.55,
    "uv": [
-    74,
-    31
+    0,
+    41
    ],
    "mirror": false
   },
@@ -89,8 +89,8 @@
    ],
    "inflate": 0.55,
    "uv": [
-    44,
-    40
+    40,
+    49
    ],
    "mirror": false,
    "rot": [
@@ -103,6 +103,106 @@
     -2.6,
     4.4
    ]
+  },
+  {
+   "name": "cheek_r",
+   "slot": 0,
+   "layer": "metal",
+   "parent": "head",
+   "box": [
+    -5.7,
+    -6.2,
+    -4.3,
+    1,
+    6,
+    7
+   ],
+   "inflate": 0.3,
+   "uv": [
+    78,
+    0
+   ],
+   "mirror": false
+  },
+  {
+   "name": "cheek_l",
+   "slot": 0,
+   "layer": "metal",
+   "parent": "head",
+   "box": [
+    4.7,
+    -6.2,
+    -4.3,
+    1,
+    6,
+    7
+   ],
+   "inflate": 0.3,
+   "uv": [
+    94,
+    0
+   ],
+   "mirror": false
+  },
+  {
+   "name": "boss_r",
+   "slot": 0,
+   "layer": "trim",
+   "parent": "head",
+   "box": [
+    -6.4,
+    -6.6,
+    -1.2,
+    1,
+    2,
+    2
+   ],
+   "inflate": 0.1,
+   "uv": [
+    50,
+    55
+   ],
+   "mirror": false
+  },
+  {
+   "name": "boss_l",
+   "slot": 0,
+   "layer": "trim",
+   "parent": "head",
+   "box": [
+    5.4,
+    -6.6,
+    -1.2,
+    1,
+    2,
+    2
+   ],
+   "inflate": 0.1,
+   "uv": [
+    56,
+    55
+   ],
+   "mirror": false
+  },
+  {
+   "name": "helm_back",
+   "slot": 0,
+   "layer": "metal",
+   "parent": "head",
+   "box": [
+    -3.5,
+    -8.4,
+    4.5,
+    7,
+    5,
+    1
+   ],
+   "inflate": 0.3,
+   "uv": [
+    0,
+    49
+   ],
+   "mirror": false
   },
   {
    "name": "breastplate",
@@ -139,8 +239,48 @@
    ],
    "inflate": 0.45,
    "uv": [
+    96,
+    32
+   ],
+   "mirror": false
+  },
+  {
+   "name": "rim_r",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    -5.3,
+    0.4,
+    -3.4,
+    1,
+    9,
+    1
+   ],
+   "inflate": 0.15,
+   "uv": [
     44,
-    31
+    21
+   ],
+   "mirror": false
+  },
+  {
+   "name": "rim_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    4.3,
+    0.4,
+    -3.4,
+    1,
+    9,
+    1
+   ],
+   "inflate": 0.15,
+   "uv": [
+    48,
+    21
    ],
    "mirror": false
   },
@@ -159,8 +299,8 @@
    ],
    "inflate": 0.1,
    "uv": [
-    94,
-    0
+    0,
+    21
    ],
    "mirror": false
   },
@@ -179,7 +319,7 @@
    ],
    "inflate": 0.1,
    "uv": [
-    0,
+    30,
     21
    ],
    "mirror": false
@@ -219,8 +359,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    66,
-    47
+    70,
+    55
    ],
    "mirror": false
   },
@@ -239,8 +379,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    72,
-    47
+    76,
+    55
    ],
    "mirror": false
   },
@@ -259,8 +399,8 @@
    ],
    "inflate": 1.8,
    "uv": [
-    20,
-    40
+    100,
+    41
    ],
    "mirror": false
   },
@@ -279,7 +419,7 @@
    ],
    "inflate": 0.6,
    "uv": [
-    78,
+    110,
     0
    ],
    "mirror": false
@@ -299,7 +439,7 @@
    ],
    "inflate": 0.6,
    "uv": [
-    78,
+    110,
     0
    ],
    "mirror": true
@@ -319,8 +459,8 @@
    ],
    "inflate": 0.72,
    "uv": [
-    82,
-    40
+    78,
+    49
    ],
    "mirror": false
   },
@@ -339,8 +479,8 @@
    ],
    "inflate": 0.72,
    "uv": [
-    82,
-    40
+    78,
+    49
    ],
    "mirror": true
   },
@@ -359,8 +499,8 @@
    ],
    "inflate": 0.75,
    "uv": [
-    0,
-    31
+    52,
+    32
    ],
    "mirror": false
   },
@@ -379,8 +519,8 @@
    ],
    "inflate": 0.75,
    "uv": [
-    0,
-    31
+    52,
+    32
    ],
    "mirror": true
   },
@@ -399,8 +539,8 @@
    ],
    "inflate": 0.86,
    "uv": [
-    98,
-    40
+    94,
+    49
    ],
    "mirror": false
   },
@@ -419,8 +559,8 @@
    ],
    "inflate": 0.86,
    "uv": [
-    98,
-    40
+    94,
+    49
    ],
    "mirror": true
   },
@@ -439,8 +579,8 @@
    ],
    "inflate": 0.4,
    "uv": [
-    0,
-    40
+    56,
+    41
    ],
    "mirror": false
   },
@@ -459,8 +599,88 @@
    ],
    "inflate": 0.4,
    "uv": [
-    0,
-    40
+    56,
+    41
+   ],
+   "mirror": true
+  },
+  {
+   "name": "couter",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "right_arm",
+   "box": [
+    -4.3,
+    3.6,
+    -1.5,
+    1,
+    3,
+    3
+   ],
+   "inflate": 0.25,
+   "uv": [
+    16,
+    49
+   ],
+   "mirror": false
+  },
+  {
+   "name": "couter_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "left_arm",
+   "box": [
+    3.3,
+    3.6,
+    -1.5,
+    1,
+    3,
+    3
+   ],
+   "inflate": 0.25,
+   "uv": [
+    16,
+    49
+   ],
+   "mirror": true
+  },
+  {
+   "name": "vambrace_side",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "right_arm",
+   "box": [
+    -4.2,
+    6.6,
+    -1.5,
+    1,
+    3,
+    3
+   ],
+   "inflate": 0.15,
+   "uv": [
+    24,
+    49
+   ],
+   "mirror": false
+  },
+  {
+   "name": "vambrace_side_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "left_arm",
+   "box": [
+    3.2,
+    6.6,
+    -1.5,
+    1,
+    3,
+    3
+   ],
+   "inflate": 0.15,
+   "uv": [
+    24,
+    49
    ],
    "mirror": true
   },
@@ -479,7 +699,7 @@
    ],
    "inflate": 0.25,
    "uv": [
-    14,
+    52,
     21
    ],
    "mirror": false,
@@ -509,7 +729,7 @@
    ],
    "inflate": 0.25,
    "uv": [
-    14,
+    52,
     21
    ],
    "mirror": true,
@@ -539,7 +759,7 @@
    ],
    "inflate": 0.25,
    "uv": [
-    40,
+    78,
     21
    ],
    "mirror": false,
@@ -569,7 +789,7 @@
    ],
    "inflate": 0.25,
    "uv": [
-    40,
+    78,
     21
    ],
    "mirror": true,
@@ -599,8 +819,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    66,
-    21
+    0,
+    32
    ],
    "mirror": false,
    "rot": [
@@ -629,8 +849,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    66,
-    21
+    0,
+    32
    ],
    "mirror": true,
    "rot": [
@@ -659,8 +879,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    92,
-    21
+    26,
+    32
    ],
    "mirror": false,
    "rot": [
@@ -689,8 +909,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    92,
-    21
+    26,
+    32
    ],
    "mirror": true,
    "rot": [
@@ -719,8 +939,8 @@
    ],
    "inflate": 0.55,
    "uv": [
-    108,
-    0
+    14,
+    21
    ],
    "mirror": false
   },
@@ -739,8 +959,8 @@
    ],
    "inflate": 0.55,
    "uv": [
-    108,
-    0
+    14,
+    21
    ],
    "mirror": true
   },
@@ -759,8 +979,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    16,
-    47
+    0,
+    55
    ],
    "mirror": false
   },
@@ -779,8 +999,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    16,
-    47
+    0,
+    55
    ],
    "mirror": true
   },
@@ -799,8 +1019,8 @@
    ],
    "inflate": 0.6,
    "uv": [
-    16,
-    31
+    68,
+    32
    ],
    "mirror": false
   },
@@ -819,8 +1039,8 @@
    ],
    "inflate": 0.6,
    "uv": [
-    16,
-    31
+    68,
+    32
    ],
    "mirror": true
   },
@@ -839,8 +1059,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    30,
-    47
+    14,
+    55
    ],
    "mirror": false,
    "rot": [
@@ -869,8 +1089,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    30,
-    47
+    14,
+    55
    ],
    "mirror": true,
    "rot": [
@@ -899,8 +1119,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    42,
-    47
+    26,
+    55
    ],
    "mirror": false,
    "rot": [
@@ -929,8 +1149,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    42,
-    47
+    26,
+    55
    ],
    "mirror": true,
    "rot": [
@@ -959,8 +1179,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    32,
-    31
+    84,
+    32
    ],
    "mirror": false,
    "rot": [
@@ -989,8 +1209,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    32,
-    31
+    84,
+    32
    ],
    "mirror": true,
    "rot": [
@@ -1019,10 +1239,110 @@
    ],
    "inflate": 0.3,
    "uv": [
-    64,
-    40
+    60,
+    49
    ],
    "mirror": false
+  },
+  {
+   "name": "tasset_side2",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -3.3,
+    2.4,
+    -2.3,
+    1,
+    3,
+    5
+   ],
+   "inflate": 0.25,
+   "uv": [
+    44,
+    41
+   ],
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    5
+   ],
+   "pivot": [
+    -2.3,
+    2.4,
+    0
+   ]
+  },
+  {
+   "name": "tasset_side2_l",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    2.3,
+    2.4,
+    -2.3,
+    1,
+    3,
+    5
+   ],
+   "inflate": 0.25,
+   "uv": [
+    44,
+    41
+   ],
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    -5
+   ],
+   "pivot": [
+    2.3,
+    2.4,
+    0
+   ]
+  },
+  {
+   "name": "knee_wing",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -3.5,
+    5.3,
+    -2.6,
+    1,
+    3,
+    3
+   ],
+   "inflate": 0.2,
+   "uv": [
+    32,
+    49
+   ],
+   "mirror": false
+  },
+  {
+   "name": "knee_wing_l",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    2.5,
+    5.3,
+    -2.6,
+    1,
+    3,
+    3
+   ],
+   "inflate": 0.2,
+   "uv": [
+    32,
+    49
+   ],
+   "mirror": true
   },
   {
    "name": "sabaton",
@@ -1039,8 +1359,8 @@
    ],
    "inflate": 1.0,
    "uv": [
-    102,
-    31
+    28,
+    41
    ],
    "mirror": false
   },
@@ -1059,8 +1379,8 @@
    ],
    "inflate": 1.0,
    "uv": [
-    102,
-    31
+    28,
+    41
    ],
    "mirror": true
   },
@@ -1079,8 +1399,8 @@
    ],
    "inflate": 0.6,
    "uv": [
-    54,
-    47
+    38,
+    55
    ],
    "mirror": false
   },
@@ -1099,8 +1419,8 @@
    ],
    "inflate": 0.6,
    "uv": [
-    54,
-    47
+    38,
+    55
    ],
    "mirror": true
   },
@@ -1119,8 +1439,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    78,
-    47
+    82,
+    55
    ],
    "mirror": false
   },
@@ -1139,8 +1459,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    78,
-    47
+    82,
+    55
    ],
    "mirror": true
   },
@@ -1159,8 +1479,8 @@
    ],
    "inflate": 1.15,
    "uv": [
-    0,
-    47
+    110,
+    49
    ],
    "mirror": false
   },
@@ -1179,8 +1499,148 @@
    ],
    "inflate": 1.15,
    "uv": [
+    110,
+    49
+   ],
+   "mirror": true
+  },
+  {
+   "name": "sabaton_flare",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -3.4,
+    7.2,
+    -2.4,
+    1,
+    2,
+    5
+   ],
+   "inflate": 0.15,
+   "uv": [
+    76,
+    41
+   ],
+   "mirror": false,
+   "rot": [
     0,
-    47
+    0,
+    -8
+   ],
+   "pivot": [
+    -2.4,
+    9.2,
+    0
+   ]
+  },
+  {
+   "name": "sabaton_flare_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    2.4,
+    7.2,
+    -2.4,
+    1,
+    2,
+    5
+   ],
+   "inflate": 0.15,
+   "uv": [
+    76,
+    41
+   ],
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    8
+   ],
+   "pivot": [
+    2.4,
+    9.2,
+    0
+   ]
+  },
+  {
+   "name": "sabaton_side",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -3.5,
+    10.2,
+    -2.6,
+    1,
+    2,
+    5
+   ],
+   "inflate": 0.15,
+   "uv": [
+    88,
+    41
+   ],
+   "mirror": false
+  },
+  {
+   "name": "sabaton_side_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    2.5,
+    10.2,
+    -2.6,
+    1,
+    2,
+    5
+   ],
+   "inflate": 0.15,
+   "uv": [
+    88,
+    41
+   ],
+   "mirror": true
+  },
+  {
+   "name": "heel",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -1.5,
+    10.0,
+    2.6,
+    3,
+    2,
+    1
+   ],
+   "inflate": 0.2,
+   "uv": [
+    62,
+    55
+   ],
+   "mirror": false
+  },
+  {
+   "name": "heel_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -1.5,
+    10.0,
+    2.6,
+    3,
+    2,
+    1
+   ],
+   "inflate": 0.2,
+   "uv": [
+    62,
+    55
    ],
    "mirror": true
   }

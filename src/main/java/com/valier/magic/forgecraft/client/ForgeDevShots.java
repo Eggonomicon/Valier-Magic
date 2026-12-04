@@ -62,8 +62,27 @@ public final class ForgeDevShots {
         if (s == null) return null;
         ForgedGear.setCut(s, cut);
         if ((Integer) o[3] >= 0) ForgedGear.setCloth(s, (Integer) o[3]);
+        if (o.length > 4) { // a plate and a trim dye (vanilla dye indexes, or -1)
+            int[] dc = net.minecraft.item.ItemDye.field_150922_c;
+            if ((Integer) o[4] >= 0) com.valier.magic.forgecraft.ArmourLook
+                .setDye(s, com.valier.magic.forgecraft.ArmourLook.DYE_BASE, dc[(Integer) o[4]]);
+            if ((Integer) o[5] >= 0) com.valier.magic.forgecraft.ArmourLook
+                .setDye(s, com.valier.magic.forgecraft.ArmourLook.DYE_TRIM, dc[(Integer) o[5]]);
+        }
         return s;
     }
+
+    /**
+     * 1.7.1: dye combinations, {plating, fittings, lining, cloth dye, plate dye, trim dye} (dye indexes: 0 black, 1
+     * red,
+     * 2 green, 3 brown, 4 blue, 5 purple, 6 cyan, 7 light grey, 11 yellow, 12 light blue, 14 orange, 15 white).
+     */
+    static final Object[][] DYE_OUTFITS = {
+        { "Steel", "Gold", ItemLining.WOOL, net.minecraft.item.ItemDye.field_150922_c[15], 4, 11 },
+        { "Steel", "Gold", ItemLining.WOOL, net.minecraft.item.ItemDye.field_150922_c[0], 1, 0 },
+        { "Steel", "Gold", ItemLining.WOOL, net.minecraft.item.ItemDye.field_150922_c[3], 2, 14 },
+        { "Steel", "Gold", ItemLining.WOOL, net.minecraft.item.ItemDye.field_150922_c[5], 7, 1 },
+        { "Steel", "Gold", ItemLining.WOOL, net.minecraft.item.ItemDye.field_150922_c[6], 0, 12 } };
 
     /** 1.7.1: one set per lining (steel plate, gold fittings, the lining's own colour and pattern). */
     static final Object[][] LINING_OUTFITS = new Object[ItemLining.TYPES][];
@@ -96,6 +115,8 @@ public final class ForgeDevShots {
             false,
             1.25,
             -0.9);
+        for (int c = 0; c < ForgedGear.CUTS; c++)
+            armourShot("armour171-dyes-" + ForgedGear.CUT_NAMES[c] + ".png", DYE_OUTFITS, c, 90F, false, 1.4, -0.2);
     }
 
     /** Players in a row facing {@code yaw}, each dressed in one outfit of the cut; the camera {@code camX} east. */
@@ -146,6 +167,15 @@ public final class ForgeDevShots {
 
             @Override
             public void after(Minecraft mc) {
+                if (file.endsWith("-1-front.png")) { // the passes and box draws each piece took
+                    StringBuilder b = new StringBuilder();
+                    for (int slot = 0; slot < 4; slot++) {
+                        int[] dc = ForgeArmourModels.drawCount(cut, slot);
+                        b.append(slot == 0 ? "" : ", ")
+                            .append(dc == null ? "-" : dc[0] + " passes " + dc[1] + " draws");
+                    }
+                    DevClient.log("armour171 " + ForgedGear.CUT_NAMES[cut] + " per piece: " + b);
+                }
                 for (int i = 0; i < players.size(); i++) mc.theWorld.removeEntityFromWorld(-7100 - i);
                 players.clear();
                 DevClient.Shot.super.after(mc);

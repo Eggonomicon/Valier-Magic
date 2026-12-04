@@ -34,7 +34,7 @@ public class ItemLining extends Item {
         ForgeAges.IV, ForgeAges.LUV };
     /**
      * The colour each lining gives the worn armour's cloth (1.7.1): crimson wool, ash grey, a sealed sheet's hazard
-     * colour. A dye struck in at the anvil overrides it.
+     * colour. A dye mixed in at a crafting grid overrides it.
      */
     public static final int[] CLOTH = { 0x8E1C26, 0x4C4648, 0x3F6B3B, 0x86AFCB, 0xB5522B, 0xC4A43C, 0x2E2E3E };
     /** The colour a lining tints the armour icon's lining layer. */

@@ -284,12 +284,20 @@ public final class ForgeEvents {
         e.newSpeed = speed;
     }
 
-    // ---- the scythe
+    // ---- the scythe; washing dyed armour in a cauldron (1.7.1)
 
     @SubscribeEvent
     public void interact(PlayerInteractEvent e) {
         if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote) return;
         ItemStack held = e.entityPlayer.getCurrentEquippedItem();
+        if (ForgedGear.isArmour(held) && e.world.getBlock(e.x, e.y, e.z) == net.minecraft.init.Blocks.cauldron) {
+            int level = e.world.getBlockMetadata(e.x, e.y, e.z);
+            if (level > 0 && ArmourLook.wash(held)) {
+                net.minecraft.init.Blocks.cauldron.func_150024_a(e.world, e.x, e.y, e.z, level - 1);
+                e.setCanceled(true);
+            }
+            return;
+        }
         if (ForgedTools.kind(held) != 7 || ForgedTools.isBroken(held)) return;
         if (ForgeWork.reap(e.entityPlayer, e.world, held, e.x, e.y, e.z) > 0) e.setCanceled(true);
     }

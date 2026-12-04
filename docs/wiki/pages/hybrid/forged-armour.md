@@ -68,9 +68,10 @@ pieces are. Swap a lining at the anvil; the old one comes back.
 
 Forged armour is drawn as one of three cuts, each its own 3D model in dark plate.
 
-- **Knight:** dark iron with the fittings' metal as accents. A closed great helm with a gold cross on its visor; a
-  breastplate and gorget, four layered pauldron lames, strapped vambraces, a tabard with a sigil and a long cape; a
-  leather belt; segmented cuisses, knee cops and splayed tassets; heavy sabatons.
+- **Knight:** dark iron with the fittings' metal as accents. A closed great helm with a gold cross on its visor and
+  cheek plates on its sides; a breastplate and gorget, four layered pauldron lames, elbow cops, strapped vambraces, a
+  tabard with a sigil and a long cape; a leather belt; segmented cuisses, knee cops and splayed tassets, two at each
+  side; heavy sabatons with a flared cuff and a heel plate.
 - **Robed:** a rounded cowl with a slight peak, its face deep in shadow, falling into a collar and a mantle over the
   shoulders; a robe with a drape down the back and layered pauldrons; skirt panels that swing with the legs, over
   greaves; pointed sabatons. Its cloth carries a trim along the hems.
@@ -81,8 +82,23 @@ stays on the anvil. New pieces are Knight. The cut is only the look: protection 
 
 - **Metal:** the plating's metal colours the plate.
 - **Trims:** the fittings' metal colours them, so brass fittings give brass trims.
-- **Cloth:** the lining colours it (crimson wool, ash grey, each sealed sheet's hazard colour). A dye beside a piece
-  on the anvil dyes the cloth instead (used up).
+- **Cloth:** the lining colours it (crimson wool, ash grey, each sealed sheet's hazard colour).
+
+### Dyes
+
+Each piece takes three dyes, mixed in a crafting grid (shapeless, everything in the grid is used up):
+
+| In the grid with the piece | Dyes |
+|---|---|
+| one to eight dyes | the plate (the base) |
+| dyes and a gold nugget | the trim |
+| dyes and a string | the cloth |
+
+- Several dyes mix, as on leather, and a dye over a dyed part mixes with its colour.
+- A coloured dye is brought to full brightness on the plate, so red reads as deep crimson on dark iron; black stays
+  black.
+- Right-click a cauldron with water with a dyed piece to wash every dye out (one level of water). It looks as it did.
+- The tooltip lists what is dyed. Dyes are only the look.
 
 ## Layering, cores and the late plates (1.7.1)
 

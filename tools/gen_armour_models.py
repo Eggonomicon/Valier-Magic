@@ -98,6 +98,8 @@ ROBED = [
     # a leather belt and pouch, sleeves widening to bell cuffs, layered pauldrons
     P('robe', 1, 'cloth', 'body', [-4, 0, -2, 8, 12, 4], 1.0, trim='hem'),
     P('breast', 1, 'metal', 'body', [-3, 1, -3.7, 6, 6, 1], 0.2, trim='plate', deco={'front': ['rune']}),
+    P('breast_rim_r', 1, 'metal', 'body', [-3.9, 0.7, -4.0, 1, 6, 1], 0.12, trim='plate'),
+    P('breast_rim_l', 1, 'metal', 'body', [2.9, 0.7, -4.0, 1, 6, 1], 0.12, trim='plate'),
     P('mantle', 1, 'cloth', 'body', [-5, -0.6, -3.2, 10, 4, 6], 0.55, trim='hem'),
     P('brooch', 1, 'trim', 'body', [-1, 0.2, -4.4, 2, 2, 1], 0.2, trim='none', deco={'front': ['gem']}),
     P('mantle_back', 1, 'cloth', 'body', [-4.5, 2.2, 2.7, 9, 9, 1], 0.3, trim='hem', rot=(7, 0, 0),
@@ -120,6 +122,8 @@ ROBED = [
     P('toe', 3, 'metal', 'right_leg', [-2, 10.5, -4.6, 4, 2, 2], 0.5, True, trim='plate'),
     P('toe_tip', 3, 'metal', 'right_leg', [-1, 11.2, -5.9, 2, 1, 1], 0.25, True, trim='plate'),
     P('ankle', 3, 'metal', 'right_leg', [-2, 8.4, -2, 4, 1, 4], 1.12, True, trim='plate'),
+    # side depth: a raised plate along each sabaton's outer side
+    P('sabaton_side', 3, 'metal', 'right_leg', [-3.5, 10.0, -2.5, 1, 2, 5], 0.15, True, trim='plate'),
 ]
 
 # --- Knight ----------------------------------------------------------------------------------------------------------
@@ -135,11 +139,19 @@ KNIGHT = [
     KP('helm', 0, 'metal', 'head', [-4, -8, -4, 8, 8, 8], 1.05, deco={'front': ['cross']}),
     KP('helm_top', 0, 'metal', 'head', [-3.5, -9.7, -3.5, 7, 1, 7], 0.55),
     KP('neck_guard', 0, 'metal', 'head', [-4, -2.6, 3.4, 8, 3, 2], 0.55, rot=(18, 0, 0), pivot=(0, -2.6, 4.4)),
+    # side depth: raised cheek plates in lames, a gold boss where the visor hinges, a raised plate over the back
+    KP('cheek_r', 0, 'metal', 'head', [-5.7, -6.2, -4.3, 1, 6, 7], 0.3, deco={'right': ['segments']}),
+    KP('cheek_l', 0, 'metal', 'head', [4.7, -6.2, -4.3, 1, 6, 7], 0.3, deco={'left': ['segments']}),
+    P('boss_r', 0, 'trim', 'head', [-6.4, -6.6, -1.2, 1, 2, 2], 0.1, trim='none'),
+    P('boss_l', 0, 'trim', 'head', [5.4, -6.6, -1.2, 1, 2, 2], 0.1, trim='none'),
+    KP('helm_back', 0, 'metal', 'head', [-3.5, -8.4, 4.5, 7, 5, 1], 0.3),
     # chestplate: breastplate and gorget, a crimson tabard with a gold sigil (upper on the chest, lower swinging with
     # the legs), a long cape with gold clasps and the sigil, a leather belt with a gold buckle, crimson sleeves under
     # four layered pauldron lames, strapped vambraces and cuffs
     KP('breastplate', 1, 'metal', 'body', [-4, 0, -2, 8, 12, 4], 1.0),
     KP('gorget', 1, 'metal', 'body', [-4.5, -1.7, -3.2, 9, 2, 6], 0.45),
+    KP('rim_r', 1, 'metal', 'body', [-5.3, 0.4, -3.4, 1, 9, 1], 0.15),  # raised edges down the breastplate's sides
+    KP('rim_l', 1, 'metal', 'body', [4.3, 0.4, -3.4, 1, 9, 1], 0.15),
     P('tabard', 1, 'cloth', 'body', [-3, 1.2, -3.6, 6, 10, 1], 0.1, trim='shade', deco={'front': ['sigil']}),
     P('tabard_low', 1, 'cloth', 'front_panel', [-3, 0, -0.5, 6, 9, 1], 0.1, trim='shade'),
     P('cape', 1, 'cloth', 'cape', [-5, 0, 0, 10, 20, 1], 0.2, trim='shade', deco={'back': ['sigil']}),
@@ -151,6 +163,9 @@ KNIGHT = [
     KP('vambrace', 1, 'metal', 'right_arm', [-3, 5, -2, 4, 5, 4], 0.75, True, deco={'front': ['segments']}),
     P('wrist_strap', 1, 'leather', 'right_arm', [-3, 7.2, -2, 4, 1, 4], 0.86, True, trim='none'),
     KP('cuff', 1, 'metal', 'right_arm', [-3.5, 9, -2.5, 5, 2, 5], 0.4, True),
+    # side depth: an elbow cop with a gold rivet, a raised plate along the vambrace's outer side
+    KP('couter', 1, 'metal', 'right_arm', [-4.3, 3.6, -1.5, 1, 3, 3], 0.25, True, deco={'right': ['rivet']}),
+    KP('vambrace_side', 1, 'metal', 'right_arm', [-4.2, 6.6, -1.5, 1, 3, 3], 0.15, True),
 ] + pauldron('lame', 1, 4, -3.9, 1.5, 5, 0.25, (6, 2, 7), first_rot=6, inflate=0.25, trim='plate') + [
     # leggings: segmented cuisses, knee cops with a gold rivet, greaves, two tassets splaying over each thigh and one at
     # the side, a plated fauld behind
@@ -163,11 +178,20 @@ KNIGHT = [
     KP('tasset_side', 2, 'metal', 'right_leg', [-3.4, -1, -2.5, 1, 4, 5], 0.3, True, rot=(0, 0, 7),
        pivot=(-2.4, -1, 0)),
     KP('fauld_back', 2, 'metal', 'back_panel', [-4, 0, -0.5, 8, 4, 1], 0.3),
+    # side depth: a second side tasset under the first, a fan on the knee's outer side
+    KP('tasset_side2', 2, 'metal', 'right_leg', [-3.3, 2.4, -2.3, 1, 3, 5], 0.25, True, rot=(0, 0, 5),
+       pivot=(-2.3, 2.4, 0)),
+    KP('knee_wing', 2, 'metal', 'right_leg', [-3.5, 5.3, -2.6, 1, 3, 3], 0.2, True, deco={'right': ['rivet']}),
     # boots: heavy sabatons, a squared toe with a step, a leather strap with a gold stud
     KP('sabaton', 3, 'metal', 'right_leg', [-2, 8, -2, 4, 4, 4], 1.0, True),
     KP('toe', 3, 'metal', 'right_leg', [-2, 10.4, -4.7, 4, 2, 2], 0.6, True),
     KP('toe_tip', 3, 'metal', 'right_leg', [-1.5, 11.1, -6.0, 3, 1, 1], 0.3, True),
     P('strap', 3, 'leather', 'right_leg', [-2, 9.4, -2, 4, 1, 4], 1.15, True, trim='none', deco={'front': ['stud']}),
+    # side depth: a cuff flaring out over the ankle, a raised plate along the outer side, a heel plate
+    KP('sabaton_flare', 3, 'metal', 'right_leg', [-3.4, 7.2, -2.4, 1, 2, 5], 0.15, True, rot=(0, 0, -8),
+       pivot=(-2.4, 9.2, 0)),
+    KP('sabaton_side', 3, 'metal', 'right_leg', [-3.5, 10.2, -2.6, 1, 2, 5], 0.15, True),
+    KP('heel', 3, 'metal', 'right_leg', [-1.5, 10.0, 2.6, 3, 2, 1], 0.2, True),
 ]
 
 # pivots: their parent and place (model pixels), and how they swing (front/back follow the legs, the cape the walk)

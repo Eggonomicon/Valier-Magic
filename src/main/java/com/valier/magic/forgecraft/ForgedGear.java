@@ -36,7 +36,8 @@ public final class ForgedGear {
         WEAR = "Wear", REINFORCED = "Reinforced", ETERNAL = "Eternal", LINING = "Lining", BRACE = "Brace",
         STRING = "String", LOADED = "Loaded",
         /**
-         * 1.7.1: the armour's cut (0 Knight, 1 Robed, 2 Mage), and a dye's colour on its cloth (absent: the lining's).
+         * 1.7.1: the armour's cut (0 Knight, 1 Robed, 2 Mage), and a dye's colour on its cloth (absent: the lining's);
+         * the plate's and trim's dyes are ArmourLook's.
          */
         CUT = "Cut", CLOTH = "Cloth";
     public static final int CUT_KNIGHT = 0, CUT_ROBED = 1, CUT_MAGE = 2, CUTS = 3;
@@ -160,7 +161,7 @@ public final class ForgedGear {
         if (t != null) t.setInteger(CUT, Math.max(0, Math.min(CUTS - 1, cut)));
     }
 
-    /** The cloth's colour: a dye's if one was struck in, else the lining's (crimson for wool). */
+    /** The cloth's colour: a dye's (mixed in a crafting grid) if it has one, else the lining's (crimson for wool). */
     public static int clothColour(ItemStack s) {
         NBTTagCompound t = tag(s);
         if (t != null && t.hasKey(CLOTH)) return t.getInteger(CLOTH);

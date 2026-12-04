@@ -40,9 +40,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * that bypasses armour still hurts. No enchanting, and no trait, mark, socket or lining adds protection.</li>
  * <li><b>Wear:</b> its own uses ({@link PieceStats}); broken, it protects nothing until repaired with plates.</li>
  * <li><b>Sockets:</b> a socket host of its parts' tier.</li>
- * <li><b>Look:</b> four tinted layers (plating, fittings, lining, shine); worn, the plating's colour over grey plate
- * with
- * untinted brass trims.</li>
+ * <li><b>Look:</b> four tinted icon layers (plating, fittings, lining, shine; each but the shine dyeable, see
+ * {@link ArmourLook}); worn, the cut's 3D model.</li>
  * </ul>
  * GregTech's hazard check is answered by {@code forgecraft.gt.ItemForgedArmourGT}, the class registered with GT
  * present.
@@ -226,6 +225,16 @@ public class ItemForgedArmour extends ItemArmor implements ISpecialArmor, ISocke
                 "valiermagic.forge.armour.cut",
                 StatCollector.translateToLocal(
                     "item.valiermagic.armour_cut." + ForgedGear.CUT_NAMES[ForgedGear.cut(s)] + ".name")));
+        if (ArmourLook.isDyed(s)) { // 1.7.1: which parts are dyed (a cauldron washes them)
+            StringBuilder b = new StringBuilder();
+            for (int c = 0; c < ArmourLook.DYES; c++) if (ArmourLook.dye(s, c) >= 0) {
+                if (b.length() > 0) b.append(", ");
+                b.append(StatCollector.translateToLocal("valiermagic.forge.armour.dye." + ArmourLook.DYE_NAMES[c]));
+            }
+            lines.add(
+                EnumChatFormatting.DARK_GRAY
+                    + StatCollector.translateToLocalFormatted("valiermagic.forge.armour.dyed", b.toString()));
+        }
         Tooltips.wear(s, st, lines);
         Tooltips.traits(st, lines, s);
         Mastery.tooltip(s, lines);
@@ -311,8 +320,10 @@ public class ItemForgedArmour extends ItemArmor implements ISpecialArmor, ISocke
     public int getColorFromItemStack(ItemStack s, int pass) {
         if (pass == 3) return 0xFFFFFF;
         PieceStats st = ForgedGear.stats(s);
-        int c;
-        if (pass == 2) {
+        int c, dye = ArmourLook
+            .dye(s, pass == 0 ? ArmourLook.DYE_BASE : pass == 1 ? ArmourLook.DYE_TRIM : ArmourLook.DYE_CLOTH);
+        if (dye >= 0) c = pass == 2 ? dye : ArmourLook.lift(dye); // 1.7.1: a dyed plate, trim or cloth
+        else if (pass == 2) {
             int l = ForgedGear.lining(s);
             c = l >= 0 ? ItemLining.COLOUR[l] : 0x808080;
         } else if (st == null) c = 0xFFFFFF;
@@ -342,10 +353,10 @@ public class ItemForgedArmour extends ItemArmor implements ISpecialArmor, ISocke
     }
 
     @Override
-    public void removeColor(ItemStack s) {} // a cauldron doesn't wash forged armour
+    public void removeColor(ItemStack s) {} // vanilla's leather washing; forged armour washes in ForgeEvents (1.7.1)
 
     @Override
-    public void func_82813_b(ItemStack s, int colour) {} // nor does dye colour it
+    public void func_82813_b(ItemStack s, int colour) {} // vanilla's leather dyeing; forged armour's is RecipeForgeDye
 
     @Override
     public String getArmorTexture(ItemStack s, Entity e, int slot, String type) {

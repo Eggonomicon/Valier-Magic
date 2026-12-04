@@ -130,7 +130,7 @@
    ],
    "inflate": 0.05,
    "uv": [
-    40,
+    60,
     60
    ],
    "mirror": false,
@@ -160,7 +160,7 @@
    ],
    "inflate": 0.05,
    "uv": [
-    96,
+    116,
     60
    ],
    "mirror": false,
@@ -216,6 +216,46 @@
    "mirror": false
   },
   {
+   "name": "breast_rim_r",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    -3.9,
+    0.7,
+    -4.0,
+    1,
+    6,
+    1
+   ],
+   "inflate": 0.12,
+   "uv": [
+    12,
+    60
+   ],
+   "mirror": false
+  },
+  {
+   "name": "breast_rim_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    2.9,
+    0.7,
+    -4.0,
+    1,
+    6,
+    1
+   ],
+   "inflate": 0.12,
+   "uv": [
+    16,
+    60
+   ],
+   "mirror": false
+  },
+  {
    "name": "mantle",
    "slot": 1,
    "layer": "cloth",
@@ -250,7 +290,7 @@
    ],
    "inflate": 0.2,
    "uv": [
-    90,
+    110,
     60
    ],
    "mirror": false
@@ -300,7 +340,7 @@
    ],
    "inflate": 1.25,
    "uv": [
-    0,
+    20,
     60
    ],
    "mirror": false
@@ -320,7 +360,7 @@
    ],
    "inflate": 0.2,
    "uv": [
-    52,
+    72,
     60
    ],
    "mirror": false
@@ -820,7 +860,7 @@
    ],
    "inflate": 0.5,
    "uv": [
-    78,
+    98,
     60
    ],
    "mirror": false
@@ -840,7 +880,7 @@
    ],
    "inflate": 0.5,
    "uv": [
-    78,
+    98,
     60
    ],
    "mirror": true
@@ -860,8 +900,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    118,
-    60
+    18,
+    67
    ],
    "mirror": false
   },
@@ -880,8 +920,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    118,
-    60
+    18,
+    67
    ],
    "mirror": true
   },
@@ -900,7 +940,7 @@
    ],
    "inflate": 1.12,
    "uv": [
-    62,
+    82,
     60
    ],
    "mirror": false
@@ -920,7 +960,47 @@
    ],
    "inflate": 1.12,
    "uv": [
-    62,
+    82,
+    60
+   ],
+   "mirror": true
+  },
+  {
+   "name": "sabaton_side",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -3.5,
+    10.0,
+    -2.5,
+    1,
+    2,
+    5
+   ],
+   "inflate": 0.15,
+   "uv": [
+    0,
+    60
+   ],
+   "mirror": false
+  },
+  {
+   "name": "sabaton_side_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    2.5,
+    10.0,
+    -2.5,
+    1,
+    2,
+    5
+   ],
+   "inflate": 0.15,
+   "uv": [
+    0,
     60
    ],
    "mirror": true

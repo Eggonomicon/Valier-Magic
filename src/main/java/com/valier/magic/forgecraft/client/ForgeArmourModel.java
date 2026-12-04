@@ -26,6 +26,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.valier.magic.forgecraft.ArmourLook;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -40,15 +41,18 @@ import cpw.mods.fml.relauncher.SideOnly;
  * outline and an ember rune. One drawing serves every metal and colourway.</li>
  * <li><b>Pose:</b> the biped's own angles, copied onto the six roots after vanilla works them out; skirt panels follow
  * the legs and a cape swings with the walk. Some boxes sit at a fixed angle (pauldron lames, a plume).</li>
- * <li><b>Cost:</b> built once per cut and slot (display lists after the first draw); a draw sets the angles and five
- * colours and allocates nothing. Forge only draws armour for entities in view.</li>
+ * <li><b>Cost:</b> built once per cut and slot (display lists after the first draw). Each pass draws only the boxes
+ * with pixels on its layer (worked out once from the sheets), and a layer with none is skipped. A draw sets the
+ * angles, five colours and the boxes' hidden flags, and allocates nothing. Forge only draws armour for entities in
+ * view.</li>
  * </ul>
  */
 @SideOnly(Side.CLIENT)
 public final class ForgeArmourModel extends ModelBiped {
 
-    public static final int METAL = 0, CLOTH = 1, TRIM = 2, DETAIL = 3, GLOW = 4, LAYERS = 5;
-    static final String[] LAYER_NAMES = { "metal", "cloth", "trim", "detail", "glow" };
+    public static final int METAL = ArmourLook.METAL, CLOTH = ArmourLook.CLOTH, TRIM = ArmourLook.TRIM,
+        DETAIL = ArmourLook.DETAIL, GLOW = ArmourLook.GLOW, LAYERS = ArmourLook.LAYERS;
+    static final String[] LAYER_NAMES = ArmourLook.LAYER_NAMES;
     static final String[] BIPED = { "head", "body", "right_arm", "left_arm", "right_leg", "left_leg" };
     static final int SWING_FRONT = 0, SWING_BACK = 1, SWING_CAPE = 2;
     private static final float DEG = (float) (Math.PI / 180);
@@ -73,6 +77,13 @@ public final class ForgeArmourModel extends ModelBiped {
     public final int[] colours = { 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF };
     /** Boxes in this model, for the self-check. */
     public int boxes;
+    /** The boxes in file order, and per layer which of them have pixels on it (hidden in that layer's pass). */
+    private final List<ModelRenderer> leafList = new ArrayList<>();
+    private ModelRenderer[] leaves;
+    private boolean[][] drawn;
+    /** Per layer, how many boxes it draws (0: the pass is skipped); per frame, the passes and box draws. */
+    private final int[] layerDraws = new int[LAYERS];
+    public int passes, draws;
 
     private ForgeArmourModel(String sheet, int slot, JsonObject model, int tw, int th, boolean[] present) {
         super(0f, 0f, tw, th);
@@ -142,8 +153,10 @@ public final class ForgeArmourModel extends ModelBiped {
                 p.get("inflate")
                     .getAsFloat());
             holder.addChild(r);
+            leafList.add(r);
             boxes++;
         }
+        leaves = leafList.toArray(new ModelRenderer[0]);
         swings = swingList.toArray(new ModelRenderer[0]);
         swingKinds = new int[kindList.size()];
         for (int i = 0; i < swingKinds.length; i++) swingKinds[i] = kindList.get(i);
@@ -194,12 +207,46 @@ public final class ForgeArmourModel extends ModelBiped {
                 .getAsString() : cut;
             boolean[] present = new boolean[LAYERS];
             for (int l = 0; l < LAYERS; l++) present[l] = exists(texture(sheet, l));
+            java.awt.image.BufferedImage[] sheets = new java.awt.image.BufferedImage[LAYERS];
+            for (int l = 0; l < LAYERS; l++) if (present[l]) sheets[l] = image(texture(sheet, l));
             ForgeArmourModel[] out = new ForgeArmourModel[4];
-            for (int slot = 0; slot < 4; slot++) out[slot] = new ForgeArmourModel(sheet, slot, model, tw, th, present);
+            for (int slot = 0; slot < 4; slot++) {
+                out[slot] = new ForgeArmourModel(sheet, slot, model, tw, th, present);
+                out[slot].setDrawn(ArmourLook.drawn(model, slot, sheets), sheets);
+            }
             return out;
         } catch (Exception e) {
             com.valier.magic.forgecraft.ForgeLog.LOG.error("Forgecraft: the {} armour model would not load", cut, e);
             return null;
+        }
+    }
+
+    /** A sheet's pixels (read once, to see which boxes each layer draws); null if it won't read. */
+    private static java.awt.image.BufferedImage image(ResourceLocation r) {
+        try (InputStream in = Minecraft.getMinecraft()
+            .getResourceManager()
+            .getResource(r)
+            .getInputStream()) {
+            return javax.imageio.ImageIO.read(in);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Which boxes each layer draws; a layer with art that can't be read draws them all. */
+    private void setDrawn(boolean[][] d, java.awt.image.BufferedImage[] sheets) {
+        drawn = d;
+        passes = 0;
+        draws = 0;
+        for (int l = 0; l < LAYERS; l++) {
+            int n = 0;
+            for (int i = 0; i < leaves.length; i++) {
+                if (present[l] && sheets[l] == null) d[l][i] = true; // a sheet that won't read: draw every box
+                if (d[l][i]) n++;
+            }
+            layerDraws[l] = present[l] ? n : 0;
+            if (layerDraws[l] > 0) passes++;
+            draws += layerDraws[l];
         }
     }
 
@@ -259,7 +306,9 @@ public final class ForgeArmourModel extends ModelBiped {
             .getTextureManager();
         float lx = OpenGlHelper.lastBrightnessX, ly = OpenGlHelper.lastBrightnessY;
         for (int l = 0; l < LAYERS; l++) {
-            if (!present[l]) continue;
+            if (layerDraws[l] == 0) continue;
+            boolean[] d = drawn[l];
+            for (int i = 0; i < leaves.length; i++) leaves[i].isHidden = !d[i];
             tm.bindTexture(l == CLOTH && clothSheet != null ? clothSheet : textures[l]);
             int c = colours[l];
             GL11.glColor4f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f, 1f);
@@ -277,6 +326,7 @@ public final class ForgeArmourModel extends ModelBiped {
                 GL11.glPopMatrix();
             } else for (int b = 0; b < 6; b++) if (roots[b] != null) roots[b].render(scale);
         }
+        for (int i = 0; i < leaves.length; i++) leaves[i].isHidden = false;
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lx, ly);
         GL11.glColor4f(1f, 1f, 1f, 1f);
     }

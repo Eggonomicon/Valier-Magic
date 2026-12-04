@@ -680,7 +680,7 @@ public final class ForgeTests {
 
         @Override
         void run() throws Exception {
-            // the cuts: a pattern beside armour at the anvil sets the cut and stays; a dye recolours the cloth
+            // the cuts: a pattern beside armour at the anvil sets the cut and stays; dyes go in a crafting grid
             ItemStack chest = set("Steel", 2, 0)[2];
             double figure = ForgedGear.figure(chest);
             check(
@@ -693,16 +693,13 @@ public final class ForgeTests {
                     && ItemArmourCut.cut(anvil.getStackInSlot(TileDawnstoneAnvil.MATERIAL)) == ForgedGear.CUT_ROBED
                     && near(ForgedGear.figure(robed), figure),
                 "an Armour Cut pattern makes it Robed at the anvil, stays on the anvil, and protection is unchanged");
-            ItemStack dyed = strike(robed, new ItemStack(Items.dye, 1, 4), null, false); // lapis: dyeBlue
-            check(
-                ForgedGear.clothColour(dyed) == net.minecraft.item.ItemDye.field_150922_c[4]
-                    && anvil.getStackInSlot(TileDawnstoneAnvil.MATERIAL) == null,
-                "a dye recolours the cloth and is used up");
-            ItemStack mage = strike(dyed, ItemArmourCut.of(ForgedGear.CUT_MAGE), null, false);
+            ItemStack blueCloth = grid(robed, new ItemStack(Items.dye, 1, 4), new ItemStack(Items.string));
+            ItemStack mage = strike(blueCloth, ItemArmourCut.of(ForgedGear.CUT_MAGE), null, false);
             check(
                 ForgedGear.cut(mage) == ForgedGear.CUT_MAGE
-                    && ForgedGear.clothColour(mage) == ForgedGear.clothColour(dyed),
+                    && ForgedGear.clothColour(mage) == net.minecraft.item.ItemDye.field_150922_c[4],
                 "the Mage pattern makes it Mage and keeps its dyed cloth");
+            dyes(robed);
             check(
                 ForgedGear.clothColour(set("Steel", 0, 0)[2]) != ForgedGear.clothColour(lined(ItemLining.BIO)),
                 "each lining gives the cloth its own colour");
@@ -811,6 +808,130 @@ public final class ForgeTests {
                 ToolParts.make(ToolParts.FITTINGS, "Steel"));
         }
 
+        /** A crafting grid holding these, through the game's own recipe lookup: what it makes, or null. */
+        ItemStack grid(ItemStack... in) {
+            net.minecraft.inventory.InventoryCrafting inv = new net.minecraft.inventory.InventoryCrafting(
+                new net.minecraft.inventory.Container() {
+
+                    @Override
+                    public boolean canInteractWith(EntityPlayer pl) {
+                        return true;
+                    }
+                },
+                3,
+                3);
+            for (int i = 0; i < in.length; i++) inv.setInventorySlotContents(i, in[i]);
+            return net.minecraft.item.crafting.CraftingManager.getInstance()
+                .findMatchingRecipe(inv, w);
+        }
+
+        static ItemStack dye(int i) {
+            return new ItemStack(Items.dye, 1, i);
+        }
+
+        /** Dyes (1.7.1): base, trim and cloth in a crafting grid, mixed as leather's; a cauldron washes them out. */
+        void dyes(ItemStack piece) {
+            final int B = ArmourLook.DYE_BASE, T = ArmourLook.DYE_TRIM, C = ArmourLook.DYE_CLOTH;
+            int[] dc = net.minecraft.item.ItemDye.field_150922_c;
+            int red = dc[1], yellow = dc[11], blue = dc[4], white = dc[15];
+            int[] t0 = new int[ArmourLook.LAYERS];
+            ArmourLook.tints(piece, t0);
+            PieceStats st = ForgedGear.stats(piece);
+            int metal = ForgedMaterials.renderColour(st.face),
+                fit = st.second == null ? metal : ForgedMaterials.renderColour(st.second);
+            check(
+                !ArmourLook.isDyed(piece) && t0[ArmourLook.METAL] == metal
+                    && t0[ArmourLook.TRIM] == fit
+                    && t0[ArmourLook.CLOTH] == ForgedGear.clothColour(piece),
+                "undyed, the plate, trim and cloth take the plating, the fittings and the lining, as before");
+            ItemStack base = grid(piece, dye(4));
+            check(
+                base != null && ArmourLook.dye(base, B) == blue
+                    && ArmourLook.dye(base, T) < 0
+                    && ArmourLook.dye(base, C) < 0
+                    && ArmourLook.dye(piece, B) < 0
+                    && near(ForgedGear.figure(base), ForgedGear.figure(piece)),
+                "a piece and a dye in a crafting grid dye the plate (base) only, on a new stack, protection unchanged");
+            ItemStack trim = grid(base, dye(1), new ItemStack(Items.gold_nugget));
+            check(
+                trim != null && ArmourLook.dye(trim, T) == red && ArmourLook.dye(trim, B) == blue,
+                "with a gold nugget a dye colours the trim, and the plate keeps its dye");
+            ItemStack cloth = grid(trim, dye(15), new ItemStack(Items.string));
+            check(
+                cloth != null && ArmourLook.dye(cloth, C) == white
+                    && ForgedGear.clothColour(cloth) == white
+                    && ArmourLook.dye(cloth, B) == blue
+                    && ArmourLook.dye(cloth, T) == red,
+                "with a string it colours the cloth; the three dyes stay separate");
+            ItemStack mixed = grid(piece, dye(1), dye(11));
+            int m = mixed == null ? -1 : ArmourLook.dye(mixed, B);
+            check(
+                m >= 0 && m == ArmourLook.mix(-1, new int[] { red, yellow }, 2)
+                    && (m >> 16 & 255) > (m & 255)
+                    && (m >> 8 & 255) > (red >> 8 & 255),
+                "two dyes mix (red and yellow make orange), as on leather");
+            ItemStack over = grid(base, dye(15));
+            check(
+                over != null && ArmourLook.dye(over, B) == ArmourLook.mix(blue, new int[] { white }, 1)
+                    && ArmourLook.dye(over, B) != blue,
+                "a dye over a dyed plate mixes with its colour");
+            check(
+                grid(piece) == null && grid(piece, new ItemStack(Items.gold_nugget)) == null
+                    && grid(piece, dye(1), new ItemStack(Items.gold_nugget), new ItemStack(Items.string)) == null
+                    && grid(piece, piece.copy(), dye(1)) == null
+                    && grid(piece, dye(1), new ItemStack(Items.stick)) == null,
+                "no dyeing without a dye, with both a nugget and a string, with two pieces or with anything else");
+            int[] t1 = new int[ArmourLook.LAYERS];
+            ArmourLook.tints(cloth, t1);
+            check(
+                t1[ArmourLook.METAL] == ArmourLook.lift(blue) && t1[ArmourLook.TRIM] == ArmourLook.lift(red)
+                    && t1[ArmourLook.CLOTH] == white
+                    && t1[ArmourLook.DETAIL] == 0xFFFFFF
+                    && t1[ArmourLook.GLOW] == 0xFFFFFF,
+                "worn, the dyes tint the plate, trim and cloth passes; detail and glow stay untinted");
+            check(
+                ArmourLook.lift(dc[0]) == dc[0] && (ArmourLook.lift(red) >> 16 & 255) == 255,
+                "a coloured dye is lifted to full brightness to read on dark plate; black stays black");
+            // washing: a filled cauldron, one level of water
+            int cx = x0 - 4, cz = z0 + 4, slot = p.inventory.currentItem;
+            w.setBlock(cx, y, cz, Blocks.cauldron, 3, 3);
+            p.inventory.setInventorySlotContents(slot, cloth.copy());
+            net.minecraftforge.event.entity.player.PlayerInteractEvent ev = click(cx, cz);
+            ItemStack washed = p.inventory.getCurrentItem();
+            int[] t2 = new int[ArmourLook.LAYERS];
+            ArmourLook.tints(washed, t2);
+            check(
+                ev.isCanceled() && !ArmourLook.isDyed(washed)
+                    && w.getBlockMetadata(cx, y, cz) == 2
+                    && java.util.Arrays.equals(t2, t0),
+                "a filled cauldron washes every dye out for one level of water, and the piece looks as it did");
+            ev = click(cx, cz);
+            check(
+                !ev.isCanceled() && w.getBlockMetadata(cx, y, cz) == 2,
+                "an undyed piece leaves the cauldron's water alone");
+            w.setBlock(cx, y, cz, Blocks.cauldron, 0, 3);
+            p.inventory.setInventorySlotContents(slot, base.copy());
+            ev = click(cx, cz);
+            check(
+                !ev.isCanceled() && ArmourLook.isDyed(p.inventory.getCurrentItem()),
+                "an empty cauldron washes nothing");
+            p.inventory.setInventorySlotContents(slot, null);
+            w.setBlockToAir(cx, y, cz);
+        }
+
+        private net.minecraftforge.event.entity.player.PlayerInteractEvent click(int x, int z) {
+            net.minecraftforge.event.entity.player.PlayerInteractEvent e = new net.minecraftforge.event.entity.player.PlayerInteractEvent(
+                p,
+                net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK,
+                x,
+                y,
+                z,
+                1,
+                w);
+            ForgeEvents.INSTANCE.interact(e);
+            return e;
+        }
+
         void checkModel(String cut) throws Exception {
             java.io.InputStream in = ForgeTests.class
                 .getResourceAsStream("/assets/valiermagic/models/forgecraft/armour_" + cut + ".json");
@@ -868,6 +989,48 @@ public final class ForgeTests {
                     + "x"
                     + th
                     + " sheet, every parent known");
+            // the passes (1.7.1): one per layer with art, each drawing only the boxes with pixels on its layer
+            java.awt.image.BufferedImage[] sheets = new java.awt.image.BufferedImage[ArmourLook.LAYERS];
+            for (int l = 0; l < ArmourLook.LAYERS; l++) {
+                java.io.InputStream s = ForgeTests.class.getResourceAsStream(
+                    "/assets/valiermagic/textures/models/armor/forgecraft/" + sheet
+                        + "_"
+                        + ArmourLook.LAYER_NAMES[l]
+                        + ".png");
+                if (s != null) try (java.io.InputStream in2 = s) {
+                    sheets[l] = javax.imageio.ImageIO.read(in2);
+                }
+            }
+            int draws = 0, boxes = 0, maxPasses = 0;
+            boolean everyBox = true;
+            StringBuilder per = new StringBuilder();
+            for (int slot = 0; slot < 4; slot++) {
+                boolean[][] d = ArmourLook.drawn(m, slot, sheets);
+                for (int i = 0; i < d[0].length; i++) {
+                    boolean any = false;
+                    for (int l = 0; l < ArmourLook.LAYERS; l++) any |= d[l][i];
+                    everyBox &= any;
+                }
+                int ps = ArmourLook.passes(d);
+                maxPasses = Math.max(maxPasses, ps);
+                draws += ArmourLook.draws(d);
+                boxes += d[0].length;
+                per.append(slot == 0 ? "" : ", ")
+                    .append(ps);
+            }
+            check(
+                everyBox && maxPasses >= 3 && maxPasses <= ArmourLook.LAYERS,
+                "the " + cut
+                    + " model: every box has art on some layer; passes per piece "
+                    + per
+                    + " (at most five, the same dyed or not)");
+            log(
+                "NOTE " + cut
+                    + " full set per frame: "
+                    + draws
+                    + " box draws over its passes (of "
+                    + boxes * ArmourLook.LAYERS
+                    + " if every pass drew every box), five tints set, nothing allocated");
         }
     }
 
