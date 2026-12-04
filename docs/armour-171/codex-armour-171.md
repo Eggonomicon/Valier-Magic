@@ -20,8 +20,8 @@ READ FIRST
   ("uv" is the top-left of each box's area; "box" ends with its width, height and depth in texels; "layer" is the box's
   material; Mage draws from Robed's sheets: "sheet": "robed").
 - docs/armour-171/uv-guide-knight.png and uv-guide-robed.png: every face of every box, coloured by material, labelled.
-- docs/armour-171/firstpass-*.png and compare-171.html: the models in game with the first-pass art, front, side, back,
-  walking, in four colourways, beside the style reference the user picked.
+- docs/armour-171/firstpass-*.png: the models in game with the first-pass art, front, side, back, walking, in four
+  colourways. The user approved this look before you were asked to draw.
 - tools/gen_textures_forgecraft.py and tools/gen_forged_sprites.py: our own house style (greys the game tints, a dark
   outline, light from the top left). You may look at their output; your script must not read any image.
 
@@ -30,32 +30,37 @@ THE RULE
 > mod or resource pack, and do not name or refer to any mod's art in the files. Use no third-party images, fonts, image
 > models or asset packs. Place pixels from your own script.
 
-THE STYLE (the user's direction: the feel of a classic magic mod's hooded robes and crimson-order knight plate, blended
-with a dark, bulky "3D armour" look; close in feel, never a copy)
-- A dark base: plate is dark metal (greys about 60-110 before the tint), so a steel plate reads near black-grey and a
-  gold plate dark gold. A faint diagonal grain on big plates.
-- A bright trim on every edge: each plate face is outlined by a one-pixel (at 2x) bright line on the trim layer, with
-  a dark line just inside it and a light bevel at the top and left. Faces two texels thin or less only get a bright cap
-  along their top. Cloth gets a trim hem at its bottom (two pixels on long cloth: robe, cape), not side lines.
-- Bulky shapes with chunky layered pauldrons (already in the boxes); your art makes each lame read as its own plate.
+THE STYLE (the user's direction: the feel of a classic magic mod's crimson-order knight plate and hooded robes, as
+close in feel as we safely can, never a copy; the robes' cloth keeps a bright hem from a dark, bulky "3D armour" look)
+- Dark iron: plate is dark metal (greys about 50-100 before the tint), so a steel plate reads near black and a gold
+  plate dark gold. A faint diagonal grain on big plates.
+- Plate edges are bevelled, not outlined: a lit edge at the top and left, a dark edge at the bottom and right, and on
+  segmented plates (cuisses, greaves, vambraces) a dark seam with a lit edge under it every few pixels. Every plate
+  of every cut is drawn this way, the robes' pauldron lames and greaves too.
+- Gold (the trim layer, tinted by the fittings) is for accents only: the visor's cross, the sigil on tabard and cape,
+  the buckle, the cape clasps, rivets and studs, the gem settings. On the robes, the cloth also carries a one-pixel
+  trim line along its hems; the Knight's cloth has none (it darkens at its edges instead).
 - Cloth carries the colour: folds and seams in value only, darker toward the hem.
-- Arcane, never bright or vibrant: glow is an accent (an ember rune, the glint in the visor's eye slit), never a fill.
-  Runes are our own glyphs (see RUNES in the generator; you may draw new ones of your own).
+- Arcane, never bright or vibrant: glow is an accent (an ember rune, the glints in the visor's eye slits), never a
+  fill. Runes and the sigil are our own glyphs (see RUNES and SIGIL in the generator; you may draw new ones of your
+  own, never one from another game).
 - Leather (belts, straps, the pouch) is untinted dark brown on the detail layer, with stitches.
 - Brass must read as brass once tinted: keep trim greys light (about 160-215) with a crisp highlight, never a flat fill.
 
 THE LOOKS
-- Knight: a tall great helm with a T-visor (a dark eye slit with two ember glints, a dark slit down the middle, pin
-  breaths on the cheeks), a stepped crown with a ridge, a cloth comb on top and a tail hanging behind, a flared neck
-  guard; a breastplate under a full cloth tabard with a diamond and rune, gorget, leather belt with a trim buckle, a
-  long cape with a diamond on its back and trim clasps; a domed pauldron with a raised guard, two lames under it;
-  cloth sleeves, vambraces and flared cuffs; cuisses, knee cops with a rivet, greaves, two tassets splayed over each
-  thigh and one at the side, a plated fauld behind; heavy sabatons with a stepped toe and a leather strap.
-- Robed: a deep hood whose front keeps the dark face opening the generator paints (detail layer, open at the bottom),
-  a trimmed brim round it, a peak leaning back, a drape behind; a robe with a raised metal breast plate and a rune, a
-  mantle with a gem brooch, a drape down the back with a diamond, a leather belt and pouch; sleeves widening to bell
-  cuffs; three pauldron lames per shoulder; skirt panels (front, back, sides) with hems and a front strip with a rune;
-  greaves; pointed plated sabatons with an ankle band.
+- Knight: a closed, flat-topped great helm with a raised top plate, a gold cross on the visor (a brow bar and an
+  upright flared at both ends), dark eye slits either side of the upright with an ember glint in each, pin breaths
+  on the cheeks, a flared neck guard; a breastplate and gorget; a cloth tabard on the chest with the gold sigil and a
+  lower tabard swinging with the legs; a long cape with the sigil on its back and gold clasps; a leather belt with a
+  gold buckle; cloth sleeves with a leather strap under four layered dark pauldron lames; segmented vambraces with a
+  wrist strap, cuffs; segmented cuisses, knee cops with a gold rivet, greaves, two tassets splayed over each thigh
+  and one at the side, a plated fauld behind; heavy sabatons with a stepped toe and a leather strap with a gold stud.
+- Robed: a rounded cowl that steps in over the crown to a slight peak at the back, a raised cloth lip framing the
+  face opening, which stays deep shadow (the generator paints it on the detail layer, open at the bottom, the cloth
+  darkening into it), a collar at the neck and a drape behind falling onto the shoulders; a robe with a dark breast
+  plate and a rune, a mantle with a gem brooch, cloth drapes over each shoulder, a drape down the back with a diamond,
+  a leather belt and pouch; sleeves widening to bell cuffs; three dark pauldron lames per shoulder; skirt panels
+  (front, back, sides) with hems and a front strip with a rune; greaves; pointed sabatons with an ankle band.
 - Mage: Robed's body under a wide-brimmed hat with a banded crown, a gem set in the band, and a tall point bending back
   (the face shows).
 
@@ -91,8 +96,8 @@ CREATE
    - docs/armour-171/final-preview.png: each sheet tinted for crimson cloth, steel plate and gold trim (and navy,
      Dawnstone; black, silver; moss, bronze), and each icon at 1x and 8x.
 2. docs/armour-171/ART-NOTES.md: every palette value by material, how each family was drawn, anything left out, and a
-   checklist (reads at 16 px, dark base, a trim on every plate edge, metal/cloth/trim distinct, hood opening dark,
-   each pixel on one layer, every face filled).
+   checklist (reads at 16 px, dark iron, bevelled plate edges, gold only as accents, metal/cloth/trim distinct, hood
+   opening dark, each pixel on one layer, every face filled).
 
 RUN
   python -I tools/gen_armour_art.py

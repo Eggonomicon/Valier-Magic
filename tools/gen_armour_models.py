@@ -1,8 +1,9 @@
 """Forgecraft's armour cuts (Valier Magic 1.7.1), Knight, Robed and Mage, as custom 3D armour models: the boxes, their UVs,
 first-pass textures and a UV guide, all from this script. No image is read as input.
 
-Style: in the feel of the hooded robes and crimson-order knight plate of the classic magic mods, and of the dark,
-bulky "3D armour" look (a dark base, a bright trim outlining every plate, chunky layered pauldrons). Thaumcraft 4's
+Style: in the feel of the hooded robes and crimson-order knight plate of the classic magic mods (dark iron, gold only
+as accents), with the dark, bulky "3D armour" look in the robes' cloth (a bright trim along the hems, chunky layered
+pauldrons). Thaumcraft 4's
 robe and plate armour were looked at in game as a style reference for silhouette and proportion only; no model code,
 box list or texture of theirs (or of any pack) was read, copied, traced or sampled. Every box and pixel is Valier's own.
 
@@ -49,12 +50,12 @@ MIRROR_PARENT = {'right_arm': 'left_arm', 'right_leg': 'left_leg'}
 def P(name, slot, mat, parent, box, inflate=0.0, pair=False, trim='edge', rot=None, pivot=None, deco=None, cuts=None):
     """A box. mat: metal, cloth, trim (a solid fittings piece), leather or dark. trim: edge (a bright outline round every
     face), hem (a band along the bottom of the sides), band (top and bottom rims of the sides), front (an outline on the
-    front face only), none. deco: face -> motifs. cuts: the cuts that use it (None: all that use this part list)."""
+    front face only), plate (no trim: bevelled metal edges), shade (no trim: cloth darkening at its edges), none. deco: face -> motifs. cuts: the cuts that use it (None: all that use this part list)."""
     return {'name': name, 'slot': slot, 'mat': mat, 'parent': parent, 'box': box, 'inflate': inflate, 'pair': pair,
             'trim': trim, 'rot': rot, 'pivot': pivot, 'deco': deco or {}, 'cuts': cuts}
 
 
-def pauldron(prefix, slot, n, top, step, droop, spread, size, first_rot=8, inflate=0.18):
+def pauldron(prefix, slot, n, top, step, droop, spread, size, first_rot=8, inflate=0.18, trim='edge'):
     """Layered shoulder lames on the right arm (mirrored onto the left): n plates stacked down from `top`, each wider
     out and turned further down at its outer end than the one above."""
     w, h, d = size
@@ -63,17 +64,23 @@ def pauldron(prefix, slot, n, top, step, droop, spread, size, first_rot=8, infla
         y = top + i * step
         x = -4.6 - i * spread
         out.append(P(f'{prefix}{i + 1}', slot, 'metal', 'right_arm', [x, y, -d / 2, w, h, d], inflate, True,
-                     rot=(0, 0, -(first_rot + i * droop)), pivot=(x + w, y + h / 2, 0)))
+                     trim=trim, rot=(0, 0, -(first_rot + i * droop)), pivot=(x + w, y + h / 2, 0)))
     return out
 
 
 # --- Robed (and Mage: the same robe under a wide hat) --------------------------------------------------------------
 ROBED = [
-    # helmet (Robed): a deep hood, its face in shadow inside a trimmed brim, a peak leaning back, a drape behind
-    P('hood', 0, 'cloth', 'head', [-4, -8, -4, 8, 8, 8], 1.0, trim='front', deco={'front': ['void']}, cuts={'robed'}),
-    P('hood_peak', 0, 'cloth', 'head', [-3, -13.8, -1.5, 6, 6, 6], 0.45, trim='none', rot=(-36, 0, 0),
-      pivot=(0, -8.5, 1.5), cuts={'robed'}),
-    P('hood_drape', 0, 'cloth', 'head', [-4, -5, 4.4, 8, 7, 2], 0.6, trim='hem', rot=(12, 0, 0), pivot=(0, -5, 5),
+    # helmet (Robed): a rounded cowl, stepping in over the crown to a slight peak at the back; the face deep in shadow
+    # behind a raised lip; a collar and a drape falling onto the shoulders
+    P('hood', 0, 'cloth', 'head', [-4, -8, -4, 8, 8, 8], 1.1, trim='none', deco={'front': ['void']}, cuts={'robed'}),
+    P('hood_round', 0, 'cloth', 'head', [-3.5, -10.2, -3.2, 7, 2, 8], 0.4, trim='none', cuts={'robed'}),
+    P('hood_peak', 0, 'cloth', 'head', [-2, -11.4, 0.6, 4, 2, 4], 0.3, trim='none', rot=(-22, 0, 0),
+      pivot=(0, -9.6, 2.6), cuts={'robed'}),
+    P('lip_top', 0, 'cloth', 'head', [-4, -8.7, -5.6, 8, 1, 1], 0.35, trim='none', cuts={'robed'}),
+    P('lip_side', 0, 'cloth', 'head', [-4.7, -8, -5.6, 1, 8, 1], 0.35, trim='none', cuts={'robed'}),
+    P('lip_side_l', 0, 'cloth', 'head', [3.7, -8, -5.6, 1, 8, 1], 0.35, trim='none', cuts={'robed'}),
+    P('hood_collar', 0, 'cloth', 'head', [-4.5, -1.2, -4.5, 9, 2, 9], 0.5, trim='hem', cuts={'robed'}),
+    P('hood_drape', 0, 'cloth', 'head', [-4, -5, 4.6, 8, 6, 2], 0.55, trim='hem', rot=(8, 0, 0), pivot=(0, -5, 5),
       cuts={'robed'}),
     # helmet (Mage): a wide brim, a banded crown with a gem, and a tall crooked point
     P('hat_brim', 0, 'cloth', 'head', [-8, -7.4, -8, 16, 1, 16], 0.0, cuts={'mage'}),
@@ -89,7 +96,7 @@ ROBED = [
     # chestplate: the robe and a raised breast plate with a rune, a mantle over the shoulders and a drape down the back,
     # a leather belt and pouch, sleeves widening to bell cuffs, layered pauldrons
     P('robe', 1, 'cloth', 'body', [-4, 0, -2, 8, 12, 4], 1.0, trim='hem'),
-    P('breast', 1, 'metal', 'body', [-3, 1, -3.7, 6, 6, 1], 0.2, deco={'front': ['rune']}),
+    P('breast', 1, 'metal', 'body', [-3, 1, -3.7, 6, 6, 1], 0.2, trim='plate', deco={'front': ['rune']}),
     P('mantle', 1, 'cloth', 'body', [-5, -0.6, -3.2, 10, 4, 6], 0.55, trim='hem'),
     P('brooch', 1, 'trim', 'body', [-1, 0.2, -4.4, 2, 2, 1], 0.2, trim='none', deco={'front': ['gem']}),
     P('mantle_back', 1, 'cloth', 'body', [-4.5, 2.2, 2.7, 9, 9, 1], 0.3, trim='hem', rot=(7, 0, 0),
@@ -97,65 +104,69 @@ ROBED = [
     P('belt', 1, 'leather', 'body', [-4, 9.4, -2, 8, 2, 4], 1.25, trim='none', deco={'front': ['buckle']}),
     P('pouch', 1, 'leather', 'body', [4.3, 9.8, -1.5, 2, 3, 3], 0.2, trim='band'),
     P('sleeve', 1, 'cloth', 'right_arm', [-3, -2, -2, 4, 8, 4], 0.6, True, trim='none'),
+    P('shoulder_drape', 1, 'cloth', 'right_arm', [-3.5, -2.6, -2.5, 5, 4, 5], 0.7, True, trim='hem'),
     P('bell', 1, 'cloth', 'right_arm', [-3.5, 5.6, -2.5, 5, 5, 5], 0.45, True, trim='hem'),
-] + pauldron('lame', 1, 3, -3.6, 1.6, 5, 0.2, (6, 2, 7), first_rot=4, inflate=0.2) + [
+] + pauldron('lame', 1, 3, -3.6, 1.6, 5, 0.2, (6, 2, 7), first_rot=4, inflate=0.2, trim='plate') + [
     # leggings: skirt panels (front and back swing with the legs, the sides ride them), a front strip with a rune,
     # greaves showing below
     P('skirt_front', 2, 'cloth', 'front_panel', [-4, 0, -0.5, 8, 9, 1], 0.3, trim='hem'),
     P('skirt_strip', 2, 'cloth', 'front_panel', [-1.5, 0, -1.2, 3, 10, 1], 0.15, deco={'front': ['rune3']}),
     P('skirt_back', 2, 'cloth', 'back_panel', [-4, 0, -0.5, 8, 9, 1], 0.3, trim='hem'),
     P('skirt_side', 2, 'cloth', 'right_leg', [-3.3, -0.5, -2.5, 1, 9, 5], 0.25, True, trim='hem'),
-    P('greave', 2, 'metal', 'right_leg', [-2, 5, -2, 4, 7, 4], 0.6, True),
-    # boots: plated sabatons with a stepped point and a trim cuff
-    P('sabaton', 3, 'metal', 'right_leg', [-2, 9, -2, 4, 3, 4], 1.0, True),
-    P('toe', 3, 'metal', 'right_leg', [-2, 10.5, -4.6, 4, 2, 2], 0.5, True),
-    P('toe_tip', 3, 'metal', 'right_leg', [-1, 11.2, -5.9, 2, 1, 1], 0.25, True, trim='none'),
-    P('ankle', 3, 'metal', 'right_leg', [-2, 8.4, -2, 4, 1, 4], 1.12, True),
+    P('greave', 2, 'metal', 'right_leg', [-2, 5, -2, 4, 7, 4], 0.6, True, trim='plate'),
+    # boots: plated sabatons with a stepped point and an ankle band
+    P('sabaton', 3, 'metal', 'right_leg', [-2, 9, -2, 4, 3, 4], 1.0, True, trim='plate'),
+    P('toe', 3, 'metal', 'right_leg', [-2, 10.5, -4.6, 4, 2, 2], 0.5, True, trim='plate'),
+    P('toe_tip', 3, 'metal', 'right_leg', [-1, 11.2, -5.9, 2, 1, 1], 0.25, True, trim='plate'),
+    P('ankle', 3, 'metal', 'right_leg', [-2, 8.4, -2, 4, 1, 4], 1.12, True, trim='plate'),
 ]
 
 # --- Knight ----------------------------------------------------------------------------------------------------------
+def KP(*a, **k):
+    """A Knight box: dark iron with bevelled edges; gold only as accents (visor cross, sigil, buckle, clasps, rivets)."""
+    k.setdefault('trim', 'plate')
+    return P(*a, **k)
+
+
 KNIGHT = [
-    # helmet: a tall great helm with a T-visor (dark slit, an ember glint), a stepped crown, a crest and a plume
-    # streaming back, a flared neck guard
-    P('helm', 0, 'metal', 'head', [-4, -8, -4, 8, 8, 8], 1.0, deco={'front': ['tvisor']}),
-    P('helm_crown', 0, 'metal', 'head', [-3.5, -10.2, -3.5, 7, 2, 7], 0.6),
-    P('crest', 0, 'metal', 'head', [-0.5, -11.4, -4.5, 1, 1, 9], 0.3),
-    P('plume', 0, 'cloth', 'head', [-0.5, -14.6, -3.5, 1, 3, 8], 0.45, trim='none'),
-    P('plume_tail', 0, 'cloth', 'head', [-0.5, -13, 3.6, 1, 7, 2], 0.4, trim='none', rot=(24, 0, 0),
-      pivot=(0, -13, 4.6)),
-    P('neck_guard', 0, 'metal', 'head', [-4, -2.6, 3.4, 8, 3, 2], 0.55, rot=(20, 0, 0), pivot=(0, -2.6, 4.4)),
-    # chestplate: breastplate, a raised plate with a diamond and rune, gorget, tabard (upper on the chest, lower
-    # swinging with the legs), a long cape with clasps, belt, sleeves under vambraces with flared cuffs, big pauldrons
-    P('breastplate', 1, 'metal', 'body', [-4, 0, -2, 8, 12, 4], 1.0),
-    P('gorget', 1, 'metal', 'body', [-4.5, -1.7, -3.2, 9, 2, 6], 0.45),
-    P('tabard', 1, 'cloth', 'body', [-3, 0.4, -3.6, 6, 11, 1], 0.1, deco={'front': ['diamond']}),
-    P('tabard_low', 1, 'cloth', 'front_panel', [-3, 0, -0.5, 6, 9, 1], 0.1, deco={'front': ['rune2']}),
-    P('cape', 1, 'cloth', 'cape', [-5, 0, 0, 10, 20, 1], 0.2, trim='hem', deco={'back': ['diamond']}),
+    # helmet: a closed, flat-topped great helm with a raised top plate, a gold cross on the visor (eye slits either
+    # side of its bar, ember glints in them, pin breaths below), a flared neck guard
+    KP('helm', 0, 'metal', 'head', [-4, -8, -4, 8, 8, 8], 1.05, deco={'front': ['cross']}),
+    KP('helm_top', 0, 'metal', 'head', [-3.5, -9.7, -3.5, 7, 1, 7], 0.55),
+    KP('neck_guard', 0, 'metal', 'head', [-4, -2.6, 3.4, 8, 3, 2], 0.55, rot=(18, 0, 0), pivot=(0, -2.6, 4.4)),
+    # chestplate: breastplate and gorget, a crimson tabard with a gold sigil (upper on the chest, lower swinging with
+    # the legs), a long cape with gold clasps and the sigil, a leather belt with a gold buckle, crimson sleeves under
+    # four layered pauldron lames, strapped vambraces and cuffs
+    KP('breastplate', 1, 'metal', 'body', [-4, 0, -2, 8, 12, 4], 1.0),
+    KP('gorget', 1, 'metal', 'body', [-4.5, -1.7, -3.2, 9, 2, 6], 0.45),
+    P('tabard', 1, 'cloth', 'body', [-3, 1.2, -3.6, 6, 10, 1], 0.1, trim='shade', deco={'front': ['sigil']}),
+    P('tabard_low', 1, 'cloth', 'front_panel', [-3, 0, -0.5, 6, 9, 1], 0.1, trim='shade'),
+    P('cape', 1, 'cloth', 'cape', [-5, 0, 0, 10, 20, 1], 0.2, trim='shade', deco={'back': ['sigil']}),
     P('clasp_r', 1, 'trim', 'body', [-4.6, -0.6, 2.4, 2, 2, 1], 0.3, trim='none'),
     P('clasp_l', 1, 'trim', 'body', [2.6, -0.6, 2.4, 2, 2, 1], 0.3, trim='none'),
     P('belt', 1, 'leather', 'body', [-4, 9.4, -2, 8, 2, 4], 1.8, trim='none', deco={'front': ['buckle']}),
-    P('sleeve', 1, 'cloth', 'right_arm', [-3, -2, -2, 4, 6, 4], 0.6, True, trim='none'),
-    P('vambrace', 1, 'metal', 'right_arm', [-3, 4, -2, 4, 6, 4], 0.75, True),
-    P('cuff', 1, 'metal', 'right_arm', [-3.5, 8.4, -2.5, 5, 2, 5], 0.45, True),
-    P('pauldron', 1, 'metal', 'right_arm', [-5, -3.8, -3.5, 6, 4, 7], 0.35, True, rot=(0, 0, -8),
-      pivot=(1, -1.8, 0), deco={'top': ['rivets']}),
-    P('guard', 1, 'metal', 'right_arm', [-1.4, -6.2, -3, 1, 2, 6], 0.2, True, rot=(0, 0, -8), pivot=(1, -1.8, 0)),
-] + pauldron('lame', 1, 2, 0.0, 1.7, 6, 0.2, (6, 2, 7), first_rot=10, inflate=0.25) + [
-    # leggings: cuisses, knee cops, greaves, two tassets splaying over each thigh and one at the side, a plated
-    # fauld behind
-    P('cuisse', 2, 'metal', 'right_leg', [-2, 0, -2, 4, 6, 4], 0.55, True),
-    P('knee', 2, 'metal', 'right_leg', [-2.5, 5, -3.3, 5, 3, 2], 0.25, True, deco={'front': ['rivet']}),
-    P('greave', 2, 'metal', 'right_leg', [-2, 7, -2, 4, 5, 4], 0.6, True),
-    P('tasset1', 2, 'metal', 'right_leg', [-2.5, -1, -3.1, 5, 3, 1], 0.3, True, rot=(0, 0, 6), pivot=(0, -1, 0)),
-    P('tasset2', 2, 'metal', 'right_leg', [-2.7, 1.5, -3.25, 5, 3, 1], 0.3, True, rot=(0, 0, 9), pivot=(0, -1, 0)),
-    P('tasset_side', 2, 'metal', 'right_leg', [-3.4, -1, -2.5, 1, 4, 5], 0.3, True, rot=(0, 0, 7),
-      pivot=(-2.4, -1, 0)),
-    P('fauld_back', 2, 'metal', 'back_panel', [-4, 0, -0.5, 8, 4, 1], 0.3),
-    # boots: heavy sabatons, a squared toe with a step, a leather strap
-    P('sabaton', 3, 'metal', 'right_leg', [-2, 8, -2, 4, 4, 4], 1.0, True),
-    P('toe', 3, 'metal', 'right_leg', [-2, 10.4, -4.7, 4, 2, 2], 0.6, True),
-    P('toe_tip', 3, 'metal', 'right_leg', [-1.5, 11.1, -6.0, 3, 1, 1], 0.3, True, trim='none'),
-    P('strap', 3, 'leather', 'right_leg', [-2, 9.4, -2, 4, 1, 4], 1.15, True, trim='none'),
+    P('sleeve', 1, 'cloth', 'right_arm', [-3, -2, -2, 4, 7, 4], 0.6, True, trim='shade'),
+    P('arm_strap', 1, 'leather', 'right_arm', [-3, 3, -2, 4, 1, 4], 0.72, True, trim='none'),
+    KP('vambrace', 1, 'metal', 'right_arm', [-3, 5, -2, 4, 5, 4], 0.75, True, deco={'front': ['segments']}),
+    P('wrist_strap', 1, 'leather', 'right_arm', [-3, 7.2, -2, 4, 1, 4], 0.86, True, trim='none'),
+    KP('cuff', 1, 'metal', 'right_arm', [-3.5, 9, -2.5, 5, 2, 5], 0.4, True),
+] + pauldron('lame', 1, 4, -3.9, 1.5, 5, 0.25, (6, 2, 7), first_rot=6, inflate=0.25, trim='plate') + [
+    # leggings: segmented cuisses, knee cops with a gold rivet, greaves, two tassets splaying over each thigh and one at
+    # the side, a plated fauld behind
+    KP('cuisse', 2, 'metal', 'right_leg', [-2, 0, -2, 4, 6, 4], 0.55, True,
+       deco={'front': ['segments'], 'right': ['segments']}),
+    KP('knee', 2, 'metal', 'right_leg', [-2.5, 5, -3.3, 5, 3, 2], 0.25, True, deco={'front': ['rivet']}),
+    KP('greave', 2, 'metal', 'right_leg', [-2, 7, -2, 4, 5, 4], 0.6, True, deco={'front': ['segments']}),
+    KP('tasset1', 2, 'metal', 'right_leg', [-2.5, -1, -3.1, 5, 3, 1], 0.3, True, rot=(0, 0, 6), pivot=(0, -1, 0)),
+    KP('tasset2', 2, 'metal', 'right_leg', [-2.7, 1.5, -3.25, 5, 3, 1], 0.3, True, rot=(0, 0, 9), pivot=(0, -1, 0)),
+    KP('tasset_side', 2, 'metal', 'right_leg', [-3.4, -1, -2.5, 1, 4, 5], 0.3, True, rot=(0, 0, 7),
+       pivot=(-2.4, -1, 0)),
+    KP('fauld_back', 2, 'metal', 'back_panel', [-4, 0, -0.5, 8, 4, 1], 0.3),
+    # boots: heavy sabatons, a squared toe with a step, a leather strap with a gold stud
+    KP('sabaton', 3, 'metal', 'right_leg', [-2, 8, -2, 4, 4, 4], 1.0, True),
+    KP('toe', 3, 'metal', 'right_leg', [-2, 10.4, -4.7, 4, 2, 2], 0.6, True),
+    KP('toe_tip', 3, 'metal', 'right_leg', [-1.5, 11.1, -6.0, 3, 1, 1], 0.3, True),
+    P('strap', 3, 'leather', 'right_leg', [-2, 9.4, -2, 4, 1, 4], 1.15, True, trim='none', deco={'front': ['stud']}),
 ]
 
 # pivots: their parent and place (model pixels), and how they swing (front/back follow the legs, the cape the walk)
@@ -232,6 +243,8 @@ RUNES = {
     'rune3': ['.###.', '#...#', '#.#.#', '.###.', '..#..', '#####', '..#..'],
 }
 EMBER, EMBER_DIM = (255, 150, 60, 255), (196, 82, 28, 255)
+SIGIL = ['....#....', '...###...', '..##.##..', '...#.#...', '#########', '.#.....#.', '..#...#..', '...#.#...',
+         '....#....']
 
 
 class Sheet:
@@ -263,7 +276,7 @@ def fill(sh, p, face, rect, rnd):
             n = rnd.randint(-4, 4)
             if mat == 'metal':
                 g = (x - y) % 7 if ph >= 8 else 3  # a diagonal grain, on faces big enough to carry it
-                v = 84 + s + n + (9 if g == 0 else 4 if g == 1 else 0)
+                v = 72 + s + n + (9 if g == 0 else 4 if g == 1 else 0)
                 sh.put('metal', x, y, v)
             elif mat == 'cloth':
                 fold = 0
@@ -299,6 +312,9 @@ def trim(sh, p, face, rect):
     if mode == 'none' or mat in ('trim', 'leather', 'dark'):
         return
     base = 'metal' if mat == 'metal' else 'cloth'
+    if mode in ('plate', 'shade'):
+        edge_shade(sh, base, face, rect, mode)
+        return
     side = face in ('front', 'back', 'right', 'left')
     if mode == 'front' and face != 'front' or mode in ('hem', 'band') and not side:
         return
@@ -342,6 +358,29 @@ def trim(sh, p, face, rect):
                 sh.put(base, x, y, sh.px[base][x, y][0] - 18)
 
 
+def edge_shade(sh, base, face, rect, mode):
+    """No trim line: plate edges catch the light at the top and left and fall dark at the bottom and right (plate), or
+    cloth darkens at its sides and hem (shade)."""
+    x0, y0, pw, ph = rect
+    side = face in ('front', 'back', 'right', 'left')
+    for yy in range(ph):
+        for xx in range(pw):
+            x, y = x0 + xx, y0 + yy
+            v = sh.px[base][x, y][0]
+            if mode == 'plate':
+                if yy == 0 or (xx == 0 and pw > 4):
+                    v += 32
+                elif yy == ph - 1 or (xx == pw - 1 and pw > 4):
+                    v = 26
+                elif min(pw, ph) >= 10 and (yy == 1 or xx == 1):
+                    v += 14
+            elif side and (xx in (0, pw - 1) or yy == ph - 1):
+                v -= 46
+            elif side and yy == ph - 3 and ph >= 12:
+                v -= 24  # a fold above the hem
+            sh.put(base, x, y, v)
+
+
 def glyph(sh, rect, rows, layer, colour, dim=None):
     x0, y0, pw, ph = rect
     gx, gy = x0 + (pw - len(rows[0])) // 2, y0 + (ph - len(rows)) // 2
@@ -356,11 +395,14 @@ def deco(sh, p, face, rect):
     x0, y0, pw, ph = rect
     for m in p['deco'].get(face, []):
         cx, cy = x0 + pw // 2, y0 + ph // 2
-        if m == 'void':  # the hood's dark opening, open at the bottom, a little lighter at its rim
-            for yy in range(3, ph):
-                for xx in range(2, pw - 2):
-                    rim = xx in (2, pw - 3) or yy == 3
-                    sh.put('detail', x0 + xx, y0 + yy, (24, 20, 26, 255) if rim else (9, 7, 11, 255))
+        if m == 'void':  # the hood's opening: deep shadow, open at the bottom, the cloth round it darkening into it
+            for yy in range(1, ph):
+                for xx in range(1, pw - 1):
+                    if 2 <= xx < pw - 2 and yy >= 3:
+                        rim = xx in (2, pw - 3) or yy == 3
+                        sh.put('detail', x0 + xx, y0 + yy, (22, 18, 24, 255) if rim else (8, 6, 10, 255))
+                    elif p['mat'] == 'cloth':
+                        sh.put('cloth', x0 + xx, y0 + yy, sh.px['cloth'][x0 + xx, y0 + yy][0] - 50)
         elif m == 'tvisor':  # a T of dark slits, ember glints deep in the eye slit, breaths on the cheeks
             for xx in range(3, pw - 3):
                 for yy in (5, 6):
@@ -375,6 +417,39 @@ def deco(sh, p, face, rect):
             for yy in (9, 11, 13):  # breaths: a column of pin holes on each cheek
                 for xx in (4, pw - 5):
                     sh.put('detail', x0 + xx, y0 + yy, (12, 10, 14, 255))
+        elif m == 'cross':  # a gold cross on the visor: a brow bar and a flared upright, eye slits either side
+            gold = []
+            for xx in range(2, pw - 2):
+                gold += [(xx, 4, 208), (xx, 5, 176)]
+            for yy in range(2, ph - 2):
+                gold += [(pw // 2 - 1, yy, 200), (pw // 2, yy, 172)]
+            for xx in (pw // 2 - 2, pw // 2 + 1):
+                gold += [(xx, 2, 200), (xx, ph - 3, 176), (xx, ph - 4, 176)]
+            for yy in (6, 7):  # the eye slits, under the brow bar
+                for xx in list(range(3, pw // 2 - 2)) + list(range(pw // 2 + 2, pw - 3)):
+                    sh.put('detail', x0 + xx, y0 + yy, (8, 6, 10, 255))
+            for (xx, yy, v) in gold:
+                sh.put('trim', x0 + xx, y0 + yy, v)
+            sh.put('glow', x0 + 4, y0 + 7, EMBER_DIM)
+            sh.put('glow', x0 + pw - 5, y0 + 7, EMBER_DIM)
+            for yy in (9, 11):  # pin breaths on the cheeks
+                for xx in (3, 5, pw - 6, pw - 4):
+                    sh.put('detail', x0 + xx, y0 + yy, (12, 10, 14, 255))
+        elif m == 'sigil':  # the order's gold sigil, high on the cloth: a flame over a bar over a point
+            gx = x0 + (pw - len(SIGIL[0])) // 2
+            gy = y0 + max(2, min(ph // 4 - 2, ph - len(SIGIL) - 2))
+            for dy, row in enumerate(SIGIL):
+                for dx, ch in enumerate(row):
+                    if ch == '#' and x0 <= gx + dx < x0 + pw and y0 <= gy + dy < y0 + ph:
+                        sh.put('trim', gx + dx, gy + dy, 214 if dy < 5 else 178)
+        elif m == 'segments':  # plate lames: a dark seam with a lit edge under it every few pixels
+            for yy in range(4, ph - 3, 4):
+                for xx in range(1, pw - 1):
+                    sh.put('metal', x0 + xx, y0 + yy, 30)
+                    sh.put('metal', x0 + xx, y0 + yy + 1, sh.px['metal'][x0 + xx, y0 + yy + 1][0] + 30)
+        elif m == 'stud':
+            for (ox, oy, v) in ((-1, -1, 230), (0, -1, 200), (-1, 0, 200), (0, 0, 150)):
+                sh.put('trim', cx + ox, cy + oy, v)
         elif m in RUNES:
             glyph(sh, rect, RUNES[m], 'glow', EMBER, EMBER_DIM)
         elif m == 'diamond':  # a lozenge in trim with a rune at its heart

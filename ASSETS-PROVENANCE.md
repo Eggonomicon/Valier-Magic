@@ -24,8 +24,8 @@ The forged armour cuts of 1.7.1 (`tools/gen_armour_models.py`: Knight, Robed, Ma
 for: a magic order's hooded robes and a crimson-order knight's plate, as Thaumcraft 4's are, blended with the dark,
 bulky look of the "3D Dark Armor" resource pack (a dark base, a bright trim on every edge, chunky layered pauldrons).
 Both were looked at as a style reference only: Thaumcraft 4's robe and plate armour on players in the dev client, for
-silhouette and proportion (those screenshots were scratch and are not in this repository), and the pack's preview
-image on its download page. No model code, box list, UV layout or texture of either was read, copied, traced or
+silhouette and proportion (those screenshots were scratch and are not in this repository), a screenshot of the same
+armour from the user's own game (kept outside the repository), and the pack's preview image on its download page. No model code, box list, UV layout or texture of either was read, copied, traced or
 sampled: the boxes, their sizes and places, the UV layout and every pixel are this script's own, and no image was read
 to make them. Thaumcraft's art is all rights reserved.
 

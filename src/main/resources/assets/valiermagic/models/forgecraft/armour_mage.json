@@ -1,7 +1,7 @@
 {
  "texture": [
   128,
-  64
+  128
  ],
  "sheet": "robed",
  "pivots": {
@@ -80,7 +80,7 @@
    ],
    "inflate": 0.15,
    "uv": [
-    32,
+    62,
     31
    ],
    "mirror": false
@@ -100,7 +100,7 @@
    ],
    "inflate": 0.1,
    "uv": [
-    0,
+    74,
     51
    ],
    "mirror": false,
@@ -130,8 +130,8 @@
    ],
    "inflate": 0.05,
    "uv": [
-    74,
-    51
+    40,
+    60
    ],
    "mirror": false,
    "rot": [
@@ -160,8 +160,8 @@
    ],
    "inflate": 0.05,
    "uv": [
-    6,
-    59
+    96,
+    60
    ],
    "mirror": false,
    "rot": [
@@ -210,7 +210,7 @@
    ],
    "inflate": 0.2,
    "uv": [
-    36,
+    110,
     51
    ],
    "mirror": false
@@ -250,8 +250,8 @@
    ],
    "inflate": 0.2,
    "uv": [
-    0,
-    59
+    90,
+    60
    ],
    "mirror": false
   },
@@ -270,7 +270,7 @@
    ],
    "inflate": 0.3,
    "uv": [
-    60,
+    90,
     31
    ],
    "mirror": false,
@@ -300,8 +300,8 @@
    ],
    "inflate": 1.25,
    "uv": [
-    50,
-    51
+    0,
+    60
    ],
    "mirror": false
   },
@@ -320,8 +320,8 @@
    ],
    "inflate": 0.2,
    "uv": [
-    86,
-    51
+    52,
+    60
    ],
    "mirror": false
   },
@@ -340,7 +340,7 @@
    ],
    "inflate": 0.6,
    "uv": [
-    72,
+    48,
     17
    ],
    "mirror": false
@@ -360,8 +360,48 @@
    ],
    "inflate": 0.6,
    "uv": [
-    72,
+    48,
     17
+   ],
+   "mirror": true
+  },
+  {
+   "name": "shoulder_drape",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "right_arm",
+   "box": [
+    -3.5,
+    -2.6,
+    -2.5,
+    5,
+    4,
+    5
+   ],
+   "inflate": 0.7,
+   "uv": [
+    26,
+    51
+   ],
+   "mirror": false
+  },
+  {
+   "name": "shoulder_drape_l",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "left_arm",
+   "box": [
+    -1.5,
+    -2.6,
+    -2.5,
+    5,
+    4,
+    5
+   ],
+   "inflate": 0.7,
+   "uv": [
+    26,
+    51
    ],
    "mirror": true
   },
@@ -380,8 +420,8 @@
    ],
    "inflate": 0.45,
    "uv": [
-    80,
-    31
+    0,
+    41
    ],
    "mirror": false
   },
@@ -400,8 +440,8 @@
    ],
    "inflate": 0.45,
    "uv": [
-    80,
-    31
+    0,
+    41
    ],
    "mirror": true
   },
@@ -420,7 +460,7 @@
    ],
    "inflate": 0.2,
    "uv": [
-    18,
+    56,
     41
    ],
    "mirror": false,
@@ -450,7 +490,7 @@
    ],
    "inflate": 0.2,
    "uv": [
-    18,
+    56,
     41
    ],
    "mirror": true,
@@ -480,7 +520,7 @@
    ],
    "inflate": 0.2,
    "uv": [
-    44,
+    82,
     41
    ],
    "mirror": false,
@@ -510,7 +550,7 @@
    ],
    "inflate": 0.2,
    "uv": [
-    44,
+    82,
     41
    ],
    "mirror": true,
@@ -540,8 +580,8 @@
    ],
    "inflate": 0.2,
    "uv": [
-    70,
-    41
+    0,
+    51
    ],
    "mirror": false,
    "rot": [
@@ -570,8 +610,8 @@
    ],
    "inflate": 0.2,
    "uv": [
-    70,
-    41
+    0,
+    51
    ],
    "mirror": true,
    "rot": [
@@ -600,8 +640,8 @@
    ],
    "inflate": 0.3,
    "uv": [
-    100,
-    31
+    20,
+    41
    ],
    "mirror": false
   },
@@ -620,7 +660,7 @@
    ],
    "inflate": 0.15,
    "uv": [
-    104,
+    116,
     17
    ],
    "mirror": false
@@ -640,7 +680,7 @@
    ],
    "inflate": 0.3,
    "uv": [
-    0,
+    38,
     41
    ],
    "mirror": false
@@ -700,7 +740,7 @@
    ],
    "inflate": 0.6,
    "uv": [
-    88,
+    100,
     17
    ],
    "mirror": false
@@ -720,7 +760,7 @@
    ],
    "inflate": 0.6,
    "uv": [
-    88,
+    100,
     17
    ],
    "mirror": true
@@ -740,7 +780,7 @@
    ],
    "inflate": 1.0,
    "uv": [
-    20,
+    94,
     51
    ],
    "mirror": false
@@ -760,7 +800,7 @@
    ],
    "inflate": 1.0,
    "uv": [
-    20,
+    94,
     51
    ],
    "mirror": true
@@ -780,8 +820,8 @@
    ],
    "inflate": 0.5,
    "uv": [
-    112,
-    51
+    78,
+    60
    ],
    "mirror": false
   },
@@ -800,8 +840,8 @@
    ],
    "inflate": 0.5,
    "uv": [
-    112,
-    51
+    78,
+    60
    ],
    "mirror": true
   },
@@ -820,8 +860,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    10,
-    59
+    118,
+    60
    ],
    "mirror": false
   },
@@ -840,8 +880,8 @@
    ],
    "inflate": 0.25,
    "uv": [
-    10,
-    59
+    118,
+    60
    ],
    "mirror": true
   },
@@ -860,8 +900,8 @@
    ],
    "inflate": 1.12,
    "uv": [
-    96,
-    51
+    62,
+    60
    ],
    "mirror": false
   },
@@ -880,8 +920,8 @@
    ],
    "inflate": 1.12,
    "uv": [
-    96,
-    51
+    62,
+    60
    ],
    "mirror": true
   }

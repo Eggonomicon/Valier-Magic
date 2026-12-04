@@ -66,12 +66,14 @@ pieces are. Swap a lining at the anvil; the old one comes back.
 
 ## Cuts and colours (1.7.1)
 
-Forged armour is drawn as one of three cuts, each its own 3D model: dark plate with a bright trim on every edge.
+Forged armour is drawn as one of three cuts, each its own 3D model in dark plate.
 
-- **Knight:** a tall great helm with a T-visor, a crest and a plume streaming back; a breastplate with a raised plate,
-  layered pauldrons, vambraces, a cloth tabard and a long cape; cuisses, knee cops and splayed tassets; heavy sabatons.
-- **Robed:** a deep hood rising to a peak, its face in shadow, with a circlet; a robe with a mantle, a drape down the
-  back and layered pauldrons; skirt panels that swing with the legs, over greaves; pointed sabatons.
+- **Knight:** dark iron with the fittings' metal as accents. A closed great helm with a gold cross on its visor; a
+  breastplate and gorget, four layered pauldron lames, strapped vambraces, a tabard with a sigil and a long cape; a
+  leather belt; segmented cuisses, knee cops and splayed tassets; heavy sabatons.
+- **Robed:** a rounded cowl with a slight peak, its face deep in shadow, falling into a collar and a mantle over the
+  shoulders; a robe with a drape down the back and layered pauldrons; skirt panels that swing with the legs, over
+  greaves; pointed sabatons. Its cloth carries a trim along the hems.
 - **Mage:** the Robed cut under a wide-brimmed, crooked hat with a gem in its band (the face shows).
 
 A paper **Armour Cut** pattern beside a piece on the Dawnstone Anvil gives it that cut at a strike, and the pattern
