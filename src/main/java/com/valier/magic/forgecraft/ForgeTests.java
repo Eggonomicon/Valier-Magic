@@ -531,6 +531,12 @@ public final class ForgeTests {
             tx = x0 - 6;
             tz = z0;
             for (int i = 0; i < 6; i++) w.setBlock(tx, y + i, tz, Blocks.log, 0, 3);
+            // a log cabin's corner trimmed with placed leaves (the no-decay bit): not a tree
+            for (int i = 0; i < 3; i++) w.setBlock(x0 - 14, y + i, z0 - 6, Blocks.log, 0, 3);
+            w.setBlock(x0 - 13, y + 2, z0 - 6, Blocks.leaves, 4, 3);
+            w.setBlock(x0 - 14, y + 3, z0 - 6, Blocks.leaves, 4, 3);
+            w.setBlock(x0 - 15, y + 2, z0 - 6, Blocks.leaves, 4, 3);
+            check(ForgeWork.tree(w, x0 - 14, y, z0 - 6) == null, "logs trimmed with placed leaves are no tree");
             for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) for (int dy = 4; dy <= 6; dy++)
                 if (w.isAirBlock(tx + dx, y + dy, tz + dz)) w.setBlock(tx + dx, y + dy, tz + dz, Blocks.leaves, 0, 3);
             protect.add(key(tx, y + 5, tz));

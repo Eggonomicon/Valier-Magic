@@ -713,7 +713,9 @@ final class ZpmTests {
                 for (GTRecipe gr : RecipeMaps.assemblerRecipes.getAllRecipes()) {
                     if (gr.mOutputs == null) continue;
                     for (ItemStack o : gr.mOutputs)
-                        if (ToolParts.isPartItem(o) && ZpmContent.NOVA.equals(ToolParts.material(o))) heads++;
+                        if (ToolParts.isPartItem(o) && ToolParts.kind(o) <= ToolParts.HEAD_SWORD // 1.7: not
+                                                                                                 // Forgecraft's parts
+                            && ZpmContent.NOVA.equals(ToolParts.material(o))) heads++;
                 }
                 check(
                     s.quality > sunQuality && heads == 4,

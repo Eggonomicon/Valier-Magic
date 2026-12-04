@@ -41,7 +41,7 @@ and a handle.
 
 - **Felling axe:** break a tree's lowest log and the tree comes down over a few ticks.
   - Each log is broken as you would break it, so claims hold, and costs one use.
-  - Only trees with leaves, at most 1,024 logs. Sneak to cut a single log.
+  - Only trees with natural leaves (not leaves a player placed), at most 1,024 logs. Sneak to cut a single log.
   - It swings at half an axe's speed.
 - **Scythe:** right-click a crop to reap the ripe crops round it and plant them again.
   - Its reach is 3x3, or 5x5 with a head of LuV or later. CropsNH crop sticks count too.

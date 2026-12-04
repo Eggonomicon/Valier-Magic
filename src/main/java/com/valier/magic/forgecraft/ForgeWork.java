@@ -32,7 +32,8 @@ import cpw.mods.fml.common.Loader;
  * The felling axe's and scythe's work (1.7, server side).
  * <ul>
  * <li><b>Felling:</b> breaking a log with the felling axe (not sneaking) fells the tree above it, as Valier Tweaks
- * finishes trees: only a tree with leaves, at most {@link ForgeConfig#fellingMaxLogs} logs, each log broken as the
+ * finishes trees: only a tree with natural leaves (not ones a player placed), at most
+ * {@link ForgeConfig#fellingMaxLogs} logs, each log broken as the
  * player (a break event each, so claims hold; one use a log), {@link ForgeConfig#fellingPerTick} logs a tick per player
  * in a 0.5 ms budget. It stops if the axe is put away or breaks. The Replanter mark plants a sapling from the bag where
  * the tree stood.</li>
@@ -92,8 +93,11 @@ public final class ForgeWork {
                 int nx = c[0] + dx, ny = c[1] + dy, nz = c[2] + dz;
                 if (ny < y || !w.blockExists(nx, ny, nz) || !seen.add(key(nx, ny, nz))) continue;
                 Block b = w.getBlock(nx, ny, nz);
-                if (b.isLeaves(w, nx, ny, nz)) leaves++;
-                else if (b.isWood(w, nx, ny, nz) && !b.hasTileEntity(w.getBlockMetadata(nx, ny, nz))) {
+                if (b.isLeaves(w, nx, ny, nz)) {
+                    // natural leaves only: a placed leaf block carries the no-decay bit, so a log cabin trimmed with
+                    // leaves is no tree
+                    if ((w.getBlockMetadata(nx, ny, nz) & 4) == 0) leaves++;
+                } else if (b.isWood(w, nx, ny, nz) && !b.hasTileEntity(w.getBlockMetadata(nx, ny, nz))) {
                     if (logs.size() >= ForgeConfig.fellingMaxLogs) return null; // too big: a build, not a tree
                     int[] n = { nx, ny, nz };
                     logs.add(n);

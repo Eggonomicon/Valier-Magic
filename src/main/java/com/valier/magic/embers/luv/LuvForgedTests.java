@@ -239,9 +239,17 @@ public final class LuvForgedTests {
                     && w.getBlock(x0, 6, wz) == Blocks.stone,
                 "the hammer broke the 3x3 around the block hit as the player: " + broken
                     + " (not the bedrock, not the claimed block, the centre left for the swing)");
+            // 1.7: a Hardened head metal (GT tool quality 5 and up) saves a share of each use
+            int spent = ForgedTools.damage(hammer) - used0;
+            double keep = 1 - ForgedTools.wearSaved(hammer);
             check(
-                ForgedTools.damage(hammer) - used0 == broken,
-                "each block cost a use (" + (ForgedTools.damage(hammer) - used0) + ")");
+                spent <= broken && spent >= Math.floor(broken * keep),
+                "each block cost a use, less what Hardened saves (" + spent
+                    + " for "
+                    + broken
+                    + " blocks, keeps "
+                    + String.format("%.2f", keep)
+                    + ")");
 
             // the excavator digs the 5x5 of dirt (24 around the one dug)
             int fz = z0 - 4;

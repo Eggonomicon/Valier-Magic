@@ -881,11 +881,13 @@ final class UivTests {
             int uses = Math.min(200, ForgedTools.maxUses(tool) / 4);
             for (int i = 0; i < uses; i++) ForgedTools.use(tool, 1, null);
             int spent = ForgedTools.damage(tool);
-            int expect = uses - (int) Math.floor(uses * share + 1e-9);
+            // 1.7: other wear savers (a Hardened metal trait) multiply what timeless leaves
+            double all = ForgedTools.wearSaved(tool), other = 1 - (1 - all) / (1 - share);
+            int expect = uses - (int) Math.floor(uses * all + 1e-9);
             check(
                 share > 0 && share <= UivConfig.timelessCap + 1e-9
                     && Math.abs(spent - expect) <= 1
-                    && near(ForgedTools.wearSaved(tool), share),
+                    && near(1 - (1 - share) * (1 - other), all),
                 "it spends " + spent
                     + " of "
                     + uses

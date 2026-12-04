@@ -244,7 +244,7 @@ public final class ForgeEvents {
     static void replantLater(EntityPlayer p, int x, int y, int z) {
         net.minecraft.block.Block below = p.worldObj.getBlock(x, y - 1, z);
         if (below != net.minecraft.init.Blocks.dirt && below != net.minecraft.init.Blocks.grass) return;
-        PENDING_REPLANT.add(new Object[] { p, x, y, z, p.worldObj.getTotalWorldTime() + 2 });
+        PENDING_REPLANT.add(new Object[] { p, x, y, z, p.worldObj.getTotalWorldTime() + 2, p.worldObj });
     }
 
     static final java.util.List<Object[]> PENDING_REPLANT = new java.util.ArrayList<>();
@@ -256,8 +256,11 @@ public final class ForgeEvents {
         while (it.hasNext()) {
             Object[] r = it.next();
             EntityPlayer p = (EntityPlayer) r[0];
-            if (p.worldObj != e.world) continue;
-            if (e.world.getTotalWorldTime() < (Long) r[4]) continue;
+            if (p.isDead || p.worldObj != r[5]) { // gone, or left the world the tree stood in
+                it.remove();
+                continue;
+            }
+            if (p.worldObj != e.world || e.world.getTotalWorldTime() < (Long) r[4]) continue;
             it.remove();
             ForgeWork.replantAt(p, e.world, (Integer) r[1], (Integer) r[2], (Integer) r[3]);
         }

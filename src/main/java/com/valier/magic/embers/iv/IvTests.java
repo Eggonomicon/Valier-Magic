@@ -645,7 +645,9 @@ final class IvTests {
                 int heads = 0;
                 for (GTRecipe gr : RecipeMaps.assemblerRecipes.getAllRecipes())
                     if (gr.mOutputs != null) for (ItemStack o : gr.mOutputs)
-                        if (ToolParts.isPartItem(o) && IvContent.ASTRALITE.equals(ToolParts.material(o))) heads++;
+                        if (ToolParts.isPartItem(o) && ToolParts.kind(o) <= ToolParts.HEAD_SWORD // 1.7: not
+                                                                                                 // Forgecraft's parts
+                            && IvContent.ASTRALITE.equals(ToolParts.material(o))) heads++;
                 check(heads == 4, "an IV assembler makes the four Astralite heads (" + heads + ")");
             } else log("NOTE Astralite (with tool stats) isn't in this build: its forged heads are not tested");
         }
