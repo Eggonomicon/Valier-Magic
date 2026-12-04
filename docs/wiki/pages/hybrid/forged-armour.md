@@ -4,7 +4,7 @@ school: hybrid
 ages: [steam, lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [forged-tools, weapons, sockets]
 items: [valiermagic:forged_helmet, valiermagic:forged_chestplate, valiermagic:forged_leggings, valiermagic:forged_boots, valiermagic:armour_lining, valiermagic:armour_brace]
-shots: []
+shots: [wiki-forge-1-armour.png, wiki-item-forged_chestplate.png, wiki-item-armour_brace.png]
 ---
 Forged armour (1.7, Forgecraft) is built from parts, as forged tools are: a **plating**, a **lining** and **fittings**.
 

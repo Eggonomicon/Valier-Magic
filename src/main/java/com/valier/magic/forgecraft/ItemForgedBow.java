@@ -151,7 +151,8 @@ public class ItemForgedBow extends ItemBow implements ISocketHost, ForgedGear.IF
                 Ranged.drawTicks(s),
                 Math.round(Ranged.power(s) * 100),
                 str == null || str.isEmpty() ? StatCollector.translateToLocal("valiermagic.forge.bow.string")
-                    : ForgedMaterials.displayName(str)));
+                    : StatCollector
+                        .translateToLocalFormatted("valiermagic.forge.bow.wire", ForgedMaterials.displayName(str))));
         Tooltips.wear(s, st, lines);
         Tooltips.traits(st, lines, s);
         Mastery.tooltip(s, lines);

@@ -4,7 +4,7 @@ school: hybrid
 ages: [hv, iv, luv, zpm, uev]
 systems: [forged-tools, multiblocks]
 items: [valiermagic:grand_forge, valiermagic:forge_casing, valiermagic:forge_core, valiermagic:forge_pattern]
-shots: []
+shots: [wiki-forge-2-grand-forge.png]
 ---
 The Grand Forge (1.7, HV) does every Dawnstone Anvil step without a player: assembling, swapping parts, repairing,
 reinforcing and folding.

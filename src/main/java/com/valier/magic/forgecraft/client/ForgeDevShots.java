@@ -27,7 +27,7 @@ import com.valier.magic.forgecraft.Mastery;
 /**
  * Forgecraft's dev-client screenshots (1.7; left out of the release jar): forged armour worn by mobs in four metals
  * (the worn tint and brass trims), a shield and a bow in hand, the Grand Forge built with its hatches, tooltips, the
- * Forgecraft creative tab and an armour brace's assembler page in NEI (its recipe copied from GT's frame).
+ * Forgecraft creative tab. (A brace's NEI page needs the GTNH core mod's frame recipes, which the dev client lacks.)
  */
 public final class ForgeDevShots {
 
@@ -168,38 +168,6 @@ public final class ForgeDevShots {
                 if (t == 2) DevClient.creativeTab(mc, ForgeContent.TAB);
                 if (t == 6) DevClient.mouse(mc, 2, 2);
                 return t >= 20;
-            }
-        });
-        DevClient.add(new DevClient.Shot() {
-
-            @Override
-            public String file() {
-                return "wiki-forge-4-nei-brace.png";
-            }
-
-            @Override
-            public boolean needsScene() {
-                return false;
-            }
-
-            @Override
-            public boolean hideGui() {
-                return false;
-            }
-
-            @Override
-            public boolean client(Minecraft mc, int t, int x, int y, int z) {
-                if (t == 2) DevClient.creativeTab(mc, ForgeContent.TAB);
-                if (t == 6) {
-                    try {
-                        codechicken.nei.recipe.GuiCraftingRecipe
-                            .openRecipeGui("item", ItemBrace.of(ForgeAges.BRACE_HV));
-                    } catch (Throwable e) {
-                        DevClient.log("forge NEI page: " + e);
-                    }
-                }
-                if (t == 8) DevClient.mouse(mc, 2, 2);
-                return t >= 24;
             }
         });
     }

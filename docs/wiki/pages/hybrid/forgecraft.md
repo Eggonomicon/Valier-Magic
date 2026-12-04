@@ -4,7 +4,7 @@ school: hybrid
 ages: [steam, lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [forged-tools, weapons, sockets]
 items: [valiermagic:forged_shield, valiermagic:forged_bow, valiermagic:forged_crossbow, valiermagic:forged_ammo, valiermagic:forged_felling_axe, valiermagic:forged_scythe]
-shots: []
+shots: [wiki-forge-3-creative-tab.png, wiki-item-forged_shield.png, wiki-item-forged_bow.png, wiki-item-forged_crossbow.png, wiki-item-forged_felling_axe.png]
 ---
 Forgecraft (1.7) takes the forged tools further: armour (its own page), shields, bows and crossbows built from parts,
 a felling axe and a scythe, a trait for every GT metal, mastery earned by use, and the Grand Forge (its own page).

@@ -70,6 +70,7 @@ public class ItemBrace extends Item {
                 "valiermagic.forge.brace.tip",
                 Math.round(ForgeAges.curve(age) * 100),
                 ForgeAges.name(age)));
+        lines.add(EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("valiermagic.forge.brace.tip2"));
     }
 
     @Override
