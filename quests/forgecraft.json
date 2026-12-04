@@ -476,7 +476,7 @@
     {
       "key": "forge.cut",
       "name": "§c§lA Cut of One's Own",
-      "desc": "§eGoal:§r Make an Armour Cut pattern.\n\n1. Paper round an iron ingot makes the Knight pattern; paper round wool, the Robed one.\n2. Put it beside a forged armour piece on the Dawnstone Anvil and strike: the piece takes that cut, and the pattern stays. Only the look changes.\n3. The plating colours the metal, the fittings the trims, the lining the cloth. A dye beside a piece dyes its cloth.\n\nCodex: Armour Cuts",
+      "desc": "§eGoal:§r Make an Armour Cut pattern.\n\n1. Paper round an iron ingot makes the Knight pattern; paper round wool, the Robed one; paper round a feather, the Mage one.\n2. Put it beside a forged armour piece on the Dawnstone Anvil and strike: the piece takes that cut, and the pattern stays. Only the look changes.\n3. The plating colours the metal, the fittings the trims, the lining the cloth. A dye beside a piece dyes its cloth.\n\nCodex: Armour Cuts",
       "icon": {
         "id": "valiermagic:armour_cut",
         "damage": 1
@@ -497,6 +497,10 @@
             {
               "id": "valiermagic:armour_cut",
               "damage": 0
+            },
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 2
             }
           ],
           "consume": false,
@@ -520,6 +524,171 @@
               "id": "dreamcraft:CoinDarkWizard",
               "damage": 0,
               "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.layer",
+      "name": "§6§lBeaten On",
+      "desc": "§eGoal:§r Layer a forged part with a second metal.\n\n1. Put a head, plating, shield plate or limbs on the Dawnstone Anvil with a plate of another metal beside it, and strike: the plate is beaten on.\n2. The next fold at the Starforge, or in a Grand Forge, takes it in. The part keeps its own metal's numbers and gains the second metal's traits at half.\n3. One layer per part, never of a metal from a later age than its own.\n\nThis quest is a checkbox: tick it when a layered part has been folded.\n\nCodex: Layering",
+      "icon": {
+        "id": "valiermagic:tinker_hammer",
+        "damage": 0
+      },
+      "x": 408,
+      "y": 48,
+      "requires": [
+        "forge.armour",
+        "gtnh:1148"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.cores",
+      "name": "§c§lA Heart in the Plate",
+      "desc": "§eGoal:§r Set an ember core into a forged chestplate.\n\n1. Put a forged chestplate on the Dawnstone Anvil with an ember core beside it, and strike: it takes the core as a tool does.\n2. The ember core gives its material's traits at half and its own trait in full; the starlight core (UHV) follows as a fifth part. No core adds protection.\n\nThis quest is a checkbox: tick it when a chestplate holds a core.\n\nCodex: Armour Cores",
+      "icon": {
+        "id": "valiermagic:ember_core",
+        "damage": 0
+      },
+      "x": 744,
+      "y": 0,
+      "requires": [
+        "forge.brace",
+        "embers.zpm.ember_core"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 42
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.late_plates",
+      "name": "§9§lTimeless and Spacetime",
+      "desc": "§eGoal:§r Plate forged armour in Transcendent Sunsteel or SpaceTime Astralite.\n\n1. Transcendent Sunsteel platings (UIV) are timeless: the armour takes half its wear.\n2. Forged armour plated in SpaceTime Astralite (UMV) counts as Spacetime armour for Worldline, so a full forged set can stand in for the Spacetime pieces.\n\nThis quest is a checkbox: tick it when you wear either.\n\nCodex: Timeless and Spacetime Plates",
+      "icon": {
+        "id": "valiermagic:spacetime_helm",
+        "damage": 0
+      },
+      "x": 912,
+      "y": 0,
+      "requires": [
+        "forge.cores",
+        "gtnh:bbed58f9-e43e-4cbc-b0f9-61a2e4412754"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forge.last_plate",
+      "name": "§4§lThe Last Plate",
+      "desc": "§eGoal:§r Set a confluence core into a forged chestplate.\n\n1. The confluence core (UXV) in a forged chestplate makes the Last Plate: a chestplate carrying every forged trait.\n2. Protection stays on the curve; the core adds none.\n\nThis quest is a checkbox: tick it when you wear the Last Plate.\n\nCodex: Armour Cores",
+      "icon": {
+        "id": "valiermagic:confluence_helm",
+        "damage": 0
+      },
+      "x": 1080,
+      "y": 0,
+      "requires": [
+        "forge.late_plates",
+        "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26",
+        "embers.uxv.eternal_forge"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 32
             }
           ]
         }
