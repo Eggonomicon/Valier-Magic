@@ -196,6 +196,7 @@ public class ItemForgedArmour extends ItemArmor implements ISpecialArmor, ISocke
             return;
         }
         Tooltips.parts(st, lines);
+        Tooltips.cores(st, lines);
         int lining = ForgedGear.lining(s);
         if (lining >= 0) lines.add(
             EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(

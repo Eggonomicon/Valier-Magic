@@ -26,6 +26,16 @@ final class Tooltips {
                 st.third == null ? "-" : ForgedMaterials.displayName(st.third)));
     }
 
+    /** 1.7.1: a chestplate's cores. */
+    static void cores(PieceStats st, List<String> lines) {
+        if (st.cores.isEmpty()) return;
+        StringBuilder b = new StringBuilder();
+        for (String m : st.cores) b.append(b.length() == 0 ? "" : ", ")
+            .append(ForgedMaterials.displayName(m));
+        lines.add(
+            EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("valiermagic.forge.armour.cores", b));
+    }
+
     static void wear(ItemStack s, PieceStats st, List<String> lines) {
         int max = st.maxUses, left = ForgedGear.isBroken(s) ? 0 : max - ForgedGear.damage(s);
         int r = ForgedGear.reinforcement(s);

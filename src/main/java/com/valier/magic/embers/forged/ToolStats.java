@@ -201,6 +201,7 @@ public final class ToolStats {
     private static void addTraits(Map<String, Double> into, NBTTagCompound part, double share, int hostTier) {
         for (ForgedMaterials.MaterialTrait mt : ForgedMaterials.traits(part.getString(ToolParts.MATERIAL)))
             into.merge(mt.id, ToolTraits.power(mt.level, hostTier) * mt.scale * share, Double::sum);
+        ToolParts.addLayerTraits(into, part, share, hostTier); // 1.7.1: a layer's traits at half
         NBTTagList own = part.getTagList(ToolParts.TRAITS, 10);
         for (int i = 0; i < own.tagCount(); i++) {
             NBTTagCompound t = own.getCompoundTagAt(i);

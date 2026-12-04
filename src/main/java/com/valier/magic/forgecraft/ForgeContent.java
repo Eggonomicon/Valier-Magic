@@ -104,6 +104,10 @@ public final class ForgeContent {
         EntityRegistry
             .registerModEntity(EntityForgedArrow.class, "forged_arrow", 45, ValierMagic.instance, 64, 20, true);
         MetalTraits.register();
+        // 1.7.1: forged armour plated in SpaceTime Astralite counts as Spacetime armour for Worldline (UMV)
+        try {
+            com.valier.magic.embers.umv.UmvEffects.Worldline.COUNTS_AS.add(ForgeContent::spacetimePlated);
+        } catch (Throwable ignored) {} // the UMV age isn't in this build
         TileDawnstoneAnvil.EXTENSIONS.add(new ForgeAnvil());
         for (String m : new String[] { "Bronze", "Iron", "Dawnstone", "Steel", "Aluminium", "StainlessSteel",
             "Titanium", "TungstenSteel", "Sunsteel", "Astralite", "NovaAlloy", "CosmicSunsteel" }) SAMPLE_METALS.add(m);
@@ -246,6 +250,16 @@ public final class ForgeContent {
         }
         ammoRecipes = n;
         ForgeLog.LOG.info("Forgecraft: {} arrow and bolt recipes", n);
+    }
+
+    /** The SpaceTime Astralite plating of the UMV age (Workings' UMV alloy). */
+    public static final String SPACETIME = "SpaceTimeAstralite";
+
+    /** A working forged armour piece plated in SpaceTime Astralite. */
+    public static boolean spacetimePlated(net.minecraft.item.ItemStack s) {
+        if (!ForgedGear.isArmour(s) || ForgedGear.isBroken(s)) return false;
+        PieceStats st = ForgedGear.stats(s);
+        return st != null && SPACETIME.equals(st.face);
     }
 
     /** Self-tests: ammo recipes. */

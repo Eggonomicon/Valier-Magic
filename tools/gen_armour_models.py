@@ -241,8 +241,14 @@ def cut_icons():
         im.save(os.path.join(ICONS, f'armour_cut_{cut}.png'))
 
 
+FINAL_ART = os.path.join(ROOT, 'tools', 'gen_armour_art.py')
+
+
 def main():
-    cut_icons()
+    # the final art (tools/gen_armour_art.py) draws the sheets and cut icons once it exists; until then, placeholders
+    final = os.path.exists(FINAL_ART)
+    if not final:
+        cut_icons()
     os.makedirs(MODELS, exist_ok=True)
     os.makedirs(TEX, exist_ok=True)
     for cut, parts in (('robed', ROBED), ('knight', KNIGHT)):
@@ -250,7 +256,8 @@ def main():
         with open(os.path.join(MODELS, f'armour_{cut}.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(model, f, indent=1)
             f.write('\n')
-        placeholder(cut, parts, uv)
+        if not final:
+            placeholder(cut, parts, uv)
         if '--no-guide' not in sys.argv:
             guide(cut, parts, uv)
         print(cut, len(model['parts']), 'boxes')

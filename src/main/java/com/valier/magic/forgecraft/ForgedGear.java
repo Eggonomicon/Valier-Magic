@@ -315,6 +315,9 @@ public final class ForgedGear {
         int k = ToolParts.kind(s);
         if (k >= 0) {
             if (k == faceKind(p)) return ToolParts.isPartItem(s);
+            // 1.7.1: a chestplate takes the cores as tools do: the ember core (ZPM), the starlight core (UHV) and
+            // the confluence core (UXV, the Last Plate)
+            if (p == CHEST && (k == ToolParts.CORE || ToolParts.isCore(k))) return true;
             return k == secondKind(p) || k == ToolParts.HANDLE && hasHandle(p);
         }
         if (isArmourPiece(p)) {

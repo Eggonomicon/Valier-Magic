@@ -71,6 +71,7 @@ public final class ForgeTests {
         SelfTests.register("forge.tools", Tools::new);
         SelfTests.register("forge.traits", Traits::new);
         SelfTests.register("forge.mastery", MasteryStep::new);
+        SelfTests.register("forge.extras", Extras::new); // 1.7.1
         GrandForgeTests.register();
     }
 
@@ -670,6 +671,153 @@ public final class ForgeTests {
                 .harvest(real, sword, hd, 1.1);
             check(drops.size() == 1 || drops.isEmpty(), "Magnetic leaves a fake player's drops where they fall");
             done();
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------------ 1.7.1
+
+    static final class Extras extends Base {
+
+        @Override
+        void run() throws Exception {
+            // the cuts: a pattern beside armour at the anvil sets the cut and stays; a dye recolours the cloth
+            ItemStack chest = set("Steel", 2, 0)[2];
+            double figure = ForgedGear.figure(chest);
+            check(
+                ForgedGear.cut(chest) == ForgedGear.CUT_KNIGHT
+                    && ForgedGear.clothColour(chest) == ItemLining.CLOTH[ItemLining.WOOL],
+                "new armour is the Knight cut, its cloth the wool lining's crimson");
+            ItemStack robed = strike(chest, ItemArmourCut.of(ForgedGear.CUT_ROBED), null, false);
+            check(
+                ForgedGear.cut(robed) == ForgedGear.CUT_ROBED
+                    && ItemArmourCut.cut(anvil.getStackInSlot(TileDawnstoneAnvil.MATERIAL)) == ForgedGear.CUT_ROBED
+                    && near(ForgedGear.figure(robed), figure),
+                "an Armour Cut pattern makes it Robed at the anvil, stays on the anvil, and protection is unchanged");
+            ItemStack dyed = strike(robed, new ItemStack(Items.dye, 1, 4), null, false); // lapis: dyeBlue
+            check(
+                ForgedGear.clothColour(dyed) == net.minecraft.item.ItemDye.field_150922_c[4]
+                    && anvil.getStackInSlot(TileDawnstoneAnvil.MATERIAL) == null,
+                "a dye recolours the cloth and is used up");
+            check(
+                ForgedGear.clothColour(set("Steel", 0, 0)[2]) != ForgedGear.clothColour(lined(ItemLining.BIO)),
+                "each lining gives the cloth its own colour");
+            // the model files: every slot has boxes, every UV fits its sheet, every pivot exists
+            for (String cut : ForgedGear.CUT_NAMES) checkModel(cut);
+            // layering: a plate of an earlier metal beaten onto a stainless plating, folded in at the Starforge
+            ItemStack plating = ToolParts.make(ToolParts.PLATING_CHEST, "StainlessSteel");
+            check(
+                ForgeAnvil.layerMetal(plating, first("plateTitanium")) == null,
+                "a later age's metal can't be layered on");
+            ItemStack beaten = strike(plating, first("plateLead"), null, false);
+            check(
+                "Lead".equals(ToolParts.layerPending(beaten)) && ToolParts.layer(beaten) == null,
+                "a lead plate is beaten onto a stainless plating at the anvil");
+            ItemStack folded = com.valier.magic.embers.forged.ForgedJobs.folded(beaten);
+            check(
+                folded != null && "Lead".equals(ToolParts.layer(folded))
+                    && ToolParts.layerPending(folded) == null
+                    && ToolParts.grade(folded) == 1,
+                "the next fold takes it in as the plating's layer, and counts as a fold");
+            check(ForgeAnvil.layerMetal(folded, first("plateIron")) == null, "a part takes one layer only");
+            ItemStack layeredPiece = ForgedGear
+                .armour(folded, ItemLining.of(ItemLining.WOOL), ToolParts.make(ToolParts.FITTINGS, "Steel"));
+            PieceStats ls = ForgedGear.stats(layeredPiece);
+            double lead = ToolTraits.power(1, ls.hostTier) * 0.5;
+            check(
+                ls != null && "StainlessSteel".equals(ls.face)
+                    && ls.traits.containsKey(MetalTraits.DENSE)
+                    && Math.abs(ls.traits.get(MetalTraits.DENSE) - lead) < 1e-6,
+                "the layered chestplate keeps stainless steel's numbers and gains lead's Dense at half");
+            // cores in a chestplate (the ember core, ZPM; the starlight core, UHV); never in a helmet
+            ItemStack ember = ToolParts.make(ToolParts.CORE, "NovaAlloy");
+            ItemStack helm = set("Steel", 0, 0)[3], cored = set("NovaAlloy", 2, 3)[2];
+            check(ember == null || !ForgedGear.canSwap(helm, ember), "a helmet takes no core");
+            if (ember != null) {
+                ForgedGear.swap(cored, ember);
+                PieceStats cs = ForgedGear.stats(cored);
+                check(
+                    cs.cores.size() == 1 && ForgedGear.figure(cored) > 0,
+                    "a chestplate takes the ember core as a fourth part");
+            } else log("NOTE no ember core item in this build");
+            ItemStack star = ToolParts.core(7) == null ? null : ToolParts.make(7, "CosmicSunsteel");
+            if (star != null) {
+                ItemStack c2 = set("CosmicSunsteel", 2, 4)[2];
+                ForgedGear.swap(c2, star);
+                check(
+                    ForgedGear.stats(c2).traits.containsKey(ToolParts.core(7).traitId),
+                    "the starlight core gives a chestplate its own trait in full");
+            }
+            // timeless plates (UIV): Transcendent Sunsteel's trait saves armour wear
+            ItemStack[] ts = set("TranscendentSunsteel", 0, 0);
+            check(
+                ts == null || ForgedGear.wearSaved(ts[2]) >= 0.25,
+                "Transcendent Sunsteel plates save a share of wear (timeless)");
+            // SpaceTime plates (UMV) count as Spacetime armour for Worldline; steel does not
+            ItemStack[] st = set(ForgeContent.SPACETIME, 2, 4);
+            check(
+                st == null || com.valier.magic.embers.umv.UmvEffects.Worldline.isSpacetime(st[2])
+                    && !com.valier.magic.embers.umv.UmvEffects.Worldline.isSpacetime(set("Steel", 0, 0)[2]),
+                "forged armour plated in SpaceTime Astralite counts as Spacetime armour for Worldline");
+            done();
+        }
+
+        ItemStack lined(int lining) {
+            return ForgedGear.armour(
+                ToolParts.make(ToolParts.PLATING_CHEST, "Steel"),
+                ItemLining.of(lining),
+                ToolParts.make(ToolParts.FITTINGS, "Steel"));
+        }
+
+        void checkModel(String cut) throws Exception {
+            java.io.InputStream in = ForgeTests.class
+                .getResourceAsStream("/assets/valiermagic/models/forgecraft/armour_" + cut + ".json");
+            check(in != null, "the " + cut + " model file is in the jar");
+            if (in == null) return;
+            com.google.gson.JsonObject m;
+            try (java.io.Reader r = new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)) {
+                m = new com.google.gson.JsonParser().parse(r)
+                    .getAsJsonObject();
+            }
+            int tw = m.getAsJsonArray("texture")
+                .get(0)
+                .getAsInt(),
+                th = m.getAsJsonArray("texture")
+                    .get(1)
+                    .getAsInt();
+            int[] perSlot = new int[4];
+            boolean fits = true, pivots = true;
+            com.google.gson.JsonObject pv = m.getAsJsonObject("pivots");
+            for (com.google.gson.JsonElement e : m.getAsJsonArray("parts")) {
+                com.google.gson.JsonObject p = e.getAsJsonObject();
+                perSlot[p.get("slot")
+                    .getAsInt()]++;
+                com.google.gson.JsonArray b = p.getAsJsonArray("box"), uv = p.getAsJsonArray("uv");
+                int w = b.get(3)
+                    .getAsInt(),
+                    h = b.get(4)
+                        .getAsInt(),
+                    d = b.get(5)
+                        .getAsInt();
+                int u = uv.get(0)
+                    .getAsInt(),
+                    v = uv.get(1)
+                        .getAsInt();
+                if (u + 2 * d + 2 * w > tw || v + d + h > th) fits = false;
+                String parent = p.get("parent")
+                    .getAsString();
+                if (!java.util.Arrays.asList("head", "body", "right_arm", "left_arm", "right_leg", "left_leg")
+                    .contains(parent) && !pv.has(parent)) pivots = false;
+            }
+            check(
+                perSlot[0] > 0 && perSlot[1] > 0 && perSlot[2] > 0 && perSlot[3] > 0 && fits && pivots,
+                "the " + cut
+                    + " model: boxes in every slot ("
+                    + java.util.Arrays.toString(perSlot)
+                    + "), every UV on its "
+                    + tw
+                    + "x"
+                    + th
+                    + " sheet, every parent known");
         }
     }
 

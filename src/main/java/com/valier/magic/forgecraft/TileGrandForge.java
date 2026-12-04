@@ -364,10 +364,10 @@ public class TileGrandForge extends TileBase {
                     s -> ToolParts.isPartItem(s) && ToolParts.isFace(ToolParts.kind(s))
                         && ToolParts.grade(s) < ForgedConfig.maxGrade);
                 if (face == null) return null;
-                ItemStack f = one(face);
-                int g = ToolParts.grade(f);
-                f.getTagCompound()
-                    .setInteger(ToolParts.GRADE, g + 1);
+                int g = ToolParts.grade(face.stack);
+                ItemStack f = com.valier.magic.embers.forged.ForgedJobs.folded(one(face)); // a waiting layer too
+                                                                                           // (1.7.1)
+                if (f == null) return null;
                 face.left--;
                 out.add(f);
                 double k = SocketPower.tierBase(g);

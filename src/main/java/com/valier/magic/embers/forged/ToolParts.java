@@ -66,7 +66,41 @@ public final class ToolParts {
     /** Materials whose hammer and excavator heads are listed in the creative tab and NEI (the ages add theirs). */
     public static final java.util.List<String> EXTRA_HEAD_SAMPLES = new java.util.concurrent.CopyOnWriteArrayList<>();
     public static final String KIND = "Kind", MATERIAL = "Material", TRAITS = "Traits", ID = "Id", LEVEL = "Level",
-        GRADE = "Grade", WORN = "Worn";
+        GRADE = "Grade", WORN = "Worn",
+        /**
+         * 1.7.1 (layering): the second metal folded into a face part ({@code Layer}), and the plate beaten onto it at
+         * the
+         * Dawnstone Anvil that its next Starforge fold takes in ({@code LayerPending}).
+         */
+        LAYER = "Layer", LAYER_PENDING = "LayerPending";
+
+    /** The metal a face part is layered with, or null. */
+    public static String layer(ItemStack part) {
+        if (part == null || !part.hasTagCompound()) return null;
+        String m = part.getTagCompound()
+            .getString(LAYER);
+        return m.isEmpty() ? null : m;
+    }
+
+    /** The metal beaten onto a face part, waiting for its next fold, or null. */
+    public static String layerPending(ItemStack part) {
+        if (part == null || !part.hasTagCompound()) return null;
+        String m = part.getTagCompound()
+            .getString(LAYER_PENDING);
+        return m.isEmpty() ? null : m;
+    }
+
+    /**
+     * Traits a layer adds: the layer metal's material traits at half (of the part's own share), as the proposal's
+     * layering asks: the part keeps its own metal's numbers.
+     */
+    public static void addLayerTraits(java.util.Map<String, Double> into, NBTTagCompound part, double share,
+        int hostTier) {
+        String m = part.getString(LAYER);
+        if (m.isEmpty()) return;
+        for (ForgedMaterials.MaterialTrait mt : ForgedMaterials.traits(m))
+            into.merge(mt.id, ToolTraits.power(mt.level, hostTier) * mt.scale * share * 0.5, Double::sum);
+    }
 
     /** The {@code valiermagic:tool_part} item (set in preInit). */
     public static Item item;

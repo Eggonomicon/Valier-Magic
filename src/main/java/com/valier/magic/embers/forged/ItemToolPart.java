@@ -69,6 +69,15 @@ public class ItemToolPart extends Item {
             if (ToolParts.grade(s) > 0) lines.add(
                 EnumChatFormatting.AQUA + StatCollector
                     .translateToLocalFormatted("valiermagic.embers.forged.part.grade", ToolParts.grade(s)));
+            // 1.7.1: layering
+            String layer = ToolParts.layer(s), pending = ToolParts.layerPending(s);
+            if (layer != null) lines.add(
+                EnumChatFormatting.AQUA + StatCollector
+                    .translateToLocalFormatted("valiermagic.forge.part.layer", ForgedMaterials.displayName(layer)));
+            if (pending != null) lines.add(
+                EnumChatFormatting.YELLOW + StatCollector.translateToLocalFormatted(
+                    "valiermagic.forge.part.layer_pending",
+                    ForgedMaterials.displayName(pending)));
         } else if (ToolParts.isCore(k)) {
             // a core: its own trait, and that trait's own lines (a starlight core's charge)
             ToolParts.Core c = ToolParts.core(k);

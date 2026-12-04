@@ -34,7 +34,37 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
         EXTRA = TileDawnstoneAnvil.EXTRA;
 
     /** Self-tests: work done. */
-    static int assembled, swapped, braced, repaired, reinforced, marked, cuts, dyed;
+    static int assembled, swapped, braced, repaired, reinforced, marked, cuts, dyed, layered;
+
+    /**
+     * 1.7.1, layering: the metal of a plate that may be folded into this face part (a tool head, armour plating, shield
+     * plate or limbs), or null: another metal with tool numbers, of the part's age or earlier, onto a part with no
+     * layer
+     * yet (nor one waiting).
+     */
+    public static String layerMetal(ItemStack part, ItemStack plate) {
+        if (part == null || plate == null || !ToolParts.isPartItem(part) || !ToolParts.isFace(ToolParts.kind(part)))
+            return null;
+        if (ToolParts.layer(part) != null || ToolParts.layerPending(part) != null) return null;
+        String own = ToolParts.material(part);
+        int ownAge = ForgeAges.age(own);
+        if (own == null || ownAge < 0) return null;
+        int[] ids;
+        try {
+            ids = net.minecraftforge.oredict.OreDictionary.getOreIDs(plate);
+        } catch (RuntimeException e) {
+            return null;
+        }
+        for (int id : ids) {
+            String n = net.minecraftforge.oredict.OreDictionary.getOreName(id);
+            if (!n.startsWith("plate") || n.length() <= 5) continue;
+            String m = n.substring(5);
+            if (m.equals(own) || !com.valier.magic.embers.forged.ForgedMaterials.known(m)) continue;
+            int a = ForgeAges.age(m);
+            if (a >= 0 && a <= ownAge) return m;
+        }
+        return null;
+    }
 
     /** The ore names of the 16 dyes, in vanilla's dye order (black ... white). */
     static final String[] DYES = { "dyeBlack", "dyeRed", "dyeGreen", "dyeBrown", "dyeBlue", "dyePurple", "dyeCyan",
@@ -82,6 +112,7 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
         if (slot == EXTRA) return isSideItem(s);
         if (slot != MATERIAL) return false;
         if (isSideItem(s)) return true;
+        if (layerMetal(host, s) != null) return true; // 1.7.1: a second metal's plate onto a face part
         if (ForgedGear.isPiece(host)) return ForgedGear.canSwap(host, s) || ForgedGear.isRepairMaterial(host, s)
             || ItemReinforcingMesh.level(s) > 0
             || ForgedGear.isArmour(host) && (ItemArmourCut.cut(s) >= 0 || dyeColour(s) >= 0);
@@ -122,6 +153,24 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
             extra = anvil.getStackInSlot(EXTRA);
         if (host == null) return false;
         EntityPlayer owner = striker != null ? striker : anvil.ownerOnline();
+        // 1.7.1, layering: a plate of a second metal beaten onto a face part; its next Starforge fold takes it in
+        String layer = layerMetal(host, mat);
+        if (layer != null && extra == null) {
+            ItemStack part = host.copy();
+            part.stackSize = 1;
+            part.getTagCompound()
+                .setString(ToolParts.LAYER_PENDING, layer);
+            anvil.decrStackSize(MATERIAL, 1);
+            ItemStack spare = host.stackSize > 1 ? host.copy() : null;
+            anvil.setInventorySlotContents(HOST, part);
+            if (spare != null) {
+                spare.stackSize--;
+                giveBack(anvil, striker, spare);
+            }
+            layered++;
+            if (owner != null) Codex.event(owner, "forge.layer");
+            return true;
+        }
         // assembling (and a bow into a crossbow)
         if (isFace(host) || ForgedGear.piece(host) == ForgedGear.BOW && mat != null && extra != null) {
             Object[] a = assembly(anvil);
@@ -256,6 +305,7 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
         ItemStack host = anvil.getStackInSlot(HOST), mat = anvil.getStackInSlot(MATERIAL),
             extra = anvil.getStackInSlot(EXTRA);
         if (host == null) return null;
+        if (layerMetal(host, mat) != null && extra == null) return "forge_layer";
         if (isFace(host)) return assembly(anvil) != null ? "forge_assemble" : "forge_parts";
         if (host.getItem() instanceof ItemConfluencePlate && ItemBrace.tier(mat) > 0) return "forge_brace";
         if (ForgedGear.isPiece(host)) {

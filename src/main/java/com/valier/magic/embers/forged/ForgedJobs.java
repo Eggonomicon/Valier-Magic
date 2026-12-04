@@ -25,7 +25,7 @@ import com.valier.magic.socket.SocketTypes;
  * </ul>
  * Each fires {@code embers.tool.part.<kind>} for the machine's owner.
  */
-final class ForgedJobs {
+public final class ForgedJobs {
 
     private ForgedJobs() {}
 
@@ -45,8 +45,11 @@ final class ForgedJobs {
         return ToolTraits.with(part, t.id, SocketHosts.tierOf(rune) + 1);
     }
 
-    /** The head folded once more, or null. */
-    static ItemStack folded(ItemStack head) {
+    /**
+     * The head folded once more, or null. 1.7.1: a plate of a second metal beaten onto it at the Dawnstone Anvil
+     * ({@link ToolParts#LAYER_PENDING}) is folded in by this fold, as its layer.
+     */
+    public static ItemStack folded(ItemStack head) {
         if (!ToolParts.isPartItem(head) || !ToolParts.isFace(ToolParts.kind(head))) return null; // 1.7: platings too
         int g = ToolParts.grade(head);
         if (g >= ForgedConfig.maxGrade) return null;
@@ -54,6 +57,13 @@ final class ForgedJobs {
         out.stackSize = 1;
         out.getTagCompound()
             .setInteger(ToolParts.GRADE, g + 1);
+        String pending = ToolParts.layerPending(out);
+        if (pending != null) {
+            out.getTagCompound()
+                .setString(ToolParts.LAYER, pending);
+            out.getTagCompound()
+                .removeTag(ToolParts.LAYER_PENDING);
+        }
         return out;
     }
 

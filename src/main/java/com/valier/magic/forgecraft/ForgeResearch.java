@@ -120,6 +120,23 @@ final class ForgeResearch {
                 .requires(P + "braces", "confluence.confluence_plate")
                 .unlock(Unlock.gtTier(3))
                 .pages(text("confluence_plate_curve", 1));
+        // 1.7.1
+        entry("armour_cuts", steam, 3, ItemArmourCut.of(ForgedGear.CUT_ROBED)).requires(P + "forged_armour")
+            .unlock(Unlock.event("embers.tool.made"))
+            .pages(
+                text("armour_cuts", 1),
+                text("armour_cuts", 2),
+                Page.recipe(ItemArmourCut.of(ForgedGear.CUT_ROBED)),
+                Page.recipe(ItemArmourCut.of(ForgedGear.CUT_KNIGHT)));
+        entry("layering", mv, 4, ToolParts.make(ToolParts.PLATING_CHEST, "Aluminium")).requires(P + "metal_traits")
+            .unlock(Unlock.gtTier(2))
+            .pages(text("layering", 1), text("layering", 2));
+        entry("armour_cores", col(7), 2, piece(ForgedGear.CHEST, "NovaAlloy")).requires(P + "braces")
+            .unlock(Unlock.gtTier(7))
+            .pages(text("armour_cores", 1), text("armour_cores", 2));
+        entry("late_plates", col(11), 2, piece(ForgedGear.CHEST, "TranscendentSunsteel")).requires(P + "armour_cores")
+            .unlock(Unlock.gtTier(11))
+            .pages(text("late_plates", 1));
     }
 
     /** The 3x3x3 Grand Forge, bottom layer first: K casing or hatch, A the controller (facing you), C the core. */

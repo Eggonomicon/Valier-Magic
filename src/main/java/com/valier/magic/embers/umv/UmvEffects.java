@@ -357,12 +357,25 @@ public final class UmvEffects {
         private static final Map<EntityPlayer, Long> LAST = new WeakHashMap<>();
         /** Self-tests: blows cut, pulses given. */
         public static int cut, pulses;
+        /**
+         * Other armour that counts as Spacetime armour here (1.7.1: Forgecraft's forged armour plated in SpaceTime
+         * Astralite).
+         */
+        public static final java.util.List<java.util.function.Predicate<ItemStack>> COUNTS_AS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+        /** Spacetime armour, or a piece that counts as it. */
+        public static boolean isSpacetime(ItemStack s) {
+            if (s == null) return false;
+            if (s.getItem() instanceof ItemSpacetimeArmor) return true;
+            for (java.util.function.Predicate<ItemStack> p : COUNTS_AS) if (p.test(s)) return true;
+            return false;
+        }
 
         /** Which of the four Spacetime sets are awake in the player's worn Spacetime pieces (bits 0-3). */
         public static int awake(EntityPlayer p) {
             int mask = 0;
             for (ItemStack s : p.inventory.armorInventory) {
-                if (s == null || !(s.getItem() instanceof ItemSpacetimeArmor) || !SocketHosts.hasHeat(s)) continue;
+                if (!isSpacetime(s) || !SocketHosts.hasHeat(s)) continue;
                 for (SocketHosts.Active a : SocketHosts.effects(s)) {
                     int i = a.set == null ? -1 : UmvContent.setIndex(a.set);
                     if (i >= 0) mask |= 1 << i;
@@ -373,8 +386,7 @@ public final class UmvEffects {
 
         /** All four worn pieces are Spacetime armour and all four sets are awake in them. */
         public static boolean active(EntityPlayer p) {
-            for (ItemStack s : p.inventory.armorInventory)
-                if (s == null || !(s.getItem() instanceof ItemSpacetimeArmor)) return false;
+            for (ItemStack s : p.inventory.armorInventory) if (!isSpacetime(s)) return false;
             return awake(p) == (1 << UmvContent.SET_TYPES.length) - 1;
         }
 

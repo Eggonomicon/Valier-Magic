@@ -40,9 +40,12 @@ public final class PieceStats {
     /** Trait id -> total power (face first). */
     public final Map<String, Double> traits;
     public final List<ToolStats.Active> actives;
+    /** The cores' materials (a chestplate's, 1.7.1). */
+    public final List<String> cores;
 
     private PieceStats(int piece, String face, String second, String third, int age, int grade, int quality,
-        int maxUses, int hostTier, Map<String, Double> traits, List<ToolStats.Active> actives) {
+        int maxUses, int hostTier, Map<String, Double> traits, List<ToolStats.Active> actives, List<String> cores) {
+        this.cores = cores;
         this.piece = piece;
         this.face = face;
         this.second = second;
@@ -113,6 +116,24 @@ public final class PieceStats {
         addTraits(traits, face, 1.0, host);
         if (second != null) addTraits(traits, second, 0.5, host);
         if (third != null) addTraits(traits, third, 0.5, host);
+        // 1.7.1: a chestplate's cores, as a tool's: the ember core's material at half and its added trait in full;
+        // the later cores' own trait in full and their material at half
+        List<String> cores = new ArrayList<>();
+        for (int i = 0; i < parts.tagCount(); i++) {
+            NBTTagCompound p = parts.getCompoundTagAt(i);
+            int k = p.getInteger(ToolParts.KIND);
+            if (k == ToolParts.CORE) {
+                if (!ForgedMaterials.known(p.getString(ToolParts.MATERIAL))) continue;
+                addTraits(traits, p, 0.5, host);
+                cores.add(p.getString(ToolParts.MATERIAL));
+            } else {
+                ToolParts.Core c = ToolParts.core(k);
+                if (c == null) continue;
+                traits.merge(c.traitId, ToolTraits.power(c.level, host), Double::sum);
+                addTraits(traits, p, 0.5, host);
+                cores.add(p.getString(ToolParts.MATERIAL));
+            }
+        }
         List<ToolStats.Active> actives = new ArrayList<>();
         for (Map.Entry<String, Double> e : traits.entrySet()) {
             SocketEffect eff = ToolTraits.effect(e.getKey());
@@ -129,12 +150,14 @@ public final class PieceStats {
             uses,
             host,
             Collections.unmodifiableMap(traits),
-            Collections.unmodifiableList(actives));
+            Collections.unmodifiableList(actives),
+            Collections.unmodifiableList(cores));
     }
 
     static void addTraits(Map<String, Double> into, NBTTagCompound part, double share, int hostTier) {
         for (ForgedMaterials.MaterialTrait mt : ForgedMaterials.traits(part.getString(ToolParts.MATERIAL)))
             into.merge(mt.id, ToolTraits.power(mt.level, hostTier) * mt.scale * share, Double::sum);
+        ToolParts.addLayerTraits(into, part, share, hostTier); // 1.7.1: a layer's traits at half
         NBTTagList own = part.getTagList(ToolParts.TRAITS, 10);
         for (int i = 0; i < own.tagCount(); i++) {
             NBTTagCompound t = own.getCompoundTagAt(i);
