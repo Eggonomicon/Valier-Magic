@@ -237,6 +237,7 @@ public final class ForgeWork {
                         replanted = true;
                         break;
                     }
+                if (!replanted) replanted = seedFromBag(p, w, b, cx, y, cz); // the crop dropped no seed (GTNH's wheat)
                 if (replanted) w.setBlockMetadataWithNotify(cx, y, cz, 0, 3);
                 else w.setBlockToAir(cx, y, cz);
             }
@@ -248,6 +249,19 @@ public final class ForgeWork {
         }
         p.inventoryContainer.detectAndSendChanges();
         return n;
+    }
+
+    /** Takes one seed of the crop {@code b} from the player's bag; false with none. */
+    static boolean seedFromBag(EntityPlayer p, World w, Block b, int x, int y, int z) {
+        ItemStack[] inv = p.inventory.mainInventory;
+        for (int i = 0; i < inv.length; i++) {
+            ItemStack s = inv[i];
+            if (s != null && s.getItem() instanceof IPlantable pl && pl.getPlant(w, x, y, z) == b) {
+                if (--s.stackSize <= 0) inv[i] = null;
+                return true;
+            }
+        }
+        return false;
     }
 
     /** A break event for the crop, so claims hold. */

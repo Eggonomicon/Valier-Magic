@@ -550,6 +550,12 @@ public class TileGrandForge extends TileBase {
         if (t.hasKey("Waiting")) tip.add(StatCollector.translateToLocal(t.getString("Waiting")));
     }
 
+    /** Self-tests: ends the run at once, its results dropped. */
+    void finishNow() {
+        pending.clear();
+        progress = 0;
+    }
+
     /** The core's place in the world, for tests and the projector. */
     public ChunkCoordinates coreAt() {
         for (AthanorShape.Cell c : AthanorShape.cells(false)) if (c.part == AthanorShape.Part.AIR) {

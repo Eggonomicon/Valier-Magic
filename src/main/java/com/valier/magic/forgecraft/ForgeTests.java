@@ -310,7 +310,7 @@ public final class ForgeTests {
             // wear, breaking, repair
             ItemStack chest = uhv[2].copy();
             int max = ForgedGear.maxUses(chest);
-            ForgedGear.use(chest, max, p);
+            ForgedGear.use(chest, max * 4, p); // a Hardened plating saves a share of each use
             check(
                 ForgedGear.isBroken(chest) && ForgedGear.figure(chest) == 0,
                 "a worn-out piece breaks and protects nothing");
@@ -503,7 +503,7 @@ public final class ForgeTests {
 
     // ------------------------------------------------------------------------------------------------ felling, scythe
 
-    static final class Tools extends Base {
+    public static final class Tools extends Base {
 
         final Set<Long> protect = new HashSet<>();
         int phase, wait;
@@ -571,6 +571,7 @@ public final class ForgeTests {
                 ItemStack scythe = ForgedTools.make(ToolParts.HEAD_SCYTHE, "Steel", "Steel", "Steel");
                 p.inventory.clearInventory(null, -1);
                 p.inventory.setInventorySlotContents(0, scythe);
+                p.inventory.setInventorySlotContents(8, new ItemStack(Items.wheat_seeds, 8)); // if a crop drops none
                 p.inventory.currentItem = 0;
                 int n = ForgeWork.reap(p, w, p.inventory.getStackInSlot(0), x0, y, z0 + 8);
                 check(n == 8, "the scythe reaped the 8 ripe crops round it (" + n + ")");
@@ -631,8 +632,8 @@ public final class ForgeTests {
                 "the deep path's bridging traits: Thaumium, Void Metal");
             // Hardened: a quality-5 head wears less
             String hard = null;
-            for (String m : new String[] { "TungstenSteel", "Osmiridium", "Iridium", "Osmium" })
-                if (has(m, MetalTraits.HARDENED)) {
+            for (String m : ForgedMaterials.withTraits())
+                if (has(m, MetalTraits.HARDENED) && ForgedTools.make(0, m, m, m) != null) {
                     hard = m;
                     break;
                 }

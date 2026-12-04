@@ -25,7 +25,7 @@ public final class ForgeConfig {
     /** The Grand Forge: ember per anvil step, per fold step (and starlight for folds). */
     public static double forgeEmberPerStep = 200, forgeFoldEmber = 2000, forgeFoldStarlight = 400;
     /** The Grand Forge's ticks per step. */
-    public static int forgeTicks = 40;
+    public static int forgeTicks = 100;
 
     public static void load(Configuration c) {
         String s = "forgecraft";

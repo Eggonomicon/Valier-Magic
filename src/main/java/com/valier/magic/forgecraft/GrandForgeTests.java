@@ -189,6 +189,22 @@ final class GrandForgeTests {
         }
     }
 
+    /** 16 steel heads, rings and rods into a bus. */
+    static void fill(AthanorHatches.Bus in) {
+        ItemStack heads = ToolParts.make(0, "Steel"), rings = ForgeTests.first("ringSteel"),
+            rods = ForgeTests.first("stickSteel");
+        heads.stackSize = 16;
+        in.insert(heads, false);
+        if (rings != null) {
+            rings.stackSize = 16;
+            in.insert(rings, false);
+        }
+        if (rods != null) {
+            rods.stackSize = 16;
+            in.insert(rods, false);
+        }
+    }
+
     static final class Perf extends SelfTestStep {
 
         @Override
@@ -213,6 +229,10 @@ final class GrandForgeTests {
                 ps[0].inventory.armorInventory[2] != null
                     && !ForgedGear.stats(ps[0].inventory.armorInventory[2]).actives.isEmpty(),
                 "64 players wear tungsten sets with traits");
+            for (int tick = 0; tick < 400; tick++) for (FakePlayer p : ps) { // warm, as a running server is
+                p.ticksExisted = tick;
+                ForgeEvents.INSTANCE.playerTick(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, p));
+            }
             long ns = 0;
             for (int tick = 0; tick < 20; tick++) for (FakePlayer p : ps) {
                 p.ticksExisted = tick;
@@ -235,18 +255,12 @@ final class GrandForgeTests {
             AthanorHatches.EmberHatch ember = hatch(w, f, AthanorHatches.EmberHatch.class, false);
             ember.addEmber(ember.getEmberCapacity(), false);
             in.insert(ItemForgePattern.of(ItemForgePattern.ASSEMBLE), false);
-            ItemStack heads = ToolParts.make(0, "Steel"), rings = ForgeTests.first("ringSteel"),
-                rods = ForgeTests.first("stickSteel");
-            heads.stackSize = 16;
-            in.insert(heads, false);
-            if (rings != null) {
-                rings.stackSize = 16;
-                in.insert(rings, false);
+            for (int warm = 0; warm < 40; warm++) { // runs untimed first: a server in play is warm
+                fill(in);
+                f.work(w.getTotalWorldTime() + warm);
+                f.finishNow();
             }
-            if (rods != null) {
-                rods.stackSize = 16;
-                in.insert(rods, false);
-            }
+            fill(in);
             long a = System.nanoTime();
             f.work(w.getTotalWorldTime());
             double run = (System.nanoTime() - a) / 1e6;
@@ -256,7 +270,7 @@ final class GrandForgeTests {
                     + " ms; 16 forges: "
                     + String.format("%.4f", perTick)
                     + " ms a tick");
-            check(f.steps == 16, "16 tools started in one run (" + f.steps + ")");
+            check(f.steps == 41 * 16, "16 tools started in each run (" + f.steps + " in 41)");
             check(
                 perTick < 0.1,
                 "16 forges at 16 parallels cost under 0.1 ms a tick (" + String.format("%.4f", perTick) + ")");

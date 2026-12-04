@@ -130,10 +130,10 @@ Each check logs `[ValierMagic SelfTest] PASS|FAIL`, each step a `SUMMARY` line, 
 Results are in `docs/`.
 
 ## Release build
-1. `VERSION=1.6.0 gradlew spotlessApply build` (JDK 25 as JAVA_HOME). The release jar is
-   `build/libs/valiermagic-1.6.0.jar`; it leaves the dev client out (its screenshots, wiki dump and stand-in items),
+1. `VERSION=1.7.0 gradlew spotlessApply build` (JDK 25 as JAVA_HOME). The release jar is
+   `build/libs/valiermagic-1.7.0.jar`; it leaves the dev client out (its screenshots, wiki dump and stand-in items),
    which only the `-dev` jar keeps for `runClient`.
-2. `python -I tools/check_release_jar.py build/libs/valiermagic-1.6.0.jar`: no dev class, the licence and provenance
+2. `python -I tools/check_release_jar.py build/libs/valiermagic-1.7.0.jar`: no dev class, the licence and provenance
    files inside, the version in `mcmod.info`.
 3. `python -I tools/check_provenance.py`: every shipped file has a recorded origin.
 4. Run the self-tests on the test server with that same jar, then hand it over for installing.

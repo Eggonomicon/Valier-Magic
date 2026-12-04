@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.6.0
+title: Installing Valier Magic 1.7.0
 ages: [steam]
 systems: [world]
 ---
@@ -42,6 +42,18 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.7.0** (from 1.6.x, replace the jar; players must update their client too, it adds items and blocks):
+[Forgecraft](/pages/hybrid/forgecraft.html).
+- **Pieces from parts:** [forged armour](/pages/hybrid/forged-armour.html), shields, bows and crossbows, a felling axe
+  and a scythe.
+- **Armour on GT's frame curve:** a full set takes off 60% at Steam, rising with the plating's age to 100% from UHV,
+  never past GT's Mechanical Armor frames. From HV it needs Armour Braces that cost what GT's frames cost.
+- **The Confluence Plate** moves onto the same curve and takes the same braces.
+- **Metal traits and mastery:** a trait for every GT metal from its GT data, and mastery marks chosen at the Dawnstone
+  Anvil.
+- **The [Grand Forge](/pages/hybrid/grand-forge.html)** (HV), and sealed linings that answer GT's hazard check.
+- **New:** a quest chapter (Valier Magic: Forgecraft) and a Codex tab. Config category `forgecraft`.
 
 **1.6.0** (from 1.5.x, replace the jar; players must update their client too, it adds an item): the
 [Delving Wand](/pages/hybrid/delving-wand.html), a mining wand with shapes (vein, line, tunnels, stairs, flat layer),

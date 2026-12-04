@@ -63,7 +63,8 @@ public class ClientProxy extends CommonProxy {
             .register(com.valier.magic.confluence.delving.client.DelvingClient.INSTANCE);
         if (Boolean.getBoolean("valiermagic.devclient")) {
             for (String c : new String[] { "com.valier.magic.confluence.client.ConfluenceDevShots",
-                "com.valier.magic.confluence.delving.client.DelvingDevShots" }) {
+                "com.valier.magic.confluence.delving.client.DelvingDevShots",
+                "com.valier.magic.forgecraft.client.ForgeDevShots" }) {
                 try {
                     Class.forName(c)
                         .getMethod("add")

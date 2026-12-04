@@ -60,8 +60,12 @@ public final class ForgeEvents {
         long t0 = Cost.start();
         EntityPlayer p = e.player;
         for (ItemStack s : p.inventory.armorInventory) {
-            if (!ForgedGear.isArmour(s) || ForgedGear.isBroken(s)) continue;
-            PieceStats st = ForgedGear.stats(s);
+            if (!ForgedGear.isArmour(s)) continue;
+            PieceStats st = ForgedGear.stats(s); // looked up once a piece
+            if (st == null || st.actives.isEmpty()
+                || ForgedGear.tag(s)
+                    .getBoolean(ForgedGear.BROKEN))
+                continue;
             for (ToolStats.Active a : st.actives) a.effect.tick(p, s, true, a.power);
             armourTicks++;
         }
@@ -99,7 +103,7 @@ public final class ForgeEvents {
     private void defend(EntityPlayer p, LivingHurtEvent e) {
         float dmg = e.ammount;
         // the shield, raised, takes its share of a blow from the front (vanilla halves a blocked blow after this)
-        ItemStack held = p.getItemInUse();
+        ItemStack held = p.isUsingItem() ? p.getCurrentEquippedItem() : null; // the item in use is the held one
         if (held != null && ForgedGear.piece(held) == ForgedGear.SHIELD
             && !e.source.isUnblockable()
             && fromFront(p, e.source)) {
@@ -116,7 +120,7 @@ public final class ForgeEvents {
                 Entity from = e.source.getEntity();
                 if (parry > 0 && from instanceof EntityLivingBase att
                     && e.source.getSourceOfDamage() == att
-                    && p.getItemInUseDuration() <= 10
+                    && useTicks(p, held) <= 10
                     && pvpAllows(p, att)) {
                     att.attackEntityFrom(DamageSource.causeThornsDamage(p), (float) (before * parry));
                     parries++;
@@ -124,9 +128,7 @@ public final class ForgeEvents {
             }
         }
         // a sword's Parry: a well-timed sword block hands a share of the blow back
-        if (held != null && ForgedTools.kind(held) == 3
-            && !e.source.isUnblockable()
-            && p.getItemInUseDuration() <= 10) {
+        if (held != null && ForgedTools.kind(held) == 3 && !e.source.isUnblockable() && useTicks(p, held) <= 10) {
             double parry = Mastery.parry(Mastery.power(held, Mastery.PARRY));
             Entity from = e.source.getEntity();
             if (parry > 0 && from instanceof EntityLivingBase att
@@ -148,6 +150,20 @@ public final class ForgeEvents {
         }
         if (any && ashen > 0 && e.source.isFireDamage()) dmg *= 1 - 0.1f * ashen;
         e.ammount = Math.max(0, dmg);
+    }
+
+    /**
+     * Ticks the player has held the item in use (getItemInUseDuration is client-only in 1.7.10, so the server reads
+     * the count left).
+     */
+    static int useTicks(EntityPlayer p, ItemStack held) {
+        if (held == null || !p.isUsingItem()) return Integer.MAX_VALUE;
+        try {
+            int left = ReflectionHelper.getPrivateValue(EntityPlayer.class, p, "field_71072_f", "itemInUseCount");
+            return held.getMaxItemUseDuration() - left;
+        } catch (Throwable t) {
+            return Integer.MAX_VALUE;
+        }
     }
 
     /** PvP: a mark hands a blow back to a player only where PvP is on. */

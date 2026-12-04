@@ -38,7 +38,7 @@ Ember, Starlight and Confluence tabs.
 
 ## Where to start
 
-1. [Install Valier Magic 1.6.0](/guides/install.html): the download, and what players and server operators do.
+1. [Install Valier Magic 1.7.0](/guides/install.html): the download, and what players and server operators do.
 2. [Getting started](/guides/getting-started.html): the book, the research map, the quest line and what to build first.
 3. [Your first ember](/guides/first-ember.html) in the Steam Age.
 4. [Your first starlight](/guides/first-starlight.html) at LV.

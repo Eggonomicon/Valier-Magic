@@ -33,6 +33,7 @@ A **Forge Pattern** in an input bus sets its work. It is not used up.
 | Fold | folds a head, plating, shield plate or limbs once (starlight from the lens hatch) |
 
 - **Parallels:** the core's tier sets how many it does at once: 1 at HV, 2 at IV, 4 at LuV, 8 at ZPM, 16 at UEV.
+- **Time:** a run takes 5 seconds (config `forgeTicks`), whatever its parallels.
 - **Ember:** each step costs 200 ember. A fold costs 2,000 ember and 400 starlight, 1.6 times more for each grade the
   part already has.
 - **Limits:** Eternal stays the Celestial Altar's step, and mastery is only earned by use.

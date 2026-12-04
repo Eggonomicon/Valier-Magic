@@ -1,0 +1,206 @@
+package com.valier.magic.forgecraft.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.monster.EntitySkeleton;
+import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.WorldServer;
+
+import com.valier.magic.client.dev.DevClient;
+import com.valier.magic.client.dev.DevShots;
+import com.valier.magic.confluence.athanor.AthanorContent;
+import com.valier.magic.confluence.athanor.AthanorShape;
+import com.valier.magic.embers.forged.ForgedTools;
+import com.valier.magic.embers.forged.ToolParts;
+import com.valier.magic.forgecraft.ForgeAges;
+import com.valier.magic.forgecraft.ForgeContent;
+import com.valier.magic.forgecraft.ForgedGear;
+import com.valier.magic.forgecraft.ItemBrace;
+import com.valier.magic.forgecraft.ItemForgedAmmo;
+import com.valier.magic.forgecraft.ItemLining;
+import com.valier.magic.forgecraft.Mastery;
+
+/**
+ * Forgecraft's dev-client screenshots (1.7; left out of the release jar): forged armour worn by mobs in four metals
+ * (the worn tint and brass trims), a shield and a bow in hand, the Grand Forge built with its hatches, tooltips, the
+ * Forgecraft creative tab and an armour brace's assembler page in NEI (its recipe copied from GT's frame).
+ */
+public final class ForgeDevShots {
+
+    private ForgeDevShots() {}
+
+    static ItemStack piece(int p, String face, String other, int grade, int brace, int lining) {
+        ItemStack f = ToolParts.make(ForgedGear.faceKind(p), face);
+        f.getTagCompound()
+            .setInteger(ToolParts.GRADE, grade);
+        ItemStack s;
+        if (ForgedGear.isArmourPiece(p)) {
+            s = ForgedGear.armour(f, ItemLining.of(lining), ToolParts.make(ToolParts.FITTINGS, other));
+            if (s != null && brace > 0) ForgedGear.tag(s)
+                .setInteger(ForgedGear.BRACE, brace);
+        } else s = ForgedGear.sample(p, face, other);
+        return s;
+    }
+
+    static void dress(EntityLiving e, String metal, String fittings, int lining) {
+        for (int t = 0; t < 4; t++) e.setCurrentItemOrArmor(4 - t, piece(t, metal, fittings, 2, 4, lining));
+        e.func_110163_bv(); // stays
+        e.getEntityAttribute(SharedMonsterAttributes.movementSpeed)
+            .setBaseValue(0);
+    }
+
+    public static void add() {
+        DevClient.add(new DevClient.Shot() {
+
+            @Override
+            public String file() {
+                return "wiki-forge-1-armour.png";
+            }
+
+            @Override
+            public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+                w.setWorldTime(6000);
+                for (int dz = -5; dz <= 5; dz++)
+                    for (int dy = 0; dy < 4; dy++) w.setBlock(x + 9, y + dy, z + dz, Blocks.stonebrick);
+                String[][] sets = { { "Bronze", "Bronze", "0" }, { "Steel", "Brass", "2" },
+                    { "Titanium", "Steel", "3" }, { "Gold", "Silver", "6" } };
+                for (int i = 0; i < sets.length; i++) {
+                    EntityZombie zb = new EntityZombie(w);
+                    zb.setLocationAndAngles(x + 6.5, y, z - 3.5 + 2.4 * i, 90F, 0F);
+                    zb.rotationYawHead = 90F;
+                    dress(zb, sets[i][0], sets[i][1], Integer.parseInt(sets[i][2]));
+                    if (i == 1) zb.setCurrentItemOrArmor(0, ForgedGear.sample(ForgedGear.SHIELD, "Steel", "Steel"));
+                    if (i == 2) zb.setCurrentItemOrArmor(
+                        0,
+                        ForgedTools.make(ToolParts.HEAD_FELLING, "Titanium", "Steel", "Steel"));
+                    w.spawnEntityInWorld(zb);
+                }
+                EntitySkeleton sk = new EntitySkeleton(w);
+                sk.setLocationAndAngles(x + 4.5, y, z + 4.5, 120F, 0F);
+                dress(sk, "StainlessSteel", "Steel", 0);
+                sk.setCurrentItemOrArmor(0, ForgedGear.sample(ForgedGear.BOW, "StainlessSteel", "Steel"));
+                w.spawnEntityInWorld(sk);
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                DevClient.camera(mc, x + 0.5, y + 1.9, z + 0.5, -90F, 10F);
+                return t >= 80;
+            }
+        });
+        DevClient.add(new DevClient.Shot() {
+
+            @Override
+            public String file() {
+                return "wiki-forge-2-grand-forge.png";
+            }
+
+            @Override
+            public void build(WorldServer w, EntityPlayerMP player, int x, int y, int z) {
+                w.setWorldTime(6000);
+                int cx = x + 4, cz = z;
+                // facing west (4): the forge lies east of its controller, which looks at the camera
+                w.setBlock(cx, y, cz, ForgeContent.forgeController, 4, 3);
+                int n = 0;
+                for (AthanorShape.Cell c : AthanorShape.cells(false)) {
+                    int[] o = AthanorShape.offset(c, 4);
+                    int bx = cx + o[0], by = y + o[1], bz = cz + o[2];
+                    if (c.part == AthanorShape.Part.AIR) w.setBlock(bx, by, bz, ForgeContent.forgeCore, 2, 3);
+                    else if (c.u == 0 && c.b == 0 && n < 2)
+                        w.setBlock(bx, by, bz, AthanorContent.hatch, new int[] { 0, 1 }[n++], 3);
+                    else if (c.u == 1 && c.b == 0 && c.r == 1) w.setBlock(bx, by, bz, AthanorContent.hatch, 4, 3);
+                    else w.setBlock(bx, by, bz, ForgeContent.forgeCasing, 0, 3);
+                }
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                DevClient.camera(mc, x + 0.5, y + 2.6, z - 2.5, -60F, 22F);
+                return t >= 60;
+            }
+        });
+        DevClient.add(DevShots.tooltip("wiki-item-forged_chestplate.png", () -> {
+            ItemStack s = piece(ForgedGear.CHEST, "StainlessSteel", "Steel", 2, ForgeAges.BRACE_HV, ItemLining.BIO);
+            Mastery.add(s, 140);
+            return s;
+        }));
+        DevClient.add(
+            DevShots.tooltip("wiki-item-forged_shield.png", () -> piece(ForgedGear.SHIELD, "Steel", "Steel", 1, 0, 0)));
+        DevClient.add(
+            DevShots.tooltip("wiki-item-forged_bow.png", () -> piece(ForgedGear.BOW, "Aluminium", "Steel", 0, 0, 0)));
+        DevClient.add(DevShots.tooltip("wiki-item-forged_crossbow.png", () -> {
+            ItemStack s = piece(ForgedGear.CROSSBOW, "StainlessSteel", "Steel", 0, 0, 0);
+            if (s != null) ForgedGear.tag(s)
+                .setTag(
+                    ForgedGear.LOADED,
+                    ItemForgedAmmo.of(ItemForgedAmmo.BOLT, "Steel", 1)
+                        .writeToNBT(new net.minecraft.nbt.NBTTagCompound()));
+            return s;
+        }));
+        DevClient.add(
+            DevShots.tooltip(
+                "wiki-item-forged_felling_axe.png",
+                () -> ForgedTools.make(ToolParts.HEAD_FELLING, "Steel", "Steel", "Steel")));
+        DevClient.add(DevShots.tooltip("wiki-item-armour_brace.png", () -> ItemBrace.of(ForgeAges.BRACE_UHV)));
+        DevClient.add(new DevClient.Shot() {
+
+            @Override
+            public String file() {
+                return "wiki-forge-3-creative-tab.png";
+            }
+
+            @Override
+            public boolean needsScene() {
+                return false;
+            }
+
+            @Override
+            public boolean hideGui() {
+                return false;
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 2) DevClient.creativeTab(mc, ForgeContent.TAB);
+                if (t == 6) DevClient.mouse(mc, 2, 2);
+                return t >= 20;
+            }
+        });
+        DevClient.add(new DevClient.Shot() {
+
+            @Override
+            public String file() {
+                return "wiki-forge-4-nei-brace.png";
+            }
+
+            @Override
+            public boolean needsScene() {
+                return false;
+            }
+
+            @Override
+            public boolean hideGui() {
+                return false;
+            }
+
+            @Override
+            public boolean client(Minecraft mc, int t, int x, int y, int z) {
+                if (t == 2) DevClient.creativeTab(mc, ForgeContent.TAB);
+                if (t == 6) {
+                    try {
+                        codechicken.nei.recipe.GuiCraftingRecipe
+                            .openRecipeGui("item", ItemBrace.of(ForgeAges.BRACE_HV));
+                    } catch (Throwable e) {
+                        DevClient.log("forge NEI page: " + e);
+                    }
+                }
+                if (t == 8) DevClient.mouse(mc, 2, 2);
+                return t >= 24;
+            }
+        });
+    }
+}
