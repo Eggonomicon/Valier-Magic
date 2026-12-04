@@ -1,0 +1,889 @@
+{
+ "texture": [
+  128,
+  64
+ ],
+ "sheet": "robed",
+ "pivots": {
+  "front_panel": {
+   "parent": "body",
+   "at": [
+    0,
+    11.6,
+    -2.6
+   ],
+   "swing": "front"
+  },
+  "back_panel": {
+   "parent": "body",
+   "at": [
+    0,
+    11.6,
+    2.6
+   ],
+   "swing": "back"
+  }
+ },
+ "parts": [
+  {
+   "name": "hat_brim",
+   "slot": 0,
+   "layer": "cloth",
+   "parent": "head",
+   "box": [
+    -8,
+    -7.4,
+    -8,
+    16,
+    1,
+    16
+   ],
+   "inflate": 0.0,
+   "uv": [
+    0,
+    0
+   ],
+   "mirror": false
+  },
+  {
+   "name": "hat_band",
+   "slot": 0,
+   "layer": "cloth",
+   "parent": "head",
+   "box": [
+    -4.5,
+    -9.6,
+    -4.5,
+    9,
+    3,
+    9
+   ],
+   "inflate": 0.25,
+   "uv": [
+    12,
+    17
+   ],
+   "mirror": false
+  },
+  {
+   "name": "hat_cone1",
+   "slot": 0,
+   "layer": "cloth",
+   "parent": "head",
+   "box": [
+    -3.5,
+    -12.4,
+    -3.5,
+    7,
+    3,
+    7
+   ],
+   "inflate": 0.15,
+   "uv": [
+    32,
+    31
+   ],
+   "mirror": false
+  },
+  {
+   "name": "hat_cone2",
+   "slot": 0,
+   "layer": "cloth",
+   "parent": "head",
+   "box": [
+    -2.5,
+    -15,
+    -2.2,
+    5,
+    3,
+    5
+   ],
+   "inflate": 0.1,
+   "uv": [
+    0,
+    51
+   ],
+   "mirror": false,
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    -12.4,
+    0
+   ]
+  },
+  {
+   "name": "hat_cone3",
+   "slot": 0,
+   "layer": "cloth",
+   "parent": "head",
+   "box": [
+    -1.5,
+    -17.2,
+    -0.6,
+    3,
+    3,
+    3
+   ],
+   "inflate": 0.05,
+   "uv": [
+    74,
+    51
+   ],
+   "mirror": false,
+   "rot": [
+    -24,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    -12.4,
+    0
+   ]
+  },
+  {
+   "name": "hat_tip",
+   "slot": 0,
+   "layer": "cloth",
+   "parent": "head",
+   "box": [
+    -0.5,
+    -19.2,
+    0.8,
+    1,
+    2,
+    1
+   ],
+   "inflate": 0.05,
+   "uv": [
+    6,
+    59
+   ],
+   "mirror": false,
+   "rot": [
+    -36,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    -12.4,
+    0
+   ]
+  },
+  {
+   "name": "robe",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "body",
+   "box": [
+    -4,
+    0,
+    -2,
+    8,
+    12,
+    4
+   ],
+   "inflate": 1.0,
+   "uv": [
+    96,
+    0
+   ],
+   "mirror": false
+  },
+  {
+   "name": "breast",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    -3,
+    1,
+    -3.7,
+    6,
+    6,
+    1
+   ],
+   "inflate": 0.2,
+   "uv": [
+    36,
+    51
+   ],
+   "mirror": false
+  },
+  {
+   "name": "mantle",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "body",
+   "box": [
+    -5,
+    -0.6,
+    -3.2,
+    10,
+    4,
+    6
+   ],
+   "inflate": 0.55,
+   "uv": [
+    0,
+    31
+   ],
+   "mirror": false
+  },
+  {
+   "name": "brooch",
+   "slot": 1,
+   "layer": "trim",
+   "parent": "body",
+   "box": [
+    -1,
+    0.2,
+    -4.4,
+    2,
+    2,
+    1
+   ],
+   "inflate": 0.2,
+   "uv": [
+    0,
+    59
+   ],
+   "mirror": false
+  },
+  {
+   "name": "mantle_back",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "body",
+   "box": [
+    -4.5,
+    2.2,
+    2.7,
+    9,
+    9,
+    1
+   ],
+   "inflate": 0.3,
+   "uv": [
+    60,
+    31
+   ],
+   "mirror": false,
+   "rot": [
+    7,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    2.2,
+    3.2
+   ]
+  },
+  {
+   "name": "belt",
+   "slot": 1,
+   "layer": "leather",
+   "parent": "body",
+   "box": [
+    -4,
+    9.4,
+    -2,
+    8,
+    2,
+    4
+   ],
+   "inflate": 1.25,
+   "uv": [
+    50,
+    51
+   ],
+   "mirror": false
+  },
+  {
+   "name": "pouch",
+   "slot": 1,
+   "layer": "leather",
+   "parent": "body",
+   "box": [
+    4.3,
+    9.8,
+    -1.5,
+    2,
+    3,
+    3
+   ],
+   "inflate": 0.2,
+   "uv": [
+    86,
+    51
+   ],
+   "mirror": false
+  },
+  {
+   "name": "sleeve",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "right_arm",
+   "box": [
+    -3,
+    -2,
+    -2,
+    4,
+    8,
+    4
+   ],
+   "inflate": 0.6,
+   "uv": [
+    72,
+    17
+   ],
+   "mirror": false
+  },
+  {
+   "name": "sleeve_l",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "left_arm",
+   "box": [
+    -1,
+    -2,
+    -2,
+    4,
+    8,
+    4
+   ],
+   "inflate": 0.6,
+   "uv": [
+    72,
+    17
+   ],
+   "mirror": true
+  },
+  {
+   "name": "bell",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "right_arm",
+   "box": [
+    -3.5,
+    5.6,
+    -2.5,
+    5,
+    5,
+    5
+   ],
+   "inflate": 0.45,
+   "uv": [
+    80,
+    31
+   ],
+   "mirror": false
+  },
+  {
+   "name": "bell_l",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "left_arm",
+   "box": [
+    -1.5,
+    5.6,
+    -2.5,
+    5,
+    5,
+    5
+   ],
+   "inflate": 0.45,
+   "uv": [
+    80,
+    31
+   ],
+   "mirror": true
+  },
+  {
+   "name": "lame1",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "right_arm",
+   "box": [
+    -4.6,
+    -3.6,
+    -3.5,
+    6,
+    2,
+    7
+   ],
+   "inflate": 0.2,
+   "uv": [
+    18,
+    41
+   ],
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    -4
+   ],
+   "pivot": [
+    1.4000000000000004,
+    -2.6,
+    0
+   ]
+  },
+  {
+   "name": "lame1_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "left_arm",
+   "box": [
+    -1.4000000000000004,
+    -3.6,
+    -3.5,
+    6,
+    2,
+    7
+   ],
+   "inflate": 0.2,
+   "uv": [
+    18,
+    41
+   ],
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    4
+   ],
+   "pivot": [
+    -1.4000000000000004,
+    -2.6,
+    0
+   ]
+  },
+  {
+   "name": "lame2",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "right_arm",
+   "box": [
+    -4.8,
+    -2.0,
+    -3.5,
+    6,
+    2,
+    7
+   ],
+   "inflate": 0.2,
+   "uv": [
+    44,
+    41
+   ],
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    -9
+   ],
+   "pivot": [
+    1.2000000000000002,
+    -1.0,
+    0
+   ]
+  },
+  {
+   "name": "lame2_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "left_arm",
+   "box": [
+    -1.2000000000000002,
+    -2.0,
+    -3.5,
+    6,
+    2,
+    7
+   ],
+   "inflate": 0.2,
+   "uv": [
+    44,
+    41
+   ],
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    9
+   ],
+   "pivot": [
+    -1.2000000000000002,
+    -1.0,
+    0
+   ]
+  },
+  {
+   "name": "lame3",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "right_arm",
+   "box": [
+    -5.0,
+    -0.3999999999999999,
+    -3.5,
+    6,
+    2,
+    7
+   ],
+   "inflate": 0.2,
+   "uv": [
+    70,
+    41
+   ],
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    -14
+   ],
+   "pivot": [
+    1.0,
+    0.6000000000000001,
+    0
+   ]
+  },
+  {
+   "name": "lame3_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "left_arm",
+   "box": [
+    -1.0,
+    -0.3999999999999999,
+    -3.5,
+    6,
+    2,
+    7
+   ],
+   "inflate": 0.2,
+   "uv": [
+    70,
+    41
+   ],
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    14
+   ],
+   "pivot": [
+    -1.0,
+    0.6000000000000001,
+    0
+   ]
+  },
+  {
+   "name": "skirt_front",
+   "slot": 2,
+   "layer": "cloth",
+   "parent": "front_panel",
+   "box": [
+    -4,
+    0,
+    -0.5,
+    8,
+    9,
+    1
+   ],
+   "inflate": 0.3,
+   "uv": [
+    100,
+    31
+   ],
+   "mirror": false
+  },
+  {
+   "name": "skirt_strip",
+   "slot": 2,
+   "layer": "cloth",
+   "parent": "front_panel",
+   "box": [
+    -1.5,
+    0,
+    -1.2,
+    3,
+    10,
+    1
+   ],
+   "inflate": 0.15,
+   "uv": [
+    104,
+    17
+   ],
+   "mirror": false
+  },
+  {
+   "name": "skirt_back",
+   "slot": 2,
+   "layer": "cloth",
+   "parent": "back_panel",
+   "box": [
+    -4,
+    0,
+    -0.5,
+    8,
+    9,
+    1
+   ],
+   "inflate": 0.3,
+   "uv": [
+    0,
+    41
+   ],
+   "mirror": false
+  },
+  {
+   "name": "skirt_side",
+   "slot": 2,
+   "layer": "cloth",
+   "parent": "right_leg",
+   "box": [
+    -3.3,
+    -0.5,
+    -2.5,
+    1,
+    9,
+    5
+   ],
+   "inflate": 0.25,
+   "uv": [
+    0,
+    17
+   ],
+   "mirror": false
+  },
+  {
+   "name": "skirt_side_l",
+   "slot": 2,
+   "layer": "cloth",
+   "parent": "left_leg",
+   "box": [
+    2.3,
+    -0.5,
+    -2.5,
+    1,
+    9,
+    5
+   ],
+   "inflate": 0.25,
+   "uv": [
+    0,
+    17
+   ],
+   "mirror": true
+  },
+  {
+   "name": "greave",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2,
+    5,
+    -2,
+    4,
+    7,
+    4
+   ],
+   "inflate": 0.6,
+   "uv": [
+    88,
+    17
+   ],
+   "mirror": false
+  },
+  {
+   "name": "greave_l",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -2,
+    5,
+    -2,
+    4,
+    7,
+    4
+   ],
+   "inflate": 0.6,
+   "uv": [
+    88,
+    17
+   ],
+   "mirror": true
+  },
+  {
+   "name": "sabaton",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2,
+    9,
+    -2,
+    4,
+    3,
+    4
+   ],
+   "inflate": 1.0,
+   "uv": [
+    20,
+    51
+   ],
+   "mirror": false
+  },
+  {
+   "name": "sabaton_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -2,
+    9,
+    -2,
+    4,
+    3,
+    4
+   ],
+   "inflate": 1.0,
+   "uv": [
+    20,
+    51
+   ],
+   "mirror": true
+  },
+  {
+   "name": "toe",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2,
+    10.5,
+    -4.6,
+    4,
+    2,
+    2
+   ],
+   "inflate": 0.5,
+   "uv": [
+    112,
+    51
+   ],
+   "mirror": false
+  },
+  {
+   "name": "toe_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -2,
+    10.5,
+    -4.6,
+    4,
+    2,
+    2
+   ],
+   "inflate": 0.5,
+   "uv": [
+    112,
+    51
+   ],
+   "mirror": true
+  },
+  {
+   "name": "toe_tip",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -1,
+    11.2,
+    -5.9,
+    2,
+    1,
+    1
+   ],
+   "inflate": 0.25,
+   "uv": [
+    10,
+    59
+   ],
+   "mirror": false
+  },
+  {
+   "name": "toe_tip_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -1,
+    11.2,
+    -5.9,
+    2,
+    1,
+    1
+   ],
+   "inflate": 0.25,
+   "uv": [
+    10,
+    59
+   ],
+   "mirror": true
+  },
+  {
+   "name": "ankle",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2,
+    8.4,
+    -2,
+    4,
+    1,
+    4
+   ],
+   "inflate": 1.12,
+   "uv": [
+    96,
+    51
+   ],
+   "mirror": false
+  },
+  {
+   "name": "ankle_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -2,
+    8.4,
+    -2,
+    4,
+    1,
+    4
+   ],
+   "inflate": 1.12,
+   "uv": [
+    96,
+    51
+   ],
+   "mirror": true
+  }
+ ]
+}

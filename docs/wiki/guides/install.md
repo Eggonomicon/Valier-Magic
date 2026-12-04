@@ -44,7 +44,7 @@ Circles: new blocks and items, a second quest chapter (added at start, as the fi
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
 
 **1.7.1** (from 1.7.0, replace the jar; players must update their client too, it adds 3D armour models):
-- **Two cuts for forged armour:** Knight plate and Robed, each a 3D model coloured by its plating, fittings and lining,
+- **Three cuts for forged armour:** Knight plate, Robed and Mage, each a 3D model coloured by its plating, fittings and lining,
   chosen with an Armour Cut pattern at the Dawnstone Anvil. The cut is only the look.
 - **Layering (MV)** and cores in chestplates (ZPM, UHV, and the UXV Last Plate).
 - **The late plates:** timeless Transcendent Sunsteel plates (UIV), and SpaceTime plates that count for Worldline

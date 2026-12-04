@@ -15,7 +15,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * {@code valiermagic:armour_cut} (damage value = the cut: 0 Knight, 1 Robed), 1.7.1: beside a forged armour piece on
+ * {@code valiermagic:armour_cut} (damage value = the cut: 0 Knight, 1 Robed, 2 Mage), 1.7.1: beside a forged armour
+ * piece on
  * the
  * Dawnstone Anvil, a strike gives the piece that cut. It is not used up. The cut is only the look: protection, wear and
  * everything else stay as they were.

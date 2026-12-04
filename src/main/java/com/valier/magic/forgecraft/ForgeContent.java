@@ -177,7 +177,8 @@ public final class ForgeContent {
 
     /** The wool lining (Steam) and the Ashen lining (EV, from Ashen Cloth); sealed linings are the platform's. */
     static void linings() {
-        // 1.7.1: the armour cuts, paper patterns: Knight (an iron plate's outline), Robed (a cloth's)
+        // 1.7.1: the armour cuts, paper patterns: Knight (an iron plate's outline), Robed (a cloth's), Mage (a
+        // feather's)
         GameRegistry.addRecipe(
             new ShapedOreRecipe(
                 ItemArmourCut.of(ForgedGear.CUT_KNIGHT),
@@ -198,6 +199,16 @@ public final class ForgeContent {
                 Items.paper,
                 'W',
                 "blockWool"));
+        GameRegistry.addRecipe( // Mage: Robed's robe under a wide hat (a feather's outline)
+            new ShapedOreRecipe(
+                ItemArmourCut.of(ForgedGear.CUT_MAGE),
+                " P ",
+                "PFP",
+                " P ",
+                'P',
+                Items.paper,
+                'F',
+                Items.feather));
         GameRegistry.addRecipe(
             new ShapedOreRecipe(ItemLining.of(ItemLining.WOOL), "S S", "WWW", 'S', Items.string, 'W', "blockWool"));
         Item ashen = com.valier.magic.embers.ev.EvContent.ashenCloth;

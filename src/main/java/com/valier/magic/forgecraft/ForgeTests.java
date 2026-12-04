@@ -698,6 +698,11 @@ public final class ForgeTests {
                 ForgedGear.clothColour(dyed) == net.minecraft.item.ItemDye.field_150922_c[4]
                     && anvil.getStackInSlot(TileDawnstoneAnvil.MATERIAL) == null,
                 "a dye recolours the cloth and is used up");
+            ItemStack mage = strike(dyed, ItemArmourCut.of(ForgedGear.CUT_MAGE), null, false);
+            check(
+                ForgedGear.cut(mage) == ForgedGear.CUT_MAGE
+                    && ForgedGear.clothColour(mage) == ForgedGear.clothColour(dyed),
+                "the Mage pattern makes it Mage and keeps its dyed cloth");
             check(
                 ForgedGear.clothColour(set("Steel", 0, 0)[2]) != ForgedGear.clothColour(lined(ItemLining.BIO)),
                 "each lining gives the cloth its own colour");
@@ -784,6 +789,13 @@ public final class ForgeTests {
                 th = m.getAsJsonArray("texture")
                     .get(1)
                     .getAsInt();
+            String sheet = m.has("sheet") ? m.get("sheet")
+                .getAsString() : cut;
+            boolean art = true;
+            for (String layer : new String[] { "metal", "cloth", "trim", "detail" })
+                art &= ForgeTests.class.getResource(
+                    "/assets/valiermagic/textures/models/armor/forgecraft/" + sheet + "_" + layer + ".png") != null;
+            check(art, "the " + cut + " model's sheets (" + sheet + "_metal, _cloth, _trim, _detail) are in the jar");
             int[] perSlot = new int[4];
             boolean fits = true, pivots = true;
             com.google.gson.JsonObject pv = m.getAsJsonObject("pivots");

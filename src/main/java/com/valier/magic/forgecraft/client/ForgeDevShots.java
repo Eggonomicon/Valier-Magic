@@ -46,13 +46,18 @@ public final class ForgeDevShots {
         return s;
     }
 
-    /** 1.7.1: the four outfits of the cut screenshots: {plating, fittings, lining, dye (or -1)}. */
-    static final Object[][] OUTFITS = { { "Bronze", "Brass", ItemLining.WOOL, -1 },
-        { "Steel", "Steel", ItemLining.BIO, -1 }, { "Astralite", "Gold", ItemLining.FROST, -1 },
-        { "CosmicSunsteel", "Brass", ItemLining.WOOL, 0x7A3BA8 } };
+    /**
+     * 1.7.1: the four colourways of the cut screenshots (crimson and gold, navy and copper, black and silver, moss and
+     * bronze; the copper is Dawnstone, as copper has no forged fittings): {plating, fittings, lining, dye (or -1)}.
+     */
+    static final Object[][] OUTFITS = { { "Steel", "Gold", ItemLining.WOOL, 0x8E1C26 },
+        { "Steel", "Dawnstone", ItemLining.WOOL, 0x1E2B4F }, { "Iron", "Silver", ItemLining.WOOL, 0x1C1A1E },
+        { "Iron", "Bronze", ItemLining.WOOL, 0x4B5B2C } };
 
     static ItemStack outfit(int type, Object[] o, int cut) {
-        String fit = com.valier.magic.embers.forged.ForgedMaterials.known((String) o[1]) ? (String) o[1] : "Bronze";
+        boolean known = com.valier.magic.embers.forged.ForgedMaterials.known((String) o[1]);
+        if (!known) DevClient.log("armour171: no forged fittings of " + o[1] + ", Bronze instead");
+        String fit = known ? (String) o[1] : "Bronze";
         ItemStack s = piece(type, (String) o[0], fit, 2, 4, (Integer) o[2]);
         if (s == null) return null;
         ForgedGear.setCut(s, cut);

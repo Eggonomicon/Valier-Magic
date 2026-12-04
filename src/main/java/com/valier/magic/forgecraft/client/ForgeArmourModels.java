@@ -12,7 +12,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * The forged-armour models by cut and slot (1.7.1), built the first time a cut is drawn, and their tints set from the
- * piece just before each draw: metal from the plating, cloth from the lining or a dye, trim from the fittings.
+ * piece just before each draw: metal from the plating, cloth from the lining or a dye, trim from the fittings; detail
+ * and glow untinted.
  */
 @SideOnly(Side.CLIENT)
 public final class ForgeArmourModels {
@@ -37,7 +38,7 @@ public final class ForgeArmourModels {
         }
         ForgeArmourModel model = m[Math.max(0, Math.min(3, slot))];
         tint(model.colours, s);
-        model.clothSheet = clothSheet(cut, ForgedGear.lining(s));
+        model.clothSheet = clothSheet(cut, model.sheet, ForgedGear.lining(s));
         return model;
     }
 
@@ -47,8 +48,10 @@ public final class ForgeArmourModels {
         "valiermagic",
         "none");
 
-    /** The lining's cloth pattern sheet for a cut ({@code <cut>_cloth_<lining>.png}), or null to use the plain one. */
-    static net.minecraft.util.ResourceLocation clothSheet(int cut, int lining) {
+    /**
+     * The lining's cloth pattern sheet for a cut ({@code <sheet>_cloth_<lining>.png}), or null to use the plain one.
+     */
+    static net.minecraft.util.ResourceLocation clothSheet(int cut, String sheet, int lining) {
         if (lining < 0 || lining >= com.valier.magic.forgecraft.ItemLining.TYPES) return null;
         if (CLOTH[cut] == null)
             CLOTH[cut] = new net.minecraft.util.ResourceLocation[com.valier.magic.forgecraft.ItemLining.TYPES];
@@ -56,7 +59,7 @@ public final class ForgeArmourModels {
         if (r == null) {
             r = new net.minecraft.util.ResourceLocation(
                 "valiermagic",
-                "textures/models/armor/forgecraft/" + ForgedGear.CUT_NAMES[cut]
+                "textures/models/armor/forgecraft/" + sheet
                     + "_cloth_"
                     + com.valier.magic.forgecraft.ItemLining.NAMES[lining]
                     + ".png");
@@ -72,7 +75,7 @@ public final class ForgeArmourModels {
         return r == NONE ? null : r;
     }
 
-    /** The four layer tints for a piece: metal, cloth, trim, detail (a broken piece looks dull). */
+    /** The layer tints for a piece: metal, cloth, trim, detail, glow (a broken piece looks dull). */
     public static void tint(int[] out, ItemStack s) {
         PieceStats st = ForgedGear.stats(s);
         int metal = st == null ? 0xC0C0C0 : ForgedMaterials.renderColour(st.face);
@@ -81,6 +84,7 @@ public final class ForgeArmourModels {
         out[ForgeArmourModel.CLOTH] = ForgedGear.clothColour(s);
         out[ForgeArmourModel.TRIM] = trim;
         out[ForgeArmourModel.DETAIL] = 0xFFFFFF;
+        out[ForgeArmourModel.GLOW] = 0xFFFFFF;
         if (ForgedGear.isBroken(s)) for (int i = 0; i < 3; i++) out[i] = (out[i] >> 1) & 0x7F7F7F;
     }
 

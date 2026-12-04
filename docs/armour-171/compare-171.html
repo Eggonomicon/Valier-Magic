@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valier Magic 1.7.1: forged armour, first pass beside the style reference</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #16151a; color: #e6e2da; font: 15px/1.5 system-ui, sans-serif; }
+  header { padding: 20px 28px 8px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 8px; }
+  p { margin: 4px 0; max-width: 980px; color: #c9c4ba; }
+  main { padding: 0 28px 40px; }
+  .ref { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 20px; align-items: start; }
+  .ref figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 4px; background: #222; }
+  figcaption { font-size: 13px; color: #a9a39a; margin-top: 4px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .note { font-size: 13px; color: #a9a39a; }
+  .ways { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; margin: 6px 0 2px; }
+  .ways span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px;
+    background: var(--c); vertical-align: -1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Forged armour, 1.7.1: first-pass textures</h1>
+  <p>Three cuts (Knight, Robed, Mage), each in four colourways, front, side and back, in the dev client. The textures are
+    a first pass painted by <code>tools/gen_armour_models.py</code>, for the look and the shapes: Codex draws the final
+    art over the same boxes.</p>
+  <div class="ways">
+    <span style="--c:#8e1c26">crimson cloth, gold trim, steel plate</span>
+    <span style="--c:#1e2b4f">navy cloth, copper-tone (Dawnstone) trim, steel plate</span>
+    <span style="--c:#1c1a1e">black cloth, silver trim, iron plate</span>
+    <span style="--c:#4b5b2c">moss cloth, bronze trim, iron plate</span>
+  </div>
+  <p class="note">Copper has no forged fittings, so the navy set uses Dawnstone (copper and gold) for its trim.</p>
+</header>
+<main>
+  <h2>Style reference beside ours</h2>
+  <div class="ref">
+    <figure>
+      <img src="https://static.planetminecraft.com/files/image/minecraft/texture-pack/2026/415/20353971-dark-armor_l.webp"
+           alt="The 3D Dark Armor pack's preview image">
+      <figcaption>Style reference: the "3D Dark Armor" pack's preview (shown from planetminecraft.com, not copied).
+        A dark base, a bright trim on every edge, bulky shapes, chunky pauldrons.</figcaption>
+    </figure>
+    <figure>
+      <img src="firstpass-knight-1-front.png" alt="Knight cut, front, four colourways">
+      <figcaption>Knight, front: a tall T-visor helm with a crest and tail, layered pauldrons, a full tabard, belt and
+        splayed tassets.</figcaption>
+      <img src="firstpass-robed-1-front.png" alt="Robed cut, front, four colourways" style="margin-top:12px">
+      <figcaption>Robed, front: a deep hood with its face in shadow, a peak leaning back, a mantle, layered pauldrons,
+        a long robe with skirt panels.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Knight</h2>
+  <div class="row">
+    <figure><img src="firstpass-knight-1-front.png" alt="Knight front"><figcaption>Front</figcaption></figure>
+    <figure><img src="firstpass-knight-2-side.png" alt="Knight side"><figcaption>Side</figcaption></figure>
+    <figure><img src="firstpass-knight-3-back.png" alt="Knight back"><figcaption>Back: the cape and its diamond</figcaption></figure>
+  </div>
+
+  <h2>Robed</h2>
+  <div class="row">
+    <figure><img src="firstpass-robed-1-front.png" alt="Robed front"><figcaption>Front</figcaption></figure>
+    <figure><img src="firstpass-robed-2-side.png" alt="Robed side"><figcaption>Side</figcaption></figure>
+    <figure><img src="firstpass-robed-3-back.png" alt="Robed back"><figcaption>Back: the drape and mantle</figcaption></figure>
+  </div>
+
+  <h2>Mage</h2>
+  <div class="row">
+    <figure><img src="firstpass-mage-1-front.png" alt="Mage front"><figcaption>Front</figcaption></figure>
+    <figure><img src="firstpass-mage-2-side.png" alt="Mage side"><figcaption>Side</figcaption></figure>
+    <figure><img src="firstpass-mage-3-back.png" alt="Mage back"><figcaption>Back</figcaption></figure>
+  </div>
+
+  <h2>Walking</h2>
+  <div class="row">
+    <figure><img src="firstpass-knight-4-walking.png" alt="Knight walking"><figcaption>Knight: the tabard and cape swing</figcaption></figure>
+    <figure><img src="firstpass-robed-4-walking.png" alt="Robed walking"><figcaption>Robed: the skirt panels follow the legs</figcaption></figure>
+    <figure><img src="firstpass-mage-4-walking.png" alt="Mage walking"><figcaption>Mage</figcaption></figure>
+  </div>
+</main>
+</body>
+</html>
