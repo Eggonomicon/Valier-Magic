@@ -257,13 +257,40 @@ public class ItemForgedArmour extends ItemArmor implements ISpecialArmor, ISocke
         return 4;
     }
 
+    /** Each cut's four icon layers (1.7.1: the art's per-cut icons where it has them, else the plain ones). */
+    @SideOnly(Side.CLIENT)
+    private IIcon[][] cutLayers;
+
     @Override
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister r) {
         String n = "valiermagic:forgecraft/armour_" + ForgedGear.NAMES[armorType] + "_";
-        layers = new IIcon[] { r.registerIcon(n + "plate"), r.registerIcon(n + "fittings"),
-            r.registerIcon(n + "lining"), r.registerIcon(n + "shine") };
+        String[] parts = { "plate", "fittings", "lining", "shine" };
+        layers = new IIcon[4];
+        for (int i = 0; i < 4; i++) layers[i] = r.registerIcon(n + parts[i]);
+        cutLayers = new IIcon[ForgedGear.CUTS][];
+        for (int c = 0; c < ForgedGear.CUTS; c++) {
+            String cn = n + ForgedGear.CUT_NAMES[c] + "_";
+            if (!iconExists(cn.substring("valiermagic:".length()) + "plate")) {
+                cutLayers[c] = layers;
+                continue;
+            }
+            cutLayers[c] = new IIcon[4];
+            for (int i = 0; i < 4; i++) cutLayers[c][i] = r.registerIcon(cn + parts[i]);
+        }
         itemIcon = layers[0];
+    }
+
+    @SideOnly(Side.CLIENT)
+    private static boolean iconExists(String path) {
+        try {
+            net.minecraft.client.Minecraft.getMinecraft()
+                .getResourceManager()
+                .getResource(new net.minecraft.util.ResourceLocation("valiermagic", "textures/items/" + path + ".png"));
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @Override
@@ -275,7 +302,8 @@ public class ItemForgedArmour extends ItemArmor implements ISpecialArmor, ISocke
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(ItemStack s, int pass) {
-        return layers[Math.max(0, Math.min(3, pass))];
+        IIcon[] l = cutLayers == null ? layers : cutLayers[ForgedGear.cut(s)];
+        return l[Math.max(0, Math.min(3, pass))];
     }
 
     @Override

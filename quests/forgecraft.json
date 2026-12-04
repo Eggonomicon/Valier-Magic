@@ -472,6 +472,58 @@
         }
       ],
       "main": true
+    },
+    {
+      "key": "forge.cut",
+      "name": "§c§lA Cut of One's Own",
+      "desc": "§eGoal:§r Make an Armour Cut pattern.\n\n1. Paper round an iron ingot makes the Knight pattern; paper round wool, the Robed one.\n2. Put it beside a forged armour piece on the Dawnstone Anvil and strike: the piece takes that cut, and the pattern stays. Only the look changes.\n3. The plating colours the metal, the fittings the trims, the lining the cloth. A dye beside a piece dyes its cloth.\n\nCodex: Armour Cuts",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 1
+      },
+      "x": 48,
+      "y": 48,
+      "requires": [
+        "forge.armour"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 1
+            },
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 0
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
     }
   ]
 }

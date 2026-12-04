@@ -62,6 +62,8 @@ public final class ForgeArmourModel extends ModelBiped {
     private int[] swingKinds;
     /** The vanilla biped parts whose angles each layer copies (set once). */
     private final ModelRenderer[] biped;
+    /** The cloth sheet for this draw (a lining's pattern sheet), or null for the cut's plain cloth sheet. */
+    public ResourceLocation clothSheet;
     /** Each layer's tint (0xRRGGBB), set before each draw. */
     public final int[] colours = { 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF };
     /** Boxes in this model, for the self-check. */
@@ -231,7 +233,7 @@ public final class ForgeArmourModel extends ModelBiped {
             .getTextureManager();
         for (int l = 0; l < LAYERS; l++) {
             if (!used[l]) continue;
-            tm.bindTexture(textures[l]);
+            tm.bindTexture(l == CLOTH && clothSheet != null ? clothSheet : textures[l]);
             int c = colours[l];
             GL11.glColor4f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f, 1f);
             if (isChild) {

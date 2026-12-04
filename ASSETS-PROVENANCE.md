@@ -20,6 +20,11 @@ comparison, Thaumonomicon pages for the Codex layout) were reference only and ar
 screenshots in `docs/wiki/` show the game, so they include GregTech and vanilla art; they are documentation and are not
 in the jar.
 
+The forged armour cuts of 1.7.1 (`tools/gen_armour_models.py`) are in the spirit the user asked for, a magic order's
+robes and a crimson-order knight's plate, as Thaumcraft's crimson robes and knight armour are. No Thaumcraft model,
+texture or proportion was used: the boxes, their sizes and places, the UV layout and every pixel are this script's
+own, and no image was read to make them. Thaumcraft's art is all rights reserved.
+
 **Rule:** a new texture goes into a script. A file made any other way gets a row below, with what it is and where it
 came from, before it is committed.
 
@@ -214,6 +219,22 @@ Confluence 1.6: the Delving Wand (shaft and gem, and the claw the tier tints).
 
 - `textures/items/confluence/delving_wand.png`
 - `textures/items/confluence/delving_wand_head.png`
+
+### `tools/gen_armour_models.py` (12 files)
+Forgecraft 1.7.1: the Robed and Knight armour models (boxes and UVs as JSON), their placeholder layer sheets and the Armour Cut pattern icons.
+
+- `models/forgecraft/armour_knight.json`
+- `models/forgecraft/armour_robed.json`
+- `textures/items/forgecraft/armour_cut_knight.png`
+- `textures/items/forgecraft/armour_cut_robed.png`
+- `textures/models/armor/forgecraft/knight_cloth.png`
+- `textures/models/armor/forgecraft/knight_detail.png`
+- `textures/models/armor/forgecraft/knight_metal.png`
+- `textures/models/armor/forgecraft/knight_trim.png`
+- `textures/models/armor/forgecraft/robed_cloth.png`
+- `textures/models/armor/forgecraft/robed_detail.png`
+- `textures/models/armor/forgecraft/robed_metal.png`
+- `textures/models/armor/forgecraft/robed_trim.png`
 
 ### `tools/gen_textures_sorcery.py` (179 files)
 Sorcery: every block, item, GUI and sky texture of the starlight school.

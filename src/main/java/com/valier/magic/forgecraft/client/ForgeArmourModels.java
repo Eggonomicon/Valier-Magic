@@ -37,7 +37,39 @@ public final class ForgeArmourModels {
         }
         ForgeArmourModel model = m[Math.max(0, Math.min(3, slot))];
         tint(model.colours, s);
+        model.clothSheet = clothSheet(cut, ForgedGear.lining(s));
         return model;
+    }
+
+    /** Each cut's cloth sheet per lining, when the art has one (looked up once), else null. */
+    private static final net.minecraft.util.ResourceLocation[][] CLOTH = new net.minecraft.util.ResourceLocation[ForgedGear.CUTS][];
+    private static final net.minecraft.util.ResourceLocation NONE = new net.minecraft.util.ResourceLocation(
+        "valiermagic",
+        "none");
+
+    /** The lining's cloth pattern sheet for a cut ({@code <cut>_cloth_<lining>.png}), or null to use the plain one. */
+    static net.minecraft.util.ResourceLocation clothSheet(int cut, int lining) {
+        if (lining < 0 || lining >= com.valier.magic.forgecraft.ItemLining.TYPES) return null;
+        if (CLOTH[cut] == null)
+            CLOTH[cut] = new net.minecraft.util.ResourceLocation[com.valier.magic.forgecraft.ItemLining.TYPES];
+        net.minecraft.util.ResourceLocation r = CLOTH[cut][lining];
+        if (r == null) {
+            r = new net.minecraft.util.ResourceLocation(
+                "valiermagic",
+                "textures/models/armor/forgecraft/" + ForgedGear.CUT_NAMES[cut]
+                    + "_cloth_"
+                    + com.valier.magic.forgecraft.ItemLining.NAMES[lining]
+                    + ".png");
+            try {
+                net.minecraft.client.Minecraft.getMinecraft()
+                    .getResourceManager()
+                    .getResource(r);
+            } catch (Exception e) {
+                r = NONE; // no pattern sheet for this lining: the plain cloth sheet
+            }
+            CLOTH[cut][lining] = r;
+        }
+        return r == NONE ? null : r;
     }
 
     /** The four layer tints for a piece: metal, cloth, trim, detail (a broken piece looks dull). */

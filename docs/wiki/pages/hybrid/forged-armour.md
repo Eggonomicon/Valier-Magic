@@ -3,7 +3,7 @@ title: Forged armour and braces
 school: hybrid
 ages: [steam, lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [forged-tools, weapons, sockets]
-items: [valiermagic:forged_helmet, valiermagic:forged_chestplate, valiermagic:forged_leggings, valiermagic:forged_boots, valiermagic:armour_lining, valiermagic:armour_brace]
+items: [valiermagic:forged_helmet, valiermagic:forged_chestplate, valiermagic:forged_leggings, valiermagic:forged_boots, valiermagic:armour_lining, valiermagic:armour_brace, valiermagic:armour_cut]
 shots: [wiki-forge-1-armour.png, wiki-item-forged_chestplate.png, wiki-item-armour_brace.png]
 ---
 Forged armour (1.7, Forgecraft) is built from parts, as forged tools are: a **plating**, a **lining** and **fittings**.
@@ -63,6 +63,38 @@ one and the old one comes back. The **Confluence Plate** takes the same braces (
 Sealed linings are made in a GT assembler at their age's voltage, from a wool lining, rubber and plastic sheets (as
 GT's own hazmat is) and what the hazard asks. GT checks every armour slot, so a set is sealed only when all four
 pieces are. Swap a lining at the anvil; the old one comes back.
+
+## Cuts and colours (1.7.1)
+
+Forged armour is drawn as one of two cuts, each its own 3D model:
+
+- **Knight:** a great helm with a visor, crest and plume; a ridged breastplate, big pauldrons, vambraces, a cloth
+  tabard and a long cape; cuisses, knee cops and tassets; heavy sabatons.
+- **Robed:** a deep hood (the face shows) with a metal circlet; a robe with a short mantle, raised metal pauldrons and
+  a sash; skirt panels that swing with the legs, over greaves; pointed sabatons.
+
+A paper **Armour Cut** pattern beside a piece on the Dawnstone Anvil gives it that cut at a strike, and the pattern
+stays on the anvil. New pieces are Knight. The cut is only the look: protection and everything else are the same.
+
+- **Metal:** the plating's metal colours the plate.
+- **Trims:** the fittings' metal colours them, so brass fittings give brass trims.
+- **Cloth:** the lining colours it (crimson wool, ash grey, each sealed sheet's hazard colour). A dye beside a piece
+  on the anvil dyes the cloth instead (used up).
+
+## Layering, cores and the late plates (1.7.1)
+
+- **Layering (MV):** beat a plate of a second metal onto a head, plating, shield plate or limbs at the Dawnstone
+  Anvil, and the next fold at the Starforge or in a Grand Forge takes it in.
+  - The part keeps its own metal's numbers and gains the second metal's traits at half.
+  - Each part takes one layer, never of a metal from a later age than its own.
+- **Cores in a chestplate:** as a tool takes them.
+  - The ember core (ZPM): its material's traits at half and its own trait in full.
+  - The starlight core (UHV).
+  - The confluence core (UXV), the Last Plate: every forged trait.
+  - No core adds protection.
+- **Timeless plates (UIV):** Transcendent Sunsteel platings take half the wear.
+- **Spacetime plates (UMV):** forged armour plated in SpaceTime Astralite counts as Spacetime armour, so four pieces
+  holding the four Spacetime sets wake Worldline.
 
 ## The Confluence Plate on the curve
 
