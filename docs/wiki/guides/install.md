@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.7.1
+title: Installing Valier Magic 1.7.2
 ages: [steam]
 systems: [world]
 ---
@@ -42,6 +42,14 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.7.2** (from 1.7.1, replace the jar; players must update their client too, as the fixes are in the client's half of
+a click):
+- **The Tinker's Hammer links emitters and receptors again.** A player's click on them never reached the server. The
+  same fix brings back filling Ember Jars, Starforged and Transcendent Jars and the cartridges from a block, charging
+  the Delving Wand from ember storage, and the Lattice Tuner on a node.
+- **The Ember Activator's top takes items:** Valier pipes, hoppers and other mods' transport beside or above it now feed
+  it, as a hand click on it always did (before, only the bottom took items).
 
 **1.7.1** (from 1.7.0, replace the jar; players must update their client too, it adds 3D armour models):
 - **Three cuts for forged armour:** Knight plate, Robed and Mage, each a 3D model coloured by its plating, fittings and lining,

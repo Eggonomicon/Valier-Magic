@@ -296,12 +296,23 @@ public class ItemDelvingWand extends Item {
     // ---- right-click
 
     /** On an ember source (a Copper Cell, an Activator ...): fills the charge, as a Mantle Jar fills. */
+    /**
+     * The click's client half on a block this item works on (1.7.2): taken here, after its packet has gone to the
+     * server (which does the work in onItemUseFirst), so no second use-item packet follows.
+     */
+    @Override
+    public boolean onItemUse(ItemStack stack, EntityPlayer p, World w, int x, int y, int z, int side, float hx,
+        float hy, float hz) {
+        return w.isRemote && (w.getTileEntity(x, y, z) instanceof com.valier.magic.energy.ember.IEmberStorage src
+            && src.givesEmberTo(side));
+    }
+
     @Override
     public boolean onItemUseFirst(ItemStack stack, EntityPlayer p, World w, int x, int y, int z, int side, float hx,
         float hy, float hz) {
         TileEntity te = w.getTileEntity(x, y, z);
         if (!(te instanceof IEmberStorage src) || !src.givesEmberTo(side)) return false;
-        if (w.isRemote) return true;
+        if (w.isRemote) return false; // 1.7.2: true here ended the click before the server heard of it
         double want = capacity(stack) - charge(stack);
         double got = want <= 0 ? 0 : src.removeEmber(want, false);
         setCharge(stack, charge(stack) + got);

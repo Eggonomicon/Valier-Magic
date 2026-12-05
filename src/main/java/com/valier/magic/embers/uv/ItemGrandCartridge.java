@@ -58,12 +58,23 @@ public class ItemGrandCartridge extends ItemSimple implements IEmberItem {
         return ok;
     }
 
+    /**
+     * The click's client half on a block this item works on (1.7.2): taken here, after its packet has gone to the
+     * server (which does the work in onItemUseFirst), so no second use-item packet follows.
+     */
+    @Override
+    public boolean onItemUse(ItemStack stack, EntityPlayer p, World w, int x, int y, int z, int side, float hx,
+        float hy, float hz) {
+        return w.isRemote && (w.getTileEntity(x, y, z) instanceof com.valier.magic.energy.ember.IEmberStorage src
+            && src.givesEmberTo(side));
+    }
+
     @Override
     public boolean onItemUseFirst(ItemStack stack, EntityPlayer p, World w, int x, int y, int z, int side, float hx,
         float hy, float hz) {
         TileEntity te = w.getTileEntity(x, y, z);
         if (!(te instanceof IEmberStorage src) || !src.givesEmberTo(side)) return false;
-        if (w.isRemote) return true;
+        if (w.isRemote) return false; // 1.7.2: true here ended the click before the server heard of it
         double want = addEmber(stack, Double.MAX_VALUE, true);
         double got = src.removeEmber(want, false);
         addEmber(stack, got, false);

@@ -126,7 +126,8 @@ public final class EmbersIntegrationTests {
 
         TileBore b1, b2;
         IInventory c1, c2, c3;
-        TileActivatorTop actTop;
+        TileActivatorTop actTop, actTop2, actTop3;
+        IInventory hopper;
         TileStampBase base;
         boolean skip;
 
@@ -186,6 +187,27 @@ public final class EmbersIntegrationTests {
                 ValierTweaks.face(p3, ForgeDirection.EAST, "EXTRACT", null, 0)
                     && ValierTweaks.face(p3, ForgeDirection.WEST, "INSERT", null, 0),
                 "a pipe pushes crystals from a chest into the Ember Activator");
+            // c2) 1.7.2: a pipe beside the activator's TOP joins it too (the top's inventory is the bottom's): live
+            // players put pipes there and nothing joined
+            put(x0 - 4, 4, z0 + 8, Content.activator, 0);
+            put(x0 - 4, 5, z0 + 8, Content.activator, 1);
+            actTop2 = tile(x0 - 4, 5, z0 + 8, TileActivatorTop.class);
+            TileEntity p5 = ValierTweaks.pipe(w, x0 - 3, 5, z0 + 8, false, 0, OWNER);
+            placed.add(new int[] { x0 - 3, 5, z0 + 8 });
+            put(x0 - 2, 5, z0 + 8, Blocks.chest, 0);
+            IInventory c5 = (IInventory) w.getTileEntity(x0 - 2, 5, z0 + 8);
+            c5.setInventorySlotContents(0, new ItemStack(Content.crystalEmber, 2));
+            check(
+                ValierTweaks.face(p5, ForgeDirection.EAST, "EXTRACT", null, 0)
+                    && ValierTweaks.face(p5, ForgeDirection.WEST, "INSERT", null, 0),
+                "a pipe beside the Ember Activator's top joins it (Push into the top)");
+            // c3) and a hopper above the activator feeds it
+            put(x0 - 4, 4, z0 + 12, Content.activator, 0);
+            put(x0 - 4, 5, z0 + 12, Content.activator, 1);
+            actTop3 = tile(x0 - 4, 5, z0 + 12, TileActivatorTop.class);
+            put(x0 - 4, 6, z0 + 12, Blocks.hopper, 0); // pointing down, into the top
+            hopper = (IInventory) w.getTileEntity(x0 - 4, 6, z0 + 12);
+            hopper.setInventorySlotContents(0, new ItemStack(Content.crystalEmber, 1));
             // d) Molten metal from the melter into a stamp base through a Valier fluid pipe
             put(x0 + 4, 4, z0 + 4, Content.melter, 0);
             put(x0 + 4, 5, z0 + 4, Content.melter, 1);
@@ -213,6 +235,12 @@ public final class EmbersIntegrationTests {
             check(
                 actTop.getEmber() >= 2400,
                 "Push: the activator got the chest's crystals and burnt them (" + actTop.getEmber() + " ember)");
+            check(
+                actTop2.getEmber() >= 2400,
+                "Push into the top: the crystals reached the activator and burnt (" + actTop2.getEmber() + " ember)");
+            check(
+                count(hopper, Content.crystalEmber) == 0 && actTop3.getEmber() >= 2400,
+                "a hopper above the activator fed it (" + actTop3.getEmber() + " ember)");
             check(
                 base.tank.getFluid() != null && base.tank.getFluid()
                     .getFluid() == EmbersSelfTests.molten("Copper") && base.tank.getFluidAmount() > 0,

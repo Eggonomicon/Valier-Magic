@@ -27,13 +27,24 @@ public class ItemTinkerHammer extends ItemSimple {
         setFull3D();
     }
 
+    /**
+     * The click's client half on a block this item works on (1.7.2): taken here, after its packet has gone to the
+     * server (which does the work in onItemUseFirst), so no second use-item packet follows.
+     */
+    @Override
+    public boolean onItemUse(ItemStack stack, EntityPlayer p, World w, int x, int y, int z, int side, float hx,
+        float hy, float hz) {
+        return w.isRemote && (w.getTileEntity(x, y, z) instanceof IEmberLinkSource
+            || w.getTileEntity(x, y, z) instanceof IEmberPacketTarget);
+    }
+
     @Override
     public boolean onItemUseFirst(ItemStack stack, EntityPlayer p, World w, int x, int y, int z, int side, float hx,
         float hy, float hz) {
         TileEntity te = w.getTileEntity(x, y, z);
         boolean source = te instanceof IEmberLinkSource, target = te instanceof IEmberPacketTarget;
         if (!source && !target) return false;
-        if (w.isRemote) return true;
+        if (w.isRemote) return false; // 1.7.2: true here ended the click before the server heard of it
         NBTTagCompound t = stack.getTagCompound() == null ? null
             : stack.getTagCompound()
                 .getCompoundTag("Target");

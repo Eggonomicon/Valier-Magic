@@ -356,6 +356,70 @@ public final class EmbersSelfTests {
     }
 
     // ------------------------------------------------------------------------------------------------ embers.transfer
+    /**
+     * 1.7.2: an item's client half of a click on a block, run on this (server) world flagged as a client for the
+     * call: true if it passes the click on (onItemUseFirst false, so its packet leaves) and then takes it (onItemUse
+     * true, so no use-item packet follows).
+     */
+    static boolean clientHalf(net.minecraft.item.Item item, ItemStack s, FakePlayer p, int x, int y, int z) {
+        net.minecraft.world.World w = p.worldObj;
+        boolean was = w.isRemote;
+        w.isRemote = true;
+        try {
+            return !item.onItemUseFirst(s, p, w, x, y, z, 1, 0.5f, 0.5f, 0.5f)
+                && item.onItemUse(s, p, w, x, y, z, 1, 0.5f, 0.5f, 0.5f);
+        } finally {
+            w.isRemote = was;
+        }
+    }
+
+    /**
+     * 1.7.2: every Valier Magic item with its own onItemUseFirst, clicked client-side on these blocks: the ones that
+     * return true there (which ends a player's click before it reaches the server).
+     */
+    static List<String> clickEaters(FakePlayer p, int[][] blocks) {
+        List<String> out = new java.util.ArrayList<>();
+        net.minecraft.world.World w = p.worldObj;
+        for (Object o : net.minecraft.item.Item.itemRegistry) {
+            net.minecraft.item.Item item = (net.minecraft.item.Item) o;
+            if (!item.getClass()
+                .getName()
+                .startsWith("com.valier.magic")) continue;
+            try {
+                if (item.getClass()
+                    .getMethod(
+                        "onItemUseFirst",
+                        ItemStack.class,
+                        net.minecraft.entity.player.EntityPlayer.class,
+                        net.minecraft.world.World.class,
+                        int.class,
+                        int.class,
+                        int.class,
+                        int.class,
+                        float.class,
+                        float.class,
+                        float.class)
+                    .getDeclaringClass() == net.minecraft.item.Item.class) continue;
+            } catch (NoSuchMethodException e) {
+                continue;
+            }
+            ItemStack s = new ItemStack(item);
+            boolean was = w.isRemote;
+            w.isRemote = true;
+            try {
+                for (int[] b : blocks) if (item.onItemUseFirst(s, p, w, b[0], b[1], b[2], 1, 0.5f, 0.5f, 0.5f)) {
+                    out.add(item.getUnlocalizedName());
+                    break;
+                }
+            } catch (RuntimeException e) {
+                // an item that can't take this stack client-side here: not a click eater
+            } finally {
+                w.isRemote = was;
+            }
+        }
+        return out;
+    }
+
     static final class Transfer extends EmbersStep {
 
         TileCopperCell a, b;
@@ -383,11 +447,28 @@ public final class EmbersSelfTests {
             FakePlayer p = player("EmbersHammer");
             ItemStack hammer = new ItemStack(Content.tinkerHammer);
             ItemTinkerHammer h = (ItemTinkerHammer) Content.tinkerHammer;
-            boolean r1 = h.onItemUseFirst(hammer, p, w, x0 + 5, 6, z0, 1, 0.5f, 0.5f, 0.5f);
-            boolean r2 = h.onItemUseFirst(hammer, p, w, x0 - 5, 6, z0, 1, 0.5f, 0.5f, 0.5f);
+            // 1.7.2: the click as a player makes it. Its client half must pass it on: returning true there ended the
+            // click before its packet left (the live bug, where the hammer never linked anything). Its server half
+            // goes through ItemInWorldManager, with the interact event, as a real click does.
+            check(
+                clientHalf(h, hammer, p, x0 + 5, 6, z0) && clientHalf(h, hammer, p, x0 - 5, 6, z0),
+                "the hammer's client half passes a click on a receptor or emitter on to the server, then takes it");
+            p.inventory.setInventorySlotContents(p.inventory.currentItem, hammer);
+            boolean r1 = p.theItemInWorldManager
+                .activateBlockOrUseItem(p, w, hammer, x0 + 5, 6, z0, 1, 0.5f, 0.5f, 0.5f);
+            boolean r2 = p.theItemInWorldManager
+                .activateBlockOrUseItem(p, w, hammer, x0 - 5, 6, z0, 1, 0.5f, 0.5f, 0.5f);
+            p.inventory.setInventorySlotContents(p.inventory.currentItem, null);
             check(
                 r1 && r2 && em.hasTarget && em.tx == x0 + 5 && em.ty == 6 && em.tz == z0,
-                "the Tinker's Hammer links the emitter to the receptor");
+                "a player's click with the Tinker's Hammer (receptor, then emitter) links them");
+            List<String> eaters = clickEaters(
+                p,
+                new int[][] { { x0 + 5, 6, z0 }, { x0 - 5, 6, z0 }, { x0 - 5, 5, z0 } });
+            check(
+                eaters.isEmpty(),
+                "no Valier Magic item ends a block click on the client, so every click reaches the server"
+                    + (eaters.isEmpty() ? "" : ": " + eaters));
             put(x0 - 6, 6, z0, Blocks.redstone_block, 0);
         }
 
