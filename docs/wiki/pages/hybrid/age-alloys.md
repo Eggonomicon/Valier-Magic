@@ -34,7 +34,8 @@ UXV has two: Starmatter Eventide and Confluent Magmatter, the meeting of every a
 
 ## How they are made
 
-1. **Mix** the parts' dusts in a GT mixer at the age's voltage (EV to UEV). From UIV on, the **Plasma Forge** melts
+1. **Mix** the parts' dusts in a GT mixer at the age's voltage (EV to UEV), with circuit 20 plus the number of dusts
+   (22 for two, 23 for three). From UIV on, the **Plasma Forge** melts
    the parts' molten metals together at the age's voltage and coil heat instead.
 2. **Smelt** the mixed dust in an electric blast furnace at the alloy's heat (BartWorks' own recipe; NEI shows
    the exact steps).

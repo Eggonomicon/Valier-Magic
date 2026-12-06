@@ -612,6 +612,7 @@ public final class EmbersRecipes {
         GTValues.RA.stdBuilder()
             .itemInputs(new Object[] { "plateAluminium", 2 }, new Object[] { dusk, 2 }, new Object[] { mvCircuit, 1 })
             .itemOutputs(new ItemStack(Content.socketFrame, 1, 2))
+            .circuit(circuitFor(new ItemStack(Content.socketFrame, 1, 2)))
             .duration(10 * 20)
             .eut(MV)
             .addTo(RecipeMaps.assemblerRecipes);
@@ -896,18 +897,42 @@ public final class EmbersRecipes {
             .isEmpty() ? fallback : name;
     }
 
+    /**
+     * 1.7.3: the programmed circuit of a part made from only a few common inputs, which are also part of bigger
+     * recipes (an upgrade that takes the same plates and circuit, a GregTech machine): without one, an assembler
+     * holding the bigger recipe's inputs also matched the part and could make it instead (recipes.conflicts). Socket
+     * Frames 23, Reinforcing Meshes 22, Starlight Cores 21; 0: none.
+     */
+    public static int circuitFor(ItemStack out) {
+        if (out == null || out.getItem() == null) return 0;
+        if (out.getItem() == Content.socketFrame) return 23;
+        if (out.getItem() == com.valier.magic.embers.forged.ForgedTier.reinforcingMesh) return 22;
+        if (com.valier.magic.embers.forged.ToolParts.isPartItem(out)
+            && com.valier.magic.embers.forged.ToolParts.kind(out)
+                == com.valier.magic.embers.uhv.UhvForged.CORE_STARLIGHT)
+            return 21;
+        return 0;
+    }
+
+    /** A builder with {@link #circuitFor}'s circuit when the output has one. */
+    public static gregtech.api.util.GTRecipeBuilder circuited(gregtech.api.util.GTRecipeBuilder b, ItemStack out) {
+        int c = circuitFor(out);
+        return c > 0 ? b.circuit(c) : b;
+    }
+
     public static void assemblerAt(ItemStack out, int seconds, int eut, Object... in) {
         java.util.List<Object> inputs = new java.util.ArrayList<>();
         for (int i = 0; i < in.length; i++) {
             if (in[i] instanceof String s) inputs.add(new Object[] { s, (Integer) in[++i] });
             else inputs.add(in[i]);
         }
-        GTValues.RA.stdBuilder()
-            .itemInputs(inputs.toArray())
-            .itemOutputs(out)
-            .duration(seconds * 20)
-            .eut(eut)
-            .addTo(RecipeMaps.assemblerRecipes);
+        circuited(
+            GTValues.RA.stdBuilder()
+                .itemInputs(inputs.toArray())
+                .itemOutputs(out),
+            out).duration(seconds * 20)
+                .eut(eut)
+                .addTo(RecipeMaps.assemblerRecipes);
     }
 
     private static void assembler(ItemStack out, int seconds, Object... in) {
@@ -916,11 +941,12 @@ public final class EmbersRecipes {
             if (in[i] instanceof String s) inputs.add(new Object[] { s, (Integer) in[++i] });
             else inputs.add(in[i]);
         }
-        GTValues.RA.stdBuilder()
-            .itemInputs(inputs.toArray())
-            .itemOutputs(out)
-            .duration(seconds * 20)
-            .eut(LV)
-            .addTo(RecipeMaps.assemblerRecipes);
+        circuited(
+            GTValues.RA.stdBuilder()
+                .itemInputs(inputs.toArray())
+                .itemOutputs(out),
+            out).duration(seconds * 20)
+                .eut(LV)
+                .addTo(RecipeMaps.assemblerRecipes);
     }
 }

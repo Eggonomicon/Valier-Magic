@@ -150,7 +150,10 @@ public final class MagicMaterials {
                 .addMolten()
                 .addMetalCraftingSolidifierRecipes();
             if (m == MagicMaterial.DAWNSTONE) {
-                gen.addMixerRecipes();
+                // 1.7.3: circuit 22. Without one, copper and gold made Dawnstone even with GTNH's circuit for Tumbaga
+                // (12), Rose Gold (2), Black Steel (14) or Blue Steel (16) in (live: "it prevents tumbaga from being
+                // made")
+                gen.addMixerRecipes((short) 22);
                 return new bartworks.system.material.Werkstoff(
                     m.rgba,
                     m.displayName,
@@ -167,7 +170,8 @@ public final class MagicMaterials {
                 Object dawn = made.get(MagicMaterial.DAWNSTONE), star = made.get(MagicMaterial.STARMETAL);
                 if (dawn == null || star == null)
                     throw new IllegalStateException("Duskmetal needs Dawnstone and Starmetal");
-                gen.addMixerRecipes();
+                gen.addMixerRecipes((short) 22); // 1.7.3: circuit 22; without it Dawnstone and Starmetal matched inside
+                                                 // Sunsteel
                 return new bartworks.system.material.Werkstoff(
                     m.rgba,
                     m.displayName,
@@ -263,9 +267,14 @@ public final class MagicMaterials {
                 }
                 Object w = made.get(m);
                 if (m.tier <= 10 && !dusts.contains(null)) {
+                    // 1.7.3: circuit 20 + the number of dusts. Without one, copper and gold made Dawnstone even with
+                    // GTNH's circuit for Tumbaga (12), Rose Gold (2), Black Steel (14) or Blue Steel (16) in; and a
+                    // two-dust alloy matched inside a three-dust one (Duskmetal inside Sunsteel). The count keeps
+                    // ours apart from each other too.
                     gregtech.api.enums.GTValues.RA.stdBuilder()
                         .itemInputs(dusts.toArray(new ItemStack[0]))
                         .itemOutputs(get(w, OrePrefixes.dust, total))
+                        .circuit(Math.min(24, 20 + dusts.size()))
                         .duration(20 * 20 * total)
                         .eut(m.blastVoltage)
                         .addTo(gregtech.api.recipe.RecipeMaps.mixerRecipes);

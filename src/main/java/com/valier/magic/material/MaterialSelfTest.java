@@ -122,6 +122,47 @@ public final class MaterialSelfTest extends SelfTestStep {
             check(
                 mix != null && mix.mEUt <= 30 && mix.mOutputs[0].stackSize == 2,
                 "Dawnstone: the mixer makes 2 dust from copper and gold at LV or below");
+            // 1.7.3: the real lookup, as a mixer does it (live: Dawnstone kept Tumbaga from being made)
+            ItemStack cu = gregtech.api.util.GTOreDictUnificator
+                .get(OrePrefixes.dust, gregtech.api.enums.Materials.Copper, 1),
+                au = gregtech.api.util.GTOreDictUnificator.get(OrePrefixes.dust, gregtech.api.enums.Materials.Gold, 1);
+            GTRecipe at22 = RecipeMaps.mixerRecipes.findRecipeQuery()
+                .items(cu, au, gregtech.api.util.GTUtility.getIntegratedCircuit(22))
+                .voltage(30)
+                .find(),
+                bare = RecipeMaps.mixerRecipes.findRecipeQuery()
+                    .items(cu, au)
+                    .voltage(30)
+                    .find();
+            check(
+                makes(at22, dust) && !makes(bare, dust) && mix != null && circuitOf(mix) == 22,
+                "Dawnstone: the mixer finds it from copper and gold with circuit 22 only (with 22: " + describe(at22)
+                    + "; with none: "
+                    + describe(bare)
+                    + ")");
+            GTRecipe tumbaga = null;
+            for (GTRecipe r : RecipeMaps.mixerRecipes.getAllRecipes()) {
+                if (r.mOutputs.length > 0 && r.mOutputs[0] != null && oreNamed(r.mOutputs[0], "dustTumbaga")) {
+                    tumbaga = r;
+                    break;
+                }
+            }
+            if (tumbaga == null) log("Tumbaga isn't in the mixer here: its lookup isn't checked");
+            else {
+                ItemStack[] in = java.util.Arrays.stream(tumbaga.mInputs)
+                    .filter(x -> x != null)
+                    .toArray(ItemStack[]::new);
+                GTRecipe got = RecipeMaps.mixerRecipes.findRecipeQuery()
+                    .items(in)
+                    .voltage(Integer.MAX_VALUE)
+                    .find();
+                check(
+                    got == tumbaga,
+                    "Tumbaga: its own inputs and circuit " + circuitOf(tumbaga)
+                        + " find Tumbaga, not Dawnstone ("
+                        + describe(got)
+                        + ")");
+            }
             check(
                 MagicMaterials.disabledAlloyRecipes > 0,
                 "Dawnstone: BartWorks' alloy smelter recipe was taken out (" + MagicMaterials.disabledAlloyRecipes
@@ -271,5 +312,26 @@ public final class MaterialSelfTest extends SelfTestStep {
             .append(r.mDuration)
             .append(" ticks")
             .toString();
+    }
+
+    /** The recipe's programmed circuit, or -1. */
+    static int circuitOf(GTRecipe r) {
+        if (r != null) for (ItemStack x : r.mInputs)
+            if (x != null && gregtech.api.util.GTUtility.isAnyIntegratedCircuit(x)) return x.getItemDamage();
+        return -1;
+    }
+
+    static boolean makes(GTRecipe r, ItemStack out) {
+        return r != null && r.mOutputs.length > 0
+            && r.mOutputs[0] != null
+            && out != null
+            && r.mOutputs[0].getItem() == out.getItem()
+            && r.mOutputs[0].getItemDamage() == out.getItemDamage();
+    }
+
+    static boolean oreNamed(ItemStack s, String name) {
+        for (int id : net.minecraftforge.oredict.OreDictionary.getOreIDs(s))
+            if (name.equals(net.minecraftforge.oredict.OreDictionary.getOreName(id))) return true;
+        return false;
     }
 }

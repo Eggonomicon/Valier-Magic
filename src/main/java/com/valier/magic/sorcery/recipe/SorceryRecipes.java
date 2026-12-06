@@ -80,8 +80,9 @@ public final class SorceryRecipes {
                 'L',
                 "circuitBasic"));
 
-        // Marble shapes from GregTech Marble.
-        GameRegistry.addRecipe(new ShapedOreRecipe(marble("bricks", 4), "MM", "MM", 'M', gt));
+        // Marble shapes from GregTech Marble. 1.7.3: two on a diagonal, not two by two: GregTech's own Marble Bricks
+        // and another mod's take that grid, and the plus is Engraved Marble's (recipes.conflicts).
+        GameRegistry.addRecipe(new ShapedOreRecipe(marble("bricks", 2), "M ", " M", 'M', gt));
         // The Looking Glass (MV): Starmetal rods and plates holding a glass lens and an aquamarine eyepiece.
         GameRegistry.addRecipe(
             new ShapedOreRecipe(

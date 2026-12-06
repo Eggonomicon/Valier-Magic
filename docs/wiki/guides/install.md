@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.7.2
+title: Installing Valier Magic 1.7.3
 ages: [steam]
 systems: [world]
 ---
@@ -42,6 +42,16 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.7.3** (from 1.7.2, replace the jar; players should update their client too, for NEI to show the new recipes):
+- **No more recipe clashes.** Dawnstone (copper and gold in a GT mixer) had no programmed circuit, so a mixer found it
+  even with GTNH's circuit for Tumbaga, Rose Gold, Black Steel or Blue Steel in, and those couldn't be made. Every
+  Valier Magic alloy now mixes with circuit 20 plus its number of dusts (Dawnstone 22). Socket Frames (circuit 23),
+  Reinforcing Meshes (22) and Starlight Cores (21) get circuits too, so an assembler holding an upgrade's or a bigger
+  recipe's parts can't make them instead. Sorcery's Marble Bricks are now two GregTech Marble on a diagonal (two by two
+  was GregTech's own Marble Bricks).
+- **A recipe scan** (`recipes.conflicts`) checks every Valier recipe against the whole pack: GregTech maps through
+  GregTech's own lookup, crafting grids, the furnace and Valier Magic's own machines.
 
 **1.7.2** (from 1.7.1, replace the jar; players must update their client too, as the fixes are in the client's half of
 a click):

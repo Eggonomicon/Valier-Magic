@@ -72,6 +72,7 @@ public final class CoreSelfTests {
         SelfTests.register("core.perf", Perf::new);
         SelfTests.register("core.scheduler", Sched::new);
         SelfTests.register("core.quests", QuestSelfTest::new);
+        SelfTests.register("recipes.conflicts", RecipeConflictsTest::new); // 1.7.3
         if (cpw.mods.fml.common.Loader.isModLoaded("betterquesting"))
             SelfTests.register("core.quests.install", com.valier.magic.compat.quests.QuestInstallTests::new);
         SocketSelfTests.register();

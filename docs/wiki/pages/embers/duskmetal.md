@@ -10,8 +10,8 @@ quests: [embers.mv.starforge, embers.mv.tuned_frame]
 Duskmetal is Valier Magic's MV alloy of both arts: Dawnstone from the Embers Mixer and Starmetal from Sorcery's liquid starlight, one to one.
 
 ## How to make it
-1. Get Dawnstone dust (Steam: the [Mixer Centrifuge](/pages/embers/mixer-centrifuge.html) and Bar Stamp, then macerate; LV: GT mixer, 1 copper dust + 1 gold dust) and Starmetal dust (Sorcery: iron dust and liquid starlight in an MV chemical bath; see [First starlight](/guides/first-starlight.html)).
-2. GT Mixer (LV, 10 EU/t, 1.6 s): 1 Dawnstone dust + 1 Starmetal dust = 2 Duskmetal dust.
+1. Get Dawnstone dust (Steam: the [Mixer Centrifuge](/pages/embers/mixer-centrifuge.html) and Bar Stamp, then macerate; LV: GT mixer, 1 copper dust + 1 gold dust with circuit 22) and Starmetal dust (Sorcery: iron dust and liquid starlight in an MV chemical bath; see [First starlight](/guides/first-starlight.html)).
+2. GT Mixer (LV, 10 EU/t, 1.6 s): 1 Dawnstone dust + 1 Starmetal dust with circuit 22 = 2 Duskmetal dust.
 3. Electric Blast Furnace (MV, 120 EU/t, 105 s, 2,100 K): Duskmetal dust becomes a Hot Duskmetal Ingot.
 4. Vacuum Freezer (MV, 9.6 s): the hot ingot cools into a Duskmetal Ingot.
 
