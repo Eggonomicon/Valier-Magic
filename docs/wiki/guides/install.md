@@ -43,8 +43,8 @@ server's.
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
 
-**1.7.4** (from 1.7.3, replace the jar; players should update their client too, for the new texture and Codex text;
-it goes live together with Valier Tweaks 2.5.0):
+**1.7.4** (from 1.7.3, replace the jar; players must update their client too: Forge lets in only the server's exact
+Valier Magic version; it goes live together with Valier Tweaks 2.5.0, which players also need):
 - **The Confluence Engine's top** is now concentric bands round a lens. The old four-armed spiral read as a pinwheel
   when the blocks were laid side by side.
 - **The Inferno Forge's Codex note** now says what the sockets allow: a host reaches the fifth level with an HV socket
