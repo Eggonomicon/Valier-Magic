@@ -171,8 +171,8 @@ def engine(cas):
             r = math.hypot(x - 7.5, y - 7.5)
             if r > 5.6:
                 continue
-            a = math.atan2(y - 7.5, x - 7.5) + r * 0.7
-            gold = math.sin(a * 3) > 0
+            # concentric bands round the lens, nothing turning (P2-ARTFIX-10: the old spiral read as a pinwheel)
+            gold = int(r * 1.25) % 2 == 0
             c = step(C.GOLDQ if gold else C.BLUEQ, 0.3 + 0.65 * (1 - r / 5.6))
             if r < 1.4:
                 c = mix(c, WHITE, 0.75)
