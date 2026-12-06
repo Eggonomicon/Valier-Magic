@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.7.3
+title: Installing Valier Magic 1.7.4
 ages: [steam]
 systems: [world]
 ---
@@ -42,6 +42,14 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.7.4** (from 1.7.3, replace the jar; players should update their client too, for the new texture and Codex text;
+it goes live together with Valier Tweaks 2.5.0):
+- **The Confluence Engine's top** is now concentric bands round a lens. The old four-armed spiral read as a pinwheel
+  when the blocks were laid side by side.
+- **The Inferno Forge's Codex note** now says what the sockets allow: a host reaches the fifth level with an HV socket
+  and a host tier of 4 or more, and the sixth with an EV socket and a host tier of 5 or more. It used to say an HV
+  socket and host tier 4 reach both. The game itself already worked this way.
 
 **1.7.3** (from 1.7.2, replace the jar; players should update their client too, for NEI to show the new recipes):
 - **No more recipe clashes.** Dawnstone (copper and gold in a GT mixer) had no programmed circuit, so a mixer found it
