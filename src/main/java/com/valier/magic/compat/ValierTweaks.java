@@ -76,12 +76,21 @@ public final class ValierTweaks {
             Object allow = f.getClass()
                 .getField("allow")
                 .get(f);
-            ((ItemStack[]) allow.getClass()
-                .getField("filter")
-                .get(allow))[0] = filter.copy();
-            if (keep > 0) ((int[]) allow.getClass()
-                .getField("count")
-                .get(allow))[0] = keep;
+            try { // Valier Tweaks 2.5.0: paged lists, set through FilterList.set and setCount
+                allow.getClass()
+                    .getMethod("set", int.class, ItemStack.class)
+                    .invoke(allow, 0, filter.copy());
+                if (keep > 0) allow.getClass()
+                    .getMethod("setCount", int.class, int.class)
+                    .invoke(allow, 0, keep);
+            } catch (NoSuchMethodException older) { // 2.4.x: the lists' arrays
+                ((ItemStack[]) allow.getClass()
+                    .getField("filter")
+                    .get(allow))[0] = filter.copy();
+                if (keep > 0) ((int[]) allow.getClass()
+                    .getField("count")
+                    .get(allow))[0] = keep;
+            }
         }
         tilePipe.getMethod("faceChanged")
             .invoke(pipe);
