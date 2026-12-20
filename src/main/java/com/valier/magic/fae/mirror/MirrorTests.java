@@ -93,6 +93,29 @@ public final class MirrorTests {
             savedLife = MirrorConfig.lifespan;
             savedMut = MirrorConfig.mutation;
             savedCycle = MirrorConfig.cycleTicks;
+            forcePlains();
+        }
+
+        /** The area's chunks as plains (temperate, normal humidity), whatever biome the test place has. */
+        final java.util.Map<Long, Integer> savedBiomes = new java.util.HashMap<>();
+
+        void forcePlains() {
+            int id = net.minecraft.world.biome.BiomeGenBase.plains.biomeID;
+            for (int x = x0 - 16; x <= x0 + 48; x++) for (int z = z0 - 16; z <= z0 + 48; z++) {
+                long key = ((long) x << 32) ^ (z & 0xffffffffL);
+                if (!savedBiomes.containsKey(key)) savedBiomes.put(key, w.getBiomeGenForCoords(x, z).biomeID);
+                com.valier.magic.confluence.rite.WorldRites.BiomeShaping
+                    .setBiome(w.getChunkFromBlockCoords(x, z), (z & 15) << 4 | (x & 15), id);
+            }
+        }
+
+        void restoreBiomes() {
+            for (java.util.Map.Entry<Long, Integer> e : savedBiomes.entrySet()) {
+                int x = (int) (e.getKey() >> 32), z = (int) (long) e.getKey();
+                com.valier.magic.confluence.rite.WorldRites.BiomeShaping
+                    .setBiome(w.getChunkFromBlockCoords(x, z), (z & 15) << 4 | (x & 15), e.getValue());
+            }
+            savedBiomes.clear();
         }
 
         void hold() {
@@ -118,6 +141,7 @@ public final class MirrorTests {
             if (savedCycle > 0) MirrorConfig.cycleTicks = savedCycle;
             if (w == null) return;
             hold();
+            restoreBiomes();
             TestArea.clear(w, x0 - 2, Y - 1, z0 - 2, x0 + 33, Y + 20, z0 + 33);
             TestArea.fill(w, x0, Y - 1, z0, x0 + 31, Y - 1, z0 + 31, Blocks.air, 0);
             w.setWorldTime(savedTime);
@@ -177,6 +201,15 @@ public final class MirrorTests {
                 MirrorFairies.item != null
                     && MirrorFairies.item.getItemStackLimit(new ItemStack(MirrorFairies.item, 1, 0)) == 64,
                 "Sprites stack to 64");
+            Set<Integer> looks = new HashSet<>();
+            boolean lookOk = true;
+            for (IAlleleBeeSpecies sp : all) {
+                int li = MirrorFairies.lookIndex(sp);
+                if (li < 0 || li >= FaeSpecies.count()) lookOk = false;
+                looks.add(li);
+            }
+            check(lookOk, "every bee fairy has one of the fairies' own looks");
+            check(looks.size() >= 8, "bee fairies fly in many looks round a Bower: " + looks.size());
             ItemStack forest = MirrorFairies.pure(byUid("forestry.speciesForest"), MirrorFairies.SOVEREIGN);
             check(
                 forest != null && forest.getDisplayName()
@@ -274,9 +307,7 @@ public final class MirrorTests {
                     ItemStack[] made = queen.produceStacks(h);
                     if (made != null) for (ItemStack s : made) if (s != null && s.stackSize > 0) {
                         got = true;
-                        kinds.add(
-                            s.getItem()
-                                .getUnlocalizedName(s));
+                        kinds.add(net.minecraft.item.Item.getIdFromItem(s.getItem()) + ":" + s.getItemDamage());
                     }
                 }
                 if (got) gave++;

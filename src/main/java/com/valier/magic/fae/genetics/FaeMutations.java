@@ -109,10 +109,17 @@ public final class FaeMutations {
      * is left.
      */
     static boolean near(World w, int px, int py, int pz, int r, net.minecraft.block.Block target) {
+        // By name too, not only the object: GTNH mods swap vanilla's Enchanting Table and Beacon for their own (the
+        // self-test found the table in place while an object or id test missed it).
+        String name = target.getUnlocalizedName();
         for (int x = px - r; x <= px + r; x++) for (int z = pz - r; z <= pz + r; z++) {
             if (!w.blockExists(x, py, z)) continue;
-            for (int y = Math.max(0, py - 4); y <= Math.min(255, py + 4); y++)
-                if (w.getBlock(x, y, z) == target) return true;
+            for (int y = Math.max(0, py - 4); y <= Math.min(255, py + 4); y++) {
+                net.minecraft.block.Block b = w.getBlock(x, y, z);
+                if (b == target
+                    || b != null && b != net.minecraft.init.Blocks.air && name.equals(b.getUnlocalizedName()))
+                    return true;
+            }
         }
         return false;
     }

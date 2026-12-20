@@ -154,6 +154,32 @@ public final class MirrorFairies {
         return s;
     }
 
+    private static final Map<String, Integer> LOOK = new HashMap<>();
+
+    /**
+     * Which of the fairies' own looks a mirrored species flies with round a Bower: the one whose glow is nearest the
+     * bee's own colour (so a copper bee's fairy is warm, an ender bee's dark violet), worked out once per species.
+     */
+    public static int lookIndex(IAlleleBeeSpecies sp) {
+        if (sp == null) return 0;
+        Integer i = LOOK.get(sp.getUID());
+        if (i != null) return i;
+        int c = sp.getIconColour(0), best = 0;
+        long bestD = Long.MAX_VALUE;
+        for (com.valier.magic.fae.genetics.FaeSpecies f : com.valier.magic.fae.genetics.FaeSpecies.all()) {
+            int g = f.glowColor;
+            long dr = ((c >> 16) & 255) - ((g >> 16) & 255), dg = ((c >> 8) & 255) - ((g >> 8) & 255),
+                db = (c & 255) - (g & 255);
+            long d = 3 * dr * dr + 4 * dg * dg + 2 * db * db;
+            if (d < bestD) {
+                bestD = d;
+                best = f.index;
+            }
+        }
+        LOOK.put(sp.getUID(), best);
+        return best;
+    }
+
     /** The bee behind a mirrored fairy, or null. */
     public static IBee bee(ItemStack fairy) {
         return isMirror(fairy) && fairy.hasTagCompound() ? BeeManager.beeRoot.getMember(fairy.getTagCompound()) : null;

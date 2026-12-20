@@ -414,9 +414,19 @@ public final class FairyWildTests {
                     check(
                         before > 0 && mine().isEmpty(),
                         "a player 300 blocks off: all " + before + " near the old place are gone");
-                    int made = 0;
+                    // 1.8: the test's player can make the server load chunks round it on its own, so the rule
+                    // checked is the spawner's: its rounds never load a chunk (they only use loaded ones).
+                    int chunksBefore = com.valier.magic.test.TestArea.loadedChunks(w), made = 0;
                     for (int i = 0; i < 20; i++) made += WildFairies.round(w);
-                    check(made == 0, "and none come where no chunk is loaded: " + made);
+                    int chunksAfter = com.valier.magic.test.TestArea.loadedChunks(w);
+                    check(
+                        chunksAfter == chunksBefore,
+                        "and spawning far off loads no chunk (" + chunksBefore
+                            + " -> "
+                            + chunksAfter
+                            + ", "
+                            + made
+                            + " came out in chunks already loaded)");
                     done();
                 }
             }
@@ -936,6 +946,16 @@ public final class FairyWildTests {
                     }
                     reign(b, FaeTests.anywhere(m.a), FaeTests.anywhere(m.b), 1);
                     b.placed();
+                    if (m.condition.type == com.valier.magic.fae.genetics.FaeMutations.Condition.GROVE
+                        || m.condition.type == com.valier.magic.fae.genetics.FaeMutations.Condition.HEART)
+                        log(
+                            m.result.key + "'s condition at its Bower: "
+                                + m.condition.met(
+                                    new com.valier.magic.fae.genetics.FaeMutations.Place(w, x, Y, z, b.hauntMask, 1.0))
+                                + " (block at z+3: "
+                                + w.getBlock(x, Y, z + 3)
+                                    .getUnlocalizedName()
+                                + ")");
                     bowers.add(b);
                     what.append(m.a.key)
                         .append(" x ")

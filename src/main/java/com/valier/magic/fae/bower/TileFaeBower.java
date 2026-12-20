@@ -716,10 +716,16 @@ public class TileFaeBower extends TileEntity
         NBTTagCompound t = new NBTTagCompound();
         parse();
         int sp = sovereign != null && working() ? sovereign.species().index : -1;
-        // A working mirrored Sovereign: fairies fly round it too (the Sylvan look; their own bees have no fairy art).
+        // A working mirrored Sovereign: fairies fly round it too, in the fairy look nearest its bee's colour.
         if (sp < 0 && mirrorWorking
             && com.valier.magic.fae.mirror.Mirror.available()
-            && com.valier.magic.fae.mirror.MirrorFairies.isMirror(inv[QUEEN])) sp = 0;
+            && com.valier.magic.fae.mirror.MirrorFairies.isMirror(inv[QUEEN])) {
+            forestry.api.apiculture.IBee bee = com.valier.magic.fae.mirror.MirrorFairies.bee(inv[QUEEN]);
+            sp = com.valier.magic.fae.mirror.MirrorFairies.lookIndex(
+                bee == null ? null
+                    : bee.getGenome()
+                        .getPrimary());
+        }
         t.setInteger("Sp", sp);
         return t;
     }
