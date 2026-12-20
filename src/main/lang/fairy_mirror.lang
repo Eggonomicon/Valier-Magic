@@ -1,0 +1,15 @@
+# Mirrored fairies: one fairy for every bee species in the pack (fae/mirror)
+valiermagic.mirror_fairy.name=%s Fairy %s
+valiermagic.mirror_fairy.unknown=Unknown
+valiermagic.mirror_fairy.caste.sprite=Sprite
+valiermagic.mirror_fairy.caste.heir=Heir
+valiermagic.mirror_fairy.caste.sovereign=Sovereign
+valiermagic.mirror_fairy.tip.sprite=A Sprite: put it with an Heir of any kind in a Fairy Bower.
+valiermagic.mirror_fairy.tip.heir=An Heir: put it in a Fairy Bower with a Sprite to crown it.
+valiermagic.mirror_fairy.tip.sovereign=A Sovereign: works in a Fairy Bower until its life runs out, then leaves its young.
+valiermagic.mirror_fairy.tip.life=Life: %s / %s
+valiermagic.mirror_fairy.glamour=Glamour a bee: any bee and one Fairy Dust make its fairy, every gene kept.
+valiermagic.nei.mirror.produce=Fairy Bower: produce
+valiermagic.nei.mirror.breed=Fairy Bower: breeding
+valiermagic.nei.mirror.special=Needs: %s
+valiermagic.nei.mirror.specialty=Specialty (when content)

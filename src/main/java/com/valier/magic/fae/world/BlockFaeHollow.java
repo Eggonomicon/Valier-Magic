@@ -67,7 +67,11 @@ public class BlockFaeHollow extends Block {
 
     @Override
     public ArrayList<ItemStack> getDrops(World w, int x, int y, int z, int meta, int fortune) {
-        return new ArrayList<>(fae(meta, fortune, w.rand));
+        ArrayList<ItemStack> out = new ArrayList<>(fae(meta, fortune, w.rand));
+        // 1.8: sometimes a pair of the bee mods' root species living here, as fairies (fae.mirror)
+        if (com.valier.magic.fae.mirror.Mirror.available())
+            out.addAll(com.valier.magic.fae.mirror.MirrorWild.hollowExtra(w, x, y, z, w.rand));
+        return out;
     }
 
     @Override

@@ -262,6 +262,20 @@ public final class WildFairies {
     public static boolean catchWith(EntityWildFairy e, EntityPlayer p, ItemStack net) {
         if (e.isDead || e.worldObj.isRemote) return false;
         ItemStack item = e.asItem();
+        // 1.8: now and then the fairy is one of the bee mods' root species living here (fae.mirror)
+        if (com.valier.magic.fae.mirror.Mirror.available() && e.random()
+            .nextDouble() < com.valier.magic.fae.mirror.MirrorConfig.wildChance) {
+            ItemStack m = com.valier.magic.fae.mirror.MirrorWild.at(
+                e.worldObj,
+                (int) Math.floor(e.posX),
+                (int) Math.floor(e.posY),
+                (int) Math.floor(e.posZ),
+                item.getItemDamage() == com.valier.magic.fae.item.ItemFae.HEIR
+                    ? com.valier.magic.fae.mirror.MirrorFairies.HEIR
+                    : com.valier.magic.fae.mirror.MirrorFairies.SPRITE,
+                e.random());
+            if (m != null) item = m;
+        }
         if (!p.inventory.addItemStackToInventory(item)) p.dropPlayerItemWithRandomChoice(item, false);
         net.damageItem(1, p);
         if (net.stackSize <= 0) p.destroyCurrentEquippedItem();

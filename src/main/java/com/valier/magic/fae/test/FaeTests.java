@@ -1004,6 +1004,7 @@ public final class FaeTests {
             int heirs = 0, sprites = 0;
             boolean glint = true;
             for (ItemStack st : drops) {
+                if (st == null || st.getItem() != FaeContent.fae) continue; // 1.8: a root bee's fairies may come too
                 if (ItemFae.is(st, ItemFae.HEIR)) heirs++;
                 if (ItemFae.is(st, ItemFae.SPRITE)) sprites += st.stackSize;
                 if (ItemFae.genome(st)

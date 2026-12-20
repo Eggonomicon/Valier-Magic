@@ -44,7 +44,8 @@ import com.valier.magic.fae.item.ItemFae;
  * with no room for its dust. Nothing on the server stands for the fae: the client draws sparkles near a working Bower
  * from one small update sent when that changes.
  */
-public class TileFaeBower extends TileEntity implements ISidedInventory, FaeClock.Clocked {
+public class TileFaeBower extends TileEntity
+    implements ISidedInventory, FaeClock.Clocked, com.valier.magic.fae.mirror.MirrorHost {
 
     public static final int QUEEN = 0, MATE = 1, OUT = 2, OUTS = 9, SIZE = OUT + OUTS;
     /** What stops a Bower, a bit each; {@link #RESTLESS} is a warning only. */
@@ -175,7 +176,10 @@ public class TileFaeBower extends TileEntity implements ISidedInventory, FaeCloc
      * whole moment over.
      */
     protected long mirrorOnClock(long now) {
-        return NOT_MIRRORED;
+        if (!com.valier.magic.fae.mirror.Mirror.available()) return NOT_MIRRORED;
+        ItemStack q = inv[QUEEN];
+        if (!com.valier.magic.fae.mirror.MirrorFairies.isMirror(q)) return NOT_MIRRORED;
+        return MirrorRun.onClock(this, now);
     }
 
     /**
@@ -191,7 +195,118 @@ public class TileFaeBower extends TileEntity implements ISidedInventory, FaeCloc
      * to leave the ordinary check ({@link #isItemValidForSlot}, {@link #canInsertItem}) to the fairies.
      */
     protected Boolean mirrorIsItemValid(int slot, ItemStack s) {
-        return null;
+        if (s == null || !com.valier.magic.fae.mirror.Mirror.available()
+            || !com.valier.magic.fae.mirror.MirrorFairies.isMirror(s)) return null;
+        int caste = s.getItemDamage();
+        if (slot == QUEEN) return caste != com.valier.magic.fae.mirror.MirrorFairies.SPRITE;
+        if (slot == MATE) return caste == com.valier.magic.fae.mirror.MirrorFairies.SPRITE;
+        return false;
+    }
+
+    // ---- the mirror's view of the Bower (fae.mirror.MirrorHost)
+    /** The placer (breeding records and research-gated bee mutations); null for Bowers placed by machines. */
+    public com.mojang.authlib.GameProfile owner;
+    private com.valier.magic.fae.mirror.MirrorState mirror;
+    /** Whether a mirrored Sovereign worked on its last cycle (the client's flying fairies). */
+    boolean mirrorWorking;
+
+    public void setOwner(com.mojang.authlib.GameProfile p) {
+        owner = p;
+    }
+
+    @Override
+    public World mirrorWorld() {
+        return worldObj;
+    }
+
+    @Override
+    public int mirrorX() {
+        return xCoord;
+    }
+
+    @Override
+    public int mirrorY() {
+        return yCoord;
+    }
+
+    @Override
+    public int mirrorZ() {
+        return zCoord;
+    }
+
+    @Override
+    public ItemStack mirrorQueen() {
+        return inv[QUEEN];
+    }
+
+    @Override
+    public void setMirrorQueen(ItemStack s) {
+        inv[QUEEN] = s;
+        parsed = false;
+    }
+
+    @Override
+    public ItemStack mirrorMate() {
+        return inv[MATE];
+    }
+
+    @Override
+    public void setMirrorMate(ItemStack s) {
+        inv[MATE] = s;
+    }
+
+    @Override
+    public boolean mirrorAddOutput(ItemStack s, boolean all) {
+        if (s == null || s.stackSize <= 0) return true;
+        if (all) {
+            int room = 0, lim = Math.min(s.getMaxStackSize(), getInventoryStackLimit());
+            for (int i = OUT; i < SIZE; i++) {
+                ItemStack o = inv[i];
+                if (o == null) room += lim;
+                else if (o.isItemEqual(s) && ItemStack.areItemStackTagsEqual(o, s)) room += lim - o.stackSize;
+            }
+            if (room < s.stackSize) return false;
+        }
+        int lim = Math.min(s.getMaxStackSize(), getInventoryStackLimit());
+        for (int i = OUT; i < SIZE && s.stackSize > 0; i++) {
+            ItemStack o = inv[i];
+            if (o != null && o.isItemEqual(s) && ItemStack.areItemStackTagsEqual(o, s) && o.stackSize < lim) {
+                int n = Math.min(lim - o.stackSize, s.stackSize);
+                o.stackSize += n;
+                s.stackSize -= n;
+            }
+        }
+        for (int i = OUT; i < SIZE && s.stackSize > 0; i++) {
+            if (inv[i] != null) continue;
+            ItemStack put = s.copy();
+            put.stackSize = Math.min(lim, s.stackSize);
+            inv[i] = put;
+            s.stackSize -= put.stackSize;
+        }
+        return s.stackSize <= 0;
+    }
+
+    @Override
+    public boolean mirrorHasSpace() {
+        for (int i = OUT; i < SIZE; i++) if (inv[i] == null) return true;
+        return false;
+    }
+
+    @Override
+    public com.mojang.authlib.GameProfile mirrorOwner() {
+        return owner;
+    }
+
+    @Override
+    public com.valier.magic.fae.mirror.MirrorState mirrorState() {
+        if (mirror == null) mirror = new com.valier.magic.fae.mirror.MirrorState();
+        return mirror;
+    }
+
+    @Override
+    public void mirrorChanged() {
+        if (worldObj == null || worldObj.isRemote) return;
+        worldObj.markTileEntityChunkModified(xCoord, yCoord, zCoord, this);
     }
 
     @Override
@@ -549,6 +664,14 @@ public class TileFaeBower extends TileEntity implements ISidedInventory, FaeCloc
         t.setInteger("Worked", cyclesWorked);
         t.setInteger("Dust", dustMade);
         t.setInteger("Broods", broods);
+        if (owner != null && owner.getId() != null) {
+            t.setString(
+                "OwnerId",
+                owner.getId()
+                    .toString());
+            t.setString("OwnerName", owner.getName() == null ? "" : owner.getName());
+        }
+        if (mirror != null) mirror.write(t);
     }
 
     @Override
@@ -568,6 +691,18 @@ public class TileFaeBower extends TileEntity implements ISidedInventory, FaeCloc
         cyclesWorked = t.getInteger("Worked");
         dustMade = t.getInteger("Dust");
         broods = t.getInteger("Broods");
+        owner = null;
+        if (t.hasKey("OwnerId")) {
+            try {
+                owner = new com.mojang.authlib.GameProfile(
+                    java.util.UUID.fromString(t.getString("OwnerId")),
+                    t.getString("OwnerName"));
+            } catch (IllegalArgumentException e) {
+                owner = null;
+            }
+        }
+        mirror = null;
+        if (t.hasKey("Mirror")) mirrorState().read(t);
         parsed = false;
     }
 
@@ -580,7 +715,12 @@ public class TileFaeBower extends TileEntity implements ISidedInventory, FaeCloc
     public NBTTagCompound descriptionTag() {
         NBTTagCompound t = new NBTTagCompound();
         parse();
-        t.setInteger("Sp", sovereign != null && working() ? sovereign.species().index : -1);
+        int sp = sovereign != null && working() ? sovereign.species().index : -1;
+        // A working mirrored Sovereign: fairies fly round it too (the Sylvan look; their own bees have no fairy art).
+        if (sp < 0 && mirrorWorking
+            && com.valier.magic.fae.mirror.Mirror.available()
+            && com.valier.magic.fae.mirror.MirrorFairies.isMirror(inv[QUEEN])) sp = 0;
+        t.setInteger("Sp", sp);
         return t;
     }
 

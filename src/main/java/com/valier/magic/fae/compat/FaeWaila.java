@@ -2,6 +2,7 @@ package com.valier.magic.fae.compat;
 
 import java.util.List;
 
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumChatFormatting;
@@ -25,6 +26,20 @@ public final class FaeWaila {
     public static NBTTagCompound data(TileEntity te) {
         if (!(te instanceof TileFaeBower b)) return null;
         NBTTagCompound s = new NBTTagCompound();
+        ItemStack q = b.getStackInSlot(TileFaeBower.QUEEN);
+        if (com.valier.magic.fae.mirror.Mirror.available() && com.valier.magic.fae.mirror.MirrorFairies.isMirror(q)) {
+            // A mirrored fairy: its name, life and the bee's own words for what stops it.
+            s.setString("Mirror", q.getDisplayName());
+            forestry.api.apiculture.IBee bee = com.valier.magic.fae.mirror.MirrorFairies.bee(q);
+            if (bee != null && q.getItemDamage() == com.valier.magic.fae.mirror.MirrorFairies.SOVEREIGN) {
+                s.setInteger("Life", bee.getHealth());
+                s.setInteger("Max", bee.getMaxHealth());
+            }
+            String err = com.valier.magic.fae.mirror.MirrorLogic.errorText(b.mirrorState());
+            if (err != null) s.setString("Err", err);
+            s.setInteger("Next", b.ticksToCycle() / 20);
+            return s;
+        }
         FaeGenome g = b.sovereign();
         if (g == null) return s;
         s.setInteger("Sp", g.species().index);
@@ -37,6 +52,17 @@ public final class FaeWaila {
 
     public static void lines(NBTTagCompound s, List<String> tip, boolean sneaking) {
         if (s == null) return;
+        if (s.hasKey("Mirror")) {
+            String l = EnumChatFormatting.GRAY + s.getString("Mirror");
+            if (s.hasKey("Max")) l += ": " + StatCollector
+                .translateToLocalFormatted("valiermagic.fairy.tip.life", s.getInteger("Life"), s.getInteger("Max"));
+            tip.add(l);
+            if (s.hasKey("Err")) tip.add(EnumChatFormatting.YELLOW + s.getString("Err"));
+            else if (s.hasKey("Max")) tip.add(
+                EnumChatFormatting.DARK_GREEN
+                    + StatCollector.translateToLocalFormatted("valiermagic.fairy.waila.working", s.getInteger("Next")));
+            return;
+        }
         if (!s.hasKey("Sp")) {
             tip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("valiermagic.fairy.lens.no_sovereign"));
             return;

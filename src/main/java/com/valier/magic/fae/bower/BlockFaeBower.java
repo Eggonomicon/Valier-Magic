@@ -53,7 +53,10 @@ public class BlockFaeBower extends BlockContainer {
         int[] facing = { 2, 5, 3, 4 }; // the door looks back at the player
         w.setBlockMetadataWithNotify(x, y, z, facing[q], 2);
         TileEntity te = w.getTileEntity(x, y, z);
-        if (te instanceof TileFaeBower b && !w.isRemote) b.placed();
+        if (te instanceof TileFaeBower b && !w.isRemote) {
+            if (e instanceof net.minecraft.entity.player.EntityPlayer p) b.setOwner(p.getGameProfile());
+            b.placed();
+        }
     }
 
     @Override

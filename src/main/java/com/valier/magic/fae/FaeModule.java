@@ -52,6 +52,7 @@ public final class FaeModule implements Module {
     @Override
     public void preInit(FMLPreInitializationEvent event, Configuration config) {
         FaeConfig.load(config);
+        if (cpw.mods.fml.common.Loader.isModLoaded("Forestry")) com.valier.magic.fae.mirror.Mirror.config(config);
         if (FMLCommonHandler.instance()
             .getSide()
             .isClient()) {
@@ -64,6 +65,7 @@ public final class FaeModule implements Module {
             }
         }
         FaeContent.register();
+        if (com.valier.magic.fae.mirror.Mirror.available()) com.valier.magic.fae.mirror.Mirror.register(FaeContent.TAB);
         MinecraftForge.EVENT_BUS.register(FaeClock.EVENTS);
         MinecraftForge.EVENT_BUS.register(BowerIndex.EVENTS);
         MinecraftForge.EVENT_BUS.register(com.valier.magic.fae.wild.WildFairies.EVENTS); // the live list (world load)
@@ -72,12 +74,15 @@ public final class FaeModule implements Module {
             .register(com.valier.magic.fae.wild.WildFairies.EVENTS); // the spawn rounds (world ticks)
         MagicGui.register(FaeGui.FIRST, FaeGui.LAST, new FaeGui());
         if (SelfTests.ENABLED) com.valier.magic.fae.test.FaeTests.register();
+        if (SelfTests.ENABLED && com.valier.magic.fae.mirror.Mirror.available())
+            com.valier.magic.fae.mirror.MirrorTests.register();
         proxy.preInit();
     }
 
     @Override
     public void init(FMLInitializationEvent event) {
         FaeRecipes.crafting();
+        if (com.valier.magic.fae.mirror.Mirror.available()) com.valier.magic.fae.mirror.Mirror.recipes();
         proxy.init();
         GameRegistry.registerWorldGenerator(new FaeWorldGen(), Integer.MAX_VALUE - 2);
         if (cpw.mods.fml.common.Loader.isModLoaded("Waila")) cpw.mods.fml.common.event.FMLInterModComms

@@ -191,6 +191,7 @@ are listed as made without a kept script; the Valier GPLv3 covers them.
 | `src/main/lang/embers.lang` | Embers names and Codex pages | Embers Rekindled `lang/en_US.lang` (MIT, selected entries, keys renamed; see `ASSETS-PROVENANCE-EMBERS.md`) merged with Valier's numbers and notes from `tools/lang_embers_valier.lang`, by `tools/import_embers.py` |
 | `src/main/sounds/embers.json` | Embers sound events | Embers Rekindled `sounds.json` (MIT), converted to the 1.7.10 format by `tools/import_embers.py` |
 | `src/main/lang/fairy.lang` | The fairies: names, traits, species, messages, Codex pages | Valier's own words (ported from 2.x, Verdance lines rewritten) |
+| `src/main/lang/fairy_mirror.lang` | Mirrored fairies: the item's name and castes, tooltips, NEI pages | Valier's own words (1.8) |
 | `src/main/lang/core.lang` | Shared names: the creative tab, sockets | Valier's own words |
 | `src/main/lang/codex.lang` | The Codex screens, hints, tabs and the Basics and Sorcery research | Valier's own words |
 | `src/main/lang/sorcery.lang` | The starlight school's names, tooltips and pages | Valier's own words (constellation names follow Astral Sorcery; see `NOTICE-ASTRAL.txt`) |

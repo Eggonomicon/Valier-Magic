@@ -65,7 +65,7 @@ public final class FairyWildTests {
 
         ForgeChunkManager.Ticket ticket;
         FakePlayer player;
-        double savedChance;
+        double savedChance, savedMirrorChance;
         int savedPerChunk, savedPerPlayer, savedMax, savedInterval;
 
         Wild(int slot) {
@@ -79,6 +79,8 @@ public final class FairyWildTests {
 
         void setUpWild() {
             setUp();
+            savedMirrorChance = com.valier.magic.fae.mirror.MirrorConfig.wildChance;
+            com.valier.magic.fae.mirror.MirrorConfig.wildChance = 0; // a caught fairy is its own kind here
             savedChance = FaeConfig.wildChance;
             savedPerChunk = FaeConfig.wildPerChunk;
             savedPerPlayer = FaeConfig.wildPerPlayer;
@@ -138,6 +140,7 @@ public final class FairyWildTests {
                 for (EntityWildFairy e : new ArrayList<>(WildFairies.live(w)))
                     if (e.posX >= x0 - 64 && e.posX < x0 + 128) e.setDead();
             }
+            com.valier.magic.fae.mirror.MirrorConfig.wildChance = savedMirrorChance;
             FaeConfig.wildChance = savedChance;
             if (savedPerChunk > 0) FaeConfig.wildPerChunk = savedPerChunk;
             if (savedPerPlayer > 0) FaeConfig.wildPerPlayer = savedPerPlayer;

@@ -187,6 +187,8 @@ public class ValierMagic {
         if (hasModule("confluence")) com.valier.magic.forgecraft.ForgeContent.loadComplete(); // 1.7: braces from GT's
                                                                                               // frames
         com.valier.magic.codex.Codex.index(); // every school's research is registered
+        if (hasModule("fairy") && com.valier.magic.fae.mirror.Mirror.available())
+            com.valier.magic.fae.mirror.Mirror.loadComplete(); // 1.8: a fairy for every bee species, every mod's
     }
 
     @Mod.EventHandler
