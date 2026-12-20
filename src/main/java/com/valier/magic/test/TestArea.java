@@ -95,6 +95,15 @@ public final class TestArea {
         killEntities(w, x0, y0, z0, x1, y1, z1);
     }
 
+    /**
+     * Clears the box, and everything above it up to the highest block over its columns (trees grown in earlier runs).
+     */
+    public static void clearToSky(WorldServer w, int x0, int y0, int z0, int x1, int y1, int z1) {
+        int top = y1;
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) top = Math.max(top, w.getHeightValue(x, z));
+        clear(w, x0, y0, z0, x1, Math.min(255, top), z1);
+    }
+
     /** Removes dropped items and non-player entities in the box. */
     public static void killEntities(WorldServer w, int x0, int y0, int z0, int x1, int y1, int z1) {
         AxisAlignedBB box = AxisAlignedBB.getBoundingBox(x0 - 1, y0 - 1, z0 - 1, x1 + 2, y1 + 2, z1 + 2);

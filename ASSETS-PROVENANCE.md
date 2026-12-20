@@ -73,6 +73,111 @@ Valier Magic's own work under the GPLv3.
 | `textures/models/armor/embers/spacetime_layer_1.png` | Spacetime armour, layer 1 | fc33dd2 |
 | `textures/models/armor/embers/spacetime_layer_2.png` | Spacetime armour, layer 2 (greaves) | fc33dd2 |
 
+### Fairy art (ported from Valier Magic 2.x)
+
+The fairy module (1.8.0 port of the 2.x bee remake) ships the 2.x fairy art unchanged, all original to Valier Magic:
+the entity skins and gear sheets were drawn from code in 2.x by `art/claude-32/fairy-skins-01/gen_fairy_skins.py`
+(Claude, 4 Dec 2026) and redrawn by Codex's batches `fairy-03` and `fairy-04` (`art/codex-32/fairy-03/gen_fairy-03.py`,
+`art/codex-32/fairy-04/gen_fairy-04.py`; scripts that place every pixel, no images or other mods' art read); the block
+faces, item parts and the Bower menu come from the 2.x texture generators of the same batches. Those scripts and
+their art toolkit live in the 2.x repository, not here (they need its `tools/art` provenance toolkit), so the files
+are listed as made without a kept script; the Valier GPLv3 covers them.
+
+| File | What it is | Made in |
+|---|---|---|
+| `textures/blocks/fairy/bower_bottom.png` | Fairy Bower or Hollow block face | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/blocks/fairy/bower_front.png` | Fairy Bower or Hollow block face | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/blocks/fairy/bower_front_active.png` | Fairy Bower or Hollow block face | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/blocks/fairy/bower_side.png` | Fairy Bower or Hollow block face | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/blocks/fairy/bower_top.png` | Fairy Bower or Hollow block face | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/blocks/fairy/hollow_side.png` | Fairy Bower or Hollow block face | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/blocks/fairy/hollow_top.png` | Fairy Bower or Hollow block face | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/argent.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/brine.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/cairn.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/eclipse.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/elder.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/ember.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/glint.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/gloaming.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/hedge.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/kindle.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/ley.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/meadow.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/mire.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/nocturne.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/petal.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/prism.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/rime.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/rune.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/star.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/sylvan.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/verdant.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/chibi/vital.png` | Chibi fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/argent.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/brine.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/cairn.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/eclipse.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/elder.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/ember.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/glint.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/gloaming.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/hedge.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/kindle.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/ley.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/meadow.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/mire.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/nocturne.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/petal.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/prism.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/rime.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/rune.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/star.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/sylvan.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/verdant.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/gear/vital.png` | Fairy gear sheet: wings, headpiece and prop of one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/argent.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/brine.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/cairn.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/eclipse.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/elder.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/ember.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/glint.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/gloaming.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/hedge.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/kindle.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/ley.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/meadow.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/mire.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/nocturne.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/petal.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/prism.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/rime.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/rune.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/star.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/sylvan.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/verdant.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/entity/fairy/slim/vital.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/gui/fairy/bower.png` | Fairy Bower menu sheet | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/gui/fairy/bower_dark.png` | Fairy Bower menu sheet | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/gui/fairy/bower_light.png` | Fairy Bower menu sheet | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/gui/nei_parts_dark.png` | Shared NEI parts atlas (slot wells, arrow) in the light or dark menu look | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/gui/nei_parts_light.png` | Shared NEI parts atlas (slot wells, arrow) in the light or dark menu look | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/body_moth.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/body_slender.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/body_stout.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/dust.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/dust_glint.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/lens.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/mark_heir.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/mark_sovereign.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/mark_sprite.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/net.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/wings_banded.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/wings_eyed.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/wings_tattered.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+| `textures/items/fairy/wings_veined.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
+
 ### Derived art
 
 | File | What it is | Made from |
@@ -85,6 +190,7 @@ Valier Magic's own work under the GPLv3.
 |---|---|---|
 | `src/main/lang/embers.lang` | Embers names and Codex pages | Embers Rekindled `lang/en_US.lang` (MIT, selected entries, keys renamed; see `ASSETS-PROVENANCE-EMBERS.md`) merged with Valier's numbers and notes from `tools/lang_embers_valier.lang`, by `tools/import_embers.py` |
 | `src/main/sounds/embers.json` | Embers sound events | Embers Rekindled `sounds.json` (MIT), converted to the 1.7.10 format by `tools/import_embers.py` |
+| `src/main/lang/fairy.lang` | The fairies: names, traits, species, messages, Codex pages | Valier's own words (ported from 2.x, Verdance lines rewritten) |
 | `src/main/lang/core.lang` | Shared names: the creative tab, sockets | Valier's own words |
 | `src/main/lang/codex.lang` | The Codex screens, hints, tabs and the Basics and Sorcery research | Valier's own words |
 | `src/main/lang/sorcery.lang` | The starlight school's names, tooltips and pages | Valier's own words (constellation names follow Astral Sorcery; see `NOTICE-ASTRAL.txt`) |

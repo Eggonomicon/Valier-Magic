@@ -1,0 +1,134 @@
+package com.valier.magic.fae;
+
+import net.minecraft.inventory.InventoryCrafting;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.world.World;
+import net.minecraftforge.oredict.RecipeSorter;
+import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
+
+import com.valier.magic.fae.genetics.FaeSpecies;
+import com.valier.magic.fae.item.ItemFaeLens;
+
+import cpw.mods.fml.common.registry.GameRegistry;
+
+/**
+ * The fae's crafting, by ore names (a recipe whose ore name the pack lacks simply never matches). Hearth age (bronze
+ * and Dawnstone, the design's Steam row): the Fairy Bower and the Fairy Lens.
+ * Each
+ * species' Fairy Dust makes a simple thing now (its row in {@code FaeSpecies}); Magi-Tech's Separation seal gives it
+ * its
+ * real use later. A Lens crafted with glowstone or redstone dust is filled with their glimmer.
+ */
+public final class FaeRecipes {
+
+    private FaeRecipes() {}
+
+    static void shaped(ItemStack out, Object... recipe) {
+        GameRegistry.addRecipe(new ShapedOreRecipe(out, recipe));
+    }
+
+    static void shapeless(ItemStack out, Object... in) {
+        GameRegistry.addRecipe(new ShapelessOreRecipe(out, in));
+    }
+
+    /** init. */
+    public static void crafting() {
+        shaped(
+            new ItemStack(FaeContent.bower),
+            "LTL",
+            "BDB",
+            "LPL",
+            'L',
+            "logWood",
+            'T',
+            "treeLeaves",
+            'B',
+            "ingotBronze",
+            'D',
+            "ingotDawnstone",
+            'P',
+            "plankWood");
+        shaped(
+            new ItemStack(FaeContent.lens),
+            " N ",
+            "BGB",
+            " S ",
+            'N',
+            "nuggetDawnstone",
+            'B',
+            "ingotBronze",
+            'G',
+            "paneGlass",
+            'S',
+            "stickWood");
+        // the Fairy Net (any age: a fae is a player's first find): a ring of string on a stick
+        shaped(
+            new ItemStack(FaeContent.net),
+            " SS",
+            " SS",
+            "T  ",
+            'S',
+            new ItemStack(net.minecraft.init.Items.string),
+            'T',
+            "stickWood");
+        for (FaeSpecies s : FaeSpecies.all()) {
+            if (s.product == null || s.productDust <= 0) continue;
+            ItemStack out = s.product.get();
+            if (out == null || out.getItem() == null) continue;
+            Object[] in = new Object[s.productDust];
+            for (int i = 0; i < in.length; i++) in[i] = FaeContent.dust(s, 1);
+            shapeless(out, in);
+        }
+        GameRegistry.addRecipe(new LensFill());
+        RecipeSorter.register(
+            "valiermagic:fairy_lens_fill",
+            LensFill.class,
+            RecipeSorter.Category.SHAPELESS,
+            "after:minecraft:shapeless");
+    }
+
+    /** Whether the stack refills a Lens: glowstone dust or redstone. */
+    public static boolean glimmer(ItemStack s) {
+        return ItemFaeLens.glimmerOf(s) > 0;
+    }
+
+    /** A Fairy Lens and up to eight glowstone or redstone dusts: the Lens, filled with their glimmer. */
+    public static final class LensFill implements IRecipe {
+
+        @Override
+        public boolean matches(InventoryCrafting inv, World w) {
+            return getCraftingResult(inv) != null;
+        }
+
+        @Override
+        public ItemStack getCraftingResult(InventoryCrafting inv) {
+            ItemStack lens = null;
+            int plants = 0;
+            for (int i = 0; i < inv.getSizeInventory(); i++) {
+                ItemStack s = inv.getStackInSlot(i);
+                if (s == null) continue;
+                if (s.getItem() == FaeContent.lens) {
+                    if (lens != null) return null;
+                    lens = s;
+                } else if (glimmer(s)) plants += ItemFaeLens.glimmerOf(s);
+                else return null;
+            }
+            if (lens == null || plants == 0) return null;
+            ItemStack out = lens.copy();
+            ItemFaeLens.setVerdure(out, ItemFaeLens.verdure(lens) + plants);
+            return out;
+        }
+
+        @Override
+        public int getRecipeSize() {
+            return 9;
+        }
+
+        @Override
+        public ItemStack getRecipeOutput() {
+            return new ItemStack(FaeContent.lens);
+        }
+    }
+}

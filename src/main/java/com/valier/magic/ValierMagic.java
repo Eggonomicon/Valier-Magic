@@ -80,7 +80,8 @@ public class ValierMagic {
      */
     private static final String[][] MODULE_CLASSES = { { "embers", "com.valier.magic.embers.EmbersModule" },
         { "sorcery", "com.valier.magic.sorcery.SorceryModule" },
-        { "confluence", "com.valier.magic.confluence.ConfluenceModule" } };
+        { "confluence", "com.valier.magic.confluence.ConfluenceModule" },
+        { "fairy", "com.valier.magic.fae.FaeModule" } };
 
     private static final List<Module> modules = new ArrayList<>();
 
