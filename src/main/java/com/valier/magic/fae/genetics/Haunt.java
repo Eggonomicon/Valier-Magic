@@ -17,16 +17,19 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 public enum Haunt {
 
     WILDWOOD("wildwood", true, new String[] { "Faewood", "Enchanted Grove", "Glimmerwood", "Mistwood" }, Type.FOREST,
-        Type.JUNGLE, Type.CONIFEROUS),
+        Type.JUNGLE, Type.CONIFEROUS, Type.LUSH, Type.SPOOKY),
     MEADOW("meadow", true, new String[] { "Bloomvale", "Sunlit Steppe", "Starfall Meadow", "Crystal Steppe" },
         Type.PLAINS, Type.SAVANNA),
-    FEN("fen", true, new String[] { "Moonlit Fen", "Ley Marsh" }, Type.SWAMP, Type.RIVER),
-    EMBER("ember", true, new String[] { "Ember Vale" }, Type.HOT, Type.NETHER, Type.MESA, Type.SANDY),
-    FROST("frost", true, new String[] { "Frost Glade" }, Type.COLD, Type.SNOWY),
+    FEN("fen", true, new String[] { "Moonlit Fen", "Ley Marsh" }, Type.SWAMP, Type.RIVER, Type.WET),
+    EMBER("ember", true, new String[] { "Ember Vale" }, Type.HOT, Type.NETHER, Type.MESA, Type.SANDY, Type.DESERT),
+    FROST("frost", true, new String[] { "Frost Glade" }, Type.COLD, Type.SNOWY, Type.FROZEN),
     COAST("coast", true, new String[] { "Amber Coast", "Coral Shallows" }, Type.OCEAN, Type.BEACH),
     HIGHLAND("highland", true, new String[] { "Arcane Highlands", "Runestone Hills" }, Type.MOUNTAIN, Type.HILLS),
-    /** Every themed biome of the RWG2 fork (and any biome the dictionary calls magical). */
-    ARCANE("arcane", false, themedList(), Type.MAGICAL),
+    /**
+     * Every themed biome of the RWG2 fork (harmless if absent), and any biome the dictionary calls magical, spooky or
+     * mushroom (GTNH's real ones).
+     */
+    ARCANE("arcane", false, themedList(), Type.MAGICAL, Type.SPOOKY, Type.MUSHROOM),
     /** Anywhere. */
     WANDERER("wanderer", false, new String[0]);
 

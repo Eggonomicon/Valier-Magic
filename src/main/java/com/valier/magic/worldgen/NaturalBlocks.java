@@ -65,7 +65,9 @@ public final class NaturalBlocks {
             "Thaumcraft:blockAiry",
             // our own ores
             "valiermagic:rock_crystal_ore",
-            "valiermagic:aquamarine_ore"));
+            "valiermagic:aquamarine_ore",
+            // the Fairy Hollow (1.8)
+            "valiermagic:fairy_hollow"));
     private static final Map<Integer, Boolean> CACHE = new HashMap<>();
 
     public static boolean isNatural(Block b, int meta) {

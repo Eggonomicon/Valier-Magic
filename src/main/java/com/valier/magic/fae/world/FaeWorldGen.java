@@ -9,6 +9,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraftforge.common.BiomeDictionary;
 
 import com.valier.magic.fae.FaeConfig;
 import com.valier.magic.fae.FaeContent;
@@ -90,11 +91,53 @@ public final class FaeWorldGen implements IWorldGenerator {
             return kinds[r.nextInt(kinds.length)];
         }
         if (Haunt.themed(b)) return null;
-        if (Haunt.WILDWOOD.holds(b)) return FaeSpecies.SYLVAN;
-        if (Haunt.FROST.holds(b)) return FaeSpecies.RIME;
-        if (Haunt.COAST.holds(b)) return FaeSpecies.BRINE;
-        if (Haunt.MEADOW.holds(b)) return FaeSpecies.MEADOW;
-        return null;
+        FaeSpecies[] k = ordinaryKinds(b);
+        return k.length == 0 ? null : k[r.nextInt(k.length)];
+    }
+
+    private static boolean is(BiomeGenBase b, BiomeDictionary.Type t) {
+        return BiomeDictionary.isBiomeOfType(b, t);
+    }
+
+    /**
+     * The fae of an ordinary (GTNH) biome, by its Forge biome-dictionary types, since the RWG2 fork's themed biomes
+     * aren't in GTNH: the four plain kinds as before (a forest's Sylvan, a plain's Meadow, a cold land's Rime, a
+     * shore's Brine, most of the list), and the others in the biomes their themed cousins stood for: Gloaming and
+     * Nocturne in spooky and swamp wood, Mire in swamps, Kindle in hot and dry land, Cairn in hills, Petal in jungles
+     * and flower lands, Glint in sand, Argent in frosted wood, Prism in snowy peaks and mesas, and the magical and
+     * mushroom biomes' Glint, Argent, Prism and Petal. Empty: none there.
+     */
+    public static FaeSpecies[] ordinaryKinds(BiomeGenBase b) {
+        java.util.List<FaeSpecies> l = new java.util.ArrayList<>();
+        FaeSpecies base = null;
+        if (Haunt.WILDWOOD.holds(b)) base = FaeSpecies.SYLVAN;
+        else if (Haunt.FROST.holds(b)) base = FaeSpecies.RIME;
+        else if (Haunt.COAST.holds(b)) base = FaeSpecies.BRINE;
+        else if (Haunt.MEADOW.holds(b)) base = FaeSpecies.MEADOW;
+        if (base != null) for (int i = 0; i < 4; i++) l.add(base);
+        String n = b.biomeName == null ? "" : b.biomeName.toLowerCase();
+        boolean magic = is(b, BiomeDictionary.Type.MAGICAL) || is(b, BiomeDictionary.Type.MUSHROOM);
+        boolean spooky = is(b, BiomeDictionary.Type.SPOOKY);
+        if (spooky || magic) l.add(FaeSpecies.GLOAMING);
+        if (spooky || is(b, BiomeDictionary.Type.SWAMP)) l.add(FaeSpecies.NOCTURNE);
+        if (is(b, BiomeDictionary.Type.SWAMP)) l.add(FaeSpecies.MIRE);
+        if (is(b, BiomeDictionary.Type.HOT) || is(b, BiomeDictionary.Type.MESA)
+            || is(b, BiomeDictionary.Type.SAVANNA)
+            || is(b, BiomeDictionary.Type.NETHER)) l.add(FaeSpecies.KINDLE);
+        if (is(b, BiomeDictionary.Type.MOUNTAIN) || is(b, BiomeDictionary.Type.HILLS)) l.add(FaeSpecies.CAIRN);
+        if (is(b, BiomeDictionary.Type.JUNGLE) || magic
+            || n.contains("flower")
+            || n.contains("meadow")
+            || n.contains("bloom")
+            || n.contains("orchard")) l.add(FaeSpecies.PETAL);
+        if (is(b, BiomeDictionary.Type.SANDY) || magic) l.add(FaeSpecies.GLINT);
+        if (is(b, BiomeDictionary.Type.COLD) && is(b, BiomeDictionary.Type.CONIFEROUS) || magic)
+            l.add(FaeSpecies.ARGENT);
+        if (is(b, BiomeDictionary.Type.SNOWY)
+            && (is(b, BiomeDictionary.Type.MOUNTAIN) || is(b, BiomeDictionary.Type.HILLS))
+            || is(b, BiomeDictionary.Type.MESA)
+            || magic) l.add(FaeSpecies.PRISM);
+        return l.toArray(new FaeSpecies[0]);
     }
 
     public static double perChunk(BiomeGenBase b) {

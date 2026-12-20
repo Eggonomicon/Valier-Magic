@@ -120,6 +120,32 @@ public final class FairyWildTests {
             public void sendPacket(final net.minecraft.network.Packet packet) {}
         }
 
+        final java.util.Map<Long, Integer> forcedBiomes = new java.util.HashMap<>();
+
+        /**
+         * Sets the biome of the whole platform (through EndlessIDs' short array when it is there), remembering the
+         * old ones for cleanup: a test mustn't depend on whatever biome its coordinates happen to be.
+         */
+        void forceBiome(net.minecraft.world.biome.BiomeGenBase b) {
+            for (int x = x0; x < x0 + size(); x++) for (int z = z0; z < z0 + size(); z++) {
+                net.minecraft.world.chunk.Chunk c = w.getChunkFromBlockCoords(x, z);
+                long key = ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+                if (!forcedBiomes.containsKey(key)) forcedBiomes.put(key, w.getBiomeGenForCoords(x, z).biomeID);
+                com.valier.magic.confluence.rite.WorldRites.BiomeShaping
+                    .setBiome(c, (z & 15) << 4 | (x & 15), b.biomeID);
+            }
+        }
+
+        void restoreBiomes() {
+            if (w == null) return;
+            for (java.util.Map.Entry<Long, Integer> e : forcedBiomes.entrySet()) {
+                int x = (int) (e.getKey() >> 32), z = (int) (long) e.getKey();
+                com.valier.magic.confluence.rite.WorldRites.BiomeShaping
+                    .setBiome(w.getChunkFromBlockCoords(x, z), (z & 15) << 4 | (x & 15), e.getValue());
+            }
+            forcedBiomes.clear();
+        }
+
         void standAt(double x, double y, double z) {
             player.setPositionAndRotation(x, y, z, 0f, 0f);
         }
@@ -147,6 +173,7 @@ public final class FairyWildTests {
             if (savedMax > 0) FaeConfig.wildMax = savedMax;
             if (savedInterval > 0) FaeConfig.wildInterval = savedInterval;
             super.cleanup();
+            restoreBiomes();
             if (ticket != null) ForgeChunkManager.releaseTicket(ticket);
         }
     }
@@ -275,6 +302,7 @@ public final class FairyWildTests {
             FaeConfig.wildPerPlayer = 6;
             FaeConfig.wildMax = 64;
             FaeConfig.wildInterval = 1_000_000; // the step runs the rounds itself
+            forceBiome(net.minecraft.world.biome.BiomeGenBase.plains); // plains, whatever the world made of the spot
             net.minecraft.world.biome.BiomeGenBase b = w.getBiomeGenForCoords(x0 + 32, z0 + 32);
             FaeSpecies s = WildFairies.pick(w, b, rand);
             log("the platform's biome: " + b.biomeName + "; its wild fairies at noon: " + (s == null ? "none" : s.key));
@@ -287,7 +315,8 @@ public final class FairyWildTests {
                 maxChunk = Math.max(
                     maxChunk,
                     WildFairies.inChunk(w, (int) Math.floor(e.posX) >> 4, (int) Math.floor(e.posZ) >> 4));
-                if (s != null && e.species == s.index) species++;
+                if (java.util.Arrays.asList(com.valier.magic.fae.world.FaeWorldGen.ordinaryKinds(b))
+                    .contains(e.speciesRow())) species++;
                 if (e.posY >= Y + 0.5 && e.posY <= Y + 2.1) hover++;
                 if (e.genome() != null && e.genome()
                     .species() == e.speciesRow() && (e.caste == ItemFae.HEIR || e.caste == ItemFae.SPRITE)) genes++;
@@ -776,8 +805,7 @@ public final class FairyWildTests {
             FaeConfig.wildInterval = 1_000_000;
             EntityWildFairy caughtOne = null;
             // "these plains" really are plains, whatever the world's own terrain made of the spot (RWG2)
-            for (int x = x0; x < x0 + size(); x++)
-                for (int z = z0; z < z0 + size(); z++) setBiome(x, z, com.valier.magic.fae.genetics.Haunt.MEADOW);
+            forceBiome(net.minecraft.world.biome.BiomeGenBase.plains);
             for (int i = 0; i < 40 && caughtOne == null; i++) {
                 WildFairies.round(w);
                 for (EntityWildFairy e : mine()) if (!e.isDead) caughtOne = e;
@@ -901,9 +929,10 @@ public final class FairyWildTests {
                     if (m.condition.type == com.valier.magic.fae.genetics.FaeMutations.Condition.HAUNT)
                         setBiome(x, z, com.valier.magic.fae.genetics.Haunt.values()[m.condition.value]);
                     if (m.condition.type == com.valier.magic.fae.genetics.FaeMutations.Condition.GROVE) {
-                        net.minecraft.block.Block heart = cpw.mods.fml.common.registry.GameRegistry
-                            .findBlock("valiermagic", "verdance_grove_heart");
-                        if (heart != null) w.setBlock(x, Y, z + 3, heart, 0, 3);
+                        w.setBlock(x, Y, z + 3, net.minecraft.init.Blocks.enchanting_table, 0, 3); // 1.8: the grove
+                    }
+                    if (m.condition.type == com.valier.magic.fae.genetics.FaeMutations.Condition.HEART) {
+                        w.setBlock(x, Y, z + 3, net.minecraft.init.Blocks.beacon, 0, 3); // 1.8: the heart
                     }
                     reign(b, FaeTests.anywhere(m.a), FaeTests.anywhere(m.b), 1);
                     b.placed();

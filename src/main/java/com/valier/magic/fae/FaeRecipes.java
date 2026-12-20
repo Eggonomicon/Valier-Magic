@@ -33,6 +33,28 @@ public final class FaeRecipes {
         GameRegistry.addRecipe(new ShapelessOreRecipe(out, in));
     }
 
+    /** The dust-to-product recipes, kept so loadComplete can put back any that GregTech's removals took. */
+    private static final java.util.List<IRecipe> PRODUCT_RECIPES = new java.util.ArrayList<>();
+
+    /**
+     * loadComplete (after GregTech, which is required-after): GT removes crafting recipes by output (slime ball,
+     * glowstone, lapis, ender pearl...) at load, and took the dust crafts with them; register again each one missing.
+     */
+    @SuppressWarnings("unchecked")
+    public static int loadComplete() {
+        java.util.List<IRecipe> list = net.minecraft.item.crafting.CraftingManager.getInstance()
+            .getRecipeList();
+        int back = 0;
+        for (IRecipe r : PRODUCT_RECIPES) {
+            if (list.contains(r)) continue;
+            GameRegistry.addRecipe(r);
+            back++;
+        }
+        if (back > 0)
+            com.valier.magic.ValierMagic.LOG.info("Fairy Dust crafts put back after GregTech's removals: " + back);
+        return back;
+    }
+
     /** init. */
     public static void crafting() {
         shaped(
@@ -79,7 +101,9 @@ public final class FaeRecipes {
             if (out == null || out.getItem() == null) continue;
             Object[] in = new Object[s.productDust];
             for (int i = 0; i < in.length; i++) in[i] = FaeContent.dust(s, 1);
-            shapeless(out, in);
+            ShapelessOreRecipe r = new ShapelessOreRecipe(out, in);
+            PRODUCT_RECIPES.add(r);
+            GameRegistry.addRecipe(r);
         }
         GameRegistry.addRecipe(new LensFill());
         RecipeSorter.register(
