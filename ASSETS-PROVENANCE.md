@@ -943,4 +943,14 @@ Forgecraft (1.7): the felling axe and scythe heads (with their shine and starlit
 - `textures/models/armor/forgecraft/forged_layer_2.png`
 - `textures/models/armor/forgecraft/forged_layer_2_overlay.png`
 
+### `tools/gen_textures_175.py` (6 files)
+Fix 1.7.5: the six textures 1.7.4 asked for but never shipped (the arena altar, Confluence Signet, Quintessence Vial, Orrery Belt, Kindled Charm and Rune Charm).
+
+- `textures/blocks/confluence/realm_altar_arena.png`
+- `textures/items/confluence/confluence_signet.png`
+- `textures/items/confluence/kindled_charm.png`
+- `textures/items/confluence/orrery_belt.png`
+- `textures/items/confluence/quintessence_vial.png`
+- `textures/items/confluence/rune_charm.png`
+
 <!-- generated:end -->

@@ -62,6 +62,8 @@ GENERATORS = {
                                   'overlays), the new tool parts and their stamps, the forged armour (layered icons and '
                                   'the armour layers with their brass overlay), shield, bow, crossbow, arrow and bolt, '
                                   'the seven linings, the four braces, the forge patterns and the Grand Forge blocks',
+    'gen_textures_175.py': 'Fix 1.7.5: the six textures 1.7.4 asked for but never shipped (the arena altar, Confluence '
+                           'Signet, Quintessence Vial, Orrery Belt, Kindled Charm and Rune Charm)',
 }
 
 
