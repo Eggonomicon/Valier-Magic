@@ -14,7 +14,7 @@ the **Starlight** tab. Research lights up as you play: gold is known, blue can b
 ## 2. Find Rock Crystal and Aquamarine
 
 - **Aquamarine** sits in sand next to water, at y 48 to 66. Look along rivers and lake shores.
-- **Rock Crystal** is deep, at y 2 to 8, sealed inside solid stone. Craft a **Resonating Wand** (steel rods, aquamarine
+- **Rock Crystal** is deep, at y 5 to 16, sealed inside solid stone. Craft a **Resonating Wand** (steel rods, aquamarine
   and an ender pearl): while you hold it, Rock Crystal ore within 24 blocks is highlighted through the rock.
 
 ## 3. Pick your spot

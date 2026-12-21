@@ -156,10 +156,12 @@ valiermagic.research.fairy.fairies=Fairies
 valiermagic.research.fairy.fairies.1=Fairies are the small folk of the magical lands' woods and meadows. They keep to hollows and bowers, and many are about in the world, hovering near the lands they love; a fairy taken in hand is carried like any other thing. A fairy is a Sovereign, the one who reigns; an Heir, a Sovereign to be; or a Sprite, a mate for an Heir.
 valiermagic.research.fairy.fairies.2=Crown an Heir with a Sprite in a Fairy Bower and the new Sovereign works for its life: it leaves Fairy Dust each cycle and spreads a small boon. At its end it leaves an Heir and Sprites of its own, mixing both parents.
 valiermagic.research.fairy.hollows=Fairy Hollows
-valiermagic.research.fairy.hollows.1=Fairies nest in Fairy Hollows, old stumps found in the magical lands: the Faewood has the most, with four kinds; each other magical land has its own kind. Rarely, a hollow stands in an ordinary forest, plain, frozen land or shore, with the Sylvan, Meadow, Rime or Brine fairies.
-valiermagic.research.fairy.hollows.2=Break a hollow to free its fairies: an Heir and one to three Sprites. Fortune frees more Sprites. Every magical kind can also be bred from the four ordinary ones, so no one must travel far to start.
+valiermagic.research.fairy.hollows.1=Fairies nest in Fairy Hollows, old stumps standing in the Overworld's open land: about one chunk in thirty in forests (Sylvan), plains (Meadow), frozen lands (Rime) and shores (Brine), and in the lands that suit the other kinds: Gloaming and Nocturne in dark and spooky woods, Mire in swamps, Kindle in hot, dry land, Cairn in hills and mountains, Petal in jungles and flower lands, Glint on sand, Argent in cold pine woods and Prism on snowy peaks and mesas.
+valiermagic.research.fairy.hollows.2=Break a hollow to free its fairies: an Heir and one to three Sprites. Fortune frees more Sprites. Every kind can also be bred from the four ordinary ones, so no one must travel far to start.
 valiermagic.research.fairy.species=The Species Book
 valiermagic.research.fairy.species.1=Each kind of fairy has its own haunt, hours and fancy, and its own dust. The common fairies are found in hollows and about in the world; the art fairies and the high fairies are bred. A page for each follows.\n\n§oThe last page of Nettie Furze's notebook is a drawing of every kind, and under it, in another hand: 'Nettie, come home for supper.'§r
+
+The lands named on these pages are the fairies' old homes. On Valier each kind lives in the Overworld lands like them: see Fairy Hollows.
 valiermagic.research.fairy.species.sylvan=Sylvan fairy: common, found in the Faewood, the Enchanted Grove and ordinary forests. It haunts wildwood, works by day and wants leaves near. Its dust crafts into bone meal.
 valiermagic.research.fairy.species.meadow=Meadow fairy: common, found in the Sunlit Steppe and ordinary plains. It haunts meadows, works by day and wants wild plants near. Its dust crafts into yellow dye.
 valiermagic.research.fairy.species.rime=Rime fairy: common, found in the Frost Glade and frozen lands. It haunts frost and works by day, rain or shine; it wants leaves near. Its dust crafts into snowballs.
@@ -219,7 +221,7 @@ valiermagic.fairy.model.usage=/fairymodel chibi|slim
 valiermagic.fairy.model.chibi=chibi
 valiermagic.fairy.model.slim=slim
 valiermagic.research.fairy.wild=Wild Fairies
-valiermagic.research.fairy.wild.1=Fairies are about in the world too: near the magical lands' hollows and, rarely, in ordinary forests, plains, frozen lands and shores. They hover, drift and follow whoever is near; the light kinds come close, the dark ones watch from further off. Each comes out at its own hours: the day fairies by day, the twilight and night fairies after dark.
+valiermagic.research.fairy.wild.1=Fairies are about in the Overworld too, in the same lands as the hollows: a small group now and then, 10 to 28 blocks from you, hovering just over the ground (never over water). They drift and follow whoever is near; the light kinds come close, the dark ones watch from further off. Each comes out at its own hours: the day fairies by day, the twilight and night fairies after dark, and fair-weather kinds stay in when it rains. A wild fairy fades after a few minutes, or when you go far from it.
 valiermagic.research.fairy.wild.2=Catch one with a Fairy Net: it becomes an Heir or a Sprite, the same as those a Bower raises, its genes kept (some carry a little wild blood the Lens can find). Strike at one and it flits away. Hollows still hold their fairies.
 
 # ---- NEI: the fairies' three pages (Fairy Mutations, Fairy Species, Fairy Bower; their titles are in nei.lang)
@@ -246,3 +248,10 @@ valiermagic.nei.fae.bower.cycle=A cycle is %s s (%s ticks); works %s, %s
 valiermagic.nei.fae.weather.fair=in fair weather
 valiermagic.nei.fae.weather.hardy=in any weather
 valiermagic.nei.fae.weather.stormborn=in any weather, x1.5 dust in rain
+valiermagic.research.fairy.bees=Fairies for Every Bee
+valiermagic.research.fairy.bees.1=Every bee in the world has a fairy twin: Copper, Diamond, Uranium, every one. Craft any bee (a drone, princess or queen) with one Fairy Dust of any kind and it becomes that very bee's fairy, with every gene kept: a drone becomes a Sprite, a princess an Heir, a queen a Sovereign.
+valiermagic.research.fairy.bees.2=Put a bee fairy's Heir and Sprite in a Fairy Bower and they are crowned at once. The Sovereign works a cycle every 27 seconds and gives its bee's own combs and specialties, more than an Apiary does, with no frames and no machine ticking.
+valiermagic.research.fairy.bees.3=It keeps its bee's own needs: climate, flowers, light, sky, rain and any block below it. A dark lamp on the Bower tells you which is missing, and WAILA says it in the bee's own words. At its end it leaves an Heir and Sprites, and mutations happen just as they do for bees, so every bee species can be bred as fairies.
+valiermagic.research.fairy.bees.4=NEI shows it all: press R on a comb to see which fairies make it, and U on a fairy or a bee to see its produce and its breeding. Process the combs as you would a bee's.
+
+§oNettie Furze: 'The bees did not mind. The bees were asked.'§r

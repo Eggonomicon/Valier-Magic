@@ -86,5 +86,17 @@ public final class FaeResearch {
         entry("dust", 2, 4, FaeContent.dust(FaeSpecies.KINDLE, 1)).requires(P + "life")
             .unlock(Unlock.pickedUp(anyDust))
             .pages(dust.toArray(new Page[0]));
+        // 1.8.1: the bee mirror's own entry (the user, 20 Dec: fairies should have a guide). Only with the mirror
+        // (Forestry).
+        if (com.valier.magic.fae.mirror.Mirror.available() && com.valier.magic.fae.mirror.MirrorFairies.item != null) {
+            ItemStack anyMirror = new ItemStack(
+                com.valier.magic.fae.mirror.MirrorFairies.item,
+                1,
+                OreDictionary.WILDCARD_VALUE);
+            entry("bees", 4, 4, new ItemStack(com.valier.magic.fae.mirror.MirrorFairies.item, 1, 1))
+                .requires(P + "bower", P + "dust")
+                .unlock(Unlock.pickedUp(anyDust), Unlock.pickedUp(anyMirror))
+                .pages(text("bees", 1), text("bees", 2), text("bees", 3), text("bees", 4));
+        }
     }
 }

@@ -1822,6 +1822,152 @@
      }
     }
    }
+  },
+  {
+   "key": "valiermagic_fae",
+   "uuid": "52a1da90-40cf-5a18-91b5-8f3380c8601e",
+   "after": "Valier Magic: Forgecraft",
+   "line": {
+    "properties:10": {
+     "betterquesting:10": {
+      "bg_image:8": "",
+      "bg_size:3": 256,
+      "desc:8": "Fairies, from your first catch to a Bower full of Copper fairies: the net, wild fairies and hollows, the Bower and its dust, breeding new kinds, and a fairy twin for every bee in the pack.",
+      "icon:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_bower"
+      },
+      "name:8": "Valier Magic: Fairies",
+      "visibility:8": "UNLOCKED"
+     }
+    },
+    "questLineIDHigh:4": 5954280495457983000,
+    "questLineIDLow:4": -7947288516058652642,
+    "quests:9": {
+     "0:10": {
+      "questIDHigh:4": -2203862315620346392,
+      "questIDLow:4": -6607039090898874802,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 0,
+      "y:3": 0
+     },
+     "1:10": {
+      "questIDHigh:4": 8455072174107547819,
+      "questIDLow:4": -8676159489864774695,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 48,
+      "y:3": 0
+     },
+     "2:10": {
+      "questIDHigh:4": -5404337981453807096,
+      "questIDLow:4": -5737976648897934810,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 96,
+      "y:3": 0
+     },
+     "3:10": {
+      "questIDHigh:4": 7076481888816356716,
+      "questIDLow:4": -8668558374954694784,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 96,
+      "y:3": 48
+     },
+     "4:10": {
+      "questIDHigh:4": 4473803362942539948,
+      "questIDLow:4": -5423923051096298357,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 0
+     },
+     "5:10": {
+      "questIDHigh:4": 6454682534903896228,
+      "questIDLow:4": -5961407965653833667,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 0
+     },
+     "6:10": {
+      "questIDHigh:4": -1391848950777228254,
+      "questIDLow:4": -7419687419877141931,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 0
+     },
+     "7:10": {
+      "questIDHigh:4": -1103968227133204520,
+      "questIDLow:4": -5752643170873462251,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 48
+     },
+     "8:10": {
+      "questIDHigh:4": 5996363226827087003,
+      "questIDLow:4": -5688860797870117648,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 288,
+      "y:3": 0
+     },
+     "9:10": {
+      "questIDHigh:4": 7824110740724014953,
+      "questIDLow:4": -7025131738508475819,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 336,
+      "y:3": 0
+     },
+     "10:10": {
+      "questIDHigh:4": -4995926038666651133,
+      "questIDLow:4": -8996423899805173766,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 384,
+      "y:3": 0
+     },
+     "11:10": {
+      "questIDHigh:4": 3044168214712309644,
+      "questIDLow:4": -8553397700492650254,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 432,
+      "y:3": 0
+     },
+     "12:10": {
+      "questIDHigh:4": -5166305670606794529,
+      "questIDLow:4": -5454007816221811580,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 96
+     },
+     "13:10": {
+      "questIDHigh:4": 4091700437319834087,
+      "questIDLow:4": -4904089010553589093,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 96
+     },
+     "14:10": {
+      "questIDHigh:4": 2747788156029394658,
+      "questIDLow:4": -4923751849481450043,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 288,
+      "y:3": 96
+     }
+    }
+   }
   }
  ],
  "quests": [
@@ -9559,7 +9705,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Find the first stones of the art.\n\n1. Aquamarine: in sand next to water, at y 48 to 66.\n2. Rock Crystal: deep in solid rock (stone or deepslate), at y 2 to 8, sealed away from caves. Follow the wand's glow.\n3. Every crystal is different: size, purity and cut. Crystals don't stack.\n\n§9Codex:§r Crystal and Aquamarine\n§9Wiki:§r Rock Crystal, Aquamarine and Marble",
+     "desc:8": "Find the first stones of the art.\n\n1. Aquamarine: in sand next to water, at y 48 to 66.\n2. Rock Crystal: deep in solid rock (stone or deepslate), at y 5 to 16, sealed away from caves. Follow the wand's glow.\n3. Every crystal is different: size, purity and cut. Crystals don't stack.\n\n§9Codex:§r Crystal and Aquamarine\n§9Wiki:§r Rock Crystal, Aquamarine and Marble",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -24593,7 +24739,1519 @@
      "taskID:8": "bq_standard:checkbox"
     }
    }
+  },
+  {
+   "preRequisites:9": {},
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Learn what fairies are and where this line leads.\n\n1. Fairies are the small folk of the Overworld's woods, plains, snows and shores. Each kind leaves its own Fairy Dust, and every bee in the pack has a fairy twin that makes that bee's combs.\n2. A fairy is a §6Sovereign§r (the one who works), an §6Heir§r (a Sovereign to be) or a §6Sprite§r (a mate for an Heir), just as bees are queens, princesses and drones.\n3. This line walks you from your first catch to a Bower full of Copper or Diamond fairies. Your Valier Codex has a Fairies tab that says it all at more length; it fills in as you go.\n\n§9Codex:§r Fairies tab, Fairies",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§a§lFairies",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2203862315620346392,
+   "questIDLow:4": -6607039090898874802,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    },
+    "1:10": {
+     "amount:3": 2,
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2203862315620346392,
+     "questIDLow:4": -6607039090898874802
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make the net that catches fairies.\n\n1. Craft a Fairy Net: four string in a square, on a stick.\n2. It works at any age: you need nothing else to start.\n\n§9Codex:§r Fairies tab, Wild Fairies",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_net"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§a§lThe Fairy Net",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 8455072174107547819,
+   "questIDLow:4": -8676159489864774695,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 2,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_net"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8455072174107547819,
+     "questIDLow:4": -8676159489864774695
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Catch a wild fairy.\n\n1. Wild fairies come out in the Overworld near you: a small group now and then, 10 to 28 blocks off, hovering just over open ground (never over water).\n2. Where you are says which kind: forests Sylvan, plains Meadow, snow Rime, shores Brine; dark woods, swamps, hot lands, hills, jungles, sand and peaks have their own.\n3. Day kinds come out by day, the others at dusk or night; fair-weather kinds stay in when it rains. A fairy fades after a few minutes, or once you go far.\n4. Right-click one with the net. It becomes an Heir or a Sprite in your bag. Hitting it only scares it off.\n\n§9Codex:§r Fairies tab, Wild Fairies",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_net"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§a§lCatch a Fairy",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -5404337981453807096,
+   "questIDLow:4": -5737976648897934810,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 3,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8455072174107547819,
+     "questIDLow:4": -8676159489864774695
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Find fairies at home.\n\n1. Fairy Hollows are old stumps on the surface, about one chunk in thirty, in the same lands as the wild fairies.\n2. Break one to free an Heir and one to three Sprites of its kind. Fortune frees more Sprites.\n3. An Heir and a Sprite are all you need for a Bower: one hollow is a full start.\n\n§9Codex:§r Fairies tab, Fairy Hollows",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_hollow"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§a§lFairy Hollows",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 7076481888816356716,
+   "questIDLow:4": -8668558374954694784,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 3,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -5404337981453807096,
+     "questIDLow:4": -5737976648897934810
+    },
+    "1:10": {
+     "questIDHigh:4": 7076481888816356716,
+     "questIDLow:4": -8668558374954694784
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Build a home for a Sovereign.\n\n1. You need §6Dawnstone§r, the Embers art's first alloy: the Mixer Centrifuge makes it from molten copper and gold (see the Valier Magic line).\n2. Craft the Bower: logs and leaves round two bronze ingots, a Dawnstone ingot and a plank.\n3. Put an Heir in the upper-left slot and a Sprite below it: the Heir is crowned a Sovereign and starts to work. The Bower never ticks, so build as many as you like.\n\n§9Codex:§r Fairies tab, The Fairy Bower",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_bower"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lThe Fairy Bower",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "OR",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4473803362942539948,
+   "questIDLow:4": -5423923051096298357,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_bower"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 4473803362942539948,
+     "questIDLow:4": -5423923051096298357
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Collect your first Fairy Dust.\n\n1. A working Sovereign leaves its kind's dust every cycle, about 27 seconds, into the Bower's nine output slots. Pipes may take it out from any side.\n2. The lamps on the left show what it needs: a land it likes, its fancy (a plant) within four blocks, its hours, its weather and room for its dust. A dark lamp means it waits, and it doesn't age while it waits.\n3. Each dust crafts into something simple (the tooltip says what), and a GregTech centrifuge spins it apart.\n\n§9Codex:§r Fairies tab, Fairy Dust",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_dust"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lFairy Dust",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 6454682534903896228,
+   "questIDLow:4": -5961407965653833667,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 3,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 32767,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 4473803362942539948,
+     "questIDLow:4": -5423923051096298357
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Read a fairy's traits.\n\n1. Craft a Fairy Lens: a Dawnstone nugget over bronze and a glass pane, on a stick.\n2. Use it in the air to read every fairy you carry: their ten traits then show on hover. Use it on a Bower to read its Sovereign.\n3. It runs on glimmer: refill it with glowstone dust or redstone (sneak-use it, or craft them together).\n\n§9Codex:§r Fairies tab, The Fairy Lens",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_lens"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lThe Fairy Lens",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -1391848950777228254,
+   "questIDLow:4": -7419687419877141931,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 3,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_lens"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 6454682534903896228,
+     "questIDLow:4": -5961407965653833667
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r See a Sovereign through to its young.\n\n1. A Sovereign works for its lifespan's cycles. At its end it leaves an Heir and its brood of Sprites, if the output has room for them all.\n2. Each young takes one copy of every trait from the Sovereign and one from its Sprite. Lifespan, glamour (more dust), brood, reach, hours, weather, haunt and fancy are all bred like this.\n3. Keep the best Heir and Sprite and crown them again: that is how you breed better fairies.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lA Sovereign's Life",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -1103968227133204520,
+   "questIDLow:4": -5752643170873462251,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 3,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -1103968227133204520,
+     "questIDLow:4": -5752643170873462251
+    },
+    "1:10": {
+     "questIDHigh:4": -1391848950777228254,
+     "questIDLow:4": -7419687419877141931
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Breed your first new kind of fairy: a Petal fairy.\n\n1. Two kinds may give a third when the young are born under the right conditions at the Bower.\n2. Crown a Sylvan Heir with a Meadow Sprite (or the other way) in a Bower that stands in a plains or meadow land.\n3. Read the young with the Lens: the new kind may hide behind a common copy at first. Crown a Petal Heir and collect its pink dust.\n\n§9Codex:§r Fairies tab, Mutations",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_dust"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lA New Kind",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 5996363226827087003,
+   "questIDLow:4": -5688860797870117648,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 4,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 5996363226827087003,
+     "questIDLow:4": -5688860797870117648
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Breed the other common kinds.\n\n1. From the ordinary four: Sylvan and Rime give Gloaming at twilight; Sylvan and Brine give Nocturne at night; Meadow and Brine give Mire in a swamp; Meadow and Rime give Glint at night and Cairn in the hills.\n2. Sylvan and Meadow give Kindle in hot land; Sylvan and Glint give Argent at twilight; Cairn and Glint give Prism under a full moon.\n3. Any one of them will do for this quest. The Codex's Species Book has a page for each kind.\n\n§9Codex:§r Fairies tab, The Species Book",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 8,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_dust"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lThe Common Kinds",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 7824110740724014953,
+   "questIDLow:4": -7025131738508475819,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 5,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "4:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "5:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "6:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "7:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 7824110740724014953,
+     "questIDLow:4": -7025131738508475819
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Breed an art fairy.\n\n1. Art fairies are bred under the arts' own conditions: Sylvan and Petal give Verdant with an Enchanting Table within 12 blocks; Kindle and Cairn give Ember in hot land.\n2. Glint and Gloaming give Star at night with the Lucerna constellation up; Petal and Nocturne give Vital under a full moon; Gloaming and Nocturne give Hedge under a new moon; Mire and Cairn give Ley in a magical land.\n3. Their dust is richer: ember shards, glowstone, redstone, glistering melon.\n\n§9Codex:§r Fairies tab, Art Fairies",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 14,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_dust"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lThe Art Fairies",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -4995926038666651133,
+   "questIDLow:4": -8996423899805173766,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 15,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 16,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "4:10": {
+       "Count:3": 1,
+       "Damage:2": 17,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "5:10": {
+       "Count:3": 1,
+       "Damage:2": 18,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4995926038666651133,
+     "questIDLow:4": -8996423899805173766
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Breed a high fairy.\n\n1. Verdant and Vital give Elder with a Beacon near; Ley and Cairn give Rune in the hills; Star and Hedge give Eclipse under a new moon.\n2. Their dust crafts into bottles of enchanting, lapis and ender pearls.\n\n§9Codex:§r Fairies tab, Mutations",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 21,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_dust"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lThe High Fairies",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 3044168214712309644,
+   "questIDLow:4": -8553397700492650254,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 25,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 19,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 20,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 21,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 6454682534903896228,
+     "questIDLow:4": -5961407965653833667
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Turn a bee into its fairy.\n\n1. Every bee species in the pack has a fairy twin: Forestry's, Extra Bees', Magic Bees' and GregTech's, Copper and Diamond and Uranium alike.\n2. Craft any bee (a drone, princess or queen) with one Fairy Dust of any kind. It becomes that very bee's fairy, every gene kept: a drone becomes a Sprite, a princess an Heir, a queen a Sovereign.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_dust"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lA Fairy for Every Bee",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5166305670606794529,
+   "questIDLow:4": -5454007816221811580,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 8,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_dust"
+      }
+     }
+    },
+    "1:10": {
+     "amount:3": 3,
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 32767,
+       "OreDict:8": "",
+       "id:8": "valiermagic:mirror_fairy"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -5166305670606794529,
+     "questIDLow:4": -5454007816221811580
+    },
+    "1:10": {
+     "questIDHigh:4": 4473803362942539948,
+     "questIDLow:4": -5423923051096298357
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Put a bee fairy to work in a Bower.\n\n1. Crown a bee fairy's Heir with a Sprite in a Fairy Bower. The Sovereign gives its bee's own combs and specialties every cycle, more than an Apiary does, with no frames and no machine ticking.\n2. It keeps its bee's needs: climate, flowers, light, sky, rain, and any block below it. A dark lamp says which is missing; WAILA gives the bee's own words.\n3. Process the combs as you would a bee's.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_bower"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lA Bee Fairy at Work",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 4091700437319834087,
+   "questIDLow:4": -4904089010553589093,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 5,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 4091700437319834087,
+     "questIDLow:4": -4904089010553589093
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Find any bee's fairy route in NEI.\n\n1. Bee fairies breed and mutate exactly as their bees do, under the same conditions, so any bee species can be reached as fairies.\n2. In NEI, press R on a comb to see which fairies make it, and U on a fairy or a bee to see its produce and its breeding.\n3. A Bower's young land in its output: keep the Heirs that carry what you want and crown them again.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_lens"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lBreeding Bees as Fairies",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 2747788156029394658,
+   "questIDLow:4": -4923751849481450043,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
   }
  ],
- "version": "7a3f340b8a93e1b9"
+ "version": "39d6a19589b4c61d"
 }

@@ -4,7 +4,10 @@
       "key": "valiermagic",
       "name": "Valier Magic",
       "desc": "One craft, two arts. Ember is the fire under the world: metal, heat and machines. Starlight is the light over it: crystals, constellations and altars. Where they meet is the Confluence.",
-      "icon": {"id": "valiermagic:crystal_ember", "damage": 0},
+      "icon": {
+        "id": "valiermagic:crystal_ember",
+        "damage": 0
+      },
       "visibility": "UNLOCKED",
       "after": "Adept Thaumaturgy"
     },
@@ -12,7 +15,10 @@
       "key": "valiermagic_confluence",
       "name": "Valier Magic: Confluence",
       "desc": "Where the arts meet. Confluence Circles join ember and starlight in one place: rings round a Confluence Stone, the fused Quintessence, Workings and Vigils, and the bosses whose trophies open each age.",
-      "icon": {"id": "valiermagic:confluence_stone", "damage": 0},
+      "icon": {
+        "id": "valiermagic:confluence_stone",
+        "damage": 0
+      },
       "visibility": "UNLOCKED",
       "after": "Valier Magic"
     },
@@ -20,9 +26,23 @@
       "key": "valiermagic_forgecraft",
       "name": "Valier Magic: Forgecraft",
       "desc": "Forging, taken further: armour, shields, bows and crossbows built from parts, the felling axe and the scythe, a trait for every GT metal, mastery earned by use, and the Grand Forge to do it all without you.",
-      "icon": {"id": "valiermagic:forged_chestplate", "damage": 0},
+      "icon": {
+        "id": "valiermagic:forged_chestplate",
+        "damage": 0
+      },
       "visibility": "UNLOCKED",
       "after": "Valier Magic: Confluence"
+    },
+    {
+      "key": "valiermagic_fae",
+      "name": "Valier Magic: Fairies",
+      "desc": "Fairies, from your first catch to a Bower full of Copper fairies: the net, wild fairies and hollows, the Bower and its dust, breeding new kinds, and a fairy twin for every bee in the pack.",
+      "icon": {
+        "id": "valiermagic:fairy_bower",
+        "damage": 0
+      },
+      "visibility": "UNLOCKED",
+      "after": "Valier Magic: Forgecraft"
     }
   ]
 }

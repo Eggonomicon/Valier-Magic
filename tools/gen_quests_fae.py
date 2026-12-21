@@ -1,0 +1,221 @@
+"""Writes quests/fae.json: the fairies' learning quest line ("Valier Magic: Fairies", 1.8.1; the user, 20 Dec 2026:
+"fairies should have a guide and quests on how to do them, a learning quest line").
+
+Four rows, left to right: finding fairies (net, wild fairies, hollows), keeping them (the Bower, dust, the Lens, a
+Sovereign's life), breeding (a first mutation, the art fairies, the high fairies), and fairies for every bee (glamour,
+a bee fairy at work, breeding bees as fairies). Each quest is a one-line goal, two to four short steps and the Codex
+entry to read (Fairies tab). Tasks check real things: crafting for the tools, retrieval of fairies or of a species'
+dust (the dust's damage is the species' index, so a dust proves the breeding), checkbox only for read-this quests.
+Keys never change, so players keep their progress.
+
+    python -I tools/gen_quests_fae.py
+"""
+import json
+import os
+
+M = "valiermagic:"
+# fairy species indices (FaeSpecies, append-only): the dust's damage value
+SP = {k: i for i, k in enumerate([
+    "sylvan", "meadow", "rime", "brine", "petal", "gloaming", "nocturne", "mire", "glint", "kindle", "argent", "prism",
+    "cairn", "ember", "star", "verdant", "vital", "ley", "hedge", "elder", "rune", "eclipse"])}
+ART = ["ember", "star", "verdant", "vital", "ley", "hedge"]
+HIGH = ["elder", "rune", "eclipse"]
+ANY = 32767
+SOVEREIGN, HEIR, SPRITE = 0, 1, 2  # ItemFae castes (the mirror fairy: 0 Sprite, 1 Heir, 2 Sovereign)
+START, STEAM = "§a§l", "§c§l"
+
+
+def item(name, damage=0, count=1):
+    i = {"id": M + name, "damage": damage}
+    if count != 1:
+        i["count"] = count
+    return i
+
+
+def dust(species, count=1):
+    return item("fairy_dust", SP[species], count)
+
+
+def crafting(*items):
+    return {"type": "crafting", "items": list(items)}
+
+
+def retrieval(*items, any_one=False):
+    t = {"type": "retrieval", "items": list(items), "consume": False}
+    if any_one:
+        t["anyOne"] = True
+    return t
+
+
+def checkbox():
+    return {"type": "checkbox", "items": []}
+
+
+def gift(*items):
+    return {"type": "item", "items": list(items)}
+
+
+def coins(n, kind="CoinDarkWizard"):
+    return gift({"id": "dreamcraft:" + kind, "damage": 0, "count": n})
+
+
+def bag(tier):
+    return gift({"id": "enhancedlootbags:lootbag", "damage": tier})
+
+
+def xp(levels):
+    return {"type": "xp", "amount": levels, "levels": True}
+
+
+# key, x, y, colour, name, goal, steps, codex entry, icon, task, rewards, requires, main
+Q = [
+    # ---- finding fairies
+    ("fairies", 0, 0, START, "Fairies", "Learn what fairies are and where this line leads.",
+     ["Fairies are the small folk of the Overworld's woods, plains, snows and shores. Each kind leaves its own "
+      "Fairy Dust, and every bee in the pack has a fairy twin that makes that bee's combs.",
+      "A fairy is a §6Sovereign§r (the one who works), an §6Heir§r (a Sovereign to be) or a §6Sprite§r (a mate "
+      "for an Heir), just as bees are queens, princesses and drones.",
+      "This line walks you from your first catch to a Bower full of Copper or Diamond fairies. Your Valier Codex "
+      "has a Fairies tab that says it all at more length; it fills in as you go."],
+     "Fairies", item("fairy", HEIR), checkbox(), [coins(5), xp(2)], [], True),
+    ("net", 48, 0, START, "The Fairy Net", "Make the net that catches fairies.",
+     ["Craft a Fairy Net: four string in a square, on a stick.",
+      "It works at any age: you need nothing else to start."],
+     "Wild Fairies", item("fairy_net"), crafting(item("fairy_net")), [xp(2)], ["fairies"], False),
+    ("wild", 96, 0, START, "Catch a Fairy", "Catch a wild fairy.",
+     ["Wild fairies come out in the Overworld near you: a small group now and then, 10 to 28 blocks off, hovering "
+      "just over open ground (never over water).",
+      "Where you are says which kind: forests Sylvan, plains Meadow, snow Rime, shores Brine; dark woods, swamps, "
+      "hot lands, hills, jungles, sand and peaks have their own.",
+      "Day kinds come out by day, the others at dusk or night; fair-weather kinds stay in when it rains. A fairy "
+      "fades after a few minutes, or once you go far.",
+      "Right-click one with the net. It becomes an Heir or a Sprite in your bag. Hitting it only scares it off."],
+     "Wild Fairies", item("fairy_net"), retrieval(item("fairy", HEIR), item("fairy", SPRITE), any_one=True),
+     [xp(3)], ["net"], False),
+    ("hollows", 96, 48, START, "Fairy Hollows", "Find fairies at home.",
+     ["Fairy Hollows are old stumps on the surface, about one chunk in thirty, in the same lands as the wild "
+      "fairies.",
+      "Break one to free an Heir and one to three Sprites of its kind. Fortune frees more Sprites.",
+      "An Heir and a Sprite are all you need for a Bower: one hollow is a full start."],
+     "Fairy Hollows", item("fairy_hollow"), retrieval(item("fairy", HEIR)), [xp(3)], ["net"], False),
+    # ---- keeping them
+    ("bower", 144, 0, STEAM, "The Fairy Bower", "Build a home for a Sovereign.",
+     ["You need §6Dawnstone§r, the Embers art's first alloy: the Mixer Centrifuge makes it from molten copper and "
+      "gold (see the Valier Magic line).",
+      "Craft the Bower: logs and leaves round two bronze ingots, a Dawnstone ingot and a plank.",
+      "Put an Heir in the upper-left slot and a Sprite below it: the Heir is crowned a Sovereign and starts to "
+      "work. The Bower never ticks, so build as many as you like."],
+     "The Fairy Bower", item("fairy_bower"), crafting(item("fairy_bower")), [bag(2), coins(10)],
+     ["wild", "hollows"], True),
+    ("dust", 192, 0, STEAM, "Fairy Dust", "Collect your first Fairy Dust.",
+     ["A working Sovereign leaves its kind's dust every cycle, about 27 seconds, into the Bower's nine output "
+      "slots. Pipes may take it out from any side.",
+      "The lamps on the left show what it needs: a land it likes, its fancy (a plant) within four blocks, its "
+      "hours, its weather and room for its dust. A dark lamp means it waits, and it doesn't age while it waits.",
+      "Each dust crafts into something simple (the tooltip says what), and a GregTech centrifuge spins it apart."],
+     "Fairy Dust", item("fairy_dust", SP["sylvan"]),
+     retrieval(item("fairy_dust", ANY)), [xp(3)], ["bower"], False),
+    ("lens", 240, 0, STEAM, "The Fairy Lens", "Read a fairy's traits.",
+     ["Craft a Fairy Lens: a Dawnstone nugget over bronze and a glass pane, on a stick.",
+      "Use it in the air to read every fairy you carry: their ten traits then show on hover. Use it on a Bower to "
+      "read its Sovereign.",
+      "It runs on glimmer: refill it with glowstone dust or redstone (sneak-use it, or craft them together)."],
+     "The Fairy Lens", item("fairy_lens"), crafting(item("fairy_lens")), [xp(3)], ["bower"], False),
+    ("life", 240, 48, STEAM, "A Sovereign's Life", "See a Sovereign through to its young.",
+     ["A Sovereign works for its lifespan's cycles. At its end it leaves an Heir and its brood of Sprites, if the "
+      "output has room for them all.",
+      "Each young takes one copy of every trait from the Sovereign and one from its Sprite. Lifespan, glamour "
+      "(more dust), brood, reach, hours, weather, haunt and fancy are all bred like this.",
+      "Keep the best Heir and Sprite and crown them again: that is how you breed better fairies."],
+     "A Sovereign's Life", item("fairy", SOVEREIGN), checkbox(), [xp(3)], ["dust"], False),
+    # ---- breeding
+    ("mutation", 288, 0, STEAM, "A New Kind", "Breed your first new kind of fairy: a Petal fairy.",
+     ["Two kinds may give a third when the young are born under the right conditions at the Bower.",
+      "Crown a Sylvan Heir with a Meadow Sprite (or the other way) in a Bower that stands in a plains or "
+      "meadow land.",
+      "Read the young with the Lens: the new kind may hide behind a common copy at first. Crown a Petal Heir and "
+      "collect its pink dust."],
+     "Mutations", dust("petal"), retrieval(dust("petal")), [bag(2), gift(dust("petal", 4))], ["life", "lens"], True),
+    ("commons", 336, 0, STEAM, "The Common Kinds", "Breed the other common kinds.",
+     ["From the ordinary four: Sylvan and Rime give Gloaming at twilight; Sylvan and Brine give Nocturne at night; "
+      "Meadow and Brine give Mire in a swamp; Meadow and Rime give Glint at night and Cairn in the hills.",
+      "Sylvan and Meadow give Kindle in hot land; Sylvan and Glint give Argent at twilight; Cairn and Glint give "
+      "Prism under a full moon.",
+      "Any one of them will do for this quest. The Codex's Species Book has a page for each kind."],
+     "The Species Book", dust("glint"),
+     retrieval(*[dust(k) for k in ("gloaming", "nocturne", "mire", "glint", "kindle", "argent", "prism", "cairn")],
+               any_one=True), [xp(5)], ["mutation"], False),
+    ("art", 384, 0, STEAM, "The Art Fairies", "Breed an art fairy.",
+     ["Art fairies are bred under the arts' own conditions: Sylvan and Petal give Verdant with an Enchanting "
+      "Table within 12 blocks; Kindle and Cairn give Ember in hot land.",
+      "Glint and Gloaming give Star at night with the Lucerna constellation up; Petal and Nocturne give Vital "
+      "under a full moon; Gloaming and Nocturne give Hedge under a new moon; Mire and Cairn give Ley in a "
+      "magical land.",
+      "Their dust is richer: ember shards, glowstone, redstone, glistering melon."],
+     "Art Fairies", dust("star"), retrieval(*[dust(k) for k in ART], any_one=True), [bag(4), coins(15)],
+     ["commons"], True),
+    ("high", 432, 0, STEAM, "The High Fairies", "Breed a high fairy.",
+     ["Verdant and Vital give Elder with a Beacon near; Ley and Cairn give Rune in the hills; Star and Hedge give "
+      "Eclipse under a new moon.",
+      "Their dust crafts into bottles of enchanting, lapis and ender pearls."],
+     "Mutations", dust("eclipse"), retrieval(*[dust(k) for k in HIGH], any_one=True), [bag(5), coins(25)],
+     ["art"], True),
+    # ---- fairies for every bee
+    ("glamour", 192, 96, STEAM, "A Fairy for Every Bee", "Turn a bee into its fairy.",
+     ["Every bee species in the pack has a fairy twin: Forestry's, Extra Bees', Magic Bees' and GregTech's, "
+      "Copper and Diamond and Uranium alike.",
+      "Craft any bee (a drone, princess or queen) with one Fairy Dust of any kind. It becomes that very bee's "
+      "fairy, every gene kept: a drone becomes a Sprite, a princess an Heir, a queen a Sovereign."],
+     "Fairies for Every Bee", dust("sylvan"), retrieval(item("mirror_fairy", ANY)),
+     [gift(dust("sylvan", 8)), xp(3)], ["dust"], True),
+    ("bee_bower", 240, 96, STEAM, "A Bee Fairy at Work", "Put a bee fairy to work in a Bower.",
+     ["Crown a bee fairy's Heir with a Sprite in a Fairy Bower. The Sovereign gives its bee's own combs and "
+      "specialties every cycle, more than an Apiary does, with no frames and no machine ticking.",
+      "It keeps its bee's needs: climate, flowers, light, sky, rain, and any block below it. A dark lamp says "
+      "which is missing; WAILA gives the bee's own words.",
+      "Process the combs as you would a bee's."],
+     "Fairies for Every Bee", item("fairy_bower"), checkbox(), [xp(5)], ["glamour", "bower"], False),
+    ("bee_breed", 288, 96, STEAM, "Breeding Bees as Fairies", "Find any bee's fairy route in NEI.",
+     ["Bee fairies breed and mutate exactly as their bees do, under the same conditions, so any bee species can "
+      "be reached as fairies.",
+      "In NEI, press R on a comb to see which fairies make it, and U on a fairy or a bee to see its produce and "
+      "its breeding.",
+      "A Bower's young land in its output: keep the Heirs that carry what you want and crown them again."],
+     "Fairies for Every Bee", item("fairy_lens"), checkbox(), [bag(4), coins(15)], ["bee_bower"], False),
+]
+
+
+def describe(goal, steps, codex):
+    lines = ["§eGoal:§r " + goal, ""]
+    lines += ["%d. %s" % (i + 1, s) for i, s in enumerate(steps)]
+    lines += ["", "§9Codex:§r Fairies tab, " + codex]
+    return "\n".join(lines)
+
+
+quests = []
+for key, x, y, colour, name, goal, steps, codex, icon, task, rewards, req, main in Q:
+    quests.append({
+        "key": "fae." + key,
+        "name": colour + name,
+        "desc": describe(goal, steps, codex),
+        "icon": {"id": icon["id"], "damage": icon["damage"]},
+        "x": x,
+        "y": y,
+        "requires": ["fae." + r for r in req],
+        "tasks": [task],
+        "rewards": rewards,
+        "main": main,
+        "visibility": "NORMAL" if main or not req else "CHAIN",
+    })
+    if key == "bower":
+        quests[-1]["questLogic"] = "OR"  # a caught fairy or a hollow's: either way in
+
+keys = {q["key"] for q in quests}
+assert len(keys) == len(quests), "duplicate keys"
+assert all(r in keys for q in quests for r in q["requires"]), "a quest needs one that isn't here"
+assert all(SP[k] < 22 for k in SP) and len(SP) == 22
+path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "quests", "fae.json")
+with open(path, "w", encoding="utf-8", newline="\n") as f:
+    json.dump({"line": "valiermagic_fae", "quests": quests}, f, indent=2, ensure_ascii=False)
+    f.write("\n")
+print(len(quests), "quests ->", path)

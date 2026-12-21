@@ -20,7 +20,9 @@ public final class SorceryFeatures {
     private SorceryFeatures() {}
 
     public static final String CRYSTAL = "sorcery.rock_crystal", AQUAMARINE = "sorcery.aquamarine";
-    public static final int CRYSTAL_VERSION = 1, AQUAMARINE_VERSION = 1;
+    // 1.8.1: Rock Crystal 2 (the user, 20 Dec: "astral rock is rare"; config 1 chunk in 4 at y 5-16, was 1 in 16 at
+    // y 2-8), so retro-gen gives every old unclaimed, little-visited chunk one more try.
+    public static final int CRYSTAL_VERSION = 2, AQUAMARINE_VERSION = 1;
 
     public static Feature crystal, aquamarine;
 

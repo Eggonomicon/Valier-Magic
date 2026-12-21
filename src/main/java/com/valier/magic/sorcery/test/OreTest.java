@@ -45,6 +45,7 @@ final class OreTest {
         w.setBlock(ix + 1, 5, iz, Blocks.cobblestone);
         check(!OreFeatures.canHoldCrystal(w, ix, 5, iz), "stone next to cobblestone can't (builds)");
         w.setBlock(ix + 1, 5, iz, Blocks.stone);
+        w.setBlockToAir(ix, 20, iz); // the test world may have stone there
         check(!OreFeatures.canHoldCrystal(w, ix, 20, iz), "air can't");
         Block deep = Block.getBlockFromName("etfuturum:deepslate");
         if (deep != null && deep != Blocks.air) {
