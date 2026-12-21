@@ -86,6 +86,19 @@ public final class FaeResearch {
         entry("dust", 2, 4, FaeContent.dust(FaeSpecies.KINDLE, 1)).requires(P + "life")
             .unlock(Unlock.pickedUp(anyDust))
             .pages(dust.toArray(new Page[0]));
+        // 1.9: the powered Bowers (the user, 21 Dec: an essentia/shard one and an EU one; mutations need a block
+        // under).
+        if (FaeContent.bowerElectric != null) {
+            List<Page> pw = new ArrayList<>();
+            pw.add(text("powered", 1));
+            pw.add(text("powered", 2));
+            if (FaeContent.bowerArcane != null) pw.add(Page.recipe(new ItemStack(FaeContent.bowerArcane)));
+            pw.add(Page.recipe(new ItemStack(FaeContent.bowerElectric)));
+            pw.add(text("powered", 3));
+            entry("powered", 6, 4, new ItemStack(FaeContent.bowerElectric)).requires(P + "mutations")
+                .unlock(Unlock.crafted(bower))
+                .pages(pw.toArray(new Page[0]));
+        }
         // 1.8.1: the bee mirror's own entry (the user, 20 Dec: fairies should have a guide). Only with the mirror
         // (Forestry).
         if (com.valier.magic.fae.mirror.Mirror.available() && com.valier.magic.fae.mirror.MirrorFairies.item != null) {

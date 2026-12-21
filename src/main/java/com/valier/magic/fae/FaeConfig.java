@@ -69,6 +69,12 @@ public final class FaeConfig {
     public static int netUses = 64;
     /** Fae drawn round a working Bower (client only; 0: none), and within how many blocks. */
     public static int bowerFae = 3, bowerFaeBlocks = 32;
+    /** 1.9 breeding: steps a trait gains when both parents have it the same (0: none). */
+    public static int equalStep = 1;
+    /** Arcane Bower: cycles one primal shard runs; primal essentia a cycle from jars beside it. */
+    public static int arcaneShardCycles = 8, arcaneEssentia = 2;
+    /** Electric Bower: EU a tick while it works, and the highest voltage it takes (128: MV). */
+    public static int electricEUt = 64, electricVoltage = 128;
 
     /**
      * The model: slim, unless the hidden dev switch -Dvaliermagic.fairy.chibi=true asks for the chibi (no config
@@ -167,5 +173,35 @@ public final class FaeConfig {
             4,
             128,
             "Client: blocks within which a Bower's fae are drawn.");
+        equalStep = c.getInt(
+            "equalStep",
+            k,
+            equalStep,
+            0,
+            4,
+            "Steps a trait (lifespan, glamour, brood, reach, weather) gains when both parents have it the same.");
+        arcaneShardCycles = c.getInt(
+            "arcaneShardCycles",
+            k,
+            arcaneShardCycles,
+            1,
+            10_000,
+            "Arcane Bower: cycles one primal shard (Aer, Terra, Ignis, Aqua, Ordo, Perditio) runs.");
+        arcaneEssentia = c.getInt(
+            "arcaneEssentia",
+            k,
+            arcaneEssentia,
+            0,
+            64,
+            "Arcane Bower: primal essentia a cycle from jars beside it, when it has no shard running (0: shards only).");
+        electricEUt = c
+            .getInt("electricEUt", k, electricEUt, 1, 1_000_000, "Electric Bower: EU a tick while it works.");
+        electricVoltage = c.getInt(
+            "electricVoltage",
+            k,
+            electricVoltage,
+            8,
+            2_147_483_647,
+            "Electric Bower: the highest voltage it takes (128: MV); more is refused.");
     }
 }

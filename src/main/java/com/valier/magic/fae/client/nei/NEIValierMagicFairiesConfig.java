@@ -21,6 +21,10 @@ public class NEIValierMagicFairiesConfig implements IConfigureNEI {
             API.registerRecipeHandler(h);
             API.registerUsageHandler(h);
             API.addRecipeCatalyst(new net.minecraft.item.ItemStack(com.valier.magic.fae.FaeContent.bower), h);
+            if (com.valier.magic.fae.FaeContent.bowerArcane != null)
+                API.addRecipeCatalyst(new net.minecraft.item.ItemStack(com.valier.magic.fae.FaeContent.bowerArcane), h);
+            if (com.valier.magic.fae.FaeContent.bowerElectric != null) API
+                .addRecipeCatalyst(new net.minecraft.item.ItemStack(com.valier.magic.fae.FaeContent.bowerElectric), h);
         }
     }
 

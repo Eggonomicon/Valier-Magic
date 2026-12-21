@@ -138,7 +138,10 @@ public final class FaeNei {
 
     public static boolean isBower(ItemStack st) {
         if (st == null || FaeContent.bower == null || st.getItem() == null) return false;
-        return st.getItem() == Item.getItemFromBlock(FaeContent.bower);
+        Item it = st.getItem();
+        return it == Item.getItemFromBlock(FaeContent.bower)
+            || FaeContent.bowerArcane != null && it == Item.getItemFromBlock(FaeContent.bowerArcane)
+            || FaeContent.bowerElectric != null && it == Item.getItemFromBlock(FaeContent.bowerElectric);
     }
 
     // ---- the numbers the game uses

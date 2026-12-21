@@ -46,4 +46,22 @@ public interface MirrorHost {
 
     /** Something changed: save and send the small client update. */
     void mirrorChanged();
+
+    /**
+     * A powered Bower (Arcane, Electric): the bee's working needs are ignored; a block under stands in for a mutation's
+     * conditions.
+     */
+    default boolean mirrorPowered() {
+        return false;
+    }
+
+    /** Powered Bowers: whether there is fuel for a cycle; with {@code take}, uses it. */
+    default boolean mirrorFuel(boolean take) {
+        return true;
+    }
+
+    /** The target the player picked (a bee species UID, {@code keep}, or empty for the first choice). */
+    default String mirrorTarget() {
+        return "";
+    }
 }

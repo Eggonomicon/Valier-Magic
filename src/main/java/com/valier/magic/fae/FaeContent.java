@@ -29,6 +29,8 @@ public final class FaeContent {
     private FaeContent() {}
 
     public static BlockFaeBower bower;
+    /** 1.9: the powered Bowers (the Arcane one only with Thaumcraft loaded; null otherwise). */
+    public static BlockFaeBower bowerArcane, bowerElectric;
     public static BlockFaeHollow hollow;
     public static ItemFae fae;
     public static ItemFaeDust dust;
@@ -50,6 +52,14 @@ public final class FaeContent {
         bower = new BlockFaeBower();
         bower.setCreativeTab(TAB);
         GameRegistry.registerBlock(bower, "fairy_bower");
+        if (cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft")) {
+            bowerArcane = new BlockFaeBower(TileFaeBower.ARCANE);
+            bowerArcane.setCreativeTab(TAB);
+            GameRegistry.registerBlock(bowerArcane, "fairy_bower_arcane");
+        }
+        bowerElectric = new BlockFaeBower(TileFaeBower.ELECTRIC);
+        bowerElectric.setCreativeTab(TAB);
+        GameRegistry.registerBlock(bowerElectric, "fairy_bower_electric");
         hollow = new BlockFaeHollow();
         hollow.setCreativeTab(TAB);
         GameRegistry.registerBlock(hollow, ItemFaeHollow.class, "fairy_hollow");
@@ -77,6 +87,11 @@ public final class FaeContent {
         // renamed from "valiermagic.fae.bower" (4 Dec): saved Bowers load under the old id too
         GameRegistry
             .registerTileEntityWithAlternatives(TileFaeBower.class, "valiermagic.fairy.bower", "valiermagic.fae.bower");
+        if (bowerArcane != null) GameRegistry
+            .registerTileEntity(com.valier.magic.fae.bower.TileFaeBowerArcane.class, "valiermagic.fairy.bower_arcane");
+        GameRegistry.registerTileEntity(
+            com.valier.magic.fae.bower.TileFaeBowerElectric.class,
+            "valiermagic.fairy.bower_electric");
         for (FaeSpecies s : FaeSpecies.all()) {
             ItemStack d = new ItemStack(dust, 1, s.index);
             OreDictionary.registerOre("dustFairy", d);

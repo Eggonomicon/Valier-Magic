@@ -60,7 +60,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
     // 1.8.1: clients from 1.8.0 on may join (1.8.x patches stay network-compatible: server-only changes).
-    acceptableRemoteVersions = "[1.8.0,1.9)",
+    acceptableRemoteVersions = "[1.9.0,1.10)",
     dependencies = "required-after:gregtech;after:bartworks;after:serverutilities;after:NotEnoughItems;after:GalacticraftCore;after:personalspace;after:cropsnh")
 public class ValierMagic {
 

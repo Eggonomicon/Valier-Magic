@@ -1965,6 +1965,22 @@
       "sizeY:3": 24,
       "x:3": 288,
       "y:3": 96
+     },
+     "15:10": {
+      "questIDHigh:4": -2811573597341656007,
+      "questIDLow:4": -8088768651979110596,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 288,
+      "y:3": 48
+     },
+     "16:10": {
+      "questIDHigh:4": 5506603560089374916,
+      "questIDLow:4": -8000086680179604110,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 336,
+      "y:3": 48
      }
     }
    }
@@ -25412,7 +25428,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r See a Sovereign through to its young.\n\n1. A Sovereign works for its lifespan's cycles. At its end it leaves an Heir and its brood of Sprites, if the output has room for them all.\n2. Each young takes one copy of every trait from the Sovereign and one from its Sprite. Lifespan, glamour (more dust), brood, reach, hours, weather, haunt and fancy are all bred like this.\n3. Keep the best Heir and Sprite and crown them again: that is how you breed better fairies.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+     "desc:8": "§eGoal:§r See a Sovereign through to its young.\n\n1. A Sovereign works for its lifespan's cycles. At its end it leaves an Heir and its brood of Sprites, if the output has room for them all.\n2. There are no dice: every young fairy of a brood is the same. Lifespan, glamour (more dust), brood, reach and weather come from the better parent, and one step better when both parents are the same.\n3. Haunt, hours, boon and fancy come from the Sovereign. Crown the young Heir with its own Sprites and each generation climbs a step, up to the best.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -25492,7 +25508,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Breed your first new kind of fairy: a Petal fairy.\n\n1. Two kinds may give a third when the young are born under the right conditions at the Bower.\n2. Crown a Sylvan Heir with a Meadow Sprite (or the other way) in a Bower that stands in a plains or meadow land.\n3. Read the young with the Lens: the new kind may hide behind a common copy at first. Crown a Petal Heir and collect its pink dust.\n\n§9Codex:§r Fairies tab, Mutations",
+     "desc:8": "§eGoal:§r Breed your first new kind of fairy: a Petal fairy.\n\n1. Two kinds may give a third. Crown a Sylvan Heir with a Meadow Sprite (or the other way): the target icon above the Bower's arrow shows what the brood will be. Click it to choose Petal.\n2. Petal needs a plains or meadow land: the bar under the icon is green when the Bower stands in one.\n3. When the Sovereign's life ends, the whole brood is Petal. Crown a Petal Heir and collect its pink dust.\n\n§9Codex:§r Fairies tab, Mutations",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26176,7 +26192,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Find any bee's fairy route in NEI.\n\n1. Bee fairies breed and mutate exactly as their bees do, under the same conditions, so any bee species can be reached as fairies.\n2. In NEI, press R on a comb to see which fairies make it, and U on a fairy or a bee to see its produce and its breeding.\n3. A Bower's young land in its output: keep the Heirs that carry what you want and crown them again.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
+     "desc:8": "§eGoal:§r Find any bee's fairy route in NEI.\n\n1. Bee fairies mutate as their bees do, under the bee's own conditions, but with no dice: pick the target on the Bower's icon, and when its conditions hold the whole brood is that bee.\n2. Traits follow the fairy rule: the better parent, one step better when both are the same.\n3. In NEI, press R on a comb to see which fairies make it, and U on a fairy or a bee to see its produce and its breeding.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26251,7 +26267,225 @@
      "taskID:8": "bq_standard:checkbox"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 5996363226827087003,
+     "questIDLow:4": -5688860797870117648
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Build a Bower that runs on primal magic.\n\n1. Craft the Arcane Fairy Bower: a Fairy Bower with four thaumium ingots and four Balanced Shards round it.\n2. It ignores a fairy's wants (land, fancy, hours, weather) and burns one primal shard (Aer, Terra, Ignis, Aqua, Ordo or Perditio) every eight cycles, or two primal essentia a cycle from jars touching it.\n3. A mutation in it needs one block under the Bower instead of its condition: the target's tooltip and NEI say which (grass for a meadow, glowstone by day, a bookshelf for a grove...).\n\n§9Codex:§r Fairies tab, Powered Bowers",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_bower_arcane"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lThe Arcane Fairy Bower",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -2811573597341656007,
+   "questIDLow:4": -8088768651979110596,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_bower_arcane"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 5996363226827087003,
+     "questIDLow:4": -5688860797870117648
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Build a Bower that runs on EU.\n\n1. Craft the Electric Fairy Bower: a Fairy Bower with aluminium plates, a good circuit, annealed copper cable and an MV machine hull.\n2. It takes 64 EU/t (MV, up to 128 V) while it works and ignores every want of its fairy, bee fairies' climate, flowers and sky too.\n3. As in the Arcane Bower, a mutation needs its block under the Bower; a bee mutation that asks for a block keeps its own.\n\n§9Codex:§r Fairies tab, Powered Bowers",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_bower_electric"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lThe Electric Fairy Bower",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 5506603560089374916,
+   "questIDLow:4": -8000086680179604110,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 20,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:fairy_bower_electric"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
   }
  ],
- "version": "39d6a19589b4c61d"
+ "version": "52126aa0489a1e92"
 }

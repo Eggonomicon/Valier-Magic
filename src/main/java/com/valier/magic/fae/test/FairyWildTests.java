@@ -945,6 +945,7 @@ public final class FairyWildTests {
                         w.setBlock(x, Y, z + 3, net.minecraft.init.Blocks.beacon, 0, 3); // 1.8: the heart
                     }
                     reign(b, FaeTests.anywhere(m.a), FaeTests.anywhere(m.b), 1);
+                    b.target = m.result.key; // 1.9: the player picks the target (the first is only the default)
                     b.placed();
                     if (m.condition.type == com.valier.magic.fae.genetics.FaeMutations.Condition.GROVE
                         || m.condition.type == com.valier.magic.fae.genetics.FaeMutations.Condition.HEART)

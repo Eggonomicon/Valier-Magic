@@ -24,11 +24,19 @@ public class ContainerFaeBower extends Container {
 
     /** Slot positions (the menu sheet matches them). */
     public static final int QUEEN_X = 26, QUEEN_Y = 22, MATE_X = 26, MATE_Y = 48, OUT_X = 98, OUT_Y = 17;
+    /** The Arcane Bower's shard slot, and the target button (an item icon) above the arrow. */
+    public static final int FUEL_X = 70, FUEL_Y = 55, TARGET_X = 69, TARGET_Y = 16;
+    /** Buttons (Container.enchantItem ids): the target on, and back. */
+    public static final int BUTTON_NEXT = 0, BUTTON_BACK = 1;
+    /** Bower slots in this menu (11; 12 with the Arcane Bower's shard slot). */
+    public final int own;
 
     public final TileFaeBower bower;
-    private int sentLife = -1, sentMax = -1, sentLeft = -1, sentStatus = -1;
+    private int sentLife = -1, sentMax = -1, sentLeft = -1, sentStatus = -1, sentTarget = -1, sentMet = -1,
+        sentFuel = -1, metAge;
+    private boolean met;
     @SideOnly(Side.CLIENT)
-    public int life, maxLife, left, status;
+    public int life, maxLife, left, status, target, metNow, fuel;
 
     public ContainerFaeBower(InventoryPlayer inv, TileFaeBower bower) {
         this.bower = bower;
@@ -36,6 +44,9 @@ public class ContainerFaeBower extends Container {
         addSlotToContainer(new Filtered(bower, TileFaeBower.MATE, MATE_X, MATE_Y));
         for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++)
             addSlotToContainer(new Output(bower, TileFaeBower.OUT + c + r * 3, OUT_X + c * 18, OUT_Y + r * 18));
+        if (bower.kind() == TileFaeBower.ARCANE)
+            addSlotToContainer(new Filtered(bower, TileFaeBower.FUEL, FUEL_X, FUEL_Y));
+        own = inventorySlots.size();
         for (int r = 0; r < 3; r++)
             for (int c = 0; c < 9; c++) addSlotToContainer(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 84 + r * 18));
         for (int c = 0; c < 9; c++) addSlotToContainer(new Slot(inv, c, 8 + c * 18, 142));
@@ -81,13 +92,27 @@ public class ContainerFaeBower extends Container {
         ItemStack q = bower.getStackInSlot(TileFaeBower.QUEEN);
         int l = bower.sovereign() == null ? 0 : bower.life(), m = ItemFae.maxLife(q), left = bower.ticksToCycle(),
             st = bower.status;
+        int tg = bower.targetIndex();
+        // The condition (or block under) is looked at every two seconds while the menu is open, not every tick.
+        if (metAge-- <= 0) {
+            metAge = 40;
+            met = bower.targetMet();
+        }
+        int mt = met ? 1 : 0;
+        int fu = fuelShown();
         for (Object o : crafters) {
             ICrafting c = (ICrafting) o;
             if (l != sentLife) c.sendProgressBarUpdate(this, 0, l);
             if (m != sentMax) c.sendProgressBarUpdate(this, 1, m);
             if (left != sentLeft) c.sendProgressBarUpdate(this, 2, left);
             if (st != sentStatus) c.sendProgressBarUpdate(this, 3, st);
+            if (tg != sentTarget) c.sendProgressBarUpdate(this, 4, tg);
+            if (mt != sentMet) c.sendProgressBarUpdate(this, 5, mt);
+            if (fu != sentFuel) c.sendProgressBarUpdate(this, 6, fu);
         }
+        sentTarget = tg;
+        sentMet = mt;
+        sentFuel = fu;
         sentLife = l;
         sentMax = m;
         sentLeft = left;
@@ -101,6 +126,30 @@ public class ContainerFaeBower extends Container {
         else if (id == 1) maxLife = value;
         else if (id == 2) left = value;
         else if (id == 3) status = value;
+        else if (id == 4) target = value;
+        else if (id == 5) metNow = value;
+        else if (id == 6) fuel = value;
+    }
+
+    /**
+     * What the menu shows for fuel: the Electric Bower's charge in hundredths of a cycle; the Arcane's shard cycles.
+     */
+    int fuelShown() {
+        if (bower instanceof TileFaeBowerElectric e)
+            return (int) Math.min(Short.MAX_VALUE, e.eu * 100 / Math.max(1, TileFaeBowerElectric.perCycle()));
+        if (bower instanceof TileFaeBowerArcane a) return Math.min(Short.MAX_VALUE, a.shardCycles);
+        return 0;
+    }
+
+    /** The target buttons (sent by the client as an enchant click). */
+    @Override
+    public boolean enchantItem(EntityPlayer p, int id) {
+        if (id == BUTTON_NEXT || id == BUTTON_BACK) {
+            bower.stepTarget(id == BUTTON_NEXT ? 1 : -1);
+            metAge = 0;
+            return true;
+        }
+        return false;
     }
 
     /** The cycle's progress, 0 to 1 (client). */
@@ -115,13 +164,14 @@ public class ContainerFaeBower extends Container {
         Slot slot = (Slot) inventorySlots.get(index);
         if (slot == null || !slot.getHasStack()) return null;
         ItemStack stack = slot.getStack(), copy = stack.copy();
-        int own = TileFaeBower.SIZE;
         if (index < own) {
             if (!mergeItemStack(stack, own, own + 36, true)) return null;
         } else if (ItemFae.is(stack, ItemFae.HEIR) || ItemFae.is(stack, ItemFae.SOVEREIGN)) {
             if (bower.getStackInSlot(TileFaeBower.QUEEN) != null || !mergeItemStack(stack, 0, 1, false)) return null;
         } else if (ItemFae.is(stack, ItemFae.SPRITE)) {
             if (!mergeItemStack(stack, 1, 2, false)) return null;
+        } else if (own > TileFaeBower.FUEL && bower.fuelItem(stack)) {
+            if (!mergeItemStack(stack, TileFaeBower.FUEL, TileFaeBower.FUEL + 1, false)) return null;
         } else return null;
         if (stack.stackSize == 0) slot.putStack(null);
         else slot.onSlotChanged();

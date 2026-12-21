@@ -81,11 +81,12 @@ public class FaeMutationNei extends FaeNeiPage {
                 .slot(FaeNei.sprite(m.b, 1), 52, 14, IN, WELL)
                 .slot(result, 116, 14, OUT, BIG);
             r.age = result;
-            String chance = FaeNei.percent(FaeNei.mutationChance(m));
-            r.text = new FaeText(2, 38, 162, 9, 3, 0, true)
-                .para(tr("valiermagic.nei.fae.mutation.chance"), chance, FaeText.VALUE)
-                .para("", capital(m.condition.describe()), FaeText.TEXT)
-                .done();
+            // 1.9: no dice. The condition in a plain Bower; the block under it in a powered one.
+            com.valier.magic.fae.genetics.Catalyst c = com.valier.magic.fae.genetics.Catalyst.forCondition(m.condition);
+            FaeText t = new FaeText(2, 38, 162, 9, 3, 0, true)
+                .para(tr("valiermagic.nei.fae.mutation.plain"), capital(m.condition.describe()), FaeText.VALUE);
+            if (c != null) t.para(tr("valiermagic.nei.fae.mutation.powered"), c.displayName(), FaeText.VALUE);
+            r.text = t.done();
             out.add(r);
         }
         return out;

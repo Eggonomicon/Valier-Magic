@@ -15,6 +15,8 @@ import net.minecraft.nbt.NBTTagList;
 public final class MirrorState {
 
     public String error = "";
+    /** The last brood's mutation (a bee species UID; not saved), for the self-tests. */
+    public String lastMutation = "";
     public boolean hasFlower;
     public int flowerX, flowerY, flowerZ;
     public int sinceFlowerLook;

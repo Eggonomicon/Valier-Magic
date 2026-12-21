@@ -9,7 +9,6 @@ import net.minecraft.util.StatCollector;
 
 import org.lwjgl.opengl.GL11;
 
-import com.valier.magic.fae.mirror.MirrorConfig;
 import com.valier.magic.fae.mirror.MirrorFairies;
 
 import codechicken.lib.gui.GuiDraw;
@@ -33,7 +32,7 @@ public class MirrorBreedNei extends TemplateRecipeHandler {
 
         final IAlleleBeeSpecies a, b, child;
         final PositionedStack pa, pb, out;
-        final String chance;
+        final String chance, powered;
         final List<String> needs = new ArrayList<>();
 
         Cached(IMutation m, IAlleleBeeSpecies a, IAlleleBeeSpecies b, IAlleleBeeSpecies child) {
@@ -43,9 +42,16 @@ public class MirrorBreedNei extends TemplateRecipeHandler {
             pa = new PositionedStack(MirrorNeiUtil.heir(a), 6, 6);
             pb = new PositionedStack(MirrorNeiUtil.heir(b), 40, 6);
             out = new PositionedStack(MirrorNeiUtil.heir(child), 110, 6);
-            chance = String.format("%.1f%%", m.getBaseChance());
+            // 1.9: no dice; the arrow shows none. The powered Bowers' block under, when the mutation has one.
+            chance = "";
+            com.valier.magic.fae.genetics.Catalyst cat = m instanceof forestry.api.apiculture.IBeeMutation bm
+                ? com.valier.magic.fae.mirror.MirrorBreed.catalyst(bm)
+                : null;
+            powered = cat == null ? null
+                : StatCollector.translateToLocalFormatted("valiermagic.nei.mirror.powered", cat.displayName());
             Collection<String> sc = m.getSpecialConditions();
-            if (sc != null) for (String s : sc) if (s != null && needs.size() < 4) needs.add(s);
+            int max = powered == null ? 4 : 3;
+            if (sc != null) for (String s : sc) if (s != null && needs.size() < max) needs.add(s);
         }
 
         @Override
@@ -134,10 +140,12 @@ public class MirrorBreedNei extends TemplateRecipeHandler {
     public void drawExtras(int recipe) {
         Cached c = (Cached) arecipes.get(recipe);
         GuiDraw.drawString("+", 29, 10, 0x404040, false);
-        GuiDraw.drawStringC("→ " + c.chance, 86, 10, 0x404040, false);
-        if (MirrorConfig.mutation != 1.0)
-            GuiDraw.drawString(String.format("x%.2f", MirrorConfig.mutation), 132, 10, 0x404040, false);
+        GuiDraw.drawStringC("→", 86, 10, 0x404040, false);
         int y = 28;
+        if (c.powered != null) {
+            GuiDraw.drawString(c.powered, 6, y, 0x305080, false);
+            y += 9;
+        }
         for (String n : c.needs) {
             GuiDraw.drawString(
                 StatCollector.translateToLocalFormatted("valiermagic.nei.mirror.special", n),

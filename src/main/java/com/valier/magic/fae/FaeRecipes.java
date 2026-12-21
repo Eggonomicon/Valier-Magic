@@ -72,6 +72,36 @@ public final class FaeRecipes {
             "ingotDawnstone",
             'P',
             "plankWood");
+        // 1.9: the powered Bowers, each made from a Fairy Bower.
+        if (FaeContent.bowerArcane != null) {
+            net.minecraft.item.Item shard = GameRegistry.findItem("Thaumcraft", "ItemShard");
+            if (shard != null) shaped(
+                new ItemStack(FaeContent.bowerArcane),
+                "IAI",
+                "ABA",
+                "IAI",
+                'I',
+                "ingotThaumium",
+                'A',
+                new ItemStack(shard, 1, 6), // a Balanced Shard
+                'B',
+                new ItemStack(FaeContent.bower));
+        }
+        if (FaeContent.bowerElectric != null) shaped(
+            new ItemStack(FaeContent.bowerElectric),
+            "PCP",
+            "WBW",
+            "PHP",
+            'P',
+            "plateAluminium",
+            'C',
+            "circuitGood",
+            'W',
+            "cableGt01AnnealedCopper",
+            'B',
+            new ItemStack(FaeContent.bower),
+            'H',
+            gregtech.api.enums.ItemList.Hull_MV.get(1));
         shaped(
             new ItemStack(FaeContent.lens),
             " N ",

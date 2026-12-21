@@ -22,7 +22,7 @@ ART = ["ember", "star", "verdant", "vital", "ley", "hedge"]
 HIGH = ["elder", "rune", "eclipse"]
 ANY = 32767
 SOVEREIGN, HEIR, SPRITE = 0, 1, 2  # ItemFae castes (the mirror fairy: 0 Sprite, 1 Heir, 2 Sovereign)
-START, STEAM = "§a§l", "§c§l"
+START, STEAM, MV = "§a§l", "§c§l", "§b§l"
 
 
 def item(name, damage=0, count=1):
@@ -124,17 +124,17 @@ Q = [
     ("life", 240, 48, STEAM, "A Sovereign's Life", "See a Sovereign through to its young.",
      ["A Sovereign works for its lifespan's cycles. At its end it leaves an Heir and its brood of Sprites, if the "
       "output has room for them all.",
-      "Each young takes one copy of every trait from the Sovereign and one from its Sprite. Lifespan, glamour "
-      "(more dust), brood, reach, hours, weather, haunt and fancy are all bred like this.",
-      "Keep the best Heir and Sprite and crown them again: that is how you breed better fairies."],
+      "There are no dice: every young fairy of a brood is the same. Lifespan, glamour (more dust), brood, reach "
+      "and weather come from the better parent, and one step better when both parents are the same.",
+      "Haunt, hours, boon and fancy come from the Sovereign. Crown the young Heir with its own Sprites and each "
+      "generation climbs a step, up to the best."],
      "A Sovereign's Life", item("fairy", SOVEREIGN), checkbox(), [xp(3)], ["dust"], False),
     # ---- breeding
     ("mutation", 288, 0, STEAM, "A New Kind", "Breed your first new kind of fairy: a Petal fairy.",
-     ["Two kinds may give a third when the young are born under the right conditions at the Bower.",
-      "Crown a Sylvan Heir with a Meadow Sprite (or the other way) in a Bower that stands in a plains or "
-      "meadow land.",
-      "Read the young with the Lens: the new kind may hide behind a common copy at first. Crown a Petal Heir and "
-      "collect its pink dust."],
+     ["Two kinds may give a third. Crown a Sylvan Heir with a Meadow Sprite (or the other way): the target icon "
+      "above the Bower's arrow shows what the brood will be. Click it to choose Petal.",
+      "Petal needs a plains or meadow land: the bar under the icon is green when the Bower stands in one.",
+      "When the Sovereign's life ends, the whole brood is Petal. Crown a Petal Heir and collect its pink dust."],
      "Mutations", dust("petal"), retrieval(dust("petal")), [bag(2), gift(dust("petal", 4))], ["life", "lens"], True),
     ("commons", 336, 0, STEAM, "The Common Kinds", "Breed the other common kinds.",
      ["From the ordinary four: Sylvan and Rime give Gloaming at twilight; Sylvan and Brine give Nocturne at night; "
@@ -176,12 +176,30 @@ Q = [
       "Process the combs as you would a bee's."],
      "Fairies for Every Bee", item("fairy_bower"), checkbox(), [xp(5)], ["glamour", "bower"], False),
     ("bee_breed", 288, 96, STEAM, "Breeding Bees as Fairies", "Find any bee's fairy route in NEI.",
-     ["Bee fairies breed and mutate exactly as their bees do, under the same conditions, so any bee species can "
-      "be reached as fairies.",
+     ["Bee fairies mutate as their bees do, under the bee's own conditions, but with no dice: pick the target on "
+      "the Bower's icon, and when its conditions hold the whole brood is that bee.",
+      "Traits follow the fairy rule: the better parent, one step better when both are the same.",
       "In NEI, press R on a comb to see which fairies make it, and U on a fairy or a bee to see its produce and "
-      "its breeding.",
-      "A Bower's young land in its output: keep the Heirs that carry what you want and crown them again."],
+      "its breeding."],
      "Fairies for Every Bee", item("fairy_lens"), checkbox(), [bag(4), coins(15)], ["bee_bower"], False),
+    # ---- powered Bowers (1.9)
+    ("arcane", 288, 48, STEAM, "The Arcane Fairy Bower", "Build a Bower that runs on primal magic.",
+     ["Craft the Arcane Fairy Bower: a Fairy Bower with four thaumium ingots and four Balanced Shards round it.",
+      "It ignores a fairy's wants (land, fancy, hours, weather) and burns one primal shard (Aer, Terra, Ignis, "
+      "Aqua, Ordo or Perditio) every eight cycles, or two primal essentia a cycle from jars touching it.",
+      "A mutation in it needs one block under the Bower instead of its condition: the target's tooltip and NEI "
+      "say which (grass for a meadow, glowstone by day, a bookshelf for a grove...)."],
+     "Powered Bowers", item("fairy_bower_arcane"), crafting(item("fairy_bower_arcane")), [bag(3), coins(15)],
+     ["mutation"], False),
+    ("electric", 336, 48, MV, "The Electric Fairy Bower", "Build a Bower that runs on EU.",
+     ["Craft the Electric Fairy Bower: a Fairy Bower with aluminium plates, a good circuit, annealed copper cable "
+      "and an MV machine hull.",
+      "It takes 64 EU/t (MV, up to 128 V) while it works and ignores every want of its fairy, bee fairies' "
+      "climate, flowers and sky too.",
+      "As in the Arcane Bower, a mutation needs its block under the Bower; a bee mutation that asks for a block "
+      "keeps its own."],
+     "Powered Bowers", item("fairy_bower_electric"), crafting(item("fairy_bower_electric")), [bag(4), coins(20)],
+     ["mutation"], False),
 ]
 
 

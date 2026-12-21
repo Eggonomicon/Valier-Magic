@@ -10,8 +10,10 @@ import net.minecraft.world.World;
 
 import forestry.api.apiculture.BeeManager;
 import forestry.api.apiculture.FlowerManager;
+import forestry.api.apiculture.IAlleleBeeSpecies;
 import forestry.api.apiculture.IApiaristTracker;
 import forestry.api.apiculture.IBee;
+import forestry.api.apiculture.IBeeGenome;
 import forestry.api.core.ForestryAPI;
 import forestry.api.core.IErrorState;
 
@@ -40,6 +42,11 @@ public final class MirrorLogic {
                 .endsWith(key)) return s;
         }
         return null;
+    }
+
+    /** The Bower's housing (the target button's condition check). */
+    public static BowerHousing housingOf(MirrorHost h) {
+        return housing(h);
     }
 
     static BowerHousing housing(MirrorHost h) {
@@ -87,13 +94,17 @@ public final class MirrorLogic {
 
         housing.getErrorLogic()
             .clearErrors();
-        Set<IErrorState> errs = queen.getCanWork(housing);
-        if (!errs.isEmpty()) return setError(
-            st,
-            errs.iterator()
-                .next());
-        if (!hasFlower(st, housing, queen, w)) return setError(st, noFlower);
+        boolean powered = h.mirrorPowered();
+        if (!powered) {
+            Set<IErrorState> errs = queen.getCanWork(housing);
+            if (!errs.isEmpty()) return setError(
+                st,
+                errs.iterator()
+                    .next());
+            if (!hasFlower(st, housing, queen, w)) return setError(st, noFlower);
+        }
         if (!h.mirrorHasSpace()) return setError(st, noSpace);
+        if (powered && !h.mirrorFuel(true)) return setErrorName(st, NO_FUEL);
         setError(st, null);
 
         ItemStack[] made = queen.produceStacks(housing);
@@ -102,7 +113,7 @@ public final class MirrorLogic {
             st.productsMade += s.stackSize;
             if (!housing.addProduct(s, false) && s.stackSize > 0 && st.pending.size() < 128) st.pending.add(s);
         }
-        queen.plantFlowerRandom(housing);
+        if (!powered) queen.plantFlowerRandom(housing);
         float life = housing.aggregate.getLifespanModifier(queen.getGenome(), queen.getMate(), 1f);
         queen.age(w, life);
         st.cyclesWorked++;
@@ -130,25 +141,43 @@ public final class MirrorLogic {
         return true;
     }
 
-    /** The Sovereign's life is over: an Heir (two, at Forestry's chance) and Sprites, by the bee's own breeding. */
+    /** The Error a powered Bower shows when it has no fuel (not a Forestry state). */
+    public static final String NO_FUEL = "valiermagic.nofuel";
+
+    /**
+     * The Sovereign's life is over: one Heir and Sprites (as many as its fertility), all with one genome, bred with
+     * no dice ({@link MirrorBreed}): the Bower's target species if its mutation's conditions hold now, else the
+     * Sovereign's.
+     */
     private static boolean die(MirrorHost h, MirrorState st, BowerHousing housing, IBee queen) {
         h.setMirrorQueen(null);
         if (queen.canSpawn()) {
-            IApiaristTracker t = BeeManager.beeRoot.getBreedingTracker(h.mirrorWorld(), h.mirrorOwner());
-            IBee p = queen.spawnPrincess(housing);
-            if (p != null) {
-                if (t != null) t.registerPrincess(p);
-                give(
-                    st,
-                    housing,
-                    BeeManager.beeRoot.getMemberStack(
-                        p,
-                        MirrorFairies.typeOf(MirrorFairies.HEIR)
-                            .ordinal()));
+            World w = h.mirrorWorld();
+            IApiaristTracker t = BeeManager.beeRoot.getBreedingTracker(w, h.mirrorOwner());
+            IBeeGenome g = queen.getGenome(), m = queen.getMate();
+            if (m == null) m = g;
+            MirrorBreed.Target target = MirrorBreed
+                .pick(MirrorBreed.targets(g.getPrimary(), m.getPrimary()), h.mirrorTarget());
+            IAlleleBeeSpecies sp = g.getPrimary();
+            if (target != null && target.mutation != null
+                && MirrorBreed.met(target, housing, g, m, h.mirrorPowered())) {
+                sp = target.species;
+                st.lastMutation = sp.getUID();
+                if (t != null) t.registerMutation(target.mutation);
             }
-            IBee[] drones = queen.spawnDrones(housing);
-            if (drones != null) for (IBee d : drones) {
-                if (d == null) continue;
+            IBeeGenome young = MirrorBreed.young(g, m, sp);
+            IBee p = BeeManager.beeRoot.getBee(w, young);
+            if (t != null) t.registerPrincess(p);
+            give(
+                st,
+                housing,
+                BeeManager.beeRoot.getMemberStack(
+                    p,
+                    MirrorFairies.typeOf(MirrorFairies.HEIR)
+                        .ordinal()));
+            int drones = Math.max(1, g.getFertility());
+            for (int i = 0; i < drones; i++) {
+                IBee d = BeeManager.beeRoot.getBee(w, young);
                 if (t != null) t.registerDrone(d);
                 give(
                     st,
@@ -199,7 +228,11 @@ public final class MirrorLogic {
     }
 
     private static boolean setError(MirrorState st, IErrorState e) {
-        String n = e == null ? "" : e.getUniqueName();
+        return setErrorName(st, e == null ? "" : e.getUniqueName());
+    }
+
+    private static boolean setErrorName(MirrorState st, String n) {
+        if (n == null) n = "";
         if (n.equals(st.error)) return false;
         st.error = n;
         return true;
@@ -208,6 +241,8 @@ public final class MirrorLogic {
     /** The current error's player-facing text, or null when working. */
     public static String errorText(MirrorState st) {
         if (st.error == null || st.error.isEmpty()) return null;
+        if (NO_FUEL.equals(st.error))
+            return net.minecraft.util.StatCollector.translateToLocal("valiermagic.fairy.lamp.fuel.stopped");
         IErrorState e = ForestryAPI.errorStateRegistry.getErrorState(st.error);
         return e == null ? st.error : net.minecraft.util.StatCollector.translateToLocal(e.getDescription());
     }

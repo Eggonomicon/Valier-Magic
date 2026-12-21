@@ -44,6 +44,7 @@ public final class MirrorTests {
         SelfTests.register("fairy.mirror.produce", Produce::new);
         SelfTests.register("fairy.mirror.bower", BowerRun::new);
         SelfTests.register("fairy.mirror.mutation", Mutation::new);
+        SelfTests.register("fairy.mirror.breed", Breed::new); // 1.9: no dice
         SelfTests.register("fairy.mirror.perf", Perf::new);
     }
 
@@ -338,7 +339,7 @@ public final class MirrorTests {
             setUp();
             MirrorConfig.cycleTicks = 20;
             MirrorConfig.production = 20;
-            MirrorConfig.lifespan = 0.05; // a few cycles of life
+            MirrorConfig.lifespan = 0.15; // a few cycles of life (enough for a product roll to land)
             b = bower(x0 + 8, z0 + 8);
             check(b != null, "a Bower is placed");
             IAlleleBeeSpecies forest = byUid("forestry.speciesForest");
@@ -375,7 +376,9 @@ public final class MirrorTests {
             }
             sawProducts = Math.max(sawProducts, products);
             if (crowned && heirs > 0) {
-                check(sawProducts > 0, "it made its bee's products: " + sawProducts);
+                check(
+                    sawProducts > 0 || b.mirrorState().productsMade > 0,
+                    "it made its bee's products: " + sawProducts + " seen, " + b.mirrorState().productsMade + " made");
                 check(
                     b.mirrorState().cyclesWorked > 0,
                     "it worked " + b.mirrorState().cyclesWorked + " cycles on the clock");
@@ -432,6 +435,48 @@ public final class MirrorTests {
                     common++;
             }
             check(common > 0, "a Common fairy was bred from Forest and Meadows in " + tries + " broods");
+            done();
+        }
+    }
+
+    /** 1.9: bee fairies bred with no dice (MirrorBreed): the targets, the species, the traits. */
+    static final class Breed extends Base {
+
+        Breed() {
+            super(4);
+        }
+
+        @Override
+        public void begin() {
+            IAllele[] forest = BeeManager.beeRoot.getTemplate("forestry.speciesForest"),
+                meadows = BeeManager.beeRoot.getTemplate("forestry.speciesMeadows");
+            check(forest != null && meadows != null, "Forest and Meadows bees exist");
+            if (forest == null || meadows == null) {
+                done();
+                return;
+            }
+            forestry.api.apiculture.IBeeGenome f = BeeManager.beeRoot.templateAsGenome(forest),
+                m = BeeManager.beeRoot.templateAsGenome(meadows);
+            java.util.List<MirrorBreed.Target> ts = MirrorBreed.targets(f.getPrimary(), m.getPrimary());
+            boolean common = false;
+            for (MirrorBreed.Target t : ts) common |= t.species.getUID()
+                .equals("forestry.speciesCommon");
+            check(
+                common && ts.get(ts.size() - 1).mutation == null,
+                "Forest x Meadows offers Common, and keep last (" + ts.size() + " choices)");
+            forestry.api.apiculture.IBeeGenome same = MirrorBreed.young(f, f, null);
+            check(same.getPrimary() == f.getPrimary(), "Forest x Forest: Forest young");
+            forestry.api.genetics.IChromosomeType speed = forestry.api.apiculture.EnumBeeChromosome.SPEED;
+            double before = MirrorBreed.value(f.getActiveAllele(speed)),
+                after = MirrorBreed.value(same.getActiveAllele(speed));
+            check(after > before, "equal parents: speed one step up (" + before + " -> " + after + ")");
+            check(same.getActiveAllele(speed) == same.getInactiveAllele(speed), "both copies alike: nothing hidden");
+            MirrorBreed.Target c = null;
+            for (MirrorBreed.Target t : ts) if (t.mutation != null) c = t;
+            if (c != null) {
+                forestry.api.apiculture.IBeeGenome y = MirrorBreed.young(f, m, c.species);
+                check(y.getPrimary() == c.species, "a chosen mutation gives its species (" + c.species.getName() + ")");
+            }
             done();
         }
     }

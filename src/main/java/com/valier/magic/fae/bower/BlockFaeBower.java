@@ -33,17 +33,27 @@ public class BlockFaeBower extends BlockContainer {
     @SideOnly(Side.CLIENT)
     IIcon side, top, bottom, front, frontActive;
 
+    /** {@link TileFaeBower#PLAIN}, {@link TileFaeBower#ARCANE} or {@link TileFaeBower#ELECTRIC}. */
+    public final int kind;
+
     public BlockFaeBower() {
-        super(Material.wood);
-        setBlockName("valiermagic.fairy_bower");
-        setHardness(2f);
-        setResistance(5f);
-        setStepSound(soundTypeWood);
-        setHarvestLevel("axe", 0);
+        this(TileFaeBower.PLAIN);
+    }
+
+    public BlockFaeBower(int kind) {
+        super(kind == TileFaeBower.ELECTRIC ? Material.iron : Material.wood);
+        this.kind = kind;
+        setBlockName("valiermagic." + TileFaeBower.KINDS[kind]);
+        setHardness(kind == TileFaeBower.ELECTRIC ? 3f : 2f);
+        setResistance(kind == TileFaeBower.ELECTRIC ? 8f : 5f);
+        setStepSound(kind == TileFaeBower.ELECTRIC ? soundTypeMetal : soundTypeWood);
+        setHarvestLevel(kind == TileFaeBower.ELECTRIC ? "pickaxe" : "axe", 0);
     }
 
     @Override
     public TileEntity createNewTileEntity(World w, int meta) {
+        if (kind == TileFaeBower.ARCANE) return new TileFaeBowerArcane();
+        if (kind == TileFaeBower.ELECTRIC) return new TileFaeBowerElectric();
         return new TileFaeBower();
     }
 
@@ -112,11 +122,13 @@ public class BlockFaeBower extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister reg) {
-        side = reg.registerIcon("valiermagic:fairy/bower_side");
-        top = reg.registerIcon("valiermagic:fairy/bower_top");
-        bottom = reg.registerIcon("valiermagic:fairy/bower_bottom");
-        front = reg.registerIcon("valiermagic:fairy/bower_front");
-        frontActive = reg.registerIcon("valiermagic:fairy/bower_front_active");
+        String p = "valiermagic:fairy/" + (kind == TileFaeBower.ARCANE ? "bower_arcane_"
+            : kind == TileFaeBower.ELECTRIC ? "bower_electric_" : "bower_");
+        side = reg.registerIcon(p + "side");
+        top = reg.registerIcon(p + "top");
+        bottom = reg.registerIcon(p + "bottom");
+        front = reg.registerIcon(p + "front");
+        frontActive = reg.registerIcon(p + "front_active");
     }
 
     @Override
