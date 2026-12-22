@@ -21,6 +21,19 @@ import com.valier.magic.fae.look.FairyLook;
 public class RenderFairyBower extends TileEntitySpecialRenderer {
 
     private final double[] at = new double[5];
+    /**
+     * The fae's own clock, in ticks: this client's frame time, not the world's. The world's total time is reset to the
+     * server's about once a second (so a lagging server makes it jump back), and at a world's age (88M ticks on Valier,
+     * 21 Dec) a float can only step 8 ticks; either made the flight hitch.
+     */
+    private static final long START = System.nanoTime();
+    private static double lastFrame;
+
+    static double clock() {
+        double t = (System.nanoTime() - START) / 5.0e7; // 50 ms a tick
+        return lastFrame = Math.max(lastFrame, t);
+    }
+
     /** Dev numbers: fae drawn last frame. */
     public static int drawnLastFrame;
 
@@ -34,7 +47,7 @@ public class RenderFairyBower extends TileEntitySpecialRenderer {
         FairyLook look = FairyLook.of(b.clientSpecies);
         int variant = FairyLook.variant(), n = FaeConfig.bowerFae;
         int salt = (te.xCoord * 73856093) ^ (te.yCoord * 19349663) ^ (te.zCoord * 83492791);
-        double time = w.getTotalWorldTime() + partial;
+        double time = clock();
         int light = w.getLightBrightnessForSkyBlocks(te.xCoord, te.yCoord + 1, te.zCoord, 0);
         int block = Math.max(light % 65536, look.dark() ? 128 : 160);
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, block, light / 65536);
@@ -46,7 +59,7 @@ public class RenderFairyBower extends TileEntitySpecialRenderer {
             GL11.glTranslated(x + 0.5 + at[0], y + at[1], z + 0.5 + at[2]);
             GL11.glRotatef(180f - (float) at[3], 0f, 1f, 0f);
             GL11.glScalef(s, s, s);
-            FairyDraw.draw(look, variant, (float) time + i * 37 + (salt & 127), 0f, 0.8f);
+            FairyDraw.draw(look, variant, (float) ((time + i * 37 + (salt & 127)) % 1_000_000.0), 0f, 0.8f);
             GL11.glPopMatrix();
             drawnLastFrame++;
         }

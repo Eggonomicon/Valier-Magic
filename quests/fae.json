@@ -269,7 +269,7 @@
     {
       "key": "fae.life",
       "name": "§c§lA Sovereign's Life",
-      "desc": "§eGoal:§r See a Sovereign through to its young.\n\n1. A Sovereign works for its lifespan's cycles. At its end it leaves an Heir and its brood of Sprites, if the output has room for them all.\n2. Each young takes one copy of every trait from the Sovereign and one from its Sprite. Lifespan, glamour (more dust), brood, reach, hours, weather, haunt and fancy are all bred like this.\n3. Keep the best Heir and Sprite and crown them again: that is how you breed better fairies.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+      "desc": "§eGoal:§r See a Sovereign through to its young.\n\n1. A Sovereign works for its lifespan's cycles. At its end it leaves an Heir and its brood of Sprites, if the output has room for them all.\n2. There are no dice: every young fairy of a brood is the same. Lifespan, glamour (more dust), brood, reach and weather come from the better parent, and one step better when both parents are the same.\n3. Haunt, hours, boon and fancy come from the Sovereign. Crown the young Heir with its own Sprites and each generation climbs a step, up to the best.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
       "icon": {
         "id": "valiermagic:fairy",
         "damage": 0
@@ -298,7 +298,7 @@
     {
       "key": "fae.mutation",
       "name": "§c§lA New Kind",
-      "desc": "§eGoal:§r Breed your first new kind of fairy: a Petal fairy.\n\n1. Two kinds may give a third when the young are born under the right conditions at the Bower.\n2. Crown a Sylvan Heir with a Meadow Sprite (or the other way) in a Bower that stands in a plains or meadow land.\n3. Read the young with the Lens: the new kind may hide behind a common copy at first. Crown a Petal Heir and collect its pink dust.\n\n§9Codex:§r Fairies tab, Mutations",
+      "desc": "§eGoal:§r Breed your first new kind of fairy: a Petal fairy.\n\n1. Two kinds may give a third. Crown a Sylvan Heir with a Meadow Sprite (or the other way): the target icon above the Bower's arrow shows what the brood will be. Click it to choose Petal.\n2. Petal needs a plains or meadow land: the bar under the icon is green when the Bower stands in one.\n3. When the Sovereign's life ends, the whole brood is Petal. Crown a Petal Heir and collect its pink dust.\n\n§9Codex:§r Fairies tab, Mutations",
       "icon": {
         "id": "valiermagic:fairy_dust",
         "damage": 4
@@ -615,7 +615,7 @@
     {
       "key": "fae.bee_breed",
       "name": "§c§lBreeding Bees as Fairies",
-      "desc": "§eGoal:§r Find any bee's fairy route in NEI.\n\n1. Bee fairies breed and mutate exactly as their bees do, under the same conditions, so any bee species can be reached as fairies.\n2. In NEI, press R on a comb to see which fairies make it, and U on a fairy or a bee to see its produce and its breeding.\n3. A Bower's young land in its output: keep the Heirs that carry what you want and crown them again.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
+      "desc": "§eGoal:§r Find any bee's fairy route in NEI.\n\n1. Bee fairies mutate as their bees do, under the bee's own conditions, but with no dice: pick the target on the Bower's icon, and when its conditions hold the whole brood is that bee.\n2. Traits follow the fairy rule: the better parent, one step better when both are the same.\n3. In NEI, press R on a comb to see which fairies make it, and U on a fairy or a bee to see its produce and its breeding.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
       "icon": {
         "id": "valiermagic:fairy_lens",
         "damage": 0
@@ -648,6 +648,102 @@
               "id": "dreamcraft:CoinDarkWizard",
               "damage": 0,
               "count": 15
+            }
+          ]
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "fae.arcane",
+      "name": "§c§lThe Arcane Fairy Bower",
+      "desc": "§eGoal:§r Build a Bower that runs on primal magic.\n\n1. Craft the Arcane Fairy Bower: a Fairy Bower with four thaumium ingots and four Balanced Shards round it.\n2. It ignores a fairy's wants (land, fancy, hours, weather) and burns one primal shard (Aer, Terra, Ignis, Aqua, Ordo or Perditio) every eight cycles, or two primal essentia a cycle from jars touching it.\n3. A mutation in it needs one block under the Bower instead of its condition: the target's tooltip and NEI say which (grass for a meadow, glowstone by day, a bookshelf for a grove...).\n\n§9Codex:§r Fairies tab, Powered Bowers",
+      "icon": {
+        "id": "valiermagic:fairy_bower_arcane",
+        "damage": 0
+      },
+      "x": 288,
+      "y": 48,
+      "requires": [
+        "fae.mutation"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiermagic:fairy_bower_arcane",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "fae.electric",
+      "name": "§b§lThe Electric Fairy Bower",
+      "desc": "§eGoal:§r Build a Bower that runs on EU.\n\n1. Craft the Electric Fairy Bower: a Fairy Bower with aluminium plates, a good circuit, annealed copper cable and an MV machine hull.\n2. It takes 64 EU/t (MV, up to 128 V) while it works and ignores every want of its fairy, bee fairies' climate, flowers and sky too.\n3. As in the Arcane Bower, a mutation needs its block under the Bower; a bee mutation that asks for a block keeps its own.\n\n§9Codex:§r Fairies tab, Powered Bowers",
+      "icon": {
+        "id": "valiermagic:fairy_bower_electric",
+        "damage": 0
+      },
+      "x": 336,
+      "y": 48,
+      "requires": [
+        "fae.mutation"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiermagic:fairy_bower_electric",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 20
             }
           ]
         }
