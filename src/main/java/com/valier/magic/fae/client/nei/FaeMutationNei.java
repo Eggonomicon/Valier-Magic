@@ -31,6 +31,7 @@ public class FaeMutationNei extends FaeNeiPage {
     static final class MutationRow extends Row {
 
         FaeMutations.Mutation m;
+        com.valier.magic.fae.genetics.Catalyst catalyst;
         int glow;
     }
 
@@ -81,11 +82,15 @@ public class FaeMutationNei extends FaeNeiPage {
                 .slot(FaeNei.sprite(m.b, 1), 52, 14, IN, WELL)
                 .slot(result, 116, 14, OUT, BIG);
             r.age = result;
-            // 1.9: no dice. The condition in a plain Bower; the block under it in a powered one.
+            // 1.9: no dice, as CropsNH: the whole brood, when the condition holds in a plain Bower, or with the block
+            // (shown as a stack, so U on it finds these rows) under a powered one.
             com.valier.magic.fae.genetics.Catalyst c = com.valier.magic.fae.genetics.Catalyst.forCondition(m.condition);
+            r.catalyst = c;
+            if (c != null) r.slot(c.stack(), 146, 16, OTHER, WELL);
             FaeText t = new FaeText(2, 38, 162, 9, 3, 0, true)
                 .para(tr("valiermagic.nei.fae.mutation.plain"), capital(m.condition.describe()), FaeText.VALUE);
             if (c != null) t.para(tr("valiermagic.nei.fae.mutation.powered"), c.displayName(), FaeText.VALUE);
+            t.para("", tr("valiermagic.nei.fae.mutation.target"), FaeText.DIM);
             r.text = t.done();
             out.add(r);
         }
@@ -105,6 +110,15 @@ public class FaeMutationNei extends FaeNeiPage {
             addAll();
             return;
         }
+        boolean block = false;
+        for (Row r : rows()) {
+            MutationRow mr = (MutationRow) r;
+            if (mr.catalyst != null && mr.catalyst.matches(ingredient)) {
+                add(r);
+                block = true;
+            }
+        }
+        if (block) return;
         List<FaeSpecies> parents = FaeNei.parentSpecies(ingredient);
         if (parents.isEmpty()) return;
         for (Row r : rows()) {
@@ -122,6 +136,8 @@ public class FaeMutationNei extends FaeNeiPage {
     @Override
     void extras(Row r) {
         GuiDraw.drawStringC("+", 44, 18, UiTheme.dim, false);
+        if (((MutationRow) r).catalyst != null)
+            GuiDraw.drawStringC(tr("valiermagic.nei.fae.under"), 155, 6, UiTheme.dim, false);
     }
 
     // ---- the wing mark: four lobes in the result's glow, edged, round a thin body (code-drawn, no sheet)

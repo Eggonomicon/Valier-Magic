@@ -1967,6 +1967,46 @@
       "y:3": 96
      },
      "15:10": {
+      "questIDHigh:4": -774158011096277038,
+      "questIDLow:4": -4800042803691867620,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 144
+     },
+     "16:10": {
+      "questIDHigh:4": 5980476967233085403,
+      "questIDLow:4": -9181515476631762527,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 288,
+      "y:3": 144
+     },
+     "17:10": {
+      "questIDHigh:4": 730508047986546912,
+      "questIDLow:4": -8437534741772600436,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 336,
+      "y:3": 144
+     },
+     "18:10": {
+      "questIDHigh:4": -6419620275673866539,
+      "questIDLow:4": -8620649666388458819,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 384,
+      "y:3": 144
+     },
+     "19:10": {
+      "questIDHigh:4": -8132396360120968852,
+      "questIDLow:4": -5445659788243592993,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 432,
+      "y:3": 144
+     },
+     "20:10": {
       "questIDHigh:4": -2811573597341656007,
       "questIDLow:4": -8088768651979110596,
       "sizeX:3": 24,
@@ -1974,7 +2014,7 @@
       "x:3": 288,
       "y:3": 48
      },
-     "16:10": {
+     "21:10": {
       "questIDHigh:4": 5506603560089374916,
       "questIDLow:4": -8000086680179604110,
       "sizeX:3": 24,
@@ -25617,7 +25657,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Breed the other common kinds.\n\n1. From the ordinary four: Sylvan and Rime give Gloaming at twilight; Sylvan and Brine give Nocturne at night; Meadow and Brine give Mire in a swamp; Meadow and Rime give Glint at night and Cairn in the hills.\n2. Sylvan and Meadow give Kindle in hot land; Sylvan and Glint give Argent at twilight; Cairn and Glint give Prism under a full moon.\n3. Any one of them will do for this quest. The Codex's Species Book has a page for each kind.\n\n§9Codex:§r Fairies tab, The Species Book",
+     "desc:8": "§eGoal:§r Breed the other common kinds.\n\n1. From the ordinary four: Sylvan and Rime give Gloaming at twilight; Sylvan and Brine give Nocturne at night; Meadow and Brine give Mire in a swamp; Meadow and Rime give Glint at night and Cairn in the hills.\n2. Sylvan and Meadow give Kindle in hot land; Sylvan and Glint give Argent at twilight; Cairn and Glint give Prism under a full moon.\n3. Where a pair gives two kinds, pick the one you want on the Bower's target icon. Any one of them will do for this quest; the Codex's Species Book has a page for each kind.\n\n§9Codex:§r Fairies tab, The Species Book",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26271,6 +26311,409 @@
   {
    "preRequisites:9": {
     "0:10": {
+     "questIDHigh:4": -1103968227133204520,
+     "questIDLow:4": -5752643170873462251
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Learn how a brood is decided.\n\n1. Fairy breeding has no luck in it. When a Sovereign's life ends, every young of its brood is the same fairy, with both copies of every trait alike: nothing is hidden, and the Lens shows it all.\n2. Its kind: the Bower's target when that mutation's condition holds, else the Sovereign's own kind.\n3. Lifespan, glamour, brood, reach and weather: the better of the two parents. Haunt, hours, boon and fancy: the Sovereign's (or the new kind's own, after a mutation).\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_lens"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lNo Dice",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -774158011096277038,
+   "questIDLow:4": -4800042803691867620,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 3,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -774158011096277038,
+     "questIDLow:4": -4800042803691867620
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Breed a fairy up to its best.\n\n1. When both parents share a trait's value, the young get it one step better: lifespan, glamour, brood, reach and weather all climb this way, up to the best.\n2. So crown the young Heir with one of its own Sprites: each generation is a step up, every time.\n3. Breed in a better fairy of the same kind and the young take the better value at once.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lClimbing a Step",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 5980476967233085403,
+   "questIDLow:4": -9181515476631762527,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 5,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 5996363226827087003,
+     "questIDLow:4": -5688860797870117648
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Choose what a pair breeds.\n\n1. The icon above the Bower's arrow is its target: every kind this pair can give, then the Sovereign's own (keep). Left-click it for the next, right-click for the one before.\n2. The bar under it is green while the target's condition holds, red while it doesn't, grey for keep. Hover it to read the condition.\n3. Choose keep to breed a kind on without mutating it. Bee fairies' Bowers have the same target.\n\n§9Codex:§r Fairies tab, Mutations",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_bower"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lThe Target",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": 730508047986546912,
+   "questIDLow:4": -8437534741772600436,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 3,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2811573597341656007,
+     "questIDLow:4": -8088768651979110596
+    },
+    "1:10": {
+     "questIDHigh:4": 5506603560089374916,
+     "questIDLow:4": -8000086680179604110
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Mutate in a powered Bower.\n\n1. A powered Bower ignores the land, the hours and the weather, so a mutation needs one block directly under it instead, as a crop does in CropsNH.\n2. Wildwood: a log. Meadow: grass. Fen: clay. Ember: netherrack. Frost: packed ice. Coast: sand. Highland: stone bricks. Arcane: a lapis block. Day: glowstone. Night: obsidian. Twilight: a redstone lamp.\n3. Full moon: a quartz block. New moon: a coal block. A constellation: a Rock Crystal block. A grove: a bookshelf. A heart: a Beacon.\n4. Bee fairies: the bee's own block if it asks for one, else a block for its climate or biome (NEI shows it).\n\n§9Codex:§r Fairies tab, Powered Bowers",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_bower_electric"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lBlocks Under a Powered Bower",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "OR",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -6419620275673866539,
+   "questIDLow:4": -8620649666388458819,
+   "rewards:9": {
+    "0:10": {
+     "amount:3": 5,
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "isLevels:1": 1,
+     "rewardID:8": "bq_standard:xp"
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 730508047986546912,
+     "questIDLow:4": -8437534741772600436
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Find any breeding route in NEI.\n\n1. Press R on a fairy to see the pairs that breed it: the condition, and the block under a powered Bower.\n2. Press U on a fairy for what it can parent, U on a Fairy Bower for every mutation, and U on a block (glowstone, obsidian, grass...) for the mutations it unlocks under a powered Bower.\n3. Bee fairies show the same in NEI's Fairy Bower breeding pages.\n\n§9Codex:§r Fairies tab, Mutations",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiermagic:fairy_bower"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lBreeding in NEI",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "CHAIN"
+    }
+   },
+   "questIDHigh:4": -8132396360120968852,
+   "questIDLow:4": -5445659788243592993,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
      "questIDHigh:4": 5996363226827087003,
      "questIDLow:4": -5688860797870117648
     }
@@ -26487,5 +26930,5 @@
    }
   }
  ],
- "version": "52126aa0489a1e92"
+ "version": "1c3ce7ee6cb3d43f"
 }

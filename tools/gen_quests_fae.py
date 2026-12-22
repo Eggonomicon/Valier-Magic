@@ -141,7 +141,8 @@ Q = [
       "Meadow and Brine give Mire in a swamp; Meadow and Rime give Glint at night and Cairn in the hills.",
       "Sylvan and Meadow give Kindle in hot land; Sylvan and Glint give Argent at twilight; Cairn and Glint give "
       "Prism under a full moon.",
-      "Any one of them will do for this quest. The Codex's Species Book has a page for each kind."],
+      "Where a pair gives two kinds, pick the one you want on the Bower's target icon. Any one of them will do for "
+      "this quest; the Codex's Species Book has a page for each kind."],
      "The Species Book", dust("glint"),
      retrieval(*[dust(k) for k in ("gloaming", "nocturne", "mire", "glint", "kindle", "argent", "prism", "cairn")],
                any_one=True), [xp(5)], ["mutation"], False),
@@ -182,6 +183,43 @@ Q = [
       "In NEI, press R on a comb to see which fairies make it, and U on a fairy or a bee to see its produce and "
       "its breeding."],
      "Fairies for Every Bee", item("fairy_lens"), checkbox(), [bag(4), coins(15)], ["bee_bower"], False),
+    # ---- breeding with no dice (1.9, like CropsNH; the user, 22 Dec: "the fairy quest line need to cover
+    # deterministic breeding")
+    ("nodice", 240, 144, STEAM, "No Dice", "Learn how a brood is decided.",
+     ["Fairy breeding has no luck in it. When a Sovereign's life ends, every young of its brood is the same fairy, "
+      "with both copies of every trait alike: nothing is hidden, and the Lens shows it all.",
+      "Its kind: the Bower's target when that mutation's condition holds, else the Sovereign's own kind.",
+      "Lifespan, glamour, brood, reach and weather: the better of the two parents. Haunt, hours, boon and fancy: "
+      "the Sovereign's (or the new kind's own, after a mutation)."],
+     "A Sovereign's Life", item("fairy_lens"), checkbox(), [xp(3)], ["life"], False),
+    ("climb", 288, 144, STEAM, "Climbing a Step", "Breed a fairy up to its best.",
+     ["When both parents share a trait's value, the young get it one step better: lifespan, glamour, brood, reach "
+      "and weather all climb this way, up to the best.",
+      "So crown the young Heir with one of its own Sprites: each generation is a step up, every time.",
+      "Breed in a better fairy of the same kind and the young take the better value at once."],
+     "A Sovereign's Life", item("fairy", HEIR), checkbox(), [xp(5)], ["nodice"], False),
+    ("target", 336, 144, STEAM, "The Target", "Choose what a pair breeds.",
+     ["The icon above the Bower's arrow is its target: every kind this pair can give, then the Sovereign's own "
+      "(keep). Left-click it for the next, right-click for the one before.",
+      "The bar under it is green while the target's condition holds, red while it doesn't, grey for keep. Hover "
+      "it to read the condition.",
+      "Choose keep to breed a kind on without mutating it. Bee fairies' Bowers have the same target."],
+     "Mutations", item("fairy_bower"), checkbox(), [xp(3)], ["mutation"], False),
+    ("under", 384, 144, STEAM, "Blocks Under a Powered Bower", "Mutate in a powered Bower.",
+     ["A powered Bower ignores the land, the hours and the weather, so a mutation needs one block directly under "
+      "it instead, as a crop does in CropsNH.",
+      "Wildwood: a log. Meadow: grass. Fen: clay. Ember: netherrack. Frost: packed ice. Coast: sand. Highland: "
+      "stone bricks. Arcane: a lapis block. Day: glowstone. Night: obsidian. Twilight: a redstone lamp.",
+      "Full moon: a quartz block. New moon: a coal block. A constellation: a Rock Crystal block. A grove: a "
+      "bookshelf. A heart: a Beacon.",
+      "Bee fairies: the bee's own block if it asks for one, else a block for its climate or biome (NEI shows it)."],
+     "Powered Bowers", item("fairy_bower_electric"), checkbox(), [xp(5)], ["arcane", "electric"], False),
+    ("nei", 432, 144, STEAM, "Breeding in NEI", "Find any breeding route in NEI.",
+     ["Press R on a fairy to see the pairs that breed it: the condition, and the block under a powered Bower.",
+      "Press U on a fairy for what it can parent, U on a Fairy Bower for every mutation, and U on a block "
+      "(glowstone, obsidian, grass...) for the mutations it unlocks under a powered Bower.",
+      "Bee fairies show the same in NEI's Fairy Bower breeding pages."],
+     "Mutations", item("fairy_bower"), checkbox(), [bag(3), coins(10)], ["target"], False),
     # ---- powered Bowers (1.9)
     ("arcane", 288, 48, STEAM, "The Arcane Fairy Bower", "Build a Bower that runs on primal magic.",
      ["Craft the Arcane Fairy Bower: a Fairy Bower with four thaumium ingots and four Balanced Shards round it.",
@@ -225,8 +263,8 @@ for key, x, y, colour, name, goal, steps, codex, icon, task, rewards, req, main 
         "main": main,
         "visibility": "NORMAL" if main or not req else "CHAIN",
     })
-    if key == "bower":
-        quests[-1]["questLogic"] = "OR"  # a caught fairy or a hollow's: either way in
+    if key in ("bower", "under"):
+        quests[-1]["questLogic"] = "OR"  # bower: a caught fairy or a hollow's; under: either powered Bower
 
 keys = {q["key"] for q in quests}
 assert len(keys) == len(quests), "duplicate keys"

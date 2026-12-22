@@ -348,7 +348,7 @@
     {
       "key": "fae.commons",
       "name": "§c§lThe Common Kinds",
-      "desc": "§eGoal:§r Breed the other common kinds.\n\n1. From the ordinary four: Sylvan and Rime give Gloaming at twilight; Sylvan and Brine give Nocturne at night; Meadow and Brine give Mire in a swamp; Meadow and Rime give Glint at night and Cairn in the hills.\n2. Sylvan and Meadow give Kindle in hot land; Sylvan and Glint give Argent at twilight; Cairn and Glint give Prism under a full moon.\n3. Any one of them will do for this quest. The Codex's Species Book has a page for each kind.\n\n§9Codex:§r Fairies tab, The Species Book",
+      "desc": "§eGoal:§r Breed the other common kinds.\n\n1. From the ordinary four: Sylvan and Rime give Gloaming at twilight; Sylvan and Brine give Nocturne at night; Meadow and Brine give Mire in a swamp; Meadow and Rime give Glint at night and Cairn in the hills.\n2. Sylvan and Meadow give Kindle in hot land; Sylvan and Glint give Argent at twilight; Cairn and Glint give Prism under a full moon.\n3. Where a pair gives two kinds, pick the one you want on the Bower's target icon. Any one of them will do for this quest; the Codex's Species Book has a page for each kind.\n\n§9Codex:§r Fairies tab, The Species Book",
       "icon": {
         "id": "valiermagic:fairy_dust",
         "damage": 8
@@ -648,6 +648,167 @@
               "id": "dreamcraft:CoinDarkWizard",
               "damage": 0,
               "count": 15
+            }
+          ]
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "fae.nodice",
+      "name": "§c§lNo Dice",
+      "desc": "§eGoal:§r Learn how a brood is decided.\n\n1. Fairy breeding has no luck in it. When a Sovereign's life ends, every young of its brood is the same fairy, with both copies of every trait alike: nothing is hidden, and the Lens shows it all.\n2. Its kind: the Bower's target when that mutation's condition holds, else the Sovereign's own kind.\n3. Lifespan, glamour, brood, reach and weather: the better of the two parents. Haunt, hours, boon and fancy: the Sovereign's (or the new kind's own, after a mutation).\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+      "icon": {
+        "id": "valiermagic:fairy_lens",
+        "damage": 0
+      },
+      "x": 240,
+      "y": 144,
+      "requires": [
+        "fae.life"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox",
+          "items": []
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 3,
+          "levels": true
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "fae.climb",
+      "name": "§c§lClimbing a Step",
+      "desc": "§eGoal:§r Breed a fairy up to its best.\n\n1. When both parents share a trait's value, the young get it one step better: lifespan, glamour, brood, reach and weather all climb this way, up to the best.\n2. So crown the young Heir with one of its own Sprites: each generation is a step up, every time.\n3. Breed in a better fairy of the same kind and the young take the better value at once.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+      "icon": {
+        "id": "valiermagic:fairy",
+        "damage": 1
+      },
+      "x": 288,
+      "y": 144,
+      "requires": [
+        "fae.nodice"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox",
+          "items": []
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 5,
+          "levels": true
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "fae.target",
+      "name": "§c§lThe Target",
+      "desc": "§eGoal:§r Choose what a pair breeds.\n\n1. The icon above the Bower's arrow is its target: every kind this pair can give, then the Sovereign's own (keep). Left-click it for the next, right-click for the one before.\n2. The bar under it is green while the target's condition holds, red while it doesn't, grey for keep. Hover it to read the condition.\n3. Choose keep to breed a kind on without mutating it. Bee fairies' Bowers have the same target.\n\n§9Codex:§r Fairies tab, Mutations",
+      "icon": {
+        "id": "valiermagic:fairy_bower",
+        "damage": 0
+      },
+      "x": 336,
+      "y": 144,
+      "requires": [
+        "fae.mutation"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox",
+          "items": []
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 3,
+          "levels": true
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN"
+    },
+    {
+      "key": "fae.under",
+      "name": "§c§lBlocks Under a Powered Bower",
+      "desc": "§eGoal:§r Mutate in a powered Bower.\n\n1. A powered Bower ignores the land, the hours and the weather, so a mutation needs one block directly under it instead, as a crop does in CropsNH.\n2. Wildwood: a log. Meadow: grass. Fen: clay. Ember: netherrack. Frost: packed ice. Coast: sand. Highland: stone bricks. Arcane: a lapis block. Day: glowstone. Night: obsidian. Twilight: a redstone lamp.\n3. Full moon: a quartz block. New moon: a coal block. A constellation: a Rock Crystal block. A grove: a bookshelf. A heart: a Beacon.\n4. Bee fairies: the bee's own block if it asks for one, else a block for its climate or biome (NEI shows it).\n\n§9Codex:§r Fairies tab, Powered Bowers",
+      "icon": {
+        "id": "valiermagic:fairy_bower_electric",
+        "damage": 0
+      },
+      "x": 384,
+      "y": 144,
+      "requires": [
+        "fae.arcane",
+        "fae.electric"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox",
+          "items": []
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "amount": 5,
+          "levels": true
+        }
+      ],
+      "main": false,
+      "visibility": "CHAIN",
+      "questLogic": "OR"
+    },
+    {
+      "key": "fae.nei",
+      "name": "§c§lBreeding in NEI",
+      "desc": "§eGoal:§r Find any breeding route in NEI.\n\n1. Press R on a fairy to see the pairs that breed it: the condition, and the block under a powered Bower.\n2. Press U on a fairy for what it can parent, U on a Fairy Bower for every mutation, and U on a block (glowstone, obsidian, grass...) for the mutations it unlocks under a powered Bower.\n3. Bee fairies show the same in NEI's Fairy Bower breeding pages.\n\n§9Codex:§r Fairies tab, Mutations",
+      "icon": {
+        "id": "valiermagic:fairy_bower",
+        "damage": 0
+      },
+      "x": 432,
+      "y": 144,
+      "requires": [
+        "fae.target"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox",
+          "items": []
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
             }
           ]
         }

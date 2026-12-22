@@ -33,6 +33,8 @@ public class MirrorBreedNei extends TemplateRecipeHandler {
         final IAlleleBeeSpecies a, b, child;
         final PositionedStack pa, pb, out;
         final String chance, powered;
+        com.valier.magic.fae.genetics.Catalyst catalyst;
+        PositionedStack under;
         final List<String> needs = new ArrayList<>();
 
         Cached(IMutation m, IAlleleBeeSpecies a, IAlleleBeeSpecies b, IAlleleBeeSpecies child) {
@@ -49,8 +51,11 @@ public class MirrorBreedNei extends TemplateRecipeHandler {
                 : null;
             powered = cat == null ? null
                 : StatCollector.translateToLocalFormatted("valiermagic.nei.mirror.powered", cat.displayName());
+            catalyst = cat;
+            ItemStack cs = cat == null ? null : cat.stack();
+            under = cs == null ? null : new PositionedStack(cs, 146, 6);
             Collection<String> sc = m.getSpecialConditions();
-            int max = powered == null ? 4 : 3;
+            int max = powered == null ? 3 : 2;
             if (sc != null) for (String s : sc) if (s != null && needs.size() < max) needs.add(s);
         }
 
@@ -65,6 +70,13 @@ public class MirrorBreedNei extends TemplateRecipeHandler {
         @Override
         public PositionedStack getResult() {
             return out;
+        }
+
+        @Override
+        public List<PositionedStack> getOtherStacks() {
+            List<PositionedStack> l = new ArrayList<>();
+            if (under != null) l.add(under);
+            return l;
         }
     }
 
@@ -123,7 +135,11 @@ public class MirrorBreedNei extends TemplateRecipeHandler {
     @Override
     public void loadUsageRecipes(ItemStack ingredient) {
         IAlleleBeeSpecies sp = MirrorNeiUtil.species(ingredient);
-        if (sp == null) return;
+        if (sp == null) {
+            // U on a block: the bee fairy mutations it unlocks under a powered Bower
+            for (Cached c : all()) if (c.catalyst != null && c.catalyst.matches(ingredient)) arecipes.add(c);
+            return;
+        }
         for (Cached c : all()) if (c.a == sp || c.b == sp) arecipes.add(c);
     }
 
@@ -132,8 +148,8 @@ public class MirrorBreedNei extends TemplateRecipeHandler {
         GL11.glColor4f(1, 1, 1, 1);
         Cached c = (Cached) arecipes.get(recipe);
         GuiDraw.changeTexture(MirrorNeiUtil.SLOT_TEX);
-        for (PositionedStack ps : new PositionedStack[] { c.pa, c.pb, c.out })
-            GuiDraw.drawTexturedModalRect(ps.relx - 1, ps.rely - 1, 7, 17, 18, 18);
+        for (PositionedStack ps : new PositionedStack[] { c.pa, c.pb, c.out, c.under })
+            if (ps != null) GuiDraw.drawTexturedModalRect(ps.relx - 1, ps.rely - 1, 7, 17, 18, 18);
     }
 
     @Override
@@ -142,6 +158,8 @@ public class MirrorBreedNei extends TemplateRecipeHandler {
         GuiDraw.drawString("+", 29, 10, 0x404040, false);
         GuiDraw.drawStringC("→", 86, 10, 0x404040, false);
         int y = 28;
+        GuiDraw.drawString(StatCollector.translateToLocal("valiermagic.nei.mirror.always"), 6, y, 0x306030, false);
+        y += 9;
         if (c.powered != null) {
             GuiDraw.drawString(c.powered, 6, y, 0x305080, false);
             y += 9;

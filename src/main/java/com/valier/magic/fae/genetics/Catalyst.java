@@ -74,6 +74,19 @@ public final class Catalyst {
         return s;
     }
 
+    /** Whether a held stack is this block (NEI: U on the block shows the mutations it unlocks). */
+    public boolean matches(ItemStack s) {
+        if (s == null || s.getItem() == null) return false;
+        if (block != null) {
+            Block b = Block.getBlockFromItem(s.getItem());
+            if (b == Blocks.lit_redstone_lamp) b = Blocks.redstone_lamp;
+            boolean same = b == block || b != null && b != Blocks.air && name(b).equals(name(block));
+            return same && (meta < 0 || meta == s.getItemDamage());
+        }
+        for (int id : OreDictionary.getOreIDs(s)) if (ore.equals(OreDictionary.getOreName(id))) return true;
+        return false;
+    }
+
     /** The block's name, for text. */
     public String displayName() {
         ItemStack s = stack();
