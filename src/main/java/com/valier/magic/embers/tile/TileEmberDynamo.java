@@ -58,6 +58,7 @@ public class TileEmberDynamo extends TileBase implements IEmberStorage, IEmberPa
         }
         if (sent <= 0) return 20;
         ember.removeEmber(sent * emberPerAmp, false);
+        artWork(30);
         countOut(sent * emberPerAmp);
         euFlow.add(now, sent * v);
         euOut += sent * v;

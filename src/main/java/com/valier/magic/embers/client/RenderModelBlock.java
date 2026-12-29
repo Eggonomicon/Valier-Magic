@@ -16,7 +16,8 @@ import com.valier.magic.embers.block.BlockTwoPart;
 
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 
-/** Draws every Valier Embers model block from its Embers JSON model, in the world and in inventories. */
+/** Draws every Valier Embers model block, in the world and in inventories: the machines from their art
+ * ({@link EmberArt}), the few decorative ones from their Embers JSON model. */
 public class RenderModelBlock implements ISimpleBlockRenderingHandler {
 
     private final int id;
@@ -27,6 +28,11 @@ public class RenderModelBlock implements ISimpleBlockRenderingHandler {
 
     @Override
     public void renderInventoryBlock(Block block, int meta, int modelId, RenderBlocks rb) {
+        EmberArt.Bind k = EmberArt.of(block);
+        if (k != null) {
+            EmberArt.item(k);
+            return;
+        }
         if (!(block instanceof BlockModelBase b)) return;
         Tessellator t = Tessellator.instance;
         GL11.glPushMatrix();
@@ -50,10 +56,12 @@ public class RenderModelBlock implements ISimpleBlockRenderingHandler {
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
         RenderBlocks rb) {
-        if (!(block instanceof BlockModelBase b)) return false;
         if (rb.hasOverrideBlockTexture()) { // block-breaking cracks: just the bounding box
             return rb.renderStandardBlock(block, x, y, z);
         }
+        EmberArt.Bind k = EmberArt.of(block);
+        if (k != null) return EmberArt.world(k, world, x, y, z, block);
+        if (!(block instanceof BlockModelBase b)) return false;
         int meta = world.getBlockMetadata(x, y, z);
         JsonModels.render(
             Tessellator.instance,

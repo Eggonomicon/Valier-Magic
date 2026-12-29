@@ -80,6 +80,7 @@ public class TileInfernoForge extends TileInventory implements IEmberStorage {
         ember.removeEmber(k * perTick, false);
         countOut(k * perTick);
         progress += k;
+        artWork(15);
         if (progress < EmbersConfig.infernoTime) {
             markDirty();
             return 5;

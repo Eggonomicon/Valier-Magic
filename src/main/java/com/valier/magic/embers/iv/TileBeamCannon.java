@@ -138,6 +138,7 @@ public class TileBeamCannon extends TileBase implements IEmberStorage, IEmberPac
         t.hurtResistantTime = 0;
         t.attackEntityFrom(BEAM, (float) dmg);
         lastShot = now;
+        artWork(30);
         lastTarget = t;
         shots++;
         Vec3 a = muzzle();

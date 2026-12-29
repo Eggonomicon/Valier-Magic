@@ -151,6 +151,7 @@ public class TileChronoForge extends TileHybrid {
         burntEmber += k * perE;
         burntStarlight += k * perS;
         progress += k;
+        artWork(15);
         if (progress < time) {
             markDirty();
             return 5;

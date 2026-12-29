@@ -8,6 +8,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.valier.magic.client.art.ArtModel;
 import com.valier.magic.client.model.JsonModels;
 import com.valier.magic.embers.CommonProxy;
 import com.valier.magic.embers.Content;
@@ -16,13 +17,7 @@ import com.valier.magic.embers.block.BlockModelBase;
 import com.valier.magic.embers.entity.EntityAncientGolem;
 import com.valier.magic.embers.entity.EntityEmberBolt;
 import com.valier.magic.embers.entity.EntityEmberPacket;
-import com.valier.magic.embers.tile.TileBin;
-import com.valier.magic.embers.tile.TileBore;
-import com.valier.magic.embers.tile.TileMelterTop;
-import com.valier.magic.embers.tile.TileStampBase;
-import com.valier.magic.embers.tile.TileStamper;
 
-import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -42,8 +37,11 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         BlockModelBase.renderId = RenderingRegistry.getNextAvailableRenderId();
-        if (Boolean.getBoolean("valiermagic.devclient")) EmbersDevShots.add(); // dev client only; not in the release
-                                                                               // jar
+        ArtModel.load();
+        if (Boolean.getBoolean("valiermagic.devclient")) {
+            EmbersDevShots.add(); // dev client only; not in the release
+            EmberArtDevShots.add();
+        }
         for (Object o : GameData.getBlockRegistry()) {
             if (o instanceof BlockModelBase b)
                 for (String m : b.models()) JsonModels.get(EmbersModule.DOMAIN, EmbersModule.MODELS + m);
@@ -52,12 +50,9 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void init(FMLInitializationEvent event) {
+        EmberArt.bind();
         RenderingRegistry.registerBlockHandler(new RenderModelBlock(BlockModelBase.renderId));
-        ClientRegistry.bindTileEntitySpecialRenderer(TileBore.class, new MachineRenderers.Bore());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileStamper.class, new MachineRenderers.Stamper());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileStampBase.class, new MachineRenderers.Contents());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileMelterTop.class, new MachineRenderers.Contents());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileBin.class, new MachineRenderers.Contents());
+        EmberArt.renderers();
         RenderingRegistry.registerEntityRenderingHandler(EntityAncientGolem.class, new RenderGolem());
         RenderingRegistry.registerEntityRenderingHandler(EntityEmberPacket.class, new RenderNothing());
         RenderingRegistry.registerEntityRenderingHandler(EntityEmberBolt.class, new RenderNothing());

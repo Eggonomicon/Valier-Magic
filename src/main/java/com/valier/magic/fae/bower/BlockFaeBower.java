@@ -33,6 +33,9 @@ public class BlockFaeBower extends BlockContainer {
     @SideOnly(Side.CLIENT)
     IIcon side, top, bottom, front, frontActive;
 
+    /** The house renderer's id, set by the client (0, a plain cube, on a server). */
+    public static int renderId;
+
     /** {@link TileFaeBower#PLAIN}, {@link TileFaeBower#ARCANE} or {@link TileFaeBower#ELECTRIC}. */
     public final int kind;
 
@@ -48,6 +51,27 @@ public class BlockFaeBower extends BlockContainer {
         setResistance(kind == TileFaeBower.ELECTRIC ? 8f : 5f);
         setStepSound(kind == TileFaeBower.ELECTRIC ? soundTypeMetal : soundTypeWood);
         setHarvestLevel(kind == TileFaeBower.ELECTRIC ? "pickaxe" : "axe", 0);
+        setLightOpacity(255); // the house is smaller than its block, which still stops light as it did
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
+
+    @Override
+    public boolean isNormalCube(net.minecraft.world.IBlockAccess w, int x, int y, int z) {
+        return true;
+    }
+
+    @Override
+    public int getRenderType() {
+        return renderId;
     }
 
     @Override

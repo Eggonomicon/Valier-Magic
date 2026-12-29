@@ -64,6 +64,7 @@ public class TileGeoSeparator extends TileBase implements IFluidHandler {
             if (f == null) return;
             if (sep.tank.fill(f, true) > 0) {
                 sep.caught++;
+                sep.artWork(40);
                 sep.syncSoon();
             }
             return; // one separator per Melter

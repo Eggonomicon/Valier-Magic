@@ -111,6 +111,7 @@ public class TileDawnstoneAnvil extends TileInventory implements BlockHybrid.Han
         if (done) {
             worldObj.playSoundEffect(xCoord + 0.5, yCoord + 1, zCoord + 0.5, "random.anvil_use", 0.8f, 1.1f);
             EmbersNet.fx(worldObj, 2, xCoord + 0.5, yCoord + 1.05, zCoord + 0.5);
+            artWork(30);
             onSlotsChanged();
         }
         return done;

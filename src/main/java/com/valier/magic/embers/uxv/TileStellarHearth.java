@@ -198,6 +198,7 @@ public class TileStellarHearth extends TileHybrid implements IEmberPacketTarget,
         euFlow.add(now, sent * VOLTS);
         euOut += sent * VOLTS;
         ampsOut += sent;
+        artWork(30);
         maxAmpsTick = Math.max(maxAmpsTick, sent);
         emberSpent += e;
         starlightSpent += s;

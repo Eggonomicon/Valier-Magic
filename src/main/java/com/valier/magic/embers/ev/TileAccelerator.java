@@ -110,6 +110,7 @@ public class TileAccelerator extends TileInventory implements Accelerators.Accel
     }
 
     private void pay(double ticks) {
+        artWork(30);
         burn = Math.max(0, burn - ticks);
         ran += Math.round(ticks);
         markDirty();

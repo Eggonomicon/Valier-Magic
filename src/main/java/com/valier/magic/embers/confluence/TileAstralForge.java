@@ -107,6 +107,7 @@ public class TileAstralForge extends TileHybrid {
     protected int serverWork(long now) {
         if (running != null) {
             progress += elapsed(now, 20);
+            artWork(30);
             if (progress < running.ticks) {
                 markDirty();
                 return Math.min(20, running.ticks - progress);
@@ -128,6 +129,7 @@ public class TileAstralForge extends TileHybrid {
         int[] slot = r.match(new ItemStack[] { slots[IN0], slots[IN1], slots[IN2] });
         for (int i = 0; i < slot.length; i++) decrStackSize(slot[i], r.counts[i]);
         running = r;
+        artWork(30);
         progress = 0;
         onSlotsChanged();
         return Math.min(20, r.ticks);

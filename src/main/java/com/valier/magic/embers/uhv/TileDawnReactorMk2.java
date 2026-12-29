@@ -168,6 +168,7 @@ public class TileDawnReactorMk2 extends TileHybrid {
                 break;
             }
             ember.addEmber(make, false);
+            artWork(30);
             countIn(make);
             starlight.setStarlight(starlight.getStarlight() - make / UhvConfig.emberPerStarlight);
             burnLeft -= make;

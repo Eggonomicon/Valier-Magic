@@ -47,6 +47,7 @@ public class TileReceiver extends TileBase implements IEmberStorage, IEmberPacke
     @Override
     public double receivePacket(double amount) {
         caught++;
+        artWork(30);
         received += amount;
         double took = ember.addEmber(amount, false);
         countIn(took);

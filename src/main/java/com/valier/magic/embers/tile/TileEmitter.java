@@ -119,6 +119,7 @@ public class TileEmitter extends TileBase implements IEmberStorage, IEmberLinkSo
                     1f,
                     1f);
                 bursts++;
+                artWork(30);
                 lastFire = now;
             }
         }

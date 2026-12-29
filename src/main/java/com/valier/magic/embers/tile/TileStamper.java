@@ -75,6 +75,11 @@ public class TileStamper extends TileInventory implements IEmberStorage {
         if (r == null) return MagicScheduler.SLEEP;
         if (clock <= 0) clock = now; // first sight of a recipe: the stamp time starts
         long left = stampTime - (now - clock);
+        if (ember.getEmber() >= EmbersConfig.stamperEmber) {
+            int show = (int) Math.max(left, 0) + EmbersConfig.retractTime + 5;
+            artWork(show, stampTime < EmbersConfig.stampTime);
+            base.artWork(show, stampTime < EmbersConfig.stampTime);
+        }
         if (left > 0) return (int) left;
         if (ember.getEmber() < EmbersConfig.stamperEmber) return 20;
         ember.removeEmber(EmbersConfig.stamperEmber, false);
@@ -92,6 +97,7 @@ public class TileStamper extends TileInventory implements IEmberStorage {
         int[] o = BlockFacing.front(xCoord, yCoord, zCoord, meta, 3);
         TileEntity ot = worldObj.getTileEntity(o[0], o[1], o[2]);
         if (ot instanceof TileBin bin) out = bin.insert(out, new int[] { 0 }, false);
+        if (ot instanceof TileBin bin) bin.artWork(30);
         if (out != null) {
             int[] g = BlockFacing.front(xCoord, yCoord, zCoord, meta, 1);
             EntityItem e = new EntityItem(worldObj, g[0] + 0.5, g[1] + 0.5, g[2] + 0.5, out);

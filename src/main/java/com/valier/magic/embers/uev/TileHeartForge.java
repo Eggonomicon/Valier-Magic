@@ -165,6 +165,7 @@ public class TileHeartForge extends TileInventory implements IEmberStorage, IEmb
             double want = UevConfig.heartRate * t;
             double make = Math.min(want, room);
             ember.addEmber(make, false);
+            artWork(30);
             countIn(make);
             burnLeft -= make / UevConfig.heartRate;
             made += make;

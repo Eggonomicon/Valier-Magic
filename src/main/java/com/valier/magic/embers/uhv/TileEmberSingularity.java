@@ -163,6 +163,7 @@ public class TileEmberSingularity extends TileBase
             0.7f,
             0.8f);
         bursts++;
+        artWork(30);
         markDirty();
         return 20;
     }

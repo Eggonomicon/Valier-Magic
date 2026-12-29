@@ -161,6 +161,7 @@ public class TileRiftBore extends TileInventory implements IEmberStorage, IEnerg
         made += UmvConfig.riftEmberPerDig;
         digs++;
         lastDig = now;
+        artWork(2 * Math.max(1, UmvConfig.riftDigTicks) + 5);
         if (digs % Math.max(1, UmvConfig.riftCellEvery) == 0) {
             if (putOut(new ItemStack(UmvContent.voidCell))) cells++;
             else cellsLost++;

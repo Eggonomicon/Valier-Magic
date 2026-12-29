@@ -73,6 +73,7 @@ public class TileStarfireHearth extends TileInventory implements IEmberStorage, 
         if (burn > 1e-9) {
             starlight.setStarlight(starlight.getStarlight() - burn);
             countIn(ember.addEmber(burn * EmbersConfig.emberPerStarlight, false));
+            artWork(30);
             starIn.add(now, burn);
             starlightIn += burn;
             emberOut += burn * EmbersConfig.emberPerStarlight;
