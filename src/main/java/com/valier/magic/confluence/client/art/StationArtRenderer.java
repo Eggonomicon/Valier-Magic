@@ -74,10 +74,21 @@ public class StationArtRenderer implements ISimpleBlockRenderingHandler {
         if (ported) pose = ArtModel.facing(owner != null ? outward(owner, x, z) : StationArt.openSide(null, w, x, y, z));
         else if (meta >= 2 && meta <= 5 && StationArt.id(b, meta)
             .endsWith("_controller")) pose = ArtModel.facing(meta);
-        int light = b.getMixedBrightnessForBlock(w, x, y, z);
+        int light = b.isOpaqueCube() ? around(w, x, y, z, b) : b.getMixedBrightnessForBlock(w, x, y, z);
         m.inChunk(pose, x, y, z, light);
         if (!StationArtTESR.drawsLive(b, meta)) m.resting(pose, x, y, z, light);
         return true;
+    }
+
+    /** An opaque block's own place is dark: the brightest of the six around it. */
+    private static int around(IBlockAccess w, int x, int y, int z, Block b) {
+        int sky = 0, block = 0;
+        for (net.minecraftforge.common.util.ForgeDirection d : net.minecraftforge.common.util.ForgeDirection.VALID_DIRECTIONS) {
+            int l = b.getMixedBrightnessForBlock(w, x + d.offsetX, y + d.offsetY, z + d.offsetZ);
+            sky = Math.max(sky, l >> 16);
+            block = Math.max(block, l & 0xFFFF);
+        }
+        return sky << 16 | block;
     }
 
     /** The side of a hatch in a finished structure that faces away from its middle. */
