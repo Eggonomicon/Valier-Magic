@@ -28,9 +28,13 @@ public final class ForgeConfig {
     public static int forgeTicks = 100;
 
     public static String[] regaliaPlates = Regalia.defaultPlates();
+    public static int[] regaliaNoFlightDimensions = new int[0];
 
     public static void load(Configuration c) {
         String s = "forgecraft";
+        regaliaNoFlightDimensions = c.get(s, "regaliaNoFlightDimensions", new int[0],
+            "Dimension IDs that explicitly prohibit Regalia flight. Empty allows all unless the provider vetoes.")
+            .getIntList();
         c.setCategoryComment(
             s,
             "Forgecraft (1.7): forged armour, shields, bows, crossbows, the felling axe and scythe, metal traits, mastery"

@@ -89,8 +89,8 @@ final class RegaliaRules {
         float plus = Math.min(cap, value * (percent * (pair ? .01f : .005f)));
         return value + plus;
     }
-    static boolean flightAllowed(int age, boolean home, boolean chest, boolean external) {
-        return age >= 0 && age < COUNT && home && chest && !external;
+    static boolean flightAllowed(int age, boolean canLaunch, boolean chest, boolean external) {
+        return age >= 0 && age < COUNT && canLaunch && chest && !external;
     }
     static int credit(int age, int seconds, boolean paid) {
         School s = SET[age];

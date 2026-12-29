@@ -59,6 +59,7 @@ final class RegaliaTests extends ForgeTests.Base {
         eligibility();
         aerFlight();
         emberFlight();
+        dimensions();
         pace();
         reaction();
         cast();
@@ -252,6 +253,56 @@ final class RegaliaTests extends ForgeTests.Base {
         me.getEntityData()
             .removeTag(RegaliaMotion.SAFE);
         bag();
+    }
+
+    /** Flight works in every dimension unless the config names it; a ban or a portal costs nothing further. */
+    private void dimensions() {
+        int home = me.dimension;
+        int[] banned = ForgeConfig.regaliaNoFlightDimensions;
+        try {
+            wear(new ItemStack[] { null, null, suit(ForgeAges.EV)[2], null });
+            ItemStack j = jar(500);
+            bag(j);
+            int up = 0;
+            int[] ids = { 0, -1, 1, 7, 42, -77, 1004 };
+            for (int id : ids) {
+                me.dimension = id;
+                act(FLIGHT);
+                if (flying()) up++;
+                second();
+                if (!flying()) up--;
+                act(FLIGHT);
+            }
+            check(up == ids.length, "flight works in the Overworld, the Nether, the End and other dimensions (" + up + " of 7)");
+            me.dimension = 0;
+            act(FLIGHT);
+            me.dimension = -1;
+            second();
+            check(!flying() && !me.capabilities.allowFlying, "a portal ends the flight; it starts again on a new press");
+            ForgeConfig.regaliaNoFlightDimensions = new int[] { -1 };
+            double had = ember(j);
+            act(FLIGHT);
+            me.onGround = true;
+            act(FLIGHT);
+            check(
+                !flying() && !me.getEntityData()
+                    .hasKey(RegaliaMotion.ARM) && ember(j) == had,
+                "a dimension named in the config allows none and takes no ember");
+            me.onGround = false;
+            me.dimension = 0;
+            act(FLIGHT);
+            boolean before = flying();
+            had = ember(j);
+            ForgeConfig.regaliaNoFlightDimensions = new int[] { 0 };
+            second();
+            check(before && !flying() && ember(j) == had, "a ban made during the flight ends it before the next charge");
+        } finally {
+            ForgeConfig.regaliaNoFlightDimensions = banned;
+            me.dimension = home;
+            me.getEntityData()
+                .removeTag(RegaliaMotion.SAFE);
+            bag();
+        }
     }
 
     private double walk() {

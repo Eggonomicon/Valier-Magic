@@ -99,7 +99,7 @@ public final class Workings {
     /** Each age's GT plate material. */
     public static final String[] GT_MAT = { null, "Steel", "Aluminium", "StainlessSteel", "Titanium", "TungstenSteel",
         "HSSG", "NaquadahAlloy", "Neutronium", "CosmicNeutronium", "Infinity", "TranscendentMetal", "SpaceTime",
-        "MagMatter" };
+        "Magmatter" };
     /** Each age's Valier alloy. */
     public static final String[] ALLOY = { null, "Dawnstone", "Duskmetal", "Starmetal", "Sunsteel", "Astralite",
         "DawnforgedSteel", "NovaAlloy", "Eventide", "CosmicSunsteel", "StarforgedInfinity", "TranscendentSunsteel",
@@ -118,9 +118,9 @@ public final class Workings {
     /** Realm releases finish the two Grand Ring upgrades. Leave the historical boundary and token list intact. */
     public static final int LAST_HEARTSTONE = 13;
 
-    /** GregTech's Java field is MagMatter but the ore suffix is Magmatter. */
+    /** The plate a Working asks for (the Java field is MagMatter, its name and ore suffix Magmatter). */
     public static String workingPlate(int target) {
-        return target == 13 ? "plateMagmatter" : "plate" + GT_MAT[target];
+        return "plate" + GT_MAT[target];
     }
 
     /**

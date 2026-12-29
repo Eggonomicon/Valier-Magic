@@ -23,8 +23,8 @@ final class RegaliaMotion {
         if (!p.getEntityData().hasKey(WING, 10)) return -1;
         return p.getEntityData().getCompoundTag(WING).getInteger("tier") - 1;
     }
-    static boolean home(EntityPlayer p) {
-        return p.dimension == 0 && p.ridingEntity == null && !p.isPlayerSleeping();
+    static boolean canLaunch(EntityPlayer p) {
+        return p.ridingEntity == null && !p.isPlayerSleeping();
     }
     static boolean ascended(EntityPlayer p) {
         return p.getEntityData().hasKey(EntityPlayer.PERSISTED_NBT_TAG, 10)
@@ -63,14 +63,19 @@ final class RegaliaMotion {
         }
         int age = chest(p);
         PlayerCapabilities c = p.capabilities;
-        if (!flightAllowed(age, home(p), age >= 0, c.allowFlying || c.isFlying || external(p))) {
-            tell(p, age < 0 ? "chest" : !home(p) ? "home" : "other");
+        if (RegaliaFlightPolicy.blocked(p)) {
+            tell(p, "grounded");
+            return;
+        }
+        if (!flightAllowed(age, canLaunch(p), age >= 0, c.allowFlying || c.isFlying || external(p))) {
+            tell(p, age < 0 ? "chest" : !canLaunch(p) ? "position" : "other");
             return;
         }
         if (p.onGround) {
             // A grounded 1.7 client drops isFlying. Reserve nothing until the actual jump.
             NBTTagCompound arm = new NBTTagCompound();
             arm.setInteger("tier", age + 1);
+            arm.setInteger("dimension", p.dimension);
             arm.setLong("until", now + 100);
             p.getEntityData().setTag(ARM, arm);
             tell(p, "ready");
@@ -79,6 +84,7 @@ final class RegaliaMotion {
         if (!pay(p, age)) { tell(p, SET[age].aer() > 0 ? "phial" : "jar", SET[age].burn()); return; }
         NBTTagCompound grant = new NBTTagCompound();
         grant.setInteger("tier", age + 1);
+        grant.setInteger("dimension", p.dimension);
         grant.setFloat("previous", c.getFlySpeed());
         grant.setLong("bill", now + 20);
         p.getEntityData().setTag(WING, grant);
@@ -142,9 +148,16 @@ final class RegaliaMotion {
         if (root.hasKey(SAFE) && (p.onGround || left(now, root.getLong(SAFE), 10) == 0)) root.removeTag(SAFE);
         if (root.hasKey(STRIDE) && (!active(p) || !full(counts(p), root.getInteger(STRIDE) - 1))) stopStep(p);
         if (root.hasKey(ARM) && !root.hasKey(ARM, 10)) root.removeTag(ARM);
+        // Respect a new veto while waiting to jump or flying, before any further charge.
+        if ((root.hasKey(ARM, 10) || root.hasKey(WING, 10)) && RegaliaFlightPolicy.blocked(p)) {
+            stopFlight(p, now);
+            if (active(p)) tell(p, "grounded");
+            return;
+        }
         if (root.hasKey(ARM, 10)) {
             NBTTagCompound arm = root.getCompoundTag(ARM);
-            if (!active(p) || !home(p) || left(now, arm.getLong("until"), 5) == 0
+            if (!active(p) || !canLaunch(p) || arm.getInteger("dimension") != p.dimension
+                || left(now, arm.getLong("until"), 5) == 0
                 || arm.getInteger("tier") != chest(p) + 1 || p.capabilities.allowFlying) {
                 root.removeTag(ARM);
                 if (active(p)) tell(p, "cancel");
@@ -157,8 +170,9 @@ final class RegaliaMotion {
         if (!root.hasKey(WING, 10)) { root.removeTag(WING); return; }
         int age = flying(p);
         PlayerCapabilities c = p.capabilities;
-        long due = root.getCompoundTag(WING).getLong("bill");
-        if (!active(p) || !home(p) || external(p) || age < 0 || age >= COUNT || age != chest(p)
+        NBTTagCompound grant = root.getCompoundTag(WING);
+        long due = grant.getLong("bill");
+        if (!active(p) || !canLaunch(p) || grant.getInteger("dimension") != p.dimension || external(p) || age < 0 || age >= COUNT || age != chest(p)
             || !c.allowFlying || !c.isFlying || c.getFlySpeed() != flySpeed(age) || due > now + 20) {
             stopFlight(p, now);
             if (active(p)) tell(p, "land");
