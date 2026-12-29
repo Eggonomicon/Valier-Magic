@@ -247,6 +247,7 @@ public class TileConfluenceEngine extends TileBase
     @Override
     public void onChunkUnload() {
         super.onChunkUnload();
+        com.valier.magic.confluence.ArtHooks.gone.accept(this);
         String t = team();
         if (t != null) EngineRegistry.unloaded(this, t);
     }
@@ -309,4 +310,39 @@ public class TileConfluenceEngine extends TileBase
         biomeFocus = tag.hasKey("Focus") ? ItemStack.loadItemStackFromNBT(tag.getCompoundTag("Focus")) : null;
         why = tag.hasKey("Why") ? tag.getString("Why") : null;
     }
+
+    /** Both sides: the structure stands. */
+    public boolean formed() {
+        return formed;
+    }
+
+    /** Both sides: it runs (the art's glow). */
+    public boolean shownWorking() {
+        return formed && heart && why == null;
+    }
+
+    @Override
+    protected void clientState() {
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 2, yCoord - 2, zCoord - 2, xCoord + 3, yCoord + 2, zCoord + 3);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public double getMaxRenderDistanceSquared() {
+        return 128 * 128; // a finished model is all there is of it
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
+    }
+
 }

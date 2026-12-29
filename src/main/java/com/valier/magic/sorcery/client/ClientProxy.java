@@ -29,13 +29,6 @@ public class ClientProxy extends CommonProxy {
     public static volatile boolean starlit;
     public static volatile float skyFactor = 1F;
 
-    /** Every Starlight model (models/block/sorcery), loaded in preInit so their textures are stitched. */
-    static final String[] MODELS = { "luminous_table", "starlight_altar", "celestial_altar", "dawnstone_lens",
-        "ember_lens", "starlight_collector", "starlight_relay", "celestial_array", "attunement_altar", "astral_nexus",
-        "ritual_pedestal", "lightwell", "crystal_pool", "observatory", "starlight_generator_1", "starlight_generator_2",
-        "starlight_generator_3", "starlight_generator_4", "astral_gateway", "world_gate", "celestial_engine",
-        "firmament_ward", "throne_of_stars" };
-
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         ClientEvents events = new ClientEvents();
@@ -44,11 +37,8 @@ public class ClientProxy extends CommonProxy {
             .bus()
             .register(events); // client ticks (expiring the wand's finds)
         StarEffectsClient.register(); // 1.2: the star elixirs' client effects (swim, reach, ore pings, outlines)
-        // The machines' 3D models and their live parts (crystals, glow, beams, constellations).
-        int model = cpw.mods.fml.client.registry.RenderingRegistry.getNextAvailableRenderId();
-        com.valier.magic.sorcery.machine.StarModel.renderId = model;
-        cpw.mods.fml.client.registry.RenderingRegistry.registerBlockHandler(new StarModelRenderer(model));
-        for (String m : MODELS) com.valier.magic.client.model.JsonModels.get("valiermagic", "sorcery/" + m); // stitched
+        // The machines' art models (chunk mesh and items); the tile renderer draws their live parts
+        com.valier.magic.confluence.client.art.StationArtClient.init();
         StarlightTESR tesr = new StarlightTESR();
         cpw.mods.fml.client.registry.ClientRegistry
             .bindTileEntitySpecialRenderer(com.valier.magic.sorcery.altar.TileLuminousTable.class, tesr);

@@ -73,11 +73,13 @@ public class TileAthanor extends TileBase implements IAthanorView {
     public void invalidate() {
         AthanorIndex.remove(this);
         super.invalidate();
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
     }
 
     @Override
     public void onChunkUnload() {
         AthanorIndex.remove(this);
+        com.valier.magic.confluence.ArtHooks.gone.accept(this);
         super.onChunkUnload();
     }
 
@@ -190,8 +192,19 @@ public class TileAthanor extends TileBase implements IAthanorView {
         }
         int elapsed = (int) Math.max(1, Math.min(100, lastRun == 0 ? 1 : now - lastRun));
         lastRun = now;
-        if (running != null) return runOn(elapsed);
-        return tryStart();
+        int next = running != null ? runOn(elapsed) : tryStart();
+        if (shownWorking() != wasShown) {
+            wasShown = !wasShown;
+            syncSoon();
+        }
+        return next;
+    }
+
+    private boolean wasShown;
+
+    /** At work, not waiting (both sides; the art's glow). */
+    public boolean shownWorking() {
+        return formed && running != null && waiting == null;
     }
 
     /**
@@ -719,4 +732,23 @@ public class TileAthanor extends TileBase implements IAthanorView {
     public double fusionEmberPerMb() {
         return ConfluenceConfig.fusionEmberPerMb * fusionDiscount();
     }
+
+    @Override
+    protected void clientState() {
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 5, yCoord - 0, zCoord - 5, xCoord + 6, yCoord + 7, zCoord + 6);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public double getMaxRenderDistanceSquared() {
+        return 128 * 128; // a finished model is all there is of it
+    }
+
 }

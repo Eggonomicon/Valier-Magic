@@ -249,6 +249,16 @@ public final class AutomatonBlocks {
 
     abstract static class Base extends BlockContainer {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         protected IIcon top, side;
         final String name;
 
@@ -256,6 +266,8 @@ public final class AutomatonBlocks {
             super(Material.iron);
             this.name = name;
             setBlockName("valiermagic." + name);
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setHardness(3f);
             setResistance(15f);
             setStepSound(soundTypeMetal);
@@ -367,11 +379,23 @@ public final class AutomatonBlocks {
     /** The Workplace Marker: meta 0, 1, 2 mark boxes of 17, 33 and 65 blocks around it. */
     public static final class BlockWorkplaceMarker extends Block {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         private final IIcon[] icons = new IIcon[3];
 
         BlockWorkplaceMarker(String name) {
             super(Material.iron);
             setBlockName("valiermagic." + name);
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setHardness(2f);
             setResistance(10f);
             setStepSound(soundTypeMetal);

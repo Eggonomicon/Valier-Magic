@@ -1,0 +1,22 @@
+{
+ "realm.gyre": {
+  "desc": "§eGoal:§r Take the Gyre Heart.\n\n1. Offer a Quintessence cluster at the Altar of the Heart. The Gyre pulls you in; keep your footing.\n\nCodex: The Gyre\n\n§eBefore the offering§r\nStore your UXV Heartstone away from your hotbar and main inventory. Carrying it selects the Last Light. Budget a Gyre Heart each for the Engine, the UXV Heartstone and Ascension.",
+  "requires": [
+   "realm.heart"
+  ]
+ },
+ "realm.ascension": {
+  "desc": "§eGoal:§r Ascend.\n\n1. On a Grand Ring with the UXV heartstone: the Sigil of Ascension, one of every token on the plinths, and you on the stone in a full set of UXV Confluence Plate.\n2. Once, for good: you fly at no cost, never take fall damage, and your circles run at half cost in your claims.\n\nCodex: Ascension\n\n§eLast check§r\nReturn the UXV Heartstone to the Grand Ring. Assemble four pieces of Confluence Plate, each around a UXV Kindled Core. The Confluence Ascendant socket suit cannot satisfy this check.\n\nUse circuit 4 in a UXV Athanor for the cores. Per core, supply four Confluent Magmatter plates, two salts of the same aspect and 204800 mB Quintessence at defaults. Try one first with four fluid input hatches and continuous ember and starlight.\n\nWear the Plate and remain on the Stone for all 1200 ticks. The ten tokens include a separate Gyre Heart. Reserve 64 million ember, 4 million starlight and 256000 mB Quintessence for the rite.",
+  "requires": [
+   "realm.engine",
+   "starrealm.last_light"
+  ]
+ },
+ "starrealm.last_light": {
+  "desc": "§eThe second offering§r\nWith the Heart isle unlocked, keep a UXV Heartstone in your hotbar or main inventory. Use a Quintessence Cluster on the Altar of the Heart. The cluster pays for the summon. Keep the stone for your Ring.\n\n§eGoal:§r Defeat the Last Light.\n\n1. It wards against one art at a time: change your art. When it flares, keep moving; when it dims, close in, or it mends itself.\n2. Its drop, the Last Light, is Ascension's final token.\n\nCodex: The Last Light",
+  "requires": [
+   "realm.heart",
+   "confluence.heartstone_uxv"
+  ]
+ }
+}

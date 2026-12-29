@@ -180,4 +180,21 @@ public class TileAutomatonDock extends TileBase
             if (s < slots.length) slots[s] = ItemStack.loadItemStackFromNBT(t);
         }
     }
+
+    /** Client: the ember last seen, and until when it shows as charging. */
+    private double seen;
+    private long chargingUntil;
+
+    /** It lost ember: it is recharging an automaton. */
+    @Override
+    protected void clientState() {
+        double e = getEmber();
+        if (e < seen - 0.5 && worldObj != null) chargingUntil = worldObj.getTotalWorldTime() + 60;
+        seen = e;
+    }
+
+    public boolean shownWorking() {
+        return worldObj != null && worldObj.getTotalWorldTime() < chargingUntil;
+    }
+
 }

@@ -300,6 +300,9 @@ assert all(any(q["main"] and q["x"] == v[0] for q in quests) for v in AGES.value
 assert len({q["key"] for q in quests}) == len(quests), "duplicate keys"
 path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'quests', 'starlight.json')
 os.makedirs(os.path.dirname(path), exist_ok=True)
+_how = {'__name__': 'tutorials_stars'}  # the machines' tutorial text
+exec(open(__file__.replace('\\', '/').rsplit('/', 1)[0] + '/tutorials_stars.py', encoding='utf-8').read(), _how)
+_how['apply'](quests)
 with open(path, 'w', encoding='utf-8', newline='\n') as f:
     json.dump({"line": "valiermagic", "quests": quests}, f, indent=2, ensure_ascii=False)
     f.write("\n")

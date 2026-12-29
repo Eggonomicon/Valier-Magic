@@ -96,9 +96,21 @@ public final class AthanorContent {
     /** A part of the structure: tells the controllers near it when it is placed or broken. */
     public static class BlockPart extends Block {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         public BlockPart(String name, Material m, String texture) {
             super(m);
             setBlockName("valiermagic." + name);
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setBlockTextureName("valiermagic:confluence/" + texture);
             setHardness(4f);
             setResistance(20f);
@@ -159,11 +171,23 @@ public final class AthanorContent {
     /** The controller: faces the player who places it; the structure lies behind it. */
     public static final class BlockController extends BlockContainer {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         private IIcon front, side;
 
         public BlockController(String name) {
             super(Material.iron);
             setBlockName("valiermagic." + name);
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setHardness(4f);
             setResistance(20f);
             setStepSound(soundTypeMetal);
@@ -206,11 +230,23 @@ public final class AthanorContent {
     /** The hatches (meta: item in, item out, fluid in, fluid out, ember, kindling). */
     public static final class BlockHatch extends BlockContainer {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         private IIcon[] icons;
 
         public BlockHatch() {
             super(Material.iron);
             setBlockName("valiermagic.athanor_hatch");
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setHardness(4f);
             setResistance(20f);
             setStepSound(soundTypeMetal);

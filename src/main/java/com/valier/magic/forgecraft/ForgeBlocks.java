@@ -30,9 +30,21 @@ public final class ForgeBlocks {
     /** A part of the forge: tells the forges near it when it is placed or broken. */
     public static class Part extends Block {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         public Part(String name, String texture) {
             super(Material.iron);
             setBlockName("valiermagic." + name);
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setBlockTextureName("valiermagic:forgecraft/" + texture);
             setHardness(5f);
             setResistance(25f);
@@ -121,12 +133,24 @@ public final class ForgeBlocks {
     /** The controller: faces the player who places it; the forge lies behind it. */
     public static final class Controller extends BlockContainer {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         @SideOnly(Side.CLIENT)
         private IIcon front, frontActive, side;
 
         public Controller() {
             super(Material.iron);
             setBlockName("valiermagic.grand_forge");
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setHardness(5f);
             setResistance(25f);
             setStepSound(soundTypeMetal);

@@ -57,6 +57,11 @@ public final class RealmSky {
         lens = new Block(Material.glass) {
 
             @Override
+            public int getRenderType() {
+                return com.valier.magic.confluence.ArtHooks.renderType();
+            }
+
+            @Override
             public boolean isOpaqueCube() {
                 return false;
             }

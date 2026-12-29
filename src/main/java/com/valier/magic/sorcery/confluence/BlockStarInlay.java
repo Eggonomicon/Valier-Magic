@@ -28,6 +28,11 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockStarInlay extends Block implements com.valier.magic.confluence.IInlay {
 
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.confluence.ArtHooks.renderType();
+    }
+
     public static final String[] GRADES = { "rock_crystal", "starmetal" };
     public static final int ART_STAR = 2;
 

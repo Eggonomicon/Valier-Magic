@@ -56,6 +56,7 @@ public class TileLensHatch extends TileEntity implements IAthanorHatch, IStarlig
     @Override
     public int work(long now) {
         gather();
+        com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), sentState);
         return 20;
     }
 
@@ -128,5 +129,25 @@ public class TileLensHatch extends TileEntity implements IAthanorHatch, IStarlig
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         store.readFromNBT(tag, "Starlight");
+    }
+
+    // ---- what the art shows (StarModel): sent only when it changes
+    /** Client: working and boosted, from the server. */
+    public int clientState;
+    private final int[] sentState = { -1 };
+
+    private int renderState() {
+        return lastSky > 0 ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0;
+    }
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState());
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net,
+        net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
     }
 }

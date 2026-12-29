@@ -17,6 +17,16 @@ import cpw.mods.fml.relauncher.SideOnly;
 /** The Starlight Lens Hatch's block: an Athanor part in place of a casing (see {@link TileLensHatch}). */
 public class BlockLensHatch extends BlockContainer {
 
+    @Override
+    public boolean isOpaqueCube() {
+        return false; // its model doesn't fill the cell
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.confluence.ArtHooks.renderType();
+    }
+
     @SideOnly(Side.CLIENT)
     private IIcon top, side;
 
@@ -27,6 +37,8 @@ public class BlockLensHatch extends BlockContainer {
         setStepSound(soundTypeMetal);
         setHarvestLevel("pickaxe", 1);
         setBlockName("valiermagic.starlight_lens_hatch");
+        setLightOpacity(255); // light as the full cube it was
+        useNeighborBrightness = true;
         setCreativeTab(ConfluenceContent.TAB);
         setLightLevel(0.4F);
     }

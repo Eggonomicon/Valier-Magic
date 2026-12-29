@@ -115,6 +115,7 @@ public class TileConfluenceStone extends TileBase implements com.valier.magic.co
         endRite(false);
         CircleIndex.remove(this);
         super.invalidate();
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
     }
 
     @Override
@@ -122,6 +123,7 @@ public class TileConfluenceStone extends TileBase implements com.valier.magic.co
         // the rite resumes when the chunk loads again; its event area (spawns, damage...) leaves with the stone
         com.valier.magic.confluence.rite.AreaEffects.removeAt(worldObj, xCoord, yCoord, zCoord);
         CircleIndex.remove(this);
+        com.valier.magic.confluence.ArtHooks.gone.accept(this);
         super.onChunkUnload();
     }
 
@@ -1238,4 +1240,16 @@ public class TileConfluenceStone extends TileBase implements com.valier.magic.co
         ownerName = p.getCommandSenderName();
         if (p instanceof EntityPlayerMP) syncSoon();
     }
+
+    @Override
+    protected void clientState() {
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public double getMaxRenderDistanceSquared() {
+        return 128 * 128; // a finished model is all there is of it
+    }
+
 }

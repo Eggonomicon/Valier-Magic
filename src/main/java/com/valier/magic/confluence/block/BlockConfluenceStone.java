@@ -25,11 +25,23 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockConfluenceStone extends BlockContainer {
 
+    @Override
+    public boolean isOpaqueCube() {
+        return false; // its model doesn't fill the cell
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.confluence.ArtHooks.renderType();
+    }
+
     private IIcon top, bottom;
 
     public BlockConfluenceStone() {
         super(Material.rock);
         setBlockName("valiermagic.confluence_stone");
+        setLightOpacity(255); // light as the full cube it was
+        useNeighborBrightness = true;
         setHardness(3f);
         setResistance(30f);
         setStepSound(soundTypeStone);

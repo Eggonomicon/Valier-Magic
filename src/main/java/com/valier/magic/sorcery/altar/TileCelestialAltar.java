@@ -160,7 +160,7 @@ public class TileCelestialAltar extends TileLuminousTable
         int s = super.renderState() | (eternal && eternalWaiting.isEmpty()
             ? com.valier.magic.sorcery.machine.StarModel.WORKING | com.valier.magic.sorcery.machine.StarModel.SPECIAL
             : 0);
-        return hasPillars() ? s : s & ~com.valier.magic.sorcery.machine.StarModel.WORKING;
+        return hasPillars() ? s | com.valier.magic.sorcery.machine.StarModel.FORMED : s & ~com.valier.magic.sorcery.machine.StarModel.WORKING;
     }
 
     @Override
@@ -213,4 +213,35 @@ public class TileCelestialAltar extends TileLuminousTable
         for (int id : OreDictionary.getOreIDs(s)) if (id == want) return true;
         return false;
     }
+
+    /** Client: the server saw its pillars stand, so the finished altar is drawn. */
+    public boolean shownFormed() {
+        return (clientState & com.valier.magic.sorcery.machine.StarModel.FORMED) != 0;
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 2, yCoord - 0, zCoord - 2, xCoord + 3, yCoord + 4, zCoord + 3);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public double getMaxRenderDistanceSquared() {
+        return 128 * 128; // a finished model is all there is of it
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
+    }
+
+    @Override
+    public void onChunkUnload() {
+        super.onChunkUnload();
+        com.valier.magic.confluence.ArtHooks.gone.accept(this);
+    }
+
 }

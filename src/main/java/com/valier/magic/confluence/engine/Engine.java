@@ -104,11 +104,23 @@ public final class Engine {
      */
     public static final class BlockConfluenceEngine extends BlockContainer {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         private IIcon top, side;
 
         BlockConfluenceEngine(String name) {
             super(Material.iron);
             setBlockName("valiermagic." + name);
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setHardness(8f);
             setResistance(2000f);
             setLightLevel(0.8f);

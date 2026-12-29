@@ -68,12 +68,24 @@ public final class EngineStar {
     /** The Celestial Regulator: owner on placement; a scheduler worker every 5 s. */
     public static final class BlockRegulator extends Block implements ITileEntityProvider {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         @SideOnly(Side.CLIENT)
         private IIcon top;
 
         BlockRegulator() {
             super(Material.iron);
             setBlockName("valiermagic.celestial_regulator");
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setBlockTextureName("valiermagic:sorcery/celestial_regulator");
             setHardness(5.0F);
             setResistance(20F);
@@ -162,11 +174,31 @@ public final class EngineStar {
         @Override
         public int work(long now) {
             why = check();
+            com.valier.magic.sorcery.machine.StarModel.sync(this, renderState(), sentState);
             if (why.isEmpty()) {
                 SkyRites.callTime(worldObj, false, "Celestial Regulator of " + (ownerName.isEmpty() ? "?" : ownerName));
                 dusks++;
             }
             return 100;
+        }
+
+        /** Client: armed (powered, with an Engine running), for the art. */
+        public int clientState;
+        private final int[] sentState = { -1 };
+
+        private int renderState() {
+            return why.isEmpty() || "night".equals(why) || "cooldown".equals(why) ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0;
+        }
+
+        @Override
+        public net.minecraft.network.Packet getDescriptionPacket() {
+            return com.valier.magic.sorcery.machine.StarModel.packet(this, renderState());
+        }
+
+        @Override
+        public void onDataPacket(net.minecraft.network.NetworkManager net,
+            net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+            clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
         }
 
         /** "" when it may call dusk now, else why not. */

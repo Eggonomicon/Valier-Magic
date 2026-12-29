@@ -115,7 +115,7 @@
   {
    "key": "starrealm.lens",
    "name": "§bNight Under Glass",
-   "desc": "§eGoal:§r Make a Realm Lens.\n\n1. Eight Realm Shards around a Starmetal Lens.\n2. Set on a Star Retort or an Athanor lens hatch, it gives them the realm's sky: any aspect, any hour.\n\nCodex: The Realm's Sky",
+   "desc": "§eGoal:§r Make a Realm Lens.\n\n§eWhy§r\nDistil any aspect at any hour, roofed or not.\n\n§eBuild§r\nEight Realm Shards around a Starmetal lens.\n\n§eSet up§r\nSet it on top of a Star Retort or an Athanor's Starlight Lens Hatch.\n\n§eUse§r\nRun Distillation as before with the paper you want: the lens gives the machine the realm's sky.\n\n§eBetter§r\nOne lens per retort or hatch; no power.\n\n§eIf it stops§r\nNo effect: it must sit directly on the retort or lens hatch. Inputs and starlight are still needed.\n\nCodex: The Realm's Sky",
    "icon": {
     "id": "valiermagic:realm_lens",
     "damage": 0,
@@ -193,7 +193,7 @@
   {
    "key": "starrealm.regulator",
    "name": "§bLonger Nights",
-   "desc": "§eGoal:§r Make a Celestial Regulator.\n\n1. Powered by redstone while your team's Confluence Engine runs in that world, it calls dusk at daybreak, under the server's time rules.\n\nCodex: The Realm's Sky",
+   "desc": "§eGoal:§r Make a Celestial Regulator.\n\n§eWhy§r\nMore night, so more starlight.\n\n§eBuild§r\nAssembler (UMV tier): SpaceTime Astralite plates, late circuits, clocks and Realm Lenses.\n\n§eSet up§r\nNeeds a redstone signal and your team's running Confluence Engine in the same world.\n\n§eUse§r\nLeave it powered: at daybreak it calls dusk again, within the server's time rules.\n\n§eBetter§r\nPut it on a lever or clock so you can stop it.\n\n§eIf it stops§r\nWAILA says why: unpowered, no running Engine, or waiting on the time cooldown.\n\nCodex: The Realm's Sky",
    "icon": {
     "id": "valiermagic:celestial_regulator",
     "damage": 0,
@@ -232,7 +232,7 @@
   {
    "key": "starrealm.last_light",
    "name": "§b§lThe Last Light",
-   "desc": "§eGoal:§r Defeat the Last Light.\n\n1. It wards against one art at a time: change your art. When it flares, keep moving; when it dims, close in, or it mends itself.\n2. Its drop, the Last Light, is Ascension's final token.\n\nCodex: The Last Light",
+   "desc": "§eThe second offering§r\nWith the Heart isle unlocked, keep a UXV Heartstone in your hotbar or main inventory. Use a Quintessence Cluster on the Altar of the Heart. The cluster pays for the summon. Keep the stone for your Ring.\n\n§eGoal:§r Defeat the Last Light.\n\n1. It wards against one art at a time: change your art. When it flares, keep moving; when it dims, close in, or it mends itself.\n2. Its drop, the Last Light, is Ascension's final token.\n\nCodex: The Last Light",
    "icon": {
     "id": "valiermagic:boss_trophy",
     "damage": 8,
@@ -241,7 +241,8 @@
    "x": 2232,
    "y": 888,
    "requires": [
-    "realm.heart"
+    "realm.heart",
+    "confluence.heartstone_uxv"
    ],
    "tasks": [
     {

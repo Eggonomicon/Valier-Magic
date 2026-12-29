@@ -23,6 +23,11 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockStarRetort extends BlockContainer {
 
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.confluence.ArtHooks.renderType();
+    }
+
     @SideOnly(Side.CLIENT)
     private IIcon top, side, bottom;
 

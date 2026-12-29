@@ -77,6 +77,11 @@ public final class AutomataContent {
     /** The Spirit Lantern block; meta = age - 2. */
     public static final class BlockSpiritLantern extends BlockContainer {
 
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         private IIcon[] icons;
 
         BlockSpiritLantern(String name) {

@@ -21,6 +21,11 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockMarble extends Block {
 
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.confluence.ArtHooks.renderType();
+    }
+
     public static final String[] MARBLE = { "bricks", "pillar", "arch", "chiseled", "engraved", "runed" };
     public static final String[] SOOTY = { "raw", "bricks", "pillar", "arch", "chiseled", "engraved", "runed" };
 

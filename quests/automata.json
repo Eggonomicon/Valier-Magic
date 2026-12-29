@@ -4,7 +4,7 @@
   {
    "key": "automata.lantern",
    "name": "§b§lA Spirit in Glass",
-   "desc": "§eGoal:§r Make a Spirit Lantern.\n\n1. Lanterns house one small spirit that works the blocks around them. They never walk and sleep when idle.\n2. Each age reaches further: 5 blocks at MV, up to 65 from UHV.\n\nCodex: Spirit Lanterns",
+   "desc": "§eGoal:§r Make a Spirit Lantern.\n\n§eWhy§r\nA spirit that works the blocks around it and never walks off.\n\n§eBuild§r\nPlates of its age, glass and circuits round a lantern (crafting table). Better tiers reach further: 5 blocks at MV up to 65 from UHV.\n\n§eSet up§r\nEmber from an emitter, starlight from lenses, Quintessence by pipe from EV.\n\n§eUse§r\n1. Put a star salt and an ember salt in it.\n2. Use Anima on it: a spirit wakes.\n3. First job: a Courier (Vicio and Copper) sorts items from the chest below into chests that already hold them.\n\n§eBetter§r\nPut one per job. A later lantern reaches further. It sleeps when there is nothing to do.\n\n§eIf it stops§r\nNo spirit: the pair matched none (the Anima is spent) or needs a later age. Idle: no ember, nothing in reach, or claims forbid it.\n\nCodex: Spirit Lanterns",
    "icon": {
     "id": "valiermagic:spirit_lantern",
     "damage": 0,
@@ -312,7 +312,7 @@
   {
    "key": "automata.bench",
    "name": "§bThe Bench",
-   "desc": "§eGoal:§r Make an Automaton Bench.\n\n1. A body and a kindled anima become an automaton on it, for 1000 ember for each age of the body.\n\nCodex: The Automaton Bench",
+   "desc": "§eGoal:§r Make an Automaton Bench.\n\n§eWhy§r\nTurns a kindled anima and a body into a walking worker.\n\n§eBuild§r\nSunsteel plates, data circuits and a crafting table.\n\n§eSet up§r\nEmber from an emitter: 1,000 for each age of the body.\n\n§eUse§r\n1. Put in an automaton body.\n2. Put in a kindled anima.\n3. The automaton stands up, folded in an item. Use it to set it down.\n\n§eBetter§r\nBetter bodies have more health and sockets and keep bigger workplaces. You may have 1 out at EV, 2 at IV, 3 at LuV, 4 from UV.\n\n§eIf it stops§r\nIt says why: needs a body and a kindled anima, or more ember. Kindle the anima at an Ember Kindler first.\n\nCodex: The Automaton Bench",
    "icon": {
     "id": "valiermagic:automaton_bench",
     "damage": 0,
@@ -439,7 +439,7 @@
   {
    "key": "automata.workplace",
    "name": "§bA Place to Work",
-   "desc": "§eGoal:§r Make a Workplace Marker and an Automaton Dock.\n\n1. A worker stays in its marker's box; the Dock in the box keeps its ember and starlight up and holds what it carries.\n\nCodex: Workplaces",
+   "desc": "§eGoal:§r Make a Workplace Marker and an Automaton Dock.\n\n§eWhy§r\nA worker needs a box to work in and a place to fill up and unload.\n\n§eBuild§r\nWorkplace Marker: plate and circuit of its size with glass. Dock: Sunsteel plates, data circuits, glass, a chest.\n\n§eSet up§r\nMarker sizes: 17, 33 or 65 blocks across (never more than the body keeps). Feed the Dock ember and starlight.\n\n§eUse§r\n1. Place the marker in the middle of the job.\n2. Place a Dock inside the box.\n3. Use the automaton on the marker.\n\n§eBetter§r\nThe Dock's 27 slots are where workers take from and deliver to. Several workers can share one Dock.\n\n§eIf it stops§r\nIdle: nothing to do in the box, no path (retries in 10 seconds), Dock empty of energy, or claims forbid it.\n\nCodex: Workplaces",
    "icon": {
     "id": "valiermagic:workplace_marker",
     "damage": 0,

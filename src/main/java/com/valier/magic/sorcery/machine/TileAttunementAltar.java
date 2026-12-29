@@ -74,9 +74,13 @@ public class TileAttunementAltar extends TileEntity
         syncState();
     }
 
+    /** Looks only: a Kindling or an Astrolabe sped its last step. */
+    private boolean fast;
+
     protected int renderState() {
         int s = (starlight.getStarlight() >= 1 || ember.getEmber() >= 1 ? com.valier.magic.sorcery.machine.StarModel.LIT
-            : 0) | (progress > 0 && waiting.isEmpty() ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0);
+            : 0) | (progress > 0 && waiting.isEmpty() ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0)
+            | (fast ? com.valier.magic.sorcery.machine.StarModel.BOOSTED : 0);
         return com.valier.magic.sorcery.machine.StarModel.withConstellation(s, working >= 0 ? working : target);
     }
 
@@ -238,6 +242,7 @@ public class TileAttunementAltar extends TileEntity
         // Confluence Kindling and an Astrolabe Circlet near: faster, the same cost per crystal
         double rate = speed() * com.valier.magic.confluence.Kindling.factor(this)
             * (com.valier.magic.sorcery.gear.StarBaubles.astrolabeNear(worldObj, xCoord, yCoord, zCoord) ? 2 : 1);
+        fast = rate > speed();
         double stepEmber = EMBER_COST * STEP / TICKS * emberFactor() * rate,
             stepStar = STARLIGHT_COST * STEP / TICKS * rate;
         if (why.isEmpty() && ember.getEmber() < stepEmber) why = "ember";

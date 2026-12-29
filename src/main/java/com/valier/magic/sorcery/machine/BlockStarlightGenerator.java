@@ -30,7 +30,8 @@ public class BlockStarlightGenerator extends BlockContainer
 
     @Override
     public String starModel(int meta) {
-        return "starlight_generator_" + (meta < 3 ? 1 : meta < 6 ? 2 : meta < 9 ? 3 : 4);
+        int mark = Math.max(0, Math.min(TIERS - 1, meta)) + 1;
+        return "starlight_generator_" + (mark < 10 ? "0" : "") + mark;
     }
 
     @Override

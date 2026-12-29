@@ -74,6 +74,7 @@ public class TileCrystalPool extends TileEntity implements MagicScheduler.Worker
             | (growable(crystal) && !fullyGrown(crystal) && tank.getFluidAmount() >= MB_PER_CYCLE
                 ? com.valier.magic.sorcery.machine.StarModel.WORKING
                 : 0);
+        if (worldObj != null && com.valier.magic.confluence.Kindling.factor(this) > 1) s |= com.valier.magic.sorcery.machine.StarModel.BOOSTED;
         return com.valier.magic.sorcery.machine.StarModel.withLevel(s, tank.getFluidAmount() / (double) TANK);
     }
 

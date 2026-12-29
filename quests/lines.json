@@ -36,13 +36,24 @@
     {
       "key": "valiermagic_fae",
       "name": "Valier Magic: Fairies",
-      "desc": "Fairies, from your first catch to a Bower full of Copper fairies: the net, wild fairies and hollows, the Bower and its dust, breeding new kinds, and a fairy twin for every bee in the pack.",
+      "desc": "Raise a first brood indoors. Feed magic, select a child, keep a breeding pair and put their dust to work. Nets and hollows are optional.",
       "icon": {
         "id": "valiermagic:fairy_bower",
         "damage": 0
       },
       "visibility": "UNLOCKED",
       "after": "Valier Magic: Forgecraft"
+    },
+    {
+      "key": "valiermagic_fieldwork",
+      "name": "Valier Magic: Fieldwork",
+      "desc": "Fourteen workshops, from Steam to UXV. Start at the middle of a column. The field test is above and the gear check below. The gear check detects items without taking it. Check off the other jobs after seeing the result.",
+      "icon": {
+        "id": "valiermagic:ember_bore",
+        "damage": 0
+      },
+      "visibility": "UNLOCKED",
+      "after": "Valier Magic: Fairies"
     }
   ]
 }

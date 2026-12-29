@@ -62,6 +62,16 @@ public final class AlchemyContent {
     /** The Vessel or the Censer. Right-click with an Ampoule to fill it (Vessel) or pour it in (Censer). */
     public static final class BlockAlchemy extends BlockContainer {
 
+        @Override
+        public boolean isOpaqueCube() {
+            return false; // its model doesn't fill the cell
+        }
+
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         final boolean censer;
         final String name;
         private IIcon top, side;
@@ -71,6 +81,8 @@ public final class AlchemyContent {
             this.name = name;
             this.censer = censer;
             setBlockName("valiermagic." + name);
+            setLightOpacity(255); // light as the full cube it was
+            useNeighborBrightness = true;
             setHardness(3f);
             setResistance(15f);
             setStepSound(soundTypeMetal);
