@@ -25,7 +25,7 @@ public final class RegaliaPowers {
     static final String SPELL = "VMRegaliaCast";
     private static final String[] LABEL = { "", "", "", "", "Armour", "Sword", "Pick", "Axe" };
     private static final NBTTagCompound EMPTY = new NBTTagCompound();
-    private RegaliaPowers() {}
+    RegaliaPowers() {}
 
     static void init() {
         RegaliaControls.init();

@@ -62,7 +62,96 @@ public final class FairyDevShots {
         DevClient.add(new Lineup("fairy-21-light-slim-dusk.png", 1, false, 13300));
         DevClient.add(new Lineup("fairy-22-dark-slim-noon.png", 1, true, 6000));
         DevClient.add(new Lineup("fairy-23-dark-slim-dusk.png", 1, true, 13300));
+        DevClient.add(com.valier.magic.client.dev.DevShots.gui("fairy-30-icons.png", Icons::new, 2));
+        DevClient.add(com.valier.magic.client.dev.DevShots.gui("fairy-31-icons-large.png", IconsLarge::new, 2));
+        DevClient.add(new Menu("fairy-32-menu-pair.png", FaeContent.bower, true));
+        DevClient.add(new Menu("fairy-33-menu-electric.png", FaeContent.bowerElectric, false));
         DevClient.add(new Restore());
+    }
+
+    /** 1.10: a Bower's menu: an Heir and a Sprite of other species with magic, or a Bower with no power. */
+    static final class Menu extends Base {
+
+        final net.minecraft.block.Block block;
+        final boolean fed;
+
+        Menu(String file, net.minecraft.block.Block block, boolean fed) {
+            super(file, FairyLook.SLIM);
+            this.block = block;
+            this.fed = fed;
+        }
+
+        @Override
+        public boolean hideGui() {
+            return false;
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            clearMobs(w, x, y, z);
+            w.setWorldTime(6000);
+            w.setBlock(x, y, z, block, 2, 3);
+            if (w.getTileEntity(x, y, z) instanceof TileFaeBower b) {
+                b.setInventorySlotContents(TileFaeBower.QUEEN, ItemFae.make(ItemFae.HEIR, FaeSpecies.MEADOW.template(), true));
+                b.setInventorySlotContents(TileFaeBower.MATE, ItemFae.make(ItemFae.SPRITE, FaeSpecies.SYLVAN.template(), true));
+                if (fed) b.setInventorySlotContents(
+                    TileFaeBower.FUEL,
+                    new ItemStack(com.valier.magic.embers.Content.shardEmber, 16));
+            }
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 2.0, z - 3.0, 0f, 18f);
+            DevClient.mouse(mc, 4, 4);
+            if (t == 40) for (Object o : net.minecraft.server.MinecraftServer.getServer()
+                .getConfigurationManager().playerEntityList) ((EntityPlayerMP) o)
+                    .openGui(com.valier.magic.ValierMagic.instance, com.valier.magic.fae.FaeGui.BOWER, ((EntityPlayerMP) o).worldObj, x, y, z);
+            return t >= 100;
+        }
+
+        @Override
+        public void after(Minecraft mc) {
+            if (mc.currentScreen != null) mc.thePlayer.closeScreen();
+        }
+    }
+
+    /** 1.10: every caste of every species as the inventory draws it, at the size of a slot. */
+    static class Icons extends net.minecraft.client.gui.GuiScreen {
+
+        private final net.minecraft.client.renderer.entity.RenderItem items = new net.minecraft.client.renderer.entity.RenderItem();
+
+        float size() {
+            return 1;
+        }
+
+        @Override
+        public void drawScreen(int mx, int my, float pt) {
+            drawRect(0, 0, width, height, 0xFFC6C6C6);
+            java.util.List<net.minecraft.item.ItemStack> all = new java.util.ArrayList<>();
+            com.valier.magic.fae.FaeContent.fae.getSubItems(com.valier.magic.fae.FaeContent.fae, null, all);
+            net.minecraft.client.renderer.RenderHelper.enableGUIStandardItemLighting();
+            org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL12.GL_RESCALE_NORMAL);
+            org.lwjgl.opengl.GL11.glPushMatrix();
+            org.lwjgl.opengl.GL11.glScalef(size(), size(), 1);
+            int across = (int) (width / size() / 20);
+            for (int i = 0; i < all.size(); i++) items.renderItemAndEffectIntoGUI(
+                fontRendererObj,
+                mc.getTextureManager(),
+                all.get(i),
+                3 + i % across * 20,
+                3 + i / across * 20);
+            org.lwjgl.opengl.GL11.glPopMatrix();
+            net.minecraft.client.renderer.RenderHelper.disableStandardItemLighting();
+        }
+    }
+
+    static final class IconsLarge extends Icons {
+
+        @Override
+        float size() {
+            return 2.6f;
+        }
     }
 
     /** Takes the dev world's own mobs out of a scene (they wander into the pictures). */
@@ -243,6 +332,9 @@ public final class FairyDevShots {
                 ItemStack q = ItemFae.sovereign(g, g, true);
                 b.lastCycle = w.getTotalWorldTime();
                 b.setInventorySlotContents(TileFaeBower.QUEEN, q);
+                b.setInventorySlotContents(
+                    TileFaeBower.FUEL,
+                    new ItemStack(com.valier.magic.embers.Content.shardEmber, 16));
             }
         }
 

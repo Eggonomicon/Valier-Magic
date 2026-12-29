@@ -60,6 +60,8 @@ final class RegaliaTests extends ForgeTests.Base {
         aerFlight();
         emberFlight();
         dimensions();
+        handovers();
+        others();
         pace();
         reaction();
         cast();
@@ -303,6 +305,99 @@ final class RegaliaTests extends ForgeTests.Base {
                 .removeTag(RegaliaMotion.SAFE);
             bag();
         }
+    }
+
+    /** What takes flight away, and what else may be flying the player: each leaves the other's permission alone. */
+    private void handovers() {
+        wear(new ItemStack[] { null, null, suit(ForgeAges.EV)[2], null });
+        bag(jar(500));
+        NBTTagCompound root = me.getEntityData();
+        act(FLIGHT);
+        boolean up = flying();
+        MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(me, DamageSource.generic));
+        check(up && !flying() && !me.capabilities.allowFlying && !root.hasKey(RegaliaMotion.SAFE), "death ends the flight, with nothing left over");
+        act(FLIGHT);
+        up = flying();
+        FMLCommonHandler.instance()
+            .bus()
+            .post(new cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent(me));
+        check(up && !flying() && !me.capabilities.allowFlying && near(me.capabilities.getFlySpeed(), 0.05f), "so does leaving the server; the usual pace is saved");
+        root.removeTag(RegaliaMotion.SAFE);
+        act(FLIGHT);
+        up = flying();
+        net.minecraft.entity.item.EntityMinecart cart = new net.minecraft.entity.item.EntityMinecartEmpty(w);
+        me.ridingEntity = cart;
+        second();
+        boolean down = !flying();
+        act(FLIGHT);
+        check(up && down && !flying(), "and getting on a mount; none starts on one");
+        me.ridingEntity = null;
+        root.removeTag(RegaliaMotion.SAFE);
+        act(FLIGHT);
+        up = flying();
+        root.setBoolean("ValierSkyward", true);
+        second();
+        check(up && RegaliaMotion.flying(me) < 0 && me.capabilities.allowFlying && me.capabilities.isFlying && near(me.capabilities.getFlySpeed(), 0.05f),
+            "a Skyward rite takes over in the air, at its own pace");
+        double had = ember(me.inventory.mainInventory[0]);
+        act(FLIGHT);
+        check(RegaliaMotion.flying(me) < 0 && near(had, ember(me.inventory.mainInventory[0])), "and the armour then takes no ember");
+        root.removeTag("ValierSkyward");
+        me.capabilities.allowFlying = me.capabilities.isFlying = false;
+        act(FLIGHT);
+        up = flying();
+        me.capabilities.isCreativeMode = true;
+        second();
+        check(up && RegaliaMotion.flying(me) < 0 && me.capabilities.allowFlying, "creative keeps its own flight");
+        me.capabilities.isCreativeMode = me.capabilities.allowFlying = me.capabilities.isFlying = false;
+        root.setTag(RegaliaMotion.WING, new net.minecraft.nbt.NBTTagString("bad"));
+        root.setTag(RegaliaMotion.ARM, new net.minecraft.nbt.NBTTagInt(3));
+        root.setInteger(RegaliaPowers.SPELL, 9);
+        tick();
+        tick();
+        check(!root.hasKey(RegaliaMotion.WING) && !root.hasKey(RegaliaMotion.ARM) && !root.hasKey(RegaliaPowers.SPELL), "damaged saved data is dropped");
+        root.removeTag(RegaliaMotion.SAFE);
+        wear(null);
+        bag();
+    }
+
+    /** Bosses and players are left alone; a longer potion stays; standing about costs next to nothing. */
+    private void others() {
+        check(!RegaliaCombat.mob(me) && !RegaliaCombat.mob(new net.minecraft.entity.boss.EntityWither(w)) && RegaliaCombat.mob(new EntityZombie(w)),
+            "the powers work on monsters, not on players or bosses");
+        me.clearActivePotions();
+        me.addPotionEffect(new PotionEffect(Potion.nightVision.id, 20_000, 2));
+        RegaliaPowers.data(me, true)
+            .removeTag("cast");
+        wear(suit(ForgeAges.MV));
+        bag(jar(100));
+        act(CAST);
+        PotionEffect kept = me.getActivePotionEffect(Potion.nightVision);
+        check(kept != null && kept.getAmplifier() == 2 && kept.getDuration() == 20_000, "a stronger, longer potion is not replaced");
+        me.clearActivePotions();
+        me.getEntityData()
+            .removeTag(RegaliaPowers.SPELL);
+        RegaliaPowers.data(me, true)
+            .removeTag("cast");
+        TickEvent.PlayerTickEvent e = new TickEvent.PlayerTickEvent(TickEvent.Phase.END, me);
+        RegaliaPowers powers = new RegaliaPowers();
+        for (int i = 0; i < 20_000; i++) powers.tick(e);
+        long t = System.nanoTime();
+        for (int i = 0; i < 100_000; i++) powers.tick(e);
+        double idle = (System.nanoTime() - t) / 100_000.0;
+        bag(jar(500));
+        wear(new ItemStack[] { null, null, suit(ForgeAges.EV)[2], null });
+        act(FLIGHT);
+        boolean up = flying();
+        t = System.nanoTime();
+        for (int i = 0; i < 100_000; i++) powers.tick(e);
+        double fly = (System.nanoTime() - t) / 100_000.0;
+        check(idle < 1000 && up && fly < 20_000, "a player costs " + (int) idle + " ns a tick standing in a suit, " + (int) fly + " ns flying");
+        act(FLIGHT);
+        me.getEntityData()
+            .removeTag(RegaliaMotion.SAFE);
+        wear(null);
+        bag();
     }
 
     private double walk() {
