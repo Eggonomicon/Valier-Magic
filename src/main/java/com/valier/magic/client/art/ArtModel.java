@@ -491,6 +491,13 @@ public final class ArtModel {
         draw(baked(glyph), BODY, pose, x, y, z, 2, brightness);
     }
 
+    /** What moves, at rest, into the chunk's mesh too: for blocks no tile renderer draws. */
+    public void resting(Pose pose, int x, int y, int z, int brightness) {
+        Baked b = baked(id);
+        draw(b, MOVER, pose, x, y, z, 2, brightness);
+        draw(b, MOVER2, pose, x, y, z, 2, brightness);
+    }
+
     /** As an item: the whole thing resting, its low corner at the origin of what is drawn now. */
     public void item(String glyph) {
         sweep();
