@@ -2,6 +2,7 @@ package com.valier.magic.confluence.client.art;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
@@ -47,6 +48,10 @@ public final class StationArtDevShots {
     }
 
     private static void add(List<B> l, Block b, int... metas) {
+        if (b == null) {
+            DevClient.log("station art shots: no block at place " + l.size());
+            return;
+        }
         if (metas.length == 0) l.add(new B(b, 0));
         else for (int m : metas) l.add(new B(b, m));
     }
@@ -116,16 +121,16 @@ public final class StationArtDevShots {
     }
 
     public static void add() {
-        DevClient.add(new Grid("art-altars-idle.png", altars(), 7, -1));
-        DevClient.add(new Grid("art-altars-working.png", altars(), 7, 1));
-        DevClient.add(new Grid("art-altars-boost.png", altars(), 7, 3));
-        DevClient.add(new Grid("art-generators-idle.png", generators(), 5, -1));
-        DevClient.add(new Grid("art-generators-working.png", generators(), 5, 3));
-        DevClient.add(new Grid("art-stations-idle.png", stations(), 6, -1));
-        DevClient.add(new Grid("art-stations-working.png", stations(), 6, 3));
-        DevClient.add(new Grid("art-parts.png", parts(), 8, -1));
-        DevClient.add(new Items("art-items-1.png", altars(), generators()));
-        DevClient.add(new Items("art-items-2.png", stations(), parts()));
+        DevClient.add(new Grid("art-altars-idle.png", StationArtDevShots::altars, 7, -1));
+        DevClient.add(new Grid("art-altars-working.png", StationArtDevShots::altars, 7, 1));
+        DevClient.add(new Grid("art-altars-boost.png", StationArtDevShots::altars, 7, 3));
+        DevClient.add(new Grid("art-generators-idle.png", StationArtDevShots::generators, 5, -1));
+        DevClient.add(new Grid("art-generators-working.png", StationArtDevShots::generators, 5, 3));
+        DevClient.add(new Grid("art-stations-idle.png", StationArtDevShots::stations, 6, -1));
+        DevClient.add(new Grid("art-stations-working.png", StationArtDevShots::stations, 6, 3));
+        DevClient.add(new Grid("art-parts.png", StationArtDevShots::parts, 8, -1));
+        DevClient.add(new Items("art-items-1.png", StationArtDevShots::altars, StationArtDevShots::generators));
+        DevClient.add(new Items("art-items-2.png", StationArtDevShots::stations, StationArtDevShots::parts));
         for (int f : new int[] { 2, 5 }) {
             DevClient.add(new Athanor("art-athanor-formed-" + f + ".png", f, false, true, -1, 9));
             DevClient.add(new Forge("art-forge-formed-" + f + ".png", f, true, -1));
@@ -176,6 +181,8 @@ public final class StationArtDevShots {
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             StationArtTESR.forced = force;
+            if (t == 1) for (Object e : mc.theWorld.loadedEntityList.toArray())
+                if (e instanceof net.minecraft.entity.monster.EntitySlime slime) slime.setDead();
             double ry = Math.toRadians(yaw), rp = Math.toRadians(pitch);
             double fx = -Math.sin(ry) * Math.cos(rp), fy = -Math.sin(rp), fz = Math.cos(ry) * Math.cos(rp);
             DevClient.camera(mc, x + 0.5 - fx * dist, y + up - fy * dist, z + shiftZ + 0.5 - fz * dist, yaw, pitch);
@@ -191,23 +198,31 @@ public final class StationArtDevShots {
 
     private static final class Grid extends Scene {
 
-        final List<B> blocks;
+        /** Asked when the scene is built: the blocks are not all registered when the shots are added. */
+        final Supplier<List<B>> list;
         final int cols;
 
-        Grid(String file, List<B> blocks, int cols, int force) {
+        Grid(String file, Supplier<List<B>> list, int cols, int force) {
             super(file, force);
-            this.blocks = blocks;
+            this.list = list;
             this.cols = cols;
-            int rows = (blocks.size() + cols - 1) / cols;
-            dist = Math.max(cols * 1.05, rows * 1.8) + 0.5;
-            shiftZ = rows - 1.5;
             pitch = 40;
             yaw = -12;
         }
 
         @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            int rows = (list.get()
+                .size() + cols - 1) / cols;
+            dist = Math.max(cols * 1.05, rows * 1.8) + 0.5;
+            shiftZ = rows - 1.5;
+            return super.client(mc, t, x, y, z);
+        }
+
+        @Override
         public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
             w.setWorldTime(6000);
+            List<B> blocks = list.get();
             for (int i = 0; i < blocks.size(); i++) {
                 // row 0 nearest the camera (north), left to right as seen
                 int bx = x + (cols / 2) * 2 - (i % cols) * 2, bz = z + (i / cols) * 2;
@@ -223,10 +238,12 @@ public final class StationArtDevShots {
 
         final List<B> all = new ArrayList<>();
 
-        Items(String file, List<B> a, List<B> b) {
+        final Supplier<List<B>> first, second;
+
+        Items(String file, Supplier<List<B>> a, Supplier<List<B>> b) {
             super(file, -1);
-            all.addAll(a);
-            all.addAll(b);
+            first = a;
+            second = b;
             wait = 40;
         }
 
@@ -243,6 +260,9 @@ public final class StationArtDevShots {
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             if (t == 0) {
+                all.clear();
+                all.addAll(first.get());
+                all.addAll(second.get());
                 frames = DevClient.frames;
                 mc.displayGuiScreen(new net.minecraft.client.gui.GuiScreen() {
 
