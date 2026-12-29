@@ -17,13 +17,7 @@ import com.valier.magic.fae.genetics.FaeSpecies;
 import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 
-/**
- * Fairy Mutations ({@code valiermagic.fae_mutation}; 65 high, two a page): the Heir of one parent and the Sprite of
- * the other, a pair of wings drawn in the result's glow, the result's Heir; under them the chance for each parent's
- * copy (times {@code fae.mutationFactor}) and the condition the Bower must meet when the young are left. Every row
- * shows from the start. R on a fairy: the rows making its species; U on a fairy: the rows it parents (its hidden copy
- * too, once read); U on the Fairy Bower: all.
- */
+/** A pair and the guaranteed target. The first parent is shown as the Heir. */
 public class FaeMutationNei extends FaeNeiPage {
 
     static final Kept KEPT = new Kept();
@@ -31,7 +25,6 @@ public class FaeMutationNei extends FaeNeiPage {
     static final class MutationRow extends Row {
 
         FaeMutations.Mutation m;
-        com.valier.magic.fae.genetics.Catalyst catalyst;
         int glow;
     }
 
@@ -82,15 +75,9 @@ public class FaeMutationNei extends FaeNeiPage {
                 .slot(FaeNei.sprite(m.b, 1), 52, 14, IN, WELL)
                 .slot(result, 116, 14, OUT, BIG);
             r.age = result;
-            // 1.9: no dice, as CropsNH: the whole brood, when the condition holds in a plain Bower, or with the block
-            // (shown as a stack, so U on it finds these rows) under a powered one.
-            com.valier.magic.fae.genetics.Catalyst c = com.valier.magic.fae.genetics.Catalyst.forCondition(m.condition);
-            r.catalyst = c;
-            if (c != null) r.slot(c.stack(), 146, 16, OTHER, WELL);
             FaeText t = new FaeText(2, 38, 162, 9, 3, 0, true)
-                .para(tr("valiermagic.nei.fae.mutation.plain"), capital(m.condition.describe()), FaeText.VALUE);
-            if (c != null) t.para(tr("valiermagic.nei.fae.mutation.powered"), c.displayName(), FaeText.VALUE);
-            t.para("", tr("valiermagic.nei.fae.mutation.target"), FaeText.DIM);
+                .para("", tr("valiermagic.nei.fae.mutation.target"), FaeText.VALUE)
+                .para("", tr("valiermagic.nei.fae.mutation.steps"), FaeText.DIM);
             r.text = t.done();
             out.add(r);
         }
@@ -110,15 +97,6 @@ public class FaeMutationNei extends FaeNeiPage {
             addAll();
             return;
         }
-        boolean block = false;
-        for (Row r : rows()) {
-            MutationRow mr = (MutationRow) r;
-            if (mr.catalyst != null && mr.catalyst.matches(ingredient)) {
-                add(r);
-                block = true;
-            }
-        }
-        if (block) return;
         List<FaeSpecies> parents = FaeNei.parentSpecies(ingredient);
         if (parents.isEmpty()) return;
         for (Row r : rows()) {
@@ -136,8 +114,6 @@ public class FaeMutationNei extends FaeNeiPage {
     @Override
     void extras(Row r) {
         GuiDraw.drawStringC("+", 44, 18, UiTheme.dim, false);
-        if (((MutationRow) r).catalyst != null)
-            GuiDraw.drawStringC(tr("valiermagic.nei.fae.under"), 155, 6, UiTheme.dim, false);
     }
 
     // ---- the wing mark: four lobes in the result's glow, edged, round a thin body (code-drawn, no sheet)

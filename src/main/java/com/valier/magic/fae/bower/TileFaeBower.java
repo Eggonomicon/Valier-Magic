@@ -21,34 +21,17 @@ import com.valier.magic.fae.FaeContent;
 import com.valier.magic.fae.api.FaeApi;
 import com.valier.magic.fae.genetics.FaeBreeding;
 import com.valier.magic.fae.genetics.FaeGenome;
-import com.valier.magic.fae.genetics.FaeMutations;
 import com.valier.magic.fae.genetics.FaeSpecies;
 import com.valier.magic.fae.genetics.Fancy;
-import com.valier.magic.fae.genetics.Haunt;
-import com.valier.magic.fae.genetics.Hours;
 import com.valier.magic.fae.genetics.Trait;
 import com.valier.magic.fae.item.ItemFae;
 
-/**
- * The Fairy Bower (Hearth age, one block, a menu): an Heir and a Sprite put in are crowned a Sovereign, which lives its
- * lifespan in cycles, gives its species' Fairy Dust each cycle it works
- * and spreads its boon; at its end it leaves an Heir and its brood of Sprites, mixing both parents' genes, with a
- * chance
- * of a mutation under the conditions at the Bower then.
- * <p>
- * <b>Never ticks</b> ({@code canUpdate} false): the world's {@link FaeClock} calls {@link #onClock} once a cycle. Its
- * biome's haunts are worked out once; the fancies met round it are looked for when it is placed, when a block near it
- * changes ({@link BowerIndex}), and every {@code fae.fancyRecheckCycles} as a safety net (growth fires no event). When
- * its chunk loads it catches up on the cycles it missed, limited by the Sovereign's life and its output space. A
- * Sovereign waits (and doesn't age) outside its haunt, without its fancy, outside its hours, in rain it doesn't like
- * and
- * with no room for its dust. Nothing on the server stands for the fae: the client draws sparkles near a working Bower
- * from one small update sent when that changes.
- */
+/** Scheduled home. Fuel and output space govern work. Parent species and the displayed target govern births.
+ * Legacy habitat values are retained for old saves and wild-fairy tools only. */
 public class TileFaeBower extends TileEntity
     implements ISidedInventory, FaeClock.Clocked, com.valier.magic.fae.mirror.MirrorHost {
 
-    /** Slots: the Heir or Sovereign, the Sprite, nine outputs, and the Arcane Bower's shard (unused in the others). */
+    /** Slots: the Heir or Sovereign, the Sprite, nine outputs, and starter shard or Arcane shard. */
     public static final int QUEEN = 0, MATE = 1, OUT = 2, OUTS = 9, OUT_END = OUT + OUTS, FUEL = OUT_END,
         SIZE = FUEL + 1;
     /** What stops a Bower, a bit each; {@link #RESTLESS} is a warning only. */
@@ -92,13 +75,56 @@ public class TileFaeBower extends TileEntity
         return PLAIN;
     }
 
-    /** Powered Bowers ignore the fae's needs and use a block under them for mutations ({@code Catalyst}). */
+    /** All three homes provide their own climate. */
     public boolean powered() {
-        return kind() != PLAIN;
+        return true;
     }
 
-    /** Powered Bowers: whether there is fuel for one cycle; with {@code take}, uses it. The plain Bower needs none. */
+    public static final int SHARD_WORK = 8, ESSENCE_WORK = 16;
+    public static final double EMBER_WORK = 50;
+    public int storedWork;
+
+    public int reserve() {
+        return storedWork;
+    }
+
+    protected void reserve(int cycles) {
+        storedWork = cycles;
+    }
+
+    int batch(ItemStack s) {
+        if (s == null || s.stackSize <= 0 || s.getItem() == null) return 0;
+        if (s.getItem() == com.valier.magic.embers.Content.shardEmber) return SHARD_WORK;
+        if (s.getItem() == cpw.mods.fml.common.registry.GameRegistry.findItem("Thaumcraft", "ItemWispEssence"))
+            return ESSENCE_WORK;
+        if (s.getItem() == cpw.mods.fml.common.registry.GameRegistry.findItem("Thaumcraft", "ItemShard")
+            && s.getItemDamage() >= 0 && s.getItemDamage() < 6)
+            return kind() == ARCANE ? Math.max(1, FaeConfig.arcaneShardCycles) : SHARD_WORK;
+        return 0;
+    }
+
+    /** Consume an item only on the first working cycle of its batch. Keep reusable jars intact. */
     public boolean fuel(boolean take) {
+        int next = reserve();
+        if (next <= 0) {
+            ItemStack f = inv[FUEL];
+            if (f == null || f.stackSize <= 0) return false;
+            if (f.getItem() instanceof com.valier.magic.energy.ember.IEmberItem e) {
+                if (f.stackSize != 1 || !(e.removeEmber(f, EMBER_WORK, true) >= EMBER_WORK)) return false;
+                if (take) {
+                    if (!(e.removeEmber(f, EMBER_WORK, false) >= EMBER_WORK)) return false;
+                    saveDirty();
+                }
+                return true;
+            }
+            next = batch(f);
+            if (next <= 0) return false;
+            if (take && --f.stackSize == 0) inv[FUEL] = null;
+        }
+        if (take) {
+            reserve(next - 1);
+            saveDirty();
+        }
         return true;
     }
 
@@ -148,12 +174,12 @@ public class TileFaeBower extends TileEntity
         return FaeBreeding.index(targets(), target);
     }
 
-    /** The menu's target choices as icons (a dust or a fairy of each species; the last is "keep"). */
+    /** The menu's target choices as icons (a portrait of each child; the last is "keep"). */
     public List<ItemStack> targetIcons() {
         if (com.valier.magic.fae.mirror.Mirror.available()
             && com.valier.magic.fae.mirror.MirrorFairies.isMirror(inv[QUEEN])) return MirrorRun.targetIcons(this);
         List<ItemStack> out = new ArrayList<>();
-        for (FaeBreeding.Target t : targets()) out.add(new ItemStack(FaeContent.dust, 1, t.species.index));
+        for (FaeBreeding.Target t : targets()) out.add(ItemFae.make(ItemFae.HEIR, t.species.template(), false));
         return out;
     }
 
@@ -169,30 +195,11 @@ public class TileFaeBower extends TileEntity
             net.minecraft.util.StatCollector.translateToLocalFormatted(
                 t.mutation == null ? "valiermagic.fairy.target.keep" : "valiermagic.fairy.target.breed",
                 t.species.localName()));
-        if (t.mutation != null) {
-            com.valier.magic.fae.genetics.Catalyst c = powered()
-                ? com.valier.magic.fae.genetics.Catalyst.forCondition(t.mutation.condition)
-                : null;
-            out.add(
-                c != null
-                    ? net.minecraft.util.StatCollector
-                        .translateToLocalFormatted("valiermagic.fairy.target.under", c.displayName())
-                    : net.minecraft.util.StatCollector
-                        .translateToLocalFormatted("valiermagic.fairy.target.needs", t.mutation.condition.describe()));
-        }
         return out;
     }
 
-    /** Whether the target mutation would happen if the young were left now (the menu asks every two seconds). */
     public boolean targetMet() {
-        if (worldObj == null) return false;
-        if (com.valier.magic.fae.mirror.Mirror.available()
-            && com.valier.magic.fae.mirror.MirrorFairies.isMirror(inv[QUEEN])) return MirrorRun.targetMet(this);
-        if (hauntMask < 0) hauntMask = Haunt.mask(worldObj.getBiomeGenForCoords(xCoord, zCoord));
-        return FaeBreeding.met(
-            FaeBreeding.pick(targets(), target),
-            FaeBreeding.place(worldObj, xCoord, yCoord, zCoord, hauntMask),
-            powered());
+        return inv[QUEEN] != null;
     }
 
     @Override
@@ -445,6 +452,18 @@ public class TileFaeBower extends TileEntity
     @Override
     public long onClock(long now) {
         if (worldObj == null) return 0;
+        if (mirror != null && !mirror.pending.isEmpty()) {
+            java.util.Iterator<ItemStack> pending = mirror.pending.iterator();
+            while (pending.hasNext()) {
+                if (!mirrorAddOutput(pending.next(), true)) {
+                    setStatus(SPACE);
+                    return now + Math.max(1, FaeConfig.cycleTicks);
+                }
+                pending.remove();
+                saveDirty();
+            }
+            mirror.error = "";
+        }
         long mirrored = mirrorOnClock(now);
         if (mirrored != NOT_MIRRORED) return mirrored;
         parse();
@@ -454,12 +473,10 @@ public class TileFaeBower extends TileEntity
                 return 0; // sleeps until its inventory changes
             }
         }
-        if (hauntMask < 0) hauntMask = Haunt.mask(worldObj.getBiomeGenForCoords(xCoord, zCoord));
         int cycle = Math.max(1, FaeConfig.cycleTicks);
         if (lastCycle <= 0 || lastCycle > now) lastCycle = now;
         long due = lastCycle + cycle;
         if (now < due) {
-            if (fancyMask < 0) look();
             setStatus(check(now, false));
             return due;
         }
@@ -474,21 +491,9 @@ public class TileFaeBower extends TileEntity
     int check(long now, boolean lookIfDue) {
         if (sovereign == null) return EMPTY;
         int st = 0;
-        if (powered()) {
-            if (life > 0 && freeOutputs() == 0 && !canMergeDust()) st |= SPACE;
-            if (!fuel(false)) st |= NOFUEL;
-            if (restless()) st |= RESTLESS;
-            return st;
-        }
-        if (!Haunt.thrives(sovereign.haunt(), hauntMask)) st |= HAUNT;
-        if (lookIfDue
-            && (fancyMask < 0 || ++sinceLook >= (Fancy.met(sovereign.fancy(), fancyMask) ? FaeConfig.fancyRecheckCycles
-                : FaeConfig.fancyRecheckWaiting)))
-            look();
-        if (fancyMask >= 0 && !Fancy.met(sovereign.fancy(), fancyMask)) st |= FANCY;
-        if (!Hours.within(sovereign.hours(), worldObj.getWorldTime())) st |= HOURS;
-        if (sovereign.weather() == Trait.FAIR && raining()) st |= WEATHER;
-        if (life > 0 && freeOutputs() == 0 && !canMergeDust()) st |= SPACE;
+        if (life <= 0) return freeOutputs() < sovereign.brood() + 1 ? SPACE : 0;
+        if (freeOutputs() == 0 && !canMergeDust()) st |= SPACE;
+        if (!fuel(false)) st |= NOFUEL;
         if (restless()) st |= RESTLESS;
         return st;
     }
@@ -522,21 +527,16 @@ public class TileFaeBower extends TileEntity
         Boons.apply(this, sovereign.boon(), sovereign.reach());
         ItemFae.setLife(inv[QUEEN], Math.max(0, life));
         if (life <= 0) leaveYoung();
+        else setStatus(check(lastCycle, false));
         saveDirty();
     }
 
     /**
-     * The cycles missed while its chunk was away: as many as its hours cover, at most its life, the config's cap and
-     * what its output holds; no boons (nothing near was loaded to take them).
+     * Catch up at the normal rate, capped by life, fuel, room and config. No offline boons.
      */
     void catchUp(int missed) {
         if (sovereign == null || life <= 0) return;
-        boolean powered = powered();
-        if (!powered && !Haunt.thrives(sovereign.haunt(), hauntMask)) return;
-        if (!powered && fancyMask >= 0 && !Fancy.met(sovereign.fancy(), fancyMask)) return;
-        double share = powered ? 1.0 : Trait.HOURS_SHARE[sovereign.hours()];
-        double expect = missed * share;
-        int n = (int) expect + (rand.nextDouble() < expect - (int) expect ? 1 : 0);
+        int n = missed;
         n = Math.min(n, FaeConfig.catchUpMaxCycles);
         int step = restless() ? 2 : 1;
         int done = 0;
@@ -551,6 +551,7 @@ public class TileFaeBower extends TileEntity
         caughtUp += done;
         ItemFae.setLife(inv[QUEEN], Math.max(0, life));
         if (life <= 0) leaveYoung();
+        else setStatus(check(lastCycle, false));
         saveDirty();
     }
 
@@ -577,14 +578,12 @@ public class TileFaeBower extends TileEntity
             setStatus(SPACE);
             return false;
         }
-        // 1.9: no dice. The target's mutation happens if its condition (or, powered, its block under) holds now;
-        // every young fae has the same genome (FaeBreeding).
-        FaeMutations.Place place = FaeBreeding.place(worldObj, xCoord, yCoord, zCoord, hauntMask);
+        // Resolve exactly the option the player sees, including the first choice and Keep.
         lastMutation = -1;
         FaeBreeding.Target t = FaeBreeding
             .pick(FaeBreeding.targets(sovereign.species(), mate == null ? null : mate.species()), target);
         FaeSpecies sp = sovereign.species();
-        if (t != null && t.mutation != null && FaeBreeding.met(t, place, powered())) {
+        if (t != null && t.mutation != null) {
             sp = t.species;
             lastMutation = sp.index;
         }
@@ -650,8 +649,13 @@ public class TileFaeBower extends TileEntity
 
     /** Ticks until the next cycle (the menu's progress). */
     public int ticksToCycle() {
-        if (worldObj == null || sovereign() == null) return 0;
-        return (int) Math.max(0, lastCycle + FaeConfig.cycleTicks - worldObj.getTotalWorldTime());
+        if (worldObj == null) return 0;
+        int duration = FaeConfig.cycleTicks;
+        if (sovereign() == null) {
+            if (!com.valier.magic.fae.mirror.Mirror.available() || !MirrorRun.sovereign(inv[QUEEN])) return 0;
+            duration = com.valier.magic.fae.mirror.MirrorConfig.cycleTicks;
+        }
+        return (int) Math.max(0, lastCycle + duration - worldObj.getTotalWorldTime());
     }
 
     // ---- output
@@ -765,8 +769,20 @@ public class TileFaeBower extends TileEntity
     @Override
     public void closeInventory() {}
 
+    private boolean compatible(int i, ItemStack s) {
+        if (s == null || s.stackSize <= 0) return false;
+        if (i != QUEEN && i != MATE) return true;
+        ItemStack partner = inv[i == QUEEN ? MATE : QUEEN];
+        return partner == null || partner.getItem() == s.getItem();
+    }
+
+    public boolean mixedParents() {
+        return inv[QUEEN] != null && inv[MATE] != null && !compatible(MATE, inv[MATE]);
+    }
+
     @Override
     public boolean isItemValidForSlot(int i, ItemStack s) {
+        if (!compatible(i, s)) return false;
         Boolean mirrored = mirrorIsItemValid(i, s);
         if (mirrored != null) return mirrored;
         if (i == QUEEN) return ItemFae.is(s, ItemFae.HEIR) || ItemFae.is(s, ItemFae.SOVEREIGN);
@@ -775,9 +791,10 @@ public class TileFaeBower extends TileEntity
         return false;
     }
 
-    /** Whether {@code s} goes in the fuel slot (the Arcane Bower's shards). */
+    /** The Electric Bower has no item fuel. */
     public boolean fuelItem(ItemStack s) {
-        return false;
+        return kind() != ELECTRIC && s != null && s.stackSize > 0
+            && (batch(s) > 0 || (s.stackSize == 1 && s.getItem() instanceof com.valier.magic.energy.ember.IEmberItem));
     }
 
     static final int[] ALL_SLOTS = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 };
@@ -789,6 +806,7 @@ public class TileFaeBower extends TileEntity
 
     @Override
     public boolean canInsertItem(int i, ItemStack s, int side) {
+        if (!compatible(i, s)) return false;
         if (i == FUEL) return fuelItem(s);
         Boolean mirrored = mirrorIsItemValid(i, s);
         if (mirrored != null) return mirrored && (i == QUEEN ? inv[QUEEN] == null : i == MATE);
@@ -818,6 +836,7 @@ public class TileFaeBower extends TileEntity
         t.setInteger("Haunts", hauntMask);
         t.setInteger("Fancies", fancyMask);
         t.setInteger("Status", status);
+        if (kind() == PLAIN) t.setInteger("BowerWork", storedWork);
         t.setInteger("Worked", cyclesWorked);
         t.setInteger("Dust", dustMade);
         t.setInteger("Broods", broods);
@@ -845,7 +864,8 @@ public class TileFaeBower extends TileEntity
         lastCycle = t.getLong("LastCycle");
         hauntMask = t.hasKey("Haunts") ? t.getInteger("Haunts") : -1;
         fancyMask = t.hasKey("Fancies") ? t.getInteger("Fancies") : -1;
-        status = t.hasKey("Status") ? t.getInteger("Status") : EMPTY;
+        storedWork = Math.max(0, Math.min(ESSENCE_WORK, t.getInteger("BowerWork")));
+        status = t.hasKey("Status") ? t.getInteger("Status") & ~(HAUNT | FANCY | HOURS | WEATHER) : EMPTY;
         cyclesWorked = t.getInteger("Worked");
         dustMade = t.getInteger("Dust");
         broods = t.getInteger("Broods");

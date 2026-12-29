@@ -94,6 +94,9 @@ public class BlockFaeBower extends BlockContainer {
     public void breakBlock(World w, int x, int y, int z, Block b, int meta) {
         TileEntity te = w.getTileEntity(x, y, z);
         if (te instanceof TileFaeBower t && !w.isRemote) {
+            for (ItemStack pending : t.mirrorState().pending)
+                w.spawnEntityInWorld(new EntityItem(w, x + 0.5, y + 0.5, z + 0.5, pending));
+            t.mirrorState().pending.clear();
             for (int i = 0; i < t.getSizeInventory(); i++) {
                 ItemStack s = t.inv[i];
                 if (s == null) continue;
@@ -113,7 +116,13 @@ public class BlockFaeBower extends BlockContainer {
     @Override
     public int getComparatorInputOverride(World w, int x, int y, int z, int side) {
         TileEntity te = w.getTileEntity(x, y, z);
-        if (!(te instanceof TileFaeBower t) || t.sovereign() == null) return 0;
+        if (!(te instanceof TileFaeBower t)) return 0;
+        ItemStack current = t.getStackInSlot(TileFaeBower.QUEEN);
+        if (com.valier.magic.fae.mirror.Mirror.available() && MirrorRun.sovereign(current)) {
+            int full = Math.max(1, MirrorRun.health(current, true));
+            return Math.max(1, Math.min(15, MirrorRun.health(current, false) * 15 / full));
+        }
+        if (t.sovereign() == null) return 0;
         ItemStack q = t.getStackInSlot(TileFaeBower.QUEEN);
         int max = Math.max(1, com.valier.magic.fae.item.ItemFae.maxLife(q));
         return Math.max(1, Math.min(15, t.life() * 15 / max));

@@ -26,7 +26,12 @@ public final class FaeWaila {
     public static NBTTagCompound data(TileEntity te) {
         if (!(te instanceof TileFaeBower b)) return null;
         NBTTagCompound s = new NBTTagCompound();
+        if ((b.status & TileFaeBower.SPACE) != 0) s.setBoolean("Blocked", true);
         ItemStack q = b.getStackInSlot(TileFaeBower.QUEEN);
+        if (q != null) {
+            List<String> target = b.targetLines(b.targetIndex());
+            if (!target.isEmpty()) s.setString("Brood", target.get(0));
+        }
         if (com.valier.magic.fae.mirror.Mirror.available() && com.valier.magic.fae.mirror.MirrorFairies.isMirror(q)) {
             // A mirrored fairy: its name, life and the bee's own words for what stops it.
             s.setString("Mirror", q.getDisplayName());
@@ -35,7 +40,10 @@ public final class FaeWaila {
                 s.setInteger("Life", bee.getHealth());
                 s.setInteger("Max", bee.getMaxHealth());
             }
-            String err = com.valier.magic.fae.mirror.MirrorLogic.errorText(b.mirrorState());
+            String err = (b.status & TileFaeBower.NOFUEL) != 0
+                ? StatCollector.translateToLocal("valiermagic.fairy.home.feed" + b.kind())
+                : (b.status & TileFaeBower.SPACE) != 0 ? StatCollector.translateToLocal("valiermagic.fairy.home.clear")
+                : null;
             if (err != null) s.setString("Err", err);
             s.setInteger("Next", b.ticksToCycle() / 20);
             return s;
@@ -52,6 +60,11 @@ public final class FaeWaila {
 
     public static void lines(NBTTagCompound s, List<String> tip, boolean sneaking) {
         if (s == null) return;
+        if (s.hasKey("Brood")) tip.add(EnumChatFormatting.AQUA + s.getString("Brood"));
+        if (s.getBoolean("Blocked") && !s.hasKey("Sp") && !s.hasKey("Mirror")) {
+            tip.add(EnumChatFormatting.YELLOW + StatCollector.translateToLocal("valiermagic.fairy.home.clear"));
+            return;
+        }
         if (s.hasKey("Mirror")) {
             String l = EnumChatFormatting.GRAY + s.getString("Mirror");
             if (s.hasKey("Max")) l += ": " + StatCollector

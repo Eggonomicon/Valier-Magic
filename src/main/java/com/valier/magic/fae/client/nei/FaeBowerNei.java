@@ -78,8 +78,6 @@ public class FaeBowerNei extends FaeNeiPage {
                 .slot(FaeNei.heir(s), 120, 11, OTHER, WELL)
                 .slot(FaeNei.sprite(s, brood), 140, 11, OTHER, WELL);
             r.age = dust;
-            String weather = tr("valiermagic.nei.fae.weather." + Trait.WEATHERS[Trait.WEATHER.clamp(g.weather())]);
-            String hours = tr("valiermagic.fairy.cond.hours." + Trait.HOURS_KEYS[Trait.HOURS.clamp(g.hours())]);
             r.text = new FaeText(2, 30, 162, 9, 4, 0, false)
                 .para("", trf("valiermagic.nei.fae.bower.rate", FaeNei.num(FaeNei.dustPerCycle(s))), FaeText.TEXT)
                 .para(
@@ -88,7 +86,7 @@ public class FaeBowerNei extends FaeNeiPage {
                     FaeText.TEXT)
                 .para(
                     "",
-                    trf("valiermagic.nei.fae.bower.cycle", FaeNei.num(ticks / 20.0), ticks, hours, weather),
+                    trf("valiermagic.nei.fae.bower.cycle", FaeNei.num(ticks / 20.0), ticks),
                     FaeText.TEXT)
                 .done();
             out.add(r);

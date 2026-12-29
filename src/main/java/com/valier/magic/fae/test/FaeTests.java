@@ -150,6 +150,7 @@ public final class FaeTests {
             w.setBlock(x + 1, Y, z, Blocks.leaves, 0, 2);
             w.setBlock(x, Y, z, FaeContent.bower, 3, 3);
             TileEntity te = w.getTileEntity(x, Y, z);
+            if (te instanceof TileFaeBower b) b.setInventorySlotContents(TileFaeBower.FUEL, new ItemStack(com.valier.magic.embers.Content.shardEmber, 32));
             return te instanceof TileFaeBower b ? b : null;
         }
 
@@ -163,7 +164,7 @@ public final class FaeTests {
 
         int countDust(TileFaeBower b, FaeSpecies s) {
             int n = 0;
-            for (int i = TileFaeBower.OUT; i < TileFaeBower.SIZE; i++) {
+            for (int i = TileFaeBower.OUT; i < TileFaeBower.OUT_END; i++) {
                 ItemStack st = b.getStackInSlot(i);
                 if (st != null && st.getItem() == FaeContent.dust && st.getItemDamage() == s.index) n += st.stackSize;
             }
@@ -172,7 +173,7 @@ public final class FaeTests {
 
         List<ItemStack> young(TileFaeBower b) {
             List<ItemStack> out = new ArrayList<>();
-            for (int i = TileFaeBower.OUT; i < TileFaeBower.SIZE; i++) {
+            for (int i = TileFaeBower.OUT; i < TileFaeBower.OUT_END; i++) {
                 ItemStack st = b.getStackInSlot(i);
                 if (st != null && st.getItem() == FaeContent.fae) out.add(st);
             }
@@ -407,7 +408,7 @@ public final class FaeTests {
                     .pending() > 0,
                 "the Bower is on the fae clock");
             check(!b.canUpdate(), "the Bower never ticks");
-            check(b.hauntMask >= 0 && b.fancyMask >= 0, "haunt and fancy were looked at when placed");
+            check(b.looks == 0 && b.working(), "crowned without a habitat scan");
             done();
         }
     }
@@ -481,7 +482,7 @@ public final class FaeTests {
                 30);
             space = bower(x0 + 36, z0 + 4);
             reign(space, anywhere(FaeSpecies.SYLVAN), anywhere(FaeSpecies.SYLVAN), 30);
-            for (int i = TileFaeBower.OUT; i < TileFaeBower.SIZE; i++)
+            for (int i = TileFaeBower.OUT; i < TileFaeBower.OUT_END; i++)
                 space.setInventorySlotContents(i, new ItemStack(Blocks.dirt, 64));
             w.getWorldInfo()
                 .setRaining(true);
@@ -494,20 +495,12 @@ public final class FaeTests {
         public void tick(int t) {
             hold();
             if (phase == 0 && t >= CYCLE * 4) {
-                check(
-                    (haunt.status & TileFaeBower.HAUNT) != 0 && haunt.life() == 30,
-                    "outside its haunt it waits, unaged");
-                check((fancy.status & TileFaeBower.FANCY) != 0 && fancy.life() == 30, "without its fancy it waits");
-                check((hours.status & TileFaeBower.HOURS) != 0 && hours.life() == 30, "a night fae rests by day");
-                boolean rainHere = w.canLightningStrikeAt(weather.xCoord, weather.yCoord + 1, weather.zCoord);
-                if (rainHere) check(
-                    (weather.status & TileFaeBower.WEATHER) != 0 && weather.life() == 30,
-                    "a fair-weather fae waits out the rain");
-                else log("no rain falls on this biome: the weather check is skipped");
+                for (TileFaeBower b : new TileFaeBower[] { haunt, fancy, hours, weather }) {
+                    check(b.working() && b.life() < 30 && b.looks == 0, "magic replaces all habitat checks");
+                }
+                check(space.reserve() == 0 && space.getStackInSlot(TileFaeBower.FUEL).stackSize == 32,
+                    "no charge spent against a full output");
                 check((space.status & TileFaeBower.SPACE) != 0 && space.life() == 30, "with no room it waits");
-                // the fancy comes back: a leaf placed next to it, told through the block-change index
-                w.setBlock(x0 + 13, Y, z0 + 4, Blocks.leaves, 0, 2);
-                BowerIndex.changed(w, x0 + 13, Y, z0 + 4);
                 space.setInventorySlotContents(TileFaeBower.OUT, null);
                 w.getWorldInfo()
                     .setRaining(false);
@@ -519,7 +512,7 @@ public final class FaeTests {
             if (phase == 1 && t - mark >= CYCLE * 3) {
                 check(
                     fancy.working() && fancy.life() < 30,
-                    "a leaf placed near: it works again (" + fancy.status + ")");
+                    "no leaves required (" + fancy.status + ")");
                 check(space.life() < 30, "room again: it works again");
                 check(weather.life() < 30, "the rain stopped: it works again");
                 done();
@@ -555,7 +548,7 @@ public final class FaeTests {
             mate = anywhere(FaeSpecies.MEADOW);
             set(mate, Trait.LIFESPAN, 3);
             reign(b, sov, mate, 1);
-            b.hauntMask = 0; // no haunt's mutation may change the young here
+            b.target = "keep";
         }
 
         @Override
@@ -580,7 +573,7 @@ public final class FaeTests {
             check(same && pure, "1.9: every young has the same genome, both copies alike (no dice, nothing hidden)");
             check(
                 first != null && first.a[0] == FaeSpecies.SYLVAN.index,
-                "no mutation's condition holds (no haunt): the young keep the Sovereign's kind, Sylvan");
+                "Keep selects Sylvan");
             if (first != null)
                 for (Trait tr : new Trait[] { Trait.LIFESPAN, Trait.BROOD, Trait.GLAMOUR, Trait.REACH }) {
                     int a = sov.shown(tr), m = mate.shown(tr);
@@ -606,7 +599,7 @@ public final class FaeTests {
         }
     }
 
-    /** A mutation happens under its condition and not without it; the conditions themselves. */
+    /** Bower targets are unconditional. Also check legacy wild-cross helpers independently. */
     static final class Mutation extends Base {
 
         Mutation() {
@@ -639,7 +632,7 @@ public final class FaeTests {
             kept = bower(x0 + 40, z0 + 8);
             reign(chosen, anywhere(FaeSpecies.SYLVAN), anywhere(FaeSpecies.MEADOW), 1);
             reign(kept, anywhere(FaeSpecies.SYLVAN), anywhere(FaeSpecies.MEADOW), 1);
-            chosen.hauntMask = 1 << Haunt.EMBER.ordinal() | 1 << Haunt.MEADOW.ordinal();
+            chosen.hauntMask = 0;
             kept.hauntMask = 1 << Haunt.MEADOW.ordinal();
             chosen.stepTarget(1); // Petal -> Kindle
             kept.stepTarget(-1); // Petal -> keep
@@ -698,17 +691,11 @@ public final class FaeTests {
             check(
                 all(young(with), FaeSpecies.PETAL) && with.lastMutation == FaeSpecies.PETAL.index,
                 "in a meadow Sylvan x Meadow gave Petal young, every one");
-            check(all(young(chosen), FaeSpecies.KINDLE), "with Kindle chosen, in an ember land: every young is Kindle");
+            check(all(young(chosen), FaeSpecies.KINDLE), "with Kindle chosen, outside ember lands: every young is Kindle");
             check(
                 all(young(kept), FaeSpecies.SYLVAN) && kept.lastMutation < 0,
                 "with keep chosen, in a meadow: every young is Sylvan");
-            boolean any = false;
-            for (ItemStack st : young(without)) {
-                FaeGenome g = ItemFae.genome(st);
-                for (int s : new int[] { g.a[0], g.b[0] })
-                    if (s != FaeSpecies.SYLVAN.index && s != FaeSpecies.MEADOW.index) any = true;
-            }
-            check(!any && without.lastMutation < 0 && !young(without).isEmpty(), "in frozen land: no mutation");
+            check(all(young(without), FaeSpecies.PETAL), "the displayed default works even in frozen land");
             done();
         }
     }
@@ -723,12 +710,7 @@ public final class FaeTests {
         return true;
     }
 
-    /**
-     * 1.9: the powered Bowers. A Sylvan that can't work here (a frost land, a day Sovereign at night is not needed: its
-     * haunt alone stops a plain Bower) works in an Electric Bower with power and in an Arcane Bower with a shard; the
-     * Electric one with no power waits; a mutation needs its block under the Bower (netherrack for Kindle, grass for
-     * Petal) and not the land.
-     */
+    /** Different power inputs and substrates, identical breeding guarantees. */
     static final class Powered extends Base {
 
         Powered() {
@@ -776,7 +758,7 @@ public final class FaeTests {
                 ((com.valier.magic.fae.bower.TileFaeBowerElectric) b).eu = com.valier.magic.fae.bower.TileFaeBowerElectric
                     .capacity();
             if (arcane != null) {
-                arcane.target = ""; // the first: Petal, which needs grass under a powered Bower
+                arcane.target = ""; // the first choice is Petal
                 arcane.setInventorySlotContents(
                     TileFaeBower.FUEL,
                     new ItemStack(cpw.mods.fml.common.registry.GameRegistry.findItem("Thaumcraft", "ItemShard"), 1, 4));
@@ -788,8 +770,8 @@ public final class FaeTests {
             hold();
             if (t == CYCLE + 5) {
                 check(
-                    (plain.status & TileFaeBower.HAUNT) != 0 && plain.cyclesWorked == 0,
-                    "the plain Bower waits: wrong land");
+                    (plain.status & TileFaeBower.NOFUEL) != 0 && plain.cyclesWorked == 0,
+                    "the starter waits for magic");
                 check(
                     (dry.status & TileFaeBower.NOFUEL) != 0 && dry.cyclesWorked == 0,
                     "the Electric Bower with no EU waits");
@@ -812,8 +794,8 @@ public final class FaeTests {
             if (t < CYCLE * 3 + 15) return;
             check(all(young(kindle), FaeSpecies.KINDLE), "netherrack under the Electric Bower: every young is Kindle");
             check(
-                all(young(wrongBlock), FaeSpecies.SYLVAN),
-                "stone under it: no Kindle (the ember land isn't needed, its block is), the young keep Sylvan");
+                all(young(wrongBlock), FaeSpecies.KINDLE),
+                "Kindle is guaranteed even on stone");
             if (arcane != null)
                 check(all(young(arcane), FaeSpecies.PETAL), "grass under the Arcane Bower: Petal young");
             check(young(plain).isEmpty() && young(dry).isEmpty(), "the waiting Bowers left no young");
@@ -1212,6 +1194,7 @@ public final class FaeTests {
                 FaeGenome g = anywhere(FaeSpecies.byIndex(i % FaeSpecies.count()));
                 set(g, Trait.LIFESPAN, 4); // they outlive the step
                 ItemStack q = ItemFae.sovereign(g, g, true);
+                b.setInventorySlotContents(TileFaeBower.FUEL, new ItemStack(com.valier.magic.embers.Content.shardEmber, 32));
                 b.setInventorySlotContents(TileFaeBower.QUEEN, q);
                 b.lastCycle = now - rand.nextInt(550); // a base's Bowers, each at its own point in its cycle
                 all.add(b);

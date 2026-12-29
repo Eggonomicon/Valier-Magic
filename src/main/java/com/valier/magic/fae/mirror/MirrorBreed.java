@@ -10,7 +10,6 @@ import java.util.Map;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.oredict.OreDictionary;
@@ -44,10 +43,7 @@ import forestry.api.genetics.IMutationCondition;
  * the better parent, one step better when both are the same; the rest (flowers, effect) the Heir's, or after a
  * mutation the new species' own.
  * <p>
- * A mutation happens when the bee mod's own conditions hold (a plain Bower). In a powered Bower one block under it
- * stands in for them: the mutation's own block when it asks for one, else the block for its first climate, biome or
- * daytime condition (the table below). Conditions with no block (a dimension, a date, a research, a running machine)
- * are still checked as the bee mod wrote them.
+ * Targets available to a pair are guaranteed. This changes Bowers only.
  */
 public final class MirrorBreed {
 
@@ -100,40 +96,9 @@ public final class MirrorBreed {
         return p == null ? 0 : Math.max(0, ts.indexOf(p));
     }
 
-    /** Whether the target's mutation happens at the Bower now. */
+    /** Compatibility for callers of the old condition API. */
     public static boolean met(Target t, BowerHousing housing, IBeeGenome g0, IBeeGenome g1, boolean powered) {
-        if (t == null || t.mutation == null) return true;
-        IAllele a0 = g0.getPrimary(), a1 = (g1 == null ? g0 : g1).getPrimary();
-        if (g1 == null) g1 = g0;
-        if (!powered) {
-            try {
-                return t.mutation.getChance(housing, (IAlleleBeeSpecies) a0, (IAlleleBeeSpecies) a1, g0, g1) > 0;
-            } catch (RuntimeException e) {
-                return false;
-            }
-        }
-        List<IMutationCondition> cs = conditions(t.mutation);
-        if (cs == null) {
-            // Not Forestry's own mutation class: its conditions can't be read, so they are checked as they are.
-            try {
-                return t.mutation.getChance(housing, (IAlleleBeeSpecies) a0, (IAlleleBeeSpecies) a1, g0, g1) > 0;
-            } catch (RuntimeException e) {
-                return false;
-            }
-        }
-        World w = housing.getWorld();
-        net.minecraft.util.ChunkCoordinates c = housing.getCoordinates();
-        Catalyst cat = catalyst(cs);
-        if (cat != null && !cat.under(w, c.posX, c.posY, c.posZ)) return false;
-        for (IMutationCondition mc : cs) {
-            if (mappable(mc)) continue;
-            try {
-                if (mc.getChance(w, c.posX, c.posY, c.posZ, a0, a1, g0, g1, housing) <= 0) return false;
-            } catch (RuntimeException e) {
-                return false;
-            }
-        }
-        return true;
+        return t != null;
     }
 
     /** The block a powered Bower needs under it for this mutation (null: none). */

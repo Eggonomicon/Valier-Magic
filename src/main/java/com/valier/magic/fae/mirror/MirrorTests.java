@@ -124,13 +124,9 @@ public final class MirrorTests {
         }
 
         TileFaeBower bower(int x, int z) {
-            // vanilla flowers, cacti on sand, mushrooms: Forestry's common flower types
-            w.setBlock(x + 1, Y, z, Blocks.red_flower, 0, 2);
-            w.setBlock(x - 1, Y, z, Blocks.yellow_flower, 0, 2);
-            w.setBlock(x, Y - 1, z + 2, Blocks.sand, 0, 2);
-            w.setBlock(x, Y, z + 2, Blocks.cactus, 0, 2);
             w.setBlock(x, Y, z, FaeContent.bower, 3, 3);
             TileEntity te = w.getTileEntity(x, Y, z);
+            if (te instanceof TileFaeBower b) b.setInventorySlotContents(TileFaeBower.FUEL, new ItemStack(com.valier.magic.embers.Content.shardEmber, 32));
             return te instanceof TileFaeBower b ? b : null;
         }
 
@@ -368,7 +364,7 @@ public final class MirrorTests {
                 check(bee != null && bee.getMate() != null, "the Sovereign is a mated queen");
             }
             int heirs = 0, products = 0;
-            for (int i = TileFaeBower.OUT; i < TileFaeBower.SIZE; i++) {
+            for (int i = TileFaeBower.OUT; i < TileFaeBower.OUT_END; i++) {
                 ItemStack o = b.getStackInSlot(i);
                 if (o == null) continue;
                 if (MirrorFairies.isMirror(o) && o.getItemDamage() == MirrorFairies.HEIR) heirs++;
@@ -384,7 +380,7 @@ public final class MirrorTests {
                     "it worked " + b.mirrorState().cyclesWorked + " cycles on the clock");
                 check(b.getStackInSlot(TileFaeBower.QUEEN) == null, "the Sovereign's life ended and its slot is empty");
                 boolean sprite = false;
-                for (int i = TileFaeBower.OUT; i < TileFaeBower.SIZE; i++) {
+                for (int i = TileFaeBower.OUT; i < TileFaeBower.OUT_END; i++) {
                     ItemStack o = b.getStackInSlot(i);
                     if (MirrorFairies.isMirror(o) && o.getItemDamage() == MirrorFairies.SPRITE) sprite = true;
                 }
@@ -411,30 +407,31 @@ public final class MirrorTests {
         public void begin() {
             setUp();
             TileFaeBower b = bower(x0 + 8, z0 + 8);
-            BowerHousing h = new BowerHousing(b);
-            MirrorConfig.mutation = 4;
-            IAllele[] forest = BeeManager.beeRoot.getTemplate("forestry.speciesForest"),
-                meadows = BeeManager.beeRoot.getTemplate("forestry.speciesMeadows");
-            check(forest != null && meadows != null, "Forest and Meadows bees exist");
-            int common = 0, tries = 0;
-            for (int i = 0; i < 300 && common == 0; i++) {
-                IBee q = BeeManager.beeRoot.templateAsIndividual(forest);
-                q.mate(BeeManager.beeRoot.templateAsIndividual(meadows));
-                tries++;
-                IBee p = q.spawnPrincess(h);
-                if (p != null && "forestry.speciesCommon".equals(
-                    p.getGenome()
-                        .getPrimary()
-                        .getUID()))
-                    common++;
-                IBee[] ds = q.spawnDrones(h);
-                if (ds != null) for (IBee d : ds) if (d != null && "forestry.speciesCommon".equals(
-                    d.getGenome()
-                        .getPrimary()
-                        .getUID()))
-                    common++;
+            for (String choice : new String[] { "forestry.speciesCommon", "keep" }) {
+                b.target = choice;
+                b.setInventorySlotContents(TileFaeBower.QUEEN, MirrorFairies.pure(
+                    byUid("forestry.speciesForest"), MirrorFairies.HEIR));
+                b.setInventorySlotContents(TileFaeBower.MATE, MirrorFairies.pure(
+                    byUid("forestry.speciesMeadows"), MirrorFairies.SPRITE));
+                check(MirrorLogic.cycle(b), "crowns without flowers");
+                int worked = 0;
+                String wanted = choice.equals("keep") ? "forestry.speciesForest" : choice;
+                int heirs = 0, sprites = 0;
+                while (b.getStackInSlot(TileFaeBower.QUEEN) != null && ++worked <= 200) {
+                    MirrorLogic.cycle(b);
+                    for (int slot = TileFaeBower.OUT; slot < TileFaeBower.OUT_END; slot++) {
+                        ItemStack stack = b.getStackInSlot(slot);
+                        if (MirrorFairies.isMirror(stack)) {
+                            check(MirrorFairies.bee(stack).getGenome().getPrimary().getUID().equals(wanted),
+                                "all mirrored young match " + wanted);
+                            if (stack.getItemDamage() == MirrorFairies.HEIR) heirs++;
+                            else sprites += stack.stackSize;
+                        }
+                        if (stack != null) b.setInventorySlotContents(slot, null);
+                    }
+                }
+                check(heirs == 1 && sprites > 0, "one brood without retries for " + wanted);
             }
-            check(common > 0, "a Common fairy was bred from Forest and Meadows in " + tries + " broods");
             done();
         }
     }
@@ -502,12 +499,12 @@ public final class MirrorTests {
             }
             for (TileFaeBower b : bowers) MirrorLogic.cycle(b); // warm up (flower search)
             for (TileFaeBower b : bowers)
-                for (int i = TileFaeBower.OUT; i < TileFaeBower.SIZE; i++) b.setInventorySlotContents(i, null);
+                for (int i = TileFaeBower.OUT; i < TileFaeBower.OUT_END; i++) b.setInventorySlotContents(i, null);
             int rounds = 20;
             long t0 = System.nanoTime();
             for (int r = 0; r < rounds; r++) for (TileFaeBower b : bowers) {
                 MirrorLogic.cycle(b);
-                for (int i = TileFaeBower.OUT; i < TileFaeBower.SIZE; i++) b.setInventorySlotContents(i, null);
+                for (int i = TileFaeBower.OUT; i < TileFaeBower.OUT_END; i++) b.setInventorySlotContents(i, null);
             }
             double perCycleMs = (System.nanoTime() - t0) / 1e6 / (rounds * Math.max(1, bowers.size()));
             double perTick64 = perCycleMs * bowers.size() / Math.max(1, savedCycle);

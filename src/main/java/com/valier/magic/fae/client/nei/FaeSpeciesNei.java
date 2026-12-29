@@ -41,8 +41,7 @@ public class FaeSpeciesNei extends FaeNeiPage {
      * The traits shown as cells, in this order, the dust chance third (first-fit pairs a later short one up; this order
      * packs the 22 species into the fewest lines).
      */
-    static final Trait[] CELLS = { Trait.HOURS, Trait.LIFESPAN, null, Trait.GLAMOUR, Trait.WEATHER, Trait.BROOD,
-        Trait.REACH, Trait.FANCY, Trait.BOON };
+    static final Trait[] CELLS = { Trait.LIFESPAN, null, Trait.GLAMOUR, Trait.BROOD, Trait.REACH, Trait.BOON };
 
     @Override
     public TemplateRecipeHandler newInstance() {
@@ -121,7 +120,7 @@ public class FaeSpeciesNei extends FaeNeiPage {
                     trf("valiermagic.nei.fae.dust.chance", FaeNei.percent(s.dustChance)) }
                 : new String[] { trait.localName() + ":", trait.alleleName(g.shown(trait)) });
         t.cells(cells);
-        t.para(Trait.HAUNT.localName() + ":", haunt(g), FaeText.TEXT);
+        t.para("", tr("valiermagic.nei.fae.home"), FaeText.DIM);
         return t.done();
     }
 

@@ -13,13 +13,7 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.aspects.IAspectContainer;
 
-/**
- * The Arcane Bower (1.9): a Bower run on Thaumcraft's primal magic. It ignores the fae's needs (as the Electric Bower
- * does) and burns one primal shard (Aer, Terra, Ignis, Aqua, Ordo or Perditio, in its shard slot) for every
- * {@link FaeConfig#arcaneShardCycles} cycles; with no shard it drinks {@link FaeConfig#arcaneEssentia} primal essentia
- * a cycle from jars (any essentia container) touching it. Fuel is taken only when a cycle comes: it never ticks.
- * Mutations need their block under it ({@code genetics.Catalyst}).
- */
+/** Item magic first. A ring of four aspect containers on the same level adds diagonal infusion. */
 public class TileFaeBowerArcane extends TileFaeBower {
 
     /** Cycles left on the shard burning now. */
@@ -52,59 +46,54 @@ public class TileFaeBowerArcane extends TileFaeBower {
     }
 
     @Override
-    public boolean fuelItem(ItemStack s) {
-        return isPrimalShard(s);
+    public int reserve() {
+        return shardCycles;
+    }
+
+    @Override
+    protected void reserve(int cycles) {
+        shardCycles = cycles;
     }
 
     @Override
     public boolean fuel(boolean take) {
-        if (shardCycles > 0) {
-            if (take) {
-                shardCycles--;
-                saveDirty();
-            }
-            return true;
+        if (super.fuel(take)) return true;
+        if (worldObj == null || FaeConfig.arcaneEssentia <= 0) return false;
+        // Prefer an ordinary touching container. Never load an absent chunk to find a jar.
+        int cost = FaeConfig.arcaneEssentia;
+        for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
+            if (draw(jar(d.offsetX, d.offsetY, d.offsetZ), cost, take)) return true;
         }
-        ItemStack f = inv[FUEL];
-        if (isPrimalShard(f)) {
-            if (take) {
-                if (--f.stackSize <= 0) inv[FUEL] = null;
-                shardCycles = Math.max(1, FaeConfig.arcaneShardCycles) - 1;
-                saveDirty();
-            }
-            return true;
+        for (int i = 0; i < 4; i++) if (corner(i) == null) return false;
+        for (int i = 0; i < 4; i++) {
+            if (draw(corner((cyclesWorked + i) & 3), Math.max(1, cost / 2), take)) return true;
         }
-        int need = FaeConfig.arcaneEssentia;
-        if (need <= 0 || worldObj == null) return false;
-        if (essentia(need, false) < need) return false;
-        if (take) {
-            essentia(need, true);
-            saveDirty();
-        }
-        return true;
+        return false;
     }
 
-    /** Primal essentia in the containers touching it (up to {@code need}); with {@code take}, drawn out. */
-    int essentia(int need, boolean take) {
-        int got = 0;
-        for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
-            int x = xCoord + d.offsetX, y = yCoord + d.offsetY, z = zCoord + d.offsetZ;
-            if (!worldObj.blockExists(x, y, z)) continue;
-            TileEntity te = worldObj.getTileEntity(x, y, z);
-            if (!(te instanceof IAspectContainer c)) continue;
-            AspectList al = c.getAspects();
-            if (al == null) continue;
-            for (Aspect a : PRIMALS) {
-                int have = al.getAmount(a);
-                while (have > 0 && got < need) {
-                    if (take && !c.takeFromContainer(a, 1)) break;
-                    have--;
-                    got++;
-                }
-                if (got >= need) return got;
+    private IAspectContainer corner(int i) {
+        return jar((i & 1) == 0 ? -1 : 1, 0, (i & 2) == 0 ? -1 : 1);
+    }
+
+    private IAspectContainer jar(int dx, int dy, int dz) {
+        int x = xCoord + dx, y = yCoord + dy, z = zCoord + dz;
+        if (!worldObj.blockExists(x, y, z)) return null;
+        TileEntity te = worldObj.getTileEntity(x, y, z);
+        return te instanceof IAspectContainer c ? c : null;
+    }
+
+    /** One atomic debit. A refusing jar never grants a free work cycle or spends another jar's share. */
+    static boolean draw(IAspectContainer jar, int need, boolean take) {
+        if (jar == null || need < 1) return false;
+        AspectList contents = jar.getAspects();
+        if (contents == null) return false;
+        for (Aspect a : PRIMALS) {
+            if (contents.getAmount(a) >= need && (!take || jar.takeFromContainer(a, need))) {
+                if (take && jar instanceof TileEntity te) te.markDirty();
+                return true;
             }
         }
-        return got;
+        return false;
     }
 
     @Override

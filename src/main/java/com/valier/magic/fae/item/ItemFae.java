@@ -25,9 +25,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * crowned with). The genes are in NBT ({@link FaeGenome#TAG}); a Sovereign also keeps its mate's genes and its life.
  * Until a Fairy Lens reads it ({@code Read}) only its species shows.
  * <p>
- * Drawn in three passes from shared drawings (the design's "one fae drawn per body type, tinted, with wing patterns"):
- * the species' wing pattern tinted its wing colour, its body type tinted its body colour, and the caste's untinted mark
- * (a crown, a circlet, or none) on top. Sprites stack; Heirs and Sovereigns don't.
+ * Full-colour species wings, portrait and caste badge. The species key matches its flying model.
+ * Sprite stacks and the existing genome and damage values are unchanged.
  */
 public class ItemFae extends Item {
 
@@ -140,6 +139,8 @@ public class ItemFae extends Item {
         if (st.getItemDamage() == SOVEREIGN) lines.add(
             EnumChatFormatting.GRAY + StatCollector
                 .translateToLocalFormatted("valiermagic.fairy.tip.life", life(st), Math.max(1, maxLife(st))));
+        lines.add(EnumChatFormatting.AQUA + StatCollector.translateToLocal(
+            "valiermagic.fairy.home." + CASTES[Math.max(0, Math.min(2, st.getItemDamage()))]));
         if (!isRead(st)) {
             lines.add(EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("valiermagic.fairy.tip.unread"));
             return;
@@ -163,7 +164,7 @@ public class ItemFae extends Item {
         }
     }
 
-    // ---- drawing: wings (tinted), body (tinted), caste mark
+    // ---- drawing: species wings, portrait, caste badge
     @Override
     @SideOnly(Side.CLIENT)
     public boolean requiresMultipleRenderPasses() {
@@ -178,13 +179,14 @@ public class ItemFae extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister reg) {
-        bodies = new IIcon[FaeSpecies.BODIES.length];
-        wings = new IIcon[FaeSpecies.WINGS.length];
+        bodies = new IIcon[FaeSpecies.count()];
+        wings = new IIcon[FaeSpecies.count()];
         marks = new IIcon[CASTES.length];
-        for (int i = 0; i < bodies.length; i++)
-            bodies[i] = reg.registerIcon("valiermagic:fairy/body_" + FaeSpecies.BODIES[i]);
-        for (int i = 0; i < wings.length; i++)
-            wings[i] = reg.registerIcon("valiermagic:fairy/wings_" + FaeSpecies.WINGS[i]);
+        for (FaeSpecies species : FaeSpecies.all()) {
+            String root = "valiermagic:fairy/portraits/" + com.valier.magic.fae.look.FairyLook.of(species).key;
+            wings[species.index] = reg.registerIcon(root + "_wings");
+            bodies[species.index] = reg.registerIcon(root + "_body");
+        }
         for (int i = 0; i < marks.length; i++) marks[i] = reg.registerIcon("valiermagic:fairy/mark_" + CASTES[i]);
         itemIcon = bodies[0];
     }
@@ -199,8 +201,8 @@ public class ItemFae extends Item {
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(ItemStack st, int pass) {
         FaeSpecies s = shownSpecies(st);
-        if (pass == 0) return wings[Math.max(0, Math.min(wings.length - 1, s.wings))];
-        if (pass == 1) return bodies[Math.max(0, Math.min(bodies.length - 1, s.body))];
+        if (pass == 0) return wings[s.index];
+        if (pass == 1) return bodies[s.index];
         return marks[Math.max(0, Math.min(2, st.getItemDamage()))];
     }
 
@@ -215,8 +217,6 @@ public class ItemFae extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack st, int pass) {
-        FaeSpecies s = shownSpecies(st);
-        return pass == 0 ? FaeSpecies.lighten(s.wingColor, 1.4)
-            : pass == 1 ? FaeSpecies.lighten(s.bodyColor, 1.5) : 0xFFFFFF;
+        return 0xFFFFFF;
     }
 }

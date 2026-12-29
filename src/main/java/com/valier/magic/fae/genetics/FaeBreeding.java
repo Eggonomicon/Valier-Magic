@@ -12,9 +12,7 @@ import com.valier.magic.fae.FaeConfig;
  * the Sprites) has the same genome, with both copies alike, so nothing is hidden:
  * <ul>
  * <li>Species: the Bower's target. A pair with mutations offers each result, plus "keep" (the Sovereign's own
- * species); the first result is the default. A mutation happens when its condition is met as the young are left (in a
- * powered Bower: when its {@link Catalyst} block is under the Bower); otherwise the young keep the Sovereign's
- * species.</li>
+ * species); the first result is the default. Every child has the displayed species.</li>
  * <li>Lifespan, glamour, brood, reach and weather: the better of the two parents; when both are the same, one step
  * better ({@link FaeConfig#equalStep}), up to the trait's best.</li>
  * <li>Haunt, hours, boon and fancy: the Sovereign's; after a mutation, the new species' own.</li>
@@ -78,19 +76,9 @@ public final class FaeBreeding {
         return p == null ? 0 : Math.max(0, ts.indexOf(p));
     }
 
-    /**
-     * Whether the target's mutation happens at the Bower: its condition (a plain Bower) or its block under the Bower
-     * (a powered one). Keep always "happens".
-     */
+    /** Retained for callers using the old signature. Only the pair determines available targets. */
     public static boolean met(Target t, FaeMutations.Place place, boolean powered) {
-        if (t == null || t.mutation == null) return true;
-        if (place == null) return false;
-        if (powered) {
-            Catalyst c = Catalyst.forCondition(t.mutation.condition);
-            if (c != null) return c.under(place.world, place.x, place.y, place.z);
-            // Conditions with no block (anywhere, backlash) are checked as they are.
-        }
-        return t.mutation.condition.met(place);
+        return t != null;
     }
 
     /** The young's genome: {@code species} with the traits as the class comment says. */
@@ -112,17 +100,8 @@ public final class FaeBreeding {
         return t.clamp(v);
     }
 
-    /** For WAILA and the Lens: "Petal" or "Petal (needs: Block of Lapis under)". */
     public static String describe(Target t, boolean powered) {
-        if (t == null) return "";
-        String n = t.species.localName();
-        if (t.mutation == null) return n;
-        String need;
-        Catalyst c = powered ? Catalyst.forCondition(t.mutation.condition) : null;
-        if (c != null) need = net.minecraft.util.StatCollector
-            .translateToLocalFormatted("valiermagic.fairy.target.under", c.displayName());
-        else need = t.mutation.condition.describe();
-        return n + " (" + need + ")";
+        return t == null ? "" : t.species.localName();
     }
 
     /** A place for the checks, from a Bower's world and spot. */

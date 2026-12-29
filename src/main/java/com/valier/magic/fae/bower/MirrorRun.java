@@ -37,7 +37,10 @@ final class MirrorRun {
         }
         if (b.lastCycle <= 0 || b.lastCycle > now) b.lastCycle = now;
         long due = b.lastCycle + cyc;
-        if (now < due) return due;
+        if (now < due) {
+            finish(b, st, false);
+            return due;
+        }
         long missed = (now - b.lastCycle) / cyc;
         b.lastCycle += missed * cyc;
         int n = (int) Math.min(missed, 1L + Math.max(0, MirrorConfig.catchUpCycles));
@@ -47,15 +50,18 @@ final class MirrorRun {
             if (!st.error.isEmpty()) break;
         }
         finish(b, st, changed);
-        if (sovereign(b.inv[TileFaeBower.QUEEN])) return b.lastCycle + cyc;
+        if (!st.pending.isEmpty() || sovereign(b.inv[TileFaeBower.QUEEN])) return b.lastCycle + cyc;
         return 0;
     }
 
     private static void finish(TileFaeBower b, MirrorState st, boolean changed) {
         boolean sov = sovereign(b.inv[TileFaeBower.QUEEN]);
-        int bits = !sov && !MirrorFairies.isMirror(b.inv[TileFaeBower.QUEEN]) ? TileFaeBower.EMPTY
-            : !sov ? TileFaeBower.EMPTY : bits(st.error);
-        b.mirrorWorking = sov && st.error.isEmpty();
+        int bits = !st.pending.isEmpty() ? TileFaeBower.SPACE : !sov ? TileFaeBower.EMPTY : bits(st.error);
+        if (sov && st.pending.isEmpty()) {
+            bits = b.mirrorHasSpace() ? 0 : TileFaeBower.SPACE;
+            if (!b.fuel(false)) bits |= TileFaeBower.NOFUEL;
+        }
+        b.mirrorWorking = sov && bits == 0;
         b.setStatus(bits);
         if (changed) b.mirrorChanged();
     }
@@ -108,20 +114,15 @@ final class MirrorRun {
         return com.valier.magic.fae.mirror.MirrorBreed.index(targets(b), b.target);
     }
 
-    static boolean targetMet(TileFaeBower b) {
-        forestry.api.apiculture.IBeeGenome[] p = pair(b);
-        if (p == null) return false;
-        com.valier.magic.fae.mirror.MirrorBreed.Target t = com.valier.magic.fae.mirror.MirrorBreed.pick(
-            com.valier.magic.fae.mirror.MirrorBreed.targets(p[0].getPrimary(), p[1] == null ? null : p[1].getPrimary()),
-            b.target);
-        return com.valier.magic.fae.mirror.MirrorBreed
-            .met(t, com.valier.magic.fae.mirror.MirrorLogic.housingOf(b), p[0], p[1], b.powered());
+    static int health(ItemStack stack, boolean max) {
+        forestry.api.apiculture.IBee bee = MirrorFairies.bee(stack);
+        return bee == null ? 0 : max ? bee.getMaxHealth() : bee.getHealth();
     }
 
     static java.util.List<ItemStack> targetIcons(TileFaeBower b) {
         java.util.List<ItemStack> out = new java.util.ArrayList<>();
         for (com.valier.magic.fae.mirror.MirrorBreed.Target t : targets(b))
-            out.add(MirrorFairies.pure(t.species, MirrorFairies.SPRITE));
+            out.add(MirrorFairies.pure(t.species, MirrorFairies.HEIR));
         return out;
     }
 
@@ -134,18 +135,6 @@ final class MirrorRun {
             net.minecraft.util.StatCollector.translateToLocalFormatted(
                 t.mutation == null ? "valiermagic.fairy.target.keep" : "valiermagic.fairy.target.breed",
                 t.species.getName()));
-        if (t.mutation != null) {
-            com.valier.magic.fae.genetics.Catalyst c = b.powered()
-                ? com.valier.magic.fae.mirror.MirrorBreed.catalyst(t.mutation)
-                : null;
-            if (c != null) out.add(
-                net.minecraft.util.StatCollector
-                    .translateToLocalFormatted("valiermagic.fairy.target.under", c.displayName()));
-            else out.add(
-                net.minecraft.util.StatCollector.translateToLocal(
-                    b.powered() ? "valiermagic.fairy.target.bee_powered" : "valiermagic.fairy.target.bee"));
-            for (String sc : t.mutation.getSpecialConditions()) out.add("\u00a77" + sc);
-        }
         return out;
     }
 }

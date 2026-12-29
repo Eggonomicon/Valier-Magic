@@ -33,8 +33,7 @@ public class ContainerFaeBower extends Container {
 
     public final TileFaeBower bower;
     private int sentLife = -1, sentMax = -1, sentLeft = -1, sentStatus = -1, sentTarget = -1, sentMet = -1,
-        sentFuel = -1, metAge;
-    private boolean met;
+        sentFuel = -1;
     @SideOnly(Side.CLIENT)
     public int life, maxLife, left, status, target, metNow, fuel;
 
@@ -44,7 +43,7 @@ public class ContainerFaeBower extends Container {
         addSlotToContainer(new Filtered(bower, TileFaeBower.MATE, MATE_X, MATE_Y));
         for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++)
             addSlotToContainer(new Output(bower, TileFaeBower.OUT + c + r * 3, OUT_X + c * 18, OUT_Y + r * 18));
-        if (bower.kind() == TileFaeBower.ARCANE)
+        if (bower.kind() != TileFaeBower.ELECTRIC)
             addSlotToContainer(new Filtered(bower, TileFaeBower.FUEL, FUEL_X, FUEL_Y));
         own = inventorySlots.size();
         for (int r = 0; r < 3; r++)
@@ -93,12 +92,11 @@ public class ContainerFaeBower extends Container {
         int l = bower.sovereign() == null ? 0 : bower.life(), m = ItemFae.maxLife(q), left = bower.ticksToCycle(),
             st = bower.status;
         int tg = bower.targetIndex();
-        // The condition (or block under) is looked at every two seconds while the menu is open, not every tick.
-        if (metAge-- <= 0) {
-            metAge = 40;
-            met = bower.targetMet();
+        if (com.valier.magic.fae.mirror.Mirror.available() && MirrorRun.sovereign(q)) {
+            l = MirrorRun.health(q, false);
+            m = MirrorRun.health(q, true);
         }
-        int mt = met ? 1 : 0;
+        int mt = bower.targetMet() ? 1 : 0;
         int fu = fuelShown();
         for (Object o : crafters) {
             ICrafting c = (ICrafting) o;
@@ -138,7 +136,7 @@ public class ContainerFaeBower extends Container {
         if (bower instanceof TileFaeBowerElectric e)
             return (int) Math.min(Short.MAX_VALUE, e.eu * 100 / Math.max(1, TileFaeBowerElectric.perCycle()));
         if (bower instanceof TileFaeBowerArcane a) return Math.min(Short.MAX_VALUE, a.shardCycles);
-        return 0;
+        return bower.storedWork;
     }
 
     /** The target buttons (sent by the client as an enchant click). */
@@ -146,7 +144,6 @@ public class ContainerFaeBower extends Container {
     public boolean enchantItem(EntityPlayer p, int id) {
         if (id == BUTTON_NEXT || id == BUTTON_BACK) {
             bower.stepTarget(id == BUTTON_NEXT ? 1 : -1);
-            metAge = 0;
             return true;
         }
         return false;
@@ -156,7 +153,10 @@ public class ContainerFaeBower extends Container {
     @SideOnly(Side.CLIENT)
     public double progress() {
         int c = Math.max(1, FaeConfig.cycleTicks);
-        return maxLife <= 0 ? 0 : Math.max(0, Math.min(1, 1 - left / (double) c));
+        if (com.valier.magic.fae.mirror.Mirror.available()
+            && MirrorRun.sovereign(bower.getStackInSlot(TileFaeBower.QUEEN)))
+            c = Math.max(1, com.valier.magic.fae.mirror.MirrorConfig.cycleTicks);
+        return maxLife <= 0 || (status & TileFaeBower.STOPS) != 0 ? 0 : Math.max(0, Math.min(1, 1 - left / (double) c));
     }
 
     @Override
@@ -166,9 +166,9 @@ public class ContainerFaeBower extends Container {
         ItemStack stack = slot.getStack(), copy = stack.copy();
         if (index < own) {
             if (!mergeItemStack(stack, own, own + 36, true)) return null;
-        } else if (ItemFae.is(stack, ItemFae.HEIR) || ItemFae.is(stack, ItemFae.SOVEREIGN)) {
+        } else if (bower.isItemValidForSlot(TileFaeBower.QUEEN, stack)) {
             if (bower.getStackInSlot(TileFaeBower.QUEEN) != null || !mergeItemStack(stack, 0, 1, false)) return null;
-        } else if (ItemFae.is(stack, ItemFae.SPRITE)) {
+        } else if (bower.isItemValidForSlot(TileFaeBower.MATE, stack)) {
             if (!mergeItemStack(stack, 1, 2, false)) return null;
         } else if (own > TileFaeBower.FUEL && bower.fuelItem(stack)) {
             if (!mergeItemStack(stack, TileFaeBower.FUEL, TileFaeBower.FUEL + 1, false)) return null;

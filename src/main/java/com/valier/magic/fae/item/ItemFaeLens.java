@@ -95,6 +95,13 @@ public class ItemFaeLens extends Item {
     public static List<String> readBower(TileFaeBower b) {
         List<String> out = new ArrayList<>();
         out.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal("tile.valiermagic.fairy_bower.name"));
+        ItemStack resident = b.getStackInSlot(TileFaeBower.QUEEN);
+        if ((b.status & TileFaeBower.SPACE) != 0 || (com.valier.magic.fae.mirror.Mirror.available()
+            && com.valier.magic.fae.mirror.MirrorFairies.isMirror(resident))) {
+            com.valier.magic.fae.compat.FaeWaila.lines(com.valier.magic.fae.compat.FaeWaila.data(b), out, true);
+            return out;
+        }
+        out.addAll(b.targetLines(b.targetIndex()));
         if (b.sovereign() == null) {
             out.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("valiermagic.fairy.lens.no_sovereign"));
             return out;
@@ -173,7 +180,7 @@ public class ItemFaeLens extends Item {
         int cost = te instanceof TileFaeBower ? FaeConfig.lensFaeCost
             : FaeApi.hasBacklash() ? FaeConfig.lensBacklashCost : 0;
         if (!pay(lens, cost, p)) return;
-        if (te instanceof TileFaeBower b && b.getStackInSlot(TileFaeBower.QUEEN) != null)
+        if (te instanceof TileFaeBower b && ItemFae.is(b.getStackInSlot(TileFaeBower.QUEEN), ItemFae.SOVEREIGN))
             ItemFae.setRead(b.getStackInSlot(TileFaeBower.QUEEN));
         say(p, readBlock(w, x, y, z));
     }

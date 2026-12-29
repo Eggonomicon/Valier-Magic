@@ -110,8 +110,12 @@ public final class BowerHousing implements IBeeHousing, IBeeHousingInventory {
             .getBiomeGenForCoords(host.mirrorX(), host.mirrorZ());
     }
 
+    forestry.api.apiculture.IAlleleBeeSpecies resident;
+
     @Override
+
     public EnumTemperature getTemperature() {
+        if (resident != null) return resident.getTemperature();
         if (BiomeGenBase.hell != null && getBiome() == BiomeGenBase.hell) return EnumTemperature.HELLISH;
         return EnumTemperature.getFromValue(
             ForestryAPI.climateManager
@@ -120,6 +124,7 @@ public final class BowerHousing implements IBeeHousing, IBeeHousingInventory {
 
     @Override
     public EnumHumidity getHumidity() {
+        if (resident != null) return resident.getHumidity();
         return EnumHumidity.getFromValue(
             ForestryAPI.climateManager.getHumidity(host.mirrorWorld(), host.mirrorX(), host.mirrorY(), host.mirrorZ()));
     }

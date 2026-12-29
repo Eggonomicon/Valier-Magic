@@ -65,13 +65,23 @@ public final class FaeRecipes {
             'L',
             "logWood",
             'T',
-            "treeLeaves",
+            new ItemStack(net.minecraft.init.Blocks.glass),
             'B',
             "ingotBronze",
             'D',
             "ingotDawnstone",
             'P',
             "plankWood");
+        // Rebuild only an ordinary line from its own dust. Higher kinds still require a cross.
+        for (FaeSpecies base : new FaeSpecies[] { FaeSpecies.SYLVAN, FaeSpecies.MEADOW,
+            FaeSpecies.RIME, FaeSpecies.BRINE }) {
+            for (int caste : new int[] { 1, 2 }) {
+                ItemStack result = com.valier.magic.fae.item.ItemFae.make(caste, base.template(), false);
+                if (caste == com.valier.magic.fae.item.ItemFae.HEIR)
+                    shaped(result, "N", "D", 'N', "nuggetDawnstone", 'D', FaeContent.dust(base, 1));
+                else shaped(result, "ND", 'N', "nuggetDawnstone", 'D', FaeContent.dust(base, 1));
+            }
+        }
         // 1.9: the powered Bowers, each made from a Fairy Bower.
         if (FaeContent.bowerArcane != null) {
             net.minecraft.item.Item shard = GameRegistry.findItem("Thaumcraft", "ItemShard");

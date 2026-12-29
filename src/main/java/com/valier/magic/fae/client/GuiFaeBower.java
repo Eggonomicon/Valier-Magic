@@ -82,12 +82,24 @@ public final class GuiFaeBower extends GuiContainer {
 
     private java.util.List<net.minecraft.item.ItemStack> icons;
     private long iconsAt = -1;
+    private List<String> shownTarget;
+    private int shownIndex;
+
+    private List<String> shownTarget() {
+        icons();
+        if (shownTarget == null || shownIndex != menu.target) {
+            shownTarget = menu.bower.targetLines(menu.target);
+            shownIndex = menu.target;
+        }
+        return shownTarget;
+    }
 
     /** The target choices' icons, worked out at most once a tick (bee fairies build a stack for each). */
     java.util.List<net.minecraft.item.ItemStack> icons() {
         long now = mc.theWorld == null ? 0 : mc.theWorld.getTotalWorldTime();
         if (icons == null || now != iconsAt) {
             icons = menu.bower.targetIcons();
+            shownTarget = null;
             iconsAt = now;
         }
         return icons;
@@ -101,7 +113,7 @@ public final class GuiFaeBower extends GuiContainer {
     /** The target button: the chosen species' icon above the arrow, with a bar under it (green: it will happen now). */
     void drawTarget(int x, int y, int mouseX, int mouseY) {
         java.util.List<net.minecraft.item.ItemStack> icons = icons();
-        if (icons.size() < 2) return; // nothing to choose
+        if (icons.isEmpty()) return;
         int tx = x + ContainerFaeBower.TARGET_X, ty = y + ContainerFaeBower.TARGET_Y;
         boolean hover = mouseX >= tx && mouseX < tx + 16 && mouseY >= ty && mouseY < ty + 16;
         drawRect(tx - 1, ty - 1, tx + 17, ty + 17, hover ? 0x60FFFFFF : 0x30000000);
@@ -124,15 +136,14 @@ public final class GuiFaeBower extends GuiContainer {
         return mx >= ContainerFaeBower.TARGET_X && mx < ContainerFaeBower.TARGET_X + 16
             && my >= ContainerFaeBower.TARGET_Y
             && my < ContainerFaeBower.TARGET_Y + 16
-            && icons().size() > 1;
+            && !icons().isEmpty();
     }
 
     @Override
     protected void mouseClicked(int mouseX, int mouseY, int button) {
-        if (overTarget(mouseX - guiLeft, mouseY - guiTop) && (button == 0 || button == 1)) {
+        if (icons().size() > 1 && overTarget(mouseX - guiLeft, mouseY - guiTop) && (button == 0 || button == 1)) {
             int id = button == 0 ? ContainerFaeBower.BUTTON_NEXT : ContainerFaeBower.BUTTON_BACK;
             mc.playerController.sendEnchantPacket(inventorySlots.windowId, id);
-            menu.target += button == 0 ? 1 : -1; // shown at once; the server's value follows
             mc.getSoundHandler()
                 .playSound(
                     net.minecraft.client.audio.PositionedSoundRecord
@@ -151,21 +162,27 @@ public final class GuiFaeBower extends GuiContainer {
             (xSize - fontRendererObj.getStringWidth(title)) / 2,
             4,
             com.valier.magic.client.UiTheme.title);
-        fontRendererObj.drawString(
-            StatCollector.translateToLocal("container.inventory"),
-            8,
-            ySize - 94,
+        String hint;
+        if ((menu.status & TileFaeBower.SPACE) != 0) hint = "clear";
+        else if (menu.bower.mixedParents()) hint = "mixed";
+        else if (!hasSovereign()) hint = "pair";
+        else if ((menu.status & TileFaeBower.NOFUEL) != 0) hint = "feed" + menu.bower.kind();
+        else hint = "running";
+        String line = StatCollector.translateToLocal("valiermagic.fairy.home." + hint);
+        if ("running".equals(hint)) {
+            List<String> child = shownTarget();
+            if (!child.isEmpty()) line = child.get(0);
+        }
+        fontRendererObj.drawString(fontRendererObj.trimStringToWidth(line, 159), 8, 74,
             com.valier.magic.client.UiTheme.plain);
         int mx = mouseX - guiLeft, my = mouseY - guiTop;
         List<String> tip = new ArrayList<>();
         if (overTarget(mx, my)) {
-            tip.addAll(menu.bower.targetLines(menu.target));
+            tip.addAll(shownTarget());
             int n = icons().size();
             int i = Math.floorMod(menu.target, Math.max(1, n));
-            if (i < n - 1) tip.add(
-                StatCollector.translateToLocal(
-                    menu.metNow != 0 ? "valiermagic.fairy.target.now" : "valiermagic.fairy.target.not"));
-            tip.add(StatCollector.translateToLocalFormatted("valiermagic.fairy.target.click", i + 1, n));
+            tip.add(StatCollector.translateToLocal(n == 1 ? "valiermagic.fairy.target.only" : "valiermagic.fairy.target.now"));
+            if (n > 1) tip.add(StatCollector.translateToLocalFormatted("valiermagic.fairy.target.click", i + 1, n));
         }
         if (hasSovereign()) {
             boolean powered = menu.bower.powered();
@@ -192,6 +209,10 @@ public final class GuiFaeBower extends GuiContainer {
                 && my >= RESTLESS_Y
                 && my < RESTLESS_Y + 10) tip.add(StatCollector.translateToLocal("valiermagic.fairy.lamp.restless"));
         }
+        if (menu.own > TileFaeBower.FUEL && mx >= ContainerFaeBower.FUEL_X
+            && mx < ContainerFaeBower.FUEL_X + 16 && my >= ContainerFaeBower.FUEL_Y
+            && my < ContainerFaeBower.FUEL_Y + 16 && menu.bower.getStackInSlot(TileFaeBower.FUEL) == null)
+            tip.addAll(fuelLines());
         if (!tip.isEmpty()) drawHoveringText(tip, mx, my, fontRendererObj);
     }
 
@@ -199,7 +220,13 @@ public final class GuiFaeBower extends GuiContainer {
     List<String> fuelLines() {
         List<String> out = new ArrayList<>();
         boolean stopped = (menu.status & TileFaeBower.NOFUEL) != 0;
-        if (menu.bower.kind() == TileFaeBower.ELECTRIC) {
+        if (menu.bower.kind() != TileFaeBower.ELECTRIC)
+            out.add(StatCollector.translateToLocal("valiermagic.fairy.home.options"));
+        if (menu.bower.kind() == TileFaeBower.PLAIN) {
+            out.add(StatCollector.translateToLocal("valiermagic.fairy.home.items"));
+            out.add(StatCollector.translateToLocalFormatted("valiermagic.fairy.home.reserve", menu.fuel,
+                TileFaeBower.SHARD_WORK));
+        } else if (menu.bower.kind() == TileFaeBower.ELECTRIC) {
             out.add(StatCollector.translateToLocal("valiermagic.fairy.lamp.power." + (stopped ? "stopped" : "ok")));
             out.add(
                 StatCollector.translateToLocalFormatted(
