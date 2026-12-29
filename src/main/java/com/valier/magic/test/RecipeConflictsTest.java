@@ -100,6 +100,25 @@ public final class RecipeConflictsTest extends SelfTestStep {
             ourGrids.add(g);
         }
         craftOurs = ours.size();
+        ourFilled = new int[craftOurs];
+        for (int k = 0; k < craftOurs; k++) ourFilled[k] = fixed(ours.get(k)) ? filled(ourGrids.get(k)) : -1;
+    }
+
+    private int[] ourFilled;
+
+    /** A recipe of a set number of ingredients: vanilla's, Forge's and GregTech's own kinds. */
+    static boolean fixed(IRecipe r) {
+        String n = r.getClass()
+            .getName();
+        return n.startsWith("net.minecraft.item.crafting.Shape") || n.startsWith("net.minecraftforge.oredict.")
+            || n.equals("gregtech.api.util.GTShapedRecipe")
+            || n.equals("gregtech.api.util.GTShapelessRecipe");
+    }
+
+    static int filled(InventoryCrafting g) {
+        int n = 0;
+        for (int i = 0; i < g.getSizeInventory(); i++) if (g.getStackInSlot(i) != null) n++;
+        return n;
     }
 
     @Override
@@ -110,9 +129,11 @@ public final class RecipeConflictsTest extends SelfTestStep {
             IRecipe x = recipes.get(i);
             boolean xOurs = ours.contains(x);
             InventoryCrafting gx = grid(x);
+            int filled = gx == null || !fixed(x) ? -1 : filled(gx);
             for (int k = 0; k < ours.size(); k++) {
                 IRecipe o = ours.get(k);
                 if (o == x) continue;
+                if (filled >= 0 && ourFilled[k] >= 0 && filled != ourFilled[k]) continue; // neither can take the other's
                 // one of ours takes the other's grid, or the other takes ours
                 boolean oTakesX = gx != null && matches(o, gx), xTakesO = !xOurs && matches(x, ourGrids.get(k));
                 if (!oTakesX && !xTakesO) continue;
@@ -188,6 +209,21 @@ public final class RecipeConflictsTest extends SelfTestStep {
             if (mine.isEmpty()) continue;
             gtMaps++;
             gtOurs += mine.size();
+            if (mine.size() > 1000) {
+                Map<String, Integer> by = new HashMap<>();
+                for (GTRecipe r : mine) by.merge(why(r), 1, Integer::sum);
+                StringBuilder top = new StringBuilder();
+                by.entrySet()
+                    .stream()
+                    .sorted((a, b) -> b.getValue() - a.getValue())
+                    .limit(6)
+                    .forEach(
+                        e -> top.append(e.getKey())
+                            .append(" ")
+                            .append(e.getValue())
+                            .append("; "));
+                circuitsLog.add(map.unlocalizedName + ": " + mine.size() + " of " + all.size() + " are ours: " + top);
+            }
             Set<String> seen = new HashSet<>();
             for (GTRecipe b : all) {
                 if (b == null || b.mFakeRecipe || !b.mEnabled) continue;
@@ -306,6 +342,16 @@ public final class RecipeConflictsTest extends SelfTestStep {
             : Arrays.stream(a)
                 .filter(s -> s != null)
                 .toArray(FluidStack[]::new);
+    }
+
+    /** The first thing in a recipe that makes it ours. */
+    String why(GTRecipe r) {
+        for (ItemStack[] a : new ItemStack[][] { r.mInputs, r.mOutputs })
+            if (a != null) for (ItemStack s : a) if (owner(s) != null) return name(s);
+        for (FluidStack[] a : new FluidStack[][] { r.mFluidInputs, r.mFluidOutputs })
+            if (a != null) for (FluidStack f : a) if (owner(f) != null) return f.getFluid()
+                .getName();
+        return "?";
     }
 
     String owner(GTRecipe r) {
