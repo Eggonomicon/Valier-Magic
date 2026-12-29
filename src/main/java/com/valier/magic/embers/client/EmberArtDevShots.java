@@ -11,6 +11,12 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
+
+import com.valier.magic.embers.tile.TileBin;
+import com.valier.magic.embers.tile.TileMelterTop;
+import com.valier.magic.embers.tile.TileStampBase;
 
 import com.valier.magic.client.dev.DevClient;
 import com.valier.magic.embers.Content;
@@ -27,7 +33,7 @@ public final class EmberArtDevShots {
     private EmberArtDevShots() {}
 
     private static final String[][] SINGLES = {
-        { "activator", "melter", "mixer", "copper_cell", "emitter", "receiver", "ember_dial", "bin" },
+        { "ember_activator", "melter", "mixer", "copper_cell", "ember_emitter", "ember_receiver", "ember_dial", "bin" },
         { "stamp_base", "stamper", "ember_dynamo", "ember_kindler", "starfire_hearth", "ember_prism",
             "socketing_table", "rune_scribe" },
         { "dawnstone_anvil", "starforge", "heat_coil", "ember_relay", "beam_splitter", "ember_siphon",
@@ -65,7 +71,10 @@ public final class EmberArtDevShots {
         DevClient.add(new Stroke("art-stamper-half.png", 2));
         DevClient.add(new Bore("art-bore-a.png", -35F, 28F));
         DevClient.add(new Bore("art-bore-b.png", -90F, 8F));
+        DevClient.add(new Bore("art-bore-c.png", 0F, -12F));
+        DevClient.add(new Bore("art-bore-d.png", -50F, -18F));
         DevClient.add(new Real());
+        DevClient.add(new Filled());
         DevClient.add(new Bowers("art-bowers-idle.png", false));
         DevClient.add(new Bowers("art-bowers-work.png", true));
         DevClient.add(new Hotbar("art-items-0.png", 0));
@@ -145,7 +154,7 @@ public final class EmberArtDevShots {
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             boolean big = gap == 4;
-            DevClient.camera(mc, x + 0.5, y + (big ? 5.6 : 4.6), z - (big ? 5.4 : 3.6), 0F, big ? 34F : 38F);
+            DevClient.camera(mc, x + 0.5, y + (big ? 5.6 : 3.3), z - (big ? 5.4 : 2.2), 0F, big ? 34F : 40F);
             if (working) for (int i = 0; i < names.length; i++) work(mc, x + at(i)[0], y, z + at(i)[1]);
             return ready(mc, t, x, y, z);
         }
@@ -154,7 +163,7 @@ public final class EmberArtDevShots {
     /** The blocks that turn with the side they are on: on all six sides of a pillar of its own. */
     static final class Turned extends Scene {
 
-        private final String[] names = { "emitter", "receiver", "ember_dial", "catalytic_plug", "beam_cannon" };
+        private final String[] names = { "ember_emitter", "ember_receiver", "ember_dial", "catalytic_plug", "beam_cannon" };
 
         Turned() {
             super("art-turned.png");
@@ -240,7 +249,7 @@ public final class EmberArtDevShots {
         @Override
         public boolean client(Minecraft mc, int t, int x, int y, int z) {
             double d = 3.6, ry = Math.toRadians(yaw), rp = Math.toRadians(pitch);
-            double cy = y + 3.3;
+            double cy = y + (pitch < 0 ? 2.3 : 3.3);
             DevClient.camera(
                 mc,
                 x + 0.5 + Math.sin(ry) * Math.cos(rp) * d,
@@ -312,8 +321,10 @@ public final class EmberArtDevShots {
         public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
             floor(w, x, y, z, -7, 7, -4, 7);
             for (int i = 0; i < 3; i++) {
-                w.setBlock(x + (1 - i) * 3, y, z, block(KINDS[i]), 2, 3);
-                w.setBlock(x + (1 - i) * 3, y, z + 3, block(KINDS[i]), 3 + i, 3);
+                Block b = GameRegistry.findBlock("valiermagic", KINDS[i]);
+                if (b == null) continue; // the arcane one needs Thaumcraft
+                w.setBlock(x + (1 - i) * 3, y, z, b, 2, 3);
+                w.setBlock(x + (1 - i) * 3, y, z + 3, b, 3 + i, 3);
             }
         }
 
@@ -328,10 +339,43 @@ public final class EmberArtDevShots {
         }
     }
 
+    /** The live contents in the new models: metal and items in the Melter, Stamp Base and Bin. */
+    static final class Filled extends Scene {
+
+        Filled() {
+            super("art-filled.png");
+        }
+
+        @Override
+        public void build(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
+            floor(w, x, y, z, -6, 6, -4, 6);
+            place(w, p, x + 2, y, z, block("melter"), 0);
+            w.setBlock(x, y, z, Content.stampBase, 0, 3);
+            w.setBlock(x - 2, y, z, block("bin"), 0, 3);
+        }
+
+        @Override
+        public boolean client(Minecraft mc, int t, int x, int y, int z) {
+            DevClient.camera(mc, x + 0.5, y + 3.6, z - 1.2, 0F, 60F);
+            ItemStack item = new ItemStack(net.minecraft.init.Items.iron_ingot);
+            FluidStack metal = new FluidStack(FluidRegistry.LAVA, 1200);
+            if (mc.theWorld.getTileEntity(x + 2, y + 1, z) instanceof TileMelterTop m) {
+                m.setInventorySlotContents(0, item);
+                m.tank.setFluid(new FluidStack(FluidRegistry.LAVA, 4000));
+            }
+            if (mc.theWorld.getTileEntity(x, y, z) instanceof TileStampBase b) {
+                b.setInventorySlotContents(0, item);
+                b.tank.setFluid(metal.copy());
+            }
+            if (mc.theWorld.getTileEntity(x - 2, y, z) instanceof TileBin b) b.setInventorySlotContents(0, item);
+            return ready(mc, t, x, y, z);
+        }
+    }
+
     /** Items in the hotbar. */
     static final class Hotbar extends Scene {
 
-        private static final String[] NAMES = { "activator", "melter", "ember_bore", "stamper", "emitter",
+        private static final String[] NAMES = { "ember_activator", "melter", "ember_bore", "stamper", "ember_emitter",
             "copper_cell", "inferno_forge", "starforged_frame", "fairy_bower", "heart_of_the_forge", "stamp_base",
             "ember_dial", "mixer", "bin", "rift_bore", "crystal_cell", "fairy_bower_electric", "mech_core" };
         final int from;
