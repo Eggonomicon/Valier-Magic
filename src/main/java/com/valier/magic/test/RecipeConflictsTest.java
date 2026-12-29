@@ -68,7 +68,7 @@ public final class RecipeConflictsTest extends SelfTestStep {
     final List<InventoryCrafting> ourGrids = new ArrayList<>();
     int next;
     int gtOurs, gtMaps, craftOurs, furnaceOurs;
-    final List<String> circuitsLog = new ArrayList<>();
+    final List<String> circuitsLog = new ArrayList<>(), flood = new ArrayList<>();
 
     @Override
     public int timeoutTicks() {
@@ -173,6 +173,7 @@ public final class RecipeConflictsTest extends SelfTestStep {
             byMod.add(mod + " " + n);
         }
         check(gtOurs > 0, "the scan found our GregTech recipes (" + gtOurs + " in " + gtMaps + " maps)");
+        check(flood.isEmpty(), "none of our things fills a machine with recipes " + flood);
         check(
             conflicts.isEmpty() && own.isEmpty(),
             "no recipe of ours shadows another or is shadowed: GregTech maps, crafting, furnace, our machines ("
@@ -209,9 +210,11 @@ public final class RecipeConflictsTest extends SelfTestStep {
             if (mine.isEmpty()) continue;
             gtMaps++;
             gtOurs += mine.size();
+            Map<String, Integer> by = new HashMap<>();
+            for (GTRecipe r : mine) by.merge(why(r), 1, Integer::sum);
+            for (Map.Entry<String, Integer> e : by.entrySet())
+                if (e.getValue() > 1000) flood.add(e.getKey() + ": " + e.getValue() + " in " + map.unlocalizedName);
             if (mine.size() > 1000) {
-                Map<String, Integer> by = new HashMap<>();
-                for (GTRecipe r : mine) by.merge(why(r), 1, Integer::sum);
                 StringBuilder top = new StringBuilder();
                 by.entrySet()
                     .stream()

@@ -37,6 +37,26 @@ for dp, dn, fn in os.walk(os.path.join(REPO, ASSETS)):
             rows.append((r, h, 'packed by `tools/pack_art.py`'))
         elif h in have and r.endswith('.png'):
             rows.append((r, h, 'copy of `' + have[h] + '`'))
+# text it wrote: the armour models and three language files; read without line-end differences
+texts = {}
+for dp, dn, fn in os.walk(OUT):
+    dn.sort()
+    for f in sorted(fn):
+        p = os.path.join(dp, f)
+        if f.startswith('armour_') and f.endswith('.json') or f.endswith('.lang'):
+            texts.setdefault(f, []).append((hashlib.sha256(open(p, 'rb').read().replace(b'\r\n', b'\n')).hexdigest(),
+                                            os.path.relpath(p, OUT).replace(os.sep, '/')))
+wrote = [ASSETS + 'models/forgecraft/armour_' + n + '.json' for n in (
+    'asterwing briarflame concord gloamveil hourkeeper kilnward novathorn orbital riftwarden solbrand stormtalon '
+    'sunrook tideglass veilwalker zenith').split()]
+wrote += ['src/main/lang/' + n + '.lang' for n in ('regalia_controls', 'regalia_powers', 'valier_fieldnotes')]
+for r in wrote:
+    h, all_ = sha(os.path.join(REPO, r)), texts.get(os.path.basename(r))
+    if not all_:
+        sys.exit(r + ': no such file from Codex')
+    same = [p for t, p in all_ if t == h]
+    rows.append((r[len(ASSETS):] if r.startswith(ASSETS) else r, h,
+                 'copy of `' + same[0] + '`' if same else 'from `' + all_[0][1] + '`, edited here'))
 rows.sort()
 with open(os.path.join(REPO, 'ASSETS-PROVENANCE-CODEX.md'), 'w', encoding='utf-8', newline='\n') as f:
     f.write('# Art made for this mod by Codex\n\nOriginal work, drawn and modelled by Codex for Valier Magic on the owner\'s request in December 2026. No file '

@@ -67,6 +67,7 @@ GENERATORS = {
                                   'the seven linings, the four braces, the forge patterns and the Grand Forge blocks',
     'gen_textures_175.py': 'Fix 1.7.5: the six textures 1.7.4 asked for but never shipped (the arena altar, Confluence '
                            'Signet, Quintessence Vial, Orrery Belt, Kindled Charm and Rune Charm)',
+    'gen_bower_powered_art.py': 'Fairies (1.9): the Arcane and Electric Bowers',
     'gen_bow_art.py': 'Forgecraft 1.10: the bows and the Confluence Bow, drawn on the diagonal as the game holds them',
 }
 # drawn over by a later script, which is then the origin
