@@ -1,0 +1,1868 @@
+{
+ "texture": [
+  128,
+  128
+ ],
+ "sheet": "novathorn",
+ "pivots": {
+  "front_panel": {
+   "parent": "body",
+   "at": [
+    0,
+    11.41,
+    -3.14
+   ],
+   "swing": "front"
+  },
+  "back_panel": {
+   "parent": "body",
+   "at": [
+    0,
+    11.48,
+    2.9
+   ],
+   "swing": "back"
+  },
+  "cape": {
+   "parent": "body",
+   "at": [
+    0,
+    2.3,
+    3.63
+   ],
+   "swing": "cape"
+  }
+ },
+ "parts": [
+  {
+   "name": "mask",
+   "slot": 0,
+   "layer": "metal",
+   "parent": "head",
+   "box": [
+    -4,
+    -8,
+    -4,
+    8,
+    8,
+    8
+   ],
+   "inflate": 0.77,
+   "mirror": false,
+   "uv": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "doublet",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "body",
+   "box": [
+    -4.0,
+    0,
+    -2,
+    8,
+    12,
+    4
+   ],
+   "inflate": 0.52,
+   "mirror": false,
+   "uv": [
+    33,
+    0
+   ]
+  },
+  {
+   "name": "cuirass",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    -4.0,
+    0.48,
+    -2,
+    8,
+    7,
+    4
+   ],
+   "inflate": 0.83,
+   "mirror": false,
+   "uv": [
+    92,
+    0
+   ]
+  },
+  {
+   "name": "belt",
+   "slot": 1,
+   "layer": "leather",
+   "parent": "body",
+   "box": [
+    -4.0,
+    9.3,
+    -2,
+    8,
+    2,
+    4
+   ],
+   "inflate": 0.82,
+   "mirror": false,
+   "uv": [
+    84,
+    27
+   ]
+  },
+  {
+   "name": "gem_buckle",
+   "slot": 1,
+   "layer": "trim",
+   "parent": "body",
+   "box": [
+    -1.0,
+    9.25,
+    -3.57,
+    2,
+    2,
+    1
+   ],
+   "inflate": 0.09,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "pivot": [
+    0.0,
+    10.25,
+    -3.07
+   ],
+   "uv": [
+    120,
+    27
+   ]
+  },
+  {
+   "name": "sleeve",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "right_arm",
+   "box": [
+    -3.0,
+    -2,
+    -2.0,
+    4,
+    12,
+    4
+   ],
+   "inflate": 0.32,
+   "mirror": false,
+   "uv": [
+    58,
+    0
+   ]
+  },
+  {
+   "name": "sleeve_l",
+   "slot": 1,
+   "layer": "cloth",
+   "parent": "left_arm",
+   "box": [
+    -1.0,
+    -2,
+    -2.0,
+    4,
+    12,
+    4
+   ],
+   "inflate": 0.32,
+   "mirror": true,
+   "uv": [
+    58,
+    0
+   ]
+  },
+  {
+   "name": "shoulder",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "right_arm",
+   "box": [
+    -3.85,
+    -2.68,
+    -2.5,
+    5,
+    2,
+    5
+   ],
+   "inflate": 0.3,
+   "mirror": false,
+   "uv": [
+    18,
+    27
+   ]
+  },
+  {
+   "name": "shoulder_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "left_arm",
+   "box": [
+    -1.15,
+    -2.68,
+    -2.5,
+    5,
+    2,
+    5
+   ],
+   "inflate": 0.3,
+   "mirror": true,
+   "uv": [
+    18,
+    27
+   ]
+  },
+  {
+   "name": "wrist",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "right_arm",
+   "box": [
+    -3.0,
+    4.300000000000001,
+    -2.0,
+    4,
+    5,
+    4
+   ],
+   "inflate": 0.63,
+   "mirror": false,
+   "uv": [
+    0,
+    17
+   ]
+  },
+  {
+   "name": "wrist_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "left_arm",
+   "box": [
+    -1.0,
+    4.300000000000001,
+    -2.0,
+    4,
+    5,
+    4
+   ],
+   "inflate": 0.63,
+   "mirror": true,
+   "uv": [
+    0,
+    17
+   ]
+  },
+  {
+   "name": "grip",
+   "slot": 1,
+   "layer": "leather",
+   "parent": "right_arm",
+   "box": [
+    -3.0,
+    8.48,
+    -2.0,
+    4,
+    1,
+    4
+   ],
+   "inflate": 0.72,
+   "mirror": false,
+   "uv": [
+    9,
+    36
+   ]
+  },
+  {
+   "name": "grip_l",
+   "slot": 1,
+   "layer": "leather",
+   "parent": "left_arm",
+   "box": [
+    -1.0,
+    8.48,
+    -2.0,
+    4,
+    1,
+    4
+   ],
+   "inflate": 0.72,
+   "mirror": true,
+   "uv": [
+    9,
+    36
+   ]
+  },
+  {
+   "name": "legging",
+   "slot": 2,
+   "layer": "cloth",
+   "parent": "right_leg",
+   "box": [
+    -2.22,
+    0,
+    -2.0,
+    4,
+    11,
+    4
+   ],
+   "inflate": 0.28,
+   "mirror": false,
+   "rot": [
+    0,
+    2,
+    0
+   ],
+   "pivot": [
+    -0.2200000000000002,
+    5.5,
+    0.0
+   ],
+   "uv": [
+    75,
+    0
+   ]
+  },
+  {
+   "name": "legging_l",
+   "slot": 2,
+   "layer": "cloth",
+   "parent": "left_leg",
+   "box": [
+    -1.78,
+    0,
+    -2.0,
+    4,
+    11,
+    4
+   ],
+   "inflate": 0.28,
+   "mirror": true,
+   "rot": [
+    0,
+    -2,
+    0
+   ],
+   "pivot": [
+    0.2200000000000002,
+    5.5,
+    0.0
+   ],
+   "uv": [
+    75,
+    0
+   ]
+  },
+  {
+   "name": "cuisses",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2.33,
+    0,
+    -2.0,
+    4,
+    4,
+    4
+   ],
+   "inflate": 0.46,
+   "mirror": false,
+   "rot": [
+    0,
+    2,
+    0
+   ],
+   "pivot": [
+    -0.33000000000000007,
+    2.0,
+    0.0
+   ],
+   "uv": [
+    58,
+    17
+   ]
+  },
+  {
+   "name": "cuisses_l",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -1.67,
+    0,
+    -2.0,
+    4,
+    4,
+    4
+   ],
+   "inflate": 0.46,
+   "mirror": true,
+   "rot": [
+    0,
+    -2,
+    0
+   ],
+   "pivot": [
+    0.33000000000000007,
+    2.0,
+    0.0
+   ],
+   "uv": [
+    58,
+    17
+   ]
+  },
+  {
+   "name": "greave",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2.41,
+    5.4,
+    -2.0,
+    4,
+    5,
+    4
+   ],
+   "inflate": 0.5,
+   "mirror": false,
+   "rot": [
+    0,
+    2,
+    0
+   ],
+   "pivot": [
+    -0.41000000000000014,
+    7.9,
+    0.0
+   ],
+   "uv": [
+    17,
+    17
+   ]
+  },
+  {
+   "name": "greave_l",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -1.59,
+    5.4,
+    -2.0,
+    4,
+    5,
+    4
+   ],
+   "inflate": 0.5,
+   "mirror": true,
+   "rot": [
+    0,
+    -2,
+    0
+   ],
+   "pivot": [
+    0.41000000000000014,
+    7.9,
+    0.0
+   ],
+   "uv": [
+    17,
+    17
+   ]
+  },
+  {
+   "name": "rear_skirt",
+   "slot": 2,
+   "layer": "cloth",
+   "parent": "back_panel",
+   "box": [
+    -4.0,
+    0,
+    -0.5,
+    8,
+    3,
+    1
+   ],
+   "inflate": 0.1,
+   "mirror": false,
+   "uv": [
+    54,
+    36
+   ]
+  },
+  {
+   "name": "sabaton",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2.5300000000000002,
+    9.19,
+    -2.0,
+    4,
+    3,
+    4
+   ],
+   "inflate": 0.74,
+   "mirror": false,
+   "rot": [
+    0,
+    2,
+    0
+   ],
+   "pivot": [
+    -0.5300000000000002,
+    10.69,
+    0.0
+   ],
+   "uv": [
+    39,
+    27
+   ]
+  },
+  {
+   "name": "sabaton_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -1.47,
+    9.19,
+    -2.0,
+    4,
+    3,
+    4
+   ],
+   "inflate": 0.74,
+   "mirror": true,
+   "rot": [
+    0,
+    -2,
+    0
+   ],
+   "pivot": [
+    0.5300000000000002,
+    10.69,
+    0.0
+   ],
+   "uv": [
+    39,
+    27
+   ]
+  },
+  {
+   "name": "sole",
+   "slot": 3,
+   "layer": "leather",
+   "parent": "right_leg",
+   "box": [
+    -2.42,
+    11.91,
+    -4.0,
+    4,
+    1,
+    6
+   ],
+   "inflate": 0.34,
+   "mirror": false,
+   "rot": [
+    0,
+    2,
+    0
+   ],
+   "pivot": [
+    -0.41999999999999993,
+    12.41,
+    -1.0
+   ],
+   "uv": [
+    56,
+    27
+   ]
+  },
+  {
+   "name": "sole_l",
+   "slot": 3,
+   "layer": "leather",
+   "parent": "left_leg",
+   "box": [
+    -1.58,
+    11.91,
+    -4.0,
+    4,
+    1,
+    6
+   ],
+   "inflate": 0.34,
+   "mirror": true,
+   "rot": [
+    0,
+    -2,
+    0
+   ],
+   "pivot": [
+    0.41999999999999993,
+    12.41,
+    -1.0
+   ],
+   "uv": [
+    56,
+    27
+   ]
+  },
+  {
+   "name": "instep",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2.43,
+    10.4,
+    -4.0,
+    4,
+    2,
+    2
+   ],
+   "inflate": 0.24,
+   "mirror": false,
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "pivot": [
+    -0.43000000000000016,
+    11.4,
+    -3.0
+   ],
+   "uv": [
+    73,
+    36
+   ]
+  },
+  {
+   "name": "instep_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -1.57,
+    10.4,
+    -4.0,
+    4,
+    2,
+    2
+   ],
+   "inflate": 0.24,
+   "mirror": true,
+   "rot": [
+    0,
+    -4,
+    0
+   ],
+   "pivot": [
+    0.43000000000000016,
+    11.4,
+    -3.0
+   ],
+   "uv": [
+    73,
+    36
+   ]
+  },
+  {
+   "name": "gaiter",
+   "slot": 3,
+   "layer": "cloth",
+   "parent": "right_leg",
+   "box": [
+    -2.48,
+    8.04,
+    -2.0,
+    4,
+    1,
+    4
+   ],
+   "inflate": 0.67,
+   "mirror": false,
+   "rot": [
+    0,
+    2,
+    0
+   ],
+   "pivot": [
+    -0.48,
+    8.54,
+    0.0
+   ],
+   "uv": [
+    26,
+    36
+   ]
+  },
+  {
+   "name": "gaiter_l",
+   "slot": 3,
+   "layer": "cloth",
+   "parent": "left_leg",
+   "box": [
+    -1.52,
+    8.04,
+    -2.0,
+    4,
+    1,
+    4
+   ],
+   "inflate": 0.67,
+   "mirror": true,
+   "rot": [
+    0,
+    -2,
+    0
+   ],
+   "pivot": [
+    0.48,
+    8.54,
+    0.0
+   ],
+   "uv": [
+    26,
+    36
+   ]
+  },
+  {
+   "name": "boot_fan",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2.08,
+    7.01,
+    -3.02,
+    3,
+    3,
+    1
+   ],
+   "inflate": 0.14,
+   "mirror": false,
+   "rot": [
+    -4,
+    3,
+    45
+   ],
+   "pivot": [
+    -0.5800000000000001,
+    8.51,
+    -2.52
+   ],
+   "uv": [
+    86,
+    36
+   ]
+  },
+  {
+   "name": "boot_fan_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -0.92,
+    7.01,
+    -3.02,
+    3,
+    3,
+    1
+   ],
+   "inflate": 0.14,
+   "mirror": true,
+   "rot": [
+    -4,
+    -3,
+    -45
+   ],
+   "pivot": [
+    0.5800000000000001,
+    8.51,
+    -2.52
+   ],
+   "uv": [
+    86,
+    36
+   ]
+  },
+  {
+   "name": "jaw",
+   "slot": 0,
+   "layer": "metal",
+   "parent": "head",
+   "box": [
+    -2.0,
+    -3.37,
+    -5.23,
+    4,
+    4,
+    1
+   ],
+   "inflate": 0.11,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "pivot": [
+    0.0,
+    -1.37,
+    -4.73
+   ],
+   "uv": [
+    43,
+    36
+   ]
+  },
+  {
+   "name": "thorn",
+   "slot": 0,
+   "layer": "metal",
+   "parent": "head",
+   "box": [
+    -4.93,
+    -8.68,
+    -4.9,
+    3,
+    4,
+    5
+   ],
+   "inflate": 0.105,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "pivot": [
+    -3.4299999999999997,
+    -6.68,
+    -2.4000000000000004
+   ],
+   "uv": [
+    34,
+    17
+   ]
+  },
+  {
+   "name": "thorn_l",
+   "slot": 0,
+   "layer": "metal",
+   "parent": "head",
+   "box": [
+    1.93,
+    -8.68,
+    -4.9,
+    3,
+    4,
+    5
+   ],
+   "inflate": 0.105,
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    15
+   ],
+   "pivot": [
+    3.4299999999999997,
+    -6.68,
+    -2.4000000000000004
+   ],
+   "uv": [
+    34,
+    17
+   ]
+  },
+  {
+   "name": "blade_helm",
+   "slot": 0,
+   "layer": "trim",
+   "parent": "head",
+   "box": [
+    -3.2,
+    -12.469999999999999,
+    -5.17,
+    2,
+    7,
+    1
+   ],
+   "inflate": 0.08,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    -9
+   ],
+   "pivot": [
+    -2.2,
+    -5.47,
+    -4.67
+   ],
+   "uv": [
+    75,
+    17
+   ]
+  },
+  {
+   "name": "blade_helm_l",
+   "slot": 0,
+   "layer": "trim",
+   "parent": "head",
+   "box": [
+    1.2,
+    -12.469999999999999,
+    -5.17,
+    2,
+    7,
+    1
+   ],
+   "inflate": 0.08,
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    9
+   ],
+   "pivot": [
+    2.2,
+    -5.47,
+    -4.67
+   ],
+   "uv": [
+    75,
+    17
+   ]
+  },
+  {
+   "name": "blade_crest",
+   "slot": 0,
+   "layer": "metal",
+   "parent": "head",
+   "box": [
+    -4.89,
+    -10.56,
+    -0.73,
+    1,
+    7,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": false,
+   "rot": [
+    -16,
+    0,
+    -32
+   ],
+   "pivot": [
+    -4.39,
+    -3.56,
+    0.27
+   ],
+   "uv": [
+    117,
+    0
+   ]
+  },
+  {
+   "name": "blade_crest_l",
+   "slot": 0,
+   "layer": "metal",
+   "parent": "head",
+   "box": [
+    3.89,
+    -10.56,
+    -0.73,
+    1,
+    7,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": true,
+   "rot": [
+    -16,
+    0,
+    32
+   ],
+   "pivot": [
+    4.39,
+    -3.56,
+    0.27
+   ],
+   "uv": [
+    117,
+    0
+   ]
+  },
+  {
+   "name": "gem_ear",
+   "slot": 0,
+   "layer": "trim",
+   "parent": "head",
+   "box": [
+    -5.81,
+    -5.18,
+    -2.51,
+    2,
+    3,
+    3
+   ],
+   "inflate": 0.105,
+   "mirror": false,
+   "rot": [
+    45,
+    0,
+    0
+   ],
+   "pivot": [
+    -4.81,
+    -3.6799999999999997,
+    -1.0099999999999998
+   ],
+   "uv": [
+    109,
+    27
+   ]
+  },
+  {
+   "name": "gem_ear_l",
+   "slot": 0,
+   "layer": "trim",
+   "parent": "head",
+   "box": [
+    3.81,
+    -5.18,
+    -2.51,
+    2,
+    3,
+    3
+   ],
+   "inflate": 0.105,
+   "mirror": true,
+   "rot": [
+    45,
+    0,
+    0
+   ],
+   "pivot": [
+    4.81,
+    -3.6799999999999997,
+    -1.0099999999999998
+   ],
+   "uv": [
+    109,
+    27
+   ]
+  },
+  {
+   "name": "ridge0",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    -4.14,
+    1.0,
+    -3.35,
+    4,
+    1,
+    1
+   ],
+   "inflate": 0.105,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    31
+   ],
+   "pivot": [
+    -2.1399999999999997,
+    1.5,
+    -2.85
+   ],
+   "uv": [
+    115,
+    36
+   ]
+  },
+  {
+   "name": "ridge0_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    0.14,
+    1.0,
+    -3.35,
+    4,
+    1,
+    1
+   ],
+   "inflate": 0.105,
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    -31
+   ],
+   "pivot": [
+    2.1399999999999997,
+    1.5,
+    -2.85
+   ],
+   "uv": [
+    115,
+    36
+   ]
+  },
+  {
+   "name": "ridge1",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    -4.14,
+    3.24,
+    -3.35,
+    4,
+    1,
+    1
+   ],
+   "inflate": 0.105,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    31
+   ],
+   "pivot": [
+    -2.1399999999999997,
+    3.74,
+    -2.85
+   ],
+   "uv": [
+    0,
+    43
+   ]
+  },
+  {
+   "name": "ridge1_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    0.14,
+    3.24,
+    -3.35,
+    4,
+    1,
+    1
+   ],
+   "inflate": 0.105,
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    -31
+   ],
+   "pivot": [
+    2.1399999999999997,
+    3.74,
+    -2.85
+   ],
+   "uv": [
+    0,
+    43
+   ]
+  },
+  {
+   "name": "ridge2",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    -4.14,
+    5.48,
+    -3.35,
+    4,
+    1,
+    1
+   ],
+   "inflate": 0.105,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    31
+   ],
+   "pivot": [
+    -2.1399999999999997,
+    5.98,
+    -2.85
+   ],
+   "uv": [
+    11,
+    43
+   ]
+  },
+  {
+   "name": "ridge2_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    0.14,
+    5.48,
+    -3.35,
+    4,
+    1,
+    1
+   ],
+   "inflate": 0.105,
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    -31
+   ],
+   "pivot": [
+    2.1399999999999997,
+    5.98,
+    -2.85
+   ],
+   "uv": [
+    11,
+    43
+   ]
+  },
+  {
+   "name": "thorn_2",
+   "slot": 1,
+   "layer": "trim",
+   "parent": "body",
+   "box": [
+    -0.5,
+    0.28,
+    -3.73,
+    1,
+    7,
+    1
+   ],
+   "inflate": 0.13,
+   "mirror": false,
+   "uv": [
+    82,
+    17
+   ]
+  },
+  {
+   "name": "gem_nova",
+   "slot": 1,
+   "layer": "trim",
+   "parent": "body",
+   "box": [
+    -1.5,
+    2.87,
+    -4.09,
+    3,
+    3,
+    1
+   ],
+   "inflate": 0.09,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "pivot": [
+    0.0,
+    4.37,
+    -3.59
+   ],
+   "uv": [
+    95,
+    36
+   ]
+  },
+  {
+   "name": "blade_spine0",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    -2.84,
+    -5.0,
+    3.2,
+    1,
+    7,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": false,
+   "rot": [
+    -33,
+    0,
+    -38
+   ],
+   "pivot": [
+    -2.34,
+    2.0,
+    4.2
+   ],
+   "uv": [
+    51,
+    17
+   ]
+  },
+  {
+   "name": "blade_spine0_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    1.84,
+    -5.0,
+    3.2,
+    1,
+    7,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": true,
+   "rot": [
+    -33,
+    0,
+    38
+   ],
+   "pivot": [
+    2.34,
+    2.0,
+    4.2
+   ],
+   "uv": [
+    51,
+    17
+   ]
+  },
+  {
+   "name": "blade_spine1",
+   "slot": 1,
+   "layer": "trim",
+   "parent": "body",
+   "box": [
+    -2.84,
+    -1.1099999999999994,
+    3.2,
+    1,
+    6,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": false,
+   "rot": [
+    -33,
+    0,
+    -61
+   ],
+   "pivot": [
+    -2.34,
+    4.890000000000001,
+    4.2
+   ],
+   "uv": [
+    87,
+    17
+   ]
+  },
+  {
+   "name": "blade_spine1_l",
+   "slot": 1,
+   "layer": "trim",
+   "parent": "body",
+   "box": [
+    1.84,
+    -1.1099999999999994,
+    3.2,
+    1,
+    6,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": true,
+   "rot": [
+    -33,
+    0,
+    61
+   ],
+   "pivot": [
+    2.34,
+    4.890000000000001,
+    4.2
+   ],
+   "uv": [
+    87,
+    17
+   ]
+  },
+  {
+   "name": "blade_spine2",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    -2.84,
+    2.7800000000000002,
+    3.2,
+    1,
+    5,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": false,
+   "rot": [
+    -33,
+    0,
+    -84
+   ],
+   "pivot": [
+    -2.34,
+    7.78,
+    4.2
+   ],
+   "uv": [
+    77,
+    27
+   ]
+  },
+  {
+   "name": "blade_spine2_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "body",
+   "box": [
+    1.84,
+    2.7800000000000002,
+    3.2,
+    1,
+    5,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": true,
+   "rot": [
+    -33,
+    0,
+    84
+   ],
+   "pivot": [
+    2.34,
+    7.78,
+    4.2
+   ],
+   "uv": [
+    77,
+    27
+   ]
+  },
+  {
+   "name": "fan",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "right_arm",
+   "box": [
+    -4.45,
+    -1.35,
+    -2.35,
+    5,
+    3,
+    5
+   ],
+   "inflate": 0.105,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    -23
+   ],
+   "pivot": [
+    -1.9500000000000002,
+    0.1499999999999999,
+    0.1499999999999999
+   ],
+   "uv": [
+    94,
+    17
+   ]
+  },
+  {
+   "name": "fan_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "left_arm",
+   "box": [
+    -0.55,
+    -1.35,
+    -2.35,
+    5,
+    3,
+    5
+   ],
+   "inflate": 0.105,
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    23
+   ],
+   "pivot": [
+    1.9500000000000002,
+    0.1499999999999999,
+    0.1499999999999999
+   ],
+   "uv": [
+    94,
+    17
+   ]
+  },
+  {
+   "name": "blade_spire",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "right_arm",
+   "box": [
+    -4.3,
+    -5.48,
+    -0.77,
+    1,
+    6,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": false,
+   "rot": [
+    -13,
+    0,
+    -36
+   ],
+   "pivot": [
+    -3.8,
+    0.52,
+    0.22999999999999998
+   ],
+   "uv": [
+    115,
+    17
+   ]
+  },
+  {
+   "name": "blade_spire_l",
+   "slot": 1,
+   "layer": "metal",
+   "parent": "left_arm",
+   "box": [
+    3.3,
+    -5.48,
+    -0.77,
+    1,
+    6,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": true,
+   "rot": [
+    -13,
+    0,
+    36
+   ],
+   "pivot": [
+    3.8,
+    0.52,
+    0.22999999999999998
+   ],
+   "uv": [
+    115,
+    17
+   ]
+  },
+  {
+   "name": "blade_claw",
+   "slot": 1,
+   "layer": "trim",
+   "parent": "right_arm",
+   "box": [
+    -4.42,
+    2.8099999999999996,
+    -0.31,
+    1,
+    5,
+    1
+   ],
+   "inflate": 0.08,
+   "mirror": false,
+   "rot": [
+    -32,
+    0,
+    -21
+   ],
+   "pivot": [
+    -3.92,
+    7.81,
+    0.19
+   ],
+   "uv": [
+    122,
+    17
+   ]
+  },
+  {
+   "name": "blade_claw_l",
+   "slot": 1,
+   "layer": "trim",
+   "parent": "left_arm",
+   "box": [
+    3.42,
+    2.8099999999999996,
+    -0.31,
+    1,
+    5,
+    1
+   ],
+   "inflate": 0.08,
+   "mirror": true,
+   "rot": [
+    -32,
+    0,
+    21
+   ],
+   "pivot": [
+    3.92,
+    7.81,
+    0.19
+   ],
+   "uv": [
+    122,
+    17
+   ]
+  },
+  {
+   "name": "hip",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -3.55,
+    -0.61,
+    -1.51,
+    2,
+    5,
+    3
+   ],
+   "inflate": 0.105,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    22
+   ],
+   "pivot": [
+    -2.55,
+    1.8900000000000001,
+    -0.010000000000000009
+   ],
+   "uv": [
+    0,
+    27
+   ]
+  },
+  {
+   "name": "hip_l",
+   "slot": 2,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    1.55,
+    -0.61,
+    -1.51,
+    2,
+    5,
+    3
+   ],
+   "inflate": 0.105,
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "pivot": [
+    2.55,
+    1.8900000000000001,
+    -0.010000000000000009
+   ],
+   "uv": [
+    0,
+    27
+   ]
+  },
+  {
+   "name": "tab",
+   "slot": 2,
+   "layer": "cloth",
+   "parent": "front_panel",
+   "box": [
+    -1.5,
+    -0.18,
+    -0.62,
+    3,
+    5,
+    1
+   ],
+   "inflate": 0.13,
+   "mirror": false,
+   "uv": [
+    0,
+    36
+   ]
+  },
+  {
+   "name": "blade_sting",
+   "slot": 3,
+   "layer": "trim",
+   "parent": "right_leg",
+   "box": [
+    -2.85,
+    4.779999999999999,
+    -0.36,
+    1,
+    6,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": false,
+   "rot": [
+    -25,
+    0,
+    -17
+   ],
+   "pivot": [
+    -2.35,
+    10.78,
+    0.64
+   ],
+   "uv": [
+    11,
+    27
+   ]
+  },
+  {
+   "name": "blade_sting_l",
+   "slot": 3,
+   "layer": "trim",
+   "parent": "left_leg",
+   "box": [
+    1.85,
+    4.779999999999999,
+    -0.36,
+    1,
+    6,
+    2
+   ],
+   "inflate": 0.08,
+   "mirror": true,
+   "rot": [
+    -25,
+    0,
+    17
+   ],
+   "pivot": [
+    2.35,
+    10.78,
+    0.64
+   ],
+   "uv": [
+    11,
+    27
+   ]
+  },
+  {
+   "name": "ridge",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "right_leg",
+   "box": [
+    -2.8,
+    9.68,
+    -4.42,
+    4,
+    2,
+    1
+   ],
+   "inflate": 0.105,
+   "mirror": false,
+   "rot": [
+    0,
+    0,
+    8
+   ],
+   "pivot": [
+    -0.7999999999999998,
+    10.68,
+    -3.92
+   ],
+   "uv": [
+    104,
+    36
+   ]
+  },
+  {
+   "name": "ridge_l",
+   "slot": 3,
+   "layer": "metal",
+   "parent": "left_leg",
+   "box": [
+    -1.2,
+    9.68,
+    -4.42,
+    4,
+    2,
+    1
+   ],
+   "inflate": 0.105,
+   "mirror": true,
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "pivot": [
+    0.7999999999999998,
+    10.68,
+    -3.92
+   ],
+   "uv": [
+    104,
+    36
+   ]
+  }
+ ]
+}

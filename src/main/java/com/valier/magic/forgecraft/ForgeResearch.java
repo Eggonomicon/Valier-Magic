@@ -126,6 +126,7 @@ final class ForgeResearch {
             .pages(
                 text("armour_cuts", 1),
                 text("armour_cuts", 2),
+                text("armour_cuts", 3),
                 Page.recipe(ItemArmourCut.of(ForgedGear.CUT_ROBED)),
                 Page.recipe(ItemArmourCut.of(ForgedGear.CUT_KNIGHT)),
                 Page.recipe(ItemArmourCut.of(ForgedGear.CUT_MAGE)),

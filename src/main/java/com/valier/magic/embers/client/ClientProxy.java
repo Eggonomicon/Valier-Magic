@@ -75,6 +75,11 @@ public class ClientProxy extends CommonProxy {
         mc.func_152344_a(() -> { // the network thread: run on the client thread
             World w = mc.theWorld;
             if (w == null) return;
+            if (type >= -84 && type <= -1) {
+                // Regalia uses the otherwise idle negative byte range. Already on the main client thread.
+                com.valier.magic.client.regalia.RegaliaFX.receive(type, x, y, z);
+                return;
+            }
             switch (type) {
                 case 0 -> { // activator plume
                     for (int i = 0; i < 80; i++) glow(

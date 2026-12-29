@@ -1,0 +1,508 @@
+{
+  "line": "valiermagic_forgecraft",
+  "quests": [
+    {
+      "key": "regalia.kilnward",
+      "name": "§6§lSteam §8/§r Kilnward",
+      "desc": "§6Reusable pattern§r\nPut a Bronze plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dKiln sparks§r\nPrepare a second batch of bronze. Fit the apron and reskin the pick you mined with. Keep the same pick for its first fold.\n\n§6Wake the set§r\nUse intact plating and tool heads of Steam or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 30% horizontal speed. Budget 16s / full Aer phial. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Use a phial of 8 Aer. Leave space for an empty. Unused whole seconds stay with this age.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, douse yourself if burning. Recovery takes 32s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +3% of base movement. Cast Banked Heart for 0 Ember. Douse yourself and restore 1 HP. For the next 8s, up to 1 melee hit against ordinary monsters can apply Slow I for 2s. Cooldown 60s across all suits.\n\n§6Matching equipment§r\nUse First blows while sneaking for +4% sword damage against ordinary monsters, capped at 0.5 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal below Y 48. Cut wood while sneaking. Both tools gain +5% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 4,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour"
+      ],
+      "x": 0,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 4,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.sunrook",
+      "name": "§6§lLV §8/§r Sunrook",
+      "desc": "§6Reusable pattern§r\nPut a Steel plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dDawn fan§r\nCarry your sun crest from the roof to your first Circle. Fuse a batch of Quintessence. Save its first crystal for the workshop.\n\n§6Wake the set§r\nUse intact plating and tool heads of LV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 40% horizontal speed. Budget 24s / full Aer phial. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Use a phial of 8 Aer. Leave space for an empty. Unused whole seconds stay with this age.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, clear blindness. Recovery takes 31s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +3% of base movement. Cast First Light for 0 Ember. Gain 20s of night vision. For the next 8s, up to 1 melee hit against ordinary monsters can apply Weakness I for 2s. Cooldown 58s across all suits.\n\n§6Matching equipment§r\nUse Sun edge in daytime for +4% sword damage against ordinary monsters, capped at 0.75 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal in daytime. Cut wood at Y 80 or higher. Both tools gain +5% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 5,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:88"
+      ],
+      "x": 72,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 5,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.gloamveil",
+      "name": "§6§lMV §8/§r Gloamveil",
+      "desc": "§6Reusable pattern§r\nPut an Aluminium plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dCrescent wake§r\nDress an already lined piece at the anvil. Inspect its lining before returning to the Starforge to fold a spare head.\n\n§6Wake the set§r\nUse intact plating and tool heads of MV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 50% horizontal speed. Budget 40s / full Aer phial. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Use a phial of 8 Aer. Leave space for an empty. Unused whole seconds stay with this age.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, slow the attacker for 2s at night. Recovery takes 30s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +4% of base movement. Cast Moon Mantle for 40 Ember. Clear blindness and gain 32s of night vision. For the next 8s, up to 1 melee hit against ordinary monsters can apply Slow I for 2s. Cooldown 56s across all suits.\n\n§6Matching equipment§r\nUse Nightfall at night for +5% sword damage against ordinary monsters, capped at 1 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal below Y 48. Cut wood at night. Both tools gain +6% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 6,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:1148"
+      ],
+      "x": 144,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 6,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.stormtalon",
+      "name": "§6§lHV §8/§r Stormtalon",
+      "desc": "§6Reusable pattern§r\nPut a Stainless Steel plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dForked arc§r\nForge a talon blade beside the Grand Forge. Use your existing HV brace and compare the displayed protection before and after the cut.\n\n§6Wake the set§r\nUse intact plating and tool heads of HV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 60% horizontal speed. Budget 56s / full Aer phial. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Use a phial of 8 Aer. Leave space for an empty. Unused whole seconds stay with this age.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, weaken the attacker for 3s while wet. Recovery takes 29s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +5% of base movement. Cast Thunderhead for 65 Ember. Gain 9s of Jump I and clear slowness. For the next 9s, up to 1 melee hit against ordinary monsters can apply Slow I and Weakness I for 2s. Cooldown 54s across all suits.\n\n§6Matching equipment§r\nUse Storm chase while wet for +5% sword damage against ordinary monsters, capped at 1.25 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal while wet. Cut wood at Y 80 or higher. Both tools gain +7% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 7,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:160"
+      ],
+      "x": 216,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 7,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.solbrand",
+      "name": "§6§lEV §8/§r Solbrand",
+      "desc": "§6Reusable pattern§r\nPut a Titanium plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dSolar seal§r\nBring your bright plate to the four pillars of the Celestial Altar. Check that the anvil preserved a socketed host.\n\n§6Wake the set§r\nUse intact plating and tool heads of EV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 75% horizontal speed. Budget 18 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, douse yourself and slow the attacker for 2s while burning. Recovery takes 28s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +5% of base movement. Cast Noon Brand for 100 Ember. Douse yourself and gain 8s of fire resistance. For the next 9s, up to 1 melee hit against ordinary monsters can apply Weakness I for 2s. Cooldown 52s across all suits.\n\n§6Matching equipment§r\nUse Bright steel in daylight or while burning for +6% sword damage against ordinary monsters, capped at 1.5 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal in daytime. Cut wood in daylight or while burning. Both tools gain +7% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 8,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:176"
+      ],
+      "x": 288,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 8,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.tideglass",
+      "name": "§6§lIV §8/§r Tideglass",
+      "desc": "§6Reusable pattern§r\nPut a Tungstensteel plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dTidal beads§r\nTake a pearl axe from the roof to an indoor workshop served by Relays. Leave the Collector under open sky.\n\n§6Wake the set§r\nUse intact plating and tool heads of IV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 90% horizontal speed. Budget 12 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, refill missing air underwater. Recovery takes 27s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +6% of base movement. Cast Pearl Lung for 150 Ember. Refill air and gain 24s of water breathing. For the next 9s, up to 1 melee hit against ordinary monsters can apply Slow I for 3s. Cooldown 50s across all suits.\n\n§6Matching equipment§r\nUse Undertow while wet for +7% sword damage against ordinary monsters, capped at 1.75 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal while wet. Cut wood while wet. Both tools gain +8% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 9,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:213"
+      ],
+      "x": 360,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 9,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.briarflame",
+      "name": "§6§lLuV §8/§r Briarflame",
+      "desc": "§6Reusable pattern§r\nPut a HSS-G plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dAsh blossom§r\nKeep a matched pick after refitting a starlit part. Test it on a night shift while the growth pool fills again.\n\n§6Wake the set§r\nUse intact plating and tool heads of LuV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 100% horizontal speed. Budget 8 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, clear poison. Recovery takes 26s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +7% of base movement. Cast Wild Renewal for 220 Ember. Clear poison and restore 3 HP. For the next 10s, up to 2 melee hits against ordinary monsters can apply Weakness I for 3s. Cooldown 48s across all suits.\n\n§6Matching equipment§r\nUse Briar lash while sneaking for +7% sword damage against ordinary monsters, capped at 2 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal while sneaking. Cut wood in daytime. Both tools gain +9% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 10,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:1493"
+      ],
+      "x": 432,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 10,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.novathorn",
+      "name": "§6§lZPM §8/§r Novathorn",
+      "desc": "§6Reusable pattern§r\nPut a Naquadah Alloy plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dNova shards§r\nInfuse a separate part in the Matrix. Refit it, then inspect the tool before and after applying the rose crest.\n\n§6Wake the set§r\nUse intact plating and tool heads of ZPM or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 105% horizontal speed. Budget 7 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, weaken the attacker for 3s below half health. Recovery takes 25s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +7% of base movement. Cast Starbreaker for 300 Ember. Clear weakness and restore 3 HP. For the next 10s, up to 2 melee hits against ordinary monsters can apply Slow I and Weakness I for 3s. Cooldown 46s across all suits.\n\n§6Matching equipment§r\nUse Fault line below half health for +8% sword damage against ordinary monsters, capped at 2.25 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal below Y 48. Cut wood below half health. Both tools gain +9% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 11,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:2610"
+      ],
+      "x": 504,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 11,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.veilwalker",
+      "name": "§6§lUV §8/§r Veilwalker",
+      "desc": "§6Reusable pattern§r\nPut a Neutronium plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dTwin doorways§r\nTake the same blade through a pair of tuned Astral Gateways. Check the return pad has open sky and enough light before departure.\n\n§6Wake the set§r\nUse intact plating and tool heads of UV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 110% horizontal speed. Budget 6 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, clear slowness. Recovery takes 24s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +8% of base movement. Cast Threshold for 420 Ember. Gain 36s of night vision and 10s of Jump I. For the next 10s, up to 2 melee hits against ordinary monsters can apply Slow I for 3s. Cooldown 44s across all suits.\n\n§6Matching equipment§r\nUse Threshold cut at night for +8% sword damage against ordinary monsters, capped at 2.5 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal at night. Cut wood while sneaking. Both tools gain +10% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 12,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:2613"
+      ],
+      "x": 576,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 12,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.orbital",
+      "name": "§6§lUHV §8/§r Orrery Guard",
+      "desc": "§6Reusable pattern§r\nPut a Cosmic Neutronium plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dOrbit of embers§r\nTake the orbit crest to the Grand Ring. Run the Mk II reactor with coolant and leave the Ring a charged reserve.\n\n§6Wake the set§r\nUse intact plating and tool heads of UHV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 115% horizontal speed. Budget 5 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, slow the attacker for 3s above Y 79. Recovery takes 23s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +9% of base movement. Cast Grand Orbit for 600 Ember. Gain 12s of Jump II and restore 3 HP. For the next 11s, up to 2 melee hits against ordinary monsters can apply Weakness I for 3s. Cooldown 42s across all suits.\n\n§6Matching equipment§r\nUse High orbit at Y 80 or higher for +9% sword damage against ordinary monsters, capped at 2.75 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal at Y 80 or higher. Cut wood at Y 80 or higher. Both tools gain +11% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 13,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:2616"
+      ],
+      "x": 648,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 13,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.zenith",
+      "name": "§6§lUEV §8/§r Zenith",
+      "desc": "§6Reusable pattern§r\nPut a Infinity plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dStar ascent§r\nCarry your crest through the Gates of Worlds. The Confluence Crown is separate gear. Remove it if you want the four-piece visual.\n\n§6Wake the set§r\nUse intact plating and tool heads of UEV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 120% horizontal speed. Budget 4 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, clear weakness. Recovery takes 22s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +9% of base movement. Cast Zenith Choir for 850 Ember. Douse yourself and gain 12s of Jump II and fire resistance. For the next 11s, up to 2 melee hits against ordinary monsters can apply Slow I and Weakness I for 4s. Cooldown 40s across all suits.\n\n§6Matching equipment§r\nUse Open sky at Y 80 or higher for +10% sword damage against ordinary monsters, capped at 3 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal at Y 80 or higher. Cut wood in daylight or while burning. Both tools gain +11% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 14,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:93d3c0dd-bba1-4ef2-b510-9a4f7c0f1902"
+      ],
+      "x": 720,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 14,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.hourkeeper",
+      "name": "§6§lUIV §8/§r Hourkeeper",
+      "desc": "§6Reusable pattern§r\nPut a Transcendent Metal plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dFalling hours§r\nBring two workshops onto the same team Lattice. Carry the same axe between the source and receiving Nodes.\n\n§6Wake the set§r\nUse intact plating and tool heads of UIV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 125% horizontal speed. Budget 3 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, slow the attacker for 3s and clear slowness. Recovery takes 21s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +10% of base movement. Cast Borrowed Hour for 1200 Ember. Clear slowness, weakness and mining fatigue. For the next 11s, up to 2 melee hits against ordinary monsters can apply Slow II and Weakness I for 4s. Cooldown 38s across all suits.\n\n§6Matching equipment§r\nUse Stolen second while sneaking for +10% sword damage against ordinary monsters, capped at 3.25 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal while sneaking. Cut wood at night. Both tools gain +12% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 15,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:bbed58f9-e43e-4cbc-b0f9-61a2e4412754"
+      ],
+      "x": 792,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 15,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.riftwarden",
+      "name": "§6§lUMV §8/§r Riftwarden",
+      "desc": "§6Reusable pattern§r\nPut a SpaceTime plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dFracture line§r\nService a Rift Bore. Keep its output clear and save Void Ember Cells for real Spacetime gear. The pattern grants no protection bonus.\n\n§6Wake the set§r\nUse intact plating and tool heads of UMV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 130% horizontal speed. Budget 2 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, slow and weaken the attacker for 3s below Y 48. Recovery takes 20s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +11% of base movement. Cast Abyssal Seal for 1800 Ember. Refill air and gain 40s of night vision and water breathing. For the next 12s, up to 3 melee hits against ordinary monsters can apply Slow I and Weakness I for 4s. Cooldown 36s across all suits.\n\n§6Matching equipment§r\nUse Rift edge below Y 48 for +11% sword damage against ordinary monsters, capped at 3.5 HP every 3s. An awake Confluence Crown takes priority. Mine rock or metal at night. Cut wood below Y 48. Both tools gain +13% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 16,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:8e55efaa-a808-43f0-ab85-adad5b480442"
+      ],
+      "x": 864,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 16,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.concord",
+      "name": "§6§lUXV §8/§r Concord Eternal",
+      "desc": "§6Reusable pattern§r\nPut a Magmatter plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dConfluence bloom§r\nBring an early tool to the Eternal Forge workshop and rebind it with the last cut. For Ascension, change back into actual UXV Confluence Plate.\n\n§6Wake the set§r\nUse intact plating and tool heads of UXV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 135% horizontal speed. Budget 1 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, douse yourself and weaken the attacker for 4s. Recovery takes 19s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +12% of base movement. Cast Manyfold Dawn for 2500 Ember. Clear poison, blindness and slowness, douse yourself and restore 5 HP. For the next 12s, up to 3 melee hits against ordinary monsters can apply Slow II and Weakness I for 4s. Cooldown 34s across all suits.\n\n§6Matching equipment§r\nUse Confluence in any terrain for +12% sword damage against ordinary monsters, capped at 3.75 HP every 3s. An awake Confluence Crown takes priority. Mine rock or metal in any terrain. Cut wood in any terrain. Both tools gain +14% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 17,
+        "count": 1
+      },
+      "requires": [
+        "forge.armour",
+        "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26"
+      ],
+      "x": 936,
+      "y": 144,
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:armour_cut",
+              "damage": 17,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.practice.first_fitting",
+      "name": "§d§lOne card, seven pieces",
+      "desc": "§dOptional practice§r\nKeep the same card. Dress a forged helmet, chestplate, leggings and boots, then your forged pickaxe, axe and sword. Compare wear and material with the original. Swing a tool and sprint outside. Only mark this when you have actually tried the equipment.\n\nBind Inspect and Flight in Controls. Fit a Bronze Kilnward chest, pack a phial of 8 Aer and leave room for an empty. Arm Flight in the Overworld, jump, hover low and switch it off. Check the stored seconds. Try the four-piece cast on a monster. Toggle the pick separately.\n\nConfirm the result yourself. Nothing is consumed by this quest.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 4,
+        "count": 1
+      },
+      "requires": [
+        "regalia.kilnward"
+      ],
+      "x": 0,
+      "y": 192,
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.practice.finish",
+      "name": "§d§lFit without losing a fold",
+      "desc": "§dOptional practice§r\nStart with one folded or braced forged piece. Note the metal, wear, lining and fold grade. Apply this age’s cut. Check the same fields after dressing it. Try a cloth dye with string or a trim dye with a gold nugget. Keep an ordinary Knight card to undo the look.\n\nInspect with a tool in hand. Toggle only its effect off, then on. Keep two matching pieces and try its affinity. Slip below two, then restore all four and try Speed. Set changes cancel the speed bonus.\n\nConfirm the result yourself. Nothing is consumed by this quest.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 7,
+        "count": 1
+      },
+      "requires": [
+        "regalia.stormtalon"
+      ],
+      "x": 216,
+      "y": 192,
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.practice.crossing",
+      "name": "§d§lA crest on both sides",
+      "desc": "§dOptional practice§r\nTravel to your other Astral Gateway with the four Veilwalker pieces and a matching forged tool. Swing once, change the helmet, then swing again. The second flash needs the full set. Particle settings can hide both, so verify the gear in your inventory too. Return through the gate.\n\nFlight needs a fresh launch in the Overworld after travel. Check the Inspect readout again and verify your weapon preference survived.\n\nConfirm the result yourself. Nothing is consumed by this quest.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 12,
+        "count": 1
+      },
+      "requires": [
+        "regalia.veilwalker"
+      ],
+      "x": 576,
+      "y": 192,
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "regalia.practice.inheritance",
+      "name": "§d§lAn heirloom, remade",
+      "desc": "§dOptional practice§r\nBring a well-used forged tool home. Record its metal, wear, sockets and mastery. Fit Concord Eternal. Check those fields, restore the base tool with a Knight card and fit Concord again. This closes the collection. Keep separate ritual armour for Ascension.\n\nCompare the final flight cost with your jets. Inspect the high-tier head, then choose which reactions to keep on. Ascension still carries its own permanent flight.\n\nConfirm the result yourself. Nothing is consumed by this quest.",
+      "icon": {
+        "id": "valiermagic:armour_cut",
+        "damage": 17,
+        "count": 1
+      },
+      "requires": [
+        "regalia.concord"
+      ],
+      "x": 936,
+      "y": 192,
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": []
+    }
+  ]
+}

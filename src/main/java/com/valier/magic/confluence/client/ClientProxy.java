@@ -30,6 +30,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void init() {
+        com.valier.magic.client.RegaliaKeys.init();
         ClientRegistry.bindTileEntitySpecialRenderer(TilePlinth.class, new PlinthRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(TileConfluenceStone.class, new StoneRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(

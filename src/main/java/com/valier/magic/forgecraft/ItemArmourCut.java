@@ -18,8 +18,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * {@code valiermagic:armour_cut} (damage value = the cut: 0 Knight, 1 Robed, 2 Mage), 1.7.1: beside a forged armour
  * piece on
  * the
- * Dawnstone Anvil, a strike gives the piece that cut. It is not used up. The cut is only the look: protection, wear and
- * everything else stay as they were.
+ * Dawnstone Anvil, a strike gives the piece that cut. It is not used up. Legacy looks keep their behaviour.
+ * Regalia powers also require a valid unbroken piece of the appropriate tier.
  */
 public class ItemArmourCut extends Item {
 
@@ -55,7 +55,20 @@ public class ItemArmourCut extends Item {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List lines, boolean adv) {
-        lines.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("valiermagic.forge.cut.tip"));
+        int c = cut(s);
+        if (c >= Regalia.FIRST) {
+            lines.add(EnumChatFormatting.GOLD + ForgeAges.NAMES[c - Regalia.FIRST]);
+            for (int line = 0; line < 5; line++) {
+                lines.add((line == 0 ? EnumChatFormatting.AQUA : EnumChatFormatting.GRAY)
+                    + StatCollector.translateToLocal("valiermagic.regalia.card." + (c - Regalia.FIRST) + "." + line));
+            }
+            lines.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("valiermagic.forge.regalia.tip"));
+            lines.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("valiermagic.forge.regalia.reset"));
+        } else {
+            lines.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("valiermagic.forge.cut.tip"));
+            if (c == ForgedGear.CUT_KNIGHT)
+                lines.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("valiermagic.forge.regalia.reset"));
+        }
     }
 
     @Override

@@ -40,8 +40,10 @@ public final class ForgedGear {
          * the plate's and trim's dyes are ArmourLook's.
          */
         CUT = "Cut", CLOTH = "Cloth";
-    public static final int CUT_KNIGHT = 0, CUT_ROBED = 1, CUT_MAGE = 2, CUT_ASTERWING = 3, CUTS = 4;
-    public static final String[] CUT_NAMES = { "knight", "robed", "mage", "asterwing" };
+    public static final int CUT_KNIGHT = 0, CUT_ROBED = 1, CUT_MAGE = 2, CUT_ASTERWING = 3, CUTS = 4 + ForgeAges.AGES;
+    public static final String[] CUT_NAMES = { "knight", "robed", "mage", "asterwing",
+        "kilnward", "sunrook", "gloamveil", "stormtalon", "solbrand", "tideglass", "briarflame",
+        "novathorn", "veilwalker", "orbital", "zenith", "hourkeeper", "riftwarden", "concord" };
     public static final int HELMET = 0, CHEST = 1, LEGS = 2, BOOTS = 3, SHIELD = 4, BOW = 5, CROSSBOW = 6, PIECES = 7;
     public static final String[] NAMES = { "helmet", "chestplate", "leggings", "boots", "shield", "bow", "crossbow" };
 

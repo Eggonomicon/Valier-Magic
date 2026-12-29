@@ -89,6 +89,7 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
         if (slot == HOST) return isFace(s);
         if (slot == EXTRA) return isSideItem(s);
         if (slot != MATERIAL) return false;
+        if (Regalia.acceptsTool(host, ItemArmourCut.cut(s))) return anvil.getStackInSlot(EXTRA) == null;
         if (isSideItem(s)) return true;
         if (layerMetal(host, s) != null) return true; // 1.7.1: a second metal's plate onto a face part
         if (ForgedGear.isPiece(host)) return ForgedGear.canSwap(host, s) || ForgedGear.isRepairMaterial(host, s)
@@ -130,6 +131,23 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
         ItemStack host = anvil.getStackInSlot(HOST), mat = anvil.getStackInSlot(MATERIAL),
             extra = anvil.getStackInSlot(EXTRA);
         if (host == null) return false;
+        int pattern = ItemArmourCut.cut(mat);
+        // A pattern is never a repair, a new head or a plate. Do not do ore lookups or consume another slot.
+        if (pattern >= 0) {
+            if (ForgedTools.isTool(host)) {
+                if (extra != null || !Regalia.dressTool(host, pattern)) return false;
+            } else if (ForgedGear.isArmour(host)) {
+                if (pattern >= Regalia.FIRST && (extra != null || host.stackSize != 1 || ForgedGear.tag(host) == null))
+                    return false;
+                if (ForgedGear.cut(host) == pattern) return false;
+                ForgedGear.setCut(host, pattern);
+                EntityPlayer smith = striker != null ? striker : anvil.ownerOnline();
+                if (smith != null) Codex.event(smith, "forge.cut");
+            } else return false;
+            anvil.setInventorySlotContents(HOST, host);
+            cuts++;
+            return true;
+        }
         EntityPlayer owner = striker != null ? striker : anvil.ownerOnline();
         // 1.7.1, layering: a plate of a second metal beaten onto a face part; its next Starforge fold takes it in
         String layer = layerMetal(host, mat);
@@ -179,18 +197,6 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
             anvil.setInventorySlotContents(HOST, host);
             braced++;
             return true;
-        }
-        // 1.7.1: the look of armour, a cut (the pattern stays); dyes go in a crafting grid (RecipeForgeDye)
-        if (ForgedGear.isArmour(host) && mat != null) {
-            int cut = ItemArmourCut.cut(mat);
-            if (cut >= 0) {
-                if (ForgedGear.cut(host) == cut) return false;
-                ForgedGear.setCut(host, cut);
-                anvil.setInventorySlotContents(HOST, host);
-                cuts++;
-                if (owner != null) Codex.event(owner, "forge.cut");
-                return true;
-            }
         }
         if (ForgedGear.isPiece(host) && mat != null) {
             if (ForgedGear.canSwap(host, mat)) {
@@ -274,6 +280,9 @@ final class ForgeAnvil implements TileDawnstoneAnvil.Extension {
         ItemStack host = anvil.getStackInSlot(HOST), mat = anvil.getStackInSlot(MATERIAL),
             extra = anvil.getStackInSlot(EXTRA);
         if (host == null) return null;
+        if (Regalia.acceptsTool(host, ItemArmourCut.cut(mat))
+            || ForgedGear.isArmour(host) && ItemArmourCut.cut(mat) >= Regalia.FIRST)
+            return extra == null ? "regalia_cut" : "regalia_extra";
         if (layerMetal(host, mat) != null && extra == null) return "forge_layer";
         if (isFace(host)) return assembly(anvil) != null ? "forge_assemble" : "forge_parts";
         if (host.getItem() instanceof ItemConfluencePlate && ItemBrace.tier(mat) > 0) return "forge_brace";

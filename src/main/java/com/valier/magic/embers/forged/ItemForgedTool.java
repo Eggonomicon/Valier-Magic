@@ -24,6 +24,8 @@ import net.minecraft.world.World;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
+import com.valier.magic.forgecraft.ForgedGear;
+import com.valier.magic.forgecraft.Regalia;
 import com.valier.magic.socket.ISocketHost;
 
 import cpw.mods.fml.relauncher.Side;
@@ -210,6 +212,9 @@ public class ItemForgedTool extends Item implements ISocketHost {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List lines, boolean adv) {
+        int age = Regalia.age(s);
+        if (age >= 0) lines.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal(
+            "item.valiermagic.armour_cut." + ForgedGear.CUT_NAMES[age + Regalia.FIRST] + ".name"));
         ToolStats st = ForgedTools.stats(s);
         if (st == null) {
             lines.add(EnumChatFormatting.RED + StatCollector.translateToLocal("valiermagic.embers.forged.unknown"));
@@ -285,6 +290,52 @@ public class ItemForgedTool extends Item implements ISocketHost {
     private IIcon brokenHead, blank, core, starlit, shine, shineBroken;
     @SideOnly(Side.CLIENT)
     private IIcon[] reinforced, sockets;
+    @SideOnly(Side.CLIENT)
+    private IIcon[][] regalia;
+
+    /** Keep the same tint and condition passes as an undecorated tool. Rebind on each atlas stitch. */
+    @SideOnly(Side.CLIENT)
+    private void registerRegalia(IIconRegister r) {
+        if (!Regalia.supports(kind)) return;
+        String[] suffix = { "handle", "binding", "head", "head_broken", "shine", "shine_broken",
+            "core", "reinforced_1", "reinforced_2", "reinforced_3", "sockets_1",
+            "sockets_2", "sockets_3", "sockets_4", "sockets_5", "sockets_6",
+            "sockets_7", "sockets_8", "starlit" };
+        regalia = new IIcon[ForgedGear.CUTS - Regalia.FIRST][suffix.length];
+        for (int age = 0; age < regalia.length; age++) {
+            String path = "valiermagic:forgecraft/regalia/" + ForgedGear.CUT_NAMES[age + Regalia.FIRST]
+                + "/" + ICON[kind] + "_";
+            for (int layer = 0; layer < suffix.length; layer++)
+                regalia[age][layer] = r.registerIcon(path + suffix[layer]);
+        }
+    }
+
+    @SideOnly(Side.CLIENT)
+    private IIcon regaliaIcon(ItemStack stack, int pass, IIcon[] art) {
+        switch (pass) {
+            case PASS_HANDLE:
+            case PASS_BINDING:
+                return art[pass];
+            case PASS_HEAD:
+                return art[ForgedTools.isBroken(stack) ? 3 : 2];
+            case PASS_SHINE:
+                return art[ForgedTools.isBroken(stack) ? 5 : 4];
+            case PASS_CORE:
+                return hasCore(stack) ? art[6] : blank;
+            case PASS_REINFORCED: {
+                int n = ForgedTools.reinforcement(stack);
+                return n > 0 ? art[6 + Math.min(n, 3)] : blank;
+            }
+            case PASS_SOCKETS: {
+                int n = com.valier.magic.socket.SocketHosts.gems(stack).size();
+                return n > 0 ? art[9 + Math.min(n, 8)] : blank;
+            }
+            case PASS_GLINT:
+                return starlit(stack) ? art[18] : blank;
+            default:
+                return blank;
+        }
+    }
 
     @Override
     @SideOnly(Side.CLIENT)
@@ -320,6 +371,7 @@ public class ItemForgedTool extends Item implements ISocketHost {
         sockets = new IIcon[8];
         for (int i = 0; i < 8; i++) sockets[i] = r.registerIcon(ok + "sockets_" + (i + 1));
         itemIcon = layers[2];
+        registerRegalia(r);
     }
 
     @Override
@@ -332,6 +384,10 @@ public class ItemForgedTool extends Item implements ISocketHost {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(ItemStack stack, int pass) {
+        if (regalia != null) {
+            int age = Regalia.age(stack);
+            if (age >= 0) return regaliaIcon(stack, pass, regalia[age]);
+        }
         switch (pass) {
             case PASS_HANDLE:
             case PASS_BINDING:

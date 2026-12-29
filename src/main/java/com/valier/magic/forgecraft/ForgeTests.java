@@ -717,6 +717,7 @@ public final class ForgeTests {
                         "Asterwing preserves protection, dyed cloth and the reusable pattern");
                 }
             }
+            if (com.valier.magic.embers.Content.shardEmber != null) regalia(chest.copy(), figure);
             dyes(robed);
             check(
                 ForgedGear.clothColour(set("Steel", 0, 0)[2]) != ForgedGear.clothColour(lined(ItemLining.BIO)),
@@ -827,6 +828,40 @@ public final class ForgeTests {
         }
 
         /** A crafting grid holding these, through the game's own recipe lookup: what it makes, or null. */
+        /** Exercise the registered crafting lookup and actual anvil on every tier. */
+        void regalia(ItemStack armour, double figure) {
+            ItemStack paper = new ItemStack(Items.paper);
+            for (int i = 0; i < ForgeAges.AGES; i++) {
+                int cut = i + Regalia.FIRST;
+                String key = ForgeConfig.regaliaPlates[i];
+                java.util.List<ItemStack> plates = net.minecraftforge.oredict.OreDictionary.getOres(key);
+                check(!plates.isEmpty(), "regalia plate exists " + key);
+                if (plates.isEmpty()) continue;
+                ItemStack plate = plates.get(0).copy();
+                plate.stackSize = 1;
+                ItemStack card = grid(
+                    null, paper.copy(), null,
+                    paper.copy(), plate, paper.copy(),
+                    null, new ItemStack(com.valier.magic.embers.Content.shardEmber), null);
+                check(ItemArmourCut.cut(card) == cut, "regalia recipe unshadowed " + key);
+                if (ItemArmourCut.cut(card) != cut) continue;
+                ItemStack a = strike(armour.copy(), card.copy(), null, false);
+                check(Regalia.age(a) == i && near(ForgedGear.figure(a), figure), "regalia armour " + key);
+                for (int kind : new int[] { 0, 1, 3 }) {
+                    ItemStack start = ForgedTools.make(kind, "Steel", "Steel", "Steel");
+                    check(start != null, "steel test tool " + kind);
+                    if (start == null) continue;
+                    ItemStack dressed = strike(start.copy(), card.copy(), null, false);
+                    check(
+                        Regalia.age(dressed) == i
+                            && ItemArmourCut.cut(anvil.getStackInSlot(TileDawnstoneAnvil.MATERIAL)) == cut,
+                        "tool accepts regalia and leaves the pattern " + kind + " " + key);
+                    ItemStack restored = strike(dressed, ItemArmourCut.of(ForgedGear.CUT_KNIGHT), null, false);
+                    check(ItemStack.areItemStacksEqual(start, restored), "exact tool restoration " + key);
+                }
+            }
+        }
+
         ItemStack grid(ItemStack... in) {
             net.minecraft.inventory.InventoryCrafting inv = new net.minecraft.inventory.InventoryCrafting(
                 new net.minecraft.inventory.Container() {

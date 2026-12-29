@@ -1883,6 +1883,150 @@
       "sizeY:3": 24,
       "x:3": 1080,
       "y:3": 0
+     },
+     "15:10": {
+      "questIDHigh:4": 5991752449754881215,
+      "questIDLow:4": -8290892134938863488,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 0,
+      "y:3": 144
+     },
+     "16:10": {
+      "questIDHigh:4": 517178516678464401,
+      "questIDLow:4": -8953383473511795427,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 72,
+      "y:3": 144
+     },
+     "17:10": {
+      "questIDHigh:4": -8181435288684767489,
+      "questIDLow:4": -7761185123308158218,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 144
+     },
+     "18:10": {
+      "questIDHigh:4": 570667290495308024,
+      "questIDLow:4": -8883756672930543189,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 216,
+      "y:3": 144
+     },
+     "19:10": {
+      "questIDHigh:4": -6694794262103957774,
+      "questIDLow:4": -8589697500515143511,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 288,
+      "y:3": 144
+     },
+     "20:10": {
+      "questIDHigh:4": 1390197291739404634,
+      "questIDLow:4": -6979307252415470682,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 360,
+      "y:3": 144
+     },
+     "21:10": {
+      "questIDHigh:4": -7619071034017688894,
+      "questIDLow:4": -7460821774867216236,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 432,
+      "y:3": 144
+     },
+     "22:10": {
+      "questIDHigh:4": -4539357019367186758,
+      "questIDLow:4": -5084127729276340436,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 504,
+      "y:3": 144
+     },
+     "23:10": {
+      "questIDHigh:4": -7579326852126909056,
+      "questIDLow:4": -6642310398090458016,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 576,
+      "y:3": 144
+     },
+     "24:10": {
+      "questIDHigh:4": -5967426147781750282,
+      "questIDLow:4": -5285774414023624371,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 648,
+      "y:3": 144
+     },
+     "25:10": {
+      "questIDHigh:4": -5477212643865960963,
+      "questIDLow:4": -7618949205403125398,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 720,
+      "y:3": 144
+     },
+     "26:10": {
+      "questIDHigh:4": 6752154115660010176,
+      "questIDLow:4": -7480145992646248722,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 792,
+      "y:3": 144
+     },
+     "27:10": {
+      "questIDHigh:4": 567390143187869017,
+      "questIDLow:4": -7188134159528846310,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 864,
+      "y:3": 144
+     },
+     "28:10": {
+      "questIDHigh:4": -2451514062755703689,
+      "questIDLow:4": -5935052449889604883,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 936,
+      "y:3": 144
+     },
+     "29:10": {
+      "questIDHigh:4": 7022747722160036681,
+      "questIDLow:4": -5656434384997128462,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 0,
+      "y:3": 192
+     },
+     "30:10": {
+      "questIDHigh:4": 583422624711466116,
+      "questIDLow:4": -7268049090386622772,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 216,
+      "y:3": 192
+     },
+     "31:10": {
+      "questIDHigh:4": 4387338259125394858,
+      "questIDLow:4": -7685229800848975550,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 576,
+      "y:3": 192
+     },
+     "32:10": {
+      "questIDHigh:4": 1291095101823166,
+      "questIDLow:4": -6412236278749776208,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 936,
+      "y:3": 192
      }
     }
    }
@@ -26123,6 +26267,1478 @@
    }
   },
   {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Bronze plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dKiln sparks§r\nPrepare a second batch of bronze. Fit the apron and reskin the pick you mined with. Keep the same pick for its first fold.\n\n§6Wake the set§r\nUse intact plating and tool heads of Steam or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 30% horizontal speed. Budget 16s / full Aer phial. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Use a phial of 8 Aer. Leave space for an empty. Unused whole seconds stay with this age.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, douse yourself if burning. Recovery takes 32s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +3% of base movement. Cast Banked Heart for 0 Ember. Douse yourself and restore 1 HP. For the next 8s, up to 1 melee hit against ordinary monsters can apply Slow I for 2s. Cooldown 60s across all suits.\n\n§6Matching equipment§r\nUse First blows while sneaking for +4% sword damage against ordinary monsters, capped at 0.5 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal below Y 48. Cut wood while sneaking. Both tools gain +5% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lSteam §8/§r Kilnward",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 5991752449754881215,
+   "questIDLow:4": -8290892134938863488,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 88
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Steel plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dDawn fan§r\nCarry your sun crest from the roof to your first Circle. Fuse a batch of Quintessence. Save its first crystal for the workshop.\n\n§6Wake the set§r\nUse intact plating and tool heads of LV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 40% horizontal speed. Budget 24s / full Aer phial. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Use a phial of 8 Aer. Leave space for an empty. Unused whole seconds stay with this age.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, clear blindness. Recovery takes 31s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +3% of base movement. Cast First Light for 0 Ember. Gain 20s of night vision. For the next 8s, up to 1 melee hit against ordinary monsters can apply Weakness I for 2s. Cooldown 58s across all suits.\n\n§6Matching equipment§r\nUse Sun edge in daytime for +4% sword damage against ordinary monsters, capped at 0.75 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal in daytime. Cut wood at Y 80 or higher. Both tools gain +5% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lLV §8/§r Sunrook",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 517178516678464401,
+   "questIDLow:4": -8953383473511795427,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 1148
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut an Aluminium plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dCrescent wake§r\nDress an already lined piece at the anvil. Inspect its lining before returning to the Starforge to fold a spare head.\n\n§6Wake the set§r\nUse intact plating and tool heads of MV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 50% horizontal speed. Budget 40s / full Aer phial. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Use a phial of 8 Aer. Leave space for an empty. Unused whole seconds stay with this age.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, slow the attacker for 2s at night. Recovery takes 30s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +4% of base movement. Cast Moon Mantle for 40 Ember. Clear blindness and gain 32s of night vision. For the next 8s, up to 1 melee hit against ordinary monsters can apply Slow I for 2s. Cooldown 56s across all suits.\n\n§6Matching equipment§r\nUse Nightfall at night for +5% sword damage against ordinary monsters, capped at 1 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal below Y 48. Cut wood at night. Both tools gain +6% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lMV §8/§r Gloamveil",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -8181435288684767489,
+   "questIDLow:4": -7761185123308158218,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 160
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Stainless Steel plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dForked arc§r\nForge a talon blade beside the Grand Forge. Use your existing HV brace and compare the displayed protection before and after the cut.\n\n§6Wake the set§r\nUse intact plating and tool heads of HV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 60% horizontal speed. Budget 56s / full Aer phial. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Use a phial of 8 Aer. Leave space for an empty. Unused whole seconds stay with this age.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, weaken the attacker for 3s while wet. Recovery takes 29s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +5% of base movement. Cast Thunderhead for 65 Ember. Gain 9s of Jump I and clear slowness. For the next 9s, up to 1 melee hit against ordinary monsters can apply Slow I and Weakness I for 2s. Cooldown 54s across all suits.\n\n§6Matching equipment§r\nUse Storm chase while wet for +5% sword damage against ordinary monsters, capped at 1.25 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal while wet. Cut wood at Y 80 or higher. Both tools gain +7% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lHV §8/§r Stormtalon",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 570667290495308024,
+   "questIDLow:4": -8883756672930543189,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 176
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Titanium plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dSolar seal§r\nBring your bright plate to the four pillars of the Celestial Altar. Check that the anvil preserved a socketed host.\n\n§6Wake the set§r\nUse intact plating and tool heads of EV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 75% horizontal speed. Budget 18 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, douse yourself and slow the attacker for 2s while burning. Recovery takes 28s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +5% of base movement. Cast Noon Brand for 100 Ember. Douse yourself and gain 8s of fire resistance. For the next 9s, up to 1 melee hit against ordinary monsters can apply Weakness I for 2s. Cooldown 52s across all suits.\n\n§6Matching equipment§r\nUse Bright steel in daylight or while burning for +6% sword damage against ordinary monsters, capped at 1.5 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal in daytime. Cut wood in daylight or while burning. Both tools gain +7% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 8,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lEV §8/§r Solbrand",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6694794262103957774,
+   "questIDLow:4": -8589697500515143511,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 213
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Tungstensteel plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dTidal beads§r\nTake a pearl axe from the roof to an indoor workshop served by Relays. Leave the Collector under open sky.\n\n§6Wake the set§r\nUse intact plating and tool heads of IV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 90% horizontal speed. Budget 12 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, refill missing air underwater. Recovery takes 27s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +6% of base movement. Cast Pearl Lung for 150 Ember. Refill air and gain 24s of water breathing. For the next 9s, up to 1 melee hit against ordinary monsters can apply Slow I for 3s. Cooldown 50s across all suits.\n\n§6Matching equipment§r\nUse Undertow while wet for +7% sword damage against ordinary monsters, capped at 1.75 HP every 5s. An awake Confluence Crown takes priority. Mine rock or metal while wet. Cut wood while wet. Both tools gain +8% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 9,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lIV §8/§r Tideglass",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 1390197291739404634,
+   "questIDLow:4": -6979307252415470682,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 1493
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a HSS-G plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dAsh blossom§r\nKeep a matched pick after refitting a starlit part. Test it on a night shift while the growth pool fills again.\n\n§6Wake the set§r\nUse intact plating and tool heads of LuV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 100% horizontal speed. Budget 8 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, clear poison. Recovery takes 26s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +7% of base movement. Cast Wild Renewal for 220 Ember. Clear poison and restore 3 HP. For the next 10s, up to 2 melee hits against ordinary monsters can apply Weakness I for 3s. Cooldown 48s across all suits.\n\n§6Matching equipment§r\nUse Briar lash while sneaking for +7% sword damage against ordinary monsters, capped at 2 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal while sneaking. Cut wood in daytime. Both tools gain +9% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 10,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lLuV §8/§r Briarflame",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7619071034017688894,
+   "questIDLow:4": -7460821774867216236,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 2610
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Naquadah Alloy plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dNova shards§r\nInfuse a separate part in the Matrix. Refit it, then inspect the tool before and after applying the rose crest.\n\n§6Wake the set§r\nUse intact plating and tool heads of ZPM or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 105% horizontal speed. Budget 7 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, weaken the attacker for 3s below half health. Recovery takes 25s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +7% of base movement. Cast Starbreaker for 300 Ember. Clear weakness and restore 3 HP. For the next 10s, up to 2 melee hits against ordinary monsters can apply Slow I and Weakness I for 3s. Cooldown 46s across all suits.\n\n§6Matching equipment§r\nUse Fault line below half health for +8% sword damage against ordinary monsters, capped at 2.25 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal below Y 48. Cut wood below half health. Both tools gain +9% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 11,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lZPM §8/§r Novathorn",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -4539357019367186758,
+   "questIDLow:4": -5084127729276340436,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 2613
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Neutronium plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dTwin doorways§r\nTake the same blade through a pair of tuned Astral Gateways. Check the return pad has open sky and enough light before departure.\n\n§6Wake the set§r\nUse intact plating and tool heads of UV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 110% horizontal speed. Budget 6 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, clear slowness. Recovery takes 24s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +8% of base movement. Cast Threshold for 420 Ember. Gain 36s of night vision and 10s of Jump I. For the next 10s, up to 2 melee hits against ordinary monsters can apply Slow I for 3s. Cooldown 44s across all suits.\n\n§6Matching equipment§r\nUse Threshold cut at night for +8% sword damage against ordinary monsters, capped at 2.5 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal at night. Cut wood while sneaking. Both tools gain +10% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 12,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lUV §8/§r Veilwalker",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7579326852126909056,
+   "questIDLow:4": -6642310398090458016,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 2616
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Cosmic Neutronium plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dOrbit of embers§r\nTake the orbit crest to the Grand Ring. Run the Mk II reactor with coolant and leave the Ring a charged reserve.\n\n§6Wake the set§r\nUse intact plating and tool heads of UHV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 115% horizontal speed. Budget 5 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, slow the attacker for 3s above Y 79. Recovery takes 23s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +9% of base movement. Cast Grand Orbit for 600 Ember. Gain 12s of Jump II and restore 3 HP. For the next 11s, up to 2 melee hits against ordinary monsters can apply Weakness I for 3s. Cooldown 42s across all suits.\n\n§6Matching equipment§r\nUse High orbit at Y 80 or higher for +9% sword damage against ordinary monsters, capped at 2.75 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal at Y 80 or higher. Cut wood at Y 80 or higher. Both tools gain +11% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 13,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lUHV §8/§r Orrery Guard",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5967426147781750282,
+   "questIDLow:4": -5285774414023624371,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": -7794674471479980302,
+     "questIDLow:4": -5399646287042766590
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Infinity plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dStar ascent§r\nCarry your crest through the Gates of Worlds. The Confluence Crown is separate gear. Remove it if you want the four-piece visual.\n\n§6Wake the set§r\nUse intact plating and tool heads of UEV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 120% horizontal speed. Budget 4 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, clear weakness. Recovery takes 22s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +9% of base movement. Cast Zenith Choir for 850 Ember. Douse yourself and gain 12s of Jump II and fire resistance. For the next 11s, up to 2 melee hits against ordinary monsters can apply Slow I and Weakness I for 4s. Cooldown 40s across all suits.\n\n§6Matching equipment§r\nUse Open sky at Y 80 or higher for +10% sword damage against ordinary monsters, capped at 3 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal at Y 80 or higher. Cut wood in daylight or while burning. Both tools gain +11% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 14,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lUEV §8/§r Zenith",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5477212643865960963,
+   "questIDLow:4": -7618949205403125398,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": -4905166588837212996,
+     "questIDLow:4": -5694412901591210156
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Transcendent Metal plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dFalling hours§r\nBring two workshops onto the same team Lattice. Carry the same axe between the source and receiving Nodes.\n\n§6Wake the set§r\nUse intact plating and tool heads of UIV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 125% horizontal speed. Budget 3 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, slow the attacker for 3s and clear slowness. Recovery takes 21s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +10% of base movement. Cast Borrowed Hour for 1200 Ember. Clear slowness, weakness and mining fatigue. For the next 11s, up to 2 melee hits against ordinary monsters can apply Slow II and Weakness I for 4s. Cooldown 38s across all suits.\n\n§6Matching equipment§r\nUse Stolen second while sneaking for +10% sword damage against ordinary monsters, capped at 3.25 HP every 4s. An awake Confluence Crown takes priority. Mine rock or metal while sneaking. Cut wood at night. Both tools gain +12% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 15,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lUIV §8/§r Hourkeeper",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 6752154115660010176,
+   "questIDLow:4": -7480145992646248722,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 15,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": -8190376831060786192,
+     "questIDLow:4": -6087268361248963518
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a SpaceTime plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dFracture line§r\nService a Rift Bore. Keep its output clear and save Void Ember Cells for real Spacetime gear. The pattern grants no protection bonus.\n\n§6Wake the set§r\nUse intact plating and tool heads of UMV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 130% horizontal speed. Budget 2 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, slow and weaken the attacker for 3s below Y 48. Recovery takes 20s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +11% of base movement. Cast Abyssal Seal for 1800 Ember. Refill air and gain 40s of night vision and water breathing. For the next 12s, up to 3 melee hits against ordinary monsters can apply Slow I and Weakness I for 4s. Cooldown 36s across all suits.\n\n§6Matching equipment§r\nUse Rift edge below Y 48 for +11% sword damage against ordinary monsters, capped at 3.5 HP every 3s. An awake Confluence Crown takes priority. Mine rock or metal at night. Cut wood below Y 48. Both tools gain +13% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 16,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lUMV §8/§r Riftwarden",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 567390143187869017,
+   "questIDLow:4": -7188134159528846310,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 16,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1525252785886155620,
+     "questIDLow:4": -5084398203486359165
+    },
+    "1:10": {
+     "questIDHigh:4": -1224350904333220370,
+     "questIDLow:4": -6509950608256890330
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§6Reusable pattern§r\nPut a Magmatter plate in the centre of a crafting table. Place paper above, left and right, and one Ember Shard below. Leave the corners empty. Detect the card in your inventory. It stays with you.\n\nOn the Dawnstone Anvil, put a forged piece in the work slot and the pattern in Material. Leave the third slot empty. Strike once with the Tinker's Hammer. Reuse the card for each armour piece, pickaxe, axe and sword.\n\n§dConfluence bloom§r\nBring an early tool to the Eternal Forge workshop and rebind it with the last cut. For Ascension, change back into actual UXV Confluence Plate.\n\n§6Wake the set§r\nUse intact plating and tool heads of UXV or higher. In Controls, bind the eight Regalia actions. Try Inspect with the tool in your hand. A Knight card clears a tool's look and power.\n\n§bFirst flight§r\nThe chest alone flies at 135% horizontal speed. Budget 1 Ember/s. In the Overworld, tap Flight and jump within five seconds. Tap again to land. Bring a filled Ember jar. Hovering also costs fuel.\n\n§dTwo matching pieces§r\nWhen a monster hits you in melee, douse yourself and weaken the attacker for 4s. Recovery takes 19s. A tie goes to the higher age.\n\n§dFour matching pieces§r\nToggle Speed for +12% of base movement. Cast Manyfold Dawn for 2500 Ember. Clear poison, blindness and slowness, douse yourself and restore 5 HP. For the next 12s, up to 3 melee hits against ordinary monsters can apply Slow II and Weakness I for 4s. Cooldown 34s across all suits.\n\n§6Matching equipment§r\nUse Confluence in any terrain for +12% sword damage against ordinary monsters, capped at 3.75 HP every 3s. An awake Confluence Crown takes priority. Mine rock or metal in any terrain. Cut wood in any terrain. Both tools gain +14% up to +2 speed. Without a matching pair, the percentages halve. Toggle each separately.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 17,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lUXV §8/§r Concord Eternal",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2451514062755703689,
+   "questIDLow:4": -5935052449889604883,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 17,
+       "OreDict:8": "",
+       "id:8": "valiermagic:armour_cut"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 5991752449754881215,
+     "questIDLow:4": -8290892134938863488
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§dOptional practice§r\nKeep the same card. Dress a forged helmet, chestplate, leggings and boots, then your forged pickaxe, axe and sword. Compare wear and material with the original. Swing a tool and sprint outside. Only mark this when you have actually tried the equipment.\n\nBind Inspect and Flight in Controls. Fit a Bronze Kilnward chest, pack a phial of 8 Aer and leave room for an empty. Arm Flight in the Overworld, jump, hover low and switch it off. Check the stored seconds. Try the four-piece cast on a monster. Toggle the pick separately.\n\nConfirm the result yourself. Nothing is consumed by this quest.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lOne card, seven pieces",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 7022747722160036681,
+   "questIDLow:4": -5656434384997128462,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 570667290495308024,
+     "questIDLow:4": -8883756672930543189
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§dOptional practice§r\nStart with one folded or braced forged piece. Note the metal, wear, lining and fold grade. Apply this age’s cut. Check the same fields after dressing it. Try a cloth dye with string or a trim dye with a gold nugget. Keep an ordinary Knight card to undo the look.\n\nInspect with a tool in hand. Toggle only its effect off, then on. Keep two matching pieces and try its affinity. Slip below two, then restore all four and try Speed. Set changes cancel the speed bonus.\n\nConfirm the result yourself. Nothing is consumed by this quest.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lFit without losing a fold",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 583422624711466116,
+   "questIDLow:4": -7268049090386622772,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -7579326852126909056,
+     "questIDLow:4": -6642310398090458016
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§dOptional practice§r\nTravel to your other Astral Gateway with the four Veilwalker pieces and a matching forged tool. Swing once, change the helmet, then swing again. The second flash needs the full set. Particle settings can hide both, so verify the gear in your inventory too. Return through the gate.\n\nFlight needs a fresh launch in the Overworld after travel. Check the Inspect readout again and verify your weapon preference survived.\n\nConfirm the result yourself. Nothing is consumed by this quest.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 12,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lA crest on both sides",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4387338259125394858,
+   "questIDLow:4": -7685229800848975550,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2451514062755703689,
+     "questIDLow:4": -5935052449889604883
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§dOptional practice§r\nBring a well-used forged tool home. Record its metal, wear, sockets and mastery. Fit Concord Eternal. Check those fields, restore the base tool with a Knight card and fit Concord again. This closes the collection. Keep separate ritual armour for Ascension.\n\nCompare the final flight cost with your jets. Inspect the high-tier head, then choose which reactions to keep on. Ascension still carries its own permanent flight.\n\nConfirm the result yourself. Nothing is consumed by this quest.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 17,
+      "OreDict:8": "",
+      "id:8": "valiermagic:armour_cut"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lAn heirloom, remade",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 1291095101823166,
+   "questIDLow:4": -6412236278749776208,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
    "preRequisites:9": {},
    "properties:10": {
     "betterquesting:10": {
@@ -32157,5 +33773,5 @@
    }
   }
  ],
- "version": "8dee141fe581b716"
+ "version": "80e4a7fd0f16e91c"
 }

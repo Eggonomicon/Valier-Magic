@@ -27,12 +27,23 @@ public final class ForgeConfig {
     /** The Grand Forge's ticks per step. */
     public static int forgeTicks = 100;
 
+    public static String[] regaliaPlates = Regalia.defaultPlates();
+
     public static void load(Configuration c) {
         String s = "forgecraft";
         c.setCategoryComment(
             s,
             "Forgecraft (1.7): forged armour, shields, bows, crossbows, the felling axe and scythe, metal traits, mastery"
                 + " and the Grand Forge.");
+        try {
+            regaliaPlates = Regalia.validate(
+                c.get(s, "regaliaPlates", Regalia.defaultPlates(),
+                    "One distinct GT plate ore name per reusable age pattern, Steam through UXV. Restart after changing.")
+                    .getStringList());
+        } catch (IllegalArgumentException bad) {
+            ForgeLog.LOG.warn("Using default Regalia plates. " + bad.getMessage());
+            regaliaPlates = Regalia.defaultPlates();
+        }
         curve = c.get(s, "curve", curve, "Forged armour's protection by plating age, Steam to UXV (a full set).")
             .getDoubleList();
         if (curve.length < 14)

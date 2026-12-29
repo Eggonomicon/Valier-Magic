@@ -116,6 +116,7 @@ public final class ForgeContent {
 
     /** init: events and the crafting-table recipes. */
     public static void init() {
+        RegaliaPowers.init();
         MinecraftForge.EVENT_BUS.register(ForgeEvents.INSTANCE);
         FMLCommonHandler.instance()
             .bus()
@@ -177,6 +178,7 @@ public final class ForgeContent {
 
     /** The wool lining (Steam) and the Ashen lining (EV, from Ashen Cloth); sealed linings are the platform's. */
     static void linings() {
+        Regalia.recipes();
         // 1.7.1: the armour cuts, paper patterns: Knight (an iron plate's outline), Robed (a cloth's), Mage (a
         // feather's)
         GameRegistry.addRecipe(
@@ -294,6 +296,7 @@ public final class ForgeContent {
     public static int ammoRecipes;
 
     static void serverStopped() {
+        RegaliaControls.serverStopped();
         ForgeWork.clear();
         ForgeEvents.clear();
     }
