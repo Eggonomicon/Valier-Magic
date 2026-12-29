@@ -72,6 +72,7 @@ public final class ForgeTests {
         SelfTests.register("forge.traits", Traits::new);
         SelfTests.register("forge.mastery", MasteryStep::new);
         SelfTests.register("forge.extras", Extras::new); // 1.7.1
+        SelfTests.register("forge.regalia", RegaliaTests::new); // 1.10
         GrandForgeTests.register();
     }
 

@@ -217,21 +217,29 @@ public final class RecipeConflictsTest extends SelfTestStep {
                 }
             }
             Map<GTRecipe, Set<Long>> items = new java.util.IdentityHashMap<>(); // once for each: some maps have 30,000
-            for (GTRecipe b : all) if (b != null && !b.mFakeRecipe) items.put(b, itemKeys(b));
+            Map<Long, List<GTRecipe>> users = new HashMap<>();
+            for (GTRecipe b : all) {
+                if (b == null || b.mFakeRecipe) continue;
+                Set<Long> k = itemKeys(b);
+                items.put(b, k);
+                for (Long one : k) if (keys.contains(one)) users.computeIfAbsent(one, x -> new ArrayList<>())
+                    .add(b);
+            }
             for (GTRecipe a : mine)
-                circuitsLog.add(map.unlocalizedName + ": " + describe(a) + " -> " + circuitsNear(a, items));
+                circuitsLog.add(map.unlocalizedName + ": " + describe(a) + " -> " + circuitsNear(a, items, users));
         }
     }
 
     /** The circuits recipes with overlapping inputs (one's items a subset of the other's) use, "none" for none. */
-    String circuitsNear(GTRecipe a, Map<GTRecipe, Set<Long>> all) {
+    String circuitsNear(GTRecipe a, Map<GTRecipe, Set<Long>> all, Map<Long, List<GTRecipe>> users) {
         Set<Long> ka = itemKeys(a);
         Set<String> used = new TreeSet<>();
-        for (Map.Entry<GTRecipe, Set<Long>> e : all.entrySet()) {
-            GTRecipe b = e.getKey();
+        Set<GTRecipe> near = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        for (Long one : ka) near.addAll(users.getOrDefault(one, java.util.Collections.emptyList()));
+        for (GTRecipe b : near) {
             if (b == a) continue;
-            Set<Long> kb = e.getValue();
-            if (kb.isEmpty() || !(ka.containsAll(kb) || kb.containsAll(ka))) continue;
+            Set<Long> kb = all.get(b);
+            if (!(ka.containsAll(kb) || kb.containsAll(ka))) continue;
             int c = circuit(b);
             used.add(c < 0 ? "none" : String.valueOf(c));
         }
