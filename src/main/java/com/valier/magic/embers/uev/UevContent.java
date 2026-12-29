@@ -101,7 +101,8 @@ public final class UevContent {
         heartEdge = Content.block(he, null);
         he.setCreativeTab(null); // placed by the centre
         frame = Content.block(
-            new BlockSimple(Material.iron, "starforged_frame", "starforged_frame", null).setHardness(6f)
+            new BlockSimple(Material.iron, "starforged_frame", "starforged_frame", null).modelled()
+                .setHardness(6f)
                 .setResistance(120f)
                 .setLightLevel(0.4f),
             null);

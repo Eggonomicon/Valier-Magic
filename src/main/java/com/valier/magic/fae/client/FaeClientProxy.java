@@ -7,6 +7,7 @@ import net.minecraftforge.client.ClientCommandHandler;
 
 import com.valier.magic.fae.FaeGui;
 import com.valier.magic.fae.FaeProxy;
+import com.valier.magic.fae.bower.BlockFaeBower;
 import com.valier.magic.fae.bower.ContainerFaeBower;
 import com.valier.magic.fae.bower.TileFaeBower;
 import com.valier.magic.fae.wild.EntityWildFairy;
@@ -23,6 +24,7 @@ public class FaeClientProxy extends FaeProxy {
     @Override
     public void preInit() {
         com.valier.magic.client.UiTheme.load(); // the menu theme (config/valier-ui.cfg), read once
+        com.valier.magic.client.art.ArtModel.load(); // the Bowers' houses (before textures are stitched)
         RenderingRegistry.registerEntityRenderingHandler(EntityWildFairy.class, new RenderWildFairy());
         // /fairymodel only with the hidden dev switch: players see the slim model alone (the user's pick)
         if (Boolean.getBoolean("valiermagic.fairy.chibi") || Boolean.getBoolean("valiermagic.devclient"))
@@ -31,7 +33,10 @@ public class FaeClientProxy extends FaeProxy {
 
     @Override
     public void init() {
-        ClientRegistry.bindTileEntitySpecialRenderer(TileFaeBower.class, new RenderFairyBower());
+        BlockFaeBower.renderId = RenderingRegistry.getNextAvailableRenderId();
+        BowerArt house = new BowerArt(BlockFaeBower.renderId);
+        RenderingRegistry.registerBlockHandler(house);
+        ClientRegistry.bindTileEntitySpecialRenderer(TileFaeBower.class, house);
         if (Boolean.getBoolean("valiermagic.devclient")) {
             try {
                 Class.forName("com.valier.magic.fae.client.FairyDevShots")

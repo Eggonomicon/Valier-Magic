@@ -68,6 +68,7 @@ public class TileHeatCoil extends TileInventory implements IEmberStorage {
         ember.removeEmber(k * perTick, false);
         countOut(k * perTick);
         progress += k;
+        artWork(15, time < EmbersConfig.heatCoilTime);
         if (time < EmbersConfig.heatCoilTime) com.valier.magic.embers.tile.Accelerators.run(this, k);
         if (progress >= time) {
             progress = 0;

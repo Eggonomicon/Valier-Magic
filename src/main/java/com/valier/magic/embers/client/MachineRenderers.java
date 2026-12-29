@@ -17,14 +17,12 @@ import net.minecraftforge.fluids.FluidTank;
 
 import org.lwjgl.opengl.GL11;
 
-import com.valier.magic.embers.block.BlockModelBase;
 import com.valier.magic.embers.tile.TileBin;
 import com.valier.magic.embers.tile.TileBore;
 import com.valier.magic.embers.tile.TileMelterTop;
 import com.valier.magic.embers.tile.TileStampBase;
-import com.valier.magic.embers.tile.TileStamper;
 
-/** The moving and changing parts: Bore blades, the Stamper's arm, and the items and molten metal in machines. */
+/** Extras over the machines' models: the Bore's digging blades and the items and molten metal in machines. */
 public final class MachineRenderers {
 
     private MachineRenderers() {}
@@ -74,7 +72,10 @@ public final class MachineRenderers {
         return new float[] { u0 / size, v0 / size, u1 / size, v1 / size };
     }
 
-    /** Ember Bore: five spinning blades below the machine, on poles (Embers' TileEntityEmberBoreRenderer). */
+    /**
+     * Ember Bore: five spinning blades below the machine, on poles (after Embers' TileEntityEmberBoreRenderer). They
+     * stay under the machine's floor, where its model's own cutter crowns don't meet them.
+     */
     public static final class Bore extends TileEntitySpecialRenderer {
 
         private static final ResourceLocation TEX = new ResourceLocation(
@@ -94,50 +95,22 @@ public final class MachineRenderers {
             GL11.glDisable(GL11.GL_CULL_FACE);
             for (int i = 0; i < 5; i++) {
                 GL11.glPushMatrix();
-                GL11.glTranslated(x - 0.5 + 0.5 * i, y - 0.5, z + 0.5);
+                GL11.glTranslated(x - 0.5 + 0.5 * i, y - 0.75, z + 0.5);
                 GL11.glRotatef(angle + 72f * i, 1, 0, 0);
                 t.startDrawingQuads();
-                box(t, -0.125, -1, -1, 0.125, 1, 1, BLADE);
+                box(t, -0.125, -0.625, -0.625, 0.125, 0.625, 0.625, BLADE);
                 t.draw();
                 GL11.glPopMatrix();
             }
             for (int i = 0; i < 6; i++) {
                 GL11.glPushMatrix();
-                GL11.glTranslated(x - 0.75 + 0.5 * i, y - 0.625, z + 0.5);
+                GL11.glTranslated(x - 0.75 + 0.5 * i, y - 0.875, z + 0.5);
                 t.startDrawingQuads();
                 box(t, -0.125, 0, -0.125, 0.125, 1, 0.125, POLE);
                 t.draw();
                 GL11.glPopMatrix();
             }
             GL11.glEnable(GL11.GL_CULL_FACE);
-        }
-    }
-
-    /** Stamper: the stamp head shoots one block out when it stamps, and slides back. */
-    public static final class Stamper extends TileEntitySpecialRenderer {
-
-        private static final ResourceLocation TEX = new ResourceLocation(
-            "valiermagic",
-            "textures/blocks/embers/stamp_top.png");
-        private static final float[][] HEAD = { px(0, 0, 32, 32, 32), px(0, 0, 32, 32, 32), px(0, 0, 32, 8, 32),
-            px(0, 0, 32, 8, 32), px(0, 0, 32, 8, 32), px(0, 0, 32, 8, 32) };
-
-        @Override
-        public void renderTileEntityAt(TileEntity te, double x, double y, double z, float pt) {
-            if (!(te instanceof TileStamper s)) return;
-            float mag = s.powered ? s.prevPowered ? 1 : pt : s.prevPowered ? 1 - pt : 0;
-            int[] d = BlockModelBase.DIRS[te.getBlockMetadata() % 6];
-            bindTexture(TEX);
-            Tessellator t = Tessellator.instance;
-            GL11.glPushMatrix();
-            GL11.glTranslated(x + 0.5 + d[0] * (0.5 + mag), y + 0.5 + d[1] * (0.5 + mag), z + 0.5 + d[2] * (0.5 + mag));
-            t.startDrawingQuads();
-            double h = 0.125, w = 0.375;
-            if (d[1] != 0) box(t, -w, -h, -w, w, h, w, HEAD);
-            else if (d[0] != 0) box(t, -h, -w, -w, h, w, w, HEAD);
-            else box(t, -w, -w, -h, w, w, h, HEAD);
-            t.draw();
-            GL11.glPopMatrix();
         }
     }
 
@@ -150,20 +123,24 @@ public final class MachineRenderers {
         public void renderTileEntityAt(TileEntity te, double x, double y, double z, float pt) {
             ItemStack item = null;
             FluidTank tank = null;
-            double fy0 = 0.25, fy1 = 0.875, inset = 0.1875;
+            double fy0 = 0.29, fy1 = 0.83, inset = 0.25, itemY = 0.36; // inside the Melter's cage
             if (te instanceof TileMelterTop m) {
                 item = m.getStackInSlot(0);
                 tank = m.tank;
             } else if (te instanceof TileStampBase b) {
                 item = b.getStackInSlot(0);
                 tank = b.tank;
-                fy0 = 0.75;
-                fy1 = 0.9375;
-                inset = 0.125;
-            } else if (te instanceof TileBin b) item = b.getStackInSlot(0);
+                fy0 = 0.752; // the Stamp Base's tray
+                fy1 = 0.81;
+                inset = 0.128;
+                itemY = 0.78;
+            } else if (te instanceof TileBin b) {
+                item = b.getStackInSlot(0);
+                itemY = 0.5;
+            }
             if (tank != null && tank.getFluid() != null && tank.getFluidAmount() > 0)
                 renderFluid(tank, x, y, z, fy0, fy1, inset);
-            if (item != null) renderItem(te, item, x, y, z);
+            if (item != null) renderItem(te, item, x, y + itemY - 0.5, z);
         }
 
         private void renderFluid(FluidTank tank, double x, double y, double z, double y0, double y1, double inset) {

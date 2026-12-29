@@ -12,6 +12,7 @@ import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
@@ -23,6 +24,9 @@ import com.valier.magic.embers.compat.EmbersWaila;
 import com.valier.magic.energy.FlowMeter;
 import com.valier.magic.energy.ember.EmberStorage;
 import com.valier.magic.perf.MagicScheduler;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Shared tile entity plumbing, following Valier's performance rules:
@@ -37,6 +41,10 @@ import com.valier.magic.perf.MagicScheduler;
 public abstract class TileBase extends TileEntity implements MagicScheduler.Worker {
 
     protected EmberStorage ember;
+    /** For the machine's model: 0 idle, 1 at work, 2 at work and sped up. Sent to players when it changes. */
+    public byte art;
+    private long artUntil;
+    private boolean artFast;
     /** The player who placed this machine (for research triggers), or null. */
     public java.util.UUID owner;
     private boolean syncPending;
@@ -79,6 +87,14 @@ public abstract class TileBase extends TileEntity implements MagicScheduler.Work
         } finally {
             lastRun = now;
         }
+        long showing = artUntil - now;
+        byte a = (byte) (showing > 0 ? artFast ? 2 : 1 : 0);
+        if (a != art) {
+            art = a;
+            syncPending = true;
+        }
+        // asleep while it still shows: look once more when it should stop showing
+        if (showing > 0 && r == MagicScheduler.SLEEP) r = (int) showing;
         if (syncPending) {
             if (now - lastSync >= 10) sync();
             else {
@@ -87,6 +103,29 @@ public abstract class TileBase extends TileEntity implements MagicScheduler.Work
             }
         }
         return r;
+    }
+
+    /**
+     * Server: this machine has just done some work, and shows it for the next {@code ticks} (longer than until it next
+     * works, so a busy machine never flickers). {@code fast}: an accelerator sped it up.
+     */
+    public void artWork(int ticks, boolean fast) {
+        if (worldObj == null || worldObj.isRemote) return;
+        long until = MagicScheduler.INSTANCE.now() + ticks;
+        if (until > artUntil) artUntil = until;
+        artFast = fast;
+        if (art != (fast ? 2 : 1)) wake(); // the next work() sends it
+    }
+
+    public void artWork(int ticks) {
+        artWork(ticks, false);
+    }
+
+    /** The models reach past their own block (3x3 and two-block machines, the Stamper's stroke). */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public AxisAlignedBB getRenderBoundingBox() {
+        return AxisAlignedBB.getBoundingBox(xCoord - 2, yCoord - 2, zCoord - 2, xCoord + 3, yCoord + 3, zCoord + 3);
     }
 
     @Override
@@ -224,12 +263,15 @@ public abstract class TileBase extends TileEntity implements MagicScheduler.Work
     public Packet getDescriptionPacket() {
         NBTTagCompound tag = new NBTTagCompound();
         writeToNBT(tag);
+        tag.setByte("Art", art);
         return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 1, tag);
     }
 
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         readFromNBT(pkt.func_148857_g());
+        art = pkt.func_148857_g()
+            .getByte("Art");
         clientState();
     }
 

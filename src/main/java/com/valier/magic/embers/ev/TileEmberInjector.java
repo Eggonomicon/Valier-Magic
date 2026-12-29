@@ -64,6 +64,7 @@ public class TileEmberInjector extends TileInventory implements IEmberStorage {
         ember.removeEmber(k * perTick, false);
         countOut(k * perTick);
         progress += k;
+        artWork(15, time < EvConfig.injectorTime);
         if (time < EvConfig.injectorTime) Accelerators.run(this, k);
         if (progress < time) {
             markDirty();

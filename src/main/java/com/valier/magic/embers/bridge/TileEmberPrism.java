@@ -59,6 +59,7 @@ public class TileEmberPrism extends TileBase implements IEmberStorage, IStarligh
             starlight.setStarlight(starlight.getStarlight() + make);
             emberIn += make * cost;
             starlightOut += make;
+            artWork(30);
             syncSoon();
         }
         // push into neighbouring starlight stores that take it (a Starlight Generator, an altar, a Hearth)

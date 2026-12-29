@@ -204,6 +204,7 @@ public class TileEternalForge extends TileInventory implements IEmberStorage, IE
         int ticks = elapsed(now, 20);
         double out = push(ticks);
         double filled = fill(ticks);
+        if (out > 0 || filled > 0) artWork(30);
         if (out > 0 || filled > 0) markDirty();
         boolean items = wanted() > 1e-9;
         if (out > 0 || filled > 0) return 10;

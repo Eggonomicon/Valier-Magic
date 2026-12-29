@@ -56,6 +56,7 @@ public abstract class TileHybrid extends TileInventory implements IEmberStorage,
         if (ember.getEmber() + 1e-9 < emberCost || starlight.getStarlight() + 1e-9 < starlightCost) return false;
         ember.removeEmber(emberCost, false);
         starlight.setStarlight(starlight.getStarlight() - starlightCost);
+        artWork(30);
         syncSoon();
         return true;
     }

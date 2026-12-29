@@ -93,7 +93,7 @@
     {
       "key": "embers.first_bore",
       "name": "§c§lThe Ember Bore",
-      "desc": "§eGoal:§r Build an Ember Bore and set it digging near the bottom of the world.\n\n1. Craft a §6Mechanical Core§r (4 iron plates and a lead plate around a compass), then the §6Ember Bore§r: 4 Caminite Bricks, a copper plate, 3 iron plates and the core.\n2. Place it at §6Y 7 or below§r with room around it: it builds its own 3x3 frame and only digs that deep. Ember density there sets the chance of each dig, so read the Atmospheric Gauge first.\n3. Feed it any furnace fuel through a hopper or pipe (a coal lasts about 533 ticks) and take what it digs out the same way. It tries a dig every 10 seconds.\n\nCodex: Ember Bore\nWiki: Ember Bore",
+      "desc": "§eGoal:§r Build an Ember Bore and set it digging near the bottom of the world.\n\n§eWhy§r\nEmber lies in the deep stone. The Bore digs it out by itself while you do other things.\nIt is where all your ember comes from until the far ages, so it is the first machine to build.\n\n§eBuild§r\n§6Mechanical Core§r: 4 iron plates and a lead plate around a compass.\n§6Ember Bore§r: 4 Caminite Bricks, a copper plate, 3 iron plates and the core.\nPlacing it builds its own 3x3 frame, so leave that space clear.\n\n§eSet up§r\nPut it at §6Y 7 or below§r; higher up it burns fuel and finds nothing.\nFuel goes in by right-click, hopper or pipe: any furnace fuel (a coal lasts about 533 ticks).\nIt needs no ember and no power.\n\n§eUse§r\n1. Read the Atmospheric Gauge and dig down where it reads high.\n2. Place the Bore and give it a stack of coal.\n3. Every 10 seconds it tries a dig; the better the density, the more often it succeeds.\n4. Take Shards, Crystals and Grit out with an empty hand or a pipe on any side.\n\n§eBetter§r\nA hopper of fuel above and a pipe to the Activator make it run for hours unattended.\nBuild a second Bore rather than waiting: they do not share anything.\n\n§eIf it stops§r\nToo high: it only digs at Y 7 or below.\nNo fuel: put furnace fuel in.\nOutput slots full: empty them.\nLook at it with WAILA to see which.\n\nCodex: Ember Bore\nWiki: Ember Bore",
       "icon": {
         "id": "valiermagic:ember_bore",
         "damage": 0
@@ -139,7 +139,7 @@
     {
       "key": "embers.ember_crystals",
       "name": "§c§lGrit, Shard and Crystal",
-      "desc": "§eGoal:§r Collect one of each thing the Bore digs up.\n\n1. Each successful dig gives one piece: §6Ember Shards§r most of the time, §6Ember Crystals§r and §6Ember Grit§r a fifth of the time each.\n2. In the Activator a Shard burns into 400 ember and a Crystal into 2,400. Grit holds none of its own.\n3. Keep a stock of Crystals: tempering at the Dawnstone Anvil takes them (one for level 1, two for level 2), and so do the Superheater and the Mantle Jar. Shards go into Rune Stencils later.\n\nCodex: Ember Bore\nWiki: Ember Bore",
+      "desc": "§eGoal:§r Collect one of each thing the Bore digs up.\n\n§eWhy§r\nThe three things the Bore finds are the fuel and the parts of the whole art.\nKnowing which is which stops you burning what you will need later.\n\n§eBuild§r\nNothing to build: run the Bore.\n\n§eSet up§r\nKeep Crystals in a chest apart from the Shards.\n\n§eUse§r\n§6Ember Shards§r come most often and burn into 400 ember each.\n§6Ember Crystals§r (a fifth of digs) burn into 2,400 ember.\n§6Ember Grit§r (a fifth) holds no ember of its own.\n\n§eBetter§r\nBurn Shards first. Crystals also temper tools at the Dawnstone Anvil and go into the Superheater and the Mantle Jar.\n\n§eIf it stops§r\nOnly one kind so far: it is chance. Let the Bore run longer.\n\nCodex: Ember Bore\nWiki: Ember Bore",
       "icon": {
         "id": "valiermagic:shard_ember",
         "damage": 0
@@ -244,7 +244,7 @@
     {
       "key": "embers.activator",
       "name": "§c§lThe Ember Activator",
-      "desc": "§eGoal:§r Build an Ember Activator and turn crystals into ember you can use.\n\n1. Craft it from 5 copper plates around a hammer, with iron plates and a furnace below.\n2. Feed Shards and Crystals into its bottom by hand, hopper or pipe. A pipe straight from the Bore keeps it going on its own.\n3. Every 2 seconds one burns into activated ember in the copper cage on top, which holds 16,000. Every ember network starts here.\n\nCodex: Ember Activator\nWiki: Ember Activator",
+      "desc": "§eGoal:§r Build an Ember Activator and turn crystals into ember you can use.\n\n§eWhy§r\nTurns Shards and Crystals into ember a machine can use.\nEvery ember network starts here.\n\n§eBuild§r\n5 copper plates around a hammer, iron plates and a furnace below.\nIt is two blocks tall and placed as one item.\n\n§eSet up§r\nFuel goes into the §6bottom§r block: hand, hopper or pipe.\nThe ember collects in the §6top§r cage, which holds 16,000. Attach emitters there.\n\n§eUse§r\n1. Set it down with a block of room above.\n2. Put in a few Shards.\n3. Every 2 seconds one burns and the cage fills.\n4. Put an Emitter on the cage to send the ember on.\n\n§eBetter§r\nPipe straight from the Bore so it never needs you.\nIt only burns when there is room for the whole Shard, so none is wasted.\n\n§eIf it stops§r\nCage full: nothing takes the ember. Add a Copper Cell or a machine.\nNothing in the bottom: feed it.\n\nCodex: Ember Activator\nWiki: Ember Activator",
       "icon": {
         "id": "valiermagic:ember_activator",
         "damage": 0
@@ -295,7 +295,7 @@
     {
       "key": "embers.network",
       "name": "§c§lEmitters and Receptors",
-      "desc": "§eGoal:§r Send ember from the Activator to another block with an emitter and a receptor.\n\n1. Craft a §6Tinker's Hammer§r (iron plates, a lead ingot and sticks), and 4 Emitters and 4 Receptors (copper rods or plates, iron plates and a Caminite Plate).\n2. Put an §6Ember Emitter§r on the Activator's cage: it pulls ember in and, while it has a redstone signal, fires it in bursts. Put an §6Ember Receptor§r on the block that should get it.\n3. Link the pair with the hammer: right-click the receptor first, then the emitter. A link reaches 32 blocks.\n\nCodex: Ember Transfer\nWiki: Ember Transport",
+      "desc": "§eGoal:§r Send ember from the Activator to another block with an emitter and a receptor.\n\n§eWhy§r\nMoves ember through the air from where it is made to where it is used, without pipes.\nWithout this pair your machines must touch the Activator.\n\n§eBuild§r\n§6Tinker's Hammer§r: iron plates, a lead ingot and sticks.\n4 §6Emitters§r: 2 copper rods, 2 iron plates and a Caminite Plate.\n4 §6Receptors§r: iron plates, copper plates and a Caminite Plate.\n\n§eSet up§r\nThe §6Emitter§r goes on the storage you take from, pointing away from it. It only fires with a §6redstone signal§r.\nThe §6Receptor§r goes on the machine or cell that should get the ember, on any face that accepts it.\nLink: right-click the receptor with the hammer, then the emitter. Range 32 blocks.\n\n§eUse§r\n1. Emitter on the Activator's cage, lever beside it.\n2. Receptor on a Copper Cell or machine.\n3. Link them and throw the lever.\n4. Bursts of up to 40 ember fly across, at most one a second.\n\n§eBetter§r\nSeveral emitters may aim at one receptor to move more.\nRelays (HV) carry far more down one line.\n\n§eIf it stops§r\nNo redstone signal on the emitter.\nNot linked, or the target was broken: link again.\nTarget full: it waits.\nSource empty: check the Activator.\n\nCodex: Ember Transfer\nWiki: Ember Transport",
       "icon": {
         "id": "valiermagic:ember_emitter",
         "damage": 0
@@ -354,7 +354,7 @@
     {
       "key": "embers.copper_cell",
       "name": "§c§lCopper Cell",
-      "desc": "§eGoal:§r Build a Copper Cell to store ember between the Activator and your machines.\n\n1. Craft it from a block of copper inside Caminite Bricks and iron plates.\n2. It holds 24,000 ember. A receptor on it fills it; an emitter on it draws ember out to the next receptor.\n3. Put it between the Activator and your machines, so one load of Crystals keeps them busy for a while. A broken cell keeps its ember, and an Ember Dial on it shows how full it is.\n\nCodex: Copper Cell\nWiki: Ember Storage",
+      "desc": "§eGoal:§r Build a Copper Cell to store ember between the Activator and your machines.\n\n§eWhy§r\nA tank for ember, so one load of Crystals keeps machines busy and a burst of work does not starve.\n\n§eBuild§r\nA block of copper in the middle, iron plates on the four sides, Caminite Bricks in the corners.\n\n§eSet up§r\nA Receptor on it fills it. An Emitter on it draws from it (with redstone).\nIt holds 24,000 ember.\n\n§eUse§r\n1. Put it between the Activator and your machines.\n2. Receptor in from the Activator's emitter.\n3. Emitter out to each machine's receptor.\n4. An Ember Dial on it shows how full it is.\n\n§eBetter§r\nBroken, it keeps its ember.\nAt EV the Crystal Cell holds a million.\n\n§eIf it stops§r\nNot filling: no receptor, or no link.\nNot emptying: the emitter on it has no redstone or no target.\n\nCodex: Copper Cell\nWiki: Ember Storage",
       "icon": {
         "id": "valiermagic:copper_cell",
         "damage": 0
@@ -400,7 +400,7 @@
     {
       "key": "embers.melter",
       "name": "§c§lThe Melter",
-      "desc": "§eGoal:§r Build a Melter and melt your first ore into GregTech molten metal.\n\n1. Craft it from 4 loose Caminite Bricks, a Caminite Plate, copper and iron plates and a furnace. A receptor on its bottom block gives it ember.\n2. Put ores, ingots, dusts or plates into its top by hand or hopper. Each item costs 400 ember; an ore of any stone gives 288 mB, as much as a Steam Macerator's two crushed ores.\n3. Pipe the molten metal out of the top. It is GregTech's own, so GT pipes and the Fluid Solidifier take it too. Aluminium won't melt here: GTNH keeps it for the Electric Blast Furnace.\n\nCodex: Melter\nWiki: Melter",
+      "desc": "§eGoal:§r Build a Melter and melt your first ore into GregTech molten metal.\n\n§eWhy§r\nMelts ore into molten metal with no steam and no washing: an ore gives as much as a Steam Macerator's two crushed ores.\nIt feeds the Stamper.\n\n§eBuild§r\n4 loose Caminite Bricks, a Caminite Plate, copper plates, iron plates and a furnace.\nTwo blocks tall, placed as one item.\n\n§eSet up§r\nEmber: a Receptor on the §6bottom§r block. It uses 2 a tick, 400 an item, and holds 8,000.\nMetal goes into the §6top§r; molten metal is drawn out of the top (tank 4,000 mB).\n\n§eUse§r\n1. Receptor on the bottom, linked and powered.\n2. Drop iron ore into the top.\n3. After 10 seconds you have 288 mB of molten iron.\n4. Pipe it to a Stamp Base or a GT Fluid Solidifier.\n\n§eBetter§r\nAccelerators (EV) touching it speed it up.\nA Geologic Separator (HV) beside the top catches byproducts.\n\n§eIf it stops§r\nNo ember.\nTank full: drain it.\nThe item cannot melt here (aluminium belongs to the Electric Blast Furnace).\n\nCodex: Melter\nWiki: Melter",
       "icon": {
         "id": "valiermagic:melter",
         "damage": 0
@@ -446,7 +446,7 @@
     {
       "key": "embers.stamper",
       "name": "§c§lStamper and Stamp Base",
-      "desc": "§eGoal:§r Set up a Stamper and press molten metal into bars and plates.\n\n1. Shape a Bar Stamp and a Plate Stamp from Caminite Blend in a crafting grid and fire them in a furnace.\n2. Place a §6Stamp Base§r with a Bin under it, and hang the §6Stamper§r from a ceiling two blocks above it (one empty block between), facing down. Right-click the Stamper with a stamp and give it ember.\n3. Pipe molten metal from the Melter into the base. A bar takes 144 mB, a plate 216 mB (GT's Steam Age also makes 2 plates from 3 ingots), and each press 160 ember. The Bin catches what it makes.\n\nCodex: Stamper\nWiki: Stamper",
+      "desc": "§eGoal:§r Set up a Stamper and press molten metal into bars and plates.\n\n§eWhy§r\nPresses molten metal into bars and plates using ember instead of GT power, your first plate machine that needs no steam line.\n\n§eBuild§r\n§6Stamper§r: loose Caminite Bricks, a copper plate and a block of iron.\n§6Stamp Base§r: iron plates, a bucket and Caminite Brick blocks.\n§6Bin§r: 5 iron plates.\n§6Stamps§r: shape Caminite Blend in the grid, then fire it.\n\n§eSet up§r\nFrom the floor up: §6Bin§r, §6Stamp Base§r on it, §6one empty block§r, then the §6Stamper§r hung facing down.\nA Receptor on the Stamper gives ember: 160 a press, one press every 3.5 seconds.\nThe base holds 1,500 mB.\n\n§eUse§r\n1. Right-click the Stamper with a Bar Stamp (empty hand takes it back).\n2. Pipe molten metal from the Melter into the base.\n3. A bar takes 144 mB, a plate 216 mB.\n4. Collect the result from the Bin.\n\n§eBetter§r\nAccelerators touching the Stamper speed it up.\nOne Melter can feed two Stampers, each with its own stamp.\n\n§eIf it stops§r\nNo stamp in it.\nStamp Base not exactly two blocks in front.\nNot enough metal for that stamp.\nNo ember.\n\nCodex: Stamper\nWiki: Stamper",
       "icon": {
         "id": "valiermagic:stamper",
         "damage": 0
@@ -509,7 +509,7 @@
     {
       "key": "embers.mixer",
       "name": "§c§lMixer Centrifuge and Dawnstone",
-      "desc": "§eGoal:§r Mix molten copper and gold into Dawnstone and stamp 4 ingots.\n\n1. Build the §6Mixer Centrifuge§r (iron plates, a copper plate and a Mechanical Core) and give its top block ember; it uses 4 ember a tick while it works.\n2. Each side of its bottom block is its own tank: pipe molten copper into one and molten gold into another, in equal amounts. Molten §6Dawnstone§r comes out of the top.\n3. Pipe it into the Stamp Base under the Bar Stamp. In the Steam Age only the Mixer makes Dawnstone (GT's own route is the LV mixer). It also mixes bronze, 6 copper and 2 tin into 6.\n\nCodex: Mixer Centrifuge\nWiki: Mixer Centrifuge",
+      "desc": "§eGoal:§r Mix molten copper and gold into Dawnstone and stamp 4 ingots.\n\n§eWhy§r\nAlloys two or three molten metals. In the Steam Age it is the only way to Dawnstone, which the whole art needs from here on.\n\n§eBuild§r\n8 iron plates and a copper plate, with a Mechanical Core in the bottom middle. Two blocks tall.\n\n§eSet up§r\nEmber goes into the §6top§r block (4 a tick while working, holds 8,000).\nEach side of the §6bottom§r block is its own tank: one metal per side.\nThe alloy comes out of the top.\n\n§eUse§r\n1. Pipe molten copper into one side and molten gold into another.\n2. Feed the top with a Receptor.\n3. Equal amounts give molten §6Dawnstone§r.\n4. Pipe it to the Stamp Base under the Bar Stamp.\n\n§eBetter§r\nIt also mixes bronze: 6 copper and 2 tin into 6.\nAccelerators speed it up.\n\n§eIf it stops§r\nA metal is missing or both are in the same tank.\nThe top is full: drain it.\nNo ember.\n\nCodex: Mixer Centrifuge\nWiki: Mixer Centrifuge",
       "icon": {
         "id": "valiermagic:mixer",
         "damage": 0
@@ -562,7 +562,7 @@
     {
       "key": "embers.dawnstone_anvil",
       "name": "§c§lDawnstone Anvil",
-      "desc": "§eGoal:§r Build the Dawnstone Anvil and prepare a tool to take heat.\n\n1. Craft the anvil from 3 Dawnstone plates (stamp them with the Plate Stamp) over Caminite Bricks, with a hammer.\n2. Find an §6Ancient Motive Core§r: the Ancient Golems that guard Small Ruins deep underground drop them.\n3. Right-click a tool, weapon or armour piece onto the anvil, then the core, and strike with the Tinker's Hammer: it learns to take heat, which it gathers as you mine, hit and get hit.\n4. When its heat is full, temper it on the anvil with Ember Crystals, one for level 1 and two for level 2. Each level opens a socket; the anvil stops at level 2.\n\nCodex: Heat\nWiki: Dawnstone Anvil",
+      "desc": "§eGoal:§r Build the Dawnstone Anvil and prepare a tool to take heat.\n\n§eWhy§r\nMakes your own tools and armour able to take heat and sockets, and later assembles and repairs forged tools.\n\n§eBuild§r\n3 Dawnstone plates over Caminite Bricks, with a hammer.\nThe anvil needs no ember.\n\n§eSet up§r\nStand it anywhere. You work it by hand with the §6Tinker's Hammer§r.\nYou also need an §6Ancient Motive Core§r, dropped by the Ancient Golems in Small Ruins.\n\n§eUse§r\n1. Right-click your tool onto the anvil, then the core, then strike: it now gathers heat as you mine, hit and get hit.\n2. When its heat is full, put it back with Ember Crystals (1 for level 1, 2 for level 2).\n3. Strike: each level opens a socket.\n\n§eBetter§r\nPast level 2 you need the Starforge (MV).\n\n§eIf it stops§r\n§6Needs a core§r: add the Motive Core.\n§6Needs more heat§r: use the tool more.\n§6Needs crystals§r: add enough of them.\n\nCodex: Heat\nWiki: Dawnstone Anvil",
       "icon": {
         "id": "valiermagic:dawnstone_anvil",
         "damage": 0
@@ -828,7 +828,7 @@
     {
       "key": "embers.lv.dynamo",
       "name": "§2§lEmber Dynamo and Ember Kindler",
-      "desc": "§eGoal:§r Turn ember into GregTech power, and power back into ember.\n\n1. Build the §6Ember Dynamo§r (an LV hull, 2 LV motors, bronze plates, a receptor and a tin cable) and feed it from a receptor, or aim an emitter straight at it.\n2. It makes 4 EU from each ember, at 32 V and up to 2 A, into any GT cable, machine or Valier Grid Plug beside it.\n3. The §6Ember Kindler§r goes the other way: 8 EU of any voltage make 1 ember, up to 128 EU a tick, and emitters take it out. A round trip loses half, so they move power between the arts and never make it.\n\nCodex: Ember Dynamo\nWiki: Ember and EU",
+      "desc": "§eGoal:§r Turn ember into GregTech power, and power back into ember.\n\n§eWhy§r\nJoins the art to GregTech: ember into EU for your machines, or EU into ember when your Bore cannot keep up.\n\n§eBuild§r\n§6Ember Dynamo§r: LV hull, 2 LV motors, bronze plates, a Receptor, a tin cable.\n§6Ember Kindler§r: the second block this quest asks for; its recipe is in NEI.\n\n§eSet up§r\nDynamo: feed it with a Receptor on it or an emitter aimed at it. It sends §64 EU an ember§r at 32 V, up to 2 A, into GT cables, machines or a Grid Plug touching it.\nKindler: give it EU of any voltage, up to 128 EU a tick. §68 EU make 1 ember§r; emitters take it out.\n\n§eUse§r\n1. Receptor on the Dynamo from your Copper Cell.\n2. A tin cable from the Dynamo to an LV machine.\n3. For the other way, power a Kindler and put an Emitter on it.\n\n§eBetter§r\nA round trip loses half, so use them to move power between the arts, never to multiply it.\nBoth hold 8,000 ember.\n\n§eIf it stops§r\nDynamo silent: nothing beside it takes power, or no ember.\nKindler silent: its store is full or nothing powers it.\n\nCodex: Ember Dynamo\nWiki: Ember and EU",
       "icon": {
         "id": "valiermagic:ember_dynamo",
         "damage": 0
@@ -880,7 +880,7 @@
     {
       "key": "embers.lv.bridge",
       "name": "§2§lStarfire Hearth and Ember Prism",
-      "desc": "§eGoal:§r Build the bridge between ember and starlight.\n\n1. Both blocks take Dawnstone plates and an LV circuit, by hand with a wrench or in an LV assembler: the Hearth a Rock Crystal and 2 emitters, the Prism Aquamarine and 2 receptors.\n2. The §6Starfire Hearth§r draws starlight from a starlight store beside it and makes 8 ember from each; an emitter on it sends the ember on.\n3. The §6Ember Prism§r is filled by a receptor and turns every 32 ember into 1 starlight, which starlight devices draw from any side. The rates leave no free loop: the bridge carries energy, it doesn't make it.\n\nCodex: Starfire Hearth\nWiki: Ember-Starlight Bridge",
+      "desc": "§eGoal:§r Build the bridge between ember and starlight.\n\n§eWhy§r\nMoves energy between ember and starlight, so one side of the art can run the other.\n\n§eBuild§r\nBoth take Dawnstone plates and an LV circuit, by hand with a wrench or in an LV assembler.\nHearth: a Rock Crystal and 2 Emitters. Prism: Aquamarine and 2 Receptors.\n\n§eSet up§r\n§6Starfire Hearth§r: a starlight store beside it; an emitter on it sends the ember away. 8 ember a starlight; holds 4,000 ember.\n§6Ember Prism§r: a receptor fills it; starlight devices draw from any side. 32 ember a starlight.\n\n§eUse§r\n1. Hearth beside a Luminous Table for ember from the sky.\n2. Or a Prism beside a starlight machine to run it on ember.\n3. The Hearth also kindles a Rock Crystal placed in it, for 1,000 ember.\n\n§eBetter§r\nThe rates leave no free loop: never chain them into each other expecting a gain.\n\n§eIf it stops§r\nHearth idle: no starlight store next to it.\nPrism idle: no ember (32 makes one starlight).\nPrism full: nothing beside it takes starlight.\n\nCodex: Starfire Hearth\nWiki: Ember-Starlight Bridge",
       "icon": {
         "id": "valiermagic:starfire_hearth",
         "damage": 0
@@ -981,7 +981,7 @@
     {
       "key": "embers.lv.socketing_table",
       "name": "§2§lSocketing Table",
-      "desc": "§eGoal:§r Build the Socketing Table and make a Socket Frame (LV).\n\n1. Build the table (an LV hull, Dawnstone and steel plates, a Rock Crystal and LV circuits). A receptor on top feeds it ember; a starlight store beside it (a Luminous Table or an Ember Prism) gives starlight.\n2. Put the host in its first slot and a socketable or a frame in the second. Socketing costs 200 ember and 10 starlight, x1.6 for each GT tier (LV: 320 and 16); raising a socket with a frame costs twice that.\n3. The §6Socket Frame (LV)§r raises a socket to tier II, so it can hold LV socketables. With a redstone signal the table takes the last socketed item out instead, grade kept.\n\nCodex: Socketing Table\nWiki: Socketing Table",
+      "desc": "§eGoal:§r Build the Socketing Table and make a Socket Frame (LV).\n\n§eWhy§r\nPuts socketables (gems, runes, augments) into prepared gear and takes them out again.\n\n§eBuild§r\nLV hull, Dawnstone and steel plates, a Rock Crystal and LV circuits.\n\n§eSet up§r\nEmber from a Receptor on top.\nStarlight from a store beside it (Luminous Table or Ember Prism).\n\n§eUse§r\n1. Host (heat-prepared, with an open socket) in the first slot.\n2. Socketable or Socket Frame in the second.\n3. A socket costs 200 ember and 10 starlight, x1.6 a GT tier (LV: 320 and 16); raising with a frame costs double.\n4. Take the result out.\n\n§eBetter§r\nThe §6Socket Frame (LV)§r raises a socket to tier II for LV socketables.\nA redstone signal makes it take the last socketed item out, grade kept.\nSockets past EV need the Celestial Altar.\n\n§eIf it stops§r\nHost not prepared: strike it at the anvil with a Motive Core.\nWaiting for ember or starlight.\nRedstone is on when you meant to add.\n\nCodex: Socketing Table\nWiki: Socketing Table",
       "icon": {
         "id": "valiermagic:socketing_table",
         "damage": 0
@@ -1036,7 +1036,7 @@
     {
       "key": "embers.lv.rune_scribe",
       "name": "§2§lRune Scribe and Steel Runes",
-      "desc": "§eGoal:§r Cut your first rune from steel plates at the Rune Scribe.\n\n1. Build the §6Rune Scribe§r (an LV hull, Dawnstone and steel plates, Aquamarine and LV circuits) and give it ember and starlight as you do the Socketing Table.\n2. Craft a §6Rune Stencil§r: paper and 2 Ember Shards around Aquamarine (Mending), redstone (Haste) or an iron plate (Warding). The stencil is kept.\n3. Put 2 steel plates and the stencil in. The plates' metal sets the tier: steel LV, aluminium MV, stainless steel HV. §aMending§r mends the host as you use it, §eHaste§r speeds mining, §9Warding§r turns blows aside.\n\nCodex: Rune Scribe\nWiki: Rune Scribe",
+      "desc": "§eGoal:§r Cut your first rune from steel plates at the Rune Scribe.\n\n§eWhy§r\nCuts runes, the small powers you socket into gear.\n\n§eBuild§r\nSee NEI for the recipe; it is an LV machine.\n\n§eSet up§r\nEmber from a Receptor, starlight from a store beside it.\nA steel rune costs 300 ember and 15 starlight.\n\n§eUse§r\n1. Put 2 plates of a rune metal in.\n2. Put a Rune Stencil in: it chooses the rune.\n3. It cuts the rune once both energies are there.\n4. Socket the rune at the Socketing Table.\n\n§eBetter§r\nKeep the stencils: each one chooses a different rune.\nHigher metals cut stronger runes.\n\n§eIf it stops§r\nFewer than 2 plates, or no stencil.\nWaiting for ember or starlight.\n\nCodex: Rune Scribe\nWiki: Rune Scribe",
       "icon": {
         "id": "valiermagic:rune_scribe",
         "damage": 0
@@ -1105,7 +1105,7 @@
     {
       "key": "embers.mv.starforge",
       "name": "§6§lStarforge",
-      "desc": "§eGoal:§r Build the Starforge and temper a host past level 2.\n\n1. Build it from an MV hull, MV circuits, Duskmetal plates and Aquamarine, by hand with a wrench or in an MV assembler. A receptor gives it ember, a starlight store beside it starlight.\n2. A host reaches at most 2 levels more than its highest socket tier: raise a socket with the Socket Frame (LV) for level 3 and the Tuned Socket Frame (MV) for level 4. Its own tier caps it too: iron 3, diamond 4.\n3. Put the heat-full host in: it is heated with ember and quenched in starlight, to level 3, then 4, each level another socket. Level 2 to 3 costs 2,000 ember and 100 starlight, the next 1.6 times that. Pipes can feed it.\n\nCodex: Starforge\nWiki: Starforge",
+      "desc": "§eGoal:§r Build the Starforge and temper a host past level 2.\n\n§eWhy§r\nTempers a host past the anvil's level 2, up to level 4, each level one more socket.\n\n§eBuild§r\nMV hull, MV circuits, Duskmetal plates and Aquamarine, by hand with a wrench or in an MV assembler.\n\n§eSet up§r\nEmber from a Receptor, starlight from a store beside it.\nPipes can feed the host in.\n\n§eUse§r\n1. A host reaches 2 levels above its highest socket tier: raise a socket with the LV frame for level 3, the Tuned (MV) frame for level 4.\n2. Its own tier caps it too: iron 3, diamond 4.\n3. Put the heat-full host in. Level 2 to 3 costs 2,000 ember and 100 starlight, the next 1.6 times that.\n\n§eBetter§r\nLevel 5 and 6 come from the Inferno Forge.\n\n§eIf it stops§r\nHost heat not full.\nNo frame-raised socket for that level, or the material's cap is reached.\nWaiting for ember or starlight.\n\nCodex: Starforge\nWiki: Starforge",
       "icon": {
         "id": "valiermagic:starforge",
         "damage": 0
@@ -1410,7 +1410,7 @@
     {
       "key": "embers.hv.inferno_forge",
       "name": "§5§lInferno Forge",
-      "desc": "§eGoal:§r Build the Inferno Forge and temper a host to levels 5 and 6.\n\n1. Build it from an HV hull, HV circuits, stainless steel and Starmetal plates and an Ember Receptor. Place it with room around it: it builds its own 3x3 hearth. Feed it ember from a receptor.\n2. Level 5 needs an HV socket (the Resonant Socket Frame) and a host tier of 4 or more (tungstensteel and better); level 6 an EV socket and a host tier of 5.\n3. Right-click a heat-full host and Ember Crystals in. Level 4 to 5 costs 8,000 ember and 5 crystals, level 5 to 6 1.6 times the ember and 6 crystals; each temper takes ten seconds.\n\nCodex: Inferno Forge\nWiki: Inferno Forge",
+      "desc": "§eGoal:§r Build the Inferno Forge and temper a host to levels 5 and 6.\n\n§eWhy§r\nTempers hosts to levels 5 and 6.\n\n§eBuild§r\nHV hull, HV circuits, stainless steel and Starmetal plates and an Ember Receptor.\nIt builds its own 3x3 hearth: leave room.\n\n§eSet up§r\nEmber from a Receptor (it holds 32,000).\nEmber Crystals go in with the host.\n\n§eUse§r\n1. Level 5 needs an HV socket (Resonant Frame) and a host tier of 4+ (tungstensteel and better); level 6 an EV socket and tier 5.\n2. Right-click the heat-full host in, then the Crystals.\n3. 4 to 5: 8,000 ember and 5 crystals. 5 to 6: 1.6 times the ember and 6.\n4. Wait ten seconds and take it out.\n\n§eBetter§r\nPipes can feed and empty it.\nLevels 7 and 8 come from the Chrono Forge (UIV).\n\n§eIf it stops§r\nOutput not taken out.\nHost level or heat wrong, or too few crystals.\nWaiting for ember. WAILA names which.\n\nCodex: Inferno Forge\nWiki: Inferno Forge",
       "icon": {
         "id": "valiermagic:inferno_forge",
         "damage": 0
@@ -1504,7 +1504,7 @@
     {
       "key": "embers.hv.relays",
       "name": "§5§lEmber Relays",
-      "desc": "§eGoal:§r Carry ember further with an Ember Relay.\n\n1. Craft a relay from an emitter, a receptor, a Dawnstone plate and stainless steel plates.\n2. A relay catches bursts and sends them on to its own target, four emitter bursts at a time, so many emitters can feed one long line. A §6Beam Splitter§r sends half of each burst to each of two targets.\n3. Link them with the Tinker's Hammer as you link an emitter; to set a relay as the target, strike it while sneaking.\n\nCodex: Relays and Splitters\nWiki: Ember Relays",
+      "desc": "§eGoal:§r Carry ember further with an Ember Relay.\n\n§eWhy§r\nCarries ember much further and in bigger bursts than emitters alone.\n\n§eBuild§r\n§6Ember Relay§r: an emitter, a receptor, a Dawnstone plate and stainless steel plates.\n§6Beam Splitter§r: a relay, an emitter, Dawnstone and stainless plates and an HV circuit.\n\n§eSet up§r\nNo redstone needed.\nAim emitters at the relay; link the relay to its target with the Tinker's Hammer.\nTo make a relay the target of another link, strike it while sneaking.\n\n§eUse§r\n1. Emitters into one relay.\n2. Relay to a receptor or to the next relay, 32 blocks a hop.\n3. It sends up to 160 ember at once, four emitter bursts.\n\n§eBetter§r\nA §6Beam Splitter§r sends half of each burst to each of two targets: link it twice.\n\n§eIf it stops§r\nNo link, or the target was broken.\nEvery target full: it looks again each second.\nNo ember arriving.\n\nCodex: Relays and Splitters\nWiki: Ember Relays",
       "icon": {
         "id": "valiermagic:ember_relay",
         "damage": 0
@@ -1555,7 +1555,7 @@
     {
       "key": "embers.hv.ember_machines",
       "name": "§5§lHV Ember Machines",
-      "desc": "§eGoal:§r Build one of the HV ember machines: a Heat Coil, a Geologic Separator or an Ember Siphon.\n\n1. The §6Heat Coil§r smelts with ember instead of fuel: anything a furnace takes, one item every 2 seconds for 20 ember. It is no faster than a GT furnace, but it needs no power line.\n2. The §6Geologic Separator§r, set beside a Melter's top, catches 16 mB of the first GT byproduct of each ore that melts, for nothing more than the melting.\n3. The §6Ember Siphon§r fills the Mantle Jar or ember tool in its slot from the Copper Cells, Activators or Hearth beside it. Pipes can bring empty jars and take full ones away.\n\nCodex: Heat Coil\nWiki: HV Machines",
+      "desc": "§eGoal:§r Build one of the HV ember machines: a Heat Coil, a Geologic Separator or an Ember Siphon.\n\n§eWhy§r\nThree HV helpers, each with its own quest beside this one: smelting on ember, byproducts from melting, and filling ember items.\n\n§eBuild§r\nHeat Coil, Geologic Separator or Ember Siphon: build any one to finish this quest.\n\n§eSet up§r\nEach has its own set up: see its quest.\n\n§eUse§r\nPick the one your base lacks first.\n\n§eBetter§r\nAccelerators speed the Heat Coil.\n\n§eIf it stops§r\nSee the quest of the machine that stopped.\n\nCodex: Heat Coil\nWiki: HV Machines",
       "icon": {
         "id": "valiermagic:heat_coil",
         "damage": 0
@@ -1610,7 +1610,7 @@
     {
       "key": "embers.ev.astral_forge",
       "name": "§8§lAstral Forge",
-      "desc": "§eGoal:§r Build the Astral Forge, a hearth of ember under a chart of the sky.\n\n1. Build it from an EV hull, Sunsteel and Starmetal plates, 2 Ember Receptors and EV circuits. It is 3x3, fed ember by a receptor and starlight by a store beside it or the collector network around it.\n2. Put a recipe's three inputs in: it takes them and both energies at once, and gives its work some seconds later.\n3. Forge a §6Celestial Core§r (8,000 ember, 400 starlight, 15 seconds) for the Celestial Socketing Altar. It also makes Sunsteel from Dawnstone, Starmetal and titanium, dearer than the blast furnace.\n\nCodex: Astral Forge\nWiki: Astral Forge",
+      "desc": "§eGoal:§r Build the Astral Forge, a hearth of ember under a chart of the sky.\n\n§eWhy§r\nMakes the Celestial ages' own parts from ember and starlight, the Celestial Core first.\n\n§eBuild§r\nEV hull, Sunsteel and Starmetal plates, 2 Ember Receptors and EV circuits. 3x3: leave room.\n\n§eSet up§r\nEmber by Receptor; starlight from a store beside it or the collector network around it.\n\n§eUse§r\n1. Put a recipe's three inputs in.\n2. It takes them and both energies at once, then gives the result some seconds later.\n3. First job: a §6Celestial Core§r (8,000 ember, 400 starlight, 15 seconds).\n\n§eBetter§r\nIt also makes Sunsteel, dearer than the blast furnace.\nPipes can feed and empty it.\n\n§eIf it stops§r\nAn input is missing.\nNot enough ember or starlight for the whole cost.\nOutput slot full.\n\nCodex: Astral Forge\nWiki: Astral Forge",
       "icon": {
         "id": "valiermagic:astral_forge",
         "damage": 0,
@@ -1659,7 +1659,7 @@
     {
       "key": "embers.ev.celestial_altar",
       "name": "§8§lCelestial Socketing Altar",
-      "desc": "§eGoal:§r Build the Celestial Socketing Altar for the sockets past EV.\n\n1. Forge 4 Celestial Cores in the Astral Forge and build the altar from them, a Socketing Table, an EV hull, Sunsteel plates and an EV circuit.\n2. The Socketing Table works sockets up to EV. The sockets of the Celestial ages, IV and on, are opened, filled and emptied only at the altar, which holds the much greater ember and starlight they cost.\n3. Otherwise it works exactly as the table: host first, then a socketable or a frame; a redstone signal takes the last socketed item out.\n\nCodex: Celestial Socketing Altar\nWiki: Celestial Socketing Altar",
+      "desc": "§eGoal:§r Build the Celestial Socketing Altar for the sockets past EV.\n\n§eWhy§r\nOpens, fills and empties the sockets of the Celestial ages (IV and up), which the Socketing Table cannot.\n\n§eBuild§r\n4 Celestial Cores, a Socketing Table, an EV hull, Sunsteel plates and an EV circuit.\n\n§eSet up§r\nEmber from a Receptor, starlight from a store beside it. It holds far more of both than the table.\n\n§eUse§r\n1. Host first.\n2. Then a socketable or a frame.\n3. Take the result out.\nA redstone signal takes the last socketed item out.\n\n§eBetter§r\nUse it in place of the table for everything from here on.\n\n§eIf it stops§r\nWaiting for ember or starlight.\nThe host is not prepared.\nRedstone on.\n\nCodex: Celestial Socketing Altar\nWiki: Celestial Socketing Altar",
       "icon": {
         "id": "valiermagic:celestial_socketing_altar",
         "damage": 0,
@@ -1746,7 +1746,7 @@
     {
       "key": "embers.ev.crystal_cell",
       "name": "§8§lCrystal Cell",
-      "desc": "§eGoal:§r Build a Crystal Cell, a million-ember store that grows.\n\n1. Build it from 2 Copper Cells, an EV hull, Sunsteel plates and EV circuits.\n2. It holds 1,000,000 ember, plus 20,000 for each Ember Crystal you feed it, up to 50. Grow crystals from clusters in the §6Ember Injector§r: 6,000 ember each, more than an Activator gets back, so it makes crystals, never ember.\n3. Emitters pull from it and receptors push into it on every side. Broken, it keeps the crystals fed, not its ember.\n\nCodex: The Crystal Cell\nWiki: Crystal Cell",
+      "desc": "§eGoal:§r Build a Crystal Cell, a million-ember store that grows.\n\n§eWhy§r\nA million-ember store that grows, for the hungry machines from EV on.\n\n§eBuild§r\n2 Copper Cells, an EV hull, Sunsteel plates and EV circuits.\n\n§eSet up§r\nReceptors push into it and emitters pull from it on every side.\n\n§eUse§r\n1. Place it and feed it as a Copper Cell.\n2. Feed it Ember Crystals: each adds 20,000 room, up to 50.\n3. Grow crystals in the Ember Injector from clusters.\n\n§eBetter§r\nBroken, it keeps the crystals you fed, but not its ember.\nGrowing a crystal costs more ember than it burns back, so never use it as fuel.\n\n§eIf it stops§r\nNot filling: no receptor or link.\nAlready 50 crystals: it takes no more.\n\nCodex: The Crystal Cell\nWiki: Crystal Cell",
       "icon": {
         "id": "valiermagic:crystal_cell",
         "damage": 0,
@@ -1795,7 +1795,7 @@
     {
       "key": "embers.ev.exchange_tablet",
       "name": "§8§lAlchemy",
-      "desc": "§eGoal:§r Set up the Exchange Tablet and make a rare Embers part from Aspect Ash.\n\n1. Make Aspect Ash: two ash and a dust of iron, copper, lead, silver or Dawnstone with an Ember Shard give four.\n2. Set the 4 §6Alchemy Pedestals§r around the §6Exchange Tablet§r, no more than three blocks away on its level. Put ash on them and the centre item on the tablet, and feed it ember.\n3. The ash you set out chooses the work, and ash the work doesn't use stops it. It makes only rare Embers parts: Ashen Cloth, Archaic Bricks, an Ancient Motive Core, an Ember Crystal Cluster, a Wildfire Core.\n\nCodex: Alchemy: the Exchange Tablet\nWiki: Alchemy",
+      "desc": "§eGoal:§r Set up the Exchange Tablet and make a rare Embers part from Aspect Ash.\n\n§eWhy§r\nMakes the rare Embers parts from Aspect Ash, instead of hunting ruins for them.\n\n§eBuild§r\n§6Exchange Tablet§r and 4 §6Alchemy Pedestals§r (Dawnstone plate, titanium plates, Caminite Bricks).\nAspect Ash: 2 ash, a dust of iron, copper, lead, silver or Dawnstone and an Ember Shard give 4.\n\n§eSet up§r\nPedestals go around the tablet, at most 3 blocks away on its level.\nEmber into the tablet (holds 32,000).\n\n§eUse§r\n1. Put Aspect Ash on the pedestals: the mix chooses the result.\n2. Put the centre item on the tablet.\n3. Feed ember and wait 10 seconds.\n4. It makes Ashen Cloth, Archaic Bricks, an Ancient Motive Core, an Ember Crystal Cluster or a Wildfire Core.\n\n§eBetter§r\nAccelerators speed it up.\n\n§eIf it stops§r\nAsh the work does not use is on a pedestal: it must match exactly.\nNot enough ash, no centre item, or waiting for ember. WAILA lists what it needs.\n\nCodex: Alchemy: the Exchange Tablet\nWiki: Alchemy",
       "icon": {
         "id": "valiermagic:exchange_tablet",
         "damage": 0,
@@ -1902,7 +1902,7 @@
     {
       "key": "embers.iv.ember_turbine",
       "name": "§9§lEmber Turbine",
-      "desc": "§eGoal:§r Build the Ember Turbine and make IV power from ember.\n\n1. Make 2 §6Astralite Turbine Rotors§r in an IV assembler (Astralite plates, a long rod, tungstensteel rings), then the turbine from an IV hull, the rotors, 2 Ember Dynamos and IV circuits.\n2. Place its centre with room around it: it builds its own 3x3 casing. Breaking any part takes the whole turbine down.\n3. Feed it ember from emitters, relays, receptors or a Geyser Tap. It makes 6 EU from each ember, in whole amps of 8,192 V, at most 2 a tick, out of the bottom of its centre.\n\nCodex: The Ember Turbine\nWiki: Ember Turbine",
+      "desc": "§eGoal:§r Build the Ember Turbine and make IV power from ember.\n\n§eWhy§r\nIV power from ember, far more than a Dynamo gives.\n\n§eBuild§r\n2 Astralite Turbine Rotors (IV assembler), then an IV hull, the rotors, 2 Ember Dynamos and IV circuits.\nIt builds its own 3x3 casing.\n\n§eSet up§r\nEmber in from emitters, relays, receptors or a Geyser Tap (holds 64,000).\nIt sends IV (8,192 V) out of the §6bottom of its centre§r.\n\n§eUse§r\n1. Cable or machine under the centre.\n2. Feed ember.\n3. Each ember gives 6 EU, in whole amps, at most 2 a tick.\n\n§eBetter§r\nGeysers or many Bores keep two amps going.\nBreaking any part takes the whole turbine down.\n\n§eIf it stops§r\nNothing below takes IV power.\nLess ember than one amp needs.\n\nCodex: The Ember Turbine\nWiki: Ember Turbine",
       "icon": {
         "id": "valiermagic:ember_turbine",
         "damage": 0,
@@ -1952,7 +1952,7 @@
     {
       "key": "embers.iv.geyser_tap",
       "name": "§9§lArchaic Geysers",
-      "desc": "§eGoal:§r Find an Archaic Geyser in the Nether and tap it.\n\n1. Geysers are rare: about one in every few dozen Nether chunks, ringed with archaic brick, never near claims or anything built.\n2. Set a §6Geyser Tap§r on one. It draws the geyser's 1,200 to 2,400 ember a second and holds 24,000.\n3. Siphons, emitters and cells take ember from the tap's sides and top, or link it with the Tinker's Hammer to a turbine or relay for bursts of up to 2,560 a second. A broken geyser is spent.\n\nCodex: Archaic Geysers\nWiki: Archaic Geysers",
+      "desc": "§eGoal:§r Find an Archaic Geyser in the Nether and tap it.\n\n§eWhy§r\nFree ember with no fuel, from the Nether.\n\n§eBuild§r\nAn Ember Siphon and an Emitter on an IV hull with IV circuits and Astralite plates.\n\n§eSet up§r\nFind an §6Archaic Geyser§r (rare; ringed with archaic brick) and set the Tap §6on top§r of it.\nIt draws 1,200 to 2,400 ember a second and holds 24,000.\n\n§eUse§r\n1. Set the Tap on the geyser.\n2. Take ember from its sides and top with emitters, cells or siphons,\n3. or link it with the Tinker's Hammer to a turbine or relay for bursts up to 2,560 a second.\n\n§eBetter§r\nKeep the chunk loaded to keep it running.\nA broken geyser is spent: take care.\n\n§eIf it stops§r\nNo geyser below.\nIts store is full and nothing takes it.\nNo link for bursts.\n\nCodex: Archaic Geysers\nWiki: Archaic Geysers",
       "icon": {
         "id": "valiermagic:geyser_tap",
         "damage": 0,
@@ -2000,7 +2000,7 @@
     {
       "key": "embers.iv.beam_cannon",
       "name": "§9§lBeam Cannon",
-      "desc": "§eGoal:§r Guard your base with a Beam Cannon.\n\n1. Build it around an IV Focal Lens on an IV hull, and feed it ember.\n2. Set it on a block: it points away from that face and burns the nearest monster in front of it that it can see, 24 damage out to 16 blocks, 250 ember a shot, a shot a second.\n3. It never touches a player, a pet, a villager or a block, leaves bosses alone, and a redstone signal stops it. Its kills give no rare drops and no experience.\n\nCodex: The Beam Cannon\nWiki: Beam Cannon",
+      "desc": "§eGoal:§r Guard your base with a Beam Cannon.\n\n§eWhy§r\nA guard that kills monsters on ember, without towers of arrows.\n\n§eBuild§r\nAn IV Focal Lens on an IV hull, with its plates and circuits (NEI shows the layout).\n\n§eSet up§r\nSet it on a block: it points away from that face.\nEmber from a Receptor (holds 8,000).\n\n§eUse§r\n1. Point it over the ground you want clear.\n2. Feed it.\n3. It hits the nearest monster it can see in front, 16 blocks, 24 damage, 250 ember, once a second.\n\n§eBetter§r\nIt never harms players, pets, villagers or blocks, and leaves bosses alone. Its kills give no rare drops or experience.\n\n§eIf it stops§r\nRedstone signal on: that switches it off.\nNo ember.\nNothing it can see in front of it.\n\nCodex: The Beam Cannon\nWiki: Beam Cannon",
       "icon": {
         "id": "valiermagic:beam_cannon",
         "damage": 0,
@@ -2103,7 +2103,7 @@
     {
       "key": "embers.luv.dawn_reactor",
       "name": "§d§lDawn Reactor",
-      "desc": "§eGoal:§r Build the Dawn Reactor, a starlight-cooled ember source.\n\n1. Make it on the assembly line (researched from a Crystal Cell): an LuV hull, LuV circuits, Dawnforged steel and HSS-G plates, 2 Activators, Wildfire Cores and a Starfire Hearth. It stands nine blocks wide.\n2. Feed it Ember Crystals by hand or pipe and set a starlight store (an Ember Prism or a Sorcery store) against any of its blocks: a crystal gives 3,000 ember for 60 starlight of coolant. Without coolant it waits.\n3. It pushes ember into the cells and machines touching it, and emitters on any of its blocks draw from it.\n\nCodex: The Dawn Reactor\nWiki: Dawn Reactor",
+      "desc": "§eGoal:§r Build the Dawn Reactor, a starlight-cooled ember source.\n\n§eWhy§r\nThe first large ember source: it burns crystals for much more than the Activator gives.\n\n§eBuild§r\nAssembly line (researched from a Crystal Cell): LuV hull and circuits, Dawnforged steel and HSS-G plates, 2 Activators, Wildfire Cores, a Starfire Hearth. 3x3.\n\n§eSet up§r\nEmber Crystals by hand or pipe.\nA starlight store (Prism or Sorcery store) against any of its blocks for coolant.\nIt holds 160,000 ember.\n\n§eUse§r\n1. Set stores of ember against it or put emitters on it.\n2. Add crystals: each gives 3,000 ember and uses 60 starlight.\n3. It pushes ember into what touches it.\n\n§eBetter§r\nA Crystal Cell beside it banks the output.\n\n§eIf it stops§r\nNo fuel.\nNo coolant: it waits.\nFull and nothing takes the ember.\n\nCodex: The Dawn Reactor\nWiki: Dawn Reactor",
       "icon": {
         "id": "valiermagic:dawn_reactor",
         "damage": 0,
@@ -2153,7 +2153,7 @@
     {
       "key": "embers.luv.ember_charger",
       "name": "§d§lEmber Charger",
-      "desc": "§eGoal:§r Charge your ember items quickly at the Ember Charger.\n\n1. Make the charger and an §6Ember Cartridge§r in the LuV assembler.\n2. The charger fills four ember items at once, up to 10,000 ember a second, from its own store (receptors and a Dawn Reactor push in) and the ember stores beside it.\n3. A Cartridge holds 20,000, ten Mantle Jars' worth, and everything that draws from your jars draws from it. Pipes put empty items in and take only full ones out.\n\nCodex: The Ember Charger and the Ember Cartridge\nWiki: Ember Charger",
+      "desc": "§eGoal:§r Charge your ember items quickly at the Ember Charger.\n\n§eWhy§r\nFills ember items fast: four at once.\n\n§eBuild§r\nThe charger and an §6Ember Cartridge§r, both in the LuV assembler.\n\n§eSet up§r\nIts own store (receptors, a Dawn Reactor) and ember stores beside it.\n\n§eUse§r\n1. Put up to four jars or cartridges in.\n2. It moves up to 10,000 ember a second.\n3. Full items can be piped out.\n\n§eBetter§r\nA Cartridge holds 20,000, ten jars' worth, and works wherever jars are drawn from.\n\n§eIf it stops§r\nNo ember in it or beside it.\nNothing that holds ember in the slots.\nAll items full.\n\nCodex: The Ember Charger and the Ember Cartridge\nWiki: Ember Charger",
       "icon": {
         "id": "valiermagic:ember_charger",
         "damage": 0,
@@ -2256,7 +2256,7 @@
     {
       "key": "embers.zpm.infusion_matrix",
       "name": "§c§lEmber Infusion Matrix",
-      "desc": "§eGoal:§r Build the Ember Infusion Matrix and write a trait into forged gear.\n\n1. Place its centre with room around it: it builds its own 3x3 edges. Pipes, receptors and accelerators reach it from above and below.\n2. Put in up to 4 forged parts (or a forged tool with an ember core), one catalyst that chooses the trait, Aspect Ash and ember. A rune gives its own trait; a plate of Dawnstone, Starmetal, Sunsteel or Nova alloy its metal's.\n3. What comes out is what went in, with the trait: 15 seconds a batch, 800 ember an item at level 1 and 1.6 times more a level, never above level 8.\n\nCodex: The Ember Infusion Matrix\nWiki: Infusion Matrix",
+      "desc": "§eGoal:§r Build the Ember Infusion Matrix and write a trait into forged gear.\n\n§eWhy§r\nWrites a chosen trait into forged tool parts or a cored forged tool.\n\n§eBuild§r\nSee NEI for the ZPM recipe. It builds its own 3x3 edges.\n\n§eSet up§r\nPipes, receptors and accelerators reach it from above and below.\nItems: up to 4 parts or a cored tool, one catalyst, Aspect Ash.\n\n§eUse§r\n1. Parts in.\n2. Catalyst: a rune gives its trait; a Dawnstone, Starmetal, Sunsteel or Nova plate its metal's.\n3. Ash and ember in: 15 seconds a batch.\n4. 800 ember an item at level 1, 1.6 times more each level, level 8 at most.\n\n§eBetter§r\nAccelerators speed it up.\n\n§eIf it stops§r\nNo catalyst, or the parts have no free trait slot or have the trait.\nToo little ash or ember.\nOutput full.\n\nCodex: The Ember Infusion Matrix\nWiki: Infusion Matrix",
       "icon": {
         "id": "valiermagic:ember_infusion_matrix",
         "damage": 0,
@@ -2355,7 +2355,7 @@
     {
       "key": "embers.uv.starfire_reactor",
       "name": "§3§lStarfire Reactor",
-      "desc": "§eGoal:§r Fuse ember and starlight into UV power with the Starfire Reactor.\n\n1. Make it in a UV assembler from a UV hull, a UV field generator, 2 Starfire Cores, an Ember Prism, Eventide and neutronium.\n2. Place its centre: it raises its ring of eight edges. Feed ember (receptors, emitters, bursts) and starlight (an Ember Prism or any starlight store touching the ring) into any part.\n3. Take the power from the top or bottom of the centre with a UV cable or machine: whole amps at 524,288 V, up to 2 a tick. It stops cleanly when either energy runs out, and is never cheaper than a Dynamo and a Generator.\n\nCodex: The Starfire Reactor\nWiki: Starfire Reactor",
+      "desc": "§eGoal:§r Fuse ember and starlight into UV power with the Starfire Reactor.\n\n§eWhy§r\nUV power from ember and starlight together.\n\n§eBuild§r\nUV assembler: UV hull, UV field generator, 2 Starfire Cores, an Ember Prism, Eventide and neutronium.\n\n§eSet up§r\nIt raises a ring of 8 edges. Ember and starlight go into any part.\nUV cable or machine on the top or bottom of the centre: 524,288 V, up to 2 A.\n\n§eUse§r\n1. Place the centre with room around it.\n2. Feed ember (receptors, emitters) and starlight (Prisms or starlight stores on the ring).\n3. Draw the power.\n\n§eBetter§r\nIt is never cheaper than a Dynamo and a Generator: build it for the voltage.\n\n§eIf it stops§r\nShort of ember or starlight for one amp.\nNothing above or below takes power.\n\nCodex: The Starfire Reactor\nWiki: Starfire Reactor",
       "icon": {
         "id": "valiermagic:starfire_reactor",
         "damage": 0,
@@ -2405,7 +2405,7 @@
     {
       "key": "embers.uv.ember_charger_mk2",
       "name": "§3§lEmber Charger Mk II",
-      "desc": "§eGoal:§r Build the Ember Charger Mk II and charge everything you carry at once.\n\n1. Make it in a UV assembler from a UV hull, a Crystal Cell and a Starfire Core; the §6Grand Cartridge§r from eight Mantle Jars bound in Eventide and neutronium.\n2. Sneak-right-click it with an empty hand and, while you stay within four blocks, every ember item in your inventory fills at once. Or put one item in, by hand or pipe, and take it out full.\n3. It holds 2,000,000 ember and gives up to 40,000 a second. A Grand Cartridge holds as much as two hundred Mantle Jars.\n\nCodex: The Ember Charger Mk II\nWiki: Ember Charger Mk II",
+      "desc": "§eGoal:§r Build the Ember Charger Mk II and charge everything you carry at once.\n\n§eWhy§r\nCharges everything you carry at once.\n\n§eBuild§r\nUV assembler: UV hull, a Crystal Cell, a Starfire Core. The §6Grand Cartridge§r: 8 Mantle Jars in Eventide and neutronium.\n\n§eSet up§r\nFeed it ember (holds 2,000,000).\n\n§eUse§r\n1. Sneak-right-click it with an empty hand and stay within 4 blocks: every ember item you carry fills.\n2. Or put one item in and take it out full.\n\n§eBetter§r\nIt gives up to 40,000 ember a second. A Grand Cartridge holds as much as 200 jars.\n\n§eIf it stops§r\nIts store is empty.\nYou walked too far.\nNothing you carry needs ember.\n\nCodex: The Ember Charger Mk II\nWiki: Ember Charger Mk II",
       "icon": {
         "id": "valiermagic:ember_charger_mk2",
         "damage": 0,
@@ -2509,7 +2509,7 @@
     {
       "key": "embers.uhv.ember_singularity",
       "name": "§4§lEmber Singularity",
-      "desc": "§eGoal:§r Press sixteen Crystal Cells into an Ember Singularity.\n\n1. Make it in a UHV assembler: a UHV hull, 16 Crystal Cells, 8 Cosmic Sunsteel and 8 cosmic neutronium plates, 4 UHV circuits.\n2. It holds 1,000,000,000 ember, in and out on every block: receptors push in, emitters pull out, bursts aimed at it land in it, up to 1,310,720 ember a second.\n3. Link it to a target with the Tinker's Hammer and give it a redstone signal, and it sends bursts of its own. Broken, it keeps its ember in its item.\n\nCodex: The Ember Singularity\nWiki: Ember Singularity",
+      "desc": "§eGoal:§r Press sixteen Crystal Cells into an Ember Singularity.\n\n§eWhy§r\nA billion-ember store that also sends bursts.\n\n§eBuild§r\nUHV assembler: UHV hull, 16 Crystal Cells, 8 Cosmic Sunsteel and 8 cosmic neutronium plates, 4 UHV circuits.\n\n§eSet up§r\nEvery block takes ember in (receptors) and gives it out (emitters), up to 1,310,720 a second each way.\n\n§eUse§r\n1. Place it under a Dawn Reactor Mk II to bank it.\n2. To send bursts: link a target with the Tinker's Hammer and give it redstone.\n\n§eBetter§r\nBroken, it keeps its ember in its item.\n\n§eIf it stops§r\nLinked but no redstone: no bursts.\nTarget full.\n\nCodex: The Ember Singularity\nWiki: Ember Singularity",
       "icon": {
         "id": "valiermagic:ember_singularity",
         "damage": 0,
@@ -2559,7 +2559,7 @@
     {
       "key": "embers.uhv.dawn_reactor_mk2",
       "name": "§4§lDawn Reactor Mk II",
-      "desc": "§eGoal:§r Build the Dawn Reactor Mk II, the late ember source.\n\n1. Make it in a UHV assembler: a UHV hull, 8 Wildfire Cores, 4 Celestial Cores, Cosmic Sunsteel and cosmic neutronium plates, 4 UHV circuits.\n2. Fill its nine fuel slots with Wildfire Cores (655,360 ember each) or Ember Crystal Clusters, by hand or pipe, and give it one starlight of coolant for every 256 ember. Without starlight it stops.\n3. Its ember goes into the stores beside it (a Singularity under it, a Crystal Cell) at up to 32,768 a tick, and emitters pull from it. It never takes ember in.\n\nCodex: The Dawn Reactor Mk II\nWiki: Dawn Reactor Mk II",
+      "desc": "§eGoal:§r Build the Dawn Reactor Mk II, the late ember source.\n\n§eWhy§r\nThe late-game ember source.\n\n§eBuild§r\nUHV assembler: UHV hull, 8 Wildfire Cores, 4 Celestial Cores, Cosmic Sunsteel and cosmic neutronium plates, 4 UHV circuits.\n\n§eSet up§r\nNine fuel slots: Wildfire Cores (655,360 ember each) or Ember Crystal Clusters.\nCoolant: 1 starlight for every 256 ember.\n\n§eUse§r\n1. Put a Singularity or Cell beside it.\n2. Feed fuel and starlight.\n3. It pushes up to 32,768 ember a tick; emitters can draw too.\n\n§eBetter§r\nIt never takes ember in.\n\n§eIf it stops§r\nNo starlight: it stops.\nFull and nothing takes it.\nNo fuel.\n\nCodex: The Dawn Reactor Mk II\nWiki: Dawn Reactor Mk II",
       "icon": {
         "id": "valiermagic:dawn_reactor_mk2",
         "damage": 0,
@@ -2662,7 +2662,7 @@
     {
       "key": "embers.uev.heart_of_the_forge",
       "name": "§5§lHeart of the Forge",
-      "desc": "§eGoal:§r Reawaken the Heart of the Forge.\n\n1. Make it in a UEV assembler: a UEV hull, a Reawakened Motive Core, a Dawn Reactor Mk II, Starforged Infinity and infinity plates, 4 UEV circuits.\n2. Lay a cradle of nine §6Starforged Frames§r, 3x3, and set the Heart over it: it wakes only on its cradle.\n3. Feed it Heartfire Catalysts. While one burns it makes 65,536 ember a tick, never more, into the stores beside it (a Singularity, a Crystal Cell), or as bursts to a target linked with the Tinker's Hammer.\n\nCodex: The Heart of the Forge\nWiki: Heart of the Forge",
+      "desc": "§eGoal:§r Reawaken the Heart of the Forge.\n\n§eWhy§r\nThe greatest ember source that burns fuel.\n\n§eBuild§r\nUEV assembler: UEV hull, Reawakened Motive Core, a Dawn Reactor Mk II, Starforged Infinity and infinity plates, 4 UEV circuits.\n\n§eSet up§r\nLay a §6cradle of 9 Starforged Frames§r, 3x3, and set the Heart over it.\nFuel: Heartfire Catalysts (60 seconds each).\n\n§eUse§r\n1. Cradle first, Heart on top.\n2. Catalysts in.\n3. It makes 65,536 ember a tick into stores beside it, or bursts to a target linked with the Tinker's Hammer.\n\n§eBetter§r\nSingularities beside it hold the output.\n\n§eIf it stops§r\nAsleep: a frame is missing from the cradle.\nNo catalyst.\nStore full and nothing takes it.\n\nCodex: The Heart of the Forge\nWiki: Heart of the Forge",
       "icon": {
         "id": "valiermagic:heart_of_the_forge",
         "damage": 0,
@@ -2815,7 +2815,7 @@
     {
       "key": "embers.uiv.lattice_node",
       "name": "§9§lThe Ember Lattice",
-      "desc": "§eGoal:§r Send ember without beams through your Ember Lattice.\n\n1. Make Lattice Nodes in a UIV assembler: a UIV hull, 4 Lattice Shards, a Crystal Cell, Transcendent Sunsteel plates and 2 UIV circuits.\n2. A node puts what it is given into your lattice, shared with your GregTech team. Sneak-click another (or use the Lattice Tuner) and it takes ember out instead, anywhere, in any dimension, into the stores beside it.\n3. The lattice holds 16,000,000,000 ember and loses 2% of what goes in. Nodes never load chunks; the Tuner shows your lattice from anywhere.\n\nCodex: The Ember Lattice\nWiki: Ember Lattice",
+      "desc": "§eGoal:§r Send ember without beams through your Ember Lattice.\n\n§eWhy§r\nMoves ember with no beams, anywhere, even between dimensions.\n\n§eBuild§r\nUIV assembler: UIV hull, 4 Lattice Shards, a Crystal Cell, Transcendent Sunsteel plates, 2 UIV circuits.\n\n§eSet up§r\nThe lattice is yours and your GregTech team's.\nA node puts ember in; sneak-click it (or use the Lattice Tuner) to make it take ember out.\n\n§eUse§r\n1. Node by your source in put mode.\n2. Node at your machines in take mode, stores beside it.\n3. Check the pool with the Tuner.\n\n§eBetter§r\nThe lattice holds 16,000,000,000 and loses 2% of what goes in.\n\n§eIf it stops§r\nNo owner: sneak-click to claim.\nPool empty or full.\nNodes never load chunks.\n\nCodex: The Ember Lattice\nWiki: Ember Lattice",
       "icon": {
         "id": "valiermagic:lattice_node",
         "damage": 0,
@@ -2865,7 +2865,7 @@
     {
       "key": "embers.uiv.chrono_forge",
       "name": "§9§lChrono Forge",
-      "desc": "§eGoal:§r Temper a host to its seventh and eighth levels in the Chrono Forge.\n\n1. Make it in a UIV assembler: a UIV hull, an Inferno Forge, 4 Time Crystals, Transcendent Sunsteel and transcendent metal plates, 4 UIV circuits.\n2. Put in a heat-full host at level 6 or 7 and Time Crystals (1, then 2). Give it ember on any of its blocks and starlight from a store beside it.\n3. Level 6 to 7 costs 655,360 ember and 32,768 starlight, 7 to 8 1,048,576 and 52,429; ten seconds each. No host goes past eight sockets.\n\nCodex: The Chrono Forge\nWiki: Chrono Forge",
+      "desc": "§eGoal:§r Temper a host to its seventh and eighth levels in the Chrono Forge.\n\n§eWhy§r\nTempers hosts to levels 7 and 8, the last sockets.\n\n§eBuild§r\nUIV assembler: UIV hull, an Inferno Forge, 4 Time Crystals, Transcendent Sunsteel and transcendent metal plates, 4 UIV circuits.\n\n§eSet up§r\nEmber on any of its blocks, starlight from a store beside it.\n\n§eUse§r\n1. Heat-full host at level 6 or 7 in.\n2. Time Crystals: 1, then 2.\n3. 6 to 7: 655,360 ember, 32,768 starlight. 7 to 8: 1,048,576 and 52,429. Ten seconds each.\n\n§eBetter§r\nNo host goes past eight sockets.\n\n§eIf it stops§r\nOutput not taken.\nHost level, heat or socket cap.\nToo few crystals, ember or starlight.\n\nCodex: The Chrono Forge\nWiki: Chrono Forge",
       "icon": {
         "id": "valiermagic:chrono_forge",
         "damage": 0,
@@ -2968,7 +2968,7 @@
     {
       "key": "embers.umv.rift_bore",
       "name": "§c§lRift Bore",
-      "desc": "§eGoal:§r Open a Rift Bore and dig ember from the void between dimensions.\n\n1. Make it in a UMV assembler: a UMV hull, an Ember Bore, SpaceTime Astralite and spacetime plates, 4 UMV circuits.\n2. It works at any height in any dimension, always at the same pace. Pay it in GregTech power on any of its blocks (up to 4 amps of any voltage) or with Spacetime Catalysts.\n3. Each dig pours 10,485,760 ember into its store and on into the stores beside it or out through emitters. Every 4 digs it leaves a Void Ember Cell, which pipes take out.\n\nCodex: The Rift Bore\nWiki: Rift Bore",
+      "desc": "§eGoal:§r Open a Rift Bore and dig ember from the void between dimensions.\n\n§eWhy§r\nDigs ember out of the void, at any height in any dimension.\n\n§eBuild§r\nUMV assembler: UMV hull, an Ember Bore, SpaceTime Astralite and spacetime plates, 4 UMV circuits.\n\n§eSet up§r\nPay with GregTech power on any block (up to 4 A, any voltage) or Spacetime Catalysts.\n\n§eUse§r\n1. Place it and power it.\n2. Put stores beside it or emitters on it: each dig gives 10,485,760 ember.\n3. Pipe out the Void Ember Cell left every 4 digs.\n\n§eBetter§r\nIt works at one steady pace.\n\n§eIf it stops§r\nNo EU and no Catalyst.\nIts store is full and nothing takes the ember fast enough.\n\nCodex: The Rift Bore\nWiki: Rift Bore",
       "icon": {
         "id": "valiermagic:rift_bore",
         "damage": 0,
@@ -3136,7 +3136,7 @@
     {
       "key": "embers.uxv.eternal_forge",
       "name": "§4§lThe Eternal Forge",
-      "desc": "§eGoal:§r Bind the Eternal Forge, the ember source that never runs dry.\n\n1. Make it in a UXV assembler: a UXV hull, 4 Ember Singularities, 4 Eternal Sparks, Confluent Magmatter and magmatter plates, 4 UXV circuits. The magmatter is paid once; it needs no fuel ever after.\n2. It makes 1,048,576 ember a tick while its chunk is loaded, into the Eternal Store it holds, 256 Singularities' worth.\n3. It pushes ember into the stores beside it, fills the ember items in its two slots and gives to emitters on any of its blocks. Broken, it keeps its ember in its item.\n\nCodex: The Eternal Forge\nWiki: Eternal Forge",
+      "desc": "§eGoal:§r Bind the Eternal Forge, the ember source that never runs dry.\n\n§eWhy§r\nEmber that never runs out.\n\n§eBuild§r\nUXV assembler: UXV hull, 4 Ember Singularities, 4 Eternal Sparks, Confluent Magmatter and magmatter plates, 4 UXV circuits.\n\n§eSet up§r\nNo fuel. It works while its chunk is loaded.\n\n§eUse§r\n1. Place it.\n2. Stores beside it take 1,048,576 ember a tick; emitters draw from any block.\n3. Its two slots fill ember items.\n\n§eBetter§r\nIt holds 256 Singularities' worth and keeps it when broken.\n\n§eIf it stops§r\nChunk not loaded.\nStore full and nothing takes it.\n\nCodex: The Eternal Forge\nWiki: Eternal Forge",
       "icon": {
         "id": "valiermagic:eternal_forge",
         "damage": 0,
@@ -3186,7 +3186,7 @@
     {
       "key": "embers.uxv.stellar_hearth",
       "name": "§4§lStellar Hearth",
-      "desc": "§eGoal:§r Build the Stellar Hearth and burn ember and starlight into UXV power.\n\n1. Make it in a UXV assembler: a UXV hull, 2 Starfire Reactors, 4 Stellar Hearts, Starmatter Eventide and star matter plates, 4 UXV circuits.\n2. Give it ember on any of its blocks (an Eternal Forge beside it pushes in) and starlight from the stores touching it. It saves both until it can pay for a whole amp.\n3. It sends at most one amp of UXV a tick out of its centre's top and bottom. An amp costs 83,886,080 ember and 5,242,880 starlight: never the cheaper way.\n\nCodex: The Stellar Hearth\nWiki: Stellar Hearth",
+      "desc": "§eGoal:§r Build the Stellar Hearth and burn ember and starlight into UXV power.\n\n§eWhy§r\nUXV power from ember and starlight.\n\n§eBuild§r\nUXV assembler: UXV hull, 2 Starfire Reactors, 4 Stellar Hearts, Starmatter Eventide and star matter plates, 4 UXV circuits.\n\n§eSet up§r\nEmber into any block (an Eternal Forge beside it pushes it in); starlight from stores touching it.\nPower out of the centre's top and bottom, at most 1 A.\n\n§eUse§r\n1. Feed both.\n2. It saves until it can pay a whole amp: 83,886,080 ember and 5,242,880 starlight.\n3. Draw the power.\n\n§eBetter§r\nNever the cheaper way to make power: build it for the voltage.\n\n§eIf it stops§r\nShort of ember or starlight.\nNothing on top or bottom takes the power.\n\nCodex: The Stellar Hearth\nWiki: Stellar Hearth",
       "icon": {
         "id": "valiermagic:stellar_hearth",
         "damage": 0,
@@ -3354,6 +3354,292 @@
           ]
         }
       ]
+    },
+    {
+      "key": "embers.dial",
+      "name": "§c§lEmber Dial",
+      "desc": "§eGoal:§r Put an Ember Dial on an ember store and read it.\n\n§eWhy§r\nShows how full an ember store is, and lets redstone react to it.\n\n§eBuild§r\nA redstone dust, a paper and a copper plate in a column.\n\n§eSet up§r\nStick it on a Copper Cell, Activator top, Crystal Cell or any ember store.\n\n§eUse§r\n1. Right-click it to read the ember and the capacity.\n2. A comparator behind it gives 0 to 15 for how full the store is.\n\n§eBetter§r\nUse the comparator to start an emitter or stop a feed.\n\n§eIf it stops§r\n§6Reads nothing§r: the block behind it stores no ember.",
+      "icon": {
+        "id": "valiermagic:ember_dial",
+        "damage": 0
+      },
+      "x": 0,
+      "y": 96,
+      "requires": [
+        "embers.copper_cell"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_dial",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "main": false
+    },
+    {
+      "key": "embers.hv.heat_coil",
+      "name": "§5§lHeat Coil",
+      "desc": "§eGoal:§r Build a Heat Coil and smelt something on ember.\n\n§eWhy§r\nA furnace that runs on ember: no fuel, no power cable.\n\n§eBuild§r\n4 4x copper wires in the corners, an HV circuit on top, stainless steel plates at the sides, an HV hull in the middle, Caminite Bricks below.\n\n§eSet up§r\nEmber from a Receptor (holds 8,000).\nItems in and out by hand, hopper or pipe.\n\n§eUse§r\n1. Put in anything a furnace takes.\n2. Each item takes 2 seconds and 20 ember.\n3. Take the result out.\n\n§eBetter§r\nAccelerators touching it speed it up.\nIt is no faster than a GT furnace: use it where there is no power line.\n\n§eIf it stops§r\nWaiting for ember.\nOutput full or a different item.\nThe input cannot be smelted.",
+      "icon": {
+        "id": "valiermagic:heat_coil",
+        "damage": 0
+      },
+      "x": 624,
+      "y": 48,
+      "requires": [
+        "embers.hv.inferno_forge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:heat_coil",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "main": false
+    },
+    {
+      "key": "embers.hv.geo_separator",
+      "name": "§5§lGeologic Separator",
+      "desc": "§eGoal:§r Set a Geologic Separator beside a Melter and catch a byproduct.\n\n§eWhy§r\nCatches the byproduct an ore would have given in GT processing while the Melter melts it, for no extra energy.\n\n§eBuild§r\n4 Caminite Bricks, 2 stainless steel plates, an HV circuit and a medium steel pipe.\n\n§eSet up§r\nPlace it right beside a Melter's §6top§r block.\nIt needs no ember or power. Its tank holds 1,000 mB.\n\n§eUse§r\n1. Melt ore as usual.\n2. Each ore also gives 16 mB of its first GT byproduct into the Separator.\n3. Pipe it out and solidify or stamp it.\n\n§eBetter§r\nOne per Melter.\n\n§eIf it stops§r\nNot beside the top of the Melter.\nTank full: drain it.\nThe ore has no byproduct, or you are melting ingots or dust.",
+      "icon": {
+        "id": "valiermagic:geo_separator",
+        "damage": 0
+      },
+      "x": 576,
+      "y": 192,
+      "requires": [
+        "embers.hv.inferno_forge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:geo_separator",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "main": false
+    },
+    {
+      "key": "embers.hv.ember_siphon",
+      "name": "§5§lEmber Siphon",
+      "desc": "§eGoal:§r Build an Ember Siphon and fill a Mantle Jar.\n\n§eWhy§r\nFills the Mantle Jar and ember tools, which the Caster Orb and ember weapons draw from.\n\n§eBuild§r\nA Copper Cell in the middle, HV circuits, stainless steel plates and Caminite Bricks.\n\n§eSet up§r\nStand it §6touching§r a Copper Cell, Activator top or Hearth: it takes ember from them.\nIt moves 200 ember a second.\n\n§eUse§r\n1. Put an empty Mantle Jar in by hand or pipe.\n2. Wait until WAILA shows it full.\n3. Take it out.\n\n§eBetter§r\nPipes can swap empty jars for full ones.\nThe Ember Charger (LuV) fills four at once.\n\n§eIf it stops§r\nNo ember store touching it, or it is empty.\nThe item in it is full or holds no ember.",
+      "icon": {
+        "id": "valiermagic:ember_siphon",
+        "damage": 0
+      },
+      "x": 624,
+      "y": 192,
+      "requires": [
+        "embers.hv.inferno_forge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_siphon",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "main": false
+    },
+    {
+      "key": "embers.ev.accelerators",
+      "name": "§8§lAccelerators",
+      "desc": "§eGoal:§r Build a Combustion Chamber and a Catalytic Plug and speed up a machine.\n\n§eWhy§r\nMakes Embers machines work faster by burning fuel or a catalyst, only while they work.\n\n§eBuild§r\n§6Combustion Chamber§r: 2 titanium plates, a Wildfire Core, 2 furnaces, an EV circuit, 3 Caminite Bricks blocks.\n§6Catalytic Plug§r: glass, 2 titanium plates, a Wildfire Core, 2 Dawnstone plates, an EV circuit.\n\n§eSet up§r\nSet it §6touching§r the machine.\nChamber: coal or any furnace fuel (no lava buckets).\nPlug: redstone, sulfur, glowstone or blaze powder.\n\n§eUse§r\n1. Chamber against a Melter, coal inside.\n2. Add a Plug on another side with redstone.\n3. Each gives x1.5; together they cap at x2.\n4. They help the Melter, Stamper, Mixer, Heat Coil, Injector, Exchange Tablet and Infusion Matrix.\n\n§eBetter§r\nA coal lasts 400 ticks of work in the Chamber, which also leaves GT ash: pipe it out.\nBlaze powder lasts longest in the Plug (800 ticks).\nTwo of one kind do not stack.\n\n§eIf it stops§r\nNo fuel or catalyst.\nNot touching the machine.\nThe machine is idle, so nothing burns.",
+      "icon": {
+        "id": "valiermagic:combustion_chamber",
+        "damage": 0
+      },
+      "x": 720,
+      "y": 96,
+      "requires": [
+        "embers.ev.exchange_tablet"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:combustion_chamber",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:catalytic_plug",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "main": false
+    },
+    {
+      "key": "embers.ev.ember_injector",
+      "name": "§8§lEmber Injector",
+      "desc": "§eGoal:§r Build an Ember Injector and grow an Ember Crystal.\n\n§eWhy§r\nGrows Ember Crystals from a cluster, for Crystal Cells, tempering and reactors, without waiting for the Bore.\n\n§eBuild§r\n2 titanium plates, an EV circuit, 2 Emitters, a Wildfire Core, 2 Caminite Bricks blocks and an EV hull.\n\n§eSet up§r\nEmber from a Receptor (holds 16,000).\nAn §6Ember Crystal Cluster§r in its slot (from the Exchange Tablet).\n\n§eUse§r\n1. Put the cluster in.\n2. Each crystal costs 6,000 ember and 20 seconds.\n3. One cluster grows 8 crystals, then is used up.\n4. Take crystals out by hand or pipe.\n\n§eBetter§r\nAccelerators touching it speed it up.\n\n§eIf it stops§r\nNo cluster.\nOutput full.\nWaiting for ember.",
+      "icon": {
+        "id": "valiermagic:ember_injector",
+        "damage": 0
+      },
+      "x": 768,
+      "y": 96,
+      "requires": [
+        "embers.ev.exchange_tablet"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:ember_injector",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "main": false
     }
   ]
 }

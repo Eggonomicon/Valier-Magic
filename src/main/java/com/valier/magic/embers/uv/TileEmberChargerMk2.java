@@ -103,6 +103,7 @@ public class TileEmberChargerMk2 extends TileInventory
             ember.removeEmber(out, false);
             countOut(out);
             given += out;
+            artWork(30);
             p.inventoryContainer.detectAndSendChanges();
             syncSoon();
         }
@@ -123,6 +124,7 @@ public class TileEmberChargerMk2 extends TileInventory
                     ember.removeEmber(put, false);
                     countOut(put);
                     given += put;
+                    artWork(30);
                     budget -= put;
                 }
             }

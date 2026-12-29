@@ -77,6 +77,7 @@ public class TileMelterBottom extends TileBase implements IEmberStorage {
         progress += k;
         if (time < EmbersConfig.melterTime) Accelerators.run(this, k);
         working = true;
+        artWork(15, time < EmbersConfig.melterTime);
         if (progress >= time) {
             progress = 0;
             top.tank.fill(out, true);

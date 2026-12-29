@@ -93,6 +93,7 @@ public class TileEmberRelay extends TileBase implements IEmberPacketTarget, IEmb
                     t[2],
                     each));
             sent++;
+            artWork(30);
         }
         worldObj.playSoundEffect(
             xCoord + 0.5,

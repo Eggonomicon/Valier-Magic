@@ -78,6 +78,7 @@ public class TileMixerBottom extends TileBase implements IFluidHandler {
         top.removeEmber(done * rate, false);
         if (speed > 1) Accelerators.run(this, (int) Math.ceil(done / speed));
         active = true;
+        artWork(15, speed > 1);
         syncSoon();
         top.syncSoon();
         return 5;

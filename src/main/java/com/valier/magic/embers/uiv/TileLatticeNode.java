@@ -154,6 +154,7 @@ public class TileLatticeNode extends TileBase implements IEmberStorage, IEmberPa
         if (in > 0) {
             ember.removeEmber(in, false);
             moved += in;
+            artWork(30);
             deposited += in;
             countOut(in);
             markDirty();
@@ -177,6 +178,7 @@ public class TileLatticeNode extends TileBase implements IEmberStorage, IEmberPa
             if (got > 0) {
                 ember.addEmber(got, false);
                 moved += got;
+                artWork(30);
                 drawn += got;
                 countIn(got);
                 markDirty();

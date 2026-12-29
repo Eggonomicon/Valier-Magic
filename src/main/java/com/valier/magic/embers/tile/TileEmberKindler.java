@@ -48,6 +48,7 @@ public class TileEmberKindler extends TileBase implements IEmberStorage, IEnergy
         euThisTick += eu;
         euIn += eu;
         countIn(ember.addEmber(eu / (double) EmbersConfig.euPerEmberIn, false));
+        artWork(30);
         euFlow.add(now, eu);
         syncSoon();
         return a;

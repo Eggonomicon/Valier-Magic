@@ -197,6 +197,7 @@ public class TileDawnReactor extends TileInventory implements IEmberStorage, ISt
             double make = Math.min(pending, Math.min(room, LuvConfig.reactorRate * dt));
             if (make > 0) {
                 ember.addEmber(make, false);
+                artWork(30);
                 pending -= make;
                 produced += make;
                 countIn(make);

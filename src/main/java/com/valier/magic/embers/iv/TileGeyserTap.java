@@ -68,6 +68,7 @@ public class TileGeyserTap extends TileBase implements IEmberStorage, IEmberLink
         if (g != null && !full) {
             double got = ember.addEmber(g.rate() * elapsed(now, 40) / 20.0, false);
             if (got > 0) {
+                artWork(30);
                 drawn += got;
                 countIn(got);
                 markDirty();
@@ -113,6 +114,7 @@ public class TileGeyserTap extends TileBase implements IEmberStorage, IEmberLink
             0.8f,
             1f);
         bursts++;
+        artWork(30);
         lastFire = now;
         syncSoon();
     }

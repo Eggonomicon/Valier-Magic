@@ -40,6 +40,8 @@ public class TileActivatorBottom extends TileInventory {
         }
         if (startedAt == 0) startedAt = now;
         long left = EmbersConfig.activatorTime - (now - startedAt);
+        if (EmberValues.get(in) > 0 && worldObj.getTileEntity(xCoord, yCoord + 1, zCoord) instanceof TileActivatorTop a
+            && a.getEmber() + EmberValues.get(in) <= a.getEmberCapacity()) artWork((int) Math.max(left, EmbersConfig.activatorTime) + 5);
         if (left > 0) return (int) left;
         startedAt = now; // the next item (or a retry) starts from here
         TileEntity t = worldObj.getTileEntity(xCoord, yCoord + 1, zCoord);

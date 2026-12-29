@@ -57,6 +57,7 @@ public class TileEmberSiphon extends TileInventory {
         }
         if (got > 0) {
             moved += got;
+            artWork(30);
             countIn(got);
             countOut(got);
             markDirty();

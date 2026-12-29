@@ -26,6 +26,7 @@ public class TileBin extends TileInventory {
         for (EntityItem e : items) {
             if (e.isDead) continue;
             ItemStack rest = insert(e.getEntityItem(), new int[] { 0 }, false);
+            if (rest == null || rest.stackSize < e.getEntityItem().stackSize) artWork(30);
             if (rest == null) e.setDead();
             else e.setEntityItemStack(rest);
         }

@@ -193,6 +193,7 @@ public class TileStarfireReactor extends TileBase
         euFlow.add(now, sent * VOLTS);
         euOut += sent * VOLTS;
         ampsOut += sent;
+        artWork(30);
         emberSpent += e;
         starlightSpent += s;
         setState(0);

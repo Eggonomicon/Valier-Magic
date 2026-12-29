@@ -155,6 +155,7 @@ public class TileInfusionMatrix extends TileInventory implements IEmberStorage {
         ember.removeEmber(k * perTick, false);
         countOut(k * perTick);
         progress += k;
+        artWork(15, time < ZpmConfig.matrixTime);
         if (time < ZpmConfig.matrixTime) Accelerators.run(this, k);
         if (progress < time) {
             markDirty();

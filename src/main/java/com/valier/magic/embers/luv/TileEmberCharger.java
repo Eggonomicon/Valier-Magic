@@ -83,6 +83,7 @@ public class TileEmberCharger extends TileInventory implements IEmberStorage {
         double put = got - left;
         if (put > 0) {
             charged += put;
+            artWork(30);
             countOut(put);
             syncSoon();
         }

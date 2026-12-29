@@ -81,6 +81,7 @@ public class TileEmberTurbine extends TileBase implements IEmberStorage, IEmberP
         euFlow.add(now, sent * IvConfig.IV_VOLTS);
         euOut += sent * IvConfig.IV_VOLTS;
         ampsOut += sent;
+        artWork(30);
         syncSoon();
         return 1;
     }
