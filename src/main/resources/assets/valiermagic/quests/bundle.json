@@ -26136,7 +26136,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Start a breeding line indoors.\n\n1. Build a Fairy Bower. Its quest supplies four starter pairs and enough magic for a first brood.\n2. The Heir becomes the working parent. A Sprite is its mate. You pick the species of their children.\n3. The Net and Hollow branches are optional sources of extra parents. No garden or special biome is needed at home.\n\n§9Codex:§r Fairies tab, Fairies",
+     "desc:8": "§eGoal:§r Start a breeding line indoors.\n\n§eWhy:§r Fairies make dust, and dust feeds magic, repairs lost lines and turns bees into fairies. A Bower does it alone while you build.\n\n1. Build a Fairy Bower. Its quest supplies four starter pairs and enough magic for a first brood.\n2. The Heir becomes the working parent. A Sprite is its mate. You pick the species of their children.\n3. The Net and Hollow branches are optional sources of extra parents. No garden or special biome is needed at home.\n\n§9Codex:§r Fairies tab, Fairies",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26235,7 +26235,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make the net that catches fairies.\n\n1. Craft a Fairy Net: four string in a square, on a stick.\n2. It works at any age: you need nothing else to start.\n\n§9Codex:§r Fairies tab, Wild Fairies",
+     "desc:8": "§eGoal:§r Make the net that catches fairies.\n\n§eWhy:§r A net is the cheap way to more parents, at any age.\n\n1. Craft a Fairy Net: four string in a square, on a stick.\n2. It works at any age: you need nothing else to start.\n\n§9Codex:§r Fairies tab, Wild Fairies",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26325,7 +26325,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Catch a wild fairy.\n\n1. Wild fairies come out in the Overworld near you: a small group now and then, 10 to 28 blocks off, hovering just over open ground (never over water).\n2. Where you are says which kind: forests Sylvan, plains Meadow, snow Rime, shores Brine; dark woods, swamps, hot lands, hills, jungles, sand and peaks have their own.\n3. Day kinds come out by day, the others at dusk or night; fair-weather kinds stay in when it rains. A fairy fades after a few minutes, or once you go far.\n4. Right-click one with the net. It becomes an Heir or a Sprite in your bag. Hitting it only scares it off.\n5. Optional field trip. Confirm after trying it. You can breed the starter lines indoors.\n\n§9Codex:§r Fairies tab, Wild Fairies",
+     "desc:8": "§eGoal:§r Catch a wild fairy.\n\n§eWhy:§r Fresh blood costs nothing out there. The starter pairs are enough, so this is for the fun of it.\n\n1. Wild fairies come out in the Overworld near you: a small group now and then, 10 to 28 blocks off, hovering just over open ground (never over water).\n2. Where you are says which kind: forests Sylvan, plains Meadow, snow Rime, shores Brine; dark woods, swamps, hot lands, hills, jungles, sand and peaks have their own.\n3. Day kinds come out by day, the others at dusk or night; fair-weather kinds stay in when it rains. A fairy fades after a few minutes, or once you go far.\n4. Right-click one with the net. It becomes an Heir or a Sprite in your bag. Hitting it only scares it off.\n5. Optional field trip. Confirm after trying it. You can breed the starter lines indoors.\n\n§eIf it goes wrong:§r None about: wait a little in open land, away from water, and try again at dusk.\n\n§9Codex:§r Fairies tab, Wild Fairies",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26411,7 +26411,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Find fairies at home.\n\n1. Fairy Hollows are old stumps on the surface, about one chunk in thirty, in the same lands as the wild fairies.\n2. Break one to free an Heir and one to three Sprites of its kind. Fortune frees more Sprites.\n3. An Heir and a Sprite are all you need for a Bower: one hollow is a full start.\n4. Optional field trip. Confirm after trying it. You can breed the starter lines indoors.\n\n§9Codex:§r Fairies tab, Fairy Hollows",
+     "desc:8": "§eGoal:§r Find fairies at home.\n\n§eWhy:§r One stump is a whole pair without any chasing.\n\n1. Fairy Hollows are old stumps on the surface, about one chunk in thirty, in the same lands as the wild fairies.\n2. Break one to free an Heir and one to three Sprites of its kind. Fortune frees more Sprites.\n3. An Heir and a Sprite are all you need for a Bower: one hollow is a full start.\n4. Optional field trip. Confirm after trying it. You can breed the starter lines indoors.\n\n§eIf it goes wrong:§r Nothing found: look on the surface in untouched land, not in caves.\n\n§9Codex:§r Fairies tab, Fairy Hollows",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26487,7 +26487,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Craft a Fairy Bower and claim your starter pairs.\n\n1. Use NEI for the recipe. The top centre takes glass. Dawnstone comes from mixing copper and gold.\n2. Claim the reward. Reserve one pair each of Sylvan, Meadow, Brine and Rime. Use the spare Meadow Heir and spare Sylvan Sprite for Petal.\n3. Set the Bower anywhere. Leave the nine right slots empty. Read the next quest before adding parents.\n\n§9Codex:§r Fairies tab, The Fairy Bower",
+     "desc:8": "§eGoal:§r Craft a Fairy Bower and claim your starter pairs.\n\n§eWhy:§r Everything after this happens in it: dust, children, new species.\n\n1. Use NEI for the recipe. The top centre takes glass. Dawnstone comes from mixing copper and gold.\n2. Claim the reward. Reserve one pair each of Sylvan, Meadow, Brine and Rime. Use the spare Meadow Heir and spare Sylvan Sprite for Petal.\n3. Set the Bower anywhere. Leave the nine right slots empty. Read the next quest before adding parents.\n\n§eIf it goes wrong:§r The recipe does not show: search NEI for Fairy Bower and press R.\n\n§9Codex:§r Fairies tab, The Fairy Bower",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26769,7 +26769,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Collect any Fairy Dust from a working Sovereign.\n\n1. Put the four reward Ember Shards in the small slot below the arrow. One gives 8 working cycles. Primal shards also give 8. Ethereal Essence gives 16. A charged Mantle Jar spends 50 Ember per cycle.\n2. At default settings one cycle takes 27.5 seconds. The current parent can produce dust each cycle. An empty cycle is normal.\n3. If work stops, check fuel and empty outputs. Keep some starter dust. A Dawnstone nugget above matching Sylvan, Meadow, Rime or Brine dust restores an Heir. Beside it restores a Sprite.\n\n§9Codex:§r Fairies tab, Fairy Dust",
+     "desc:8": "§eGoal:§r Collect any Fairy Dust from a working Sovereign.\n\n§eWhy:§r Dust is what you are here for, and it brings back a species you ran out of.\n\n1. Put the four reward Ember Shards in the small slot below the arrow. One gives 8 working cycles. Primal shards also give 8. Ethereal Essence gives 16. A charged Mantle Jar spends 50 Ember per cycle.\n2. At default settings one cycle takes 27.5 seconds. The current parent can produce dust each cycle. An empty cycle is normal.\n3. If work stops, check fuel and empty outputs. Keep some starter dust. A Dawnstone nugget above matching Sylvan, Meadow, Rime or Brine dust restores an Heir. Beside it restores a Sprite.\n\n§eIf it goes wrong:§r The bar stands still: the fuel slot is empty, or the nine right slots are full.\n\n§9Codex:§r Fairies tab, Fairy Dust",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26859,7 +26859,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Read a fairy's traits.\n\n1. Craft a Fairy Lens: a Dawnstone nugget over bronze and a glass pane, on a stick.\n2. Use it in the air to read every fairy you carry: their ten traits then show on hover. Use it on a Bower to read its Sovereign.\n3. It runs on glimmer: refill it with glowstone dust or redstone (sneak-use it, or craft them together).\n\n§9Codex:§r Fairies tab, The Fairy Lens",
+     "desc:8": "§eGoal:§r Read a fairy's traits.\n\n§eWhy:§r A long life, a big brood and quick wings differ from fairy to fairy. Without a Lens you guess.\n\n1. Craft a Fairy Lens: a Dawnstone nugget over bronze and a glass pane, on a stick.\n2. Use it in the air to read every fairy you carry: their ten traits then show on hover. Use it on a Bower to read its Sovereign.\n3. It runs on glimmer: refill it with glowstone dust or redstone (sneak-use it, or craft them together).\n\n§eIf it goes wrong:§r It reads nothing: it is out of glimmer. Give it glowstone dust or redstone.\n\n§9Codex:§r Fairies tab, The Fairy Lens",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -26949,7 +26949,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Collect the first brood and confirm it here.\n\n1. Let the life bar finish. A fresh Meadow parent normally takes 30 cycles, about 13 minutes 45 seconds at default speed. Keep the home supplied.\n2. Leave five empty slots for a native brood. A full output pauses delivery. Empty it and wait for the next check. No additional charge is needed for delivery.\n3. Take the new Heir and Sprites from the right. Save a pair and tick this lesson after collecting them. Starter spares do not count.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+     "desc:8": "§eGoal:§r Collect the first brood and confirm it here.\n\n§eWhy:§r The children are worth more than the dust: they carry the line on.\n\n1. Let the life bar finish. A fresh Meadow parent normally takes 30 cycles, about 13 minutes 45 seconds at default speed. Keep the home supplied.\n2. Leave five empty slots for a native brood. A full output pauses delivery. Empty it and wait for the next check. No additional charge is needed for delivery.\n3. Take the new Heir and Sprites from the right. Save a pair and tick this lesson after collecting them. Starter spares do not count.\n\n§eIf it goes wrong:§r The brood does not come out: it is safe inside. Make room on the right.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -27035,7 +27035,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Produce Petal children, then collect Petal Dust.\n\n1. Pair a Meadow Heir with a Sylvan Sprite. The reverse also works. The target cycles through Petal, Kindle and Keep. Stop on Petal and supply fuel.\n2. The working parent still makes its own dust. When life ends, every child is Petal. No moon, catalyst or retry is needed.\n3. Put the new Petal Heir and one Petal Sprite back in, check Keep and refuel. Take Petal Dust from the right. The quest checks the dust without consuming it.\n\n§9Codex:§r Fairies tab, Mutations",
+     "desc:8": "§eGoal:§r Produce Petal children, then collect Petal Dust.\n\n§eWhy:§r Petal is the first species that no biome gives you, and Verdant and Vital both start from it.\n\n1. Pair a Meadow Heir with a Sylvan Sprite. The reverse also works. The target cycles through Petal, Kindle and Keep. Stop on Petal and supply fuel.\n2. The working parent still makes its own dust. When life ends, every child is Petal. No moon, catalyst or retry is needed.\n3. Put the new Petal Heir and one Petal Sprite back in, check Keep and refuel. Take Petal Dust from the right. The quest checks the dust without consuming it.\n\n§eIf it goes wrong:§r The child is not Petal: the target stood on Keep when life ended. Set it again on the next pair.\n\n§9Codex:§r Fairies tab, Mutations",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -27154,7 +27154,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Collect any other common cross’s dust. Petal does not count.\n\n1. Sylvan + Meadow → Kindle. Sylvan + Rime → Gloaming. Meadow + Rime → Glint.\n2. Meadow + Brine → Mire. Sylvan + Brine → Nocturne. Meadow + Rime → Cairn.\n3. Sylvan + Glint → Argent. Cairn + Glint → Prism.\n4. Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§9Codex:§r Fairies tab, The Species Book",
+     "desc:8": "§eGoal:§r Collect any other common cross’s dust. Petal does not count.\n\n§eWhy:§r Each species has its own dust, and the high ones need several of these as parents.\n\n1. Sylvan + Meadow → Kindle. Sylvan + Rime → Gloaming. Meadow + Rime → Glint.\n2. Meadow + Brine → Mire. Sylvan + Brine → Nocturne. Meadow + Rime → Cairn.\n3. Sylvan + Glint → Argent. Cairn + Glint → Prism.\n4. Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§eIf it goes wrong:§r No such choice above the arrow: check that you have the two parents named in that line.\n\n§9Codex:§r Fairies tab, The Species Book",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -27296,7 +27296,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Collect dust from any art fairy.\n\n1. Sylvan + Petal → Verdant. Kindle + Cairn → Ember. Glint + Gloaming → Star.\n2. Petal + Nocturne → Vital. Mire + Cairn → Ley. Gloaming + Nocturne → Hedge.\n3. Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§9Codex:§r Fairies tab, Art Fairies",
+     "desc:8": "§eGoal:§r Collect dust from any art fairy.\n\n§eWhy:§r Each art has a fairy, and its dust serves that art's recipes.\n\n1. Sylvan + Petal → Verdant. Kindle + Cairn → Ember. Glint + Gloaming → Star.\n2. Petal + Nocturne → Vital. Mire + Cairn → Ley. Gloaming + Nocturne → Hedge.\n3. Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§eIf it goes wrong:§r A parent is missing: go back one step and keep two Sprites of every species you make.\n\n§9Codex:§r Fairies tab, Art Fairies",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -27445,7 +27445,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Collect Elder, Rune or Eclipse dust.\n\n1. Verdant + Vital → Elder. Ley + Cairn → Rune. Star + Hedge → Eclipse.\n2. Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§9Codex:§r Fairies tab, Mutations",
+     "desc:8": "§eGoal:§r Collect Elder, Rune or Eclipse dust.\n\n§eWhy:§r These are the top of the native family. Their dust is the rarest.\n\n1. Verdant + Vital → Elder. Ley + Cairn → Rune. Star + Hedge → Eclipse.\n2. Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§eIf it goes wrong:§r Short of parents: breed each side once on Keep first, so that you never spend the last pair.\n\n§9Codex:§r Fairies tab, Mutations",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -27576,7 +27576,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Turn a bee into its fairy.\n\n1. Every bee species in the pack has a fairy twin: Forestry's, Extra Bees', Magic Bees' and GregTech's, Copper and Diamond and Uranium alike.\n2. Craft any bee (a drone, princess or queen) with one Fairy Dust of any kind. It becomes that very bee's fairy, every gene kept: a drone becomes a Sprite, a princess an Heir, a queen a Sovereign.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
+     "desc:8": "§eGoal:§r Turn a bee into its fairy.\n\n§eWhy:§r Any bee can then live in a Bower, with no flowers and no weather to care about.\n\n1. Every bee species in the pack has a fairy twin: Forestry's, Extra Bees', Magic Bees' and GregTech's, Copper and Diamond and Uranium alike.\n2. Craft any bee (a drone, princess or queen) with one Fairy Dust of any kind. It becomes that very bee's fairy, every gene kept: a drone becomes a Sprite, a princess an Heir, a queen a Sovereign.\n\n§eIf it goes wrong:§r The grid gives nothing: use one bee and one dust, and nothing else.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -27679,7 +27679,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Run a pair of bee fairies.\n\n1. Pair a mirrored Heir with a mirrored Sprite. Native and mirrored parents cannot cross. A converted queen already has a mate.\n2. Feed the same magic. You need no flowers, sky or climate setup. The home supplies the climate. Combs and specialties keep their production rules.\n3. Clear output regularly and process combs as usual.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
+     "desc:8": "§eGoal:§r Run a pair of bee fairies.\n\n§eWhy:§r Bee combs without an apiary's demands.\n\n1. Pair a mirrored Heir with a mirrored Sprite. Native and mirrored parents cannot cross. A converted queen already has a mate.\n2. Feed the same magic. You need no flowers, sky or climate setup. The home supplies the climate. Combs and specialties keep their production rules.\n3. Clear output regularly and process combs as usual.\n\n§eIf it goes wrong:§r The two do not pair: one is native and the other mirrored, or both are the same caste.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -27755,7 +27755,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Check a mirrored pair in NEI.\n\n1. Find a mirrored species in NEI and press R. Convert both parents using Fairy Dust if needed.\n2. Choose the desired result on the target icon. Every paired Sovereign produces that brood. Keep retains the Heir species.\n3. If no cross appears, check the species and castes. Only registered combinations can be selected.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
+     "desc:8": "§eGoal:§r Check a mirrored pair in NEI.\n\n§eWhy:§r The bee crosses you know, without the odds.\n\n1. Find a mirrored species in NEI and press R. Convert both parents using Fairy Dust if needed.\n2. Choose the desired result on the target icon. Every paired Sovereign produces that brood. Keep retains the Heir species.\n3. If no cross appears, check the species and castes. Only registered combinations can be selected.\n\n§eIf it goes wrong:§r The cross is not offered: NEI shows which two species make it.\n\n§9Codex:§r Fairies tab, Fairies for Every Bee",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -27850,7 +27850,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Tell the brood apart from production.\n\n1. The guaranteed part is species. Every child also has two matching copies of each native trait. Dust, combs and specialties still have production rolls.\n2. Your current Sovereign controls how many Sprites arrive. Changing the target only changes the next generation.\n3. If you see only Keep, this pair has no new cross. Use NEI to find a different mate for the next generation.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+     "desc:8": "§eGoal:§r Tell the brood apart from production.\n\n§eWhy:§r It saves you from breeding again for something that was never a matter of luck.\n\n1. The guaranteed part is species. Every child also has two matching copies of each native trait. Dust, combs and specialties still have production rolls.\n2. Your current Sovereign controls how many Sprites arrive. Changing the target only changes the next generation.\n3. If you see only Keep, this pair has no new cross. Use NEI to find a different mate for the next generation.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -27930,7 +27930,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Compare parent and child with a Lens.\n\n1. Higher lifespan, glamour, brood, reach and weather win. A tie improves that trait by one step by default, up to its cap.\n2. Try two equal parents on Keep. Compare the next generation. For faster breeding a shorter life can be useful. Long lives give more production cycles.\n3. Changing species takes the new species’ boon and wild traits. These traits never prevent work in the Bower.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
+     "desc:8": "§eGoal:§r Compare parent and child with a Lens.\n\n§eWhy:§r Better parents mean more dust, more Sprites and shorter waits.\n\n1. Higher lifespan, glamour, brood, reach and weather win. A tie improves that trait by one step by default, up to its cap.\n2. Try two equal parents on Keep. Compare the next generation. For faster breeding a shorter life can be useful. Long lives give more production cycles.\n3. Changing species takes the new species’ boon and wild traits. These traits never prevent work in the Bower.\n\n§eIf it goes wrong:§r Nothing got better: that trait is at its cap, or the target changed the species.\n\n§9Codex:§r Fairies tab, A Sovereign's Life",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -28016,7 +28016,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Learn the selector before spending a starter line.\n\n1. An ice diamond marks an Heir, a sprout marks a Sprite and a gold crown marks a Sovereign. Put a Meadow Heir in the upper left and a Meadow Sprite below. This uses one Sprite and crowns the Heir. Same species offers Keep only.\n2. The icon above the arrow shows every child’s species. With different parents, left-click for next and right-click for previous. The first shown choice also works.\n3. Keep produces the Heir’s species. For two scarce parents, save matching dust for recovery. The machine remembers its selection if available.\n\n§9Codex:§r Fairies tab, Mutations",
+     "desc:8": "§eGoal:§r Learn the selector before spending a starter line.\n\n§eWhy:§r You choose the children, so no brood is ever wasted on chance.\n\n1. An ice diamond marks an Heir, a sprout marks a Sprite and a gold crown marks a Sovereign. Put a Meadow Heir in the upper left and a Meadow Sprite below. This uses one Sprite and crowns the Heir. Same species offers Keep only.\n2. The icon above the arrow shows every child’s species. With different parents, left-click for next and right-click for previous. The first shown choice also works.\n3. Keep produces the Heir’s species. For two scarce parents, save matching dust for recovery. The machine remembers its selection if available.\n\n§eIf it goes wrong:§r Only Keep on offer: both parents are one species, or that pair has no cross.\n\n§9Codex:§r Fairies tab, Mutations",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -28102,7 +28102,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Compare fuel options for a second home.\n\n1. Arcane only. Put the Bower at the centre of a 3 by 3 square. Place one aspect jar on each corner at the same height. Leave the four side spaces clear.\n2. Fill at least one corner with a primal aspect. With no item fuel or adjacent supply, the ring uses one point per cycle by default. Empty corners still need a jar.\n3. The array is optional. An Electric Bower uses EU alone. All homes breed the same pairs without a block underneath.\n\n§9Codex:§r Fairies tab, Powered Bowers",
+     "desc:8": "§eGoal:§r Compare fuel options for a second home.\n\n§eWhy:§r It halves the essentia of a cycle. Worth the four jars on a home that never rests.\n\n1. Arcane only. Put the Bower at the centre of a 3 by 3 square. Place one aspect jar on each corner at the same height. Leave the four side spaces clear.\n2. Fill at least one corner with a primal aspect. With no item fuel or adjacent supply, the ring uses one point per cycle by default. Empty corners still need a jar.\n3. The array is optional. An Electric Bower uses EU alone. All homes breed the same pairs without a block underneath.\n\n§eIf it goes wrong:§r It still draws two: a corner is empty, too high or too low, or another jar touches a face.\n\n§9Codex:§r Fairies tab, Powered Bowers",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -28178,7 +28178,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Use NEI to plan an Elder line.\n\n1. Press R on a desired fairy. Look for the breeding page with an Heir, a Sprite and the result.\n2. Press U on either parent to see other choices. U on a Bower lists native mutations.\n3. Work backwards. Elder needs Verdant and Vital. Both routes start with Petal. Save extra Petal Sprites.\n\n§9Codex:§r Fairies tab, Mutations",
+     "desc:8": "§eGoal:§r Use NEI to plan an Elder line.\n\n§eWhy:§r A long line is only easy when you can see all of it. NEI knows every cross.\n\n1. Press R on a desired fairy. Look for the breeding page with an Heir, a Sprite and the result.\n2. Press U on either parent to see other choices. U on a Bower lists native mutations.\n3. Work backwards. Elder needs Verdant and Vital. Both routes start with Petal. Save extra Petal Sprites.\n\n§eIf it goes wrong:§r No breeding page: point at the fairy itself, not at its dust.\n\n§9Codex:§r Fairies tab, Mutations",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -28283,7 +28283,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Craft the Arcane upgrade.\n\n1. Upgrade a Fairy Bower with thaumium and Balanced Shards. Balanced Shards are a crafting ingredient. Use primal shards for fuel.\n2. To run on essentia, let item charges finish and empty the fuel slot. Put a jar with at least two of one primal touching a face.\n3. Each cycle normally draws two from one jar. Keep at least one jar able to supply the full cost.\n\n§9Codex:§r Fairies tab, Powered Bowers",
+     "desc:8": "§eGoal:§r Craft the Arcane upgrade.\n\n§eWhy:§r It runs from a jar on its own, so you need not refill it by hand.\n\n1. Upgrade a Fairy Bower with thaumium and Balanced Shards. Balanced Shards are a crafting ingredient. Use primal shards for fuel.\n2. To run on essentia, let item charges finish and empty the fuel slot. Put a jar with at least two of one primal touching a face.\n3. Each cycle normally draws two from one jar. Keep at least one jar able to supply the full cost.\n\n§eIf it goes wrong:§r It will not drink: item fuel is used first, and the jar needs the full cost of one primal aspect.\n\n§9Codex:§r Fairies tab, Powered Bowers",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -28392,7 +28392,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Craft the MV upgrade.\n\n1. Use NEI for the MV hull, circuit, cable and plates. Feed the unit from an MV line, up to 128 V by default.\n2. The buffer pays a cycle at a time at a nominal 64 EU/t. Hover the power lamp to check charge. This model has no item fuel slot.\n\n§9Codex:§r Fairies tab, Powered Bowers",
+     "desc:8": "§eGoal:§r Craft the MV upgrade.\n\n§eWhy:§r One cable and it never asks for fuel again.\n\n1. Use NEI for the MV hull, circuit, cable and plates. Feed the unit from an MV line, up to 128 V by default.\n2. The buffer pays a cycle at a time at a nominal 64 EU/t. Hover the power lamp to check charge. This model has no item fuel slot.\n\n§eIf it goes wrong:§r The lamp is dark: the cable gives nothing, or more than 128 V. It takes power from any side, but only at MV or below.\n\n§9Codex:§r Fairies tab, Powered Bowers",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -32157,5 +32157,5 @@
    }
   }
  ],
- "version": "be037919956ae9a6"
+ "version": "8dee141fe581b716"
 }

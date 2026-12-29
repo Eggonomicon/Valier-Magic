@@ -477,9 +477,57 @@ Q = [('fairies',
   False)]
 
 
-def describe(goal, steps, codex):
-    lines = ["§eGoal:§r " + goal, ""]
+# why a lesson is worth doing, and what to look at when it goes wrong
+WHY = {
+    "fairies": ("Fairies make dust, and dust feeds magic, repairs lost lines and turns bees into fairies. A Bower does it alone while you build.", None),
+    "net": ("A net is the cheap way to more parents, at any age.", None),
+    "wild": ("Fresh blood costs nothing out there. The starter pairs are enough, so this is for the fun of it.",
+        "None about: wait a little in open land, away from water, and try again at dusk."),
+    "hollows": ("One stump is a whole pair without any chasing.",
+        "Nothing found: look on the surface in untouched land, not in caves."),
+    "bower": ("Everything after this happens in it: dust, children, new species.",
+        "The recipe does not show: search NEI for Fairy Bower and press R."),
+    "target": ("You choose the children, so no brood is ever wasted on chance.",
+        "Only Keep on offer: both parents are one species, or that pair has no cross."),
+    "dust": ("Dust is what you are here for, and it brings back a species you ran out of.",
+        "The bar stands still: the fuel slot is empty, or the nine right slots are full."),
+    "life": ("The children are worth more than the dust: they carry the line on.",
+        "The brood does not come out: it is safe inside. Make room on the right."),
+    "lens": ("A long life, a big brood and quick wings differ from fairy to fairy. Without a Lens you guess.",
+        "It reads nothing: it is out of glimmer. Give it glowstone dust or redstone."),
+    "mutation": ("Petal is the first species that no biome gives you, and Verdant and Vital both start from it.",
+        "The child is not Petal: the target stood on Keep when life ended. Set it again on the next pair."),
+    "commons": ("Each species has its own dust, and the high ones need several of these as parents.", 
+        "No such choice above the arrow: check that you have the two parents named in that line."),
+    "art": ("Each art has a fairy, and its dust serves that art's recipes.",
+        "A parent is missing: go back one step and keep two Sprites of every species you make."),
+    "high": ("These are the top of the native family. Their dust is the rarest.",
+        "Short of parents: breed each side once on Keep first, so that you never spend the last pair."),
+    "nei": ("A long line is only easy when you can see all of it. NEI knows every cross.",
+        "No breeding page: point at the fairy itself, not at its dust."),
+    "climb": ("Better parents mean more dust, more Sprites and shorter waits.",
+        "Nothing got better: that trait is at its cap, or the target changed the species."),
+    "nodice": ("It saves you from breeding again for something that was never a matter of luck.", None),
+    "arcane": ("It runs from a jar on its own, so you need not refill it by hand.",
+        "It will not drink: item fuel is used first, and the jar needs the full cost of one primal aspect."),
+    "under": ("It halves the essentia of a cycle. Worth the four jars on a home that never rests.",
+        "It still draws two: a corner is empty, too high or too low, or another jar touches a face."),
+    "electric": ("One cable and it never asks for fuel again.",
+        "The lamp is dark: the cable gives nothing, or more than 128 V. It takes power from any side, but only at MV or below."),
+    "glamour": ("Any bee can then live in a Bower, with no flowers and no weather to care about.",
+        "The grid gives nothing: use one bee and one dust, and nothing else."),
+    "bee_bower": ("Bee combs without an apiary's demands.",
+        "The two do not pair: one is native and the other mirrored, or both are the same caste."),
+    "bee_breed": ("The bee crosses you know, without the odds.",
+        "The cross is not offered: NEI shows which two species make it."),
+}
+
+
+def describe(goal, steps, codex, why):
+    lines = ["§eGoal:§r " + goal, "", "§eWhy:§r " + why[0], ""]
     lines += ["%d. %s" % (i + 1, s) for i, s in enumerate(steps)]
+    if why[1]:
+        lines += ["", "§eIf it goes wrong:§r " + why[1]]
     lines += ["", "§9Codex:§r Fairies tab, " + codex]
     return "\n".join(lines)
 
@@ -489,7 +537,7 @@ for key, x, y, colour, name, goal, steps, codex, icon, task, rewards, req, main 
     quests.append({
         "key": "fae." + key,
         "name": colour + name,
-        "desc": describe(goal, steps, codex),
+        "desc": describe(goal, steps, codex, WHY[key]),
         "icon": dict(icon),
         "x": x,
         "y": y,
