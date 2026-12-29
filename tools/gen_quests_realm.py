@@ -87,6 +87,9 @@ quests = [
       'Ascension', it('rite_sigil', 17), col(UXV), 840, ['realm.engine', 'starrealm.last_light'],
       [CHECK], [coins('CoinDarkWizardIV', 16)]),
 ]
+_how = {'__name__': 'tutorials_stars'}  # the machines' tutorial text
+exec(open(__file__.replace('\\', '/').rsplit('/', 1)[0] + '/tutorials_stars.py', encoding='utf-8').read(), _how)
+_how['apply'](quests)
 with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
     json.dump({'line': 'valiermagic_confluence', 'quests': quests}, f, indent=1, ensure_ascii=False)
     f.write('\n')

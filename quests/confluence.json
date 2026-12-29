@@ -4,7 +4,7 @@
     {
       "key": "confluence.meeting_stone",
       "name": "§2§lThe Meeting Stone",
-      "desc": "§eGoal:§r Lay your first Confluence Circle: ring I round a Confluence Stone.\n\n1. Craft a Confluence Stone from archaic bricks, Dawnstone and steel plates, LV circuits and a Kindled Crystal.\n2. Lay ring I level with it: ember inlays and star inlays in eight alternating arcs, and a Focus Plinth at each quarter (north, east, south, west). The Codex page draws the ring.\n3. Craft the LV Heartstone and set it in the stone. Feed the stone ember from an emitter; star inlays under the night sky give it starlight.\n\nCodex: Confluence Circles",
+      "desc": "§eGoal:§r Lay your first Confluence Circle: ring I round a Confluence Stone.\n\n§eWhy§r\nWhere ember and starlight work together: fusion, rites, upgrades.\n\n§eBuild§r\nConfluence Stone: archaic bricks, Dawnstone and steel plates, LV circuits, a Kindled Crystal.\nRing I, level with the stone, 5x5 with the stone in the middle: ember inlays and star inlays in eight alternating arcs, a Focus Plinth due north, east, south and west. The Codex draws it.\n\n§eSet up§r\nEmber from an emitter into the stone. Starlight from star inlays that see the night sky. Set a heartstone in it (LV first).\n\n§eUse§r\n1. Lay a rite's items on the stone and plinths.\n2. Sneak-use the stone with an empty hand.\n3. First job: the Sigil of Fusion, which makes Quintessence.\n\n§eBetter§r\nA Confluence Hatch automates it; bigger rings take better heartstones. A redstone signal starts and stops a Vigil; a comparator gives 15 while a rite runs.\n\n§eIf it stops§r\nUse the stone's WAILA: ring incomplete, heartstone too low, or short of ember, starlight or Quintessence. Only your team may work it, one circle per chunk.\n\nCodex: Confluence Circles",
       "icon": {
         "id": "valiermagic:confluence_stone",
         "damage": 0,
@@ -161,7 +161,7 @@
     {
       "key": "confluence.hatch",
       "name": "§6§lThe Confluence Hatch",
-      "desc": "§eGoal:§r Let the circle run itself.\n\n1. Craft a Confluence Hatch and set it against the stone (beside or below it).\n2. Pipe a Working's items into it: when it holds them all and the stone is free, it lays them out and begins. Results come out of the hatch, and crystals put into it melt into the stone's tank.\n\nCodex: The Confluence Hatch",
+      "desc": "§eGoal:§r Let the circle run itself.\n\n§eWhy§r\nRun circle recipes without clicking, by pipe or AE2.\n\n§eBuild§r\nFour steel plates, two small steel pipes, two LV circuits round a chest.\n\n§eSet up§r\nPlace it touching the stone (beside or below). It needs no power of its own.\n\n§eUse§r\n1. Pipe a Working's items into it.\n2. When all are there and the stone is free, it lays them out and begins.\n3. Results come back out of it.\n\n§eBetter§r\nPipe Quintessence or crystals into it to fill the stone. An AE2 pattern can drive it.\n\n§eIf it stops§r\nNothing starts: an item of the recipe is missing, the stone is busy or short of energy. WAILA says 'Set it against a Confluence Stone' if it is not touching one.\n\nCodex: The Confluence Hatch",
       "icon": {
         "id": "valiermagic:confluence_hatch",
         "damage": 0,
@@ -307,7 +307,7 @@
     {
       "key": "confluence.ring_2",
       "name": "§5§lRing II",
-      "desc": "§eGoal:§r Widen the circle to ring II and make the HV Heartstone.\n\n1. Lay a second band, 9 by 9, round ring I: more inlays, eight more plinths and eight Starmetal Ring Joints where the arcs meet.\n2. Make the HV Heartstone in your MV circle: an HV circuit, two stainless steel plates and two Starmetal plates.\n\nCodex: Ring II",
+      "desc": "§eGoal:§r Widen the circle to ring II and make the HV Heartstone.\n\n§eWhy§r\nA bigger ring lets the circle carry a stronger heartstone and harder rites.\n\n§eBuild§r\nRing II (9x9), level with the stone. Second band round ring I: eight more plinths and a Starmetal joint at each arc's end. Any first-grade inlays. Holds up to an EV heartstone.\nA hologram or the Codex page shows each cell.\n\n§eSet up§r\nEvery inner ring must stay whole. Keep the sky open over the star inlays and ember flowing into the stone.\n\n§eUse§r\nLay the band, set the better heartstone, start the rite as usual.\n\n§eBetter§r\nMore of your team standing in the ring takes a tenth off the costs each.\n\n§eIf it stops§r\nWAILA on the stone gives the largest whole ring: one missing or wrong block drops it back.\n\nCodex: Ring II",
       "icon": {
         "id": "valiermagic:ring_joint",
         "damage": 0,
@@ -592,7 +592,7 @@
     {
       "key": "confluence.ring_3",
       "name": "§9§lRing III",
-      "desc": "§eGoal:§r Widen the circle to ring III and make the IV Heartstone.\n\n1. The third band, 13 by 13, takes Kindled Ember Inlays and second-grade star inlays, with Astralite Ring Joints.\n2. Make the IV Heartstone in your EV circle with the Starfallen Crest.\n\nCodex: Ring III",
+      "desc": "§eGoal:§r Widen the circle to ring III and make the IV Heartstone.\n\n§eWhy§r\nA bigger ring lets the circle carry a stronger heartstone and harder rites.\n\n§eBuild§r\nRing III (13x13), level with the stone. Third band: Kindled ember inlays, second-grade star inlays, Astralite joints. Holds up to a LuV heartstone.\nA hologram or the Codex page shows each cell.\n\n§eSet up§r\nEvery inner ring must stay whole. Keep the sky open over the star inlays and ember flowing into the stone.\n\n§eUse§r\nLay the band, set the better heartstone, start the rite as usual.\n\n§eBetter§r\nMore of your team standing in the ring takes a tenth off the costs each.\n\n§eIf it stops§r\nWAILA on the stone gives the largest whole ring: one missing or wrong block drops it back.\n\nCodex: Ring III",
       "icon": {
         "id": "valiermagic:ring_joint",
         "damage": 1,
@@ -888,7 +888,7 @@
     {
       "key": "confluence.ring_4",
       "name": "§c§lRing IV",
-      "desc": "§eGoal:§r Widen the circle to ring IV and make the ZPM Heartstone.\n\n1. The fourth band, 17 by 17, with Nova Ring Joints.\n2. Make the ZPM Heartstone in your LuV circle with the Colossus Gear (and Ichorium plates with other magic mods in the pack).\n\nCodex: Ring IV",
+      "desc": "§eGoal:§r Widen the circle to ring IV and make the ZPM Heartstone.\n\n§eWhy§r\nA bigger ring lets the circle carry a stronger heartstone and harder rites.\n\n§eBuild§r\nRing IV (17x17), level with the stone. Fourth band with Nova joints. Holds up to a UV heartstone.\nA hologram or the Codex page shows each cell.\n\n§eSet up§r\nEvery inner ring must stay whole. Keep the sky open over the star inlays and ember flowing into the stone.\n\n§eUse§r\nLay the band, set the better heartstone, start the rite as usual.\n\n§eBetter§r\nMore of your team standing in the ring takes a tenth off the costs each.\n\n§eIf it stops§r\nWAILA on the stone gives the largest whole ring: one missing or wrong block drops it back.\n\nCodex: Ring IV",
       "icon": {
         "id": "valiermagic:ring_joint",
         "damage": 2,
@@ -1174,7 +1174,7 @@
     {
       "key": "confluence.grand_ring",
       "name": "§4§lThe Grand Ring",
-      "desc": "§eGoal:§r Lay the Grand Ring and make the UHV Heartstone.\n\n1. The fifth band, 21 by 21, with Cosmic Sunsteel Ring Joints: the Grand Ring holds every heartstone there is.\n2. Make the UHV Heartstone in your UV circle with the Starless Core.\n\nCodex: The Grand Ring",
+      "desc": "§eGoal:§r Lay the Grand Ring and make the UHV Heartstone.\n\n§eWhy§r\nA bigger ring lets the circle carry a stronger heartstone and harder rites.\n\n§eBuild§r\nThe Grand Ring (21x21), level with the stone. Fifth band with Cosmic Sunsteel joints. Holds every heartstone.\nA hologram or the Codex page shows each cell.\n\n§eSet up§r\nEvery inner ring must stay whole. Keep the sky open over the star inlays and ember flowing into the stone.\n\n§eUse§r\nLay the band, set the better heartstone, start the rite as usual.\n\n§eBetter§r\nMore of your team standing in the ring takes a tenth off the costs each.\n\n§eIf it stops§r\nWAILA on the stone gives the largest whole ring: one missing or wrong block drops it back.\n\nCodex: The Grand Ring",
       "icon": {
         "id": "valiermagic:ring_joint",
         "damage": 3,
@@ -1466,7 +1466,7 @@
     {
       "key": "confluence.under_one_sky",
       "name": "§2§lUnder One Sky",
-      "desc": "§eGoal:§r Make the starlight half of a ring.\n\n1. Craft 8 Rock Crystal Star Inlays: glass panes round a Rock Crystal, with steel plates.\n2. Half of every ring is starlight. Each star inlay that sees the sky gathers starlight for the stone at night; rings III and up need Starmetal Star Inlays.\n\nCodex: Star Inlays",
+      "desc": "§eGoal:§r Make the starlight half of a ring.\n\n§eWhy§r\nHalf of every ring is starlight, and these inlays are what gather it.\n\n§eBuild§r\nSix from glass panes, a rock crystal and steel plates. Starmetal ones (ring III up) from panes, a Starmetal plate and stainless plates.\n\n§eSet up§r\nLay them in the ring's star arcs, at the stone's height, with open sky above.\n\n§eUse§r\nAt night each inlay that sees the sky gathers starlight for the stone. WAILA on the stone counts them.\n\n§eBetter§r\nKeep roofs off the ring. Lenses and the Starlight Network can top up the stone too.\n\n§eIf it stops§r\nStone gets no starlight: day, rain, or the inlays are covered.\n\nCodex: Star Inlays",
       "icon": {
         "id": "valiermagic:star_inlay",
         "damage": 0,

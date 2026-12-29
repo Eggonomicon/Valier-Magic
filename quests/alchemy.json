@@ -4,7 +4,7 @@
   {
    "key": "alchemy.athanor",
    "name": "§6§lThe Alchemist's Furnace",
-   "desc": "§eGoal:§r Build an Athanor.\n\n1. Make the LV Athanor Coil in a GT assembler (steel and Dawnstone plates, an LV circuit). You need eight.\n2. Craft the controller and casings. Behind the controller: a floor of casings, a ring of eight coils round an empty heart, a roof of casings. The Codex page shows it layer by layer, and a hologram projector builds it.\n3. Swap casings for hatches: an input bus, an output bus, and an Ember Receptor or Kindling Hatch for power.\n\nCodex: The Athanor",
+   "desc": "§eGoal:§r Build an Athanor.\n\n§eWhy§r\nThe big alchemy furnace: fusion, calcination, distillation and conjunction, fed by pipes.\n\n§eBuild§r\n3x3x3, front facing you. Bottom: casings with the controller front middle. Middle: eight coils round an empty centre. Top: nine casings.\nAny casing may be a hatch: item in/out, fluid in/out, ember, Kindling (EU to ember), Starlight Lens.\nLV coils come from an assembler; casings and controller at a crafting table.\n\n§eSet up§r\nAll coils of one age. Programmed circuit in an input bus: 1 Fusion, 2 Calcination, 3 Distillation, 4 Conjunction. Ember via hatch; starlight via lens hatch.\n\n§eUse§r\n1. Build it; it becomes one piece when right.\n2. Add circuit 2 and four iron dusts.\n3. Take Iron salt from the output bus.\n\n§eBetter§r\nBetter coils: harder recipes and more parallels (doubling every second age). AE2 patterns and GT covers work on the hatches.\n\n§eIf it stops§r\nWAILA names it: not formed, no circuit, coils too low, no matching inputs, output full, or short of ember/starlight. A cut Fusion run is lost.\n\nCodex: The Athanor",
    "icon": {
     "id": "valiermagic:athanor",
     "damage": 0,
@@ -118,7 +118,7 @@
   {
    "key": "alchemy.fusion",
    "name": "§6Fusion at Scale",
-   "desc": "§eGoal:§r Run Fusion in the Athanor.\n\n1. Programmed circuit 1: the Athanor makes 144 mB of Quintessence a parallel every five seconds.\n2. Keep its ember and starlight steady: a Fusion run cut short is lost as sparks.\n\nCodex: Fusion in the Athanor",
+   "desc": "§eGoal:§r Run Fusion in the Athanor.\n\n§eWhy§r\nQuintessence in bulk without tending a circle.\n\n§eBuild§r\nThe Athanor you already built, with fluid and item hatches.\n\n§eSet up§r\nCircuit 1. Ember hatch and starlight: 16 ember and 1 starlight per mB.\n\n§eUse§r\n144 mB per parallel every five seconds. Pipe it out of a fluid output hatch.\n\n§eBetter§r\nBetter coils cut the cost to as little as half and add parallels. A Fluid Solidifier makes crystals.\n\n§eIf it stops§r\n'Fusion vented': power ran short and the run was lost. Keep both energies steady.\n\nCodex: Fusion in the Athanor",
    "icon": {
     "id": "valiermagic:quintessence_crystal",
     "damage": 0,
@@ -200,7 +200,7 @@
   {
    "key": "alchemy.coils",
    "name": "§6A Second Coil",
-   "desc": "§eGoal:§r Join eight Duskmetal Athanor Coils.\n\n1. Each coil is the one below it, joined with its age's plates, alloy and circuit.\n2. All of an Athanor's coils must be of one age; better coils open recipes and more parallels.\n\nCodex: Athanor Coils",
+   "desc": "§eGoal:§r Join eight Duskmetal Athanor Coils.\n\n§eWhy§r\nCoil age decides what the Athanor can do.\n\n§eBuild§r\nEach coil after LV is made in the Athanor from the one below plus its age's plates, alloy and circuit.\n\n§eSet up§r\nSwap all eight together: mixed coils do not form.\n\n§eUse§r\nBreak the old coils, set the new ones, and the Athanor forms again.\n\n§eBetter§r\nParallels double every second age; thirteen ages in all. A hologram projector builds it: stack size 1-13 picks the coil age.\n\n§eIf it stops§r\nNot formed: a coil of another age is left in the ring. 'Needs better coils': this recipe is above your age.\n\nCodex: Athanor Coils",
    "icon": {
     "id": "valiermagic:athanor_coil",
     "damage": 1,
@@ -240,7 +240,7 @@
   {
    "key": "alchemy.essences",
    "name": "§6The First Essence",
-   "desc": "§eGoal:§r Brew an essence.\n\n1. Distil a star salt (Sorcery's Distillation) and calcine an ember salt.\n2. The Conjoining Vessel brews them with water into 500 mB of essence; the Athanor makes 1,000 mB with salt dust and Quintessence.\n3. Fill a Confluence Ampoule and drink. Sneak and use it to splash your team.\n\nCodex: Essences",
+   "desc": "§eGoal:§r Brew an essence.\n\n§eWhy§r\nEssences are elixirs for your team: one star salt for the effect, one ember salt for how.\n\n§eBuild§r\nConjoining Vessel: steel plates, glass, LV circuits, a cauldron, a Dawnstone plate. Or make them in the Athanor (Conjunction).\n\n§eSet up§r\nVessel: water (1,000 mB), two salts, 2 ember a tick from an emitter. Makes 500 mB in 10 seconds.\n\n§eUse§r\n1. Add water and both salts.\n2. Keep ember flowing.\n3. Fill a Confluence Ampoule (four doses): drink, or sneak-use to splash your team.\n\n§eBetter§r\nThe Athanor makes 1,000 mB from two salts, salt dust and 25 mB Quintessence. Iron lasts longer, Copper spreads wider, Silver is stronger.\n\n§eIf it stops§r\nEmber ran out: the brew spoils to Muddied Essence (calcine it back into salts). No brew: missing water or a matching salt pair.\n\nCodex: Essences",
    "icon": {
     "id": "valiermagic:confluence_ampoule",
     "damage": 0,
@@ -410,7 +410,7 @@
   {
    "key": "alchemy.censer",
    "name": "§6Sweet Smoke",
-   "desc": "§eGoal:§r Build a Vapour Censer.\n\n1. Pipe an essence in and feed it ember. Every 20 seconds it gives the essence to your team within 8 blocks.\n2. With nobody near, it spends nothing.\n\nCodex: The Vapour Censer",
+   "desc": "§eGoal:§r Build a Vapour Censer.\n\n§eWhy§r\nKeeps an essence on your team while you work.\n\n§eBuild§r\nStainless plates, glass, advanced circuits, an HV hull, a Dawnstone plate.\n\n§eSet up§r\nPipe an essence in and feed it ember from an emitter.\n\n§eUse§r\nEvery 20 seconds, if a team member is within 8 blocks, it spends 50 mB and 100 ember and gives the effect for 45 seconds.\n\n§eBetter§r\nA Copper essence doubles the reach to 16. Keep the essence piped from a tank.\n\n§eIf it stops§r\nNothing: nobody of your team in reach (then it spends nothing), no essence, or under 100 ember. WAILA shows the last pulse.\n\nCodex: The Vapour Censer",
    "icon": {
     "id": "valiermagic:vapour_censer",
     "damage": 0,
@@ -514,7 +514,7 @@
   {
    "key": "alchemy.grand_athanor",
    "name": "§6§lThe Grand Athanor",
-   "desc": "§eGoal:§r Build a Grand Athanor.\n\n1. Forty-eight LuV coils: three rings of sixteen round an empty 3x3 heart, casings above and below.\n2. It runs four times the parallels. A hologram projector builds it from stack size 14.\n\nCodex: The Grand Athanor",
+   "desc": "§eGoal:§r Build a Grand Athanor.\n\n§eWhy§r\nFour times the parallels for late ages.\n\n§eBuild§r\n5x5x5: casings floor and roof, three layers of sixteen coils round an empty 3x3 heart. Controller front middle of the floor. LuV coils or better.\n\n§eSet up§r\n48 coils of one age. Hatches replace any casing, as on the small one.\n\n§eUse§r\nSet circuit and inputs as before. A hologram projector builds it: stack size 14 to 21 = LuV to UXV.\n\n§eBetter§r\nGive it more than one input bus and a steady ember and starlight supply: it eats four times as fast.\n\n§eIf it stops§r\nNot formed: something sits in the empty 3x3 heart, or a coil differs. Otherwise the same messages as the small Athanor.\n\nCodex: The Grand Athanor",
    "icon": {
     "id": "valiermagic:athanor_coil",
     "damage": 5,
@@ -644,7 +644,7 @@
   {
    "key": "alchemy.star_retort",
    "name": "§6A Flask of Stars",
-   "desc": "§eGoal:§r Build a Star Retort.\n\n1. Put a Constellation Paper in it to name the constellation, and a Rock Crystal or a star fraction.\n2. Under that constellation's sky it distils one salt every 20 seconds (the major five only).\n\nCodex: The Star Retort",
+   "desc": "§eGoal:§r Build a Star Retort.\n\n§eWhy§r\nYour first way to star salts, with no multiblock.\n\n§eBuild§r\nGlass blocks, a glass lens, a glass bottle, steel plates, LV circuits.\n\n§eSet up§r\nOpen night sky (or a collector's starlight). A Constellation Paper names the salt; it is not used up.\n\n§eUse§r\n1. Put in the paper.\n2. Feed Rock Crystals.\n3. While that constellation is up, one salt every 20 seconds. Major five only.\n\n§eBetter§r\nPipes in from top and sides, salts out below. Star fraction by pipe gives four times as much. A Realm Lens on top works any hour.\n\n§eIf it stops§r\nWaiting: day, its constellation not in tonight's sky, no paper, no crystal or output full. WAILA says which.\n\nCodex: The Star Retort",
    "icon": {
     "id": "valiermagic:star_retort",
     "damage": 0,
@@ -683,7 +683,7 @@
   {
    "key": "alchemy.lens_hatch",
    "name": "§6The Athanor's Eye",
-   "desc": "§eGoal:§r Make a Starlight Lens Hatch.\n\n1. Swap it for a casing on top of the Athanor, where it sees the sky.\n2. Programmed circuit 3 and a Constellation Paper in an input bus: Distillation, only under that constellation.\n\nCodex: Distillation",
+   "desc": "§eGoal:§r Make a Starlight Lens Hatch.\n\n§eWhy§r\nGives the Athanor its starlight and lets it distil all sixteen constellations.\n\n§eBuild§r\nA glass lens, steel plates, an LV circuit and an Athanor casing.\n\n§eSet up§r\nUse it in place of a casing where the sky is open above, usually the roof.\n\n§eUse§r\nSet circuit 3, a Constellation Paper and Rock Crystal; salts come at night while that constellation is up.\n\n§eBetter§r\nIt also drinks the Starlight Network. A Realm Lens on it lifts the night and sky conditions.\n\n§eIf it stops§r\nNo starlight: covered sky, day, or no collector in reach. The salt also needs coils of the aspect's age.\n\nCodex: Distillation",
    "icon": {
     "id": "valiermagic:starlight_lens_hatch",
     "damage": 0,

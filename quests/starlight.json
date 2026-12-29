@@ -119,7 +119,7 @@
     {
       "key": "starlight.table",
       "name": "§2§lThe Luminous Crafting Table",
-      "desc": "Build the first altar under the open sky.\n\n1. Craft it: a crafting table, a rock crystal, aquamarine, steel plates, marble bricks and an LV circuit.\n2. Place it where the wand shows strong starlight, under the open sky. Higher ground helps.\n3. At night it fills with starlight, up to 1,000. WAILA shows how much it holds.\n\n§9Codex:§r The Luminous Crafting Table\n§9Wiki:§r Luminous Crafting Table",
+      "desc": "Build the first altar under the open sky.\n\n§eWhy§r\nYour first starlight machine. It makes parchment, glass lenses, runed marble and the first lens.\n\n§eBuild§r\nCrafting table, marble bricks, aquamarine, a rock crystal, steel plates, an LV circuit.\n\n§eSet up§r\nOpen sky above, on ground the Resonating Wand shows as strong. No power needed. It holds 1,000 starlight.\n\n§eUse§r\n1. Wait for night and watch the gauge fill.\n2. Lay a pattern in the grid. It crafts by itself.\n3. First job: Starlit Parchment, four paper around an aquamarine.\n\n§eBetter§r\nA lens on top gathers a quarter more. Pipes on top or sides refill the pattern; take results from below. A comparator reads the starlight.\n\n§eIf it stops§r\nGauge not rising: it is day, raining, or something covers the sky. Nothing crafts: no matching recipe, or too little starlight yet.\n\n§9Codex:§r The Luminous Crafting Table\n§9Wiki:§r Luminous Crafting Table",
       "icon": {
         "id": "valiermagic:luminous_table",
         "damage": 0
@@ -189,7 +189,7 @@
     {
       "key": "starlight.generator1",
       "name": "§2§lStarlight Generator",
-      "desc": "Turn starlight into GregTech power.\n\n1. Build a Starlight Generator Mk I under the open sky.\n2. It gathers twice what a table does and pays 64 EU per starlight, at most 32 EU/t (one amp of LV).\n3. Put a machine or a cable beside it. It works at night: bank power for the day.\n\n§9Codex:§r Starlight Generator\n§9Wiki:§r Starlight Generators (Mk I to Mk XIII)",
+      "desc": "Turn starlight into GregTech power.\n\n§eWhy§r\nGregTech power from the night sky, with no fuel.\n\n§eBuild§r\nAssembled around an LV hull. Later marks are each built from the one before.\n\n§eSet up§r\nPut it under open sky. It sends one amp of LV from any side to the machine or cable touching it. 64 EU per starlight.\n\n§eUse§r\n1. Place it outside next to your battery buffer.\n2. At night it gathers, banks and sends power.\nWAILA shows what it sends.\n\n§eBetter§r\nA lens on top, high ground and a good spot gather more. A neighbour such as an Ember Prism can also top up its bank.\n\n§eIf it stops§r\nIdle by day once the bank is empty. No sky, rain: less or nothing. Nothing beside it takes power: it keeps banking until full.\n\n§9Codex:§r Starlight Generator\n§9Wiki:§r Starlight Generators (Mk I to Mk XIII)",
       "icon": {
         "id": "valiermagic:starlight_generator",
         "damage": 0
@@ -219,7 +219,7 @@
     {
       "key": "starlight.lightwell",
       "name": "§6§lThe Lightwell",
-      "desc": "Make liquid starlight.\n\n1. Build a Lightwell under the open sky and give it a catalyst: a Rock Crystal or an Aquamarine.\n2. Starlight turns the catalyst's charge into liquid starlight, 20 mB per starlight, into an 8,000 mB tank.\n3. Take the fluid from any side with pipes or a bucket.\n\n§9Codex:§r The Lightwell\n§9Wiki:§r Lightwell and liquid starlight",
+      "desc": "Make liquid starlight.\n\n§eWhy§r\nTurns starlight into liquid starlight, which starmetal, the pool and the engine need.\n\n§eBuild§r\nLuminous altar recipe: glass lens, marble pillars and bricks, aluminium plates, aquamarine, a good circuit.\n\n§eSet up§r\nOpen sky (or a lens or neighbour's starlight). Tank 8,000 mB. No power.\n\n§eUse§r\n1. Put a rock crystal or aquamarine in as the catalyst. Bigger crystals last longer.\n2. At night it makes 20 mB per starlight.\n3. Take it out by pipe, cell or bucket.\n\n§eBetter§r\nA lens above and a Starlight Collector nearby speed it up. Pipe crystals in from the top or sides.\n\n§eIf it stops§r\nWAILA says 'No catalyst': add one. No starlight: wait for night or clear the sky. Tank full: draw it off.\n\n§9Codex:§r The Lightwell\n§9Wiki:§r Lightwell and liquid starlight",
       "icon": {
         "id": "valiermagic:lightwell",
         "damage": 0
@@ -337,7 +337,7 @@
     {
       "key": "starlight.altar",
       "name": "§6§lThe Starlight Crafting Altar",
-      "desc": "Raise the table to the second altar.\n\n1. Build a Starlight Crafting Altar: four times the table's starlight (4,000) and twice its gathering.\n2. It makes every table recipe and its own: NEI's Starlight Crafting Altar page lists them.\n\n§9Codex:§r The Starlight Crafting Altar\n§9Wiki:§r Starlight Crafting Altar",
+      "desc": "Raise the table to the second altar.\n\n§eWhy§r\nThe table grown up: four times the store, twice the gathering, and recipes no table can make.\n\n§eBuild§r\nOn a Luminous Table: a Luminous Crafting Table, marble pillars, Duskmetal and aluminium plates, a good circuit, a bucket of liquid starlight.\n\n§eSet up§r\nOpen sky. No power. It holds 4,000 starlight.\n\n§eUse§r\nLay a recipe in its grid and wait while it holds enough. First job: the Ember-charged Lens or the Ritual Pedestal parts.\n\n§eBetter§r\nA lens on top or a collector nearby fills it faster. A Kindling rite on a circle makes it work a quarter faster.\n\n§eIf it stops§r\nNo crafting: the recipe needs more starlight than it holds yet, or it is a Celestial altar recipe.\n\n§9Codex:§r The Starlight Crafting Altar\n§9Wiki:§r Starlight Crafting Altar",
       "icon": {
         "id": "valiermagic:starlight_altar",
         "damage": 0
@@ -367,7 +367,7 @@
     {
       "key": "starlight.ember_lens",
       "name": "§6§lThe Ember-charged Lens",
-      "desc": "Let the forge feed the sky.\n\n1. Make an Ember-charged lens on the altar and set it above a table or generator.\n2. Feed it ember from an emitter (the Ember art): x2 starlight at night, and a little by day.\n3. Without ember it still works as a Dawnstone lens (x1.25).\n\n§9Codex:§r The Ember-charged Lens\n§9Wiki:§r Lenses",
+      "desc": "Let the forge feed the sky.\n\n§eWhy§r\nLenses make a gatherer under them stronger. The Dawnstone one adds a quarter; the ember one doubles.\n\n§eBuild§r\nDawnstone Lens: Dawnstone plates round a glass lens (table). Ember-charged: Duskmetal plates, ember crystals, good circuits round a Dawnstone lens (Starlight altar).\n\n§eSet up§r\nSet it directly on top of a table, altar, generator, collector or Lightwell. The ember one needs an ember emitter aimed at it.\n\n§eUse§r\nFeed the ember lens ember, leave the sky above it clear. It doubles starlight at night and catches a little by day.\n\n§eBetter§r\nPut your best lens on the gatherer that matters most. One lens per gatherer.\n\n§eIf it stops§r\nNo bonus: the ember lens is out of ember, or the sky above the lens is covered. WAILA on the lens shows its ember.\n\n§9Codex:§r The Ember-charged Lens\n§9Wiki:§r Lenses",
       "icon": {
         "id": "valiermagic:starlight_lens",
         "damage": 1
@@ -397,7 +397,7 @@
     {
       "key": "starlight.attunement",
       "name": "§5§lThe Attunement Altar",
-      "desc": "Build the altar where the forge and the sky meet.\n\n1. Build an Attunement Altar under the open night sky.\n2. Feed it ember from an emitter: it needs 4,000 ember and 2,000 starlight for each attunement.\n3. Next: a Resonant crystal to lay on it.\n\n§9Codex:§r The Attunement Altar\n§9Wiki:§r Attunement Altar and Astral Nexus",
+      "desc": "Build the altar where the forge and the sky meet.\n\n§eWhy§r\nGives a Resonant crystal a constellation: the gems with real powers.\n\n§eBuild§r\nAssembler (HV): Starlight altar, HV hull, advanced circuits, Duskmetal plates, an Ember Receptor, a Starmetal lens.\n\n§eSet up§r\nOpen night sky. Ember from an emitter: 4,000 per attunement, and 2,000 starlight.\n\n§eUse§r\n1. Lay a Resonant crystal on it.\n2. Sneak-right-click empty-handed to choose a constellation you know that is up tonight.\n3. It takes a minute of night. Take the gem.\n\n§eBetter§r\nPipes feed crystals from top and sides and take gems below. An Astrolabe Circlet or Kindling speeds it. It also attunes forged parts.\n\n§eIf it stops§r\nWaits: it is day, the constellation is not up or not known, or ember is out (progress then slips back). WAILA says which.\n\n§9Codex:§r The Attunement Altar\n§9Wiki:§r Attunement Altar and Astral Nexus",
       "icon": {
         "id": "valiermagic:attunement_altar",
         "damage": 0
@@ -525,7 +525,7 @@
     {
       "key": "starlight.ritual",
       "name": "§5§lRituals",
-      "desc": "Let a constellation work the land.\n\n1. Build a Ritual Pedestal under the open sky and set a gem on it.\n2. It works its ritual once a second for 2 starlight: Growth, Harvest, the Furnace, the Quarry and more.\n3. Feed it ember to double its reach. Put a chest beside it for what it gathers.\n\n§9Codex:§r Rituals\n§9Wiki:§r Ritual Pedestal and rituals",
+      "desc": "Let a constellation work the land.\n\n§eWhy§r\nA constellation gem works the land for you while you do other things.\n\n§eBuild§r\nStarlight altar: marble pillars, runed marble, a Starmetal lens, Duskmetal and stainless plates, an advanced circuit.\n\n§eSet up§r\nOpen sky, starlight from the sky or a collector. A chest or barrel beside it takes what it gathers. Ember is optional.\n\n§eUse§r\n1. Set a constellation gem on it.\n2. It works once a breath: e.g. Aevitas grows crops, Pelotrum harvests and replants, Fornax smelts dropped items.\n\n§eBetter§r\nFeed ember from an emitter to double reach and pace. A higher-tier gem reaches two blocks further per tier above HV.\n\n§eIf it stops§r\nNothing happens: no starlight (day with an empty store), no gem, or the land in reach belongs to someone else.\n\n§9Codex:§r Rituals\n§9Wiki:§r Ritual Pedestal and rituals",
       "icon": {
         "id": "valiermagic:ritual_pedestal",
         "damage": 0
@@ -578,7 +578,7 @@
     {
       "key": "starlight.celestial_altar",
       "name": "§1§lThe Celestial Crafting Altar",
-      "desc": "Raise the third altar inside its pillars.\n\n1. Build the Celestial Crafting Altar.\n2. At each corner, two blocks out, stack two Marble Pillars and cap them with a block of Starmetal.\n3. Inside its pillars it holds 16,000 starlight and gathers four times what a table does.\n\n§9Codex:§r The Celestial Crafting Altar\n§9Wiki:§r Celestial Crafting Altar",
+      "desc": "Raise the third altar inside its pillars.\n\n§eWhy§r\nThe third altar: EV crystals and gems, the Mk IV parts and every later starlight machine.\n\n§eBuild§r\nStarlight altar recipe: Starlight altar, titanium and Duskmetal plates, data circuits, a Starmetal lens, liquid starlight.\nStructure: two blocks out on each diagonal corner (2 east, 2 north and so on), two Marble Pillars capped by a block of Starmetal.\n\n§eSet up§r\nOpen sky. Holds 16,000 starlight. Without all four pillars it is only stone.\n\n§eUse§r\nRaise the pillars; when the last cap goes in it changes its look and starts gathering. Craft in its grid as before.\n\n§eBetter§r\nKeep a Starlight Collector or Array within reach for long recipes. Kindling speeds it a quarter.\n\n§eIf it stops§r\nWAILA says 'Its four pillars are not complete': check height, position and caps. Otherwise it is waiting for starlight.\n\n§9Codex:§r The Celestial Crafting Altar\n§9Wiki:§r Celestial Crafting Altar",
       "icon": {
         "id": "valiermagic:celestial_altar",
         "damage": 0
@@ -625,7 +625,7 @@
     {
       "key": "starlight.generator4",
       "name": "§1§lStarlight Generator Mk IV",
-      "desc": "Build the EV generator.\n\n1. Make the Mk IV from the Mk III with an EV hull, data circuits, titanium and two Starmetal lenses.\n2. It sends 2,048 V at one amp and gathers twenty times the Mk I's sky.\n\n§9Codex:§r Starlight Generator Mk IV\n§9Wiki:§r Starlight Generators (Mk I to Mk XIII)",
+      "desc": "Build the EV generator.\n\n§eWhy§r\nThe EV mark: far more sky and 2,048 volts.\n\n§eBuild§r\nA Mk III, an EV hull, data circuits, titanium plates and two Starmetal lenses in an assembler.\n\n§eSet up§r\nOpen sky; one amp of EV out of any side. 64 EU per starlight.\n\n§eUse§r\nPlace it beside an EV cable or buffer. Every later mark works the same, one voltage step up, up to Mk XIII at UXV.\n\n§eBetter§r\nA Starlight Collector or Celestial Array nearby feeds it even indoors. A Firmament Ward keeps it gathering by day.\n\n§eIf it stops§r\nSends nothing: the bank is empty (day, roof, rain) or nothing beside it accepts EV. Lower cables will burn: match the voltage.\n\n§9Codex:§r Starlight Generator Mk IV\n§9Wiki:§r Starlight Generators (Mk I to Mk XIII)",
       "icon": {
         "id": "valiermagic:starlight_generator",
         "damage": 3
@@ -655,7 +655,7 @@
     {
       "key": "starlight.network",
       "name": "§9§lThe Starlight Network",
-      "desc": "Bring starlight indoors.\n\n1. Put a Starlight Collector on your roof, under the open sky: it gathers 100 times a table.\n2. Once a second it shares with every starlight user within 8 blocks, even under a roof.\n3. Relays pass it on, 8 blocks at a time. The light flows one way: sky, relays, work.\n\n§9Codex:§r The Starlight Network\n§9Wiki:§r Starlight Network: Collector, Relay, Celestial Array",
+      "desc": "Bring starlight indoors.\n\n§eWhy§r\nGather on the roof, work indoors.\n\n§eBuild§r\nCollector (Celestial altar): tungstensteel plates, elite circuits, an EV crystal, a lens, a Starmetal lens.\nRelay (two): tungstensteel plates, elite circuits, Starmetal lenses.\n\n§eSet up§r\nCollector under open sky. No power. It shares with every starlight user within 8 blocks, roofed or not.\n\n§eUse§r\n1. Place a collector on the roof.\n2. Put machines within 8 blocks.\n3. Further away, add a relay: it passes light to its own 8 blocks.\n\n§eBetter§r\nSeveral collectors may feed one spot. Light flows one way: collectors never feed collectors, relays never feed relays.\n\n§eIf it stops§r\nMachines stay empty: they are more than 8 blocks away, or the collector's sky is covered or it is day. WAILA shows how many users it serves.\n\n§9Codex:§r The Starlight Network\n§9Wiki:§r Starlight Network: Collector, Relay, Celestial Array",
       "icon": {
         "id": "valiermagic:starlight_node",
         "damage": 0
@@ -702,7 +702,7 @@
     {
       "key": "starlight.pool",
       "name": "§d§lThe Crystal Growth Pool",
-      "desc": "Grow a crystal past what the ground allows.\n\n1. Build a Crystal Growth Pool and fill it with liquid starlight.\n2. Lay in a crystal or a gem: each minute it drinks 250 mB and grows, twice as fast under the night sky.\n3. It grows to size 800, twice the ground's: a full-grown gem is two and a half times as strong.\n\n§9Codex:§r The Crystal Growth Pool\n§9Wiki:§r Crystal Growth Pool",
+      "desc": "Grow a crystal past what the ground allows.\n\n§eWhy§r\nGrows crystals and gems past anything found in the ground, and soaks starlight into forged parts.\n\n§eBuild§r\nCelestial altar: a Lightwell, HSS-G plates, master circuits, an EV crystal, liquid starlight.\n\n§eSet up§r\nPipe in liquid starlight (16,000 mB tank). Open night sky doubles its pace.\n\n§eUse§r\n1. Lay a Rock Crystal, Starlit Crystal or gem in it.\n2. Each minute it drinks 250 mB and raises size, purity and cut, up to twice natural size.\n\n§eBetter§r\nFully grown crystals can be piped out from below, so feed new ones from above. Kindling speeds it.\n\n§eIf it stops§r\nNo growth: empty tank, or the crystal is already full grown (WAILA shows size, purity, cut).\n\n§9Codex:§r The Crystal Growth Pool\n§9Wiki:§r Crystal Growth Pool",
       "icon": {
         "id": "valiermagic:luv_machine",
         "damage": 0
@@ -749,7 +749,7 @@
     {
       "key": "starlight.observatory",
       "name": "§d§lThe Observatory",
-      "desc": "See the whole night sky at once.\n\n1. Build an Observatory and use it under the open night sky: every constellation in tonight's sky is yours.\n2. Feed it paper: it draws Star Charts of tonight's constellations, one every 30 seconds of night.\n\n§9Codex:§r The Observatory\n§9Wiki:§r Observatory",
+      "desc": "See the whole night sky at once.\n\n§eWhy§r\nLearn every constellation in the sky at once, and print Star Charts.\n\n§eBuild§r\nCelestial altar: Looking Glass, a Starlight Collector, HSS-G plates, master circuits, a Starmetal lens.\n\n§eSet up§r\nOpen night sky. It needs starlight (1,000 a look, 500 a chart) and paper for charts.\n\n§eUse§r\n1. Use it at night: tonight's constellations are yours.\n2. Feed it paper by hand or pipe: one Star Chart every 30 seconds of night.\n3. Charts come out below.\n\n§eBetter§r\nCharts tune gateways and can be traded or given to your team.\n\n§eIf it stops§r\nNo chart: no paper, no starlight, or it is day. Learning fails under a roof.\n\n§9Codex:§r The Observatory\n§9Wiki:§r Observatory",
       "icon": {
         "id": "valiermagic:luv_machine",
         "damage": 1
@@ -849,7 +849,7 @@
     {
       "key": "starlight.gateway",
       "name": "§3§lThe Astral Gateway",
-      "desc": "Step from gateway to gateway.\n\n1. Build two Astral Gateways and tune both with a Star Chart of the same constellation.\n2. Step onto one under the open sky and use it: you arrive at the next of your gateways, for 2,000 starlight.\n3. Only your own gateways link. Keep the space above the far one clear.\n\n§9Codex:§r The Astral Gateway\n§9Wiki:§r Astral Gateway and Gate of Worlds",
+      "desc": "Step from gateway to gateway.\n\n§eWhy§r\nInstant travel between your own bases.\n\n§eBuild§r\nCelestial altar, makes two: an Observatory, a Relay, an EV crystal, osmium plates, superconductor circuits.\n\n§eSet up§r\nOpen sky or a collector's light. Tune each with a Star Chart; same constellation = linked. 2,000 starlight a jump.\n\n§eUse§r\n1. Right-click both with the same chart.\n2. Stand on one and use it: you arrive at the next of yours.\n\n§eBetter§r\nThree or more form a ring you step round. A Gate of Worlds later crosses dimensions.\n\n§eIf it stops§r\nUntuned or alone: no jump. Not enough starlight: wait for night. The far end needs clear space above it.\n\n§9Codex:§r The Astral Gateway\n§9Wiki:§r Astral Gateway and Gate of Worlds",
       "icon": {
         "id": "valiermagic:astral_gateway",
         "damage": 0
@@ -919,7 +919,7 @@
     {
       "key": "starlight.array",
       "name": "§4§lThe Celestial Array",
-      "desc": "Eight collectors' worth, sixteen blocks of reach.\n\n1. Join two Starlight Collectors round a celestial crystal in Neutronium.\n2. The Array gathers 800 times a table and shares with every starlight user within 16 blocks.\n\n§9Codex:§r The Celestial Array\n§9Wiki:§r Starlight Network: Collector, Relay, Celestial Array",
+      "desc": "Eight collectors' worth, sixteen blocks of reach.\n\n§eWhy§r\nEight collectors' worth of starlight in one block.\n\n§eBuild§r\nCelestial altar: two Starlight Collectors, an EV crystal, Neutronium plates, infinite circuits.\n\n§eSet up§r\nOpen sky. No power. Reach 16 blocks.\n\n§eUse§r\nPut it above the middle of your workshop. Everything in reach that uses starlight is fed.\n\n§eBetter§r\nRelays extend it. A Firmament Ward lets it gather by day and underground.\n\n§eIf it stops§r\nNothing fed: covered sky, day with no Ward, or users beyond 16 blocks.\n\n§9Codex:§r The Celestial Array\n§9Wiki:§r Starlight Network: Collector, Relay, Celestial Array",
       "icon": {
         "id": "valiermagic:starlight_node",
         "damage": 2
@@ -965,7 +965,7 @@
     {
       "key": "starlight.world_gate",
       "name": "§a§lThe Gate of Worlds",
-      "desc": "Gateways that cross into every world.\n\n1. Bind two Astral Gateways round a Celestial Array into a Gate of Worlds.\n2. It links with every gate of yours tuned to the same constellation in any world, for 8,000 starlight.\n3. It needs the open sky on the side you leave from.\n\n§9Codex:§r The Gate of Worlds\n§9Wiki:§r Astral Gateway and Gate of Worlds",
+      "desc": "Gateways that cross into every world.\n\n§eWhy§r\nGateways that reach the Nether, the End and space.\n\n§eBuild§r\nCelestial altar: two Astral Gateways, a Celestial Array, Neutronium plates, bio circuits.\n\n§eSet up§r\nTune with a Star Chart. 8,000 starlight a jump. Open sky on the side you leave from.\n\n§eUse§r\nPlace one at each end, tune both to one constellation, stand on it and use it.\n\n§eBetter§r\nIt links with your gates of the same constellation in any world. A Ward or Array keeps it charged.\n\n§eIf it stops§r\nNo jump: no sky here, too little starlight, no other tuned gate, or the far one is blocked.\n\n§9Codex:§r The Gate of Worlds\n§9Wiki:§r Astral Gateway and Gate of Worlds",
       "icon": {
         "id": "valiermagic:astral_gateway",
         "damage": 1
@@ -1011,7 +1011,7 @@
     {
       "key": "starlight.nexus",
       "name": "§2§lThe Astral Nexus",
-      "desc": "Attune to any constellation, day or night.\n\n1. Build the Astral Nexus: an Attunement Altar that holds all sixteen constellations at once.\n2. It attunes to any constellation you know, by day or night, under a roof or not, four times as fast.\n3. Feed it starlight from the network and twice the ember.\n\n§9Codex:§r The Astral Nexus\n§9Wiki:§r Attunement Altar and Astral Nexus",
+      "desc": "Attune to any constellation, day or night.\n\n§eWhy§r\nAttune to any constellation you know, at any hour, four times as fast.\n\n§eBuild§r\nCelestial altar: an Attunement Altar, a Celestial Array, an Observatory, Neutronium plates, optical circuits.\n\n§eSet up§r\nStarlight from a collector or Array, and ember from emitters (twice the altar's cost). No sky needed.\n\n§eUse§r\nLay the crystal or part on it, sneak-right-click to pick the constellation, collect the result.\n\n§eBetter§r\nAutomate with pipes: in from top and sides, out below.\n\n§eIf it stops§r\nWaits: constellation unknown, ember low, or no starlight reaching it.\n\n§9Codex:§r The Astral Nexus\n§9Wiki:§r Attunement Altar and Astral Nexus",
       "icon": {
         "id": "valiermagic:attunement_altar",
         "damage": 1
@@ -1057,7 +1057,7 @@
     {
       "key": "starlight.engine",
       "name": "§e§lThe Celestial Engine",
-      "desc": "Burn liquid starlight for UMV power.\n\n1. Build a Celestial Engine and pipe liquid starlight into it.\n2. It burns 100 mB a tick, day and night, and sends one amp of UMV to the machine beside it.\n\n§9Codex:§r The Celestial Engine\n§9Wiki:§r Celestial Engine",
+      "desc": "Burn liquid starlight for UMV power.\n\n§eWhy§r\nUMV power from liquid starlight, day and night.\n\n§eBuild§r\nCelestial altar: a Crystal Pool, a Mk XII Generator, a Lightwell, Neutronium plates, exotic circuits.\n\n§eSet up§r\nPipe liquid starlight in on any side (100 mB a tick). One amp of UMV out to the machine beside it.\n\n§eUse§r\nSet it against your UMV line or buffer, then feed it from a bank of Lightwells.\n\n§eBetter§r\nLightwells under a Ward and Throne make its fuel fastest.\n\n§eIf it stops§r\nStops: tank empty, or nothing beside it takes UMV.\n\n§9Codex:§r The Celestial Engine\n§9Wiki:§r Celestial Engine",
       "icon": {
         "id": "valiermagic:endgame_machine",
         "damage": 0
@@ -1103,7 +1103,7 @@
     {
       "key": "starlight.ward",
       "name": "§e§lThe Firmament Ward",
-      "desc": "A night sky of your own.\n\n1. Build a Firmament Ward and keep it warm with ember (50 a second).\n2. Every gatherer within 24 blocks drinks as under a full night sky: by day, under a roof, underground.\n\n§9Codex:§r The Firmament Ward\n§9Wiki:§r Firmament Ward",
+      "desc": "A night sky of your own.\n\n§eWhy§r\nA night sky wherever you like: by day, under a roof, underground.\n\n§eBuild§r\nCelestial altar: two Celestial Arrays, an Observatory, Neutronium plates, exotic circuits.\n\n§eSet up§r\nEmber emitters aimed at it: 50 ember a second.\n\n§eUse§r\nPlace it in the middle of your starlight works. Every gatherer within 24 blocks drinks as under a full night sky.\n\n§eBetter§r\nPair it with the Array and lenses; add the Throne later.\n\n§eIf it stops§r\nField fades: out of ember. Gatherers beyond 24 blocks get nothing from it.\n\n§9Codex:§r The Firmament Ward\n§9Wiki:§r Firmament Ward",
       "icon": {
         "id": "valiermagic:endgame_machine",
         "damage": 1
@@ -1133,7 +1133,7 @@
     {
       "key": "starlight.throne",
       "name": "§b§lThe Throne of Stars",
-      "desc": "The end of the sky-craft, at the last age.\n\n1. Raise the Throne of Stars and keep it lit with ember. Each team may raise one.\n2. Within 32 blocks every gatherer drinks twice as much, and every player carries all five great gifts at level 10.\n\n§9Codex:§r The Throne of Stars\n§9Wiki:§r Throne of Stars",
+      "desc": "The end of the sky-craft, at the last age.\n\n§eWhy§r\nThe last starlight machine: double gathering and all five great gifts.\n\n§eBuild§r\nCelestial altar: a Firmament Ward, Astral Nexus, Celestial Engine, Gate of Worlds, Astral Sigil, cosmic circuits.\n\n§eSet up§r\nEmber to stay lit. One Throne per team.\n\n§eUse§r\nSet it at the heart of your base. Within 32 blocks gatherers drink twice as much and players carry all five gifts at level 10.\n\n§eBetter§r\nKeep its ember supply automated.\n\n§eIf it stops§r\nDark: out of ember. A second one for the same team does nothing.\n\n§9Codex:§r The Throne of Stars\n§9Wiki:§r Throne of Stars",
       "icon": {
         "id": "valiermagic:endgame_machine",
         "damage": 2
