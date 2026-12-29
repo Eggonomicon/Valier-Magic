@@ -191,6 +191,7 @@ public final class ForgeDevShots {
     }
 
     public static void add() {
+        RegaliaDevShots.add();
         armour171();
         DevClient.add(new DevClient.Shot() {
 
