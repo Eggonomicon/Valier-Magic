@@ -158,9 +158,6 @@ are listed as made without a kept script; the Valier GPLv3 covers them.
 | `textures/entity/fairy/slim/sylvan.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
 | `textures/entity/fairy/slim/verdant.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
 | `textures/entity/fairy/slim/vital.png` | Slim fairy skin, one species | Valier Magic 2.x, `fairy` branch (see above) |
-| `textures/gui/fairy/bower.png` | Fairy Bower menu sheet | Valier Magic 2.x, `fairy` branch (see above) |
-| `textures/gui/fairy/bower_dark.png` | Fairy Bower menu sheet | Valier Magic 2.x, `fairy` branch (see above) |
-| `textures/gui/fairy/bower_light.png` | Fairy Bower menu sheet | Valier Magic 2.x, `fairy` branch (see above) |
 | `textures/gui/nei_parts_dark.png` | Shared NEI parts atlas (slot wells, arrow) in the light or dark menu look | Valier Magic 2.x, `fairy` branch (see above) |
 | `textures/gui/nei_parts_light.png` | Shared NEI parts atlas (slot wells, arrow) in the light or dark menu look | Valier Magic 2.x, `fairy` branch (see above) |
 | `textures/items/fairy/body_moth.png` | Fairy item part (neutral template, tinted per species) or the Lens, Net | Valier Magic 2.x, `fairy` branch (see above) |
