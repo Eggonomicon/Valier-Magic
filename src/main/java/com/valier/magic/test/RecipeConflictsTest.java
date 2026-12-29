@@ -176,7 +176,7 @@ public final class RecipeConflictsTest extends SelfTestStep {
             } catch (Throwable e) {
                 continue;
             }
-            List<GTRecipe> mine = new ArrayList<>();
+            Set<GTRecipe> mine = new LinkedHashSet<>();
             Set<Long> keys = new HashSet<>();
             Set<Fluid> fluids = new HashSet<>();
             for (GTRecipe r : all) {
@@ -216,18 +216,21 @@ public final class RecipeConflictsTest extends SelfTestStep {
                     else conflicts.add(what);
                 }
             }
+            Map<GTRecipe, Set<Long>> items = new java.util.IdentityHashMap<>(); // once for each: some maps have 30,000
+            for (GTRecipe b : all) if (b != null && !b.mFakeRecipe) items.put(b, itemKeys(b));
             for (GTRecipe a : mine)
-                circuitsLog.add(map.unlocalizedName + ": " + describe(a) + " -> " + circuitsNear(a, all));
+                circuitsLog.add(map.unlocalizedName + ": " + describe(a) + " -> " + circuitsNear(a, items));
         }
     }
 
     /** The circuits recipes with overlapping inputs (one's items a subset of the other's) use, "none" for none. */
-    String circuitsNear(GTRecipe a, Collection<GTRecipe> all) {
+    String circuitsNear(GTRecipe a, Map<GTRecipe, Set<Long>> all) {
         Set<Long> ka = itemKeys(a);
         Set<String> used = new TreeSet<>();
-        for (GTRecipe b : all) {
-            if (b == a || b == null || b.mFakeRecipe) continue;
-            Set<Long> kb = itemKeys(b);
+        for (Map.Entry<GTRecipe, Set<Long>> e : all.entrySet()) {
+            GTRecipe b = e.getKey();
+            if (b == a) continue;
+            Set<Long> kb = e.getValue();
             if (kb.isEmpty() || !(ka.containsAll(kb) || kb.containsAll(ka))) continue;
             int c = circuit(b);
             used.add(c < 0 ? "none" : String.valueOf(c));
