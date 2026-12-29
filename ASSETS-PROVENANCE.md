@@ -1060,4 +1060,24 @@ Fix 1.7.5: the six textures 1.7.4 asked for but never shipped (the arena altar, 
 - `textures/items/confluence/quintessence_vial.png`
 - `textures/items/confluence/rune_charm.png`
 
+### `tools/gen_bow_art.py` (16 files)
+Forgecraft 1.10: the bows and the Confluence Bow, drawn on the diagonal as the game holds them.
+
+- `textures/items/confluence/confluence_bow_pulling_0.png`
+- `textures/items/confluence/confluence_bow_pulling_1.png`
+- `textures/items/confluence/confluence_bow_pulling_2.png`
+- `textures/items/confluence/confluence_bow_standby.png`
+- `textures/items/forgecraft/bow_arrow_pulling_0.png`
+- `textures/items/forgecraft/bow_arrow_pulling_1.png`
+- `textures/items/forgecraft/bow_arrow_pulling_2.png`
+- `textures/items/forgecraft/bow_grip.png`
+- `textures/items/forgecraft/bow_limbs.png`
+- `textures/items/forgecraft/bow_limbs_pulling_0.png`
+- `textures/items/forgecraft/bow_limbs_pulling_1.png`
+- `textures/items/forgecraft/bow_limbs_pulling_2.png`
+- `textures/items/forgecraft/bow_string.png`
+- `textures/items/forgecraft/bow_string_pulling_0.png`
+- `textures/items/forgecraft/bow_string_pulling_1.png`
+- `textures/items/forgecraft/bow_string_pulling_2.png`
+
 <!-- generated:end -->
