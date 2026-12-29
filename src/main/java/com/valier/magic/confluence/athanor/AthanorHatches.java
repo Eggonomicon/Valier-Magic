@@ -65,10 +65,17 @@ public final class AthanorHatches {
             for (int i = 0; i < SIZE && left != null; i++) {
                 ItemStack t = slots[i];
                 if (t == null) {
-                    if (!simulate) slots[i] = left;
-                    left = null;
+                    int move = Math.min(left.stackSize, Math.min(left.getMaxStackSize(), getInventoryStackLimit()));
+                    if (move <= 0) continue;
+                    if (!simulate) {
+                        slots[i] = left.copy();
+                        slots[i].stackSize = move;
+                    }
+                    left.stackSize -= move;
+                    if (left.stackSize <= 0) left = null;
                 } else if (t.isItemEqual(left) && ItemStack.areItemStackTagsEqual(t, left)) {
-                    int move = Math.min(left.stackSize, t.getMaxStackSize() - t.stackSize);
+                    int room = Math.min(t.getMaxStackSize(), getInventoryStackLimit()) - t.stackSize;
+                    int move = Math.min(left.stackSize, room);
                     if (move <= 0) continue;
                     if (!simulate) t.stackSize += move;
                     left.stackSize -= move;

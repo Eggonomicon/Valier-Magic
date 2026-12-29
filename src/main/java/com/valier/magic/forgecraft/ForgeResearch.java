@@ -128,7 +128,8 @@ final class ForgeResearch {
                 text("armour_cuts", 2),
                 Page.recipe(ItemArmourCut.of(ForgedGear.CUT_ROBED)),
                 Page.recipe(ItemArmourCut.of(ForgedGear.CUT_KNIGHT)),
-                Page.recipe(ItemArmourCut.of(ForgedGear.CUT_MAGE)));
+                Page.recipe(ItemArmourCut.of(ForgedGear.CUT_MAGE)),
+                Page.recipe(ItemArmourCut.of(ForgedGear.CUT_ASTERWING)));
         entry("layering", mv, 4, ToolParts.make(ToolParts.PLATING_CHEST, "Aluminium")).requires(P + "metal_traits")
             .unlock(Unlock.gtTier(2))
             .pages(text("layering", 1), text("layering", 2));

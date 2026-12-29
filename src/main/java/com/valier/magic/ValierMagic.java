@@ -60,7 +60,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
     // 1.8.1: clients from 1.8.0 on may join (1.8.x patches stay network-compatible: server-only changes).
-    acceptableRemoteVersions = "[1.9.0,1.10)",
+    acceptableRemoteVersions = "[1.10.0,1.11)",
     dependencies = "required-after:gregtech;after:bartworks;after:serverutilities;after:NotEnoughItems;after:GalacticraftCore;after:personalspace;after:cropsnh")
 public class ValierMagic {
 
@@ -188,6 +188,7 @@ public class ValierMagic {
         MagicMaterials.afterRecipes();
         if (hasModule("confluence")) com.valier.magic.forgecraft.ForgeContent.loadComplete(); // 1.7: braces from GT's
                                                                                               // frames
+        com.valier.magic.codex.ValierFieldNotes.append();
         com.valier.magic.codex.Codex.index(); // every school's research is registered
         if (hasModule("fairy")) com.valier.magic.fae.FaeRecipes.loadComplete(); // 1.8: after GT's recipe removals
         if (hasModule("fairy") && com.valier.magic.fae.mirror.Mirror.available())

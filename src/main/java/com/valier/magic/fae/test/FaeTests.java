@@ -1037,8 +1037,8 @@ public final class FaeTests {
             check(all.contains("Nocturne"), "and shows the hidden species");
             check(
                 all.contains("Lifespan") && all.contains("Glamour")
-                    && all.contains("Haunt")
-                    && all.contains("Fancy")
+                    && all.contains("Wild habitat") // 1.10: only a wild fairy's: a Bower asks for neither
+                    && all.contains("Wild plant")
                     && all.contains("Boon"),
                 "and every trait");
             EntityPlayer p = FakePlayerFactory.getMinecraft(w);

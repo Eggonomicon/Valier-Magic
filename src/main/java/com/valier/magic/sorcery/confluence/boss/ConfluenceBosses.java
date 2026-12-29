@@ -329,7 +329,13 @@ public final class ConfluenceBosses {
             }
             b.setLocationAndAngles(spot[0], spot[1], spot[2], w.rand.nextFloat() * 360f, 0f);
             b.onSummoned();
-            w.spawnEntityInWorld(b);
+            // A Forge listener can veto this spawn even after the arena passes the geometry checks.
+            if (!w.spawnEntityInWorld(b) || b.isDead) {
+                b.setDead();
+                for (EntityConfluenceBoss o : out) o.setDead();
+                out.clear();
+                return out;
+            }
             seen(b); // counts at once (for the cap and one boss per circle), not only after its first second
             out.add(b);
         }

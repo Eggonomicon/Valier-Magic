@@ -98,7 +98,7 @@ public final class ConfluenceModule implements Module {
     /** Embers' rites, in matching order. */
     static void registerRites() {
         ConfluenceRites.register(new Workings.Fusion());
-        for (int t = 2; t <= Workings.LAST_IN_1_1; t++) ConfluenceRites.register(new Workings.Heartstone(t));
+        for (int t = 2; t <= Workings.LAST_HEARTSTONE; t++) ConfluenceRites.register(new Workings.Heartstone(t));
         ConfluenceRites.register(new Vigils.Hearthward());
         ConfluenceRites.register(new Vigils.Tempering());
         ConfluenceRites.register(new Vigils.Greening());

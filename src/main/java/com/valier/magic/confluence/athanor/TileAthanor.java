@@ -194,6 +194,28 @@ public class TileAthanor extends TileBase implements IAthanorView {
         return tryStart();
     }
 
+    /**
+     * Only the late Conjunction recipes can cost more than the shell can buffer for one second.
+     * Keep the price and duration. A partial payment reduces the same persisted energy debt as a
+     * normal run. Progress waits for BOTH inputs, so no time or energy can be credited twice.
+     */
+    static final class Payment {
+        static final double EMBER = 1_000_000, STAR = 64_000;
+
+        static boolean applies(String id, double ePerTick, double sPerTick) {
+            return (id.startsWith("confluence.coil.") || id.startsWith("confluence.kindled_core."))
+                && (20 * ePerTick > EMBER || 20 * sPerTick > STAR);
+        }
+
+        static double due(double left, double rate, int ticksAfterStep) {
+            return Math.max(0, left - rate * ticksAfterStep);
+        }
+
+        static double slice(double due, double singleHatch, boolean fullAvailable) {
+            return fullAvailable ? due : Math.min(due, singleHatch);
+        }
+    }
+
     private int runOn(int elapsed) {
         AthanorRecipe r = AthanorRecipes.get(running);
         if (r == null) {
@@ -203,6 +225,15 @@ public class TileAthanor extends TileBase implements IAthanorView {
         if (progress < r.ticks) {
             int ticks = Math.min(elapsed, r.ticks - progress);
             double e = Math.min(emberLeft, emberPerTick * ticks), s = Math.min(starlightLeft, starlightPerTick * ticks);
+            boolean partial = false;
+            if (Payment.applies(r.id, emberPerTick, starlightPerTick)) {
+                int after = r.ticks - progress - ticks;
+                double oweE = Payment.due(emberLeft, emberPerTick, after);
+                double oweS = Payment.due(starlightLeft, starlightPerTick, after);
+                e = Payment.slice(oweE, Payment.EMBER, drawEmber(oweE, true));
+                s = Payment.slice(oweS, Payment.STAR, drawStarlight(oweS, true));
+                partial = e < oweE || s < oweS;
+            }
             if (!drawEmber(e, true) || !drawStarlight(s, true)) {
                 if (r.mode == AthanorMode.FUSION) { // a Fusion batch cut short is lost as harmless sparks
                     worldObj.playSoundEffect(xCoord + 0.5, yCoord + 1, zCoord + 0.5, "random.fizz", 0.6f, 1.4f);
@@ -217,16 +248,20 @@ public class TileAthanor extends TileBase implements IAthanorView {
             drawStarlight(s, false);
             emberLeft -= e;
             starlightLeft -= s;
+            if (partial) {
+                waiting = "valiermagic.athanor.why.power";
+                markDirty();
+                return 20;
+            }
             progress += ticks;
             waiting = null;
             if (progress < r.ticks) return Math.min(20, r.ticks - progress);
         }
         // finished: put the results out (waits while the outputs are full)
-        if (!output(true)) {
+        if (!output()) {
             waiting = "valiermagic.athanor.why.full";
             return 40;
         }
-        output(false);
         finished++;
         clearRun();
         syncSoon();
@@ -288,8 +323,13 @@ public class TileAthanor extends TileBase implements IAthanorView {
             if (cat != null) discount *= com.valier.magic.confluence.Catalysts.of(
                 ((AthanorHatches.Bus) hatches(IAthanorHatch.Kind.ITEM_IN).get(cat[0])).getStackInSlot(cat[1])).factor;
             double e = r.ember * discount * p, s = r.starlight * discount * p;
-            if (!drawEmber(Math.min(e, emberPerTickNeeded(e, r)), true)
-                || !drawStarlight(Math.min(s, emberPerTickNeeded(s, r)), true)) {
+            double startE = Math.min(e, emberPerTickNeeded(e, r));
+            double startS = Math.min(s, emberPerTickNeeded(s, r));
+            if (Payment.applies(r.id, e / r.ticks, s / r.ticks)) {
+                startE = Math.min(startE, Payment.EMBER);
+                startS = Math.min(startS, Payment.STAR);
+            }
+            if (!drawEmber(startE, true) || !drawStarlight(startS, true)) {
                 lastWhy = "valiermagic.athanor.why.power";
                 continue;
             }
@@ -306,11 +346,7 @@ public class TileAthanor extends TileBase implements IAthanorView {
             emberPerTick = e / r.ticks;
             starlightPerTick = s / r.ticks;
             pendingItems.clear();
-            for (ItemStack o : r.outputs) {
-                ItemStack c = o.copy();
-                c.stackSize *= p;
-                pendingItems.add(c);
-            }
+            for (ItemStack o : r.outputs) Output.queue(pendingItems, o, p);
             pendingFluids.clear();
             for (FluidStack o : r.fluidOutputs) pendingFluids.add(new FluidStack(o, o.amount * p));
             waiting = null;
@@ -465,28 +501,62 @@ public class TileAthanor extends TileBase implements IAthanorView {
 
     // ------------------------------------------------------------------------------------------------ outputs
 
-    private boolean output(boolean simulate) {
-        List<TileEntity> buses = hatches(IAthanorHatch.Kind.ITEM_OUT);
-        for (ItemStack s : pendingItems) {
-            ItemStack left = s.copy();
-            for (TileEntity te : buses) {
-                left = ((AthanorHatches.Bus) te).insert(left, simulate);
-                if (left == null) break;
+    /** A bus accepts legal stacks. Vanilla serializes Count as a signed byte, even for pending results. */
+    static final class Output {
+        static void queue(List<ItemStack> pending, ItemStack item, int parallels) {
+            int max = Math.max(1, Math.min(64, item.getMaxStackSize()));
+            for (int left = item.stackSize * parallels; left > 0; left -= max) {
+                ItemStack chunk = item.copy();
+                chunk.stackSize = Math.min(left, max);
+                pending.add(chunk);
             }
-            if (left != null) return false;
         }
-        List<TileEntity> tanks = hatches(IAthanorHatch.Kind.FLUID_OUT);
-        for (FluidStack f : pendingFluids) {
-            int left = f.amount;
-            for (TileEntity te : tanks) {
-                AthanorHatches.Tank t = (AthanorHatches.Tank) te;
-                left -= t.tank.fill(new FluidStack(f, left), !simulate);
-                if (!simulate) t.markDirty();
-                if (left <= 0) break;
+
+        /** Retain precisely the unaccepted remainder when several outputs compete for a slot or tank. */
+        static boolean send(List<ItemStack> items, List<FluidStack> fluids, List<TileEntity> buses,
+            List<TileEntity> tanks) {
+            boolean moved = false;
+            for (java.util.Iterator<ItemStack> it = items.iterator(); it.hasNext();) {
+                ItemStack pending = it.next();
+                ItemStack left = pending;
+                for (TileEntity te : buses) {
+                    left = ((AthanorHatches.Bus) te).insert(left, false);
+                    if (left == null) break;
+                }
+                if (left == null) {
+                    it.remove();
+                    moved = true;
+                } else {
+                    if (left.stackSize < pending.stackSize) {
+                        pending.stackSize = left.stackSize;
+                        moved = true;
+                    }
+                    return moved;
+                }
             }
-            if (left > 0) return false;
+            for (java.util.Iterator<FluidStack> it = fluids.iterator(); it.hasNext();) {
+                FluidStack pending = it.next();
+                for (TileEntity te : tanks) {
+                    AthanorHatches.Tank hatch = (AthanorHatches.Tank) te;
+                    int accepted = hatch.tank.fill(new FluidStack(pending, pending.amount), true);
+                    if (accepted > 0) {
+                        moved = true;
+                        pending.amount -= accepted;
+                        hatch.markDirty();
+                    }
+                    if (pending.amount <= 0) break;
+                }
+                if (pending.amount > 0) return moved;
+                it.remove();
+            }
+            return moved;
         }
-        return true;
+    }
+
+    private boolean output() {
+        if (Output.send(pendingItems, pendingFluids, hatches(IAthanorHatch.Kind.ITEM_OUT),
+            hatches(IAthanorHatch.Kind.FLUID_OUT))) markDirty();
+        return pendingItems.isEmpty() && pendingFluids.isEmpty();
     }
 
     // ------------------------------------------------------------------------------------------------ IAthanorView

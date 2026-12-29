@@ -458,7 +458,7 @@ public final class FairyWildTests {
                 done();
                 return;
             }
-            player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+            player.inventory.clearInventory(null, -1); // fairies an earlier step left it
             check(!e.interactFirst(player) && !e.isDead, "with an empty hand nothing happens");
             ItemStack net = new ItemStack(FaeContent.net);
             player.inventory.setInventorySlotContents(player.inventory.currentItem, net);

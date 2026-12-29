@@ -115,9 +115,17 @@ public final class Workings {
     /** The highest heartstone made by a Working in 1.1; UMV and UXV need the realm's drops (1.5). */
     public static final int LAST_IN_1_1 = 11;
 
+    /** Realm releases finish the two Grand Ring upgrades. Leave the historical boundary and token list intact. */
+    public static final int LAST_HEARTSTONE = 13;
+
+    /** GregTech's Java field is MagMatter but the ore suffix is Magmatter. */
+    public static String workingPlate(int target) {
+        return target == 13 ? "plateMagmatter" : "plate" + GT_MAT[target];
+    }
+
     /**
-     * The heartstone Working for GT age t (MV to UIV): in a circle of the age below, the age's circuit on the stone and
-     * on the plinths two of the age's GT plates, two of its Valier alloy plates, the boss trophy from EV and the deep
+     * The heartstone Working for GT age t (MV to UXV): in a circle of the age below, the age's circuit on the stone and
+     * on the plinths two of the age's GT plates, two of its Valier alloy plates, the trophy or realm focus and the deep
      * tie (light path: twice the Quintessence).
      */
     public static final class Heartstone implements IRite {
@@ -150,11 +158,14 @@ public final class Workings {
 
         public List<Object> foci() {
             List<Object> l = new ArrayList<>();
-            l.add("plate" + GT_MAT[target]);
-            l.add("plate" + GT_MAT[target]);
+            l.add(workingPlate(target));
+            l.add(workingPlate(target));
             l.add("plate" + ALLOY[target]);
             l.add("plate" + ALLOY[target]);
             if (TROPHY[target] != null) l.add(TROPHY[target]);
+            // These are recipe foci, not new entries in Ascension.tokens().
+            if (target == 12) l.add(new ItemStack(com.valier.magic.sorcery.realm.RealmSky.shard));
+            if (target == 13) l.add("trophyGyre");
             Object deep = deepTie();
             if (deep != null) l.add(deep);
             return l;

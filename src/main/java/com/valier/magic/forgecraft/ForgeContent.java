@@ -209,6 +209,16 @@ public final class ForgeContent {
                 Items.paper,
                 'F',
                 Items.feather));
+        if (Content.shardEmber != null) GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                ItemArmourCut.of(ForgedGear.CUT_ASTERWING),
+                " P ",
+                "PSP",
+                " P ",
+                'P',
+                Items.paper,
+                'S',
+                Content.shardEmber));
         GameRegistry.addRecipe(
             new ShapedOreRecipe(ItemLining.of(ItemLining.WOOL), "S S", "WWW", 'S', Items.string, 'W', "blockWool"));
         // 1.7.1: dyeing armour in a crafting grid (the plate; with a gold nugget the trim, with a string the cloth)

@@ -1115,6 +1115,8 @@ public class TileConfluenceStone extends TileBase implements com.valier.magic.co
         stars = tag.getInteger("Stars");
         openStars = tag.getInteger("OpenStars");
         resize();
+        // TileBase loaded Ember against the fresh LV buffer. Restore the saved amount at the actual tier.
+        ember.readFromNBT(tag, "Ember");
         starlight.readFromNBT(tag, "Starlight");
         quint.readFromNBT(tag.getCompoundTag("Quint"));
         if (!tag.hasKey("Quint")) quint.setFluid(null);

@@ -96,17 +96,16 @@ public final class ConfluenceResearch {
             prev = P + ringIds[r];
         }
         // the heartstones: one per age, each a Working in a circle of the age below
-        for (int t = 2; t <= 13; t++) {
+        for (int t = 2; t <= Workings.LAST_HEARTSTONE; t++) {
             String id = "heartstone_" + ItemHeartstone.AGES[t - 1];
             Research r = entry(id, col(t), 2, hs.ofTier(t))
                 .requires(t == 2 ? P + "quintessence" : P + "heartstone_" + ItemHeartstone.AGES[t - 2])
                 .unlock(Unlock.gtTier(t));
             List<Page> pages = new ArrayList<>();
             pages.add(Page.text("valiermagic.research.confluence.heartstone.1"));
-            if (t <= Workings.LAST_IN_1_1) {
-                if (Workings.TROPHY[t] != null) pages.add(Page.text("valiermagic.research.confluence." + id + ".boss"));
-                pages.add(Page.recipe(hs.ofTier(t)));
-            } else pages.add(Page.note("valiermagic.research.confluence.heartstone.later"));
+            if (Workings.TROPHY[t] != null || t > Workings.LAST_IN_1_1)
+                pages.add(Page.text("valiermagic.research.confluence." + id + ".boss"));
+            pages.add(Page.recipe(hs.ofTier(t)));
             r.pages(pages.toArray(new Page[0]));
         }
         sorcery();

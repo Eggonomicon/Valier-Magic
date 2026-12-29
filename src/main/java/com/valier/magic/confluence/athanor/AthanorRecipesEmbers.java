@@ -119,7 +119,7 @@ public final class AthanorRecipesEmbers {
                 .ticks(200)
                 .costs(ember(t) / 8, ember(t) / 128, q)
                 .in(new ItemStack(AthanorContent.coil, 1, t - 2), 1)
-                .in("plate" + Workings.GT_MAT[t], 4)
+                .in(Workings.workingPlate(t), 4)
                 .in("plate" + Workings.ALLOY[t], 2)
                 .in(Workings.CIRCUIT[t], 1);
             if (tie != null) r.in(tie, 2);

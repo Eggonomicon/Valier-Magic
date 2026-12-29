@@ -47,7 +47,7 @@ public enum MagicMaterial {
         "SpaceTime:1"),
     STARMATTER_EVENTIDE("Starmatter Eventide", 31750, new short[] { 255, 160, 60, 0 }, 13, 12600, "Eventide:1",
         "RawStarMatter:1"),
-    CONFLUENT_MAGMATTER("Confluent Magmatter", 31751, new short[] { 180, 120, 255, 0 }, 13, 12600, "MagMatter:1",
+    CONFLUENT_MAGMATTER("Confluent Magmatter", 31751, new short[] { 180, 120, 255, 0 }, 13, 12600, "Magmatter:1",
         "Sunsteel:1", "Astralite:1", "Eventide:1");
 
     /** The name GT shows; its ore dictionary suffix is the same without spaces ("ingotDawnstone"). */

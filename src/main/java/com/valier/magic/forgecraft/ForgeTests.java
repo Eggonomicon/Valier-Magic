@@ -699,6 +699,24 @@ public final class ForgeTests {
                 ForgedGear.cut(mage) == ForgedGear.CUT_MAGE
                     && ForgedGear.clothColour(mage) == net.minecraft.item.ItemDye.field_150922_c[4],
                 "the Mage pattern makes it Mage and keeps its dyed cloth");
+            if (com.valier.magic.embers.Content.shardEmber != null) {
+                ItemStack paper = new ItemStack(Items.paper);
+                ItemStack card = grid(
+                    null, paper.copy(), null,
+                    paper.copy(), new ItemStack(com.valier.magic.embers.Content.shardEmber), paper.copy(),
+                    null, paper.copy(), null);
+                check(ItemArmourCut.cut(card) == ForgedGear.CUT_ASTERWING, "the Asterwing paper pattern is craftable");
+                if (card != null && ItemArmourCut.cut(card) == ForgedGear.CUT_ASTERWING) {
+                    ItemStack wing = strike(mage.copy(), card, null, false);
+                    check(
+                        ForgedGear.cut(wing) == ForgedGear.CUT_ASTERWING
+                            && ItemArmourCut.cut(anvil.getStackInSlot(TileDawnstoneAnvil.MATERIAL))
+                                == ForgedGear.CUT_ASTERWING
+                            && ForgedGear.clothColour(wing) == ForgedGear.clothColour(mage)
+                            && near(ForgedGear.figure(wing), figure),
+                        "Asterwing preserves protection, dyed cloth and the reusable pattern");
+                }
+            }
             dyes(robed);
             check(
                 ForgedGear.clothColour(set("Steel", 0, 0)[2]) != ForgedGear.clothColour(lined(ItemLining.BIO)),

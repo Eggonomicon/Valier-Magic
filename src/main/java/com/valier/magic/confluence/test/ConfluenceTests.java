@@ -487,7 +487,7 @@ public final class ConfluenceTests {
                 .startsWith("confluence.")) rites++;
             // 1.1's 16 rites and the heartstone Workings, 1.2's three infusion Workings, 1.3's Homeward
             check(
-                rites == 16 + Workings.LAST_IN_1_1 - 1 + 3 + 1 + 1 + 2
+                rites == 16 + Workings.LAST_HEARTSTONE - 1 + 3 + 1 + 1 + 2
                     && ConfluenceRites.get("confluence.homeward") != null
                     && ConfluenceRites.get("confluence.worldbridge") != null
                     && ConfluenceRites.get("confluence.ascension") != null
@@ -508,10 +508,24 @@ public final class ConfluenceTests {
                 check(missing.isEmpty(), "every heartstone's boss trophy is in the ore dictionary " + missing);
             } else log("Sorcery's boss trophies are not in this build yet: the heartstone trophy check waits");
             List<String> badOre = new ArrayList<>();
-            for (int t = 2; t <= Workings.LAST_IN_1_1; t++) for (String o : new String[] { Workings.CIRCUIT[t],
-                "plate" + Workings.GT_MAT[t], "plate" + Workings.ALLOY[t] })
+            for (int t = 2; t <= Workings.LAST_HEARTSTONE; t++) for (String o : new String[] { Workings.CIRCUIT[t],
+                Workings.workingPlate(t), "plate" + Workings.ALLOY[t] })
                 if (OreDictionary.getOres(o)
                     .isEmpty()) badOre.add(o);
+            if (OreDictionary.getOres("trophyGyre").isEmpty()) badOre.add("trophyGyre");
+            for (int t = 12; t <= 13; t++) {
+                String id = t == 12 ? "confluence.heartstone_umv" : "confluence.heartstone_uxv";
+                Workings.Heartstone hs = (Workings.Heartstone) ConfluenceRites.get(id);
+                check(hs != null && hs.minRing() == 5 && hs.tier() == t - 1 && hs.foci().size() == 5,
+                    id + " requires the Grand Ring, the preceding stone and five foci");
+                if (hs != null && hs.foci().size() == 5) {
+                    Object focus = hs.foci().get(4);
+                    check(t == 12 ? focus instanceof ItemStack shard
+                            && shard.getItem() == GameRegistry.findItem("valiermagic", "realm_shard")
+                            && shard.getItem() != null : "trophyGyre".equals(focus),
+                        id + " needs its own realm focus");
+                }
+            }
             check(badOre.isEmpty(), "every heartstone Working's circuit and plates exist " + badOre);
             log("deep ties that fell back to light: " + com.valier.magic.confluence.CrossMod.FELL_BACK);
             // the cross-mod path: the EV heartstone takes Void Metal on the deep path, twice the Quintessence on light
