@@ -23,6 +23,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void preInit() {
+        com.valier.magic.confluence.client.art.StationArtClient.init();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS
             .register(new com.valier.magic.confluence.alchemy.AlchemyContent.Icons());
     }
@@ -111,6 +112,7 @@ public class ClientProxy extends CommonProxy {
 
         @Override
         public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partial) {
+            com.valier.magic.confluence.client.art.StationArtTESR.live(te, x, y, z, partial);
             if (!(te instanceof TileConfluenceStone s)) return;
             draw(te, s.getCentre(), x + 0.5, y + 1.25, z + 0.5, 1.1f, s.active() != null ? 6f : 1.5f);
             if (s.getHeart() != null) draw(te, s.getHeart(), x + 0.5, y + 0.75, z + 0.5, 0.5f, -3f);

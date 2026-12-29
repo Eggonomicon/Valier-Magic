@@ -74,11 +74,13 @@ public class TileGrandForge extends TileBase {
     public void invalidate() {
         GrandForgeIndex.remove(this);
         super.invalidate();
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
     }
 
     @Override
     public void onChunkUnload() {
         GrandForgeIndex.remove(this);
+        com.valier.magic.confluence.ArtHooks.gone.accept(this);
         super.onChunkUnload();
     }
 
@@ -163,8 +165,24 @@ public class TileGrandForge extends TileBase {
 
     // ---- the worker
 
+    private boolean wasShown;
+
+    /** At work, not waiting (both sides; the art's glow). */
+    public boolean shownWorking() {
+        return formed && running() && waiting == null;
+    }
+
     @Override
     protected int serverWork(long now) {
+        int next = forge(now);
+        if (shownWorking() != wasShown) {
+            wasShown = !wasShown;
+            syncSoon();
+        }
+        return next;
+    }
+
+    private int forge(long now) {
         if (dirty) checkStructure();
         if (!formed) {
             waiting = "valiermagic.forge.grand.why.structure";
@@ -564,4 +582,23 @@ public class TileGrandForge extends TileBase {
         }
         return null;
     }
+
+    @Override
+    protected void clientState() {
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
+        return net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(xCoord - 3, yCoord - 0, zCoord - 3, xCoord + 4, yCoord + 4, zCoord + 4);
+    }
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public double getMaxRenderDistanceSquared() {
+        return 128 * 128; // a finished model is all there is of it
+    }
+
 }

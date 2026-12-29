@@ -165,7 +165,8 @@ public class TileLuminousTable extends TileEntity
     /** The render state: lit while it holds starlight, working while it crafts. */
     protected int renderState() {
         return (starlight >= 1 ? com.valier.magic.sorcery.machine.StarModel.LIT : 0)
-            | (progress > 0 ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0);
+            | (progress > 0 ? com.valier.magic.sorcery.machine.StarModel.WORKING : 0)
+            | (kindling > 1 ? com.valier.magic.sorcery.machine.StarModel.BOOSTED : 0);
     }
 
     // ---- what the client renderer shows (StarModel): sent only when it changes
@@ -182,6 +183,7 @@ public class TileLuminousTable extends TileEntity
     public void onDataPacket(net.minecraft.network.NetworkManager net,
         net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
         clientState = com.valier.magic.sorcery.machine.StarModel.read(p);
+        com.valier.magic.confluence.ArtHooks.formed.accept(this);
     }
 
     @Override

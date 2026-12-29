@@ -50,7 +50,7 @@ public class BlockFocusPlinth extends BlockContainer {
 
     @Override
     public int getRenderType() {
-        return 0;
+        return com.valier.magic.confluence.ArtHooks.renderType();
     }
 
     @Override

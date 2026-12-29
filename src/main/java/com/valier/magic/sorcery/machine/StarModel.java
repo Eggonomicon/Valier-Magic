@@ -15,12 +15,9 @@ public final class StarModel {
 
     private StarModel() {}
 
-    /** The client's render type for model blocks; -1 until the client registers it. */
-    public static int renderId = -1;
-
     /** The block's render type: the model renderer on a client, a plain cube where there is none. */
     public static int renderType() {
-        return renderId >= 0 ? renderId : 0;
+        return com.valier.magic.confluence.ArtHooks.renderType();
     }
 
     /** A block drawn from {@code assets/valiermagic/models/block/sorcery/<model>.json}. */
@@ -31,6 +28,8 @@ public final class StarModel {
 
     /** Render state bits; bits 4-7 hold a level (0-15: a tank's fill), bits 8-15 a constellation (index + 1). */
     public static final int LIT = 1, WORKING = 2, SENDING = 4, SPECIAL = 8;
+    /** Looks only: sped up (Confluence Kindling or a Star Astrolabe); and the Celestial Altar's pillars stand. */
+    public static final int BOOSTED = 1 << 16, FORMED = 1 << 17;
 
     public static int level(int state) {
         return (state >> 4) & 15;

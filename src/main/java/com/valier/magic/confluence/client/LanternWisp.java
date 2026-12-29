@@ -24,6 +24,7 @@ public final class LanternWisp extends TileEntitySpecialRenderer {
 
     @Override
     public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partial) {
+        com.valier.magic.confluence.client.art.StationArtTESR.live(te, x, y, z, partial);
         if (!(te instanceof TileSpiritLantern l) || !l.hasSpirit()) return;
         long time = Minecraft.getMinecraft().theWorld.getTotalWorldTime();
         double t = time + partial + (te.xCoord * 7 + te.zCoord * 13);

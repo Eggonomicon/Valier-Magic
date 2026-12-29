@@ -117,6 +117,11 @@ public final class AlchemyTiles {
         }
 
         /** The essence the salts and water in it would make now, or null. */
+        /** Both sides: a sound brew is under way (the art's glow). */
+        public boolean shownWorking() {
+            return brewing != null && !spoilt;
+        }
+
         Essences.Essence recipe() {
             if (water.getFluidAmount() < WATER) return null;
             Aspect a = saltAspect(slots[0]), b = saltAspect(slots[1]);
@@ -369,6 +374,19 @@ public final class AlchemyTiles {
         /** Players it reached on its last pulse; pulses it made. */
         public int lastReached, made;
 
+        /** Both sides: its last pulse reached someone (the art's glow). */
+        private boolean reached;
+
+        public boolean shownWorking() {
+            return reached;
+        }
+
+        private void reached(boolean now) {
+            if (now == reached) return;
+            reached = now;
+            syncSoon();
+        }
+
         public Censer() {
             ember = new EmberStorage(10_000);
         }
@@ -392,6 +410,7 @@ public final class AlchemyTiles {
             Essences.Essence e = essence();
             if (e == null || tank.getFluidAmount() < COST_MB || getEmber() < COST_EMBER || owner == null) {
                 idle = true;
+                reached(false);
                 return MagicScheduler.SLEEP;
             }
             idle = false;
@@ -414,6 +433,7 @@ public final class AlchemyTiles {
                 n++;
             }
             lastReached = n;
+            reached(n > 0);
             if (n == 0) return false;
             tank.drain(COST_MB, true);
             removeEmber(COST_EMBER, false);
@@ -491,12 +511,14 @@ public final class AlchemyTiles {
         @Override
         public void writeToNBT(NBTTagCompound tag) {
             super.writeToNBT(tag);
+            tag.setBoolean("Reached", reached);
             tag.setTag("Tank", tank.writeToNBT(new NBTTagCompound()));
         }
 
         @Override
         public void readFromNBT(NBTTagCompound tag) {
             super.readFromNBT(tag);
+            reached = tag.getBoolean("Reached");
             tank.readFromNBT(tag.getCompoundTag("Tank"));
         }
     }

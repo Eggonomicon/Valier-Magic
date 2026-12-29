@@ -51,6 +51,11 @@ public final class RealmBlocks {
 
     public static final class BlockRealmStone extends Block {
 
+        @Override
+        public int getRenderType() {
+            return com.valier.magic.confluence.ArtHooks.renderType();
+        }
+
         private final IIcon[] icons = new IIcon[STONES.length];
         private IIcon turfTop;
 

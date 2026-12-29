@@ -25,6 +25,11 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockRingPart extends Block implements IInlay {
 
+    @Override
+    public int getRenderType() {
+        return com.valier.magic.confluence.ArtHooks.renderType();
+    }
+
     private final String[] textures;
     private final int art;
     private final float height;
