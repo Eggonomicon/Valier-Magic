@@ -39,5 +39,12 @@ public final class StationArtClient {
             TileAthanor.class,
             TileGrandForge.class,
             TileConfluenceEngine.class)) ClientRegistry.bindTileEntitySpecialRenderer(c, tesr);
+        if (Boolean.getBoolean("valiermagic.devclient")) try { // not in a release jar
+            Class.forName("com.valier.magic.confluence.client.art.StationArtDevShots")
+                .getMethod("add")
+                .invoke(null);
+        } catch (ReflectiveOperationException e) {
+            cpw.mods.fml.common.FMLLog.warning("no station art shots: %s", e);
+        }
     }
 }

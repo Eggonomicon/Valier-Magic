@@ -44,6 +44,9 @@ import com.valier.magic.sorcery.realm.EngineStar;
 public class StationArtTESR extends TileEntitySpecialRenderer {
 
     /** Blocks with a tile whose renderer calls {@link #live}: the rest draw their moving parts in the chunk. */
+    /** Dev-client shots only: every machine shows this state (1 working, 2 boosted); -1: its own. */
+    static int forced = -1;
+
     static boolean drawsLive(Block b, int meta) {
         return b instanceof StarModel.Block && b.hasTileEntity(meta)
             && !(b instanceof com.valier.magic.sorcery.machine.BlockStarlightLens) || b == SorceryAthanor.retort
@@ -98,6 +101,7 @@ public class StationArtTESR extends TileEntitySpecialRenderer {
 
     /** 1: at work now; 2: boosted (Kindling or a Star Astrolabe). */
     private static int state(TileEntity te) {
+        if (forced >= 0) return forced;
         if (te instanceof TileLuminousTable t) return star(t.clientState, StarModel.WORKING);
         if (te instanceof TileStarlightNode n) return star(n.clientState, StarModel.WORKING | StarModel.SENDING);
         if (te instanceof TileAttunementAltar a) return star(a.clientState, StarModel.WORKING);
