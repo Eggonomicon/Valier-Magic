@@ -10,8 +10,8 @@
         "damage": 16,
         "count": 1
       },
-      "x": 744,
-      "y": 72,
+      "x": 72,
+      "y": 324,
       "requires": [
         "confluence.heartstone_uev"
       ],
@@ -42,8 +42,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 870,
-      "y": 114,
+      "x": 198,
+      "y": 366,
       "requires": [
         "confluence.heartstone_uiv"
       ],
@@ -90,8 +90,8 @@
         "damage": 2,
         "count": 1
       },
-      "x": 912,
-      "y": 114,
+      "x": 240,
+      "y": 366,
       "requires": [
         "realm.gate"
       ],
@@ -122,8 +122,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 954,
-      "y": 114,
+      "x": 282,
+      "y": 366,
       "requires": [
         "realm.enter"
       ],
@@ -170,8 +170,8 @@
         "damage": 1,
         "count": 1
       },
-      "x": 912,
-      "y": 156,
+      "x": 240,
+      "y": 408,
       "requires": [
         "realm.enter"
       ],
@@ -218,8 +218,8 @@
         "damage": 4,
         "count": 1
       },
-      "x": 996,
-      "y": 156,
+      "x": 324,
+      "y": 408,
       "requires": [
         "realm.cinder_key",
         {
@@ -255,8 +255,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1038,
-      "y": 156,
+      "x": 366,
+      "y": 408,
       "requires": [
         "realm.heart"
       ],
@@ -303,8 +303,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1080,
-      "y": 156,
+      "x": 408,
+      "y": 408,
       "requires": [
         "realm.gyre"
       ],
@@ -342,8 +342,8 @@
         "damage": 17,
         "count": 1
       },
-      "x": 1038,
-      "y": 114,
+      "x": 366,
+      "y": 366,
       "requires": [
         "realm.engine",
         "starrealm.last_light"

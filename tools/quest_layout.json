@@ -60,7 +60,15 @@
       ],
       "big": [
         "confluence.meeting_stone"
-      ]
+      ],
+      "fold": 3,
+      "place": {
+        "confluence.under_one_sky": [
+          "confluence.meeting_stone",
+          0,
+          1
+        ]
+      }
     },
     "valiermagic_craft": {
       "main": [],
