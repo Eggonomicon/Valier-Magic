@@ -15,6 +15,7 @@ import com.valier.magic.energy.ember.EmberItems;
 /** Only our own lease can change a capability. A purchased second includes hovering or idling. */
 final class RegaliaMotion {
     static final String ARM = "VMRegaliaReady", WING = "VMRegaliaWing", STRIDE = "VMRegaliaStride", SAFE = "VMRegaliaLanding";
+    private static final String RETURN = "VMRegaliaEndReturn";
     private static final UUID SPEED = UUID.fromString("1af2122d-88e0-437e-9591-808d5229ce7d");
     private RegaliaMotion() {}
 
@@ -117,13 +118,97 @@ final class RegaliaMotion {
         root.removeTag(WING);
         boolean keep = external(p);
         PlayerCapabilities c = p.capabilities;
-        boolean falling = !p.onGround && !p.isDead && !keep;
         restore(c, age, grant.getFloat("previous"), keep);
-        if (falling) {
-            root.setLong(SAFE, now + 200);
+        if (!keep) protectLanding(p, now);
+        if (!p.isDead) p.sendPlayerAbilities();
+    }
+
+    // The End exit creates a new player. Carry only the active, paid flight of a non-death clone.
+    // Do not use PlayerPersisted for this transfer. The one-shot record is consumed on respawn.
+    static void prepareReturn(EntityPlayer original, EntityPlayer next, boolean death) {
+        NBTTagCompound dst = next.getEntityData();
+        dst.removeTag(RETURN);
+        if (death || !server(original) || external(original) || !original.capabilities.allowFlying) return;
+        int age = flying(original);
+        if (age < 0 || age >= COUNT || age != chest(original)) return;
+        NBTTagCompound old = original.getEntityData().getCompoundTag(WING);
+        if ((!original.capabilities.isFlying && !old.getBoolean("parked")) || !old.hasKey("bill", 4)) return;
+        dst.setTag(RETURN, old.copy());
+    }
+
+    static void finishReturn(EntityPlayer p, long time) {
+        NBTTagCompound root = p.getEntityData();
+        if (!root.hasKey(RETURN, 10)) return;
+        NBTTagCompound grant = root.getCompoundTag(RETURN);
+        root.removeTag(RETURN);
+        int age = grant.getInteger("tier") - 1;
+        PlayerCapabilities c = p.capabilities;
+        if (!active(p) || external(p) || c.allowFlying || c.isFlying || !canLaunch(p)
+            || age < 0 || age >= COUNT || age != chest(p) || !grant.hasKey("bill", 4)
+            || grant.getLong("bill") > time + 20) return;
+        if (RegaliaFlightPolicy.blocked(p)) {
+            protectLanding(p, time);
+            tell(p, "grounded");
+            return;
+        }
+        grant.setFloat("previous", c.getFlySpeed());
+        root.setTag(WING, grant);
+        arrive(p, grant, age, time);
+    }
+
+    static void travel(EntityPlayer p, int from, int to, long time) {
+        NBTTagCompound root = p.getEntityData();
+        root.removeTag(ARM); // Waiting to jump is not paid flight.
+        if (!root.hasKey(WING, 10)) return;
+        NBTTagCompound grant = root.getCompoundTag(WING);
+        int age = flying(p);
+        if (p.dimension != to) return; // stale event
+        if (grant.getInteger("dimension") == to && from != to) return; // already handled
+        if (grant.getInteger("dimension") != from || !active(p) || external(p) || !canLaunch(p)
+            || age < 0 || age >= COUNT || age != chest(p) || !p.capabilities.allowFlying
+            || !grant.hasKey("bill", 4) || grant.getLong("bill") > time + 20) {
+            stopFlight(p, time);
+            return;
+        }
+        if (RegaliaFlightPolicy.blocked(p)) {
+            stopFlight(p, time);
+            tell(p, "grounded");
+            return;
+        }
+        arrive(p, grant, age, time);
+    }
+
+    private static void arrive(EntityPlayer p, NBTTagCompound grant, int age, long time) {
+        grant.setInteger("dimension", p.dimension);
+        // A transfer never restarts the paid second. If it expired, pay just the next one.
+        if (!renew(p, grant, age, time)) return;
+        grant.setLong("arrival", time + 20);
+        grant.setBoolean("parked", p.onGround);
+        p.capabilities.allowFlying = true;
+        p.capabilities.isFlying = !p.onGround;
+        speed(p.capabilities, flySpeed(age));
+        p.getEntityData().removeTag(SAFE);
+        p.fallDistance = 0;
+        p.sendPlayerAbilities();
+    }
+
+    private static void protectLanding(EntityPlayer p, long now) {
+        if (!p.onGround && !p.isDead) {
+            p.getEntityData().setLong(SAFE, now + 200);
             p.fallDistance = 0;
         }
-        if (!p.isDead) p.sendPlayerAbilities();
+    }
+
+    private static boolean renew(EntityPlayer p, NBTTagCompound grant, int age, long now) {
+        if (now < grant.getLong("bill")) return true;
+        if (!pay(p, age)) {
+            stopFlight(p, now);
+            tell(p, SET[age].aer() > 0 ? "emptyAer" : "emptyJar");
+            return false;
+        }
+        grant.setLong("bill", now + 20);
+        if (SET[age].aer() > 0 && data(p, false).getInteger("aer" + age) == 4) tell(p, "last");
+        return true;
     }
 
     static void toggleStep(EntityPlayer p, long counts) {
@@ -172,21 +257,24 @@ final class RegaliaMotion {
         PlayerCapabilities c = p.capabilities;
         NBTTagCompound grant = root.getCompoundTag(WING);
         long due = grant.getLong("bill");
-        if (!active(p) || !canLaunch(p) || grant.getInteger("dimension") != p.dimension || external(p) || age < 0 || age >= COUNT || age != chest(p)
-            || !c.allowFlying || !c.isFlying || c.getFlySpeed() != flySpeed(age) || due > now + 20) {
+        // On solid portal exits the client lands automatically. Remain ready for the first jump,
+        // without fighting manual shutdown or a provider withdrawing permission.
+        if (p.onGround && left(now, grant.getLong("arrival"), 1) > 0) grant.setBoolean("parked", true);
+        boolean parked = grant.getBoolean("parked");
+        if (!active(p) || !canLaunch(p) || grant.getInteger("dimension") != p.dimension || external(p)
+            || age < 0 || age >= COUNT || age != chest(p) || !c.allowFlying || (!c.isFlying && !parked)
+            || c.getFlySpeed() != flySpeed(age) || due > now + 20) {
             stopFlight(p, now);
             if (active(p)) tell(p, "land");
             return;
         }
-        if (now >= due) {
-            if (!pay(p, age)) {
-                stopFlight(p, now);
-                tell(p, SET[age].aer() > 0 ? "emptyAer" : "emptyJar");
-            } else {
-                root.getCompoundTag(WING).setLong("bill", now + 20);
-                if (SET[age].aer() > 0 && data(p, false).getInteger("aer" + age) == 4)
-                    tell(p, "last");
-            }
+        if (!renew(p, grant, age, now)) return;
+        if (parked && !p.onGround) {
+            grant.removeTag("parked");
+            grant.removeTag("arrival");
+            c.isFlying = true;
+            p.fallDistance = 0;
+            p.sendPlayerAbilities();
         }
     }
 }

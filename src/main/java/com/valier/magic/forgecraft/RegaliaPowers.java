@@ -171,8 +171,25 @@ public final class RegaliaPowers {
     }
     @SubscribeEvent public void login(PlayerEvent.PlayerLoggedInEvent e) { clear(e.player,true,false); }
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent e) { clear(e.player,false,false); }
-    @SubscribeEvent public void respawn(PlayerEvent.PlayerRespawnEvent e) { clear(e.player,true,true); }
-    @SubscribeEvent public void changed(PlayerEvent.PlayerChangedDimensionEvent e) { clear(e.player,true,false); }
+    @SubscribeEvent
+    public void clonePlayer(net.minecraftforge.event.entity.player.PlayerEvent.Clone e) {
+        if (server(e.entityPlayer)) RegaliaMotion.prepareReturn(e.original, e.entityPlayer, e.wasDeath);
+    }
+    @SubscribeEvent
+    public void respawn(PlayerEvent.PlayerRespawnEvent e) {
+        if (!server(e.player)) return;
+        clear(e.player, true, true);
+        RegaliaMotion.finishReturn(e.player, now(e.player));
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void changed(PlayerEvent.PlayerChangedDimensionEvent e) {
+        EntityPlayer p = e.player;
+        if (!server(p)) return;
+        p.getEntityData().removeTag(SPELL);
+        RegaliaMotion.stopStep(p);
+        RegaliaMotion.travel(p, e.fromDim, e.toDim, now(p));
+        RegaliaControls.sync(p, mask(p));
+    }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void death(LivingDeathEvent e) {
         if (!e.isCanceled() && e.entityLiving instanceof EntityPlayer p) clear(p,false,true);

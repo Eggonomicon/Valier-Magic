@@ -257,7 +257,7 @@ final class RegaliaTests extends ForgeTests.Base {
         bag();
     }
 
-    /** Flight works in every dimension unless the config names it; a ban or a portal costs nothing further. */
+    /** Flight works in every dimension unless the config names it; transfers preserve the paid interval. */
     private void dimensions() {
         int home = me.dimension;
         int[] banned = ForgeConfig.regaliaNoFlightDimensions;
@@ -278,11 +278,24 @@ final class RegaliaTests extends ForgeTests.Base {
             check(up == ids.length, "flight works in the Overworld, the Nether, the End and other dimensions (" + up + " of 7)");
             me.dimension = 0;
             act(FLIGHT);
-            me.dimension = -1;
-            second();
-            check(!flying() && !me.capabilities.allowFlying, "a portal ends the flight; it starts again on a new press");
-            ForgeConfig.regaliaNoFlightDimensions = new int[] { -1 };
             double had = ember(j);
+            long bill = me.getEntityData().getCompoundTag(RegaliaMotion.WING).getLong("bill");
+            me.dimension = -1;
+            RegaliaMotion.travel(me, 0, -1, RegaliaPowers.now(me));
+            check(flying() && ember(j) == had
+                && me.getEntityData().getCompoundTag(RegaliaMotion.WING).getLong("bill") == bill,
+                "a permitted portal keeps the original flight and payment deadline");
+            second();
+            check(flying() && ember(j) == had - RegaliaRules.SET[ForgeAges.EV].burn(),
+                "the original flight renews exactly once after the portal");
+            me.dimension = 0;
+            RegaliaMotion.travel(me, -1, 0, RegaliaPowers.now(me));
+            ForgeConfig.regaliaNoFlightDimensions = new int[] { -1 };
+            had = ember(j);
+            me.dimension = -1;
+            RegaliaMotion.travel(me, 0, -1, RegaliaPowers.now(me));
+            check(!flying() && !me.capabilities.allowFlying && ember(j) == had,
+                "a prohibited portal ends the flight without another charge");
             act(FLIGHT);
             me.onGround = true;
             act(FLIGHT);
