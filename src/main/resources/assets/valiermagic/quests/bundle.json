@@ -28385,7 +28385,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Collect any Fairy Dust from a working Sovereign.\n\n§eWhy:§r Dust is what you are here for, and it brings back a species you ran out of.\n\n1. Put the four reward Ember Shards in the small slot below the arrow. One gives 8 working cycles. Primal shards also give 8. Ethereal Essence gives 16. A charged Mantle Jar spends 50 Ember per cycle.\n2. At default settings one cycle takes 27.5 seconds. The current parent can produce dust each cycle. An empty cycle is normal.\n3. If work stops, check fuel and empty outputs. Keep some starter dust. A Dawnstone nugget above matching Sylvan, Meadow, Rime or Brine dust restores an Heir. Beside it restores a Sprite.\n\n§eIf it goes wrong:§r The bar stands still: the fuel slot is empty, or the nine right slots are full.\n\n§9Codex:§r Fairies tab, Fairy Dust",
+     "desc:8": "§eGoal:§r Collect any Fairy Dust from a working Sovereign.\n\n§eWhy:§r Dust is what you are here for, and it brings back a species you ran out of.\n\n1. Put the four reward Ember Shards in the magic slot, lower left. One gives 8 working cycles. Primal shards also give 8. Ethereal Essence gives 16. A charged Mantle Jar spends 50 Ember per cycle.\n2. At default settings one cycle takes 27.5 seconds. The current parent can produce dust each cycle. An empty cycle is normal.\n3. If work stops, check fuel and empty outputs. Keep some starter dust. A Dawnstone nugget above matching Sylvan, Meadow, Rime or Brine dust restores an Heir. Beside it restores a Sprite.\n\n§eIf it goes wrong:§r The bar stands still: the fuel slot is empty, or the nine right slots are full.\n\n§9Codex:§r Fairies tab, Fairy Dust",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -28770,7 +28770,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Collect any other common cross’s dust. Petal does not count.\n\n§eWhy:§r Each species has its own dust, and the high ones need several of these as parents.\n\n1. Sylvan + Meadow → Kindle. Sylvan + Rime → Gloaming. Meadow + Rime → Glint.\n2. Meadow + Brine → Mire. Sylvan + Brine → Nocturne. Meadow + Rime → Cairn.\n3. Sylvan + Glint → Argent. Cairn + Glint → Prism.\n4. Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§eIf it goes wrong:§r No such choice above the arrow: check that you have the two parents named in that line.\n\n§9Codex:§r Fairies tab, The Species Book",
+     "desc:8": "§eGoal:§r Collect any other common cross’s dust. Petal does not count.\n\n§eWhy:§r Each species has its own dust, and the high ones need several of these as parents.\n\n1. Sylvan + Meadow → Kindle. Sylvan + Rime → Gloaming. Meadow + Rime → Glint.\n2. Meadow + Brine → Mire. Sylvan + Brine → Nocturne. Meadow + Rime → Cairn.\n3. Sylvan + Glint → Argent. Cairn + Glint → Prism.\n4. Select the child under Offspring. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§eIf it goes wrong:§r No such choice under Offspring: check that you have the two parents named in that line.\n\n§9Codex:§r Fairies tab, The Species Book",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -28912,7 +28912,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Collect dust from any art fairy.\n\n§eWhy:§r Each art has a fairy, and its dust serves that art's recipes.\n\n1. Sylvan + Petal → Verdant. Kindle + Cairn → Ember. Glint + Gloaming → Star.\n2. Petal + Nocturne → Vital. Mire + Cairn → Ley. Gloaming + Nocturne → Hedge.\n3. Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§eIf it goes wrong:§r A parent is missing: go back one step and keep two Sprites of every species you make.\n\n§9Codex:§r Fairies tab, Art Fairies",
+     "desc:8": "§eGoal:§r Collect dust from any art fairy.\n\n§eWhy:§r Each art has a fairy, and its dust serves that art's recipes.\n\n1. Sylvan + Petal → Verdant. Kindle + Cairn → Ember. Glint + Gloaming → Star.\n2. Petal + Nocturne → Vital. Mire + Cairn → Ley. Gloaming + Nocturne → Hedge.\n3. Select the child under Offspring. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§eIf it goes wrong:§r A parent is missing: go back one step and keep two Sprites of every species you make.\n\n§9Codex:§r Fairies tab, Art Fairies",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -29061,7 +29061,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Collect Elder, Rune or Eclipse dust.\n\n§eWhy:§r These are the top of the native family. Their dust is the rarest.\n\n1. Verdant + Vital → Elder. Ley + Cairn → Rune. Star + Hedge → Eclipse.\n2. Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§eIf it goes wrong:§r Short of parents: breed each side once on Keep first, so that you never spend the last pair.\n\n§9Codex:§r Fairies tab, Mutations",
+     "desc:8": "§eGoal:§r Collect Elder, Rune or Eclipse dust.\n\n§eWhy:§r These are the top of the native family. Their dust is the rarest.\n\n1. Verdant + Vital → Elder. Ley + Cairn → Rune. Star + Hedge → Eclipse.\n2. Select the child under Offspring. Then run the child with a matching Sprite to collect its dust. The task accepts one listed dust.\n\n§eIf it goes wrong:§r Short of parents: breed each side once on Keep first, so that you never spend the last pair.\n\n§9Codex:§r Fairies tab, Mutations",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -29632,7 +29632,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Learn the selector before spending a starter line.\n\n§eWhy:§r You choose the children, so no brood is ever wasted on chance.\n\n1. An ice diamond marks an Heir, a sprout marks a Sprite and a gold crown marks a Sovereign. Put a Meadow Heir in the upper left and a Meadow Sprite below. This uses one Sprite and crowns the Heir. Same species offers Keep only.\n2. The icon above the arrow shows every child’s species. With different parents, left-click for next and right-click for previous. The first shown choice also works.\n3. Keep produces the Heir’s species. For two scarce parents, save matching dust for recovery. The machine remembers its selection if available.\n\n§eIf it goes wrong:§r Only Keep on offer: both parents are one species, or that pair has no cross.\n\n§9Codex:§r Fairies tab, Mutations",
+     "desc:8": "§eGoal:§r Learn the selector before spending a starter line.\n\n§eWhy:§r You choose the children, so no brood is ever wasted on chance.\n\n1. An ice diamond marks an Heir, a sprout marks a Sprite and a gold crown marks a Sovereign. Put a Meadow Heir in the upper left and a Meadow Sprite below. This uses one Sprite and crowns the Heir. Same species offers Keep only.\n2. The picture under Offspring shows every child’s species. With different parents, left-click for next and right-click for previous. The first shown choice also works.\n3. Keep produces the Heir’s species. For two scarce parents, save matching dust for recovery. The machine remembers its selection if available.\n\n§eIf it goes wrong:§r Only Keep on offer: both parents are one species, or that pair has no cross.\n\n§9Codex:§r Fairies tab, Mutations",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -33315,7 +33315,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§dSide workshop§r\nCrown a Meadow Heir with a Sylvan Sprite. Select Petal above the arrow. Put an Ember Shard below it and keep the output clear. The old parent still makes its own dust.\n\n§aVerify by hand§r\nWait for the brood and check every child. Pair a Petal Heir and Sprite, select Keep and take Petal Dust. Reserve starter dust for recovery.\n\n§7See Your First Bower. Tick when observed.",
+     "desc:8": "§dSide workshop§r\nCrown a Meadow Heir with a Sylvan Sprite. Select Petal under Offspring. Put an Ember Shard in the magic slot and keep the output clear. The old parent still makes its own dust.\n\n§aVerify by hand§r\nWait for the brood and check every child. Pair a Petal Heir and Sprite, select Keep and take Petal Dust. Reserve starter dust for recovery.\n\n§7See Your First Bower. Tick when observed.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -33773,5 +33773,5 @@
    }
   }
  ],
- "version": "57e7bd9d361953a3"
+ "version": "c3aeeb208b11db8c"
 }

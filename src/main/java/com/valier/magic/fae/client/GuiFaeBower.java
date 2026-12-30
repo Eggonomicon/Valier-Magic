@@ -3,87 +3,67 @@ package com.valier.magic.fae.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
+
+import com.valier.magic.client.UiTheme;
+import com.valier.magic.fae.FaeConfig;
 import com.valier.magic.fae.bower.ContainerFaeBower;
 import com.valier.magic.fae.bower.TileFaeBower;
 
 /**
- * The Fairy Bower's screen. The sheet ({@code textures/gui/fairy/bower.png}, 256 x 256) holds the 176 x 166 background
- * at
- * (0, 0), the cycle arrow's fill (22 x 15) at (176, 0), the life bar's fill (6 x 52) at (176, 16), the five lamps lit
- * (10 x 10 each) at (184 + 10 i, 16), the same five stopped at (184 + 10 i, 26), and the restless mark (10 x 10) at
- * (184, 36). Positions on screen are the constants below; docs/art-specs/phase2-fae.md lists them for the artist.
+ * The Fairy Bower's screen, read from left to right: the parents, the offspring they are to have (a large portrait with an
+ * arrow each side), what came of it; under them its magic, the time to the next brood and the Sovereign's life, each a
+ * bar with its name; then one line that says what it does or what it waits for.
+ * <p>
+ * The sheets ({@code textures/gui/fairy/bower_light.png}, {@code _dark}) are drawn by tools/gen_bower_menu.py, which lists
+ * their parts.
  */
 public final class GuiFaeBower extends GuiContainer {
 
-    /** gui/fairy/bower.png (dark) and bower_light.png, by the uiTheme option. */
-    static final com.valier.magic.client.UiTheme.Sheet BG = com.valier.magic.client.UiTheme.sheet("fairy/bower");
-    /** Lamps: x, first y, step; the life bar; the arrow; the restless mark. */
-    static final int LAMP_X = 6, LAMP_Y = 18, LAMP_STEP = 11, LIFE_X = 48, LIFE_Y = 17, LIFE_H = 52, ARROW_X = 66,
-        ARROW_Y = 35, RESTLESS_X = 72, RESTLESS_Y = 56;
-    static final int[] LAMP_BITS = { TileFaeBower.HAUNT, TileFaeBower.FANCY, TileFaeBower.HOURS, TileFaeBower.WEATHER,
-        TileFaeBower.SPACE };
-    static final String[] LAMP_KEYS = { "haunt", "fancy", "hours", "weather", "space" };
+    static final UiTheme.Sheet BG = UiTheme.sheet("fairy/bower");
+    /** The portrait; the arrows beside it; the three bars; the status line. */
+    static final int ART_X = 89, ART_Y = 33, PREV_X = 71, NEXT_X = 129, ARROW_Y = 42, BAR_X = 35, BAR_Y = 109, BAR_STEP = 58, BAR_W = 54,
+        LINE_Y = 125;
+    private static final int MAGIC = 0, BROOD = 1, LIFE = 2;
 
     private final ContainerFaeBower menu;
+    private List<ItemStack> icons;
+    private long iconsAt = -1;
+    private List<String> shownTarget;
+    private int shownIndex;
 
     public GuiFaeBower(ContainerFaeBower menu) {
         super(menu);
         this.menu = menu;
-        xSize = 176;
-        ySize = 166;
+        xSize = 216;
+        ySize = 221;
+    }
+
+    private static String say(String key, Object... args) {
+        return StatCollector.translateToLocalFormatted("valiermagic.fairy." + key, args);
+    }
+
+    private boolean is(int bit) {
+        return (menu.status & bit) != 0;
+    }
+
+    private boolean electric() {
+        return menu.bower.kind() == TileFaeBower.ELECTRIC;
     }
 
     boolean hasSovereign() {
-        return menu.maxLife > 0 && (menu.status & TileFaeBower.EMPTY) == 0;
+        return menu.maxLife > 0 && !is(TileFaeBower.EMPTY);
     }
 
-    @Override
-    protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
-        com.valier.magic.client.UiTheme.bind(BG);
-        int x = guiLeft, y = guiTop;
-        drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
-        boolean powered = menu.bower.powered();
-        // The Arcane Bower's shard slot: the Sprite slot's frame drawn again.
-        if (menu.own > TileFaeBower.FUEL) drawTexturedModalRect(
-            x + ContainerFaeBower.FUEL_X - 1,
-            y + ContainerFaeBower.FUEL_Y - 1,
-            ContainerFaeBower.MATE_X - 1,
-            ContainerFaeBower.MATE_Y - 1,
-            18,
-            18);
-        drawTarget(x, y, mouseX, mouseY);
-        com.valier.magic.client.UiTheme.bind(BG); // the icon bound the item sheet
-        if (!hasSovereign()) return;
-        for (int i = 0; i < LAMP_BITS.length; i++) {
-            if (powered && i < 4) {
-                // Powered: the first lamp is the fuel's (its own picture, at 234 on the sheet); the needs' are dark.
-                if (i == 0) drawTexturedModalRect(
-                    x + LAMP_X,
-                    y + LAMP_Y,
-                    234,
-                    (menu.status & TileFaeBower.NOFUEL) != 0 ? 26 : 16,
-                    10,
-                    10);
-                continue;
-            }
-            boolean stopped = (menu.status & LAMP_BITS[i]) != 0;
-            drawTexturedModalRect(x + LAMP_X, y + LAMP_Y + i * LAMP_STEP, 184 + 10 * i, stopped ? 26 : 16, 10, 10);
-        }
-        int h = (int) Math.round(LIFE_H * Math.min(menu.life, menu.maxLife) / (double) Math.max(1, menu.maxLife));
-        if (h > 0) drawTexturedModalRect(x + LIFE_X, y + LIFE_Y + LIFE_H - h, 176, 16 + LIFE_H - h, 6, h);
-        int w = (int) Math.round(22 * menu.progress());
-        if (w > 0) drawTexturedModalRect(x + ARROW_X, y + ARROW_Y, 176, 0, w, 15);
-        if ((menu.status & TileFaeBower.RESTLESS) != 0)
-            drawTexturedModalRect(x + restlessX(), y + RESTLESS_Y, 184, 36, 10, 10);
-    }
-
-    private java.util.List<net.minecraft.item.ItemStack> icons;
-    private long iconsAt = -1;
-    private List<String> shownTarget;
-    private int shownIndex;
+    // ---- what it says -------------------------------------------------------------------------------------------------
 
     private List<String> shownTarget() {
         icons();
@@ -94,8 +74,8 @@ public final class GuiFaeBower extends GuiContainer {
         return shownTarget;
     }
 
-    /** The target choices' icons, worked out at most once a tick (bee fairies build a stack for each). */
-    java.util.List<net.minecraft.item.ItemStack> icons() {
+    /** The choices' icons, worked out at most once a tick (bee fairies build a stack for each). */
+    List<ItemStack> icons() {
         long now = mc.theWorld == null ? 0 : mc.theWorld.getTotalWorldTime();
         if (icons == null || now != iconsAt) {
             icons = menu.bower.targetIcons();
@@ -105,144 +85,158 @@ public final class GuiFaeBower extends GuiContainer {
         return icons;
     }
 
-    /** The restless mark moves left of the shard slot in the Arcane Bower. */
-    int restlessX() {
-        return menu.own > TileFaeBower.FUEL ? 57 : RESTLESS_X;
+    /** What it does, or the one thing it waits for. */
+    private String hint() {
+        if (is(TileFaeBower.SPACE)) return "clear";
+        if (menu.bower.mixedParents()) return "mixed";
+        if (!hasSovereign()) return "pair";
+        return is(TileFaeBower.NOFUEL) ? "feed" + menu.bower.kind() : "running";
     }
 
-    /** The target button: the chosen species' icon above the arrow, with a bar under it (green: it will happen now). */
-    void drawTarget(int x, int y, int mouseX, int mouseY) {
-        java.util.List<net.minecraft.item.ItemStack> icons = icons();
-        if (icons.isEmpty()) return;
-        int tx = x + ContainerFaeBower.TARGET_X, ty = y + ContainerFaeBower.TARGET_Y;
-        boolean hover = mouseX >= tx && mouseX < tx + 16 && mouseY >= ty && mouseY < ty + 16;
-        drawRect(tx - 1, ty - 1, tx + 17, ty + 17, hover ? 0x60FFFFFF : 0x30000000);
-        int i = Math.floorMod(menu.target, icons.size());
-        boolean keep = i == icons.size() - 1;
-        drawRect(tx, ty + 16, tx + 16, ty + 17, keep ? 0xFF8B8B8B : menu.metNow != 0 ? 0xFF55CC55 : 0xFFCC5555);
-        net.minecraft.item.ItemStack icon = icons.get(i);
-        if (icon == null) return;
-        org.lwjgl.opengl.GL11.glPushMatrix();
-        net.minecraft.client.renderer.RenderHelper.enableGUIStandardItemLighting();
-        org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL12.GL_RESCALE_NORMAL);
-        itemRender.renderItemAndEffectIntoGUI(fontRendererObj, mc.getTextureManager(), icon, tx, ty);
-        net.minecraft.client.renderer.RenderHelper.disableStandardItemLighting();
-        org.lwjgl.opengl.GL11.glPopMatrix();
-        org.lwjgl.opengl.GL11.glColor4f(1f, 1f, 1f, 1f);
-        org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_LIGHTING);
+    /** Cycles of magic in it, as its bar and number show them. */
+    private double cycles() {
+        return electric() ? menu.fuel / 100.0 : menu.fuel;
     }
 
-    boolean overTarget(int mx, int my) {
-        return mx >= ContainerFaeBower.TARGET_X && mx < ContainerFaeBower.TARGET_X + 16
-            && my >= ContainerFaeBower.TARGET_Y
-            && my < ContainerFaeBower.TARGET_Y + 16
-            && !icons().isEmpty();
+    private double full(int bar) {
+        switch (bar) {
+            case MAGIC:
+                return Math.min(1, cycles() / (electric() ? 1 : TileFaeBower.ESSENCE_WORK));
+            case BROOD:
+                return hasSovereign() ? menu.progress() : 0;
+            default:
+                return hasSovereign() ? Math.min(1, menu.life / (double) Math.max(1, menu.maxLife)) : 0;
+        }
     }
+
+    private String label(int bar) {
+        switch (bar) {
+            case MAGIC:
+                return electric() ? say("bar.power", (int) Math.min(100, cycles() * 100)) : say("bar.magic", menu.fuel);
+            case BROOD:
+                return hasSovereign() && !is(TileFaeBower.STOPS) ? say("bar.next", Math.max(0, (menu.left + 19) / 20)) : say("bar.brood");
+            default:
+                return hasSovereign() ? say("bar.life", menu.life, menu.maxLife) : say("bar.lives");
+        }
+    }
+
+    // ---- drawing ------------------------------------------------------------------------------------------------------
 
     @Override
-    protected void mouseClicked(int mouseX, int mouseY, int button) {
-        if (icons().size() > 1 && overTarget(mouseX - guiLeft, mouseY - guiTop) && (button == 0 || button == 1)) {
-            int id = button == 0 ? ContainerFaeBower.BUTTON_NEXT : ContainerFaeBower.BUTTON_BACK;
-            mc.playerController.sendEnchantPacket(inventorySlots.windowId, id);
-            mc.getSoundHandler()
-                .playSound(
-                    net.minecraft.client.audio.PositionedSoundRecord
-                        .func_147674_a(new net.minecraft.util.ResourceLocation("gui.button.press"), 1.0F));
-            return;
+    protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
+        UiTheme.bind(BG);
+        int x = guiLeft, y = guiTop, mx = mouseX - x, my = mouseY - y;
+        drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
+        drawTexturedModalRect(x + ContainerFaeBower.FUEL_X - 1, y + ContainerFaeBower.FUEL_Y - 1, electric() ? 234 : 216, 0, 18, 18);
+        if (menu.bower.getStackInSlot(TileFaeBower.QUEEN) == null) drawTexturedModalRect(x + ContainerFaeBower.QUEEN_X, y + ContainerFaeBower.QUEEN_Y, 216, 18, 16, 16);
+        if (menu.bower.getStackInSlot(TileFaeBower.MATE) == null) drawTexturedModalRect(x + ContainerFaeBower.MATE_X, y + ContainerFaeBower.MATE_Y, 232, 18, 16, 16);
+        if (!electric() && menu.bower.getStackInSlot(TileFaeBower.FUEL) == null)
+            drawTexturedModalRect(x + ContainerFaeBower.FUEL_X, y + ContainerFaeBower.FUEL_Y, 216, 34, 16, 16);
+        for (int i = 0; i < 3; i++) {
+            int w = (int) Math.round(BAR_W * Math.max(0, full(i)));
+            if (w > 0) drawTexturedModalRect(x + BAR_X + i * BAR_STEP, y + BAR_Y, BAR_W * (i == MAGIC && electric() ? 3 : i), 224, w, 7);
         }
-        super.mouseClicked(mouseX, mouseY, button);
+        String hint = hint();
+        drawTexturedModalRect(x + 12, y + LINE_Y + 4, "running".equals(hint) ? 236 : "pair".equals(hint) ? 242 : 248, 50, 5, 5);
+        if (hasSovereign() && is(TileFaeBower.RESTLESS)) drawTexturedModalRect(x + 196, y + LINE_Y + 1, 236, 60, 10, 10);
+        List<ItemStack> all = icons();
+        if (all.isEmpty()) return;
+        if (all.size() > 1) {
+            drawTexturedModalRect(x + PREV_X, y + ARROW_Y, over(PREV_X, ARROW_Y, 10, 15, mx, my) ? 226 : 216, 50, 10, 15);
+            drawTexturedModalRect(x + NEXT_X, y + ARROW_Y, over(NEXT_X, ARROW_Y, 10, 15, mx, my) ? 226 : 216, 65, 10, 15);
+        }
+        ItemStack icon = all.get(Math.floorMod(menu.target, all.size()));
+        if (icon == null) return;
+        GL11.glPushMatrix();
+        GL11.glTranslatef(x + ART_X, y + ART_Y, 0);
+        GL11.glScalef(2, 2, 1);
+        RenderHelper.enableGUIStandardItemLighting();
+        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+        itemRender.renderItemAndEffectIntoGUI(fontRendererObj, mc.getTextureManager(), icon, 0, 0);
+        RenderHelper.disableStandardItemLighting();
+        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+        GL11.glPopMatrix();
+        GL11.glColor4f(1f, 1f, 1f, 1f);
+        GL11.glDisable(GL11.GL_LIGHTING);
+    }
+
+    private static boolean over(int x, int y, int w, int h, int mx, int my) {
+        return mx >= x && mx < x + w && my >= y && my < y + h;
+    }
+
+    /** Text about {@code middle}, no wider than {@code width}. */
+    private void centred(String s, int middle, int y, int width, int colour) {
+        String t = fontRendererObj.getStringWidth(s) <= width ? s : fontRendererObj.trimStringToWidth(s, width - 6) + "...";
+        fontRendererObj.drawString(t, middle - fontRendererObj.getStringWidth(t) / 2, y, colour, UiTheme.shadow);
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        String title = StatCollector
-            .translateToLocal("tile.valiermagic." + TileFaeBower.KINDS[menu.bower.kind()] + ".name");
-        fontRendererObj.drawString(
-            title,
-            (xSize - fontRendererObj.getStringWidth(title)) / 2,
-            4,
-            com.valier.magic.client.UiTheme.title);
-        String hint;
-        if ((menu.status & TileFaeBower.SPACE) != 0) hint = "clear";
-        else if (menu.bower.mixedParents()) hint = "mixed";
-        else if (!hasSovereign()) hint = "pair";
-        else if ((menu.status & TileFaeBower.NOFUEL) != 0) hint = "feed" + menu.bower.kind();
-        else hint = "running";
-        String line = StatCollector.translateToLocal("valiermagic.fairy.home." + hint);
-        if ("running".equals(hint)) {
-            List<String> child = shownTarget();
-            if (!child.isEmpty()) line = child.get(0);
-        }
-        fontRendererObj.drawString(fontRendererObj.trimStringToWidth(line, 159), 8, 74,
-            com.valier.magic.client.UiTheme.plain);
+        centred(StatCollector.translateToLocal("tile.valiermagic." + TileFaeBower.KINDS[menu.bower.kind()] + ".name"), xSize / 2, 4, 200, UiTheme.title);
+        centred(say("card.parents"), 35, 20, 52, UiTheme.title);
+        centred(say("card.offspring"), 105, 20, 76, UiTheme.title);
+        centred(say("card.output"), 178, 20, 58, UiTheme.title);
+        int n = icons().size(), at = Math.floorMod(menu.target, Math.max(1, n));
+        List<String> child = shownTarget();
+        if (n > 0 && !child.isEmpty()) {
+            centred(child.get(0), 105, 69, 76, UiTheme.text);
+            centred(n > 1 ? say("target.of", at + 1, n) : say("target.one"), 105, 80, 76, UiTheme.dim);
+        } else centred(say("target.none"), 105, 69, 76, UiTheme.dim);
+        for (int i = 0; i < 3; i++) centred(label(i), BAR_X + i * BAR_STEP + BAR_W / 2, 98, BAR_W + 2, UiTheme.text);
+        String hint = hint();
+        fontRendererObj.drawString(fontRendererObj.trimStringToWidth(say("home." + hint), 174), 21, LINE_Y + 3,
+            "running".equals(hint) || "pair".equals(hint) ? UiTheme.text : UiTheme.warn, UiTheme.shadow);
+
         int mx = mouseX - guiLeft, my = mouseY - guiTop;
         List<String> tip = new ArrayList<>();
-        if (overTarget(mx, my)) {
-            tip.addAll(shownTarget());
-            int n = icons().size();
-            int i = Math.floorMod(menu.target, Math.max(1, n));
-            tip.add(StatCollector.translateToLocal(n == 1 ? "valiermagic.fairy.target.only" : "valiermagic.fairy.target.now"));
-            if (n > 1) tip.add(StatCollector.translateToLocalFormatted("valiermagic.fairy.target.click", i + 1, n));
-        }
-        if (hasSovereign()) {
-            boolean powered = menu.bower.powered();
-            for (int i = 0; i < LAMP_BITS.length; i++) {
-                int ly = LAMP_Y + i * LAMP_STEP;
-                if (mx >= LAMP_X && mx < LAMP_X + 10 && my >= ly && my < ly + 10) {
-                    if (powered && i == 0) tip.addAll(fuelLines());
-                    else if (powered && i < 4)
-                        tip.add(StatCollector.translateToLocal("valiermagic.fairy.lamp.powered"));
-                    else {
-                        boolean stopped = (menu.status & LAMP_BITS[i]) != 0;
-                        tip.add(
-                            StatCollector.translateToLocal(
-                                "valiermagic.fairy.lamp." + LAMP_KEYS[i] + (stopped ? ".stopped" : ".ok")));
-                    }
-                }
-            }
-            if (mx >= LIFE_X && mx < LIFE_X + 6 && my >= LIFE_Y && my < LIFE_Y + LIFE_H)
-                tip.add(StatCollector.translateToLocalFormatted("valiermagic.fairy.tip.life", menu.life, menu.maxLife));
-            if (mx >= ARROW_X && mx < ARROW_X + 22 && my >= ARROW_Y && my < ARROW_Y + 15) tip.add(
-                StatCollector.translateToLocalFormatted("valiermagic.fairy.gui.next", Math.max(0, menu.left / 20)));
-            if ((menu.status & TileFaeBower.RESTLESS) != 0 && mx >= restlessX()
-                && mx < restlessX() + 10
-                && my >= RESTLESS_Y
-                && my < RESTLESS_Y + 10) tip.add(StatCollector.translateToLocal("valiermagic.fairy.lamp.restless"));
-        }
-        if (menu.own > TileFaeBower.FUEL && mx >= ContainerFaeBower.FUEL_X
-            && mx < ContainerFaeBower.FUEL_X + 16 && my >= ContainerFaeBower.FUEL_Y
-            && my < ContainerFaeBower.FUEL_Y + 16 && menu.bower.getStackInSlot(TileFaeBower.FUEL) == null)
-            tip.addAll(fuelLines());
+        if (n > 0 && over(PREV_X, 31, NEXT_X + 10 - PREV_X, 58, mx, my)) {
+            tip.addAll(child);
+            tip.add(say(n == 1 ? "target.only" : "target.now"));
+            if (n > 1) tip.add(say("target.click", at + 1, n));
+        } else if (over(ContainerFaeBower.QUEEN_X, ContainerFaeBower.QUEEN_Y, 16, 16, mx, my) && menu.bower.getStackInSlot(TileFaeBower.QUEEN) == null) tip.add(say("home.heir"));
+        else if (over(ContainerFaeBower.MATE_X, ContainerFaeBower.MATE_Y, 16, 16, mx, my) && menu.bower.getStackInSlot(TileFaeBower.MATE) == null) tip.add(say("home.sprite"));
+        else if (over(BAR_X, 97, BAR_W, 20, mx, my) || over(ContainerFaeBower.FUEL_X, ContainerFaeBower.FUEL_Y, 16, 16, mx, my)
+            && (electric() || menu.bower.getStackInSlot(TileFaeBower.FUEL) == null)) tip.addAll(fuelLines());
+        else if (hasSovereign() && over(BAR_X + BAR_STEP, 97, BAR_W, 20, mx, my)) tip.add(is(TileFaeBower.STOPS) ? say("home." + hint) : say("gui.next", Math.max(0, menu.left / 20)));
+        else if (hasSovereign() && over(BAR_X + 2 * BAR_STEP, 97, BAR_W, 20, mx, my)) {
+            tip.add(say("tip.life", menu.life, menu.maxLife));
+            tip.add(say("tip.life_end"));
+        } else if (hasSovereign() && is(TileFaeBower.RESTLESS) && over(196, LINE_Y + 1, 10, 10, mx, my)) tip.add(say("lamp.restless"));
         if (!tip.isEmpty()) drawHoveringText(tip, mx, my, fontRendererObj);
     }
 
-    /** The fuel lamp's lines: the Electric Bower's charge, or the Arcane Bower's shard and essentia. */
+    /** What its magic is and how much there is: EU, or shards, essence, Ember and essentia. */
     List<String> fuelLines() {
         List<String> out = new ArrayList<>();
-        boolean stopped = (menu.status & TileFaeBower.NOFUEL) != 0;
-        if (menu.bower.kind() != TileFaeBower.ELECTRIC)
-            out.add(StatCollector.translateToLocal("valiermagic.fairy.home.options"));
-        if (menu.bower.kind() == TileFaeBower.PLAIN) {
-            out.add(StatCollector.translateToLocal("valiermagic.fairy.home.items"));
-            out.add(StatCollector.translateToLocalFormatted("valiermagic.fairy.home.reserve", menu.fuel,
-                TileFaeBower.SHARD_WORK));
-        } else if (menu.bower.kind() == TileFaeBower.ELECTRIC) {
-            out.add(StatCollector.translateToLocal("valiermagic.fairy.lamp.power." + (stopped ? "stopped" : "ok")));
-            out.add(
-                StatCollector.translateToLocalFormatted(
-                    "valiermagic.fairy.tip.power",
-                    String.format("%.2f", menu.fuel / 100.0),
-                    com.valier.magic.fae.FaeConfig.electricEUt,
-                    com.valier.magic.fae.FaeConfig.electricVoltage));
-        } else {
-            out.add(StatCollector.translateToLocal("valiermagic.fairy.lamp.fuel." + (stopped ? "stopped" : "ok")));
-            out.add(
-                StatCollector.translateToLocalFormatted(
-                    "valiermagic.fairy.tip.shard",
-                    menu.fuel,
-                    com.valier.magic.fae.FaeConfig.arcaneShardCycles,
-                    com.valier.magic.fae.FaeConfig.arcaneEssentia));
+        boolean stopped = is(TileFaeBower.NOFUEL);
+        if (electric()) {
+            out.add(say("lamp.power." + (stopped ? "stopped" : "ok")));
+            out.add(say("tip.power", String.format("%.2f", cycles()), FaeConfig.electricEUt, FaeConfig.electricVoltage));
+            return out;
+        }
+        out.add(say("home.items"));
+        out.add(say("home.options"));
+        if (menu.bower.kind() == TileFaeBower.PLAIN) out.add(say("home.reserve", menu.fuel, TileFaeBower.SHARD_WORK));
+        else {
+            out.add(say("lamp.fuel." + (stopped ? "stopped" : "ok")));
+            out.add(say("tip.shard", menu.fuel, FaeConfig.arcaneShardCycles, FaeConfig.arcaneEssentia));
         }
         return out;
+    }
+
+    // ---- choosing -----------------------------------------------------------------------------------------------------
+
+    /** The arrows go back and on; so do a right and a left click on the portrait. */
+    @Override
+    protected void mouseClicked(int mouseX, int mouseY, int button) {
+        int mx = mouseX - guiLeft, my = mouseY - guiTop;
+        if ((button == 0 || button == 1) && icons().size() > 1 && over(PREV_X, 31, NEXT_X + 10 - PREV_X, 36, mx, my)) {
+            boolean back = mx < ART_X - 2 || button == 1 && mx < ART_X + 34;
+            mc.playerController.sendEnchantPacket(inventorySlots.windowId, back ? ContainerFaeBower.BUTTON_BACK : ContainerFaeBower.BUTTON_NEXT);
+            mc.getSoundHandler()
+                .playSound(PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1.0F));
+            return;
+        }
+        super.mouseClicked(mouseX, mouseY, button);
     }
 }

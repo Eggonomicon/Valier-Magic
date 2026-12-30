@@ -14,18 +14,17 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * The Fairy Bower's menu (176 x 166; the art's positions are in docs/art-specs/phase2-fae.md): the Heir or Sovereign
- * slot
- * and the Sprite slot on the left, a column of five status lamps (haunt, fancy, hours, weather, room), the Sovereign's
- * life bar, the cycle's progress and nine output slots; the player's inventory below. Life, its maximum, the ticks
- * left in the cycle and the status bits go to the client as progress-bar values, only while the menu is open.
+ * The Fairy Bower's menu (216 x 221; tools/gen_bower_menu.py draws it): the Heir or Sovereign and the Sprite on the left, the
+ * chosen offspring in the middle, nine output slots on the right, the fuel below; then the player's inventory. Life, its
+ * maximum, the ticks left in the cycle and the status bits go to the client as progress-bar values, only while the menu is
+ * open.
  */
 public class ContainerFaeBower extends Container {
 
     /** Slot positions (the menu sheet matches them). */
-    public static final int QUEEN_X = 26, QUEEN_Y = 22, MATE_X = 26, MATE_Y = 48, OUT_X = 98, OUT_Y = 17;
-    /** The Arcane Bower's shard slot, and the target button (an item icon) above the arrow. */
-    public static final int FUEL_X = 70, FUEL_Y = 55, TARGET_X = 69, TARGET_Y = 16;
+    public static final int QUEEN_X = 27, QUEEN_Y = 34, MATE_X = 27, MATE_Y = 64, OUT_X = 152, OUT_Y = 34;
+    /** The fuel slot (not in the Electric Bower), and the player's own. */
+    public static final int FUEL_X = 12, FUEL_Y = 100, INV_X = 28, INV_Y = 142, BAR_Y = 199;
     /** Buttons (Container.enchantItem ids): the target on, and back. */
     public static final int BUTTON_NEXT = 0, BUTTON_BACK = 1;
     /** Bower slots in this menu (11; 12 with the Arcane Bower's shard slot). */
@@ -47,8 +46,8 @@ public class ContainerFaeBower extends Container {
             addSlotToContainer(new Filtered(bower, TileFaeBower.FUEL, FUEL_X, FUEL_Y));
         own = inventorySlots.size();
         for (int r = 0; r < 3; r++)
-            for (int c = 0; c < 9; c++) addSlotToContainer(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 84 + r * 18));
-        for (int c = 0; c < 9; c++) addSlotToContainer(new Slot(inv, c, 8 + c * 18, 142));
+            for (int c = 0; c < 9; c++) addSlotToContainer(new Slot(inv, c + r * 9 + 9, INV_X + c * 18, INV_Y + r * 18));
+        for (int c = 0; c < 9; c++) addSlotToContainer(new Slot(inv, c, INV_X + c * 18, BAR_Y));
     }
 
     static final class Filtered extends Slot {
@@ -130,13 +129,12 @@ public class ContainerFaeBower extends Container {
     }
 
     /**
-     * What the menu shows for fuel: the Electric Bower's charge in hundredths of a cycle; the Arcane's shard cycles.
+     * What the menu shows for fuel: the Electric Bower's charge in hundredths of a cycle; the others' cycles.
      */
     int fuelShown() {
         if (bower instanceof TileFaeBowerElectric e)
             return (int) Math.min(Short.MAX_VALUE, e.eu * 100 / Math.max(1, TileFaeBowerElectric.perCycle()));
-        if (bower instanceof TileFaeBowerArcane a) return Math.min(Short.MAX_VALUE, a.shardCycles);
-        return bower.storedWork;
+        return bower.ready();
     }
 
     /** The target buttons (sent by the client as an enchant click). */

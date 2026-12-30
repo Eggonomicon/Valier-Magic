@@ -5,8 +5,7 @@ Run from the repo root:  python -I tools/gen_bower_powered_art.py
 - blocks/fairy/bower_arcane_*.png: the Bower's 32x32 faces recoloured to greatwood purple, its trim to brass,
   with a few lit rune pixels.
 - blocks/fairy/bower_electric_*.png: the faces recoloured to steel, the trim to copper, rivets and an amber pilot light.
-- gui/fairy/bower*.png: the fuel lamp (a primal shard) lit at (234, 16) and stopped at (234, 26) on all three sheets,
-  drawn in the existing lamps' colours.
+- (the menus: tools/gen_bower_menu.py)
 """
 
 import colorsys
@@ -16,7 +15,6 @@ from PIL import Image
 
 ROOT = os.path.join("src", "main", "resources", "assets", "valiermagic", "textures")
 BLOCKS = os.path.join(ROOT, "blocks", "fairy")
-GUI = os.path.join(ROOT, "gui", "fairy")
 FACES = ["side", "top", "bottom", "front", "front_active"]
 
 
@@ -86,34 +84,7 @@ SHARD = [
 ]
 
 
-def lamp(sheet):
-    path = os.path.join(GUI, sheet)
-    im = Image.open(path).convert("RGBA")
-    px = im.load()
-    for top, lit in ((16, True), (26, False)):
-        # The cell: the space lamp's (at 224) background and frame.
-        for y in range(10):
-            for x in range(10):
-                px[234 + x, top + y] = px[224 + x, top + y]
-        # Clear its glyph to the cell's inner colour.
-        inner = px[224 + 1, top + 1]
-        for y in range(1, 9):
-            for x in range(1, 9):
-                px[234 + x, top + y] = inner
-        glyph = px[184 + 2, top + 2] if lit else px[184 + 2, top + 2]
-        accent = px[184 + 3, top + 8]
-        for y, row in enumerate(SHARD):
-            for x, ch in enumerate(row):
-                if ch == "#":
-                    px[234 + x, top + y] = glyph
-                elif ch == "o":
-                    px[234 + x, top + y] = accent
-    im.save(path)
-
-
 if __name__ == "__main__":
     arcane()
     electric()
-    for s in ("bower.png", "bower_dark.png", "bower_light.png"):
-        lamp(s)
     print("ok")

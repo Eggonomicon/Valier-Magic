@@ -66,6 +66,7 @@ public final class FairyDevShots {
         DevClient.add(com.valier.magic.client.dev.DevShots.gui("fairy-31-icons-large.png", IconsLarge::new, 2));
         DevClient.add(new Menu("fairy-32-menu-pair.png", FaeContent.bower, true));
         DevClient.add(new Menu("fairy-33-menu-electric.png", FaeContent.bowerElectric, false));
+        DevClient.add(new Menu("fairy-34-menu-empty.png", FaeContent.bower, false));
         DevClient.add(new Restore());
     }
 
@@ -91,7 +92,7 @@ public final class FairyDevShots {
             clearMobs(w, x, y, z);
             w.setWorldTime(6000);
             w.setBlock(x, y, z, block, 2, 3);
-            if (w.getTileEntity(x, y, z) instanceof TileFaeBower b) {
+            if ((fed || block != FaeContent.bower) && w.getTileEntity(x, y, z) instanceof TileFaeBower b) {
                 b.setInventorySlotContents(TileFaeBower.QUEEN, ItemFae.make(ItemFae.HEIR, FaeSpecies.MEADOW.template(), true));
                 b.setInventorySlotContents(TileFaeBower.MATE, ItemFae.make(ItemFae.SPRITE, FaeSpecies.SYLVAN.template(), true));
                 if (fed) b.setInventorySlotContents(
@@ -107,7 +108,7 @@ public final class FairyDevShots {
             if (t == 40) for (Object o : net.minecraft.server.MinecraftServer.getServer()
                 .getConfigurationManager().playerEntityList) ((EntityPlayerMP) o)
                     .openGui(com.valier.magic.ValierMagic.instance, com.valier.magic.fae.FaeGui.BOWER, ((EntityPlayerMP) o).worldObj, x, y, z);
-            return t >= 100;
+            return t >= 300; // long enough for the bars to move
         }
 
         @Override

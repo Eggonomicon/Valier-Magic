@@ -1116,7 +1116,7 @@
     {
       "key": "fieldwork.trial.nursery",
       "name": "§d§lKeep a line alive",
-      "desc": "§dSide workshop§r\nCrown a Meadow Heir with a Sylvan Sprite. Select Petal above the arrow. Put an Ember Shard below it and keep the output clear. The old parent still makes its own dust.\n\n§aVerify by hand§r\nWait for the brood and check every child. Pair a Petal Heir and Sprite, select Keep and take Petal Dust. Reserve starter dust for recovery.\n\n§7See Your First Bower. Tick when observed.",
+      "desc": "§dSide workshop§r\nCrown a Meadow Heir with a Sylvan Sprite. Select Petal under Offspring. Put an Ember Shard in the magic slot and keep the output clear. The old parent still makes its own dust.\n\n§aVerify by hand§r\nWait for the brood and check every child. Pair a Petal Heir and Sprite, select Keep and take Petal Dust. Reserve starter dust for recovery.\n\n§7See Your First Bower. Tick when observed.",
       "x": 0,
       "y": 144,
       "requires": [

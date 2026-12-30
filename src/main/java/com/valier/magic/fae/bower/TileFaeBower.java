@@ -103,6 +103,16 @@ public class TileFaeBower extends TileEntity
         return 0;
     }
 
+    /** Cycles its magic is good for: what is left of the last item, and what lies in the slot. */
+    int ready() {
+        ItemStack f = inv[FUEL];
+        long n = reserve();
+        if (f != null && f.getItem() instanceof com.valier.magic.energy.ember.IEmberItem e) {
+            if (f.stackSize == 1) n += (long) (e.getEmber(f) / EMBER_WORK);
+        } else if (f != null) n += (long) batch(f) * f.stackSize;
+        return (int) Math.min(Short.MAX_VALUE, n);
+    }
+
     /** Consume an item only on the first working cycle of its batch. Keep reusable jars intact. */
     public boolean fuel(boolean take) {
         int next = reserve();

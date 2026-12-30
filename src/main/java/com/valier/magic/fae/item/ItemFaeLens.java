@@ -101,7 +101,7 @@ public class ItemFaeLens extends Item {
             com.valier.magic.fae.compat.FaeWaila.lines(com.valier.magic.fae.compat.FaeWaila.data(b), out, true);
             return out;
         }
-        out.addAll(b.targetLines(b.targetIndex()));
+        for (String l : b.targetLines(b.targetIndex())) out.add(StatCollector.translateToLocalFormatted("valiermagic.fairy.target.line", l));
         if (b.sovereign() == null) {
             out.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("valiermagic.fairy.lens.no_sovereign"));
             return out;

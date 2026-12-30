@@ -60,7 +60,7 @@ public final class FaeWaila {
 
     public static void lines(NBTTagCompound s, List<String> tip, boolean sneaking) {
         if (s == null) return;
-        if (s.hasKey("Brood")) tip.add(EnumChatFormatting.AQUA + s.getString("Brood"));
+        if (s.hasKey("Brood")) tip.add(EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted("valiermagic.fairy.target.line", s.getString("Brood")));
         if (s.getBoolean("Blocked") && !s.hasKey("Sp") && !s.hasKey("Mirror")) {
             tip.add(EnumChatFormatting.YELLOW + StatCollector.translateToLocal("valiermagic.fairy.home.clear"));
             return;

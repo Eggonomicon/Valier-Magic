@@ -162,7 +162,7 @@ Q = [('fairies',
   '§c§l',
   'Feed the Home',
   'Collect any Fairy Dust from a working Sovereign.',
-  ['Put the four reward Ember Shards in the small slot below the arrow. One gives 8 working cycles. Primal '
+  ['Put the four reward Ember Shards in the magic slot, lower left. One gives 8 working cycles. Primal '
    'shards also give 8. Ethereal Essence gives 16. A charged Mantle Jar spends 50 Ember per cycle.',
    'At default settings one cycle takes 27.5 seconds. The current parent can produce dust each cycle. An '
    'empty cycle is normal.',
@@ -236,7 +236,7 @@ Q = [('fairies',
   ['Sylvan + Meadow → Kindle. Sylvan + Rime → Gloaming. Meadow + Rime → Glint.',
    'Meadow + Brine → Mire. Sylvan + Brine → Nocturne. Meadow + Rime → Cairn.',
    'Sylvan + Glint → Argent. Cairn + Glint → Prism.',
-   'Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The '
+   'Select the child under Offspring. Then run the child with a matching Sprite to collect its dust. The '
    'task accepts one listed dust.'],
   'The Species Book',
   {'id': 'valiermagic:fairy', 'damage': 1, 'nbt': {'FaeGenome:10': {'A:11': [9], 'B:11': [9]}}},
@@ -262,7 +262,7 @@ Q = [('fairies',
   'Collect dust from any art fairy.',
   ['Sylvan + Petal → Verdant. Kindle + Cairn → Ember. Glint + Gloaming → Star.',
    'Petal + Nocturne → Vital. Mire + Cairn → Ley. Gloaming + Nocturne → Hedge.',
-   'Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The '
+   'Select the child under Offspring. Then run the child with a matching Sprite to collect its dust. The '
    'task accepts one listed dust.'],
   'Art Fairies',
   {'id': 'valiermagic:fairy', 'damage': 1, 'nbt': {'FaeGenome:10': {'A:11': [15], 'B:11': [15]}}},
@@ -286,7 +286,7 @@ Q = [('fairies',
   'The High Fairies',
   'Collect Elder, Rune or Eclipse dust.',
   ['Verdant + Vital → Elder. Ley + Cairn → Rune. Star + Hedge → Eclipse.',
-   'Select the child above the arrow. Then run the child with a matching Sprite to collect its dust. The '
+   'Select the child under Offspring. Then run the child with a matching Sprite to collect its dust. The '
    'task accepts one listed dust.'],
   'Mutations',
   {'id': 'valiermagic:fairy', 'damage': 1, 'nbt': {'FaeGenome:10': {'A:11': [21], 'B:11': [21]}}},
@@ -396,7 +396,7 @@ Q = [('fairies',
   ['An ice diamond marks an Heir, a sprout marks a Sprite and a gold crown marks a Sovereign. Put a Meadow '
    'Heir in the upper left and a Meadow Sprite below. This uses one Sprite and crowns the Heir. Same species '
    'offers Keep only.',
-   'The icon above the arrow shows every child’s species. With different parents, left-click for next and '
+   'The picture under Offspring shows every child’s species. With different parents, left-click for next and '
    'right-click for previous. The first shown choice also works.',
    'Keep produces the Heir’s species. For two scarce parents, save matching dust for recovery. The machine '
    'remembers its selection if available.'],
@@ -498,7 +498,7 @@ WHY = {
     "mutation": ("Petal is the first species that no biome gives you, and Verdant and Vital both start from it.",
         "The child is not Petal: the target stood on Keep when life ended. Set it again on the next pair."),
     "commons": ("Each species has its own dust, and the high ones need several of these as parents.", 
-        "No such choice above the arrow: check that you have the two parents named in that line."),
+        "No such choice under Offspring: check that you have the two parents named in that line."),
     "art": ("Each art has a fairy, and its dust serves that art's recipes.",
         "A parent is missing: go back one step and keep two Sprites of every species you make."),
     "high": ("These are the top of the native family. Their dust is the rarest.",
