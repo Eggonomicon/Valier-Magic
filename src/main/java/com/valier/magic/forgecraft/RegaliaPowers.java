@@ -96,7 +96,7 @@ public final class RegaliaPowers {
                 age < 0 ? "-" : SET[age].spell(), wait, age < 0 ? 0 : SET[age].ember(), spell.getInteger("hits"),
                 left(now, spell.getLong("until"), 12));
             tell(p, "travel", state(p.getEntityData().hasKey(RegaliaMotion.STRIDE)),
-                p.getEntityData().hasKey(RegaliaMotion.ARM) ? "READY" : state(RegaliaMotion.flying(p) >= 0), chest < 0 ? 0 : SET[chest].fly(), RegaliaMotion.fuel(p, chest));
+                RegaliaMotion.flying(p) < 0 ? "OFF" : p.capabilities.isFlying ? "ON" : "READY", chest < 0 ? 0 : SET[chest].fly(), RegaliaMotion.fuel(p, chest));
             tell(p, "switches", state(!disabled(bits, PAIR)), left(now, saved.getLong("pair"), 32),
                 state(!disabled(bits, SWORD)), left(now, saved.getLong("blade"), 5),
                 state(!disabled(bits, PICK)), state(!disabled(bits, AXE)));
@@ -138,7 +138,7 @@ public final class RegaliaPowers {
         if (e.phase != TickEvent.Phase.END || !server(e.player)) return;
         EntityPlayer p = e.player;
         NBTTagCompound root = p.getEntityData();
-        if (!root.hasKey(SPELL) && !root.hasKey(RegaliaMotion.ARM) && !root.hasKey(RegaliaMotion.WING)
+        if (p.ticksExisted % RegaliaMotion.LOOK != 0 && !root.hasKey(SPELL) && !root.hasKey(RegaliaMotion.WING)
             && !root.hasKey(RegaliaMotion.STRIDE) && !root.hasKey(RegaliaMotion.SAFE)) return;
         long start = Cost.start();
         try {
@@ -169,7 +169,10 @@ public final class RegaliaPowers {
         if (dead) root.removeTag(RegaliaMotion.SAFE);
         if (sync) RegaliaControls.sync(p, mask(p));
     }
-    @SubscribeEvent public void login(PlayerEvent.PlayerLoggedInEvent e) { clear(e.player,true,false); }
+    @SubscribeEvent public void login(PlayerEvent.PlayerLoggedInEvent e) {
+        clear(e.player,true,false);
+        if (server(e.player)) RegaliaMotion.welcome(e.player, now(e.player));
+    }
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent e) { clear(e.player,false,false); }
     @SubscribeEvent
     public void clonePlayer(net.minecraftforge.event.entity.player.PlayerEvent.Clone e) {

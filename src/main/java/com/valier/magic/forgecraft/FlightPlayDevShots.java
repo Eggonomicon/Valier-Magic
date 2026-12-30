@@ -246,7 +246,7 @@ public final class FlightPlayDevShots implements DevClient.Shot {
                 now,
                 bill,
                 credit,
-                wing(p) != null && wing(p).getBoolean("parked")));
+                wing(p) != null && wing(p).getBoolean("up")));
         if (!"server".equals(side) || !strict) {
             if ("server".equals(side)) {
                 lastBill = bill;
@@ -269,7 +269,7 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         PlayerCapabilities c = p.capabilities;
         return String.format(
             Locale.ROOT,
-            "dim %d allow %b fly %b speed %.4f ground %b y %.1f credit %.2f due in %d parked %b",
+            "dim %d allow %b fly %b speed %.4f ground %b y %.1f credit %.2f due in %d airborne %b",
             p.dimension,
             c.allowFlying,
             c.isFlying,
@@ -278,7 +278,7 @@ public final class FlightPlayDevShots implements DevClient.Shot {
             p.posY,
             credit(p),
             bill(p) < 0 ? -1 : bill(p) - RegaliaPowers.now(p),
-            wing(p) != null && wing(p).getBoolean("parked"));
+            wing(p) != null && wing(p).getBoolean("up"));
     }
 
     private static String client(Minecraft mc) {
@@ -309,6 +309,12 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         if (ok) passed++;
         else failed.add(what);
         say((ok ? "PASS " : "FAIL ") + what);
+        if (!ok) try {
+            snap("then  ");
+            say("    screen " + client(() -> String.valueOf(Minecraft.getMinecraft().currentScreen)) + ", " + server(() -> player().getEntityData() + ", health " + player().getHealth() + " of " + player().getMaxHealth()));
+        } catch (Exception e) {
+            say("    " + e);
+        }
     }
 
     // ---- what the player does ------------------------------------------------------------------------------------------
@@ -339,7 +345,7 @@ public final class FlightPlayDevShots implements DevClient.Shot {
             RegaliaPowers.data(p, true)
                 .removeTag("aer" + age);
             ItemStack c = com.valier.magic.forgecraft.client.ForgeDevShots
-                .piece(2, age == 0 ? "Bronze" : com.valier.magic.confluence.rite.Workings.GT_MAT[age], "Steel", 2, 4, ItemLining.WOOL);
+                .piece(ForgedGear.CHEST, age == 0 ? "Bronze" : com.valier.magic.confluence.rite.Workings.GT_MAT[age], "Steel", 2, 4, ItemLining.WOOL);
             ForgedGear.setCut(c, Regalia.FIRST + age);
             for (int i = 0; i < 4; i++) p.inventory.armorInventory[i] = i == 2 ? c : null;
             if (fuel > 0) if (RegaliaRules.SET[age].aer() > 0) p.inventory.mainInventory[0] = aer(fuel);
@@ -351,6 +357,7 @@ public final class FlightPlayDevShots implements DevClient.Shot {
             p.inventoryContainer.detectAndSendChanges();
         });
         ticks(3);
+        check(server(() -> RegaliaMotion.chest(player())) == age && (fuel <= 0 || credit() >= Math.min(fuel, 90)), "dressed for it, " + credit() + " s of fuel");
     }
 
     /** The hotkey's packet, as the key sends it. */
@@ -359,12 +366,49 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         ticks(4);
     }
 
-    private void jump() throws Exception {
-        int k = Minecraft.getMinecraft().gameSettings.keyBindJump.getKeyCode();
+    private void hold(KeyBinding k, int n) throws Exception {
+        onClient(() -> KeyBinding.setKeyBindState(k.getKeyCode(), true));
+        ticks(n);
+        onClient(() -> KeyBinding.setKeyBindState(k.getKeyCode(), false));
+    }
+
+    /** Jump twice, quickly, on the real key: what starts and ends flight in creative. */
+    private void doubleTap() throws Exception {
+        KeyBinding k = Minecraft.getMinecraft().gameSettings.keyBindJump;
+        hold(k, 1);
+        ticks(1);
+        hold(k, 1);
+        ticks(4);
+    }
+
+    /** Down to the ground with the sneak key, as in creative. */
+    private boolean land() throws Exception {
+        int k = Minecraft.getMinecraft().gameSettings.keyBindSneak.getKeyCode();
         onClient(() -> KeyBinding.setKeyBindState(k, true));
-        ticks(3);
+        for (int i = 0; i < 400 && !client(() -> Minecraft.getMinecraft().thePlayer.onGround); i++) ticks(1);
         onClient(() -> KeyBinding.setKeyBindState(k, false));
         ticks(4);
+        return server(() -> player().onGround);
+    }
+
+    /** Allowed to fly on both sides, and not doing it. */
+    private boolean ready(int age) throws Exception {
+        float f = RegaliaRules.flySpeed(age);
+        return server(() -> {
+            PlayerCapabilities c = player().capabilities;
+            return RegaliaMotion.flying(player()) == age && c.allowFlying && !c.isFlying && c.getFlySpeed() == f;
+        }) && client(() -> {
+            PlayerCapabilities c = Minecraft.getMinecraft().thePlayer.capabilities;
+            return c.allowFlying && !c.isFlying && Math.abs(c.getFlySpeed() - f) < 1e-6;
+        });
+    }
+
+    private boolean soon(int age) throws Exception {
+        for (int i = 0; i < 160; i++) {
+            if (ready(age)) return true;
+            ticks(1);
+        }
+        return false;
     }
 
     private void rise(int n) throws Exception {
@@ -385,16 +429,13 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         });
     }
 
-    /** Off the ground, flying on Regalia. */
+    /** Off the ground, flying on Regalia, by a double tap alone. */
     private boolean fly() throws Exception {
         if (server(() -> RegaliaMotion.flying(player()) >= 0 && player().capabilities.isFlying)) return true;
-        if (server(() -> wing(player()) != null || player().getEntityData()
-            .hasKey(RegaliaMotion.ARM))) flightKey();
-        for (int i = 0; i < 60 && !client(() -> Minecraft.getMinecraft().thePlayer.onGround); i++) ticks(1);
-        flightKey();
-        jump();
+        soon(ageNow);
+        doubleTap();
         rise(6);
-        return server(() -> RegaliaMotion.flying(player()) >= 0 && player().capabilities.isFlying);
+        return aloft(ageNow);
     }
 
     private boolean arrived(int dim) throws Exception {
@@ -471,7 +512,7 @@ public final class FlightPlayDevShots implements DevClient.Shot {
     private void script() {
         File dir = Minecraft.getMinecraft().mcDataDir;
         try (PrintWriter a = new PrintWriter(new File(dir, "flight-play.csv"), "UTF-8"); PrintWriter b = new PrintWriter(new File(dir, "flight-play.txt"), "UTF-8")) {
-            a.println("tick,side,dim,allowFlying,isFlying,flySpeed,onGround,y,now,bill,credit_seconds,parked");
+            a.println("tick,side,dim,allowFlying,isFlying,flySpeed,onGround,y,now,bill,credit_seconds,airborne");
             out = b;
             csv = a;
             try {
@@ -503,9 +544,20 @@ public final class FlightPlayDevShots implements DevClient.Shot {
             .displayGuiScreen(null));
         say("survival: " + server(() -> server(player())));
         check(server(() -> !player().capabilities.isCreativeMode && !player().capabilities.allowFlying), "a survival player on a real client");
+        if (Boolean.getBoolean("valiermagic.late") || System.getenv("VALIER_LATE") != null) {
+            portals();
+            denied();
+            endings();
+            return;
+        }
         if (phial() != null) flights(ForgeAges.STEAM, 6, "Steam, Aer phials");
         else check(false, "Thaumcraft is here for the Aer phials");
         flights(ForgeAges.EV, 400, "EV, Ember");
+        say("== The fastest");
+        equip(ForgeAges.UXV, 400);
+        check(fly(), "UXV: flying");
+        hover("UXV");
+        pace("UXV", ForgeAges.UXV);
         portals();
         denied();
         endings();
@@ -515,12 +567,28 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         say("== " + name);
         equip(age, fuel);
         double had = credit();
-        flightKey();
-        check(server(() -> player().getEntityData()
-            .hasKey(RegaliaMotion.ARM)) && credit() == had, name + ": the key on the ground only gets ready, at no cost");
-        jump();
+        boolean ready = soon(age);
+        ticks(60);
+        check(ready && ready(age) && credit() == had, name + ": worn with fuel it may fly, without any key; three seconds on the ground cost nothing");
+        doubleTap();
         rise(8);
-        check(aloft(age), name + ": a jump lifts off");
+        check(aloft(age), name + ": a double tap of jump lifts off, as in creative");
+        hover(name);
+        pace(name, age);
+        had = credit();
+        boolean down = land();
+        boolean rests = ready(age);
+        double rested = credit();
+        ticks(60);
+        check(down && rests && ready(age) && credit() == rested, name + ": down with sneak it has landed, stays ready, and three more seconds cost nothing");
+        doubleTap();
+        rise(12);
+        check(aloft(age), name + ": and a double tap flies again");
+        doubleTap();
+        boolean falls = ready(age);
+        doubleTap();
+        ticks(2);
+        check(falls && aloft(age), name + ": a double tap in the air lets go, another catches the fall");
         strict = true;
         odd.clear();
         charges = 0;
@@ -551,8 +619,40 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         check(odd.isEmpty() && charges > 5, name + ": every second was paid once, on its deadline, through all crossings (" + charges + " payments" + (odd.isEmpty() ? "" : "; " + odd) + ")");
         strict = false;
         flightKey();
-        check(grounded(), name + ": the key turns it off, and the usual speed is back");
-        ticks(40);
+        check(grounded(), name + ": the key switches it off, and the usual speed is back");
+        ticks(60);
+        check(grounded(), name + ": it stays off");
+        flightKey();
+        check(ready(age), name + ": the key again, and it is ready");
+    }
+
+    /** No keys: it stays where it is, as in creative; it neither sinks nor glides. */
+    private void hover(String name) throws Exception {
+        ticks(30); // what is left of the climb runs out
+        double[] a = where();
+        ticks(60);
+        double[] b = where();
+        check(Math.abs(a[1] - b[1]) < 0.01 && Math.hypot(a[0] - b[0], a[2] - b[2]) < 0.01, String.format(Locale.ROOT, "%s: hovers on the spot for three seconds (moved %.4f up or down, %.4f sideways)", name, b[1] - a[1], Math.hypot(a[0] - b[0], a[2] - b[2])));
+    }
+
+    private double[] where() throws Exception {
+        return client(() -> new double[] { Minecraft.getMinecraft().thePlayer.posX, Minecraft.getMinecraft().thePlayer.posY, Minecraft.getMinecraft().thePlayer.posZ });
+    }
+
+    /** Forward for two seconds, then over one: its speed beside creative's 0.05 (10.9 blocks a second). */
+    private void pace(String name, int age) throws Exception {
+        onServer(() -> player().playerNetServerHandler.setPlayerLocation(x + 0.5, y + 30, z + 0.5, 0, 0));
+        ticks(10);
+        int k = Minecraft.getMinecraft().gameSettings.keyBindForward.getKeyCode();
+        onClient(() -> KeyBinding.setKeyBindState(k, true));
+        ticks(60);
+        double[] v = client(() -> new double[] { Minecraft.getMinecraft().thePlayer.posX - Minecraft.getMinecraft().thePlayer.prevPosX, Minecraft.getMinecraft().thePlayer.posZ - Minecraft.getMinecraft().thePlayer.prevPosZ });
+        onClient(() -> KeyBinding.setKeyBindState(k, false));
+        double got = Math.hypot(v[0], v[1]) * 20, want = 0.98 * RegaliaRules.flySpeed(age) / (1 - 0.91) * 20;
+        boolean still = aloft(age);
+        onServer(() -> player().playerNetServerHandler.setPlayerLocation(x + 0.5, y + 8, z + 0.5, 0, 0));
+        ticks(20);
+        check(still && Math.abs(got - want) < want * 0.03, String.format(Locale.ROOT, "%s: %.2f blocks a second forward (%d%% of creative's %.2f)", name, got, RegaliaRules.SET[age].fly(), 0.98 * 0.05 / 0.09 * 20));
     }
 
     /** Real portal blocks: the Nether's, the End's, and the End's way out with its credits. */
@@ -580,23 +680,24 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         });
         snap("after ");
         solid("the End portal", there);
-        rise(5);
+        fly();
         double had = credit();
         snap("before");
         onServer(() -> {
             EntityPlayerMP p = player();
             p.timeUntilPortal = 0;
+            net.minecraft.block.BlockEndPortal.field_149948_a = true; // as the dragon does; or the block goes at once
             int a = (int) Math.floor(p.posX), b = (int) Math.floor(p.boundingBox.minY), c = (int) Math.floor(p.posZ);
-            p.worldObj.setBlock(a, b, c, Blocks.end_portal, 0, 2);
+            for (int i = 0; i < 2; i++) p.worldObj.setBlock(a, b + i, c, Blocks.end_portal, 0, 2);
+            net.minecraft.block.BlockEndPortal.field_149948_a = false;
         });
-        boolean credits = false;
-        for (int i = 0; i < 100 && !credits; i++) {
+        boolean credits = false; // that screen stops a single player's server, so only the client is asked
+        for (int i = 0; i < 200 && !credits; i++) {
             credits = client(() -> Minecraft.getMinecraft().currentScreen instanceof net.minecraft.client.gui.GuiWinGame);
-            ticks(1);
+            Thread.sleep(50);
         }
         check(credits, "the way out of the End shows its credits");
-        ticks(30);
-        double shown = credit();
+        for (int i = 0; i < 60; i++) onClient(() -> {});
         onClient(() -> { // what Escape does there
             Minecraft mc = Minecraft.getMinecraft();
             mc.thePlayer.sendQueue.addToSendQueue(new C16PacketClientStatus(C16PacketClientStatus.EnumState.PERFORM_RESPAWN));
@@ -605,45 +706,41 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         there = arrived(0);
         ticks(5);
         snap("after ");
-        say("    credit " + had + " before, " + shown + " while the credits ran, " + credit() + " after");
+        say("    credit " + had + " before, " + credit() + " after");
         solid("the credits, back home as a new player entity", there);
-        flightKey();
-        ticks(20);
     }
 
-    /** Arrived: flying if in the air; on the ground, ready for one jump without the key. */
+    /** Arrived: still flying if in the air; on the ground, ready, and up again with a double tap. */
     private void solid(String what, boolean there) throws Exception {
         ticks(6);
         boolean ground = server(() -> player().onGround);
         if (ground) {
-            boolean ready = server(() -> wing(player()) != null && player().capabilities.allowFlying && !player().capabilities.isFlying);
-            jump();
-            ticks(3);
-            check(there && ready && aloft(ForgeAges.EV), what + ": a solid exit, ready there, and one jump flies again without the key");
+            boolean ready = soon(ForgeAges.EV);
+            double had = credit();
+            doubleTap();
+            rise(4);
+            boolean up = aloft(ForgeAges.EV);
+            check(there && ready && up && had - credit() <= 2, what + ": a solid exit, ready there, and a double tap flies on (" + there + ready + up + ", " + (had - credit()) + " s paid)");
         } else check(there && aloft(ForgeAges.EV), what + ": still flying");
     }
 
     private void denied() throws Exception {
         say("== Refusals");
         equip(ForgeAges.EV, 500);
-        // a launch asked for but not begun doesn't go through
-        for (int i = 0; i < 80 && !server(() -> player().onGround); i++) ticks(1);
+        // on foot through a portal: ready there too, at no cost
+        land();
         onServer(() -> {
             WorldServer w = MinecraftServer.getServer()
                 .worldServerForDimension(-1);
             for (int i = -2; i <= 2; i++) for (int k = -2; k <= 2; k++) w.setBlock(i, 88, k, Blocks.obsidian, 0, 2);
         });
         clear(-1, 0.5, 92, 0.5);
+        soon(ForgeAges.EV);
         double had = credit();
-        flightKey();
-        boolean armed = server(() -> player().getEntityData()
-            .hasKey(RegaliaMotion.ARM));
         air(-1, 0.5, 89, 0.5);
         arrived(-1);
-        ticks(8);
-        jump();
-        check(armed && server(() -> wing(player()) == null && !player().getEntityData()
-            .hasKey(RegaliaMotion.ARM)) && grounded() && credit() == had, "a launch still waiting for its jump does not cross, and costs nothing");
+        ticks(40);
+        check(ready(ForgeAges.EV) && credit() == had, "on foot into the Nether: ready there, not flying, and nothing was paid (" + ready(ForgeAges.EV) + ", " + (had - credit()) + " s paid)");
         air(0, x + 0.5, y, z + 0.5);
         arrived(0);
         ticks(20);
@@ -667,8 +764,7 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         double at = credit();
         check(grounded() && before - at <= 1, "its veto in mid-air ends the flight before the next payment");
         veto = false;
-        ticks(45);
-        check(grounded() && credit() == at, "allowing it again starts nothing by itself, and takes nothing");
+        check(soon(ForgeAges.EV) && credit() == at, "allowed again it is ready, doesn't start by itself, and takes nothing");
         air(0, x + 0.5, y, z + 0.5);
         arrived(0);
         ticks(20);
@@ -679,9 +775,9 @@ public final class FlightPlayDevShots implements DevClient.Shot {
             player().sendPlayerAbilities();
         });
         double was = credit();
-        ticks(45);
-        check(grounded() && credit() == was, "a permission taken away by something else is not taken back, or paid for");
-        ticks(20);
+        ticks(80);
+        check(grounded() && credit() == was, "a permission taken away by something else is not fought over, or paid for (" + grounded() + ", " + (was - credit()) + " s paid)");
+        check(soon(ForgeAges.EV) && credit() == was, "five seconds later it is ready again");
     }
 
     private void refuse(String what, int dim) throws Exception {
@@ -694,13 +790,12 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         arrived(dim);
         snap("after ");
         check(grounded() && credit() == had, what + " ends the flight on arrival, with no charge");
-        flightKey();
-        check(grounded() && credit() == had && server(() -> !player().getEntityData()
-            .hasKey(RegaliaMotion.ARM)), what + ": the key does nothing there, at no cost");
+        doubleTap();
+        ticks(20);
+        check(grounded() && credit() == had, what + ": a double tap does nothing there, at no cost");
         air(0, x + 0.5, y + 6, z + 0.5);
         arrived(0);
-        ticks(30);
-        check(grounded() && credit() == had, what + ": back home nothing starts by itself");
+        check(soon(ForgeAges.EV) && credit() == had, what + ": back home it is ready, and nothing starts by itself");
     }
 
     /** What ends it besides a dimension. */
@@ -723,7 +818,9 @@ public final class FlightPlayDevShots implements DevClient.Shot {
             player().mountEntity(c);
         });
         ticks(6);
-        check(server(() -> RegaliaMotion.flying(player()) < 0 && !player().capabilities.allowFlying), "getting into a cart");
+        double paid = credit();
+        ticks(45);
+        check(server(() -> !player().capabilities.isFlying) && credit() == paid, "getting into a cart ends the flight and its cost");
         onServer(() -> {
             net.minecraft.entity.Entity c = player().ridingEntity;
             player().mountEntity(null);
@@ -735,15 +832,19 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         onServer(() -> player().setGameType(WorldSettings.GameType.CREATIVE));
         ticks(6);
         check(server(() -> RegaliaMotion.flying(player()) < 0 && player().capabilities.allowFlying && Math.abs(player().capabilities.getFlySpeed() - 0.05f) < 1e-6), "creative takes over and keeps its own flight and speed");
-        onServer(() -> player().setGameType(WorldSettings.GameType.SURVIVAL));
-        ticks(40);
-        double had = credit();
+        onServer(() -> {
+            player().inventory.armorInventory[2] = null;
+            player().setGameType(WorldSettings.GameType.SURVIVAL);
+        });
+        ticks(20);
         onServer(() -> {
             player().capabilities.allowFlying = true;
             player().sendPlayerAbilities();
         });
-        ticks(3);
-        flightKey();
+        equip(ForgeAges.EV, 500);
+        double had = credit();
+        doubleTap();
+        ticks(30);
         check(server(() -> RegaliaMotion.flying(player()) < 0 && player().capabilities.allowFlying) && credit() == had, "someone else's permission is left alone, at no cost");
         onServer(() -> {
             player().capabilities.allowFlying = player().capabilities.isFlying = false;
@@ -769,8 +870,9 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         for (int i = 0; i < 1200 && !client(() -> Minecraft.getMinecraft().thePlayer != null && Minecraft.getMinecraft().theWorld != null && Minecraft.getMinecraft().currentScreen == null); i++) Thread.sleep(50);
         ticks(20);
         snap("after ");
-        check(grounded() && server(() -> !player().capabilities.isCreativeMode), "leaving the world and coming back");
-        ticks(40);
+        boolean down = server(() -> !player().capabilities.isCreativeMode && !player().capabilities.isFlying), up = soon(ForgeAges.EV);
+        float hurt = server(() -> player().getMaxHealth() - player().getHealth());
+        check(down && up && hurt == 0, "leaving the world in mid-air and coming back: a soft landing, and ready (" + down + up + ", " + hurt + " hurt)");
         // death
         check(fly(), "flying");
         onServer(() -> {
@@ -787,6 +889,6 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         ticks(30);
         snap("after ");
         check(dead && grounded() && server(() -> player().isEntityAlive() && !player().getEntityData()
-            .hasKey("VMRegaliaEndReturn")), "death, and nothing flies after the respawn");
+            .hasKey("VMRegaliaEndReturn")), "death, and nothing flies after the respawn without the chestplate");
     }
 }

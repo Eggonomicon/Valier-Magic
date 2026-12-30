@@ -12,14 +12,21 @@ import net.minecraft.entity.player.PlayerCapabilities;
 import net.minecraft.nbt.NBTTagCompound;
 import com.valier.magic.energy.ember.EmberItems;
 
-/** Only our own lease can change a capability. A purchased second includes hovering or idling. */
+/**
+ * Flight as in creative: while the chestpiece is worn, fuelled and switched on, its wearer may fly. Double-tap jump takes
+ * off and stops, landing stops too. Seconds in the air are paid in advance; the ground is free. Only our own lease
+ * ({@link #WING}) can change a capability.
+ */
 final class RegaliaMotion {
-    static final String ARM = "VMRegaliaReady", WING = "VMRegaliaWing", STRIDE = "VMRegaliaStride", SAFE = "VMRegaliaLanding";
-    private static final String RETURN = "VMRegaliaEndReturn";
+    static final String WING = "VMRegaliaWing", STRIDE = "VMRegaliaStride", SAFE = "VMRegaliaLanding";
+    private static final String RETURN = "VMRegaliaEndReturn", HOLD = "VMRegaliaHold", HINT = "VMRegaliaHint", OFF = "wingsOff";
+    /** Ticks between looks at an unleased chestpiece; between looks for fuel; and after another mod took the permission. */
+    static final int LOOK = 10, REFUEL = 40, YIELD = 100;
     private static final UUID SPEED = UUID.fromString("1af2122d-88e0-437e-9591-808d5229ce7d");
     private RegaliaMotion() {}
 
     static int chest(EntityPlayer p) { return RegaliaEligibility.armour(p.inventory.armorInventory[2], 2); }
+    /** The age whose chestpiece holds the permission now, in the air or not; -1 without one. */
     static int flying(EntityPlayer p) {
         if (!p.getEntityData().hasKey(WING, 10)) return -1;
         return p.getEntityData().getCompoundTag(WING).getInteger("tier") - 1;
@@ -56,46 +63,61 @@ final class RegaliaMotion {
         data(p, true).setInteger(key, left);
         return true;
     }
+    private static boolean fuelled(EntityPlayer p, int age) {
+        School s = SET[age];
+        if (s.burn() > 0) return EmberItems.take(p, s.burn(), true);
+        return credit(age, data(p, false).getInteger("aer" + age), false) >= 0 || RegaliaAer.has(p);
+    }
+
+    /** The key switches the wings off, or on again; they are on from the start and stay as set. */
     static void toggleFlight(EntityPlayer p, long now) {
-        if (p.getEntityData().hasKey(ARM) || p.getEntityData().hasKey(WING)) {
+        NBTTagCompound root = p.getEntityData();
+        if (!data(p, false).getBoolean(OFF)) {
+            data(p, true).setBoolean(OFF, true);
             stopFlight(p, now);
             tell(p, "land");
             return;
         }
+        data(p, true).removeTag(OFF);
+        root.removeTag(HOLD);
+        root.removeTag(HINT);
         int age = chest(p);
+        if (age < 0) tell(p, "chest");
+        else if (RegaliaFlightPolicy.blocked(p)) tell(p, "grounded");
+        else if (!flightAllowed(age, true, true, p.capabilities.allowFlying || external(p))) tell(p, "other");
+        else offer(p, now);
+    }
+
+    /** Lets the wearer fly, if everything is there for it. Costs nothing until they do. */
+    private static void offer(EntityPlayer p, long now) {
+        NBTTagCompound root = p.getEntityData();
         PlayerCapabilities c = p.capabilities;
-        if (RegaliaFlightPolicy.blocked(p)) {
-            tell(p, "grounded");
+        if (c.allowFlying || external(p) || !active(p) || left(now, root.getLong(HOLD), 5) > 0) return;
+        int age = chest(p);
+        if (age < 0) {
+            root.removeTag(HINT);
             return;
         }
-        if (!flightAllowed(age, canLaunch(p), age >= 0, c.allowFlying || c.isFlying || external(p))) {
-            tell(p, age < 0 ? "chest" : !canLaunch(p) ? "position" : "other");
+        if (data(p, false).getBoolean(OFF) || RegaliaFlightPolicy.blocked(p)) return;
+        if (!fuelled(p, age)) {
+            root.setLong(HOLD, now + REFUEL);
+            if (root.getInteger(HINT) == age + 1) return; // told once for each chestpiece put on
+            root.setInteger(HINT, age + 1);
+            tell(p, SET[age].aer() > 0 ? "phial" : "jar", SET[age].burn());
             return;
         }
-        if (p.onGround) {
-            // A grounded 1.7 client drops isFlying. Reserve nothing until the actual jump.
-            NBTTagCompound arm = new NBTTagCompound();
-            arm.setInteger("tier", age + 1);
-            arm.setInteger("dimension", p.dimension);
-            arm.setLong("until", now + 100);
-            p.getEntityData().setTag(ARM, arm);
-            tell(p, "ready");
-            return;
-        }
-        if (!pay(p, age)) { tell(p, SET[age].aer() > 0 ? "phial" : "jar", SET[age].burn()); return; }
+        root.removeTag(HOLD);
+        root.setInteger(HINT, age + 1);
         NBTTagCompound grant = new NBTTagCompound();
         grant.setInteger("tier", age + 1);
         grant.setInteger("dimension", p.dimension);
         grant.setFloat("previous", c.getFlySpeed());
-        grant.setLong("bill", now + 20);
-        p.getEntityData().setTag(WING, grant);
-        p.getEntityData().removeTag(SAFE);
-        c.allowFlying = c.isFlying = true;
+        grant.setLong("bill", now);
+        root.setTag(WING, grant);
+        c.allowFlying = true;
         speed(c, flySpeed(age));
-        p.fallDistance = 0;
         p.sendPlayerAbilities();
-        RegaliaSignals.cast(p, age, 0);
-        tell(p, "air", SET[age].fly(), fuel(p, age));
+        tell(p, "ready", SET[age].fly(), fuel(p, age));
     }
     static String fuel(EntityPlayer p, int age) {
         if (age < 0) return "-";
@@ -111,7 +133,6 @@ final class RegaliaMotion {
     }
     static void stopFlight(EntityPlayer p, long now) {
         NBTTagCompound root = p.getEntityData();
-        root.removeTag(ARM);
         if (!root.hasKey(WING, 10)) { root.removeTag(WING); return; }
         NBTTagCompound grant = root.getCompoundTag(WING);
         int age = flying(p);
@@ -123,50 +144,31 @@ final class RegaliaMotion {
         if (!p.isDead) p.sendPlayerAbilities();
     }
 
-    // The End exit creates a new player. Carry only the active, paid flight of a non-death clone.
-    // Do not use PlayerPersisted for this transfer. The one-shot record is consumed on respawn.
+    /** The End's exit makes a new player: what they have paid for goes along (not after a death). */
     static void prepareReturn(EntityPlayer original, EntityPlayer next, boolean death) {
         NBTTagCompound dst = next.getEntityData();
         dst.removeTag(RETURN);
-        if (death || !server(original) || external(original) || !original.capabilities.allowFlying) return;
-        int age = flying(original);
-        if (age < 0 || age >= COUNT || age != chest(original)) return;
-        NBTTagCompound old = original.getEntityData().getCompoundTag(WING);
-        if ((!original.capabilities.isFlying && !old.getBoolean("parked")) || !old.hasKey("bill", 4)) return;
-        dst.setTag(RETURN, old.copy());
+        if (death || !server(original) || !original.getEntityData().hasKey(WING, 10)) return;
+        dst.setLong(RETURN, original.getEntityData().getCompoundTag(WING).getLong("bill"));
     }
 
     static void finishReturn(EntityPlayer p, long time) {
         NBTTagCompound root = p.getEntityData();
-        if (!root.hasKey(RETURN, 10)) return;
-        NBTTagCompound grant = root.getCompoundTag(RETURN);
+        long bill = root.getLong(RETURN);
         root.removeTag(RETURN);
-        int age = grant.getInteger("tier") - 1;
-        PlayerCapabilities c = p.capabilities;
-        if (!active(p) || external(p) || c.allowFlying || c.isFlying || !canLaunch(p)
-            || age < 0 || age >= COUNT || age != chest(p) || !grant.hasKey("bill", 4)
-            || grant.getLong("bill") > time + 20) return;
-        if (RegaliaFlightPolicy.blocked(p)) {
-            protectLanding(p, time);
-            tell(p, "grounded");
-            return;
-        }
-        grant.setFloat("previous", c.getFlySpeed());
-        root.setTag(WING, grant);
-        arrive(p, grant, age, time);
+        offer(p, time);
+        if (root.hasKey(WING, 10) && bill > time && bill <= time + 20) root.getCompoundTag(WING).setLong("bill", bill);
     }
 
+    /** Through a portal: whoever flies goes on flying, on the second already paid for. */
     static void travel(EntityPlayer p, int from, int to, long time) {
         NBTTagCompound root = p.getEntityData();
-        root.removeTag(ARM); // Waiting to jump is not paid flight.
-        if (!root.hasKey(WING, 10)) return;
+        if (!root.hasKey(WING, 10) || p.dimension != to) return;
         NBTTagCompound grant = root.getCompoundTag(WING);
         int age = flying(p);
-        if (p.dimension != to) return; // stale event
         if (grant.getInteger("dimension") == to && from != to) return; // already handled
-        if (grant.getInteger("dimension") != from || !active(p) || external(p) || !canLaunch(p)
-            || age < 0 || age >= COUNT || age != chest(p) || !p.capabilities.allowFlying
-            || !grant.hasKey("bill", 4) || grant.getLong("bill") > time + 20) {
+        if (grant.getInteger("dimension") != from || !active(p) || external(p) || age < 0 || age >= COUNT || age != chest(p)
+            || !p.capabilities.allowFlying) {
             stopFlight(p, time);
             return;
         }
@@ -175,21 +177,19 @@ final class RegaliaMotion {
             tell(p, "grounded");
             return;
         }
-        arrive(p, grant, age, time);
+        grant.setInteger("dimension", to);
+        if (p.onGround) p.capabilities.isFlying = false;
+        speed(p.capabilities, flySpeed(age));
+        root.removeTag(SAFE);
+        p.fallDistance = 0;
+        p.sendPlayerAbilities(); // the client has a new player, who knows nothing of it
     }
 
-    private static void arrive(EntityPlayer p, NBTTagCompound grant, int age, long time) {
-        grant.setInteger("dimension", p.dimension);
-        // A transfer never restarts the paid second. If it expired, pay just the next one.
-        if (!renew(p, grant, age, time)) return;
-        grant.setLong("arrival", time + 20);
-        grant.setBoolean("parked", p.onGround);
-        p.capabilities.allowFlying = true;
-        p.capabilities.isFlying = !p.onGround;
-        speed(p.capabilities, flySpeed(age));
-        p.getEntityData().removeTag(SAFE);
+    /** Left the world in the air: the way down waits for them, however long it took to come back. */
+    static void welcome(EntityPlayer p, long now) {
+        if (!p.getEntityData().hasKey(SAFE)) return;
+        p.getEntityData().setLong(SAFE, now + 200);
         p.fallDistance = 0;
-        p.sendPlayerAbilities();
     }
 
     private static void protectLanding(EntityPlayer p, long now) {
@@ -200,9 +200,12 @@ final class RegaliaMotion {
     }
 
     private static boolean renew(EntityPlayer p, NBTTagCompound grant, int age, long now) {
-        if (now < grant.getLong("bill")) return true;
+        long due = grant.getLong("bill");
+        if (now < due && due <= now + 20) return true;
         if (!pay(p, age)) {
             stopFlight(p, now);
+            p.getEntityData().setLong(HOLD, now + REFUEL);
+            p.getEntityData().setInteger(HINT, age + 1);
             tell(p, SET[age].aer() > 0 ? "emptyAer" : "emptyJar");
             return false;
         }
@@ -230,51 +233,47 @@ final class RegaliaMotion {
     }
     static void tick(EntityPlayer p, long now) {
         NBTTagCompound root = p.getEntityData();
-        if (root.hasKey(SAFE) && (p.onGround || left(now, root.getLong(SAFE), 10) == 0)) root.removeTag(SAFE);
+        if (root.hasKey(SAFE) && (p.onGround && p.ticksExisted > 40 || left(now, root.getLong(SAFE), 10) == 0)) root.removeTag(SAFE);
         if (root.hasKey(STRIDE) && (!active(p) || !full(counts(p), root.getInteger(STRIDE) - 1))) stopStep(p);
-        if (root.hasKey(ARM) && !root.hasKey(ARM, 10)) root.removeTag(ARM);
-        // Respect a new veto while waiting to jump or flying, before any further charge.
-        if ((root.hasKey(ARM, 10) || root.hasKey(WING, 10)) && RegaliaFlightPolicy.blocked(p)) {
+        if (!root.hasKey(WING, 10)) {
+            root.removeTag(WING);
+            if (p.ticksExisted % LOOK == 0) offer(p, now);
+            return;
+        }
+        PlayerCapabilities c = p.capabilities;
+        if (!c.isFlying && p.ticksExisted % LOOK != 0) return; // nothing to pay for on the ground
+        NBTTagCompound grant = root.getCompoundTag(WING);
+        int age = flying(p);
+        if (RegaliaFlightPolicy.blocked(p)) {
             stopFlight(p, now);
             if (active(p)) tell(p, "grounded");
             return;
         }
-        if (root.hasKey(ARM, 10)) {
-            NBTTagCompound arm = root.getCompoundTag(ARM);
-            if (!active(p) || !canLaunch(p) || arm.getInteger("dimension") != p.dimension
-                || left(now, arm.getLong("until"), 5) == 0
-                || arm.getInteger("tier") != chest(p) + 1 || p.capabilities.allowFlying) {
-                root.removeTag(ARM);
-                if (active(p)) tell(p, "cancel");
-            } else if (!p.onGround) {
-                root.removeTag(ARM);
-                toggleFlight(p, now);
-            }
+        // Withdrawn or changed by something else: leave it to them for a while.
+        boolean taken = !c.allowFlying || age >= 0 && age < COUNT && c.getFlySpeed() != flySpeed(age);
+        if (taken || !active(p) || external(p) || age < 0 || age >= COUNT || age != chest(p) || grant.getInteger("dimension") != p.dimension) {
+            if (taken && !external(p)) root.setLong(HOLD, now + YIELD);
+            stopFlight(p, now);
             return;
         }
-        if (!root.hasKey(WING, 10)) { root.removeTag(WING); return; }
-        int age = flying(p);
-        PlayerCapabilities c = p.capabilities;
-        NBTTagCompound grant = root.getCompoundTag(WING);
-        long due = grant.getLong("bill");
-        // On solid portal exits the client lands automatically. Remain ready for the first jump,
-        // without fighting manual shutdown or a provider withdrawing permission.
-        if (p.onGround && left(now, grant.getLong("arrival"), 1) > 0) grant.setBoolean("parked", true);
-        boolean parked = grant.getBoolean("parked");
-        if (!active(p) || !canLaunch(p) || grant.getInteger("dimension") != p.dimension || external(p)
-            || age < 0 || age >= COUNT || age != chest(p) || !c.allowFlying || (!c.isFlying && !parked)
-            || c.getFlySpeed() != flySpeed(age) || due > now + 20) {
-            stopFlight(p, now);
-            if (active(p)) tell(p, "land");
+        if (!c.isFlying) {
+            grant.removeTag("up");
+            // Fuel thrown away on the ground takes the permission along, and with it the soft landings.
+            if (p.ticksExisted % (LOOK * 10) == 0 && !fuelled(p, age)) stopFlight(p, now);
+            return;
+        }
+        if (!canLaunch(p)) { // in a cart or in bed
+            c.isFlying = false;
+            p.sendPlayerAbilities();
             return;
         }
         if (!renew(p, grant, age, now)) return;
-        if (parked && !p.onGround) {
-            grant.removeTag("parked");
-            grant.removeTag("arrival");
-            c.isFlying = true;
-            p.fallDistance = 0;
-            p.sendPlayerAbilities();
+        p.fallDistance = 0;
+        if (grant.getBoolean("up")) return;
+        grant.setBoolean("up", true);
+        if (now - grant.getLong("cue") >= 100 || !grant.hasKey("cue")) {
+            grant.setLong("cue", now);
+            RegaliaSignals.cast(p, age, 0);
         }
     }
 }

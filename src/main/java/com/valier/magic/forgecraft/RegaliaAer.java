@@ -16,7 +16,12 @@ public final class RegaliaAer {
 
     public static boolean take(EntityPlayer player) {
         if (player == null || player.worldObj == null || player.worldObj.isRemote || player.isDead) return false;
-        return exchange(player.inventory, GameRegistry.findItem("Thaumcraft", "ItemEssence"));
+        return exchange(player.inventory, GameRegistry.findItem("Thaumcraft", "ItemEssence"), false);
+    }
+
+    /** Whether {@link #take} would find a full phial and room for the empty one. */
+    static boolean has(EntityPlayer player) {
+        return exchange(player.inventory, GameRegistry.findItem("Thaumcraft", "ItemEssence"), true);
     }
 
     // The 4.2.3.5 phial stores one compound in Aspects, with a string key and an integer amount.
@@ -32,6 +37,10 @@ public final class RegaliaAer {
 
     /** Reserve a destination before spending. The cursor, armour, offhand and accessory slots are never storage. */
     static boolean exchange(InventoryPlayer inventory, Item phial) {
+        return exchange(inventory, phial, false);
+    }
+
+    private static boolean exchange(InventoryPlayer inventory, Item phial, boolean look) {
         if (phial == null || inventory == null || inventory.mainInventory == null) return false;
         ItemStack[] slots = inventory.mainInventory;
         int empty = -1, merge = -1, source = -1;
@@ -50,6 +59,7 @@ public final class RegaliaAer {
             } else if (fullAer(stack)) {
                 // A singleton creates its own space even if a larger stack came first in a full inventory.
                 if (stack.stackSize == 1) {
+                    if (look) return true;
                     slots[i] = new ItemStack(phial, 1, 0);
                     inventory.markDirty();
                     return true;
@@ -58,6 +68,7 @@ public final class RegaliaAer {
             }
         }
         if (source < 0 || (merge < 0 && empty < 0)) return false;
+        if (look) return true;
         // No insertion, event or drop callback can fail halfway through the exchange.
         if (merge >= 0) slots[merge].stackSize++;
         else slots[empty] = new ItemStack(phial, 1, 0);

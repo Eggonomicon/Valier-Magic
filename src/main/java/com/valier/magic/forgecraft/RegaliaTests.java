@@ -150,72 +150,123 @@ final class RegaliaTests extends ForgeTests.Base {
         tick();
     }
 
+    /** Half a second later: it looks at the chestpiece again. */
+    private void look() {
+        me.ticksExisted = 100;
+        me.getEntityData()
+            .removeTag("VMRegaliaHold");
+        tick();
+    }
+
+    /** What the client's double tap sends, as the server takes it. */
+    private void tap() {
+        me.capabilities.isFlying = !me.capabilities.isFlying && me.capabilities.allowFlying;
+        me.onGround = false;
+        me.ticksExisted = 101;
+        tick();
+    }
+
+    private boolean may() {
+        return RegaliaMotion.flying(me) >= 0 && me.capabilities.allowFlying;
+    }
+
+    /** Off with the chestpiece, and nothing left of an earlier flight. */
+    private void bare() {
+        wear(null);
+        look();
+        me.capabilities.allowFlying = me.capabilities.isFlying = false;
+        for (String k : new String[] { RegaliaMotion.SAFE, "VMRegaliaHold", "VMRegaliaHint" }) me.getEntityData()
+            .removeTag(k);
+        RegaliaPowers.data(me, true)
+            .removeTag("wingsOff");
+        bag();
+    }
+
+    private int banked() {
+        return RegaliaPowers.data(me, false)
+            .getInteger("aer0");
+    }
+
     private void aerFlight() {
         if (phial() == null) {
             log("no Thaumcraft here: the Aer flight is not checked");
             return;
         }
-        wear(new ItemStack[] { null, null, suit(0)[2], null });
-        bag();
+        ItemStack[] chest = { null, null, suit(0)[2], null };
+        bare();
+        wear(chest);
         me.onGround = true;
-        act(FLIGHT);
-        check(me.getEntityData().hasKey(RegaliaMotion.ARM) && !me.capabilities.allowFlying, "on the ground, Flight only gets ready");
-        act(FLIGHT);
-        check(!me.getEntityData().hasKey(RegaliaMotion.ARM), "a second press calls it off");
-        act(FLIGHT);
-        me.onGround = false;
-        tick();
-        check(!flying(), "a jump with no phial does not fly");
+        look();
+        check(!may(), "a bronze chestplate without fuel doesn't fly");
         bag(aer(8, 1, "ignis"), aer(4, 1, "aer"));
-        act(FLIGHT);
-        check(
-            !flying() && me.inventory.mainInventory[0].getItemDamage() == 1 && me.inventory.mainInventory[1].getItemDamage() == 1,
-            "the wrong aspect and half a phial are left alone");
+        look();
+        check(!may() && me.inventory.mainInventory[0].getItemDamage() == 1 && me.inventory.mainInventory[1].getItemDamage() == 1, "nor on the wrong aspect or half a phial, which are left alone");
         ItemStack[] full = new ItemStack[36];
         for (int i = 0; i < 36; i++) full[i] = new ItemStack(Blocks.stone, 64);
         full[5] = aer(8, 2, "aer");
         bag(full);
-        act(FLIGHT);
-        check(!flying() && me.inventory.mainInventory[5].stackSize == 2, "with no room for the empty phial it takes nothing");
+        look();
+        check(!may() && me.inventory.mainInventory[5].stackSize == 2, "nor with no room for the empty phial");
         bag(aer(8, 1, "aer"));
-        act(FLIGHT);
+        look();
         float pace = me.capabilities.getFlySpeed();
-        check(
-            flying() && Math.abs(pace - 0.015f) < 1e-6 && me.inventory.mainInventory[0].getItemDamage() == 0
-                && me.inventory.mainInventory[0].stackSize == 1,
-            "one full Aer phial lifts a bronze chestplate at 30% pace (" + pace + ") and comes back empty");
-        int seconds = 1;
+        for (int i = 0; i < 5; i++) {
+            second();
+            look();
+        }
+        check(may() && !me.capabilities.isFlying && Math.abs(pace - 0.015f) < 1e-6 && me.inventory.mainInventory[0].getItemDamage() == 1,
+            "with one full Aer phial it may fly as in creative, without any key, at 30% pace (" + pace + "); standing there costs nothing");
+        tap();
+        check(flying() && me.inventory.mainInventory[0].getItemDamage() == 0 && me.inventory.mainInventory[0].stackSize == 1 && banked() == 15, "a double tap lifts off: the phial comes back empty, 15 seconds are banked");
+        int before = banked();
+        for (int i = 0; i < 20; i++) tap(); // ten times down and up again within the same second
+        check(flying() && banked() == before, "down and up again within a paid second costs nothing more, and gains nothing (" + banked() + ")");
+        me.onGround = true;
+        me.capabilities.isFlying = false; // landed
+        for (int i = 0; i < 5; i++) {
+            second();
+            look();
+        }
+        check(may() && !flying() && banked() == before, "landed, no more fuel goes, and it is still ready");
+        tap();
+        int seconds = 16 - banked();
         while (flying() && seconds < 40) {
             second();
             if (flying()) seconds++;
         }
-        check(seconds == 16, "it lasts 16 seconds (" + seconds + ")");
-        check(
-            !me.capabilities.allowFlying && Math.abs(me.capabilities.getFlySpeed() - 0.05f) < 1e-6
-                && me.getEntityData().hasKey(RegaliaMotion.SAFE),
-            "then it lets go, with the usual pace restored and a safe landing");
+        check(seconds == 16, "a phial lasts 16 seconds in the air (" + seconds + ")");
+        check(!me.capabilities.allowFlying && Math.abs(me.capabilities.getFlySpeed() - 0.05f) < 1e-6 && me.getEntityData()
+            .hasKey(RegaliaMotion.SAFE), "then it lets go, with the usual pace restored and a safe landing");
         LivingFallEvent fall = new LivingFallEvent(me, 40);
         MinecraftForge.EVENT_BUS.post(fall);
         LivingFallEvent again = new LivingFallEvent(me, 40);
         MinecraftForge.EVENT_BUS.post(again);
         check(fall.distance == 0 && again.distance > 0, "that one landing is soft, the next is not (" + fall.distance + ", " + again.distance + ")");
         bag(aer(8, 1, "aer"));
+        look();
+        check(may(), "a new phial makes it ready again by itself");
         act(FLIGHT);
+        look();
+        boolean off = !may() && !me.capabilities.allowFlying;
+        wear(null);
+        look();
+        wear(chest);
+        look();
+        check(off && !may(), "the key switches it off, and it stays off");
         act(FLIGHT);
-        int bank = RegaliaPowers.data(me, false).getInteger("aer0");
-        act(FLIGHT);
-        check(flying() && bank == 15 && RegaliaPowers.data(me, false).getInteger("aer0") == 14, "landing early keeps the other seconds (" + bank + ")");
+        check(may(), "and on again");
+        tap();
         wear(null);
         tick();
-        check(!flying() && !me.capabilities.allowFlying, "taking the chestplate off ends it");
-        me.getEntityData()
-            .removeTag(RegaliaMotion.SAFE);
+        check(!flying() && !me.capabilities.allowFlying, "taking the chestplate off ends it at once");
+        bare();
         me.capabilities.allowFlying = true;
-        wear(new ItemStack[] { null, null, suit(0)[2], null });
-        act(FLIGHT);
-        check(RegaliaMotion.flying(me) < 0 && me.capabilities.allowFlying, "someone else's flight is not taken over");
-        me.capabilities.allowFlying = false;
-        bag();
+        bag(aer(8, 1, "aer"));
+        wear(chest);
+        look();
+        tap();
+        check(RegaliaMotion.flying(me) < 0 && me.capabilities.allowFlying && me.inventory.mainInventory[0].getItemDamage() == 1, "someone else's flight is not taken over, or paid for");
+        bare();
     }
 
     private static ItemStack jar(double ember) {
@@ -234,27 +285,37 @@ final class RegaliaTests extends ForgeTests.Base {
         for (int age = ForgeAges.EV; age < ForgeAges.AGES; age++) {
             ItemStack[] s = suit(age);
             if (s == null) continue;
+            bare();
             wear(new ItemStack[] { null, null, s[2], null });
             ItemStack j = jar(500);
             double had = ember(j);
             bag(j);
-            act(FLIGHT);
+            look();
+            boolean ready = may() && ember(j) == had && me.capabilities.getFlySpeed() == RegaliaRules.flySpeed(age);
+            tap();
             boolean up = flying();
             second();
             double spent = had - ember(j);
-            if (up && flying() && Math.abs(spent - 2 * cost[age - ForgeAges.EV]) < 1e-6) right++;
-            else log(ForgeAges.NAMES[age] + ": up " + up + ", spent " + spent);
-            act(FLIGHT);
+            if (ready && up && flying() && Math.abs(spent - 2 * cost[age - ForgeAges.EV]) < 1e-6) right++;
+            else log(ForgeAges.NAMES[age] + ": ready " + ready + ", up " + up + ", spent " + spent);
         }
-        check(right == cost.length, "from EV a chestplate flies on ember, cheaper with each age (" + right + " of 10)");
+        check(right == cost.length, "from EV a chestplate flies on ember, faster and cheaper with each age (" + right + " of 10)");
+        bare();
         wear(new ItemStack[] { null, null, suit(ForgeAges.EV)[2], null });
         bag(jar(20));
-        act(FLIGHT);
+        look();
+        tap();
         second();
-        check(!flying(), "an empty jar ends it");
-        me.getEntityData()
-            .removeTag(RegaliaMotion.SAFE);
+        check(!flying() && !me.capabilities.allowFlying, "an empty jar ends it");
+        bare();
+        wear(new ItemStack[] { null, null, suit(ForgeAges.EV)[2], null });
+        bag(jar(500));
+        look();
+        boolean ready = may();
         bag();
+        look();
+        check(ready && !may() && !me.capabilities.allowFlying, "the jar thrown away on the ground takes the permission along");
+        bare();
     }
 
     /** Flight works in every dimension unless the config names it; transfers preserve the paid interval. */
@@ -262,6 +323,7 @@ final class RegaliaTests extends ForgeTests.Base {
         int home = me.dimension;
         int[] banned = ForgeConfig.regaliaNoFlightDimensions;
         try {
+            bare();
             wear(new ItemStack[] { null, null, suit(ForgeAges.EV)[2], null });
             ItemStack j = jar(500);
             bag(j);
@@ -269,109 +331,136 @@ final class RegaliaTests extends ForgeTests.Base {
             int[] ids = { 0, -1, 1, 7, 42, -77, 1004 };
             for (int id : ids) {
                 me.dimension = id;
-                act(FLIGHT);
-                if (flying()) up++;
+                tick();
+                me.capabilities.isFlying = false;
+                look(); // the last dimension's permission goes
+                look();
+                tap();
                 second();
-                if (!flying()) up--;
-                act(FLIGHT);
+                if (flying()) up++;
             }
             check(up == ids.length, "flight works in the Overworld, the Nether, the End and other dimensions (" + up + " of 7)");
             me.dimension = 0;
-            act(FLIGHT);
+            look();
+            look();
+            tap();
             double had = ember(j);
-            long bill = me.getEntityData().getCompoundTag(RegaliaMotion.WING).getLong("bill");
+            long bill = me.getEntityData()
+                .getCompoundTag(RegaliaMotion.WING)
+                .getLong("bill");
             me.dimension = -1;
             RegaliaMotion.travel(me, 0, -1, RegaliaPowers.now(me));
-            check(flying() && ember(j) == had
-                && me.getEntityData().getCompoundTag(RegaliaMotion.WING).getLong("bill") == bill,
-                "a permitted portal keeps the original flight and payment deadline");
+            check(flying() && ember(j) == had && me.getEntityData()
+                .getCompoundTag(RegaliaMotion.WING)
+                .getLong("bill") == bill, "a permitted portal keeps the original flight and payment deadline");
             second();
-            check(flying() && ember(j) == had - RegaliaRules.SET[ForgeAges.EV].burn(),
-                "the original flight renews exactly once after the portal");
+            check(flying() && ember(j) == had - RegaliaRules.SET[ForgeAges.EV].burn(), "the original flight renews exactly once after the portal");
+            had = ember(j);
+            me.onGround = true;
             me.dimension = 0;
             RegaliaMotion.travel(me, -1, 0, RegaliaPowers.now(me));
+            boolean landed = may() && !me.capabilities.isFlying;
+            tap();
+            check(landed && flying() && ember(j) == had, "out of it onto solid ground: landed, and a double tap flies on, on the same paid second");
             ForgeConfig.regaliaNoFlightDimensions = new int[] { -1 };
             had = ember(j);
             me.dimension = -1;
             RegaliaMotion.travel(me, 0, -1, RegaliaPowers.now(me));
-            check(!flying() && !me.capabilities.allowFlying && ember(j) == had,
-                "a prohibited portal ends the flight without another charge");
+            check(!flying() && !me.capabilities.allowFlying && ember(j) == had, "a prohibited portal ends the flight without another charge");
+            look();
+            tap();
             act(FLIGHT);
-            me.onGround = true;
             act(FLIGHT);
-            check(
-                !flying() && !me.getEntityData()
-                    .hasKey(RegaliaMotion.ARM) && ember(j) == had,
-                "a dimension named in the config allows none and takes no ember");
-            me.onGround = false;
+            look();
+            check(!may() && !me.capabilities.allowFlying && !flying() && ember(j) == had, "a dimension named in the config allows none and takes no ember");
             me.dimension = 0;
-            act(FLIGHT);
+            look();
+            tap();
             boolean before = flying();
             had = ember(j);
             ForgeConfig.regaliaNoFlightDimensions = new int[] { 0 };
             second();
-            check(before && !flying() && ember(j) == had, "a ban made during the flight ends it before the next charge");
+            check(before && !flying() && !me.capabilities.allowFlying && ember(j) == had, "a ban made during the flight ends it before the next charge");
         } finally {
             ForgeConfig.regaliaNoFlightDimensions = banned;
             me.dimension = home;
-            me.getEntityData()
-                .removeTag(RegaliaMotion.SAFE);
-            bag();
+            bare();
         }
     }
 
     /** What takes flight away, and what else may be flying the player: each leaves the other's permission alone. */
     private void handovers() {
+        bare();
         wear(new ItemStack[] { null, null, suit(ForgeAges.EV)[2], null });
         bag(jar(500));
         NBTTagCompound root = me.getEntityData();
-        act(FLIGHT);
+        look();
+        tap();
         boolean up = flying();
-        MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(me, DamageSource.generic));
+        RegaliaPowers powers = new RegaliaPowers(); // by hand: other mods know no such player
+        powers.death(new net.minecraftforge.event.entity.living.LivingDeathEvent(me, DamageSource.generic));
         check(up && !flying() && !me.capabilities.allowFlying && !root.hasKey(RegaliaMotion.SAFE), "death ends the flight, with nothing left over");
-        act(FLIGHT);
+        look();
+        tap();
         up = flying();
-        FMLCommonHandler.instance()
-            .bus()
-            .post(new cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent(me));
+        powers.logout(new cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent(me));
         check(up && !flying() && !me.capabilities.allowFlying && near(me.capabilities.getFlySpeed(), 0.05f), "so does leaving the server; the usual pace is saved");
         root.removeTag(RegaliaMotion.SAFE);
-        act(FLIGHT);
+        look();
+        tap();
         up = flying();
-        net.minecraft.entity.item.EntityMinecart cart = new net.minecraft.entity.item.EntityMinecartEmpty(w);
-        me.ridingEntity = cart;
-        second();
-        boolean down = !flying();
-        act(FLIGHT);
-        check(up && down && !flying(), "and getting on a mount; none starts on one");
+        double had = ember(me.inventory.mainInventory[0]);
+        me.ridingEntity = new net.minecraft.entity.item.EntityMinecartEmpty(w);
+        alone(powers);
+        boolean down = !me.capabilities.isFlying;
+        tap();
+        check(up && down && !me.capabilities.isFlying && near(had, ember(me.inventory.mainInventory[0])), "nobody flies on a mount, or pays there");
         me.ridingEntity = null;
+        tap();
+        check(flying(), "off it a double tap flies again");
+        me.capabilities.allowFlying = me.capabilities.isFlying = false; // another mod takes it away
+        me.ticksExisted = 100;
+        had = ember(me.inventory.mainInventory[0]);
+        alone(powers);
+        alone(powers);
+        check(RegaliaMotion.flying(me) < 0 && !me.capabilities.allowFlying && root.hasKey("VMRegaliaHold") && near(had, ember(me.inventory.mainInventory[0])), "a permission another mod takes away is not fought over");
         root.removeTag(RegaliaMotion.SAFE);
-        act(FLIGHT);
+        look();
+        check(may(), "it comes back five seconds later");
+        tap();
         up = flying();
         root.setBoolean("ValierSkyward", true);
-        second();
+        alone(powers);
         check(up && RegaliaMotion.flying(me) < 0 && me.capabilities.allowFlying && me.capabilities.isFlying && near(me.capabilities.getFlySpeed(), 0.05f),
             "a Skyward rite takes over in the air, at its own pace");
-        double had = ember(me.inventory.mainInventory[0]);
-        act(FLIGHT);
+        had = ember(me.inventory.mainInventory[0]);
+        me.ticksExisted = 100;
+        alone(powers);
         check(RegaliaMotion.flying(me) < 0 && near(had, ember(me.inventory.mainInventory[0])), "and the armour then takes no ember");
         root.removeTag("ValierSkyward");
         me.capabilities.allowFlying = me.capabilities.isFlying = false;
-        act(FLIGHT);
+        look();
+        tap();
         up = flying();
         me.capabilities.isCreativeMode = true;
-        second();
+        alone(powers);
         check(up && RegaliaMotion.flying(me) < 0 && me.capabilities.allowFlying, "creative keeps its own flight");
         me.capabilities.isCreativeMode = me.capabilities.allowFlying = me.capabilities.isFlying = false;
+        me.ticksExisted = 101;
         root.setTag(RegaliaMotion.WING, new net.minecraft.nbt.NBTTagString("bad"));
-        root.setTag(RegaliaMotion.ARM, new net.minecraft.nbt.NBTTagInt(3));
         root.setInteger(RegaliaPowers.SPELL, 9);
-        tick();
-        tick();
-        check(!root.hasKey(RegaliaMotion.WING) && !root.hasKey(RegaliaMotion.ARM) && !root.hasKey(RegaliaPowers.SPELL), "damaged saved data is dropped");
-        root.removeTag(RegaliaMotion.SAFE);
-        wear(null);
-        bag();
+        alone(powers);
+        alone(powers);
+        check(!root.hasKey(RegaliaMotion.WING) && !root.hasKey(RegaliaPowers.SPELL), "damaged saved data is dropped");
+        bare();
+    }
+
+    /** A second for the armour only: the rite's own events would take back a flag no rite gave. */
+    private void alone(RegaliaPowers powers) {
+        NBTTagCompound root = me.getEntityData();
+        if (root.hasKey(RegaliaMotion.WING, 10)) root.getCompoundTag(RegaliaMotion.WING)
+            .setLong("bill", RegaliaPowers.now(me));
+        powers.tick(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, me));
     }
 
     /** Bosses and players are left alone; a longer potion stays; standing about costs next to nothing. */
@@ -394,23 +483,29 @@ final class RegaliaTests extends ForgeTests.Base {
             .removeTag("cast");
         TickEvent.PlayerTickEvent e = new TickEvent.PlayerTickEvent(TickEvent.Phase.END, me);
         RegaliaPowers powers = new RegaliaPowers();
-        for (int i = 0; i < 20_000; i++) powers.tick(e);
+        for (int i = 0; i < 20_000; i++) step(powers, e);
         long t = System.nanoTime();
-        for (int i = 0; i < 100_000; i++) powers.tick(e);
+        for (int i = 0; i < 100_000; i++) step(powers, e);
         double idle = (System.nanoTime() - t) / 100_000.0;
+        bare();
         bag(jar(500));
         wear(new ItemStack[] { null, null, suit(ForgeAges.EV)[2], null });
-        act(FLIGHT);
+        look();
+        t = System.nanoTime();
+        for (int i = 0; i < 100_000; i++) step(powers, e);
+        double ready = (System.nanoTime() - t) / 100_000.0;
+        tap();
         boolean up = flying();
         t = System.nanoTime();
         for (int i = 0; i < 100_000; i++) powers.tick(e);
         double fly = (System.nanoTime() - t) / 100_000.0;
-        check(idle < 1000 && up && fly < 20_000, "a player costs " + (int) idle + " ns a tick standing in a suit, " + (int) fly + " ns flying");
-        act(FLIGHT);
-        me.getEntityData()
-            .removeTag(RegaliaMotion.SAFE);
-        wear(null);
-        bag();
+        check(idle < 1000 && ready < 2000 && up && fly < 20_000, "a player costs " + (int) idle + " ns a tick standing in a suit, " + (int) ready + " ns ready to fly, " + (int) fly + " ns flying");
+        bare();
+    }
+
+    private void step(RegaliaPowers powers, TickEvent.PlayerTickEvent e) {
+        me.ticksExisted++;
+        powers.tick(e);
     }
 
     private double walk() {
