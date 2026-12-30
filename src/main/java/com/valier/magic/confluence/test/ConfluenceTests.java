@@ -310,7 +310,8 @@ public final class ConfluenceTests {
                 "a star inlay block is there ("
                     + (ConfluenceContent.testStarInlay != null ? "the test stand-in" : "Sorcery's")
                     + ")");
-            // ring I
+            // ring I, with the hill over it dug away: the test world is a real one, and the inlays must see the sky
+            TestArea.clear(w, x0 - 6, y + 25, z0 - 6, x0 + 6, w.getHeight() - 1, z0 + 6);
             ring(x0, z0, 1);
             s = stone(x0, z0);
             s.checkRing();
