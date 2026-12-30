@@ -1,555 +1,570 @@
 {
- "line": "valiermagic_confluence",
- "quests": [
-  {
-   "key": "automata.lantern",
-   "name": "§b§lA Spirit in Glass",
-   "desc": "§eGoal:§r Make a Spirit Lantern.\n\n§eWhy§r\nA spirit that works the blocks around it and never walks off.\n\n§eBuild§r\nPlates of its age, glass and circuits round a lantern (crafting table). Better tiers reach further: 5 blocks at MV up to 65 from UHV.\n\n§eSet up§r\nEmber from an emitter, starlight from lenses, Quintessence by pipe from EV.\n\n§eUse§r\n1. Put a star salt and an ember salt in it.\n2. Use Anima on it: a spirit wakes.\n3. First job: a Courier (Vicio and Copper) sorts items from the chest below into chests that already hold them.\n\n§eBetter§r\nPut one per job. A later lantern reaches further. It sleeps when there is nothing to do.\n\n§eIf it stops§r\nNo spirit: the pair matched none (the Anima is spent) or needs a later age. Idle: no ember, nothing in reach, or claims forbid it.\n\nCodex: Spirit Lanterns",
-   "icon": {
-    "id": "valiermagic:spirit_lantern",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 384,
-   "y": 624,
-   "requires": [
-    "alchemy.anima"
-   ],
-   "tasks": [
+  "line": "valiermagic_confluence",
+  "quests": [
     {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:spirit_lantern",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "enhancedlootbags:lootbag",
-       "damage": 3
-      }
-     ]
-    },
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizard",
-       "damage": 0,
-       "count": 10
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.courier",
-   "name": "§bEvery Chest Its Own Filter",
-   "desc": "§eGoal:§r Bind a Courier.\n\n1. Put a Vicio salt and a Copper salt in the lantern and use Anima on it.\n2. A chest under it feeds the chests in reach that already hold the same items.\n\nCodex: Embers' Spirits",
-   "icon": {
-    "id": "valiermagic:spirit_lantern",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 432,
-   "y": 672,
-   "requires": [
-    "automata.lantern"
-   ],
-   "tasks": [
-    {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizard",
-       "damage": 0,
-       "count": 7
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.stoker",
-   "name": "§bKeep the Fires",
-   "desc": "§eGoal:§r Bind a Stoker or a Pourer.\n\n1. Fornax and Dawnstone feed furnaces in reach and take their smelting back; Octans and Copper fill tanks that hold the same fluid.\n\nCodex: Embers' Spirits",
-   "icon": {
-    "id": "valiermagic:spirit_lantern",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 480,
-   "y": 672,
-   "requires": [
-    "automata.courier"
-   ],
-   "tasks": [
-    {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizard",
-       "damage": 0,
-       "count": 7
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.hand",
-   "name": "§bA Helping Hand",
-   "desc": "§eGoal:§r Bind a Hand in an EV lantern.\n\n1. Horologium and Iron: it uses the first item under the lantern on the block above, as you.\n\nCodex: Embers' Spirits",
-   "icon": {
-    "id": "valiermagic:spirit_lantern",
-    "damage": 2,
-    "count": 1
-   },
-   "x": 720,
-   "y": 720,
-   "requires": [
-    "automata.stoker",
-    "confluence.heartstone_ev"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:spirit_lantern",
-       "damage": 2
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardI",
-       "damage": 0,
-       "count": 4
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.bell",
-   "name": "§b§lA Bell for a Friend",
-   "desc": "§eGoal:§r Make a Companion Bell.\n\n1. Dawnstone plates, Emberglass and a Quintessence crystal.\n\nCodex: The Lantern Companion",
-   "icon": {
-    "id": "valiermagic:companion_bell",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 384,
-   "y": 720,
-   "requires": [
-    "automata.lantern",
-    "confluence.heartstone_mv"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:companion_bell",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizard",
-       "damage": 0,
-       "count": 10
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.companion",
-   "name": "§bIt Follows",
-   "desc": "§eGoal:§r Bind and call a Lantern Companion.\n\n1. The bell on an MV circle's stone; Anima, a star salt and an ember salt on the plinths; stand on the stone.\n2. The ember salt picks its form, the star salt its boon. Ring the bell to call it.\n\nCodex: The Lantern Companion",
-   "icon": {
-    "id": "valiermagic:companion_bell",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 432,
-   "y": 768,
-   "requires": [
-    "automata.bell"
-   ],
-   "tasks": [
-    {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "enhancedlootbags:lootbag",
-       "damage": 3
-      }
-     ]
-    },
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizard",
-       "damage": 0,
-       "count": 10
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.companion_hv",
-   "name": "§bIt Grows",
-   "desc": "§eGoal:§r Rebind your companion at an HV circle.\n\n1. From HV it gathers dropped items for you, and its bell takes a socket.\n\nCodex: The Lantern Companion",
-   "icon": {
-    "id": "valiermagic:companion_bell",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 552,
-   "y": 768,
-   "requires": [
-    "automata.companion",
-    "confluence.ring_2"
-   ],
-   "tasks": [
-    {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardI",
-       "damage": 0,
-       "count": 2
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.kindle",
-   "name": "§b§lWake the Anima",
-   "desc": "§eGoal:§r Kindle an automaton anima.\n\n1. Attune a blank automaton anima to a constellation at the Attunement Altar.\n2. Use it on an Ember Kindler with an Anima and an ember salt in your pack: the salt shapes the body.\n\nCodex: The Automaton Anima",
-   "icon": {
-    "id": "valiermagic:automaton_anima",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 720,
-   "y": 624,
-   "requires": [
-    "confluence.heartstone_ev",
-    "starauto.anima"
-   ],
-   "tasks": [
-    {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "enhancedlootbags:lootbag",
-       "damage": 5
-      }
-     ]
-    },
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardI",
-       "damage": 0,
-       "count": 5
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.bench",
-   "name": "§bThe Bench",
-   "desc": "§eGoal:§r Make an Automaton Bench.\n\n§eWhy§r\nTurns a kindled anima and a body into a walking worker.\n\n§eBuild§r\nSunsteel plates, data circuits and a crafting table.\n\n§eSet up§r\nEmber from an emitter: 1,000 for each age of the body.\n\n§eUse§r\n1. Put in an automaton body.\n2. Put in a kindled anima.\n3. The automaton stands up, folded in an item. Use it to set it down.\n\n§eBetter§r\nBetter bodies have more health and sockets and keep bigger workplaces. You may have 1 out at EV, 2 at IV, 3 at LuV, 4 from UV.\n\n§eIf it stops§r\nIt says why: needs a body and a kindled anima, or more ember. Kindle the anima at an Ember Kindler first.\n\nCodex: The Automaton Bench",
-   "icon": {
-    "id": "valiermagic:automaton_bench",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 768,
-   "y": 624,
-   "requires": [
-    "automata.kindle"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:automaton_bench",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardI",
-       "damage": 0,
-       "count": 4
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.body",
-   "name": "§bSunsteel Bones",
-   "desc": "§eGoal:§r Make a Sunsteel Automaton Body.\n\n1. Sunsteel plates, Emberglass and a data circuit.\n\nCodex: The Automaton Bench",
-   "icon": {
-    "id": "valiermagic:automaton_body",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 768,
-   "y": 672,
-   "requires": [
-    "automata.kindle"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:automaton_body",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardI",
-       "damage": 0,
-       "count": 4
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.automaton",
-   "name": "§b§lIt Stands",
-   "desc": "§eGoal:§r Make an automaton.\n\n1. You may have one out at EV, two at IV, three at LuV and four from UV, by your best body.\n\nCodex: The Automaton Bench",
-   "icon": {
-    "id": "valiermagic:automaton",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 816,
-   "y": 648,
-   "requires": [
-    "automata.bench",
-    "automata.body"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:automaton",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "enhancedlootbags:lootbag",
-       "damage": 5
-      }
-     ]
-    },
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardI",
-       "damage": 0,
-       "count": 6
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.workplace",
-   "name": "§bA Place to Work",
-   "desc": "§eGoal:§r Make a Workplace Marker and an Automaton Dock.\n\n§eWhy§r\nA worker needs a box to work in and a place to fill up and unload.\n\n§eBuild§r\nWorkplace Marker: plate and circuit of its size with glass. Dock: Sunsteel plates, data circuits, glass, a chest.\n\n§eSet up§r\nMarker sizes: 17, 33 or 65 blocks across (never more than the body keeps). Feed the Dock ember and starlight.\n\n§eUse§r\n1. Place the marker in the middle of the job.\n2. Place a Dock inside the box.\n3. Use the automaton on the marker.\n\n§eBetter§r\nThe Dock's 27 slots are where workers take from and deliver to. Several workers can share one Dock.\n\n§eIf it stops§r\nIdle: nothing to do in the box, no path (retries in 10 seconds), Dock empty of energy, or claims forbid it.\n\nCodex: Workplaces",
-   "icon": {
-    "id": "valiermagic:workplace_marker",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 888,
-   "y": 624,
-   "requires": [
-    "automata.automaton"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:workplace_marker",
-       "damage": 0
+      "key": "automata.lantern",
+      "name": "§b§lA Spirit in Glass",
+      "desc": "§eGoal:§r Make a Spirit Lantern.\n\n§eWhy§r\nA spirit that works the blocks around it and never walks off.\n\n§eBuild§r\nPlates of its age, glass and circuits round a lantern (crafting table). Better tiers reach further: 5 blocks at MV up to 65 from UHV.\n\n§eSet up§r\nEmber from an emitter, starlight from lenses, Quintessence by pipe from EV.\n\n§eUse§r\n1. Put a star salt and an ember salt in it.\n2. Use Anima on it: a spirit wakes.\n3. First job: a Courier (Vicio and Copper) sorts items from the chest below into chests that already hold them.\n\n§eBetter§r\nPut one per job. A later lantern reaches further. It sleeps when there is nothing to do.\n\n§eIf it stops§r\nNo spirit: the pair matched none (the Anima is spent) or needs a later age. Idle: no ember, nothing in reach, or claims forbid it.\n\nCodex: Spirit Lanterns",
+      "icon": {
+        "id": "valiermagic:spirit_lantern",
+        "damage": 0,
+        "count": 1
       },
-      {
-       "id": "valiermagic:automaton_dock",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
+      "x": 234,
+      "y": 66,
+      "requires": [
+        "alchemy.anima"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:spirit_lantern",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "size": 36,
+      "line": "valiermagic_craft"
+    },
     {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardII",
-       "damage": 0,
-       "count": 2
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.digger",
-   "name": "§bDown It Goes",
-   "desc": "§eGoal:§r Set an Evorsio digger or a Vicio ferry to work.\n\n1. Use the automaton on a Workplace Marker. The digger digs out the box below the marker, as you; the ferry carries items from the Dock to the chests that hold them.\n\nCodex: Embers' Automata",
-   "icon": {
-    "id": "valiermagic:automaton",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 936,
-   "y": 672,
-   "requires": [
-    "automata.workplace"
-   ],
-   "tasks": [
+      "key": "automata.courier",
+      "name": "§bEvery Chest Its Own Filter",
+      "desc": "§eGoal:§r Bind a Courier.\n\n1. Put a Vicio salt and a Copper salt in the lantern and use Anima on it.\n2. A chest under it feeds the chests in reach that already hold the same items.\n\nCodex: Embers' Spirits",
+      "icon": {
+        "id": "valiermagic:spirit_lantern",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 240,
+      "y": 30,
+      "requires": [
+        "automata.lantern"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 7
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
     {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
+      "key": "automata.stoker",
+      "name": "§bKeep the Fires",
+      "desc": "§eGoal:§r Bind a Stoker or a Pourer.\n\n1. Fornax and Dawnstone feed furnaces in reach and take their smelting back; Octans and Copper fill tanks that hold the same fluid.\n\nCodex: Embers' Spirits",
+      "icon": {
+        "id": "valiermagic:spirit_lantern",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 240,
+      "y": -12,
+      "requires": [
+        "automata.courier"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 7
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
     {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardII",
-       "damage": 0,
-       "count": 3
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "automata.eternal",
-   "name": "§bNever to Break",
-   "desc": "§eGoal:§r Make an Eventide Automaton Body.\n\n1. Eventide and later bodies never break, and you may have four automata out.\n\nCodex: Bodies That Never Break",
-   "icon": {
-    "id": "valiermagic:automaton_body",
-    "damage": 4,
-    "count": 1
-   },
-   "x": 1392,
-   "y": 648,
-   "requires": [
-    "automata.digger",
-    "confluence.heartstone_uv"
-   ],
-   "tasks": [
+      "key": "automata.hand",
+      "name": "§bA Helping Hand",
+      "desc": "§eGoal:§r Bind a Hand in an EV lantern.\n\n1. Horologium and Iron: it uses the first item under the lantern on the block above, as you.\n\nCodex: Embers' Spirits",
+      "icon": {
+        "id": "valiermagic:spirit_lantern",
+        "damage": 2,
+        "count": 1
+      },
+      "x": 282,
+      "y": -12,
+      "requires": [
+        "automata.stoker",
+        "confluence.heartstone_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:spirit_lantern",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
     {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:automaton_body",
-       "damage": 4
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
+      "key": "automata.bell",
+      "name": "§b§lA Bell for a Friend",
+      "desc": "§eGoal:§r Make a Companion Bell.\n\n1. Dawnstone plates, Emberglass and a Quintessence crystal.\n\nCodex: The Lantern Companion",
+      "icon": {
+        "id": "valiermagic:companion_bell",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 198,
+      "y": 30,
+      "requires": [
+        "automata.lantern",
+        "confluence.heartstone_mv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:companion_bell",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
     {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 2
-      }
-     ]
+      "key": "automata.companion",
+      "name": "§bIt Follows",
+      "desc": "§eGoal:§r Bind and call a Lantern Companion.\n\n1. The bell on an MV circle's stone; Anima, a star salt and an ember salt on the plinths; stand on the stone.\n2. The ember salt picks its form, the star salt its boon. Ring the bell to call it.\n\nCodex: The Lantern Companion",
+      "icon": {
+        "id": "valiermagic:companion_bell",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 156,
+      "y": 30,
+      "requires": [
+        "automata.bell"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
+    {
+      "key": "automata.companion_hv",
+      "name": "§bIt Grows",
+      "desc": "§eGoal:§r Rebind your companion at an HV circle.\n\n1. From HV it gathers dropped items for you, and its bell takes a socket.\n\nCodex: The Lantern Companion",
+      "icon": {
+        "id": "valiermagic:companion_bell",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 156,
+      "y": -12,
+      "requires": [
+        "automata.companion",
+        "confluence.ring_2"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
+    {
+      "key": "automata.kindle",
+      "name": "§b§lWake the Anima",
+      "desc": "§eGoal:§r Kindle an automaton anima.\n\n1. Attune a blank automaton anima to a constellation at the Attunement Altar.\n2. Use it on an Ember Kindler with an Anima and an ember salt in your pack: the salt shapes the body.\n\nCodex: The Automaton Anima",
+      "icon": {
+        "id": "valiermagic:automaton_anima",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 450,
+      "y": 156,
+      "requires": [
+        "confluence.heartstone_ev",
+        "starauto.anima"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
+    {
+      "key": "automata.bench",
+      "name": "§bThe Bench",
+      "desc": "§eGoal:§r Make an Automaton Bench.\n\n§eWhy§r\nTurns a kindled anima and a body into a walking worker.\n\n§eBuild§r\nSunsteel plates, data circuits and a crafting table.\n\n§eSet up§r\nEmber from an emitter: 1,000 for each age of the body.\n\n§eUse§r\n1. Put in an automaton body.\n2. Put in a kindled anima.\n3. The automaton stands up, folded in an item. Use it to set it down.\n\n§eBetter§r\nBetter bodies have more health and sockets and keep bigger workplaces. You may have 1 out at EV, 2 at IV, 3 at LuV, 4 from UV.\n\n§eIf it stops§r\nIt says why: needs a body and a kindled anima, or more ember. Kindle the anima at an Ember Kindler first.\n\nCodex: The Automaton Bench",
+      "icon": {
+        "id": "valiermagic:automaton_bench",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 450,
+      "y": 114,
+      "requires": [
+        "automata.kindle"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:automaton_bench",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
+    {
+      "key": "automata.body",
+      "name": "§bSunsteel Bones",
+      "desc": "§eGoal:§r Make a Sunsteel Automaton Body.\n\n1. Sunsteel plates, Emberglass and a data circuit.\n\nCodex: The Automaton Bench",
+      "icon": {
+        "id": "valiermagic:automaton_body",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 408,
+      "y": 156,
+      "requires": [
+        "automata.kindle"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:automaton_body",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
+    {
+      "key": "automata.automaton",
+      "name": "§b§lIt Stands",
+      "desc": "§eGoal:§r Make an automaton.\n\n1. You may have one out at EV, two at IV, three at LuV and four from UV, by your best body.\n\nCodex: The Automaton Bench",
+      "icon": {
+        "id": "valiermagic:automaton",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 408,
+      "y": 114,
+      "requires": [
+        "automata.bench",
+        "automata.body"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:automaton",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 6
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
+    {
+      "key": "automata.workplace",
+      "name": "§bA Place to Work",
+      "desc": "§eGoal:§r Make a Workplace Marker and an Automaton Dock.\n\n§eWhy§r\nA worker needs a box to work in and a place to fill up and unload.\n\n§eBuild§r\nWorkplace Marker: plate and circuit of its size with glass. Dock: Sunsteel plates, data circuits, glass, a chest.\n\n§eSet up§r\nMarker sizes: 17, 33 or 65 blocks across (never more than the body keeps). Feed the Dock ember and starlight.\n\n§eUse§r\n1. Place the marker in the middle of the job.\n2. Place a Dock inside the box.\n3. Use the automaton on the marker.\n\n§eBetter§r\nThe Dock's 27 slots are where workers take from and deliver to. Several workers can share one Dock.\n\n§eIf it stops§r\nIdle: nothing to do in the box, no path (retries in 10 seconds), Dock empty of energy, or claims forbid it.\n\nCodex: Workplaces",
+      "icon": {
+        "id": "valiermagic:workplace_marker",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 408,
+      "y": 72,
+      "requires": [
+        "automata.automaton"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:workplace_marker",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:automaton_dock",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
+    {
+      "key": "automata.digger",
+      "name": "§bDown It Goes",
+      "desc": "§eGoal:§r Set an Evorsio digger or a Vicio ferry to work.\n\n1. Use the automaton on a Workplace Marker. The digger digs out the box below the marker, as you; the ferry carries items from the Dock to the chests that hold them.\n\nCodex: Embers' Automata",
+      "icon": {
+        "id": "valiermagic:automaton",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 366,
+      "y": 72,
+      "requires": [
+        "automata.workplace"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
+    },
+    {
+      "key": "automata.eternal",
+      "name": "§bNever to Break",
+      "desc": "§eGoal:§r Make an Eventide Automaton Body.\n\n1. Eventide and later bodies never break, and you may have four automata out.\n\nCodex: Bodies That Never Break",
+      "icon": {
+        "id": "valiermagic:automaton_body",
+        "damage": 4,
+        "count": 1
+      },
+      "x": 366,
+      "y": 30,
+      "requires": [
+        "automata.digger",
+        "confluence.heartstone_uv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:automaton_body",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "line": "valiermagic_craft"
     }
-   ]
-  }
- ]
+  ]
 }

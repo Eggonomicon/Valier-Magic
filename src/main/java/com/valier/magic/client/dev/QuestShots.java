@@ -19,7 +19,9 @@ final class QuestShots {
     static void register() {
         // edit mode shows every quest on the map, locked or not (an admin's view); switched off again at the end
         DevClient.add(command("", "/bq_admin edit"));
-        DevClient.add(questLine("wiki-quest-line.png"));
+        DevClient.add(questLine("wiki-quest-line.png", UUID.fromString("59f97716-8de4-5440-9ec3-48ef79903a5f")));
+        pages("valiermagic");
+        pages("valiertweaks"); // when it is there too
         try (java.io.InputStream in = QuestShots.class.getResourceAsStream("/assets/valiermagic/quests/bundle.json")) {
             if (in == null) return;
             JsonObject root = new JsonParser()
@@ -42,8 +44,30 @@ final class QuestShots {
         DevClient.add(command("", "/bq_admin edit"));
     }
 
-    /** The book on our chapter, zoomed to show all of it (BetterQuesting's own fit-to-window). */
-    static DevClient.Shot questLine(String file) {
+    /** Every page of a mod's quest bundle: quest-page-<key>.png. */
+    private static void pages(String mod) {
+        try (java.io.InputStream in = QuestShots.class.getResourceAsStream("/assets/" + mod + "/quests/bundle.json")) {
+            if (in == null) return;
+            for (JsonElement e : new JsonParser()
+                .parse(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                .getAsJsonObject()
+                .getAsJsonArray("lines")) {
+                JsonObject l = e.getAsJsonObject();
+                DevClient.add(
+                    questLine(
+                        "quest-page-" + l.get("key")
+                            .getAsString() + ".png",
+                        UUID.fromString(
+                            l.get("uuid")
+                                .getAsString())));
+            }
+        } catch (Exception e) {
+            DevClient.log("FAIL quest pages of " + mod + ": " + e);
+        }
+    }
+
+    /** The book on one page, zoomed to show all of it (BetterQuesting's own fit-to-window). */
+    static DevClient.Shot questLine(String file, UUID line) {
         return new DevClient.Shot() {
 
             int opened;
@@ -62,7 +86,7 @@ final class QuestShots {
             @Override
             public boolean client(Minecraft mc, int t, int x, int y, int z) {
                 if (t == 0) {
-                    selectLine();
+                    selectLine(line);
                     mc.displayGuiScreen(new betterquesting.client.gui2.GuiQuestLines(null));
                     DevClient.mouse(mc, 2, 2);
                     opened = DevClient.frames;
@@ -110,15 +134,15 @@ final class QuestShots {
         };
     }
 
-    /** The book opens on our chapter (BetterQuesting remembers the last one in a private static). */
-    static void selectLine() {
+    /** The book opens on this page (BetterQuesting remembers the last one in a private static). */
+    static void selectLine(UUID line) {
         try {
             java.lang.reflect.Field f = betterquesting.client.gui2.GuiQuestLines.class
                 .getDeclaredField("selectedLineId");
             f.setAccessible(true);
-            f.set(null, UUID.fromString("59f97716-8de4-5440-9ec3-48ef79903a5f"));
+            f.set(null, line);
         } catch (Throwable t) {
-            DevClient.log("couldn't select the Valier Magic chapter: " + t);
+            DevClient.log("couldn't select the page: " + t);
         }
         Minecraft.getMinecraft();
     }

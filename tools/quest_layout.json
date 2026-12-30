@@ -1,0 +1,309 @@
+{
+  "prefix": {
+    "alchemy.": "valiermagic_craft",
+    "automata.": "valiermagic_craft",
+    "starauto.": "valiermagic_craft",
+    "gear.": "valiermagic_craft"
+  },
+  "pages": {},
+  "lines": {
+    "valiermagic": {
+      "main": [
+        "embers.codex",
+        "embers.lv.dynamo",
+        "embers.mv.starforge",
+        "embers.hv.inferno_forge",
+        "embers.iv.ember_turbine",
+        "embers.luv.dawn_reactor",
+        "embers.zpm.infusion_matrix",
+        "embers.uv.starfire_reactor",
+        "embers.uhv.ember_singularity",
+        "embers.uev.heart_of_the_forge",
+        "embers.uiv.lattice_node",
+        "embers.umv.rift_bore",
+        "embers.uxv.eternal_forge",
+        "starlight.discovery",
+        "starlight.lightwell",
+        "starlight.attunement",
+        "starlight.celestial_altar",
+        "starlight.network",
+        "starlight.pool",
+        "starlight.sigil",
+        "starlight.gateway",
+        "starlight.array",
+        "starlight.world_gate",
+        "starlight.nexus",
+        "starlight.engine",
+        "starlight.throne",
+        "embers.ev.crystal_cell",
+        "embers.network"
+      ],
+      "big": [
+        "embers.codex",
+        "starlight.discovery"
+      ]
+    },
+    "valiermagic_confluence": {
+      "main": [
+        "confluence.meeting_stone",
+        "confluence.ring_2",
+        "confluence.heartstone_ev",
+        "confluence.ring_3",
+        "confluence.heartstone_luv",
+        "confluence.ring_4",
+        "confluence.heartstone_uv",
+        "confluence.grand_ring",
+        "confluence.heartstone_uev",
+        "confluence.heartstone_uiv",
+        "confluence.heartstone_umv",
+        "confluence.heartstone_uxv"
+      ],
+      "big": [
+        "confluence.meeting_stone"
+      ]
+    },
+    "valiermagic_craft": {
+      "main": [],
+      "big": [
+        "alchemy.athanor",
+        "gear.plate",
+        "automata.lantern"
+      ]
+    },
+    "valiermagic_forgecraft": {
+      "main": [
+        "forge.armour",
+        "forge.brace",
+        "forge.grand"
+      ],
+      "big": [
+        "forge.armour"
+      ],
+      "groups": {
+        "forge.shield": [
+          "forge.mastery",
+          "forge.cut"
+        ],
+        "forge.sealed": [
+          "forge.layer"
+        ]
+      },
+      "drop": [
+        "forge.armour"
+      ]
+    },
+    "valiermagic_fae": {
+      "main": [
+        "fae.fairies",
+        "fae.bower",
+        "fae.mutation",
+        "fae.art",
+        "fae.high",
+        "fae.glamour"
+      ],
+      "big": [
+        "fae.fairies"
+      ]
+    },
+    "valiermagic_fieldwork": {
+      "fixed": {
+        "fieldwork.steam.return": [
+          0,
+          0
+        ],
+        "fieldwork.steam.bench": [
+          0,
+          1
+        ],
+        "fieldwork.steam.kit": [
+          0,
+          2
+        ],
+        "fieldwork.lv.return": [
+          2,
+          0
+        ],
+        "fieldwork.lv.bench": [
+          2,
+          1
+        ],
+        "fieldwork.lv.kit": [
+          2,
+          2
+        ],
+        "fieldwork.mv.return": [
+          4,
+          0
+        ],
+        "fieldwork.mv.bench": [
+          4,
+          1
+        ],
+        "fieldwork.mv.kit": [
+          4,
+          2
+        ],
+        "fieldwork.hv.return": [
+          6,
+          0
+        ],
+        "fieldwork.hv.bench": [
+          6,
+          1
+        ],
+        "fieldwork.hv.kit": [
+          6,
+          2
+        ],
+        "fieldwork.ev.return": [
+          8,
+          0
+        ],
+        "fieldwork.ev.bench": [
+          8,
+          1
+        ],
+        "fieldwork.ev.kit": [
+          8,
+          2
+        ],
+        "fieldwork.iv.return": [
+          10,
+          0
+        ],
+        "fieldwork.iv.bench": [
+          10,
+          1
+        ],
+        "fieldwork.iv.kit": [
+          10,
+          2
+        ],
+        "fieldwork.luv.return": [
+          12,
+          0
+        ],
+        "fieldwork.luv.bench": [
+          12,
+          1
+        ],
+        "fieldwork.luv.kit": [
+          12,
+          2
+        ],
+        "fieldwork.zpm.return": [
+          0,
+          4
+        ],
+        "fieldwork.zpm.bench": [
+          0,
+          5
+        ],
+        "fieldwork.zpm.kit": [
+          0,
+          6
+        ],
+        "fieldwork.uv.return": [
+          2,
+          4
+        ],
+        "fieldwork.uv.bench": [
+          2,
+          5
+        ],
+        "fieldwork.uv.kit": [
+          2,
+          6
+        ],
+        "fieldwork.uhv.return": [
+          4,
+          4
+        ],
+        "fieldwork.uhv.bench": [
+          4,
+          5
+        ],
+        "fieldwork.uhv.kit": [
+          4,
+          6
+        ],
+        "fieldwork.uev.return": [
+          6,
+          4
+        ],
+        "fieldwork.uev.bench": [
+          6,
+          5
+        ],
+        "fieldwork.uev.kit": [
+          6,
+          6
+        ],
+        "fieldwork.uiv.return": [
+          8,
+          4
+        ],
+        "fieldwork.uiv.bench": [
+          8,
+          5
+        ],
+        "fieldwork.uiv.kit": [
+          8,
+          6
+        ],
+        "fieldwork.umv.return": [
+          10,
+          4
+        ],
+        "fieldwork.umv.bench": [
+          10,
+          5
+        ],
+        "fieldwork.umv.kit": [
+          10,
+          6
+        ],
+        "fieldwork.uxv.return": [
+          12,
+          4
+        ],
+        "fieldwork.uxv.bench": [
+          12,
+          5
+        ],
+        "fieldwork.uxv.kit": [
+          12,
+          6
+        ],
+        "fieldwork.trial.nursery": [
+          0,
+          8
+        ],
+        "fieldwork.trial.salt": [
+          2,
+          8
+        ],
+        "fieldwork.trial.primal": [
+          4,
+          8
+        ],
+        "fieldwork.trial.upgrade": [
+          6,
+          8
+        ],
+        "fieldwork.trial.oil": [
+          8,
+          8
+        ],
+        "fieldwork.trial.grand": [
+          10,
+          8
+        ],
+        "fieldwork.trial.keys": [
+          12,
+          8
+        ]
+      }
+    }
+  }
+}

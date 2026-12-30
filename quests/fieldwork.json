@@ -5,8 +5,8 @@
       "key": "fieldwork.steam.bench",
       "name": "§6§lSteam §8/§r A first pour",
       "desc": "§eAt the bench§r\nSurvey at Y 7 or lower. Leave a clear 3 by 3 floor for the Bore. Burn its finds in the Activator and route ember to the Melter and Mixer.\n\n§aVerify by hand§r\nFeed equal molten copper and gold to different lower sides of the Mixer. Send the upper output to the Stamp Base and strike a Dawnstone bar.\n\n§cIf it stalls§r\nIf one tank stays full, separate the feed faces. Check that the head over the base holds the Bar Stamp.\n\n§7See The Ember Bore. Tick after a working run. The equipment check is optional.",
-      "x": 0,
-      "y": 48,
+      "x": -12,
+      "y": 30,
       "requires": [
         "embers.first_bore"
       ],
@@ -26,8 +26,8 @@
       "key": "fieldwork.steam.kit",
       "name": "§b§lSteam §8/§r A tool with a history",
       "desc": "§bBring to the bench§r\nA forged pickaxe, axe, shovel or sword. Use Detect on loose items before fitting them. Nothing is taken.\n\nUse a fired head stamp and two soft ingots’ worth of metal. Strike the head, binding ring and rod at the Dawnstone Anvil with the Tinker’s Hammer. Keep that tool for later folds and sockets.\n\n§7See Forged Tools. Already used the part? This side job never blocks the next workshop.",
-      "x": 0,
-      "y": 96,
+      "x": -12,
+      "y": 72,
       "requires": [
         "fieldwork.steam.bench"
       ],
@@ -71,8 +71,8 @@
       "key": "fieldwork.steam.return",
       "name": "§a§lSteam §8/§r The second pour",
       "desc": "§aField test§r\nReturn from a mining trip with copper and gold. Make another pour using the same line. Divert one stamped plate to your next build and reserve Ember Shards for the Fairy Bower.\n\n§eBring it home§r\nStarlight starts outdoors. Leave a route from this foundry to a clear roof.\n\n§7See Mixer Centrifuge and Dawnstone. Check off the result yourself. The next column opens with its own machine.",
-      "x": 0,
-      "y": 0,
+      "x": -12,
+      "y": -12,
       "requires": [
         "fieldwork.steam.bench",
         "embers.mixer"
@@ -94,7 +94,7 @@
       "name": "§6§lLV §8/§r Light into liquid",
       "desc": "§eAt the bench§r\nLay a Rock Crystal into the Luminous Table under open night sky. Keep one Starlit Crystal. Build the first Circle with four cardinal plinths and fit its LV Heartstone.\n\n§aVerify by hand§r\nSupply both arts. Set the Sigil of Fusion on the stone and sneak-use it empty-handed. Draw 144 mB into a ball mould at the Fluid Solidifier to get one Quintessence Crystal.\n\n§cIf it stalls§r\nCheck the ring arcs and the Heartstone. The first batch needs 2304 ember and 144 starlight at defaults.\n\n§7See The Luminous Crafting Table. Tick after a working run. The equipment check is optional.",
       "x": 72,
-      "y": 48,
+      "y": 30,
       "requires": [
         "starlight.table"
       ],
@@ -115,7 +115,7 @@
       "name": "§b§lLV §8/§r The bowyer's bench",
       "desc": "§bBring to the bench§r\nA forged bow. Use Detect on loose items before fitting them. Nothing is taken.\n\nAssemble limbs in the GT assembler, then combine grip, limbs and string at the anvil. Make arrows from an arrowhead, stick and feather.\n\n§7See Forged Bow and Arrows. Already used the part? This side job never blocks the next workshop.",
       "x": 72,
-      "y": 96,
+      "y": 72,
       "requires": [
         "fieldwork.lv.bench"
       ],
@@ -143,7 +143,7 @@
       "name": "§a§lLV §8/§r Guard the kiln",
       "desc": "§aField test§r\nPlace eight matching coils around the Athanor's empty centre. Fit input and output buses and an Ember Receptor or Kindling Hatch. Use programmed circuit 2 and four iron dusts for a salt. Take a bow on patrol if you made one.\n\n§eBring it home§r\nReserve a second crystal. A growing workshop needs the Confluence Hatch at MV.\n\n§7See The Fifth Essence. Check off the result yourself. The next column opens with its own machine.",
       "x": 72,
-      "y": 0,
+      "y": -12,
       "requires": [
         "fieldwork.lv.bench",
         "confluence.first_quintessence"
@@ -165,8 +165,8 @@
       "key": "fieldwork.mv.bench",
       "name": "§6§lMV §8/§r The first fold",
       "desc": "§eAt the bench§r\nSupply the Starforge with ember and a neighbouring starlight store. Put a spare tool head in the host slot and recover the folded head from the output.\n\n§aVerify by hand§r\nCompare the grade before and after. Refit the head at the anvil. Fill a Mantle Jar at a Copper Cell before you leave.\n\n§cIf it stalls§r\nLook for a star reserve on a touching face. A folded head goes to output and must be put back to fold it again.\n\n§7See Starforge. Tick after a working run. The equipment check is optional.",
-      "x": 144,
-      "y": 48,
+      "x": 156,
+      "y": 30,
       "requires": [
         "embers.mv.starforge"
       ],
@@ -186,8 +186,8 @@
       "key": "fieldwork.mv.kit",
       "name": "§b§lMV §8/§r A sealed lining",
       "desc": "§bBring to the bench§r\nOne biological lining. Use Detect on loose items before fitting them. Nothing is taken.\n\nCombine wool lining, rubber and plastic sheets in an MV assembler. Check one unused lining here before installation. Bio protection needs all four pieces lined.\n\n§7See Sealed Against Sickness. Already used the part? This side job never blocks the next workshop.",
-      "x": 144,
-      "y": 96,
+      "x": 156,
+      "y": 72,
       "requires": [
         "fieldwork.mv.bench"
       ],
@@ -214,8 +214,8 @@
       "key": "fieldwork.mv.return",
       "name": "§a§lMV §8/§r A staffed workshop",
       "desc": "§aField test§r\nTouch the Confluence Hatch to the stone. Supply one complete Working and collect its result. Repeat through a bus or pipe while you tend a second station.\n\n§eBring it home§r\nThe Arcane Bower can draw from jars. Keep that supply separate from your portable Ember reserve.\n\n§7See The Confluence Hatch. Check off the result yourself. The next column opens with its own machine.",
-      "x": 144,
-      "y": 0,
+      "x": 156,
+      "y": -12,
       "requires": [
         "fieldwork.mv.bench",
         "confluence.hatch"
@@ -237,8 +237,8 @@
       "key": "fieldwork.hv.bench",
       "name": "§6§lHV §8/§r The fifth temper",
       "desc": "§eAt the bench§r\nLeave space for the Inferno Forge's own three by three hearth. Supply ember. Prepare a heat-full host with an HV socket and a sufficiently high material tier.\n\n§aVerify by hand§r\nSpend five Ember Crystals and 8000 ember to temper an eligible level-four host to five. Save a second part or workpiece to compare with your first result.\n\n§cIf it stalls§r\nCheck both caps. Level five needs an HV socket and host tier four or higher. Level six needs six crystals, an EV socket and host tier five.\n\n§7See Inferno Forge. Tick after a working run. The equipment check is optional.",
-      "x": 216,
-      "y": 48,
+      "x": 240,
+      "y": 30,
       "requires": [
         "embers.hv.inferno_forge"
       ],
@@ -258,8 +258,8 @@
       "key": "fieldwork.hv.kit",
       "name": "§b§lHV §8/§r A spring under tension",
       "desc": "§bBring to the bench§r\nA forged crossbow. Use Detect on loose items before fitting them. Nothing is taken.\n\nBring your bow back to the anvil with a rod stock and GT spring. Load a forged bolt. Compare the draw and impact at the same range.\n\n§7See Forged Crossbow. Already used the part? This side job never blocks the next workshop.",
-      "x": 216,
-      "y": 96,
+      "x": 240,
+      "y": 72,
       "requires": [
         "fieldwork.hv.bench"
       ],
@@ -286,8 +286,8 @@
       "key": "fieldwork.hv.return",
       "name": "§a§lHV §8/§r One pattern, two jobs",
       "desc": "§aField test§r\nBuild a Grand Forge around the Anvil Core. Put a Forge Pattern in an input bus. Run the same assembly twice and check that both products leave by the output bus.\n\n§eBring it home§r\nKeep the crossbow and bolts ready for the Cinder Warden. Its trophy goes into the EV Heartstone.\n\n§7See The Grand Forge. Check off the result yourself. The next column opens with its own machine.",
-      "x": 216,
-      "y": 0,
+      "x": 240,
+      "y": -12,
       "requires": [
         "fieldwork.hv.bench",
         "forge.grand"
@@ -308,8 +308,8 @@
       "key": "fieldwork.ev.bench",
       "name": "§6§lEV §8/§r The paired charge",
       "desc": "§eAt the bench§r\nSupply the Astral Forge with both arts and load the three inputs for a Celestial Core. A default batch needs 8000 ember and 400 starlight.\n\n§aVerify by hand§r\nWatch both reserves fall when the work begins, then recover the core. Keep one space free in the output.\n\n§cIf it stalls§r\nThe Astral Forge and Celestial Crafting Altar have different jobs. Check the recipe title in NEI.\n\n§7See Astral Forge. Tick after a working run. The equipment check is optional.",
-      "x": 288,
-      "y": 48,
+      "x": 324,
+      "y": 30,
       "requires": [
         "embers.ev.astral_forge"
       ],
@@ -330,8 +330,8 @@
       "key": "fieldwork.ev.kit",
       "name": "§b§lEV §8/§r A fire in hand",
       "desc": "§bBring to the bench§r\nA Blazing Ray or Cinder Staff. Use Detect on loose items before fitting them. Nothing is taken.\n\nUse the Exchange Tablet for a Wildfire Core. Take the weapon and a filled Mantle Jar outside. Compare the jar charge before and after firing safely.\n\n§7See Ember Weapons. Already used the part? This side job never blocks the next workshop.",
-      "x": 288,
-      "y": 96,
+      "x": 324,
+      "y": 72,
       "requires": [
         "fieldwork.ev.bench"
       ],
@@ -366,8 +366,8 @@
       "key": "fieldwork.ev.return",
       "name": "§a§lEV §8/§r Four points of light",
       "desc": "§aField test§r\nBuild the Celestial Crafting Altar with four capped pillars and verify a tier-three recipe. Use the result for your next gem or upgrade.\n\n§eBring it home§r\nThe IV Collector will let you bring the sky inside. Plan a route from the roof now.\n\n§7See The Celestial Crafting Altar. Check off the result yourself. The next column opens with its own machine.",
-      "x": 288,
-      "y": 0,
+      "x": 324,
+      "y": -12,
       "requires": [
         "fieldwork.ev.bench",
         "starlight.celestial_altar"
@@ -388,8 +388,8 @@
       "key": "fieldwork.iv.bench",
       "name": "§6§lIV §8/§r An engine room",
       "desc": "§eAt the bench§r\nFit the turbine on a clear three by three pad. Feed it from your ember line or a Geyser Tap. Connect a compatible IV load below the centre.\n\n§aVerify by hand§r\nRun the load, disconnect it and watch the buffer. Reconnect and verify that power resumes without replacing the rotor assembly.\n\n§cIf it stalls§r\nConfirm the output face and check for room in the sink. The whole turbine depends on its edge blocks.\n\n§7See Ember Turbine. Tick after a working run. The equipment check is optional.",
-      "x": 360,
-      "y": 48,
+      "x": 408,
+      "y": 30,
       "requires": [
         "embers.iv.ember_turbine"
       ],
@@ -410,8 +410,8 @@
       "key": "fieldwork.iv.kit",
       "name": "§b§lIV §8/§r Take an Astralite weapon",
       "desc": "§bBring to the bench§r\nA Grandhammer or Tyrfing. Use Detect on loose items before fitting them. Nothing is taken.\n\nFill a Mantle Jar. Bring the weapon to a controlled fight and watch its fuel. Keep Astralite for repair.\n\n§7See Astralite Weapons. Already used the part? This side job never blocks the next workshop.",
-      "x": 360,
-      "y": 96,
+      "x": 408,
+      "y": 72,
       "requires": [
         "fieldwork.iv.bench"
       ],
@@ -446,8 +446,8 @@
       "key": "fieldwork.iv.return",
       "name": "§a§lIV §8/§r A roof for two workshops",
       "desc": "§aField test§r\nPlace a Collector under open sky. Link Relays in steps of eight blocks or less. Run an indoor user and confirm that its stored light rises.\n\n§eBring it home§r\nLeave space for the LuV growth pool. That room can now accept starlight under a solid ceiling.\n\n§7See The Starlight Network. Check off the result yourself. The next column opens with its own machine.",
-      "x": 360,
-      "y": 0,
+      "x": 408,
+      "y": -12,
       "requires": [
         "fieldwork.iv.bench",
         "starlight.network"
@@ -468,8 +468,8 @@
       "key": "fieldwork.luv.bench",
       "name": "§6§lLuV §8/§r Cool a reaction",
       "desc": "§eAt the bench§r\nConnect a starlight store directly to the Dawn Reactor. Load an Ember Crystal and leave reserve capacity in the receiving cell.\n\n§aVerify by hand§r\nObserve cooling light being spent and ember arriving in the cell. Refill one portable jar from that supply.\n\n§cIf it stalls§r\nA full cell can hide output. Check coolant before changing fuel.\n\n§7See Dawn Reactor. Tick after a working run. The equipment check is optional.",
-      "x": 432,
-      "y": 48,
+      "x": 492,
+      "y": 30,
       "requires": [
         "embers.luv.dawn_reactor"
       ],
@@ -490,8 +490,8 @@
       "key": "fieldwork.luv.kit",
       "name": "§b§lLuV §8/§r A larger bite",
       "desc": "§bBring to the bench§r\nA forged hammer or excavator. Use Detect on loose items before fitting them. Nothing is taken.\n\nForm a Dawnforged steel head in the assembler. Use six plates and two rods for the hammer, or four and two for the excavator. Finish it at the Dawnstone Anvil.\n\n§7See Hammer and Excavator. Already used the part? This side job never blocks the next workshop.",
-      "x": 432,
-      "y": 96,
+      "x": 492,
+      "y": 72,
       "requires": [
         "fieldwork.luv.bench"
       ],
@@ -526,8 +526,8 @@
       "key": "fieldwork.luv.return",
       "name": "§a§lLuV §8/§r A night shift",
       "desc": "§aField test§r\nPlace a loose forged part in the growth pool. Feed 250 mB of liquid starlight for one level. Refit the part and compare a night shift with daytime work.\n\n§eBring it home§r\nSave a second loose part for the ZPM Ember Infusion Matrix.\n\n§7See Starlit Infusion. Check off the result yourself. The next column opens with its own machine.",
-      "x": 432,
-      "y": 0,
+      "x": 492,
+      "y": -12,
       "requires": [
         "fieldwork.luv.bench",
         "starlight.starlit_infusion"
@@ -548,8 +548,8 @@
       "key": "fieldwork.zpm.bench",
       "name": "§6§lZPM §8/§r Write a trait",
       "desc": "§eAt the bench§r\nLoad one spare forged part in the Matrix. Use a known rune as the catalyst, plus Aspect Ash and ember. Reserve the other slots until the first part is understood.\n\n§aVerify by hand§r\nRead the trait on the result and compare it with the catalyst before trying a batch of four.\n\n§cIf it stalls§r\nUse the centre from above or below. A complete forged tool needs its Ember Core first.\n\n§7See Ember Infusion Matrix. Tick after a working run. The equipment check is optional.",
-      "x": 504,
-      "y": 48,
+      "x": -12,
+      "y": 198,
       "requires": [
         "embers.zpm.infusion_matrix"
       ],
@@ -570,8 +570,8 @@
       "key": "fieldwork.zpm.kit",
       "name": "§b§lZPM §8/§r A fourth part",
       "desc": "§bBring to the bench§r\nOne loose Ember Core. Use Detect on loose items before fitting them. Nothing is taken.\n\nCombine four Nova alloy plates with a Starlit Resonator, a Wildfire Core and a ZPM circuit. Record the spare here, then strike it into a forged tool.\n\n§7See Ember Core. Already used the part? This side job never blocks the next workshop.",
-      "x": 504,
-      "y": 96,
+      "x": -12,
+      "y": 240,
       "requires": [
         "fieldwork.zpm.bench"
       ],
@@ -600,8 +600,8 @@
       "key": "fieldwork.zpm.return",
       "name": "§a§lZPM §8/§r Choose a night",
       "desc": "§aField test§r\nUse the Astral Sigil under open night sky. Check the constellation, work with your infused tool and sneak-use the Sigil again after a full minute outside.\n\n§eBring it home§r\nChoose a Star Chart for the first UV gateway pair.\n\n§7See Attunement of the Self. Check off the result yourself. The next column opens with its own machine.",
-      "x": 504,
-      "y": 0,
+      "x": -12,
+      "y": 156,
       "requires": [
         "fieldwork.zpm.bench",
         "starlight.sigil"
@@ -622,8 +622,8 @@
       "key": "fieldwork.uv.bench",
       "name": "§6§lUV §8/§r A measured output",
       "desc": "§eAt the bench§r\nKeep a starlight store against the Starfire Reactor ring. Supply ember and take power from the centre above or below into an appropriate UV load.\n\n§aVerify by hand§r\nObserve both supplies and confirm power reaches the consumer. Store a reserve before leaving.\n\n§cIf it stalls§r\nA starlight store must touch the ring. Check the centre output separately from the input faces.\n\n§7See Starfire Reactor. Tick after a working run. The equipment check is optional.",
-      "x": 576,
-      "y": 48,
+      "x": 72,
+      "y": 198,
       "requires": [
         "embers.uv.starfire_reactor"
       ],
@@ -644,8 +644,8 @@
       "key": "fieldwork.uv.kit",
       "name": "§b§lUV §8/§r The Eventide socket",
       "desc": "§bBring to the bench§r\nA loose Eclipse or Nadir rune. Use Detect on loose items before fitting them. Nothing is taken.\n\nCut a neutronium rune using its stencil. Record it before fitting it at the Celestial Socketing Altar with an Eventide Frame socket.\n\n§7See Runes of Eclipse and Nadir. Already used the part? This side job never blocks the next workshop.",
-      "x": 576,
-      "y": 96,
+      "x": 72,
+      "y": 240,
       "requires": [
         "fieldwork.uv.bench"
       ],
@@ -680,8 +680,8 @@
       "key": "fieldwork.uv.return",
       "name": "§a§lUV §8/§r Out and back",
       "desc": "§aField test§r\nTune two of your gateways to the same constellation. Allow 2000 starlight per departure. Keep both ends under open sky and two blocks clear directly above each landing. Travel there and back.\n\n§eBring it home§r\nKeep that route for maintenance while the larger Array comes online.\n\n§7See The Astral Gateway. Check off the result yourself. The next column opens with its own machine.",
-      "x": 576,
-      "y": 0,
+      "x": 72,
+      "y": 156,
       "requires": [
         "fieldwork.uv.bench",
         "starlight.gateway"
@@ -702,8 +702,8 @@
       "key": "fieldwork.uhv.bench",
       "name": "§6§lUHV §8/§r A reserve for the Ring",
       "desc": "§eAt the bench§r\nConnect the Mk II reactor to a receiving store. Load one Wildfire Core or Ember Crystal Cluster. Supply cooling starlight before scaling up.\n\n§aVerify by hand§r\nConfirm ember enters storage. Allow for one unit of cooling light per 256 ember, then reserve power for the Grand Ring.\n\n§cIf it stalls§r\nWith no cooling light the reactor stops. Keep its input separate from the lamp or buffer you are measuring.\n\n§7See Ember Singularity. Tick after a working run. The equipment check is optional.",
-      "x": 648,
-      "y": 48,
+      "x": 156,
+      "y": 198,
       "requires": [
         "embers.uhv.ember_singularity"
       ],
@@ -724,8 +724,8 @@
       "key": "fieldwork.uhv.kit",
       "name": "§b§lUHV §8/§r A choice of tempo",
       "desc": "§bBring to the bench§r\nA loose Aeon or Hollow rune. Use Detect on loose items before fitting them. Nothing is taken.\n\nCut a rune from cosmic neutronium. Aeon shortens cooldowns. Hollow bypasses part of a target's armour. Fit your choice in a Cosmic Frame socket.\n\n§7See Runes of Aeon and Hollow. Already used the part? This side job never blocks the next workshop.",
-      "x": 648,
-      "y": 96,
+      "x": 156,
+      "y": 240,
       "requires": [
         "fieldwork.uhv.bench"
       ],
@@ -760,8 +760,8 @@
       "key": "fieldwork.uhv.return",
       "name": "§a§lUHV §8/§r The fifth band",
       "desc": "§aField test§r\nComplete the Grand Ring. Use the Array to supply a local starlight user within sixteen blocks, then test a Working without draining the last of your reserve.\n\n§eBring it home§r\nKeep the ring intact for later Heartstones and make room for a separate Heart cradle.\n\n§7See Dawn Reactor Mk II. Check off the result yourself. The next column opens with its own machine.",
-      "x": 648,
-      "y": 0,
+      "x": 156,
+      "y": 156,
       "requires": [
         "fieldwork.uhv.bench",
         "embers.uhv.dawn_reactor_mk2"
@@ -783,8 +783,8 @@
       "key": "fieldwork.uev.bench",
       "name": "§6§lUEV §8/§r Wake the cradle",
       "desc": "§eAt the bench§r\nLay a full three by three cradle of Starforged Frames. Place the Heart above it and connect a nearby store with free capacity.\n\n§aVerify by hand§r\nSupply a Heartfire Catalyst. Confirm the store fills while the catalyst burns. Save a reserve before travelling.\n\n§cIf it stalls§r\nCheck the support pad underneath. Its nine frames are separate from the Heart model.\n\n§7See Heart of the Forge. Tick after a working run. The equipment check is optional.",
-      "x": 720,
-      "y": 48,
+      "x": 240,
+      "y": 198,
       "requires": [
         "embers.uev.heart_of_the_forge"
       ],
@@ -805,8 +805,8 @@
       "key": "fieldwork.uev.kit",
       "name": "§b§lUEV §8/§r Four sets, one crown",
       "desc": "§bBring to the bench§r\nThe Confluence Crown. Use Detect on loose items before fitting them. Nothing is taken.\n\nWake four hybrid sets across your chest, legs and boots. Reserve 2000 ember per second from jars. Check the active sets after equipping the Crown.\n\n§7See The Confluence Crown. Already used the part? This side job never blocks the next workshop.",
-      "x": 720,
-      "y": 96,
+      "x": 240,
+      "y": 240,
       "requires": [
         "fieldwork.uev.bench"
       ],
@@ -835,8 +835,8 @@
       "key": "fieldwork.uev.return",
       "name": "§a§lUEV §8/§r A longer road",
       "desc": "§aField test§r\nSet two Gates of Worlds to the same owner and constellation. Allow 8000 starlight per departure, open sky and two air blocks over each landing. Test a round trip across dimensions.\n\n§eBring it home§r\nUIV will let the team move ember as well as people.\n\n§7See The Gate of Worlds. Check off the result yourself. The next column opens with its own machine.",
-      "x": 720,
-      "y": 0,
+      "x": 240,
+      "y": 156,
       "requires": [
         "fieldwork.uev.bench",
         "starlight.world_gate"
@@ -857,8 +857,8 @@
       "key": "fieldwork.uiv.bench",
       "name": "§6§lUIV §8/§r One source, two rooms",
       "desc": "§eAt the bench§r\nCharge one Lattice Node, then set a second node to withdrawal with a sneak click or Lattice Tuner. Put a receiver beside the second.\n\n§aVerify by hand§r\nMeasure intake at the distant cell. Stop the input and check the team's saved balance before restarting.\n\n§cIf it stalls§r\nCheck GT team membership and node direction. Two deposit nodes cannot fill the receiving cell.\n\n§7See The Ember Lattice. Tick after a working run. The equipment check is optional.",
-      "x": 792,
-      "y": 48,
+      "x": 324,
+      "y": 198,
       "requires": [
         "embers.uiv.lattice_node"
       ],
@@ -879,8 +879,8 @@
       "key": "fieldwork.uiv.kit",
       "name": "§b§lUIV §8/§r A rune for the road",
       "desc": "§bBring to the bench§r\nA loose Stillfall or Kindling rune. Use Detect on loose items before fitting them. Nothing is taken.\n\nCut a transcendent metal rune. Stillfall slows a target. Kindling draws upkeep, so test the fuel supply before relying on it.\n\n§7See Runes of Stillfall and Kindling. Already used the part? This side job never blocks the next workshop.",
-      "x": 792,
-      "y": 96,
+      "x": 324,
+      "y": 240,
       "requires": [
         "fieldwork.uiv.bench"
       ],
@@ -915,8 +915,8 @@
       "key": "fieldwork.uiv.return",
       "name": "§a§lUIV §8/§r Beyond level six",
       "desc": "§aField test§r\nSupply the Chrono Forge with adjacent starlight, ember and a heat-full eligible host. Budget one Time Crystal, then two. Keep two Hammerheads for the UIV Heartstone and the Realm Gate.\n\n§eBring it home§r\nA UIV Grand Ring powers the realm entrance. Reserve 1000 mB of Quintessence per entry.\n\n§7See Chrono Forge. Check off the result yourself. The next column opens with its own machine.",
-      "x": 792,
-      "y": 0,
+      "x": 324,
+      "y": 156,
       "requires": [
         "fieldwork.uiv.bench",
         "embers.uiv.chrono_forge"
@@ -938,8 +938,8 @@
       "key": "fieldwork.umv.bench",
       "name": "§6§lUMV §8/§r The distant dig",
       "desc": "§eAt the bench§r\nPlace a Rift Bore away from bedrock. Supply GT power or Spacetime Catalysts. Leave room for ember and collect the Void Ember Cells.\n\n§aVerify by hand§r\nPipe cells out before the slot fills or lose the overflow. Expect one every fourth dig at defaults. Budget 128 digs for a full suit.\n\n§cIf it stalls§r\nThis Bore works at any height. Check its power, catalyst and destination capacity before moving it.\n\n§7See Rift Bore. Tick after a working run. The equipment check is optional.",
-      "x": 864,
-      "y": 48,
+      "x": 408,
+      "y": 198,
       "requires": [
         "embers.umv.rift_bore"
       ],
@@ -960,8 +960,8 @@
       "key": "fieldwork.umv.kit",
       "name": "§b§lUMV §8/§r A suit for the crossing",
       "desc": "§bBring to the bench§r\nAll four Spacetime pieces. Use Detect on loose items before fitting them. Nothing is taken.\n\nAssemble the full set with SpaceTime Astralite plates, 32 Void Ember Cells across four pieces and the required circuits. Put all four in the inventory for this check.\n\n§7See Spacetime Armour. Already used the part? This side job never blocks the next workshop.",
-      "x": 864,
-      "y": 96,
+      "x": 408,
+      "y": 240,
       "requires": [
         "fieldwork.umv.bench"
       ],
@@ -1005,8 +1005,8 @@
       "key": "fieldwork.umv.return",
       "name": "§a§lUMV §8/§r The indoor sky",
       "desc": "§aField test§r\nFeed the Firmament Ward 50 ember per second. Place a gatherer within 24 blocks and check its reserve under cover in daylight.\n\n§eBring it home§r\nTake this supply plan to the UXV Hearth. It needs both arts.\n\n§7See The Firmament Ward. Check off the result yourself. The next column opens with its own machine.",
-      "x": 864,
-      "y": 0,
+      "x": 408,
+      "y": 156,
       "requires": [
         "fieldwork.umv.bench",
         "starlight.ward"
@@ -1027,8 +1027,8 @@
       "key": "fieldwork.uxv.bench",
       "name": "§6§lUXV §8/§r A stable foundation",
       "desc": "§eAt the bench§r\nPlace the Eternal Forge beside the Stellar Hearth. Keep the chunk loaded while working and provide a touching starlight supply.\n\n§aVerify by hand§r\nConnect a compatible load above or below the centre. Confirm a full amp leaves the Hearth and that both reserves recover.\n\n§cIf it stalls§r\nIf ember is plentiful, inspect the starlight input. The Hearth waits for a complete amp.\n\n§7See The Eternal Forge. Tick after a working run. The equipment check is optional.",
-      "x": 936,
-      "y": 48,
+      "x": 492,
+      "y": 198,
       "requires": [
         "embers.uxv.eternal_forge"
       ],
@@ -1049,8 +1049,8 @@
       "key": "fieldwork.uxv.kit",
       "name": "§b§lUXV §8/§r A final set",
       "desc": "§bBring to the bench§r\nAll four Confluence Ascendant pieces. Use Detect on loose items before fitting them. Nothing is taken.\n\nUse Confluent Magmatter, Eternal Sparks and Stellar Hearts. Fit an augment, a rune and a constellation gem on each piece. Check that all four together wake every hybrid set.\n\n§7See Confluence Ascendant. Already used the part? This side job never blocks the next workshop.",
-      "x": 936,
-      "y": 96,
+      "x": 492,
+      "y": 240,
       "requires": [
         "fieldwork.uxv.bench"
       ],
@@ -1094,8 +1094,8 @@
       "key": "fieldwork.uxv.return",
       "name": "§a§lUXV §8/§r A workshop for the next player",
       "desc": "§aField test§r\nUse the paired supply to complete a fresh production run, from an early metal to a finished socketed tool. Leave the input, output and refill route ready for a teammate.\n\n§eBring it home§r\nFor Ascension, forge separate Confluence Plate with four UXV Kindled Cores. The Confluence Ascendant suit belongs to the socket path.\n\n§7See Stellar Hearth. Check off the result yourself. The next column opens with its own machine.",
-      "x": 936,
-      "y": 0,
+      "x": 492,
+      "y": 156,
       "requires": [
         "fieldwork.uxv.bench",
         "embers.uxv.stellar_hearth"
@@ -1117,8 +1117,8 @@
       "key": "fieldwork.trial.nursery",
       "name": "§d§lKeep a line alive",
       "desc": "§dSide workshop§r\nCrown a Meadow Heir with a Sylvan Sprite. Select Petal under Offspring. Put an Ember Shard in the magic slot and keep the output clear. The old parent still makes its own dust.\n\n§aVerify by hand§r\nWait for the brood and check every child. Pair a Petal Heir and Sprite, select Keep and take Petal Dust. Reserve starter dust for recovery.\n\n§7See Your First Bower. Tick when observed.",
-      "x": 0,
-      "y": 144,
+      "x": -12,
+      "y": 324,
       "requires": [
         "fae.bower"
       ],
@@ -1139,7 +1139,7 @@
       "name": "§d§lA measured salt",
       "desc": "§dSide workshop§r\nFit eight same-tier coils. Put programmed circuit 2 in the input bus with four iron dusts. Connect power and clear the output.\n\n§aVerify by hand§r\nTake one iron aspect salt. Leave circuit 2 with this line. Circuit 1 starts Fusion and needs both arts.\n\n§7See The Alchemist's Furnace. Tick when observed.",
       "x": 72,
-      "y": 144,
+      "y": 324,
       "requires": [
         "alchemy.athanor"
       ],
@@ -1160,8 +1160,8 @@
       "key": "fieldwork.trial.primal",
       "name": "§d§lAn indoor nursery",
       "desc": "§dSide workshop§r\nLet existing item charges expire. Empty the fuel slot and touch a jar holding at least two units of one primal to a face.\n\n§aVerify by hand§r\nObserve the drop in a single jar after a cycle at default settings. Two jars with one unit each cannot pay the bill. Check the selected child before leaving.\n\n§7See The Arcane Fairy Bower. Tick when observed.",
-      "x": 144,
-      "y": 144,
+      "x": 156,
+      "y": 324,
       "requires": [
         "fae.arcane"
       ],
@@ -1181,8 +1181,8 @@
       "key": "fieldwork.trial.upgrade",
       "name": "§d§lReplace the whole ring",
       "desc": "§dSide workshop§r\nStop the Athanor. Upgrade eight coils to the same new grade before rebuilding. Keep the previous recipe available.\n\n§aVerify by hand§r\nCheck that the controller forms. Run a known salt recipe, then a newly supported recipe. For a failed form, inspect each coil and the empty centre.\n\n§7See A Second Coil. Tick when observed.",
-      "x": 216,
-      "y": 144,
+      "x": 240,
+      "y": 324,
       "requires": [
         "alchemy.coils"
       ],
@@ -1203,8 +1203,8 @@
       "key": "fieldwork.trial.oil",
       "name": "§d§lPrepare the next hunt",
       "desc": "§dSide workshop§r\nUse 250 mB of one essence with Emberglass for four oils. Put an oil immediately left of a compatible weapon on your hotbar.\n\n§aVerify by hand§r\nUse the oil. Confirm the weapon gained its star aspect and take it on a hunt. Each application lasts 64 hits.\n\n§7See Oiled Blades. Tick when observed.",
-      "x": 288,
-      "y": 144,
+      "x": 324,
+      "y": 324,
       "requires": [
         "alchemy.oils"
       ],
@@ -1225,8 +1225,8 @@
       "key": "fieldwork.trial.grand",
       "name": "§d§lAn empty heart",
       "desc": "§dSide workshop§r\nBuild three rings of sixteen matching LuV coils between floor and roof. Keep the inner 3 by 3 clear all the way through.\n\n§aVerify by hand§r\nRun a recipe you have measured on the smaller Athanor. Compare output with the same time window and enough power and input for both.\n\n§7See The Grand Athanor. Tick when observed.",
-      "x": 432,
-      "y": 144,
+      "x": 408,
+      "y": 324,
       "requires": [
         "alchemy.grand_athanor"
       ],
@@ -1247,8 +1247,8 @@
       "key": "fieldwork.trial.keys",
       "name": "§d§lThree locks, one team",
       "desc": "§dSide workshop§r\nGather the three Warden Keys. At the south edge of the Heart isle, fit them into the Heart Lock.\n\n§aVerify by hand§r\nCheck that a teammate can enter. Gather a separate cluster for each challenge at the Altar of the Heart. Keep a way home.\n\n§7See The Heart Opens. Tick when observed.",
-      "x": 792,
-      "y": 144,
+      "x": 492,
+      "y": 324,
       "requires": [
         "realm.heart"
       ],

@@ -13,8 +13,8 @@
       "requires": [
         "forge.armour"
       ],
-      "x": 0,
-      "y": 144,
+      "x": 30,
+      "y": -12,
       "tasks": [
         {
           "type": "retrieval",
@@ -43,8 +43,8 @@
         "forge.armour",
         "gtnh:88"
       ],
-      "x": 72,
-      "y": 144,
+      "x": 30,
+      "y": 72,
       "tasks": [
         {
           "type": "retrieval",
@@ -73,8 +73,8 @@
         "forge.armour",
         "gtnh:1148"
       ],
-      "x": 144,
-      "y": 144,
+      "x": 72,
+      "y": 30,
       "tasks": [
         {
           "type": "retrieval",
@@ -103,8 +103,8 @@
         "forge.armour",
         "gtnh:160"
       ],
-      "x": 216,
-      "y": 144,
+      "x": 114,
+      "y": 156,
       "tasks": [
         {
           "type": "retrieval",
@@ -133,8 +133,8 @@
         "forge.armour",
         "gtnh:176"
       ],
-      "x": 288,
-      "y": 144,
+      "x": 30,
+      "y": 30,
       "tasks": [
         {
           "type": "retrieval",
@@ -163,8 +163,8 @@
         "forge.armour",
         "gtnh:213"
       ],
-      "x": 360,
-      "y": 144,
+      "x": 114,
+      "y": 30,
       "tasks": [
         {
           "type": "retrieval",
@@ -193,8 +193,8 @@
         "forge.armour",
         "gtnh:1493"
       ],
-      "x": 432,
-      "y": 144,
+      "x": 72,
+      "y": 114,
       "tasks": [
         {
           "type": "retrieval",
@@ -223,8 +223,8 @@
         "forge.armour",
         "gtnh:2610"
       ],
-      "x": 504,
-      "y": 144,
+      "x": 114,
+      "y": 114,
       "tasks": [
         {
           "type": "retrieval",
@@ -253,8 +253,8 @@
         "forge.armour",
         "gtnh:2613"
       ],
-      "x": 576,
-      "y": 144,
+      "x": 30,
+      "y": 156,
       "tasks": [
         {
           "type": "retrieval",
@@ -283,8 +283,8 @@
         "forge.armour",
         "gtnh:2616"
       ],
-      "x": 648,
-      "y": 144,
+      "x": 30,
+      "y": 114,
       "tasks": [
         {
           "type": "retrieval",
@@ -313,8 +313,8 @@
         "forge.armour",
         "gtnh:93d3c0dd-bba1-4ef2-b510-9a4f7c0f1902"
       ],
-      "x": 720,
-      "y": 144,
+      "x": 156,
+      "y": 30,
       "tasks": [
         {
           "type": "retrieval",
@@ -343,8 +343,8 @@
         "forge.armour",
         "gtnh:bbed58f9-e43e-4cbc-b0f9-61a2e4412754"
       ],
-      "x": 792,
-      "y": 144,
+      "x": 156,
+      "y": 114,
       "tasks": [
         {
           "type": "retrieval",
@@ -373,8 +373,8 @@
         "forge.armour",
         "gtnh:8e55efaa-a808-43f0-ab85-adad5b480442"
       ],
-      "x": 864,
-      "y": 144,
+      "x": -12,
+      "y": 114,
       "tasks": [
         {
           "type": "retrieval",
@@ -403,8 +403,8 @@
         "forge.armour",
         "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26"
       ],
-      "x": 936,
-      "y": 144,
+      "x": 240,
+      "y": 114,
       "tasks": [
         {
           "type": "retrieval",
@@ -432,8 +432,8 @@
       "requires": [
         "regalia.kilnward"
       ],
-      "x": 0,
-      "y": 192,
+      "x": 72,
+      "y": -12,
       "tasks": [
         {
           "type": "checkbox"
@@ -453,8 +453,8 @@
       "requires": [
         "regalia.stormtalon"
       ],
-      "x": 216,
-      "y": 192,
+      "x": 156,
+      "y": 156,
       "tasks": [
         {
           "type": "checkbox"
@@ -474,8 +474,8 @@
       "requires": [
         "regalia.veilwalker"
       ],
-      "x": 576,
-      "y": 192,
+      "x": 72,
+      "y": 156,
       "tasks": [
         {
           "type": "checkbox"
@@ -495,8 +495,8 @@
       "requires": [
         "regalia.concord"
       ],
-      "x": 936,
-      "y": 192,
+      "x": 240,
+      "y": 156,
       "tasks": [
         {
           "type": "checkbox"

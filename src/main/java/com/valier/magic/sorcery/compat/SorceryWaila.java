@@ -36,7 +36,10 @@ public final class SorceryWaila {
     /** Server: the state of {@code te} for a player looking at it, under {@link #TAG}; null if it isn't ours. */
     public static NBTTagCompound data(TileEntity te) {
         NBTTagCompound s = new NBTTagCompound();
-        if (te instanceof TileLuminousTable) {
+        if (te instanceof com.valier.magic.sorcery.fallen.TileFallenStar star) {
+            s.setInteger("Fades", star.minutesLeft());
+            s.setBoolean("Cooled", star.cooled);
+        } else if (te instanceof TileLuminousTable) {
             TileLuminousTable t = (TileLuminousTable) te;
             s.setDouble("Starlight", t.starlight);
             s.setDouble("Max", t.maxStarlight());
@@ -182,6 +185,7 @@ public final class SorceryWaila {
     public static void lines(Block block, int meta, NBTTagCompound tag, List<String> out, boolean sneaking) {
         if (block == SorceryBlocks.luminousTable || block == SorceryBlocks.starlightAltar
             || block == SorceryBlocks.celestialAltar) table(tag, out, sneaking);
+        else if (block == com.valier.magic.sorcery.fallen.FallenStars.block) star(tag, out);
         else if (block == SorceryBlocks.starlightGenerator) generator(tag, out, sneaking);
         else if (block == SorceryBlocks.lightwell) lightwell(tag, out, sneaking);
         else if (block == SorceryBlocks.lens) lens(meta, tag, out, sneaking);
@@ -224,6 +228,15 @@ public final class SorceryWaila {
                 "valiersorcery.waila.fraction",
                 WHITE + String.format("%,d", t.getInteger("Fluid")) + GREY,
                 String.format("%,d", com.valier.magic.sorcery.athanor.TileStarRetort.TANK)));
+    }
+
+    private static void star(NBTTagCompound tag, List<String> out) {
+        boolean cool = tag != null && tag.getBoolean("Cooled");
+        out.add(
+            (cool ? AQUA : GOLD)
+                + StatCollector.translateToLocal("valiersorcery.fallen_star." + (cool ? "cooled" : "how")));
+        if (tag != null) out.add(
+            GREY + StatCollector.translateToLocalFormatted("valiersorcery.fallen_star.fades", tag.getInteger("Fades")));
     }
 
     static void table(NBTTagCompound t, List<String> out, boolean sneaking) {

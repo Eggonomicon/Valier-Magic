@@ -67,7 +67,12 @@ public final class QuestAutoInstall {
 
     @SubscribeEvent
     public void tick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || pending == null) return;
+        if (e.phase == TickEvent.Phase.END && pending != null) runPending();
+    }
+
+    /** Runs a requested install now (what the end of the server tick does; the self-test calls it directly). */
+    public void runPending() {
+        if (pending == null) return;
         String why = pending;
         pending = null;
         if (!MagicConfig.questsAutoInstall) {

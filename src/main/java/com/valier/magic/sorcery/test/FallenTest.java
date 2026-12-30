@@ -82,6 +82,17 @@ final class FallenTest {
                     && t.fades == w.getTotalWorldTime() + FallenStars.fadeTicks,
                 "a landed star glows, due to fade in ten minutes");
             check(FallenStars.spot(w, p, s1[0] + 3, s1[2]) == null, "no star lands beside another");
+            java.util.List<String> tip = new java.util.ArrayList<>();
+            com.valier.magic.sorcery.compat.SorceryWaila.lines(
+                FallenStars.block,
+                0,
+                com.valier.magic.sorcery.compat.SorceryWaila.data(w.getTileEntity(s1[0], s1[1], s1[2])),
+                tip,
+                false);
+            check(
+                tip.size() == 2 && tip.get(1)
+                    .contains("10"),
+                "looking at it tells how to take it and when it fades " + tip);
 
             // taking it
             FallenStars.block.onBlockActivated(w, s1[0], s1[1], s1[2], p, 1, 0.5F, 0.5F, 0.5F);

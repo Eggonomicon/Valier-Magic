@@ -23,6 +23,17 @@
       "after": "Valier Magic"
     },
     {
+      "key": "valiermagic_craft",
+      "name": "Valier Magic: Workshop",
+      "desc": "Three crafts that grow out of both arts: alchemy at the Athanor, automata from the Lantern, and gear from the first plate. Take them in any order.",
+      "icon": {
+        "id": "valiermagic:athanor",
+        "damage": 0
+      },
+      "visibility": "UNLOCKED",
+      "after": "Valier Magic: Confluence"
+    },
+    {
       "key": "valiermagic_forgecraft",
       "name": "Valier Magic: Forgecraft",
       "desc": "Forging, taken further: armour, shields, bows and crossbows built from parts, the felling axe and the scythe, a trait for every GT metal, mastery earned by use, and the Grand Forge to do it all without you.",
@@ -31,7 +42,7 @@
         "damage": 0
       },
       "visibility": "UNLOCKED",
-      "after": "Valier Magic: Confluence"
+      "after": "Valier Magic: Workshop"
     },
     {
       "key": "valiermagic_fae",
