@@ -58,6 +58,7 @@ final class RegaliaDevShots {
     }
 
     static void add() {
+        com.valier.magic.forgecraft.FlightPlayDevShots.add();
         DevClient.add(DevShots.gui("regalia-icons.png", Icons::new, 4));
         for (int g = 0; g < GROUPS.length; g++) {
             suits("regalia-" + (g + 1) + "-front.png", GROUPS[g], 90F, false, 3);

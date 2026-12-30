@@ -58,6 +58,11 @@ public final class DevClient {
             return false;
         }
 
+        /** A play-test, not a picture: it takes as long as it needs, and nobody makes the player fly. */
+        default boolean plays() {
+            return false;
+        }
+
         /** Hide the HUD and hand for this shot. */
         default boolean hideGui() {
             return true;
@@ -73,6 +78,11 @@ public final class DevClient {
 
     /** {@code -Dvaliermagic.devclient.only=embers-16,embers-17}: only shots whose file starts with one of these. */
     private static final String ONLY = System.getProperty("valiermagic.devclient.only", "");
+
+    /** Asked for by name ({@link #ONLY}): what never runs along with the pictures. */
+    public static boolean asked(String file) {
+        return ONLY.contains(file);
+    }
 
     public static void add(Shot s) {
         if (!ONLY.isEmpty() && !s.file()
@@ -254,6 +264,8 @@ public final class DevClient {
             progressTick = ticks;
         }
         // stuck, not slow: 6 minutes for the world and the first shot, then 3 without a shot finishing
+        if (index < SHOTS.size() && SHOTS.get(index)
+            .plays()) progressTick = ticks;
         if (ticks - progressTick > 20 * 60 * (index == 0 ? 6 : 3)) {
             log("timed out at shot " + index + " of " + SHOTS.size() + ", after " + saved + " screenshots");
             mc.shutdown();
@@ -280,7 +292,7 @@ public final class DevClient {
         if (shotTicks == 0) mc.ingameGUI.getChatGUI()
             .clearChatMessages(); // no chat lines over a shot
         mc.gameSettings.hideGUI = s.hideGui();
-        mc.thePlayer.capabilities.isFlying = true;
+        if (!s.plays()) mc.thePlayer.capabilities.isFlying = true;
         boolean ready;
         try {
             ready = s.client(mc, shotTicks, sceneX(index), SCENE_Y, SCENE_Z);
@@ -298,7 +310,7 @@ public final class DevClient {
             log("shot " + s.file());
             saved++;
         }
-        if (ready || shotTicks > 400) {
+        if (ready || shotTicks > 400 && !s.plays()) {
             if (!ready) log("FAIL " + s.file() + " never got ready");
             s.after(mc);
             mc.gameSettings.hideGUI = false;

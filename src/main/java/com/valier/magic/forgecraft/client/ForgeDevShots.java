@@ -33,7 +33,7 @@ public final class ForgeDevShots {
 
     private ForgeDevShots() {}
 
-    static ItemStack piece(int p, String face, String other, int grade, int brace, int lining) {
+    public static ItemStack piece(int p, String face, String other, int grade, int brace, int lining) {
         ItemStack f = ToolParts.make(ForgedGear.faceKind(p), face);
         f.getTagCompound()
             .setInteger(ToolParts.GRADE, grade);

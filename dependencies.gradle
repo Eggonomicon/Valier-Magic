@@ -38,3 +38,11 @@ dependencies {
         "${gtnh}/mods/BaublesExpanded-2.2.29-GTNH.jar",
         "${gtnh}/mods/Forestry-4.11.42.jar"))
 }
+
+// -PvalierPlay: the dev client also runs with Thaumcraft, for the survival play-test of Regalia flight (Aer phials).
+if (project.hasProperty("valierPlay")) {
+    dependencies {
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/Thaumcraft-1.7.10-4.2.3.5.jar")))
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/BaublesExpanded-2.2.29-GTNH.jar")))
+    }
+}
