@@ -194,8 +194,8 @@ Written by `tools/record_codex_art.py`. The source paths are inside Codex's own 
 | `models/forgecraft/armour_tideglass.json` | `6b4cfd834ece6f9c` | copy of `regalia/armour/patch/src/main/resources/assets/valiermagic/models/forgecraft/armour_tideglass.json` |
 | `models/forgecraft/armour_veilwalker.json` | `35f61467d11e6e39` | copy of `regalia/armour/patch/src/main/resources/assets/valiermagic/models/forgecraft/armour_veilwalker.json` |
 | `models/forgecraft/armour_zenith.json` | `e96b2883f8eb5032` | copy of `regalia/armour/patch/src/main/resources/assets/valiermagic/models/forgecraft/armour_zenith.json` |
-| `src/main/lang/regalia_controls.lang` | `a58cb77389833b46` | copy of `regalia-powers/controls/patch/src/main/lang/regalia_controls.lang` |
-| `src/main/lang/regalia_powers.lang` | `8d561e20aab2f0a1` | copy of `regalia-powers/patch/src/main/lang/regalia_powers.lang` |
+| `src/main/lang/regalia_controls.lang` | `1032b2f751dbcc59` | from `regalia-powers/controls/patch/src/main/lang/regalia_controls.lang`, edited here |
+| `src/main/lang/regalia_powers.lang` | `7f6b8102955f3016` | from `regalia-powers/patch/src/main/lang/regalia_powers.lang`, edited here |
 | `src/main/lang/valier_fieldnotes.lang` | `1d523af9d48229a2` | copy of `ages/guidepages/patch/src/main/lang/valier_fieldnotes.lang` |
 | `textures/blocks/art/board.png` | `8f5b79040d67e1d4` | packed by `tools/pack_art.py` |
 | `textures/blocks/art/chamber_amber.png` | `16059393c378ec17` | packed by `tools/pack_art.py` |

@@ -1071,6 +1071,12 @@ Fairies (1.9): the Arcane and Electric Bowers.
 - `textures/blocks/fairy/bower_electric_side.png`
 - `textures/blocks/fairy/bower_electric_top.png`
 
+### `tools/gen_bower_menu.py` (2 files)
+Fairies (1.10): the Bower menu sheets, light and dark.
+
+- `textures/gui/fairy/bower_dark.png`
+- `textures/gui/fairy/bower_light.png`
+
 ### `tools/gen_bow_art.py` (16 files)
 Forgecraft 1.10: the bows and the Confluence Bow, drawn on the diagonal as the game holds them.
 
