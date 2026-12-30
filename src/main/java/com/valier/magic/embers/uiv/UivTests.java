@@ -542,7 +542,7 @@ final class UivTests {
                 check(
                     "level".equals(forge.state()) && !SocketHosts.canTemper(out) && forge.job() == null,
                     "a level-8 host is refused (" + forge.state() + "): never past the 8-socket cap");
-                doneAt = t + 10;
+                doneAt = t + 30; // past its working light (15 ticks), whose end is one more call
                 return;
             }
             if (stage == 2 && t >= doneAt) {

@@ -326,6 +326,8 @@ final class UmvTests {
                 boolean lines = true;
                 for (TileBase te : all) lines &= te != null && !waila(te).isEmpty();
                 check(lines, "WAILA has lines for the bores and their edges: " + waila(a).get(0));
+            }
+            if (t == 260 + 3 * Math.max(20, UmvConfig.riftDigTicks)) { // past its working light, whose end is one more call
                 check(
                     !MagicScheduler.INSTANCE.isScheduled(w, c) && !MagicScheduler.INSTANCE.isScheduled(w, b),
                     "idle bores sleep: the one without power, and the full one");
