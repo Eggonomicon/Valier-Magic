@@ -120,6 +120,7 @@ public final class FlightPlayDevShots implements DevClient.Shot {
     public boolean client(Minecraft mc, int t, int x, int y, int z) {
         if (!begun) {
             begun = true;
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(this);
             FMLCommonHandler.instance()
                 .bus()
                 .register(this);
@@ -373,6 +374,14 @@ public final class FlightPlayDevShots implements DevClient.Shot {
     }
 
     /** Jump twice, quickly, on the real key: what starts and ends flight in creative. */
+    private final java.util.List<String> hits = java.util.Collections.synchronizedList(new ArrayList<>());
+
+    /** What hurt the player, for a check that finds them hurt. */
+    @cpw.mods.fml.common.eventhandler.SubscribeEvent
+    public void hurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        if (e.entityLiving instanceof EntityPlayerMP) hits.add(e.source.damageType + " " + e.ammount + " at " + e.entityLiving.posY + " in " + e.entityLiving.dimension);
+    }
+
     private void doubleTap() throws Exception {
         KeyBinding k = Minecraft.getMinecraft().gameSettings.keyBindJump;
         hold(k, 1);
@@ -433,9 +442,14 @@ public final class FlightPlayDevShots implements DevClient.Shot {
     private boolean fly() throws Exception {
         if (server(() -> RegaliaMotion.flying(player()) >= 0 && player().capabilities.isFlying)) return true;
         soon(ageNow);
-        doubleTap();
-        rise(6);
-        return aloft(ageNow);
+        for (int i = 0; i < 3; i++) { // a busy PC can stretch the two taps too far apart; a player taps again
+            doubleTap();
+            rise(6);
+            if (aloft(ageNow)) return true;
+            com.valier.magic.ValierMagic.LOG.info("[DevClient] play     took {} double taps without rising", i + 1);
+            ticks(20);
+        }
+        return false;
     }
 
     private boolean arrived(int dim) throws Exception {
@@ -775,8 +789,15 @@ public final class FlightPlayDevShots implements DevClient.Shot {
             player().sendPlayerAbilities();
         });
         double was = credit();
-        ticks(80);
-        check(grounded() && credit() == was, "a permission taken away by something else is not fought over, or paid for (" + grounded() + ", " + (was - credit()) + " s paid)");
+        // by the server's clock: a slow client counts fewer ticks than the five seconds have
+        long from = server(() -> RegaliaPowers.now(player()));
+        String[] seen = { "" };
+        while (server(() -> {
+            long in = RegaliaPowers.now(player()) - from;
+            if (in < 90 && player().capabilities.allowFlying) seen[0] += in + " ";
+            return in < 90;
+        })) ticks(1);
+        check(seen[0].isEmpty() && credit() == was, "a permission taken away by something else is not fought over, or paid for (back at ticks: " + seen[0] + "; " + (was - credit()) + " s paid)");
         check(soon(ForgeAges.EV) && credit() == was, "five seconds later it is ready again");
     }
 
@@ -853,7 +874,12 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         });
         ticks(40);
         // leaving and coming back
+        onServer(() -> {
+            player().setHealth(player().getMaxHealth());
+            player().extinguish();
+        });
         check(fly(), "flying");
+        hits.clear();
         File save = client(() -> {
             Minecraft mc = Minecraft.getMinecraft();
             String folder = MinecraftServer.getServer()
@@ -872,7 +898,7 @@ public final class FlightPlayDevShots implements DevClient.Shot {
         snap("after ");
         boolean down = server(() -> !player().capabilities.isCreativeMode && !player().capabilities.isFlying), up = soon(ForgeAges.EV);
         float hurt = server(() -> player().getMaxHealth() - player().getHealth());
-        check(down && up && hurt == 0, "leaving the world in mid-air and coming back: a soft landing, and ready (" + down + up + ", " + hurt + " hurt)");
+        check(down && up && hurt == 0, "leaving the world in mid-air and coming back: a soft landing, and ready (" + down + up + ", " + hurt + " hurt, by " + hits + ")");
         // death
         check(fly(), "flying");
         onServer(() -> {
