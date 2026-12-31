@@ -102,8 +102,9 @@ def crop_scene(im, aspect=16 / 9, grow=1.8, least=360):
                 ys.append(y)
     if len(xs) < 20:
         return im
-    xs.sort()
-    ys.sort()
+    mx, my = sorted(xs)[len(xs) // 2], sorted(ys)[len(ys) // 2]  # what stands far from the block (a passing mob) doesn't count
+    near = [(x, y) for x, y in zip(xs, ys) if abs(x - mx) < w * .22 and abs(y - my) < h * .3]
+    xs, ys = sorted(x for x, _ in near), sorted(y for _, y in near)
     k = len(xs) // 100  # drop the outer 1% each side: stray pixels, the hotbar's edge
     x0, x1, y0, y1 = xs[k], xs[-1 - k], ys[k], ys[-1 - k]
     cw = max((x1 - x0) * grow, (y1 - y0) * grow * aspect, least * aspect)

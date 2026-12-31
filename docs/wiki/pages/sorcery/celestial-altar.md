@@ -4,7 +4,7 @@ school: sorcery
 ages: [ev, uv]
 systems: [starlight, altars]
 items: [valiermagic:celestial_altar]
-shots: [wiki-sorcery-celestial-altar-scene.png, wiki-block-celestial_altar.png]
+shots: [wiki-block-celestial_altar.png]
 codex: sorcery.celestial_altar
 quests: [starlight.celestial_altar]
 ---
