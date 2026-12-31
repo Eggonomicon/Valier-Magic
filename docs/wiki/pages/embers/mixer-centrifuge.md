@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [metalwork]
 items: [valiermagic:mixer]
-shots: [wiki-block-mixer.png, wiki-codex-page-embers.mixer.png]
+shots: [wiki-block-mixer.png]
 codex: embers.mixer
 quests: [embers.mixer]
 ---

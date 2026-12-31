@@ -4,7 +4,7 @@ school: embers
 ages: [umv]
 systems: [ember-sources, multiblocks, power]
 items: [valiermagic:rift_bore, valiermagic:spacetime_catalyst]
-shots: [wiki-block-rift_bore.png, wiki-item-spacetime_catalyst_0.png, wiki-codex-page-embers.rift_bore.png]
+shots: [wiki-block-rift_bore.png]
 codex: embers.rift_bore
 quests: [embers.umv.rift_bore]
 ---

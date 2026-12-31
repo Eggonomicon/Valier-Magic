@@ -4,7 +4,7 @@ school: core
 ages: [lv]
 systems: [conversion, eu-links, power]
 items: [valiermagic:ember_dynamo, valiermagic:ember_kindler]
-shots: [wiki-block-ember_dynamo.png, wiki-block-ember_kindler.png, wiki-codex-page-embers.dynamo.png, wiki-codex-page-embers.kindler.png]
+shots: [wiki-block-ember_dynamo.png, wiki-block-ember_kindler.png]
 codex: embers.dynamo
 quests: [embers.lv.dynamo]
 ---

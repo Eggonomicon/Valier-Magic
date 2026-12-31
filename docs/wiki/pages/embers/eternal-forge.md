@@ -4,7 +4,7 @@ school: embers
 ages: [uxv]
 systems: [ember-sources, ember-storage, multiblocks]
 items: [valiermagic:eternal_forge, valiermagic:eternal_spark]
-shots: [wiki-block-eternal_forge.png, wiki-item-eternal_spark_0.png, wiki-codex-page-embers.eternal_forge.png]
+shots: [wiki-block-eternal_forge.png]
 codex: embers.eternal_forge
 quests: [embers.uxv.eternal_forge]
 ---

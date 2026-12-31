@@ -4,7 +4,7 @@ school: hybrid
 ages: [steam]
 systems: [research]
 items: [valiermagic:confluence_codex]
-shots: [wiki-item-confluence_codex_0.png, wiki-codex-tab-confluence.png, wiki-codex-states.png, wiki-codex-page-confluence.codex.png]
+shots: [wiki-codex-tab-confluence.png, wiki-codex-states.png]
 codex: confluence.codex
 quests: [embers.ev.confluence_codex]
 ---

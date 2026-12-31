@@ -4,7 +4,7 @@ school: hybrid
 ages: [lv]
 systems: [conversion, starlight, ember-sources]
 items: [valiermagic:starfire_hearth, valiermagic:ember_prism]
-shots: [wiki-block-starfire_hearth.png, wiki-block-ember_prism.png, wiki-codex-page-confluence.starfire_hearth.png, wiki-codex-page-confluence.ember_prism.png]
+shots: [wiki-block-starfire_hearth.png, wiki-block-ember_prism.png]
 codex: confluence.starfire_hearth
 quests: [embers.lv.bridge]
 ---

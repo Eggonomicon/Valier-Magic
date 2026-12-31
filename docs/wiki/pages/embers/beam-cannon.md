@@ -4,7 +4,7 @@ school: embers
 ages: [iv]
 systems: [weapons]
 items: [valiermagic:beam_cannon]
-shots: [wiki-block-beam_cannon.png, wiki-codex-page-embers.beam_cannon.png]
+shots: [wiki-block-beam_cannon.png]
 codex: embers.beam_cannon
 quests: [embers.iv.beam_cannon]
 ---

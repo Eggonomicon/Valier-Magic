@@ -4,7 +4,7 @@ school: embers
 ages: [luv]
 systems: [ember-sources, starlight, multiblocks]
 items: [valiermagic:dawn_reactor]
-shots: [wiki-block-dawn_reactor.png, wiki-codex-page-embers.dawn_reactor.png]
+shots: [wiki-block-dawn_reactor.png]
 codex: embers.dawn_reactor
 quests: [embers.luv.dawn_reactor]
 ---

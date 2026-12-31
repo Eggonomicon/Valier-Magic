@@ -4,7 +4,7 @@ school: embers
 ages: [ev]
 systems: [weapons, sockets]
 items: [valiermagic:blazing_ray, valiermagic:cinder_staff]
-shots: [wiki-item-blazing_ray_0.png, wiki-item-cinder_staff_0.png, wiki-codex-page-embers.ember_weapons.png]
+shots: []
 codex: embers.ember_weapons
 quests: [embers.ev.ember_weapons]
 ---

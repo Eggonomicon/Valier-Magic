@@ -4,7 +4,7 @@ school: embers
 ages: [uev, uiv, umv]
 systems: [ember-storage]
 items: [valiermagic:starforged_jar, valiermagic:transcendent_ember_jar, valiermagic:void_ember_cell]
-shots: [wiki-item-starforged_jar_0.png, wiki-item-transcendent_ember_jar_0.png, wiki-item-void_ember_cell_0.png, wiki-codex-page-embers.starforged_jar.png, wiki-codex-page-embers.transcendent_jar.png]
+shots: []
 codex: embers.starforged_jar
 ---
 The carried ember of the last ages: the Starforged Jar (UEV), the Transcendent Ember Jar (UIV) and the Rift Bore's

@@ -4,7 +4,7 @@ school: embers
 ages: [ev]
 systems: [metalwork]
 items: [valiermagic:exchange_tablet, valiermagic:alchemy_pedestal, valiermagic:aspect_ash, valiermagic:wildfire_core]
-shots: [wiki-block-exchange_tablet.png, wiki-block-alchemy_pedestal.png, wiki-item-aspect_ash_0.png, wiki-item-aspect_ash_4.png, wiki-item-wildfire_core_0.png, wiki-codex-page-embers.exchange_tablet.png, wiki-codex-page-embers.wildfire_core.png]
+shots: [wiki-block-exchange_tablet.png, wiki-block-alchemy_pedestal.png]
 codex: embers.exchange_tablet
 quests: [embers.ev.exchange_tablet]
 ---

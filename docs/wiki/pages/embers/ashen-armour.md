@@ -4,7 +4,7 @@ school: embers
 ages: [ev]
 systems: [weapons, sockets]
 items: [valiermagic:ashen_cloak_chest, valiermagic:ashen_cloak_legs, valiermagic:ashen_cloak_boots, valiermagic:ashen_cloth]
-shots: [wiki-item-ashen_cloak_chest_0.png, wiki-item-ashen_cloak_legs_0.png, wiki-item-ashen_cloak_boots_0.png, wiki-item-ashen_cloth_0.png, wiki-codex-page-embers.ashen_armour.png]
+shots: []
 codex: embers.ashen_armour
 ---
 A cloak, leggings and boots of Ashen Cloth on Sunsteel. Worn together they make you fireproof, and each piece takes sockets.

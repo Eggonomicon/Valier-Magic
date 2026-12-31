@@ -4,7 +4,7 @@ school: hybrid
 ages: [hv]
 systems: [sockets, multiblocks]
 items: [valiermagic:inferno_forge]
-shots: [wiki-block-inferno_forge.png, wiki-codex-page-embers.inferno_forge.png]
+shots: [wiki-block-inferno_forge.png]
 codex: embers.inferno_forge
 quests: [embers.hv.inferno_forge]
 ---

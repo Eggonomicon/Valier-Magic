@@ -4,7 +4,7 @@ school: core
 ages: [steam, lv, mv, ev, iv, luv, zpm, uv, uhv]
 systems: [forged-tools, runes]
 items: [valiermagic:ember_core]
-shots: [wiki-item-ember_core_0.png, wiki-codex-page-confluence.material_traits.png, wiki-codex-page-confluence.rune_etching.png, wiki-codex-page-embers.ember_core.png, wiki-codex-page-embers.starlight_core.png]
+shots: []
 codex: confluence.material_traits
 quests: [embers.zpm.ember_core]
 ---

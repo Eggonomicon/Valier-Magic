@@ -3,7 +3,7 @@ title: Folding
 school: core
 ages: [mv]
 systems: [forged-tools]
-shots: [wiki-codex-page-confluence.part_folding.png]
+shots: []
 codex: confluence.part_folding
 ---
 Folding a head at the Starforge raises it one grade. A plain head gives 85% of the nearest GregTech tool, two folds match it, four folds reach 110%.

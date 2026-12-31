@@ -4,7 +4,7 @@ school: embers
 ages: [luv]
 systems: [ember-storage]
 items: [valiermagic:ember_charger, valiermagic:ember_cartridge]
-shots: [wiki-block-ember_charger.png, wiki-item-ember_cartridge_0.png, wiki-codex-page-embers.ember_charger.png]
+shots: [wiki-block-ember_charger.png]
 codex: embers.ember_charger
 quests: [embers.luv.ember_charger]
 ---

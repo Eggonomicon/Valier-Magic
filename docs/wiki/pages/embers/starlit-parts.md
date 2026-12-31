@@ -4,7 +4,7 @@ school: embers
 ages: [zpm]
 systems: [starlight, metalwork]
 items: [valiermagic:starlit_part]
-shots: [wiki-item-starlit_part_0.png, wiki-item-starlit_part_1.png, wiki-item-starlit_part_2.png, wiki-codex-page-embers.starlit_parts.png]
+shots: []
 codex: embers.starlit_parts
 ---
 Starlit Capacitors, Lattices and Resonators are ZPM parts the Astral Forge binds from Nova alloy, a ZPM circuit and liquid starlight. Valier Magic's own ZPM recipes need them.

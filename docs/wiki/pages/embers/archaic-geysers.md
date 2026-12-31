@@ -4,7 +4,7 @@ school: embers
 ages: [iv]
 systems: [ember-sources, world]
 items: [valiermagic:archaic_geyser, valiermagic:geyser_tap]
-shots: [wiki-block-archaic_geyser.png, wiki-block-geyser_tap.png, wiki-codex-page-embers.archaic_geysers.png]
+shots: [wiki-block-archaic_geyser.png, wiki-block-geyser_tap.png]
 codex: embers.archaic_geysers
 quests: [embers.iv.geyser_tap]
 ---

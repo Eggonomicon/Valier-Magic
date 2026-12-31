@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [metalwork]
 items: [valiermagic:stamper, valiermagic:stamp_base, valiermagic:bin, valiermagic:stamp_bar, valiermagic:stamp_plate, valiermagic:stamp_flat, valiermagic:stamp_bar_raw, valiermagic:stamp_plate_raw, valiermagic:stamp_flat_raw]
-shots: [wiki-block-stamper.png, wiki-block-stamp_base.png, wiki-block-bin.png, wiki-item-stamp_plate_0.png, wiki-codex-page-embers.stamper.png]
+shots: [wiki-block-stamper.png, wiki-block-stamp_base.png, wiki-block-bin.png]
 codex: embers.stamper
 quests: [embers.stamper]
 ---

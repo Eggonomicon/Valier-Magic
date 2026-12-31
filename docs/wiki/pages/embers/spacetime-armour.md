@@ -4,7 +4,7 @@ school: embers
 ages: [umv]
 systems: [weapons, sockets, sets]
 items: [valiermagic:spacetime_helm, valiermagic:spacetime_coat, valiermagic:spacetime_greaves, valiermagic:spacetime_boots]
-shots: [wiki-item-spacetime_helm_0.png, wiki-item-spacetime_coat_0.png, wiki-item-spacetime_greaves_0.png, wiki-item-spacetime_boots_0.png, wiki-codex-page-embers.spacetime_armour.png, wiki-codex-page-embers.set_of_sets.png]
+shots: []
 codex: embers.spacetime_armour
 quests: [embers.umv.spacetime_armour]
 ---

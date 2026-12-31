@@ -4,7 +4,7 @@ school: core
 ages: [mv, hv, ev, uv]
 systems: [forged-tools]
 items: [valiermagic:reinforcing_mesh]
-shots: [wiki-item-reinforcing_mesh_1.png, wiki-item-reinforcing_mesh_2.png, wiki-item-reinforcing_mesh_3.png, wiki-codex-page-confluence.part_reinforcing.png]
+shots: []
 codex: confluence.part_reinforcing
 ---
 Reinforcing cuts a forged tool's wear by a quarter a level, Reinforced I to III; the last step, Eternal, makes it unbreakable. Both belong to the whole tool and stay through every part swap.

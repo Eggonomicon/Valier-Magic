@@ -4,7 +4,7 @@ school: hybrid
 ages: [ev, iv]
 systems: [sockets, starlight]
 items: [valiermagic:celestial_socketing_altar]
-shots: [wiki-block-celestial_socketing_altar.png, wiki-codex-page-confluence.celestial_altar.png]
+shots: [wiki-block-celestial_socketing_altar.png]
 codex: confluence.celestial_altar
 quests: [embers.ev.celestial_altar]
 ---

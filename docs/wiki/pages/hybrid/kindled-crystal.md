@@ -4,7 +4,7 @@ school: hybrid
 ages: [lv]
 systems: [sockets, sets]
 items: [valiermagic:kindled_crystal]
-shots: [wiki-item-kindled_crystal_0.png, wiki-codex-page-confluence.kindled_crystal.png]
+shots: []
 codex: confluence.kindled_crystal
 quests: [embers.lv.kindled_crystal]
 ---

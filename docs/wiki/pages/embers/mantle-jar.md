@@ -4,7 +4,7 @@ school: embers
 ages: [mv]
 systems: [ember-storage]
 items: [valiermagic:ember_jar]
-shots: [wiki-item-ember_jar_0.png, wiki-codex-page-embers.jars.png]
+shots: []
 codex: embers.jars
 quests: [embers.mv.mantle_jar]
 ---

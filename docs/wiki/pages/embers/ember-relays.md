@@ -4,7 +4,7 @@ school: embers
 ages: [hv]
 systems: [ember-transport]
 items: [valiermagic:ember_relay, valiermagic:beam_splitter]
-shots: [wiki-block-ember_relay.png, wiki-block-beam_splitter.png, wiki-codex-page-embers.relays.png]
+shots: [wiki-block-ember_relay.png, wiki-block-beam_splitter.png]
 codex: embers.relays
 ---
 An Ember Relay catches ember bursts and sends them on to its own target, so several emitters can feed one long line. A Beam Splitter does the same for two targets, half of each burst to each.

@@ -4,7 +4,7 @@ school: embers
 ages: [ev]
 systems: [ember-storage]
 items: [valiermagic:crystal_cell, valiermagic:ember_injector, valiermagic:ember_crystal_cluster]
-shots: [wiki-block-crystal_cell.png, wiki-block-ember_injector.png, wiki-item-ember_crystal_cluster_0.png, wiki-codex-page-embers.crystal_cell.png, wiki-codex-page-embers.ember_injector.png]
+shots: [wiki-block-crystal_cell.png, wiki-block-ember_injector.png]
 codex: embers.crystal_cell
 quests: [embers.ev.crystal_cell]
 ---

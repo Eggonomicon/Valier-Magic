@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [ember-transport]
 items: [valiermagic:ember_emitter, valiermagic:ember_receiver, valiermagic:tinker_hammer]
-shots: [wiki-block-ember_emitter.png, wiki-block-ember_receiver.png, wiki-item-tinker_hammer_0.png, wiki-codex-page-embers.emitters.png]
+shots: [wiki-block-ember_emitter.png, wiki-block-ember_receiver.png]
 codex: embers.emitters
 quests: [embers.network]
 ---

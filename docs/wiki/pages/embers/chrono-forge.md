@@ -4,7 +4,7 @@ school: embers
 ages: [uiv]
 systems: [sockets, multiblocks, starlight]
 items: [valiermagic:chrono_forge, valiermagic:time_crystal]
-shots: [wiki-block-chrono_forge.png, wiki-item-time_crystal_0.png, wiki-codex-page-embers.chrono_forge.png]
+shots: [wiki-block-chrono_forge.png]
 codex: embers.chrono_forge
 quests: [embers.uiv.chrono_forge]
 ---

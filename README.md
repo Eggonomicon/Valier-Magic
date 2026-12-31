@@ -142,10 +142,18 @@ Results are in `docs/`.
 
 ## Wiki (GitHub Pages)
 The wiki at https://eggonomicon.github.io/Valier-Magic/ is the `gh-pages` branch: the static site that
-`python -I tools/build_wiki.py` writes to `docs/wiki/site/` (not committed on main), at the branch root with a
-`.nojekyll`. Every link is relative, so it works under the `/Valier-Magic/` path. To update it, build from main, copy
-the site over the `gh-pages` branch in a separate clone and push. Sources: `docs/wiki/` (pages, guides, the dev client's
-data dump, screenshots and icons; `--collect run/client` refreshes those after a `-PvalierWiki` dev-client run).
+`python -I tools/build_wiki.py` writes to `docs/wiki/site/` (not committed), at the branch root with a `.nojekyll`.
+Every link is relative, so it works under the `/Valier-Magic/` path. Quests, Codex texts, items and recipes come from the
+mod's own files and the dev client's data dump, so they can't drift from the game.
+
+- **Sources**, all in `docs/wiki/`: `pages/`, `guides/`, `home.md`, `theme/` (style and the light/dark button, shared
+  with the Valier Tweaks wiki), `captions.json`, and the dev client's `data/`, `icons/` and `images/`. A page's header
+  names its items (`items`, with a card and recipes each; `covers`, links only), Codex entry, quests and pictures.
+- **To update:** set `VERSION` in `tools/build_wiki.py`; build the dev client from the *live* version with
+  `-PvalierDevClient -PvalierWiki -PvalierShots=wiki-`; take its data and pictures with
+  `python -I tools/build_wiki.py --collect run/client` (`--shots <run folder>` takes pictures alone).
+- **To check:** `python -I tools/check_wiki.py`: every link, place and picture exists, nothing private is in it.
+- **To publish:** copy the site over the `gh-pages` branch in a separate clone and push.
 
 ## Branches
 - `main`: tested.

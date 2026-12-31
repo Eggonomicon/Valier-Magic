@@ -4,7 +4,7 @@ school: embers
 ages: [iv]
 systems: [conversion, eu-links, power, multiblocks]
 items: [valiermagic:ember_turbine, valiermagic:astralite_rotor]
-shots: [wiki-block-ember_turbine.png, wiki-item-astralite_rotor_0.png, wiki-codex-page-embers.ember_turbine.png]
+shots: [wiki-block-ember_turbine.png]
 codex: embers.ember_turbine
 quests: [embers.iv.ember_turbine]
 ---

@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [world]
 items: [valiermagic:brick_archaic, valiermagic:archaic_bricks, valiermagic:ancient_motive_core, valiermagic:archaic_light, valiermagic:archaic_edge, valiermagic:ashen_tile, valiermagic:ashen_brick]
-shots: [wiki-block-archaic_bricks.png, wiki-block-archaic_light.png, wiki-item-ancient_motive_core_0.png, wiki-item-brick_archaic_0.png, wiki-codex-page-embers.ancient_golem.png]
+shots: [wiki-block-archaic_bricks.png, wiki-block-archaic_light.png]
 codex: embers.ancient_golem
 quests: [embers.codex]
 ---

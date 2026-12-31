@@ -4,7 +4,7 @@ school: core
 ages: [lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [sockets]
 items: [valiermagic:socket_frame]
-shots: [wiki-item-socket_frame_1.png, wiki-item-socket_frame_2.png, wiki-item-socket_frame_3.png, wiki-item-socket_frame_4.png, wiki-codex-page-confluence.resonant_frame.png]
+shots: []
 codex: confluence.resonant_frame
 quests: [embers.mv.tuned_frame, embers.hv.resonant_frame]
 ---

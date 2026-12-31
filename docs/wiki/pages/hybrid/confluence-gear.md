@@ -3,7 +3,7 @@ title: Combined gear
 school: hybrid
 ages: [lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [weapons, sets, forged-tools]
-items: [valiermagic:confluence_plate_chestplate, valiermagic:confluence_blade, valiermagic:confluence_glaive, valiermagic:confluence_bow, valiermagic:confluence_gauntlet, valiermagic:gauntlet_plate, valiermagic:confluence_signet, valiermagic:quintessence_vial, valiermagic:orrery_belt, valiermagic:kindled_charm, valiermagic:rune_charm, valiermagic:waymark_stone]
+items: [valiermagic:confluence_plate_chestplate, valiermagic:confluence_blade, valiermagic:confluence_glaive, valiermagic:confluence_bow, valiermagic:confluence_gauntlet, valiermagic:gauntlet_plate, valiermagic:confluence_signet, valiermagic:quintessence_vial, valiermagic:orrery_belt, valiermagic:kindled_charm, valiermagic:rune_charm, valiermagic:waymark_stone, valiermagic:confluence_plate_helmet, valiermagic:confluence_plate_leggings, valiermagic:confluence_plate_boots, valiermagic:confluence_cloak, valiermagic:astrolabe_circlet, valiermagic:eventide_locket, valiermagic:star_vessel, valiermagic:attunement_lattice, valiermagic:invocation_glyph, valiermagic:invocation_stencil]
 shots: []
 ---
 Every Confluence piece (1.3) carries an **ember core** and a **starlight attunement**.

@@ -4,7 +4,7 @@ school: embers
 ages: [iv]
 systems: [weapons, sockets]
 items: [valiermagic:grandhammer, valiermagic:tyrfing]
-shots: [wiki-item-grandhammer_0.png, wiki-item-tyrfing_0.png, wiki-codex-page-embers.iv_weapons.png]
+shots: []
 codex: embers.iv_weapons
 quests: [embers.iv.astral_weapons]
 ---

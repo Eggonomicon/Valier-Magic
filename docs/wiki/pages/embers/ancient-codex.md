@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [research]
 items: [valiermagic:codex]
-shots: [wiki-item-codex_0.png, wiki-codex-tab-embers.png, wiki-codex-page-basics.codex.png]
+shots: [wiki-codex-tab-embers.png]
 codex: basics.codex
 quests: [embers.codex]
 ---

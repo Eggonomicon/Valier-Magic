@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [metalwork]
 items: [valiermagic:melter]
-shots: [wiki-block-melter.png, wiki-codex-page-embers.melter.png]
+shots: [wiki-block-melter.png]
 codex: embers.melter
 quests: [embers.melter]
 ---

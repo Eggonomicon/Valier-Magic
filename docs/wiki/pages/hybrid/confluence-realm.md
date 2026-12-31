@@ -3,8 +3,8 @@ title: The Confluence Realm
 school: hybrid
 ages: [uev, uiv, umv, uxv]
 systems: [world, rituals]
-items: [valiermagic:realm_gate, valiermagic:realm_stone, valiermagic:rite_sigil]
-shots: []
+items: [valiermagic:realm_gate, valiermagic:realm_stone, valiermagic:rite_sigil, valiermagic:heartstone, valiermagic:realm_altar, valiermagic:confluence_engine, valiermagic:realm_crystal, valiermagic:realm_shard, valiermagic:realm_lens, valiermagic:warden_key, valiermagic:gyre_heart, valiermagic:ember_vent, valiermagic:celestial_regulator, valiermagic:starfall_cinder, valiermagic:cold_star_shard]
+shots: [wiki-scene-engine.png]
 ---
 The late ages (1.5) open a world of their own, a rite that joins two worlds, and Ascension.
 
@@ -33,11 +33,28 @@ Rivers of liquid ember run in a stone floor far below; past that floor there is 
 - **The Heart Lock** on the Heart isle's south edge takes the three keys, one at a time. Once your team has set all
   three, the Heart is open to you; until then its seal sends you back to the Gate isle.
 - **The Gyre** (UMV) waits at the Heart's altar: a storm that flies round its arena, strikes the nearest of you with
-  light and pulls everyone in, harder as it weakens. It drops the **Gyre Heart**.
+  light and pulls everyone in, harder as it weakens. It drops the **Gyre Heart**. You need three: one for the Engine, one
+  for the UXV heartstone and one for Ascension.
+- **The Last Light** (UXV) waits at the same altar. Carry a **UXV Heartstone** in your main inventory and offer a
+  Quintessence Cluster: the cluster is spent, the stone stays with you. It wards against one art at a time, so change your
+  art when it does. Past its first third it flares in novas, so keep moving. To fight the Gyre again instead, put your UXV
+  Heartstones in a chest first.
 - **Arenas:** on eight of the stepping isles, Arena Altars call the earlier bosses, each for a Quintessence cluster.
 - **Rules:** claims work there as anywhere. The realm loads only while someone is in it, has no weather, and nobody
   respawns there (you wake at home). Liquid ember burns: 4 a second, and fire.
 - **The realm's id** is a config value (default -37), checked free when the server starts.
+
+## The last two heartstones
+
+Both are Workings in a [Grand Ring](/pages/hybrid/confluence-circles.html), like the ones before them, but their focus
+comes from the realm.
+
+| Heartstone | Ring holds | On the stone | On five separate plinths |
+|---|---|---|---|
+| UMV | a UIV heartstone | an Exotic Circuit | two SpaceTime plates, two SpaceTime Astralite plates, a **Realm Shard** |
+| UXV | the UMV heartstone | a Cosmic Circuit | two Magmatter plates, two Confluent Magmatter plates, a **Gyre Heart** |
+
+Take a Realm Shard by hand from a charged crystal in the realm.
 
 ## The Confluence Engine (UMV)
 

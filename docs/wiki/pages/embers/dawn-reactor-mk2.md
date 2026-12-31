@@ -4,7 +4,7 @@ school: embers
 ages: [uhv]
 systems: [ember-sources, starlight, multiblocks]
 items: [valiermagic:dawn_reactor_mk2]
-shots: [wiki-block-dawn_reactor_mk2.png, wiki-codex-page-embers.dawn_reactor_mk2.png]
+shots: [wiki-block-dawn_reactor_mk2.png]
 codex: embers.dawn_reactor_mk2
 quests: [embers.uhv.dawn_reactor_mk2]
 ---

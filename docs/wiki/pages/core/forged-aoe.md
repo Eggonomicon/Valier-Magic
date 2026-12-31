@@ -4,7 +4,7 @@ school: core
 ages: [luv]
 systems: [forged-tools]
 items: [valiermagic:forged_hammer, valiermagic:forged_excavator]
-shots: [wiki-item-forged_hammer_0.png, wiki-item-forged_excavator_0.png, wiki-codex-page-embers.dawnforged_tools.png]
+shots: []
 codex: embers.dawnforged_tools
 quests: [embers.luv.forged_hammer]
 ---

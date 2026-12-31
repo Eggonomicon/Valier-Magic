@@ -4,7 +4,7 @@ school: core
 ages: [steam, lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [forged-tools, metalwork]
 items: [valiermagic:tool_part, valiermagic:part_stamp, valiermagic:part_stamp_raw]
-shots: [wiki-item-tool_part_0.png, wiki-item-part_stamp_0.png, wiki-item-part_stamp_raw_0.png, wiki-codex-page-confluence.forged_parts.png]
+shots: []
 codex: confluence.forged_parts
 quests: [embers.forged_tools]
 ---

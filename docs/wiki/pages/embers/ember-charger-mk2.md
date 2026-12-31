@@ -4,7 +4,7 @@ school: embers
 ages: [uv]
 systems: [ember-storage]
 items: [valiermagic:ember_charger_mk2, valiermagic:grand_cartridge]
-shots: [wiki-block-ember_charger_mk2.png, wiki-item-grand_cartridge_0.png, wiki-codex-page-embers.ember_charger_mk2.png]
+shots: [wiki-block-ember_charger_mk2.png]
 codex: embers.ember_charger_mk2
 quests: [embers.uv.ember_charger_mk2]
 ---

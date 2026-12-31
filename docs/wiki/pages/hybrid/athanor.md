@@ -3,8 +3,8 @@ title: The Athanor
 school: hybrid
 ages: [lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [alchemy, multiblocks]
-items: [valiermagic:athanor, valiermagic:athanor_casing, valiermagic:athanor_coil, valiermagic:athanor_hatch, valiermagic:aspect_salt, valiermagic:emberglass, valiermagic:kindled_core, valiermagic:anima]
-shots: []
+items: [valiermagic:athanor, valiermagic:athanor_casing, valiermagic:athanor_coil, valiermagic:athanor_hatch, valiermagic:aspect_salt, valiermagic:emberglass, valiermagic:kindled_core, valiermagic:anima, valiermagic:starlight_lens_hatch, valiermagic:star_retort]
+shots: [wiki-scene-athanor.png, wiki-scene-athanor-unformed.png, wiki-scene-grand-athanor.png]
 ---
 The Athanor is Confluence Alchemy's furnace (1.2): a multiblock that draws aspects out of matter and joins them with
 Quintessence. It runs like a GT machine: buses and hatches, programmed circuits, parallels, pipes and AE2 patterns.
@@ -40,7 +40,15 @@ A programmed circuit in an input bus picks the mode:
   Grand Athanor.
 - **Starting:** it starts a run only if it can feed its first second.
 - **Running short:** it pauses. Only Fusion is lost when cut short (harmless sparks).
+- **The dearest late recipes** (coils and Kindled Cores that need more in a second than the shell can hold) are paid in
+  instalments: the run waits until its share has arrived and then goes on. Nothing is charged twice.
+- **A full output bus or hatch** holds the rest back inside the Athanor. It comes out as soon as there is room.
 - **WAILA** shows the structure, coils, parallels, mode, the run and why it waits.
+
+## Lost a batch?
+
+Check the circuit in the input bus: 1 is Fusion, 2 Calcination, 3 Distillation and 4 Conjunction. Test one batch before
+you fill the bus. A power cut destroys a Fusion batch, so give Fusion a full ember store.
 
 ## Performance
 

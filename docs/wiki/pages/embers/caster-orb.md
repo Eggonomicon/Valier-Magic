@@ -4,7 +4,7 @@ school: embers
 ages: [steam, mv]
 systems: [augments, weapons]
 items: [valiermagic:caster_orb]
-shots: [wiki-item-caster_orb_0.png, wiki-item-caster_orb_2.png, wiki-codex-page-embers.caster_orb.png]
+shots: []
 codex: embers.caster_orb
 quests: [embers.mv.caster_orb]
 ---

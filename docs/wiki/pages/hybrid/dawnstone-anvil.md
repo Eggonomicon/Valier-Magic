@@ -4,7 +4,7 @@ school: hybrid
 ages: [steam]
 systems: [sockets, forged-tools]
 items: [valiermagic:dawnstone_anvil]
-shots: [wiki-block-dawnstone_anvil.png, wiki-codex-page-embers.dawnstone_anvil.png]
+shots: [wiki-block-dawnstone_anvil.png]
 codex: embers.dawnstone_anvil
 quests: [embers.dawnstone_anvil]
 ---

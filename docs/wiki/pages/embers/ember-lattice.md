@@ -4,7 +4,7 @@ school: embers
 ages: [uiv]
 systems: [ember-transport, ember-storage]
 items: [valiermagic:lattice_node, valiermagic:lattice_tuner, valiermagic:lattice_shard]
-shots: [wiki-block-lattice_node.png, wiki-item-lattice_tuner_0.png, wiki-codex-page-embers.ember_lattice.png]
+shots: [wiki-block-lattice_node.png]
 codex: embers.ember_lattice
 quests: [embers.uiv.lattice_node]
 ---

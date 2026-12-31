@@ -4,6 +4,7 @@ school: sorcery
 ages: [hv, ev]
 systems: [constellations, sockets]
 items: [valiermagic:gem_aevitas, valiermagic:gem_armara, valiermagic:gem_discidia]
+covers: [valiermagic:gem_alcara, valiermagic:gem_bootes, valiermagic:gem_evorsio, valiermagic:gem_fornax, valiermagic:gem_gelu, valiermagic:gem_horologium, valiermagic:gem_lucerna, valiermagic:gem_mineralis, valiermagic:gem_octans, valiermagic:gem_pelotrum, valiermagic:gem_ulteria, valiermagic:gem_vicio, valiermagic:gem_vorux]
 shots: [wiki-sorcery-gem-tooltip.png]
 codex: sorcery.constellation_gems
 quests: [starlight.gem]

@@ -4,7 +4,7 @@ school: embers
 ages: [uxv]
 systems: [conversion, power, multiblocks, starlight]
 items: [valiermagic:stellar_hearth, valiermagic:stellar_heart]
-shots: [wiki-block-stellar_hearth.png, wiki-item-stellar_heart_0.png, wiki-codex-page-embers.stellar_hearth.png]
+shots: [wiki-block-stellar_hearth.png]
 codex: embers.stellar_hearth
 quests: [embers.uxv.stellar_hearth]
 ---

@@ -4,7 +4,7 @@ school: embers
 ages: [uev]
 systems: [ember-sources, multiblocks]
 items: [valiermagic:heart_of_the_forge, valiermagic:starforged_frame, valiermagic:heartfire_catalyst, valiermagic:reawakened_core]
-shots: [wiki-block-heart_of_the_forge.png, wiki-block-starforged_frame.png, wiki-item-heartfire_catalyst_0.png, wiki-codex-page-embers.heart_of_the_forge.png]
+shots: [wiki-block-heart_of_the_forge.png, wiki-block-starforged_frame.png]
 codex: embers.heart_of_the_forge
 quests: [embers.uev.heart_of_the_forge]
 ---

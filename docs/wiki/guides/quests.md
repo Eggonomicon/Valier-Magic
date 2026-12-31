@@ -3,17 +3,32 @@ title: The quest line
 ages: [steam, lv]
 systems: [quests, research]
 ---
-Valier Magic has its own chapter in GTNH's quest book. This guide explains how it is laid out, how its quests teach
+Valier Magic has five chapters in GTNH's quest book, 315 quests in all. This guide explains how it is laid out, how its quests teach
 the mod, and how it stays in the book after a pack update.
 
 ## Where to find it
 
-Open the quest book and pick the **Valier Magic** tab, after Adept Thaumaturgy. Every quest of the line is listed on
-the [Quests](/quests.html) page of this site too.
+Open the quest book. The chapters stand together, after Adept Thaumaturgy:
+
+| Chapter | What it teaches |
+|---|---|
+| **Valier Magic** | ember and starlight, from the first bore to UXV |
+| **Valier Magic: Confluence** | circles, alchemy, automata, combined gear and the realm |
+| **Valier Magic: Forgecraft** | forged armour and weapons, the Grand Forge, and [Regalia](/pages/hybrid/regalia.html) |
+| **Valier Magic: Fairies** | from the first brood to a fairy for every bee |
+| **Valier Magic: Fieldwork** | a workshop for every age, Steam to UXV |
+
+Every quest is also on the [Quests](/quests.html) pages of this site, with its full text.
+
+## Fieldwork
+
+One column an age. Start in the middle with the **bench** job. Above it is a **field test**, below it a **gear check**.
+The gear check looks at what you carry and takes nothing. You tick the other jobs off yourself once you have seen the
+result. Seven extra trials are optional side workshops.
 
 ## How it is laid out
 
-- Quests run in columns by GT age, from Steam on the left to UXV on the right.
+- In the first chapter, quests run in columns by GT age, from Steam on the left to UXV on the right.
 - **Ember** and **Confluence** quests (the hybrids, sockets, forged tools) run along the top; **Starlight** quests along
   the bottom.
 - Each age's first quest needs GTNH's own tier quest (Welcome to Tier 0.5, Steam!; Welcome to Tier 1, LV; Tier 2 (MV);
@@ -24,7 +39,8 @@ the [Quests](/quests.html) page of this site too.
 
 ## How a quest teaches
 
-1. Each quest opens with a one-line goal, then a few short steps: what to build, how, and why.
+1. Each quest opens with a one-line goal and, for machines, why you want it, then a few short steps and what to look at
+   when it goes wrong.
 2. It names the Codex entry and the wiki page that go deeper.
 3. Its task checks a real action: **crafting** for things you make by hand or in a machine, **retrieval** for things
    you find or build, and a **checkbox** only for quests you just read.

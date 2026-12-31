@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [metalwork]
 items: [valiermagic:blend_caminite, valiermagic:brick_caminite, valiermagic:caminite_bricks, valiermagic:plate_caminite_raw, valiermagic:plate_caminite]
-shots: [wiki-block-caminite_bricks.png, wiki-item-blend_caminite_0.png, wiki-item-plate_caminite_0.png, wiki-codex-page-embers.caminite.png]
+shots: [wiki-block-caminite_bricks.png]
 codex: embers.caminite
 quests: [embers.caminite]
 ---

@@ -4,7 +4,7 @@ school: core
 ages: [steam, lv, mv, hv, ev, iv, uiv]
 systems: [sockets]
 items: []
-shots: [wiki-codex-page-embers.heat.png, wiki-codex-page-embers.modifiers.png]
+shots: []
 codex: embers.heat
 quests: [embers.dawnstone_anvil, embers.superheater, embers.lv.socketing_table]
 ---

@@ -4,7 +4,7 @@ school: hybrid
 ages: [lv]
 systems: [sockets]
 items: [valiermagic:socketing_table]
-shots: [wiki-block-socketing_table.png, wiki-codex-page-confluence.socketing_table.png]
+shots: [wiki-block-socketing_table.png]
 codex: confluence.socketing_table
 quests: [embers.lv.socketing_table]
 ---

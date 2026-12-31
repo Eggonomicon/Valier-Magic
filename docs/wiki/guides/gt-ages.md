@@ -6,7 +6,7 @@ systems: [sockets, research, quests, starlight]
 What Valier Magic gives you at each GregTech age, from Steam to UXV, in the order you will reach it. Every item needs
 that age's GT parts and machines, and each age's first quest waits for GTNH's own tier quest and gives that age's GTNH
 loot bag and Dark Wizard coins. The Codex's Basics tab lights "The Age of ..." when you reach the tier. Each table has
-a row per art: Embers, Sorcery (Starlight), Both (the Confluence) and Core.
+a row per art: Embers, Sorcery (Starlight), Both (the Confluence), Fairies and Core.
 
 Each age also brings a socket tier (one more Socket Frame), its augments raised a tier in that age's assembler, two or
 three runes cut from that age's plate at the [Rune Scribe](/pages/hybrid/rune-scribe.html), and a forged-tool metal.
@@ -25,6 +25,8 @@ GTNH quest: Welcome to Tier 0.5, Steam! Socket tier I, host levels 1 and 2.
 | Both | [Dawnstone Anvil](/pages/hybrid/dawnstone-anvil.html) | hosts that take heat, tempering, repairs |
 | Core | Superheater and Blasting Core ([Augments](/pages/core/augments.html)) | your first augments, socketed in the crafting grid |
 | Core | [Forged tools](/pages/core/forged-tools.html) | tools from copper, bronze, iron or Dawnstone parts cast in the Stamper |
+| Fairies | [Fairy Bower](/guides/fairies.html) | dust, and a fairy for every bee |
+| Both | [Regalia](/pages/hybrid/regalia.html): Kilnward, and a new set every age | powers for forged gear, and [flight](/guides/regalia-flight.html) |
 
 ## LV
 
@@ -51,6 +53,7 @@ GTNH quest: Tier 2 (MV). Socket tier III, host levels 3 and 4.
 | Embers | [Mantle Jar](/pages/embers/mantle-jar.html), [Caster Orb](/pages/embers/caster-orb.html) | ember you carry; a bolt of ember from a weapon |
 | Core | Reinforcing Mesh I ([Reinforcing](/pages/core/reinforcing.html)) | forged tools wear 25% less |
 | Sorcery | [Lightwell and liquid starlight](/pages/sorcery/lightwell.html), [Starmetal](/pages/sorcery/starmetal.html), [Constellations](/pages/sorcery/constellations.html) | Lightwell and liquid starlight, Starmetal, Looking Glass, Starlight Crafting Altar, Ember-charged lens, Mk II |
+| Fairies | [Arcane and Electric Bowers](/pages/fae/powered-bowers.html) | homes fed by essentia or an MV cable |
 
 ## HV
 

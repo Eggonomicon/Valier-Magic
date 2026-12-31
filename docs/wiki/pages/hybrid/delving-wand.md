@@ -4,7 +4,7 @@ school: hybrid
 ages: [steam, lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [forged-tools, world]
 items: [valiermagic:delving_wand]
-shots: [wiki-delving-1-vein.png, wiki-delving-2-large-tunnel.png, wiki-delving-3-stairs-down.png, wiki-delving-4-mining-tunnel.png, wiki-item-delving_wand_3.png, wiki-delving-6-nei-tier-up.png]
+shots: [wiki-delving-1-vein.png, wiki-delving-2-large-tunnel.png, wiki-delving-3-stairs-down.png, wiki-delving-4-mining-tunnel.png, wiki-delving-6-nei-tier-up.png]
 ---
 The Delving Wand (1.6) digs in shapes. Break a block with it and the rest of the shape follows over the next few ticks.
 

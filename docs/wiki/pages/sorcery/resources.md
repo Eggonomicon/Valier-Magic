@@ -3,7 +3,7 @@ title: Rock Crystal, Aquamarine and Marble
 school: sorcery
 ages: [lv]
 systems: [starlight, resources]
-items: [valiermagic:rock_crystal_ore, valiermagic:aquamarine_ore, valiermagic:rock_crystal, valiermagic:sorcery_component, valiermagic:marble, valiermagic:sooty_marble]
+items: [valiermagic:rock_crystal_ore, valiermagic:aquamarine_ore, valiermagic:rock_crystal, valiermagic:sorcery_component, valiermagic:marble, valiermagic:sooty_marble, valiermagic:crystal_storage, valiermagic:marble_slab, valiermagic:marble_stairs]
 shots: [wiki-sorcery-blocks.png, wiki-sorcery-rock-crystal-tooltip.png, wiki-block-rock_crystal_ore.png, wiki-block-aquamarine_ore.png, wiki-block-marble.png]
 codex: sorcery.resources
 quests: [starlight.crystals]
@@ -12,10 +12,11 @@ The first materials of the Starlight art are found in the world, not made.
 
 ## Rock Crystal
 
-- **Where:** deep in solid rock (stone, granite, or the deepslate and tuff at the bottom of GTNH worlds), at y 2 to
-  8, in about one chunk in sixteen. The ore only forms where all six neighbours are natural rock, so you won't see it
-  in cave walls. In land generated before Valier Magic arrived it skips claimed chunks and places players have spent
-  time in. The Resonating Wand highlights it within 24 blocks.
+- **Where:** deep in solid rock (stone, granite, or the deepslate and tuff at the bottom of GTNH worlds). On the Valier
+  server it is in about **one chunk in four**, at y 5 to 16. (The mod's own default is one in sixteen, at y 2 to 8.) The
+  ore only forms where all six neighbours are natural rock, so you won't see it in cave walls. In land explored before
+  1.8.1 it was added later, but never in claims or where players have spent time. The Resonating Wand highlights it
+  within 24 blocks.
 - **Properties:** every crystal is different, with its own **size** (how much starlight it carries; up to 400 from
   the ground, 800 grown in a Crystal Growth Pool), **purity** (how little it loses, 0 to 100) and **cut** (how well
   it is shaped, 0 to 100). Crystals don't stack.

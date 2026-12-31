@@ -4,7 +4,7 @@ school: hybrid
 ages: [mv]
 systems: [sockets, forged-tools]
 items: [valiermagic:starforge]
-shots: [wiki-block-starforge.png, wiki-codex-page-confluence.starforge.png]
+shots: [wiki-block-starforge.png]
 codex: confluence.starforge
 quests: [embers.mv.starforge]
 ---

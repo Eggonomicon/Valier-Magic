@@ -27,7 +27,9 @@ REPO = Path(__file__).resolve().parent.parent
 WIKI = REPO / "docs" / "wiki"
 SITE = WIKI / "site"
 
-SCHOOLS = {"embers": "Embers", "sorcery": "Sorcery", "hybrid": "Both arts", "core": "Core"}
+SCHOOLS = {"embers": "Embers", "sorcery": "Sorcery", "hybrid": "Both arts", "fae": "Fairies", "core": "Core"}
+VERSION = "1.10.0"  # the live version this site describes
+TWEAKS = "https://eggonomicon.github.io/GTNH_Mods/"  # the server's other wiki, which has the same theme button
 AGES = ["steam", "lv", "mv", "hv", "ev", "iv", "luv", "zpm", "uv", "uhv", "uev", "uiv", "umv", "uxv"]
 AGE_NAMES = {"steam": "Steam", "lv": "LV", "mv": "MV", "hv": "HV", "ev": "EV", "iv": "IV", "luv": "LuV", "zpm": "ZPM",
              "uv": "UV", "uhv": "UHV", "uev": "UEV", "uiv": "UIV", "umv": "UMV", "uxv": "UXV"}
@@ -38,43 +40,38 @@ SYSTEMS = {
     "forged-tools": "Forged tools", "conversion": "Ember, starlight and EU", "eu-links": "EU links",
     "weapons": "Weapons and armour", "world": "World", "research": "Research", "quests": "Quests",
     "multiblocks": "Multiblocks", "power": "Power", "alchemy": "Alchemy", "automata": "Automata",
+    "fairies": "Fairies", "flight": "Flight", "materials": "Alloys and materials", "fluids": "Fluids",
+    "resources": "Natural resources", "travel": "Travel", "codex": "The Codex",
 }
 
 
 # ---------------------------------------------------------------- collecting the dev client's output
 
-def collect(run):
+# scenes with one machine in the open: cropped as a block's picture is
+ONE_MACHINE = {f"wiki-sorcery-{s}" for s in ("astral-nexus", "celestial-array", "ember-lens", "firmament-ward", "gate-of-worlds",
+                                             "generator-mk4", "observatory", "relay", "throne-of-stars", "celestial-altar-scene")}
+
+
+def collect(run, data_too=True):
     from PIL import Image  # only needed here
 
     shots = run / "screenshots"
     img_out = WIKI / "images"
     img_out.mkdir(parents=True, exist_ok=True)
     n = 0
-    spreads = {}  # a research's Codex page spreads (<file>, <file>-2, ...): stacked into one image below
     for p in sorted(shots.glob("wiki-*.png")):
-        m = re.fullmatch(r"(wiki-codex-page-.+?)(?:-(\d+))?\.png", p.name)
-        if m:
-            spreads.setdefault(m.group(1), []).append((int(m.group(2) or 1), p))
-            continue
+        if p.name.startswith(("wiki-codex-page-", "wiki-quest-")):
+            continue  # their texts are on the site
         im = Image.open(p).convert("RGB")
         if p.name.startswith("wiki-item-"):
-            im = crop_card(im)
-        elif p.name.startswith("wiki-block-"):
+            continue  # the site shows the item's icon and tooltip itself
+        if p.name.startswith("wiki-block-") or p.stem in ONE_MACHINE:
             im = crop_scene(im)
         im.save(img_out / (p.stem + ".webp"), "WEBP", quality=82, method=6)
         n += 1
-    # one image per research, its spreads top to bottom (an Artifact holds at most 512 files)
-    for stem, parts in spreads.items():
-        ims = [Image.open(p).convert("RGB") for _, p in sorted(parts)]
-        gap = 6
-        w = max(i.width for i in ims)
-        sheet = Image.new("RGB", (w, sum(i.height for i in ims) + gap * (len(ims) - 1)), (24, 22, 30))
-        y = 0
-        for i in ims:
-            sheet.paste(i, (0, y))
-            y += i.height + gap
-        sheet.save(img_out / (stem + ".webp"), "WEBP", quality=80, method=6)
-        n += len(ims)
+    if not data_too:
+        print(f"collected {n} screenshots from {run}")
+        return
     src = run / "valiermagic-wiki"
     data = WIKI / "data"
     data.mkdir(parents=True, exist_ok=True)
@@ -87,22 +84,6 @@ def collect(run):
             shutil.rmtree(icons)
         shutil.copytree(src / "icons", icons)
     print(f"collected {n} screenshots, dump and icons from {run}")
-
-
-def crop_card(im):
-    """A tooltip card: the item and its tooltip on a plain backdrop. Crop to what differs from the backdrop."""
-    bg = im.getpixel((2, 2))
-    w, h = im.size
-    px = im.load()
-    x0, y0, x1, y1 = w, h, 0, 0
-    for y in range(0, h, 2):
-        for x in range(0, w, 2):
-            if px[x, y] != bg:
-                x0, y0, x1, y1 = min(x0, x), min(y0, y), max(x1, x), max(y1, y)
-    if x1 <= x0:
-        return im
-    m = 12
-    return im.crop((max(0, x0 - m), max(0, y0 - m), min(w, x1 + m), min(h, y1 + m)))
 
 
 def crop_scene(im, aspect=16 / 9, grow=1.8, least=360):
@@ -245,7 +226,41 @@ def markdown(text, link=lambda u: u):
     return "\n".join(out)
 
 
+QUEST_GROUPS = {"embers": "Embers", "starlight": "Starlight", "confluence": "Confluence Circles", "alchemy": "Alchemy",
+                "automata": "Automata of ember", "automata_sorcery": "Automata of starlight", "gear": "Combined gear",
+                "realm": "The Confluence Realm", "realm_sorcery": "The realm's sky", "forgecraft": "Forgecraft",
+                "regalia": "Regalia", "fae": "Fairies", "fieldwork": "Fieldwork"}
+
+
 # ---------------------------------------------------------------- the data dump
+
+CAPTIONS = json.loads((WIKI / "captions.json").read_text(encoding="utf-8"))  # what a picture shows
+CIRCUITS = {"Primitive": "ULV", "Basic": "LV", "Good": "MV", "Advanced": "HV", "Data": "EV", "Elite": "IV", "Master": "LuV",
+            "Ultimate": "ZPM", "Superconductor": "UV", "Infinite": "UHV", "Bio": "UEV", "Optical": "UIV", "Exotic": "UMV",
+            "Cosmic": "UXV"}
+FORMS = {"plate": "Plate", "ingot": "Ingot", "nugget": "Nugget", "dust": "Dust", "stick": "Rod", "stickLong": "Long * Rod",
+         "screw": "Screw", "bolt": "Bolt", "ring": "Ring", "gem": "", "gearGt": "Gear", "gearGtSmall": "Small * Gear",
+         "block": "Block", "pipeSmall": "Small * Pipe", "pipeMedium": "Pipe", "cableGt01": "Cable", "dye": "Dye",
+         "toolHeadHammer": "Hammer Head", "toolHeadSaw": "Saw Blade", "toolHeadWrench": "Wrench Tip",
+         "craftingToolHard": "", "craftingTool": ""}
+ORES = {"plankWood": "Planks", "logWood": "Log", "stickWood": "Stick", "paneGlass": "Glass Pane", "blockGlass": "Glass",
+        "blockWool": "Wool", "blockMarbleBricks": "Marble Bricks", "crystalRock": "Rock Crystal", "enderpearl": "Ender Pearl"}
+
+
+def ore_name(ore):
+    """An ore dictionary name as a person would say it: plateBronze is Bronze Plate, circuitGood an MV Circuit."""
+    if ore in ORES:
+        return ORES[ore]
+    if ore.startswith("circuit") and ore[7:] in CIRCUITS:
+        return f"{CIRCUITS[ore[7:]]} Circuit"
+    words = lambda s: (" ".join(re.findall(r"[A-Z]+(?![a-z])|[A-Z][a-z0-9]*", s)).replace("Space Time", "SpaceTime")
+                       .replace("Tungsten Steel", "Tungstensteel").replace("HSSG", "HSS-G"))
+    for form in sorted(FORMS, key=len, reverse=True):
+        if ore.startswith(form) and ore[len(form):len(form) + 1].isupper():
+            before, _, after = FORMS[form].rpartition("*")
+            return " ".join(f"{before} {words(ore[len(form):])} {after}".split())
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", ore).capitalize()
+
 
 class Data:
     def __init__(self):
@@ -254,25 +269,39 @@ class Data:
         quests = WIKI / "data" / "quests.json"
         self.quests = json.loads(quests.read_text(encoding="utf-8")) if quests.exists() else {}
         self.items = {}
+        self.icon_of, self.icon_named = {}, {}  # kinds that differ by more than damage (fairies) have their own icon
+        for it in self.dump.get("items", []):
+            if it.get("icon"):
+                self.icon_of.setdefault((it["id"], it["name"]), it["icon"])
+                self.icon_named.setdefault(it["name"], it["icon"])
         for it in self.dump.get("items", []):
             self.items.setdefault(it["id"], []).append(it)
-        self.research = {r["id"]: r for r in self.dump.get("research", [])}
+        self.research = {r["id"]: r for r in self.dump.get("research", []) if not r["title"].startswith("valiermagic.")}
         self.recipes = self.dump.get("recipes", {})
+        self.lines = json.loads((REPO / "quests" / "lines.json").read_text(encoding="utf-8"))["lines"]
+        self.chapter, self.lessons = {}, {}  # quest key -> its file; file -> (line, its quests), as quests/ has them
+        for p in sorted((REPO / "quests").glob("*.json")):
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if "quests" in d:
+                self.lessons[p.stem] = (d["line"], d["quests"])
+                for q in d["quests"]:
+                    self.chapter[q["key"]] = p.stem
 
     def name(self, ref):
         if isinstance(ref, dict):
             return ref.get("name") or ref.get("id") or ref.get("fluid", "?")
         if isinstance(ref, str) and ref.startswith("ore:"):
-            return ref[4:]
+            return ore_name(ref[4:])
         return str(ref)
 
-    def made(self, item_id):
+    def made(self, item_id, damages=None):
         out = []
         for kind, recipes in self.recipes.items():
             for r in recipes:
                 outs = r.get("out")
                 outs = outs if isinstance(outs, list) else [outs]
-                if any(isinstance(o, dict) and o.get("id") == item_id for o in outs):
+                if any(isinstance(o, dict) and o.get("id") == item_id
+                       and (damages is None or o.get("damage", 0) in damages) for o in outs):
                     out.append((kind, r))
         return out
 
@@ -295,62 +324,43 @@ def flat(xs):
 
 # ---------------------------------------------------------------- page assembly
 
-CSS = """
-:root{--bg:#15141a;--panel:#1f1d27;--ink:#e8e4d8;--dim:#a39e92;--ember:#ff8a3d;--star:#7fb2ff;--line:#34303f}
-@media (prefers-color-scheme: light){:root{--bg:#f6f3ec;--panel:#fffdf7;--ink:#24211c;--dim:#6b665c;--line:#ddd6c8}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-a{color:var(--star)}header{display:flex;gap:16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);
-background:var(--panel);position:sticky;top:0;z-index:2}header .brand{font-weight:700;color:var(--ember);text-decoration:none}
-header nav a{margin-right:12px;text-decoration:none;color:var(--ink)}#q{margin-left:auto;padding:6px 10px;border-radius:6px;
-border:1px solid var(--line);background:var(--bg);color:var(--ink);width:240px}#hits{position:absolute;right:20px;top:52px;
-background:var(--panel);border:1px solid var(--line);border-radius:8px;max-width:420px;display:none}
-#hits a{display:block;padding:6px 12px;text-decoration:none}#hits a:hover{background:var(--bg)}
-main{max-width:1040px;margin:0 auto;padding:24px 20px 80px}h1{margin-top:0}.tags span{display:inline-block;margin:0 6px 6px 0;
-padding:2px 8px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--dim)}
-img{max-width:100%;border-radius:6px}.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.shots figure{margin:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
-.item{display:flex;gap:14px;align-items:flex-start}.item img.icon{width:48px;height:48px;image-rendering:pixelated}
-.tip{color:var(--dim);font-size:14px;white-space:pre-line}table{border-collapse:collapse;width:100%;margin:10px 0}
-td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel)}
-.grid{display:inline-grid;grid-template-columns:repeat(3,40px);gap:2px;margin-right:16px;vertical-align:middle}
-.grid div{width:40px;height:40px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;
-justify-content:center}.grid img{width:32px;height:32px;image-rendering:pixelated}.ing img{width:24px;height:24px;
-vertical-align:middle;image-rendering:pixelated}.list{columns:2}.list li{break-inside:avoid}.research{list-style:none;padding:0;columns:1}.research li{margin:6px 0}.research summary{cursor:pointer;font-weight:600}.research .shots{margin:8px 0 14px}code{background:var(--panel);
-padding:1px 4px;border-radius:4px}blockquote{border-left:3px solid var(--ember);margin:0;padding:4px 14px;color:var(--dim)}
-footer{color:var(--dim);font-size:13px;text-align:center;padding:30px}
-"""
-
-JS = """
-(function(){var q=document.getElementById('q'),hits=document.getElementById('hits');if(!q)return;
-q.addEventListener('input',function(){var s=q.value.toLowerCase().trim();hits.innerHTML='';
-if(s.length<2){hits.style.display='none';return}var n=0;
-for(var i=0;i<SEARCH.length&&n<12;i++){var e=SEARCH[i];if(e.t.toLowerCase().indexOf(s)>=0||e.k.indexOf(s)>=0){
-var a=document.createElement('a');a.href=ROOT+e.u;a.textContent=e.t+(e.g?' \\u2014 '+e.g:'');hits.appendChild(a);n++}}
-hits.style.display=n?'block':'none'});})();
-"""
+THEME = WIKI / "theme"
+MENU = [("Start here", [("index.html", "Home"), ("guides.html", "Guides"), ("quests.html", "Quests")]),
+        ("Pages", [("schools.html", "By school"), ("ages.html", "By age"), ("systems.html", "By system")]),
+        ("Look it up", [("items.html", "All items"), ("research.html", "The Codex")])]
 
 
-def page_html(title, body, root, active=""):
-    nav = [("index.html", "Home"), ("guides.html", "Guides"), ("schools.html", "By school"), ("ages.html", "By age"),
-           ("systems.html", "By system"), ("items.html", "All items"), ("research.html", "Research"),
-           ("quests.html", "Quests")]
-    links = "".join(f'<a href="{root}{u}"{" style=font-weight:700" if u == active else ""}>{t}</a>' for u, t in nav)
+def page_html(title, body, root, active="", crumb="", text=""):
+    menu = "".join(f"<h4>{h}</h4><ul>" + "".join(
+        f'<li><a href="{root}{u}"{" class=on" if u == active else ""}>{t}</a></li>' for u, t in links) + "</ul>"
+        for h, links in MENU)
+    menu += f'<h4>Elsewhere</h4><ul><li><a href="{TWEAKS}">Machines and pipes</a></li></ul>'
+    body = re.sub(r"<table>.*?</table>", lambda m: f'<div class="wide">{m.group(0)}</div>', body, flags=re.S)
+    text = html.escape(re.sub(r"\s+", " ", text)[:150], quote=True)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} — Valier Magic</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · Valier Magic Wiki</title>
+<meta name="description" content="{text}"><link rel="icon" href="{root}icons/{BRAND}">
+<script>try{{var t=localStorage.getItem("valier-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="{root}style.css"></head><body>
-<header><a class="brand" href="{root}index.html">Valier Magic</a><nav>{links}</nav>
-<input id="q" placeholder="Search" aria-label="Search"><div id="hits"></div></header>
-<main><h1>{html.escape(title)}</h1>
-{body}</main><footer>Valier Magic for GT New Horizons 2.9.2. Embers art from Embers Rekindled (MIT); Astral Sorcery
-art and code under GPLv3.</footer>
+<header><a class="brand" href="{root}index.html"><img src="{root}icons/{BRAND}" width="30" height="30" alt="">Valier Magic</a>
+<div class="search"><input id="q" type="search" placeholder="Search machines, items, quests" aria-label="Search" autocomplete="off">
+<div id="hits" hidden></div></div><button id="theme" type="button" hidden></button></header>
+<div class="cols"><details class="side" id="side"><summary>Menu</summary><nav>{menu}</nav></details>
+<main>{f'<div class="crumb">{crumb}</div>' if crumb else ""}<h1>{html.escape(title)}</h1>
+{body}</main></div><footer>Valier Magic {VERSION} for GT New Horizons 2.9.2. Embers art from Embers Rekindled (MIT); Astral Sorcery art and
+code under GPLv3. Not an official GTNH or Mojang page.</footer>
 <script>var ROOT="{root}";</script><script src="{root}search.js"></script><script src="{root}app.js"></script></body></html>
 """
+
+
+BRAND = "crystal_ember_0.png"
 
 
 class Site:
     def __init__(self):
         self.data = Data()
         self.pages = []   # dicts: kind, path, meta, body, url
+        self.home_of = {}  # an item's page
         self.search = []
 
     def load(self):
@@ -368,7 +378,8 @@ class Site:
     def icon(self, ref, root, size=32):
         if not isinstance(ref, dict) or not ref.get("id", "").startswith("valiermagic:"):
             return ""
-        icon = f"icons/{ref['id'][12:]}_{ref.get('damage', 0)}.png"
+        icon = ref.get("icon") or self.data.icon_of.get((ref["id"], ref.get("name"))) or \
+            f"icons/{ref['id'][12:]}_{ref.get('damage', 0)}.png"
         if (WIKI / icon).exists():
             return f'<img class="icon" src="{root}{icon}" alt="" width="{size}" height="{size}">'
         return ""
@@ -380,7 +391,18 @@ class Site:
             return " or ".join(self.ing(r, root) for r in ref[:3])
         count = f"{ref['count']} × " if isinstance(ref, dict) and ref.get("count", 1) != 1 else ""
         mb = f"{ref['mB']} mB " if isinstance(ref, dict) and "mB" in ref else ""
-        return f'<span class="ing">{self.icon(ref, root)} {count}{mb}{html.escape(self.data.name(ref))}</span>'
+        name = html.escape(self.data.name(ref))
+        to = self.where(ref)
+        name = f'<a href="{root}{to}">{name}</a>' if to else name
+        return f'<span class="ing">{self.icon(ref, root)} {count}{mb}{name}</span>'
+
+    def where(self, ref):
+        """The page of one of our own items (its row in the item list when it has no page), or None."""
+        item_id = ref.get("id", "") if isinstance(ref, dict) else ""
+        if item_id not in self.data.items:
+            return None
+        page = self.page_for(item_id)
+        return page["url"] if page else f"items.html#{item_id[12:]}"
 
     def recipe_html(self, kind, r, root):
         if kind == "crafting":
@@ -394,12 +416,23 @@ class Site:
                     ins[k] if r.get("kind") == "shapeless" and k < len(ins) else None)
                 if isinstance(ref, list):
                     ref = ref[0] if ref else None
-                title = html.escape(self.data.name(ref)) if ref is not None else ""
+                title = html.escape(self.data.name(ref), quote=True) if ref is not None else ""
                 pic = self.icon(ref, root) if isinstance(ref, dict) else ""
-                label = "" if pic or ref is None else f'<small>{title[:6]}</small>'
-                cells.append(f'<div title="{title}">{pic}{label}</div>')
-            return (f'<div class="card"><div class="grid">{"".join(cells)}</div> → {self.ing(r.get("out"), root)}'
-                    f' <small>({r.get("kind")} crafting)</small></div>')
+                inner = pic or (f"<small>{title}</small>" if title else "")
+                to = self.where(ref)
+                cells.append(f'<a href="{root}{to}" title="{title}">{inner}</a>' if to else
+                             f'<div title="{title}">{inner}</div>')
+            need = {}
+            for ref in ins:
+                ref = (ref[0] if ref else None) if isinstance(ref, list) else ref
+                if ref is not None:
+                    n = self.data.name(ref)
+                    need[n] = [need.get(n, [0])[0] + 1, ref]
+            words = ", ".join((f"{n} × " if n > 1 else "") + self.ing({**r2, "count": 1} if isinstance(r2, dict) else r2,
+                                                                       root) for n, r2 in need.values())
+            return (f'<div class="card craft"><div class="grid">{"".join(cells)}</div><div>'
+                    f'<strong>{self.ing(r.get("out"), root)}</strong><p class="how">{words}</p>'
+                    f'<small class="dim">{r.get("kind")} crafting</small></div></div>')
         if kind == "gregtech":
             ins = ", ".join(self.ing(i, root) for i in r.get("in", []))
             outs = ", ".join(self.ing(o, root) for o in r.get("out", []))
@@ -414,35 +447,68 @@ class Site:
     def items_html(self, ids, root):
         out = []
         for item_id in ids:
-            for it in self.data.items.get(item_id, [])[:4]:
+            item_id, _, span = item_id.partition("@")  # "id@4-17": only those kinds of it, all of them
+            damages = range(int(span.split("-")[0]), int(span.split("-")[1]) + 1) if span else None
+            kinds = self.data.items.get(item_id, [])
+            for it in kinds[:4] if damages is None else [k for k in kinds if k["damage"] in damages]:
                 tip = "\n".join(it.get("tooltip", [])[1:8])
                 out.append(f'<div class="card item">{self.icon(it, root, 48)}<div><strong>{html.escape(it["name"])}</strong>'
                            f' <small><code>{html.escape(it["id"])}:{it["damage"]}</code></small>'
                            f'<div class="tip">{html.escape(tip)}</div></div></div>')
-            made = self.data.made(item_id)
+            made = self.data.made(item_id, damages)
             if made:
-                out.append("<h3>Recipes</h3>" + "".join(self.recipe_html(k, r, root) for k, r in made[:8]))
+                out.append("<h3>Recipes</h3>" + "".join(
+                    self.recipe_html(k, r, root) for k, r in (made[:8] if damages is None else made)))
             used = self.data.used(item_id)
             if used:
                 out.append(f"<details><summary>Used in {len(used)} recipes</summary>" +
                            "".join(self.recipe_html(k, r, root) for k, r in used[:12]) + "</details>")
         return "\n".join(out)
 
-    def research_html(self, rid, root):
-        r = self.data.research.get(rid)
-        if not r:
-            return ""
-        text = " ".join(p.get("text", "") for p in r.get("pages", []) if p.get("kind") == "text")
-        return (f'<div class="card"><strong>Codex: {html.escape(r["title"])}</strong> <small>({html.escape(r["tabTitle"])}'
-                f' tab)</small><p>{html.escape(text[:900])}</p></div>')
+    def researches(self, page):
+        """The Codex entries of a page: the one it names, then those shown by an item of the page."""
+        named = [r for r in as_list(page["meta"].get("codex")) if r in self.data.research]
+        return named + [r["id"] for r in self.data.research.values() if r["id"] not in named
+                        and self.page_for((r.get("icon") or {}).get("id")) is page][:5]
+
+    def quests_of(self, page):
+        """The quests of a page: those it names, then those shown by an item of the page."""
+        named = as_list(page["meta"].get("quests"))
+        return named + [q["key"] for f, (_, qs) in self.data.lessons.items() if f != "fieldwork" for q in qs
+                        if q["key"] not in named and self.page_for((q.get("icon") or {}).get("id")) is page]
+
+    def research_html(self, rids, root):
+        cards = "".join(self.research_card(self.data.research[r]) for r in rids)
+        return f'<h2 id="codex">In the Codex</h2>{cards}' if cards else ""
+
+    def research_card(self, r):
+        return (f'<div class="card"><strong>{html.escape(r["title"])}</strong> '
+                f'<small class="dim">{html.escape(r["tabTitle"])} tab</small>{self.research_text(r)}</div>')
+
+    def research_text(self, r):
+        """A research's own words, as the book has them (its recipe spreads are the recipes of this site)."""
+        out = []
+        for p in r.get("pages", []):
+            for part in strip(p.get("text") or "").replace("\\n", "\n").split("\n"):
+                part = part.strip()
+                if part.startswith("valiermagic."):
+                    continue  # a page the game has no text for
+                if part.startswith("## "):
+                    out.append(f"<h4>{html.escape(part[3:])}</h4>")
+                elif part:
+                    out.append(f"<p>{html.escape(part)}</p>")
+        return "".join(out)
 
     def quest_html(self, keys, root):
         out = []
         for key in keys:
             q = self.quest_by_key(key)
             if q:
-                out.append(f'<li><a href="{root}quests.html#{key}">{html.escape(q["name"])}</a></li>')
+                out.append(f'<li><a href="{root}{self.quest_url(key)}">{html.escape(q["name"])}</a></li>')
         return "<h2>Quests</h2><ul>" + "".join(out) + "</ul>" if out else ""
+
+    def quest_url(self, key):
+        return f"quests/{self.data.chapter[key]}.html#{key}" if key in self.data.chapter else "quests.html"
 
     def quest_by_key(self, key):
         import uuid as _uuid
@@ -457,29 +523,32 @@ class Site:
     def shots_html(self, shots, root):
         figs = []
         for s in shots:
-            webp = Path(s).stem + ".webp"
-            if (WIKI / "images" / webp).exists():
-                figs.append(f'<figure><a href="{root}images/{webp}"><img src="{root}images/{webp}" alt="" loading="lazy">'
-                            f'</a></figure>')
+            stem = Path(s).stem
+            if (WIKI / "images" / f"{stem}.webp").exists():
+                words = CAPTIONS.get(stem)
+                alt = html.escape(words or re.sub(r"^wiki-[a-z]+-|\d+-", "", stem).replace("_", " ").replace("-", " ").capitalize())
+                figs.append(f'<figure><a href="{root}images/{stem}.webp"><img src="{root}images/{stem}.webp" alt="{alt}" '
+                            f'loading="lazy"></a>' + (f"<figcaption>{alt}</figcaption>" if words else "") + "</figure>")
         return '<div class="shots">' + "".join(figs) + "</div>" if figs else ""
 
     # ---- writing
 
-    def write(self, rel, title, body, active=""):
+    def write(self, rel, title, body, active="", crumb="", text=""):
         depth = rel.count("/")
         root = "../" * depth
         out = SITE / rel
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page_html(title, body(root) if callable(body) else body, root, active), encoding="utf-8")
+        out.write_text(page_html(title, body(root) if callable(body) else body, root, active, crumb.replace("@", root), text),
+                       encoding="utf-8", newline="\n")
 
     def tags(self, meta, root):
         t = []
         if meta.get("school") in SCHOOLS:
-            t.append(f'<a href="{root}schools.html#{meta["school"]}"><span>{SCHOOLS[meta["school"]]}</span></a>')
+            t.append(f'<a href="{root}schools.html#{meta["school"]}">{SCHOOLS[meta["school"]]}</a>')
         for a in as_list(meta.get("ages")):
-            t.append(f'<a href="{root}ages.html#{a}"><span>{AGE_NAMES.get(a, a)}</span></a>')
+            t.append(f'<a href="{root}ages.html#{a}">{AGE_NAMES.get(a, a)}</a>')
         for s in as_list(meta.get("systems")):
-            t.append(f'<a href="{root}systems.html#{s}"><span>{SYSTEMS.get(s, s)}</span></a>')
+            t.append(f'<a href="{root}systems.html#{s}">{SYSTEMS.get(s, s)}</a>')
         return '<div class="tags">' + "".join(t) + "</div>"
 
     def build(self):
@@ -489,28 +558,36 @@ class Site:
         for sub in ("images", "icons"):
             if (WIKI / sub).is_dir():
                 shutil.copytree(WIKI / sub, SITE / sub)
-        (SITE / "style.css").write_text(CSS, encoding="utf-8")
-        (SITE / "app.js").write_text(JS, encoding="utf-8")
+        for name in ("style.css", "app.js"):
+            shutil.copyfile(THEME / name, SITE / name)
         for pg in self.pages:
             meta, url = pg["meta"], pg["url"]
             title = meta.get("title", pg["src"].stem)
 
             def body(root, pg=pg, meta=meta):
                 link = lambda u: (root + u[1:]) if u.startswith("/") else u
-                parts = [self.tags(meta, root), markdown(pg["body"], link)]
-                parts.append(self.shots_html(as_list(meta.get("shots")), root))
+                text = markdown(pg["body"], link)
+                text = re.sub(r"\{\{([^}]+)\}\}", lambda m: f'<img class="icon" src="{root}{self.data.icon_named[m.group(1)]}" '
+                              f'alt="" width="32" height="32">', text)  # {{Item Name}}: that item's icon
+                parts = [self.tags(meta, root), self.shots_html(as_list(meta.get("shots"))[:1], root), text]
+                parts.append(self.shots_html(as_list(meta.get("shots"))[1:], root))
                 items = as_list(meta.get("items"))
                 if items:
                     parts.append("<h2>Items and recipes</h2>" + self.items_html(items, root))
-                if meta.get("codex"):
-                    parts.append(self.research_html(meta["codex"], root))
-                parts.append(self.quest_html(as_list(meta.get("quests")), root))
+                parts.append(self.research_html(self.researches(pg), root))
+                parts.append(self.quest_html(self.quests_of(pg), root))
                 return "\n".join(p for p in parts if p)
 
-            self.write(url, title, body)
-            text = re.sub(r"\s+", " ", pg["body"])[:400].lower()
+            guide = pg["kind"] == "guide"
+            crumb = ('<a href="@index.html">Home</a> › ' + (
+                '<a href="@guides.html">Guides</a>' if guide else
+                f'<a href="@schools.html#{meta["school"]}">{SCHOOLS[meta["school"]]}</a>'))
+            self.write(url, title, body, "guides.html" if guide else "schools.html", crumb,
+                       re.sub(r"\[([^\]]+)\]\([^)]+\)|[*`#]", r"\1", pg["body"].strip()))
+            # every word of the page, once, so a name that only stands in its text is found too
+            keys = " ".join(dict.fromkeys(re.findall(r"[a-z][a-z'-]{2,}", re.sub(r"\]\([^)]*\)", " ", pg["body"]).lower())))
             self.search.append({"t": title, "u": url, "g": "Guide" if pg["kind"] == "guide" else SCHOOLS.get(
-                meta.get("school"), ""), "k": text})
+                meta.get("school"), ""), "k": keys})
         self.index_pages()
         (SITE / "search.js").write_text("var SEARCH=" + json.dumps(self.search, ensure_ascii=False) + ";",
                                         encoding="utf-8")
@@ -544,21 +621,80 @@ class Site:
             "systems.html")
         self.write("items.html", "All items", self.all_items, "items.html")
         self.write("research.html", "Research (the Confluence Codex)", self.all_research, "research.html")
-        self.write("quests.html", "The Valier Magic quest line", self.all_quests, "quests.html")
+        self.quest_pages()
         for it_list in self.data.items.values():
             for it in it_list[:1]:
                 self.search.append({"t": it["name"], "u": f"items.html#{it['id'][12:]}", "g": "Item",
                                     "k": " ".join(it.get("tooltip", []))[:200].lower()})
 
+    def quest_pages(self):
+        """The quest book: an index, and a page for each group of a chapter with every quest's own text."""
+        def index(root):
+            out = []
+            for line in self.data.lines:
+                groups = [(f, qs) for f, (key, qs) in self.data.lessons.items() if key == line["key"]]
+                if not groups:
+                    continue
+                out.append(f'<h2 id="{line["key"]}">{html.escape(line["name"])}</h2><p>{html.escape(strip(line["desc"]))}</p>')
+                for f, qs in sorted(groups, key=lambda g: list(QUEST_GROUPS).index(g[0])):
+                    out.append(f'<h3><a href="{root}quests/{f}.html">{QUEST_GROUPS[f]}</a> <small class="dim">{len(qs)} '
+                               f'quests</small></h3><ul class="list">' + "".join(
+                                   f'<li><a href="{root}quests/{f}.html#{q["key"]}">{html.escape(strip(q["name"]))}</a></li>'
+                                   for q in qs) + "</ul>")
+            return "".join(out)
+
+        self.write("quests.html", "The quest book", index, "quests.html", '<a href="@index.html">Home</a>')
+        names = {q["key"]: strip(q["name"]) for _, qs in self.data.lessons.values() for q in qs}
+        for f, (key, qs) in self.data.lessons.items():
+            def body(root, f=f, qs=qs):
+                out = [f'<p>{len(qs)} quests. New to the book? See <a href="{root}guides/quests.html">The quest line</a>.</p>']
+                for q in qs:
+                    out.append(f'<section class="quest" id="{q["key"]}"><h3>{html.escape(names[q["key"]])}</h3>'
+                               + self.quest_text(q["desc"]))
+                    after = [r if isinstance(r, str) else r.get("key", "") for r in q.get("requires", [])]
+                    after = [f'<a href="{root}{self.quest_url(r)}">{html.escape(names[r])}</a>' for r in after if r in names]
+                    if after:
+                        out.append('<p class="how">After ' + ", ".join(after) + "</p>")
+                    out.append("</section>")
+                return "".join(out)
+            line = next(x["name"] for x in self.data.lines if x["key"] == key)
+            self.write(f"quests/{f}.html", QUEST_GROUPS[f], body, "quests.html",
+                       f'<a href="@index.html">Home</a> › <a href="@quests.html#{key}">{html.escape(line)}</a>')
+            for q in qs:
+                self.search.append({"t": names[q["key"]], "u": f'quests/{f}.html#{q["key"]}', "g": "Quest", "k": ""})
+
+    @staticmethod
+    def quest_text(desc):
+        """A quest's text: paragraphs, its numbered steps as a list, and its yellow labels in bold."""
+        lines = [x.strip() for x in desc.replace("\\n", "\n").split("\n")]
+        out, steps = [], []
+        for x in lines + [""]:
+            m = re.match(r"(?:§.)*(\d+)\.(?:§.)*\s*(.*)", x)
+            if m:
+                steps.append(html.escape(strip(m.group(2))))
+                continue
+            if steps:
+                out.append("<ol>" + "".join(f"<li>{s}</li>" for s in steps) + "</ol>")
+                steps = []
+            if x:
+                m = re.match(r"((?:§[0-9a-fl])+)([^§]{1,40})§r\s*(.*)", x)
+                out.append(f"<p><strong>{html.escape(m.group(2))}</strong> {html.escape(strip(m.group(3)))}</p>" if m
+                           else f"<p>{html.escape(strip(x))}</p>")
+        return "".join(out)
+
     def page_for(self, item_id):
-        for p in self.pages:
-            if item_id in as_list(p["meta"].get("items")):
-                return p
-        return None
+        if not self.home_of:
+            for p in self.pages:
+                # "covers": more items this page is about, linked to it but without a card of their own
+                for i in as_list(p["meta"].get("items")) + as_list(p["meta"].get("covers")):
+                    self.home_of.setdefault(i.partition("@")[0], p)
+        return self.home_of.get(item_id)
 
     def all_items(self, root):
         rows = []
         for item_id, its in sorted(self.data.items.items(), key=lambda kv: kv[1][0]["name"].lower()):
+            if re.search(r"_edge$|_double_slab$", item_id):
+                continue  # the outer blocks of a big machine: the machine places them itself
             it = its[0]
             page = self.page_for(item_id)
             name = html.escape(it["name"]) + (f" (+{len(its) - 1} kinds)" if len(its) > 1 else "")
@@ -566,8 +702,9 @@ class Site:
             tip = html.escape(" · ".join(it.get("tooltip", [])[1:3]))
             rows.append(f'<tr id="{item_id[12:]}"><td>{self.icon(it, root)}</td><td>{link}</td><td class="tip">{tip}'
                         f'</td></tr>')
-        return "<table><thead><tr><th></th><th>Item</th><th>Notes</th></tr></thead><tbody>" + "".join(rows) + \
-            "</tbody></table>"
+        return '<input class="filter" type="search" placeholder="Filter the list" aria-label="Filter the list">' \
+            '<div id="items"><table><thead><tr><th></th><th>Item</th><th>Notes</th></tr></thead><tbody>' + "".join(rows) + \
+            "</tbody></table></div>"
 
     def all_research(self, root):
         out, tabs = [], {}
@@ -580,208 +717,12 @@ class Site:
                 out.append(f'<p><img src="{root}{shot}" alt="" loading="lazy"></p>')
             items = []
             for r in rs:
-                figs = self.research_spreads(r["id"], root)
+                figs = self.research_text(r)
                 title = html.escape(r["title"])
                 items.append(f'<li id="{r["id"]}"><details><summary>{title}</summary>{figs}</details></li>' if figs
                              else f'<li id="{r["id"]}">{title}</li>')
             out.append("<ul class=research>" + "".join(items) + "</ul>")
         return "".join(out)
-
-    def research_spreads(self, rid, root):
-        """Every spread of a research's Codex page, as the dev client shot them (<file>, <file>-2, ...)."""
-        first = WIKI / "images" / f"wiki-codex-page-{rid}.webp"
-        if not first.exists():
-            return ""
-        files = [first.name]
-        n = 2
-        while (WIKI / "images" / f"wiki-codex-page-{rid}-{n}.webp").exists():
-            files.append(f"wiki-codex-page-{rid}-{n}.webp")
-            n += 1
-        return '<div class="shots">' + "".join(
-            f'<figure><img src="{root}images/{f}" alt="" loading="lazy"></figure>' for f in files) + "</div>"
-
-    def all_quests(self, root):
-        out = []
-        shot = "images/wiki-quest-line.webp"
-        if (WIKI / shot).exists():
-            out.append(f'<p><img src="{root}{shot}" alt="The Valier Magic chapter"></p>')
-        for q in self.data.quests.get("quests", []):
-            import uuid as _uuid
-            hi, lo = q["questIDHigh:4"], q["questIDLow:4"]
-            u = _uuid.UUID(int=((hi & (2 ** 64 - 1)) << 64) | (lo & (2 ** 64 - 1)))
-            props = q["properties:10"]["betterquesting:10"]
-            img = f"images/wiki-quest-{u}.webp"
-            pic = f'<p><img src="{root}{img}" alt="" loading="lazy"></p>' if (WIKI / img).exists() else ""
-            desc = html.escape(strip(props["desc:8"])).replace("\n", "<br>")
-            out.append(f'<div class="card" id="{u}"><h3>{html.escape(strip(props["name:8"]))}</h3><p>{desc}</p>{pic}'
-                       f'</div>')
-        return "".join(out)
-
-
-# ---------------------------------------------------------------- one page (for an Artifact): every page a #route
-
-SPA_CSS = """
-:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#23201b;--dim:#6b655a;--line:#ddd5c6;--ember:#b4521c;--star:#2f5cb8;--brass:#8a6a22;
---font:'Inter',system-ui,sans-serif;--head:'Space Grotesk','Inter',system-ui,sans-serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16151b;--panel:#1f1d27;--ink:#e9e4d8;--dim:#a8a294;
---line:#34303f;--ember:#ff8a3d;--star:#86b6ff;--brass:#d8b45a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#16151b;--panel:#1f1d27;--ink:#e9e4d8;--dim:#a8a294;--line:#34303f;--ember:#ff8a3d;
---star:#86b6ff;--brass:#d8b45a;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
-a{color:var(--star)}h1,h2,h3{font-family:var(--head);text-wrap:balance}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line);
-padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
-header .brand{font-family:var(--head);font-weight:700;color:var(--ember);text-decoration:none}
-header nav{display:flex;flex-wrap:wrap;gap:4px 12px}header nav a{text-decoration:none;color:var(--ink);font-size:15px}
-.search{position:relative;margin-left:auto;min-width:0}#q{padding:6px 10px;border-radius:6px;border:1px solid var(--line);
-background:var(--bg);color:var(--ink);width:min(260px,70vw)}#hits{position:absolute;right:0;top:36px;background:var(--panel);
-border:1px solid var(--line);border-radius:8px;width:min(420px,90vw);max-height:60vh;overflow:auto}
-#hits a{display:block;padding:6px 12px;text-decoration:none}#hits a:hover,#hits a:focus{background:var(--bg)}
-main{max-width:1040px;margin:0 auto;padding-block:24px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));
-padding-right:max(16px,env(safe-area-inset-right,0px))}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{padding:2px 8px;border-radius:12px;background:var(--panel);
-border:1px solid var(--line);font-size:13px;color:var(--dim)}img{max-width:100%;border-radius:6px;height:auto}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.shots figure{margin:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;min-width:0}
-.item{display:flex;gap:14px;align-items:flex-start}.item img.icon{width:48px;height:48px;image-rendering:pixelated}
-.tip{color:var(--dim);font-size:14px;white-space:pre-line}.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;margin:10px 0;font-variant-numeric:tabular-nums}
-td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel)}
-.grid{display:inline-grid;grid-template-columns:repeat(3,40px);gap:2px;margin-right:12px;vertical-align:middle}
-.grid div{width:40px;height:40px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;
-justify-content:center;overflow:hidden}.grid img{width:32px;height:32px;image-rendering:pixelated}
-.ing img{width:24px;height:24px;vertical-align:middle;image-rendering:pixelated}.list{columns:2;column-gap:28px}
-@media (max-width:640px){.list{columns:1}}.list li{break-inside:avoid}.research{list-style:none;padding:0;columns:1}.research li{margin:6px 0}.research summary{cursor:pointer;font-weight:600}.research .shots{margin:8px 0 14px}code{background:var(--panel);padding:1px 4px;border-radius:4px}
-blockquote{border-left:3px solid var(--ember);margin:0;padding:4px 14px;color:var(--dim)}
-footer{color:var(--dim);font-size:13px;text-align:center;padding:30px 16px}a:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
-"""
-
-SPA_JS = """
-(function(){
-var secs=document.querySelectorAll('main > section');
-function show(){var id=(location.hash||'#home').slice(1);var el=document.getElementById(id);if(!el||el.tagName!=='SECTION'){el=document.getElementById('home');}
-for(var i=0;i<secs.length;i++)secs[i].hidden=secs[i]!==el;window.scrollTo(0,0);document.title=(el.dataset.title||'Valier Magic')+' \\u2014 Valier Magic Wiki';}
-window.addEventListener('hashchange',show);show();
-var q=document.getElementById('q'),hits=document.getElementById('hits');
-q.addEventListener('input',function(){var s=q.value.toLowerCase().trim();hits.innerHTML='';
-if(s.length<2){hits.hidden=true;return}var n=0;
-for(var i=0;i<SEARCH.length&&n<14;i++){var e=SEARCH[i];if(e.t.toLowerCase().indexOf(s)>=0||e.k.indexOf(s)>=0){
-var a=document.createElement('a');a.href=e.u;a.textContent=e.t+(e.g?' \\u2014 '+e.g:'');a.addEventListener('click',function(){hits.hidden=true;q.value='';});hits.appendChild(a);n++}}
-hits.hidden=!n});})();
-"""
-
-
-def spa_route(u):
-    """A site link as a hash route, or None for an outside link."""
-    m = re.match(r"(?:\.\./)*/?pages/([a-z]+)/([^/.#]+)\.html", u)
-    if m:
-        return "#" + m.group(1) + "-" + m.group(2)
-    m = re.match(r"(?:\.\./)*/?guides/([^/.#]+)\.html", u)
-    if m:
-        return "#guide-" + m.group(1)
-    m = re.match(r"(?:\.\./)*/?(index|guides|schools|ages|systems|items|research|quests)\.html(#.*)?$", u)
-    if m:
-        return "#" + ("home" if m.group(1) == "index" else m.group(1))
-    return None
-
-
-class Spa(Site):
-    def build_spa(self, out):
-        out = Path(out)
-        if out.exists():
-            shutil.rmtree(out)
-        out.mkdir(parents=True)
-        sections = []
-
-        def section(sid, title, body):
-            sections.append((sid, title, body))
-
-        link = lambda u: spa_route(u) or u
-        for pg in self.pages:
-            meta = pg["meta"]
-            title = meta.get("title", pg["src"].stem)
-            sid = ("guide-" + pg["src"].stem) if pg["kind"] == "guide" else (pg["url"].split("/")[1] + "-" + pg["src"].stem)
-            parts = [self.tags(meta, ""), markdown(pg["body"], link), self.shots_html(as_list(meta.get("shots")), "")]
-            items = as_list(meta.get("items"))
-            if items:
-                parts.append("<h2>Items and recipes</h2>" + self.items_html(items, ""))
-            if meta.get("codex"):
-                parts.append(self.research_html(meta["codex"], ""))
-            parts.append(self.quest_html(as_list(meta.get("quests")), ""))
-            section(sid, title, "\n".join(p for p in parts if p))
-            self.search.append({"t": title, "u": "#" + sid, "g": "Guide" if pg["kind"] == "guide" else SCHOOLS.get(
-                meta.get("school"), ""), "k": re.sub(r"\s+", " ", pg["body"])[:400].lower()})
-        pages = [p for p in self.pages if p["kind"] == "page"]
-        guides = [p for p in self.pages if p["kind"] == "guide"]
-        home_src = WIKI / "home.md"
-        home_meta, home_body = read_source(home_src) if home_src.exists() else ({}, "")
-        section("home", home_meta.get("title", "Valier Magic"),
-                markdown(home_body, link) + "<h2>Guides</h2>" + self.listing(guides, ""))
-        section("guides", "Guides", self.listing(guides, ""))
-        section("schools", "By school", "".join(
-            f'<h2 id="s-{k}">{v}</h2>' + self.listing([p for p in pages if p["meta"].get("school") == k], "")
-            for k, v in SCHOOLS.items()))
-        section("ages", "By GregTech age", "".join(
-            f'<h2>{AGE_NAMES[a]}</h2>' + self.listing([p for p in self.pages if a in as_list(p["meta"].get("ages"))], "")
-            for a in AGES))
-        section("systems", "By system", "".join(
-            f'<h2>{v}</h2>' + self.listing([p for p in self.pages if k in as_list(p["meta"].get("systems"))], "")
-            for k, v in SYSTEMS.items() if any(k in as_list(p["meta"].get("systems")) for p in self.pages)))
-        section("items", "All items", '<div class="scroll">' + self.all_items("") + "</div>")
-        section("research", "Research: the Confluence Codex", self.all_research(""))
-        section("quests", "The Valier Magic quest line", self.all_quests(""))
-        for it_list in self.data.items.values():
-            it = it_list[0]
-            self.search.append({"t": it["name"], "u": "#items", "g": "Item", "k": " ".join(it.get("tooltip", []))[:200].lower()})
-        # links between pages become routes; only the images and icons the pages use are copied
-        used = set()
-
-        def fix(body):
-            body = re.sub(r'href="([^"]+)"', lambda m: 'href="' + (spa_route(m.group(1)) or m.group(1)) + '"', body)
-            for m in re.finditer(r'src="((?:images|icons)/[^"]+)"', body):
-                used.add(m.group(1))
-            body = re.sub(r'<table>', '<div class="scroll"><table>', body).replace('</table>', '</table></div>')
-            return body
-
-        html_sections = "\n".join(
-            f'<section id="{sid}" data-title="{html.escape(t)}"><h1>{html.escape(t)}</h1>\n{fix(b)}</section>'
-            for sid, t, b in sections)
-        nav = [("#home", "Home"), ("#guides", "Guides"), ("#schools", "By school"), ("#ages", "By age"),
-               ("#systems", "By system"), ("#items", "All items"), ("#research", "Research"), ("#quests", "Quests")]
-        page = f"""<title>Valier Magic Wiki</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<style>{SPA_CSS}</style>
-<header><a class="brand" href="#home">Valier Magic</a><nav>{"".join(f'<a href="{u}">{t}</a>' for u, t in nav)}</nav>
-<div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search the wiki"><div id="hits" hidden></div></div></header>
-<main>
-{html_sections}
-</main>
-<footer>Valier Magic for GT New Horizons 2.9.2 (Minecraft 1.7.10). Embers art from Embers Rekindled (MIT); Astral Sorcery
-art and code under GPLv3. Screenshots from the game.</footer>
-<script>var SEARCH={json.dumps(self.search, ensure_ascii=False)};</script>
-<script>{SPA_JS}</script>
-"""
-        # the item icons (small PNGs) go into the page as data: URIs, so the Artifact carries hundreds fewer files
-        import base64
-        inlined = set()
-        for rel in sorted(r for r in used if r.startswith("icons/")):
-            src = WIKI / rel
-            if src.exists() and f'"{rel}"' in page:
-                uri = "data:image/png;base64," + base64.b64encode(src.read_bytes()).decode("ascii")
-                page = page.replace(f'"{rel}"', f'"{uri}"')
-                inlined.add(rel)
-        (out / "index.html").write_text(page, encoding="utf-8")
-        for rel in sorted(used - inlined):
-            src = WIKI / rel
-            if src.exists():
-                (out / rel).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(src, out / rel)
-        print(f"one-page site: {len(sections)} sections, {len(used) - len(inlined)} images as files and "
-              f"{len(inlined)} icons in the page, written to {out}")
-        return used
 
 
 def strip(s):
@@ -791,17 +732,15 @@ def strip(s):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--collect", help="the dev client's run folder (run/client) to copy screenshots and data from")
-    ap.add_argument("--spa", help="also write the one-page build (for an Artifact) to this folder")
+    ap.add_argument("--shots", action="append", default=[], help="a run folder to copy screenshots alone from")
     args = ap.parse_args()
     if args.collect:
         collect(Path(args.collect))
+    for run in args.shots:
+        collect(Path(run), data_too=False)
     site = Site()
     site.load()
     site.build()
-    if args.spa:
-        spa = Spa()
-        spa.load()
-        spa.build_spa(args.spa)
     return 0
 
 

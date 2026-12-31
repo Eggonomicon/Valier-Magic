@@ -4,7 +4,7 @@ school: embers
 ages: [uev, uxv]
 systems: [forged-tools]
 items: [valiermagic:forged_hammer]
-shots: [wiki-codex-page-embers.last_hammer.png, wiki-codex-page-embers.grandhammer.png]
+shots: []
 codex: embers.last_hammer
 ---
 The final forged tool: a Confluent Magmatter hammer with the confluence core fitted, which runs every other forged

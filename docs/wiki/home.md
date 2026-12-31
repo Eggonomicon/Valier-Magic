@@ -33,17 +33,30 @@ From LV on, each age's key items need both arts:
 - **Hybrid machines and alloys:** the Socketing Table, Starforge, Inferno Forge and Astral Forge; Duskmetal, Sunsteel
   and an alloy for every age after them.
 
-One book covers it all: the [Confluence Codex](/pages/hybrid/confluence-codex.html), a research map with Basics,
-Ember, Starlight and Confluence tabs.
+One book covers it all: the [Confluence Codex](/pages/hybrid/confluence-codex.html), a research map with
+tabs for Basics, Ember, Starlight, Confluence, Forgecraft and Fairies.
+
+## Fairies
+
+A [Fairy Bower](/guides/fairies.html) raises fairies the way an apiary raises bees, without flowers, weather or luck: you
+choose every brood. Their dust feeds magic, and every bee in the pack has a fairy that makes its combs.
+
+## New in 1.10.0
+
+- **[Regalia](/pages/hybrid/regalia.html):** a set for every age that gives forged gear powers, and
+  [flight as in creative mode](/guides/regalia-flight.html) from the Steam Age on.
+- **[Fairy breeding](/pages/fae/fairy-species.html)** you can plan: any pair, any place, no chance.
+- **[The last heartstones and the Last Light](/pages/hybrid/confluence-realm.html)** in the Confluence Realm.
 
 ## Where to start
 
-1. [Install Valier Magic 1.7.1](/guides/install.html): the download, and what players and server operators do.
+1. [Install Valier Magic 1.10.0](/guides/install.html): the download, and what players and server operators do.
 2. [Getting started](/guides/getting-started.html): the book, the research map, the quest line and what to build first.
 3. [Your first ember](/guides/first-ember.html) in the Steam Age.
 4. [Your first starlight](/guides/first-starlight.html) at LV.
-5. [Socketing](/guides/socketing.html) as soon as you have a Dawnstone Anvil.
-6. The [quest line](/guides/quests.html) walks you through all of it in GTNH's quest book.
+5. [Your first fairies](/guides/fairies.html), at any age.
+6. [Socketing](/guides/socketing.html) as soon as you have a Dawnstone Anvil.
+7. The [quest line](/guides/quests.html) walks you through all of it in GTNH's quest book.
 
 ## How this site is organised
 
@@ -53,11 +66,17 @@ Ember, Starlight and Confluence tabs.
 - **Pages** describe one machine, device or group of items each: how to build it, how to use it, its energy and limits,
   automation and tips. Recipes, tooltips, screenshots, the Codex entry and the quests are filled in from the game's
   own data.
-- **By school** sorts the pages into Embers, Sorcery, Both arts (the hybrids) and Core (sockets, augments, runes, sets,
+- **By school** sorts the pages into Embers, Sorcery, Both arts (the hybrids), Fairies and Core (sockets, augments, runes, sets,
   forged tools, ember and EU).
 - **By age** lists everything from Steam to UXV; **By system** groups pages by topic (ember sources, sockets, power and
   so on).
-- **All items**, **Research** and **Quests** list every item with its recipes, every Codex entry and every quest.
+- **All items**, **The Codex** and **Quests** list every item with its recipes, every Codex entry and every quest.
 
 Numbers on this site are the defaults of `config/valiermagic.cfg`; a server can change them. In game, WAILA shows what
 each block is doing (sneak for more) and NEI shows every recipe.
+
+## The server's other wiki
+
+Machines, barrels, pipes, wireless power and the Arcane Dimensional Network come from Valier Tweaks and have their own
+site: the [Valier Wiki](https://eggonomicon.github.io/GTNH_Mods/). Many of its machines
+[run faster on magic](https://eggonomicon.github.io/GTNH_Mods/magic.html) that you make with this mod.

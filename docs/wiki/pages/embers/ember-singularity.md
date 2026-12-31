@@ -4,7 +4,7 @@ school: embers
 ages: [uhv]
 systems: [ember-storage, ember-transport, multiblocks]
 items: [valiermagic:ember_singularity]
-shots: [wiki-block-ember_singularity.png, wiki-codex-page-embers.ember_singularity.png]
+shots: [wiki-block-ember_singularity.png]
 codex: embers.ember_singularity
 quests: [embers.uhv.ember_singularity]
 ---

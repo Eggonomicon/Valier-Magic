@@ -4,7 +4,7 @@ school: hybrid
 ages: [ev]
 systems: [starlight, multiblocks, metalwork]
 items: [valiermagic:astral_forge, valiermagic:celestial_core]
-shots: [wiki-block-astral_forge.png, wiki-item-celestial_core_0.png, wiki-codex-page-confluence.astral_forge.png]
+shots: [wiki-block-astral_forge.png]
 codex: confluence.astral_forge
 quests: [embers.ev.astral_forge]
 ---

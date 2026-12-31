@@ -4,7 +4,7 @@ school: core
 ages: [lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [runes, sockets]
 items: [valiermagic:rune_mending, valiermagic:rune_haste, valiermagic:rune_warding, valiermagic:rune_vigor, valiermagic:rune_sundering, valiermagic:rune_lumen, valiermagic:rune_tracking, valiermagic:rune_flight_step, valiermagic:rune_stillness, valiermagic:rune_sight, valiermagic:rune_anchoring, valiermagic:rune_phasing, valiermagic:rune_rebirth, valiermagic:rune_storm, valiermagic:rune_stillwater, valiermagic:rune_eclipse, valiermagic:rune_nadir, valiermagic:rune_aeon, valiermagic:rune_hollow, valiermagic:rune_genesis, valiermagic:rune_ending, valiermagic:rune_stillfall, valiermagic:rune_kindling, valiermagic:rune_before, valiermagic:rune_after, valiermagic:rune_nova, valiermagic:rune_hearth, valiermagic:rune_eternity]
-shots: [wiki-item-rune_mending_1.png, wiki-item-rune_haste_1.png, wiki-item-rune_warding_1.png, wiki-item-rune_lumen_3.png, wiki-codex-page-confluence.stainless_runes.png]
+shots: []
 codex: confluence.stainless_runes
 quests: [embers.lv.rune_scribe, embers.uv.neutronium_runes, embers.uhv.cosmic_runes, embers.uev.infinity_runes, embers.uiv.transcendent_runes, embers.umv.spacetime_runes, embers.uxv.last_runes]
 ---

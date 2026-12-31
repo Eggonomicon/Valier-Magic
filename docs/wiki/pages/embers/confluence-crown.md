@@ -4,7 +4,7 @@ school: embers
 ages: [uev]
 systems: [sockets, sets, weapons]
 items: [valiermagic:confluence_crown]
-shots: [wiki-item-confluence_crown_0.png, wiki-codex-page-embers.confluence_crown.png]
+shots: []
 codex: embers.confluence_crown
 quests: [embers.uev.confluence_crown]
 ---

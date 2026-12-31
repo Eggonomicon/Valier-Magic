@@ -3,8 +3,8 @@ title: Forged armour and braces
 school: hybrid
 ages: [steam, lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [forged-tools, weapons, sockets]
-items: [valiermagic:forged_helmet, valiermagic:forged_chestplate, valiermagic:forged_leggings, valiermagic:forged_boots, valiermagic:armour_lining, valiermagic:armour_brace, valiermagic:armour_cut]
-shots: [wiki-forge-1-armour.png, wiki-item-forged_chestplate.png, wiki-item-armour_brace.png]
+items: [valiermagic:forged_helmet, valiermagic:forged_chestplate, valiermagic:forged_leggings, valiermagic:forged_boots, valiermagic:armour_lining, valiermagic:armour_brace, valiermagic:armour_cut@0-3]
+shots: [wiki-forge-1-armour.png]
 ---
 Forged armour (1.7, Forgecraft) is built from parts, as forged tools are: a **plating**, a **lining** and **fittings**.
 
@@ -66,7 +66,8 @@ pieces are. Swap a lining at the anvil; the old one comes back.
 
 ## Cuts and colours (1.7.1)
 
-Forged armour is drawn as one of three cuts, each its own 3D model in dark plate.
+Forged armour is drawn as one of four cuts, each its own 3D model in dark plate. Since 1.10 there are also fourteen
+[Regalia](/pages/hybrid/regalia.html) looks that carry powers and flight.
 
 - **Knight:** dark iron with the fittings' metal as accents. A closed great helm with a gold cross on its visor and
   cheek plates on its sides; a breastplate and gorget, four layered pauldron lames, elbow cops, strapped vambraces, a
@@ -76,6 +77,8 @@ Forged armour is drawn as one of three cuts, each its own 3D model in dark plate
   shoulders; a robe with a drape down the back and layered pauldrons; skirt panels that swing with the legs, over
   greaves; pointed sabatons. Its cloth carries a trim along the hems.
 - **Mage:** the Robed cut under a wide-brimmed, crooked hat with a gem in its band (the face shows).
+- **Asterwing** (1.10): a luminous mantle with wings. Its pattern is an Ember Shard with paper at its four sides. The
+  wings are only for show.
 
 A paper **Armour Cut** pattern beside a piece on the Dawnstone Anvil gives it that cut at a strike, and the pattern
 stays on the anvil. New pieces are Knight. The cut is only the look: protection and everything else are the same.
@@ -83,6 +86,11 @@ stays on the anvil. New pieces are Knight. The cut is only the look: protection 
 - **Metal:** the plating's metal colours the plate.
 - **Trims:** the fittings' metal colours them, so brass fittings give brass trims.
 - **Cloth:** the lining colours it (crimson wool, ash grey, each sealed sheet's hazard colour).
+
+### First repair
+
+Put the worn piece on the Dawnstone Anvil with a plate of its **plating** metal and strike with the Tinker's Hammer. The
+metal of the fittings doesn't matter.
 
 ### Dyes
 

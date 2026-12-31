@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [ember-sources]
 items: [valiermagic:ember_activator]
-shots: [wiki-block-ember_activator.png, wiki-codex-page-embers.activator.png]
+shots: [wiki-block-ember_activator.png]
 codex: embers.activator
 quests: [embers.activator]
 ---

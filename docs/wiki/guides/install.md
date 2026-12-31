@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.7.4
+title: Installing Valier Magic 1.10.0
 ages: [steam]
 systems: [world]
 ---
@@ -7,13 +7,17 @@ Valier Magic is one jar for **GT New Horizons 2.9.2** (Minecraft 1.7.10, Forge 1
 so the server and every player need the same version: Forge turns away a player whose Valier Magic differs from the
 server's.
 
+The Valier server runs **1.10.0** since 30 December 2026.
+
 **Download:** [valiermagic.jar](https://github.com/Eggonomicon/Valier-Magic/releases/latest/download/valiermagic.jar)
 (always the newest release; the release page lists every version).
 
 ## Players
 
 1. Download the jar above.
-2. Put it in your GTNH instance's `mods` folder, next to the other mod jars, and start the game.
+2. Put it in your GTNH instance's `mods` folder, next to the other mod jars. Keep only one `valiermagic` jar there. For
+   the Valier server you also need
+   [valiertweaks.jar](https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar). Start the game.
 3. In game, open the quest book's **Valier Magic** chapter, or read [Getting started](/guides/getting-started.html).
    From LV, the **Valier Magic: Confluence** chapter leads into [Confluence Circles](/pages/hybrid/confluence-circles.html).
 
@@ -42,6 +46,29 @@ server's.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.10.0** (30 December 2026; replace the jar, players must update their client too):
+- **[Regalia](/pages/hybrid/regalia.html):** 14 sets of looks and powers for forged armour, pickaxe, axe and sword, with
+  hotkeys and quests.
+- **[Regalia flight](/guides/regalia-flight.html):** a fuelled chestplate flies as in creative mode, in every dimension.
+- **[Fairy Bower](/pages/fae/fairy-bower.html):** a new menu with parents, offspring and output. Any pair works in any
+  place, on magic alone, and no block has to stand under a powered Bower any more.
+- **The late ages:** the [UMV and UXV heartstones and the Last Light](/pages/hybrid/confluence-realm.html), an Athanor
+  that pays its dearest recipes in instalments, the Asterwing cut, and field notes in the Codex.
+- **New art** for the machines of every school.
+- **A fifth quest chapter,** Fieldwork, and tutorial texts in the machine quests: 315 quests in all.
+
+**1.9.1** (22 December): smooth fairy flight round a Bower, five quests on breeding, and NEI breeding pages.
+
+**1.9.0** (21 December; players must update): fairy breeding without chance, and the
+[Arcane and Electric Fairy Bowers](/pages/fae/powered-bowers.html).
+
+**1.8.1** (21 December): more Rock Crystal, in new land and in land explored before, and the Fairies quest chapter.
+
+**1.8.0** (20 December; players must update): [fairies](/guides/fairies.html), and
+[a fairy for every bee](/pages/fae/bee-fairies.html).
+
+**1.7.5** (20 December; players must update): six missing textures.
 
 **1.7.4** (from 1.7.3, replace the jar; players must update their client too: Forge lets in only the server's exact
 Valier Magic version; it goes live together with Valier Tweaks 2.5.0, which players also need):

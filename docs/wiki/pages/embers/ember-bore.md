@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [ember-sources, multiblocks]
 items: [valiermagic:ember_bore, valiermagic:mech_core, valiermagic:shard_ember, valiermagic:crystal_ember, valiermagic:dust_ember]
-shots: [wiki-block-ember_bore.png, wiki-block-mech_core.png, wiki-item-shard_ember_0.png, wiki-item-crystal_ember_0.png, wiki-codex-page-embers.bore.png]
+shots: [wiki-block-ember_bore.png, wiki-block-mech_core.png]
 codex: embers.bore
 quests: [embers.first_bore, embers.ember_crystals]
 ---

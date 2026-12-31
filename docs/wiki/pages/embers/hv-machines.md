@@ -4,7 +4,7 @@ school: embers
 ages: [hv, ev]
 systems: [metalwork, ember-storage]
 items: [valiermagic:heat_coil, valiermagic:geo_separator, valiermagic:ember_siphon, valiermagic:combustion_chamber, valiermagic:catalytic_plug]
-shots: [wiki-block-heat_coil.png, wiki-block-geo_separator.png, wiki-block-ember_siphon.png, wiki-block-combustion_chamber.png, wiki-block-catalytic_plug.png, wiki-codex-page-embers.heat_coil.png, wiki-codex-page-embers.geo_separator.png, wiki-codex-page-embers.siphon.png, wiki-codex-page-embers.accelerators.png]
+shots: [wiki-block-heat_coil.png, wiki-block-geo_separator.png, wiki-block-ember_siphon.png, wiki-block-combustion_chamber.png, wiki-block-catalytic_plug.png]
 codex: embers.heat_coil
 ---
 The Heat Coil smelts with ember, the Geologic Separator catches ore byproducts from a Melter, and the Ember Siphon fills Mantle Jars. At EV, accelerators make these and other Embers machines faster.

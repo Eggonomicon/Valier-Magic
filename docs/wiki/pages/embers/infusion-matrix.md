@@ -4,7 +4,7 @@ school: embers
 ages: [zpm]
 systems: [forged-tools, multiblocks]
 items: [valiermagic:ember_infusion_matrix]
-shots: [wiki-block-ember_infusion_matrix.png, wiki-codex-page-embers.infusion_matrix.png]
+shots: [wiki-block-ember_infusion_matrix.png]
 codex: embers.infusion_matrix
 quests: [embers.zpm.infusion_matrix]
 ---

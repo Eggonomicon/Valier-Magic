@@ -4,7 +4,7 @@ school: embers
 ages: [steam]
 systems: [ember-storage, ember-sources]
 items: [valiermagic:copper_cell, valiermagic:ember_dial, valiermagic:ember_detector]
-shots: [wiki-block-copper_cell.png, wiki-block-ember_dial.png, wiki-item-ember_detector_0.png, wiki-codex-page-embers.copper_cell.png]
+shots: [wiki-block-copper_cell.png, wiki-block-ember_dial.png]
 codex: embers.copper_cell
 quests: [embers.copper_cell, embers.gauge]
 ---

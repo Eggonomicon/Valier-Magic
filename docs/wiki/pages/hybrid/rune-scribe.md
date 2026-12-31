@@ -4,7 +4,7 @@ school: hybrid
 ages: [lv]
 systems: [runes, forged-tools]
 items: [valiermagic:rune_scribe, valiermagic:rune_stencil]
-shots: [wiki-block-rune_scribe.png, wiki-item-rune_stencil_0.png, wiki-codex-page-confluence.rune_scribe.png]
+shots: [wiki-block-rune_scribe.png]
 codex: confluence.rune_scribe
 quests: [embers.lv.rune_scribe]
 ---

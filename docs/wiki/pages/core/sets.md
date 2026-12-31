@@ -4,7 +4,7 @@ school: core
 ages: [lv, hv, uv, uhv, uev, umv]
 systems: [sets, sockets, constellations]
 items: []
-shots: [wiki-codex-page-confluence.hybrid_sets.png, wiki-codex-page-embers.cosmic_sets.png, wiki-codex-page-embers.constellation_sets.png, wiki-codex-page-embers.set_of_sets.png]
+shots: []
 codex: confluence.hybrid_sets
 quests: [embers.lv.kindled_crystal]
 ---

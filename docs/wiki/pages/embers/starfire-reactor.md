@@ -4,7 +4,7 @@ school: embers
 ages: [uv]
 systems: [conversion, power, multiblocks, eu-links]
 items: [valiermagic:starfire_reactor, valiermagic:starfire_core]
-shots: [wiki-block-starfire_reactor.png, wiki-item-starfire_core_0.png, wiki-codex-page-embers.starfire_reactor.png]
+shots: [wiki-block-starfire_reactor.png]
 codex: embers.starfire_reactor
 quests: [embers.uv.starfire_reactor]
 ---

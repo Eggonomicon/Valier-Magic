@@ -4,7 +4,7 @@ school: core
 ages: [steam, lv, mv, hv, ev, iv, luv, zpm, uv, uhv, uev, uiv, umv, uxv]
 systems: [augments, sockets]
 items: [valiermagic:superheater, valiermagic:blasting_core, valiermagic:caster_orb, valiermagic:resonating_bell, valiermagic:winding_gears, valiermagic:rocket_booster, valiermagic:eldritch_insignia, valiermagic:intelligent_apparatus, valiermagic:focal_lens, valiermagic:shifting_scales, valiermagic:cinder_jet, valiermagic:inflictor_gem, valiermagic:flame_shield, valiermagic:explosion_charm, valiermagic:lattice_link, valiermagic:chrono_charm]
-shots: [wiki-item-superheater_0.png, wiki-item-blasting_core_0.png, wiki-item-resonating_bell_3.png, wiki-item-eldritch_insignia_4.png, wiki-codex-page-embers.modifiers.png]
+shots: []
 codex: embers.modifiers
 quests: [embers.superheater, embers.mv.caster_orb]
 ---

@@ -4,7 +4,7 @@ school: embers
 ages: [uxv]
 systems: [weapons, sockets, sets]
 items: [valiermagic:confluence_helm, valiermagic:confluence_chest, valiermagic:confluence_legs, valiermagic:confluence_boots]
-shots: [wiki-item-confluence_helm_0.png, wiki-item-confluence_chest_0.png, wiki-item-confluence_legs_0.png, wiki-item-confluence_boots_0.png, wiki-codex-page-embers.confluence_ascendant.png]
+shots: []
 codex: embers.confluence_ascendant
 quests: [embers.uxv.confluence_ascendant]
 ---
