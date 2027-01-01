@@ -9,8 +9,8 @@
         "id": "valiermagic:forged_chestplate",
         "damage": 0
       },
-      "x": 0,
-      "y": 0,
+      "x": 66,
+      "y": 66,
       "requires": [
         "embers.forged_tools"
       ],
@@ -47,7 +47,8 @@
           ]
         }
       ],
-      "main": true
+      "main": true,
+      "size": 36
     },
     {
       "key": "forge.shield",
@@ -57,8 +58,8 @@
         "id": "valiermagic:forged_shield",
         "damage": 0
       },
-      "x": 48,
-      "y": 0,
+      "x": 282,
+      "y": 72,
       "requires": [
         "forge.armour"
       ],
@@ -104,10 +105,17 @@
         "id": "valiermagic:tinker_hammer",
         "damage": 0
       },
-      "x": 0,
-      "y": 48,
+      "x": 324,
+      "y": 72,
       "requires": [
-        "forge.armour"
+        {
+          "key": "forge.armour",
+          "type": "implicit"
+        },
+        {
+          "key": "forge.shield",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -134,7 +142,8 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR"
     },
     {
       "key": "forge.bow",
@@ -144,8 +153,8 @@
         "id": "valiermagic:forged_bow",
         "damage": 0
       },
-      "x": 216,
-      "y": 0,
+      "x": 324,
+      "y": 114,
       "requires": [
         "forge.shield",
         "gtnh:88"
@@ -192,8 +201,8 @@
         "id": "valiermagic:forged_felling_axe",
         "damage": 0
       },
-      "x": 216,
-      "y": 48,
+      "x": -12,
+      "y": 30,
       "requires": [
         "forge.armour",
         "gtnh:88"
@@ -240,8 +249,8 @@
         "id": "valiermagic:forged_scythe",
         "damage": 0
       },
-      "x": 264,
-      "y": 48,
+      "x": -12,
+      "y": 72,
       "requires": [
         "forge.felling"
       ],
@@ -287,8 +296,8 @@
         "id": "valiermagic:armour_lining",
         "damage": 2
       },
-      "x": 408,
-      "y": 0,
+      "x": 114,
+      "y": -12,
       "requires": [
         "forge.armour",
         "gtnh:1148"
@@ -335,8 +344,8 @@
         "id": "valiermagic:armour_brace",
         "damage": 0
       },
-      "x": 576,
-      "y": 0,
+      "x": 240,
+      "y": 30,
       "requires": [
         "forge.armour",
         "gtnh:160"
@@ -384,8 +393,8 @@
         "id": "valiermagic:forged_crossbow",
         "damage": 0
       },
-      "x": 624,
-      "y": 0,
+      "x": 366,
+      "y": 114,
       "requires": [
         "forge.bow",
         "gtnh:160"
@@ -432,8 +441,8 @@
         "id": "valiermagic:grand_forge",
         "damage": 0
       },
-      "x": 576,
-      "y": 48,
+      "x": 366,
+      "y": 72,
       "requires": [
         "forge.mastery",
         "gtnh:160"
@@ -481,10 +490,17 @@
         "id": "valiermagic:armour_cut",
         "damage": 1
       },
-      "x": 48,
-      "y": 48,
+      "x": 282,
+      "y": 114,
       "requires": [
-        "forge.armour"
+        {
+          "key": "forge.armour",
+          "type": "implicit"
+        },
+        {
+          "key": "forge.shield",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -527,7 +543,8 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR"
     },
     {
       "key": "forge.layer",
@@ -537,11 +554,14 @@
         "id": "valiermagic:tinker_hammer",
         "damage": 0
       },
-      "x": 408,
-      "y": 48,
+      "x": 156,
+      "y": -12,
       "requires": [
-        "forge.armour",
-        "gtnh:1148"
+        "gtnh:1148",
+        {
+          "key": "forge.sealed",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -568,7 +588,8 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR"
     },
     {
       "key": "forge.cores",
@@ -578,8 +599,8 @@
         "id": "valiermagic:ember_core",
         "damage": 0
       },
-      "x": 744,
-      "y": 0,
+      "x": 240,
+      "y": -12,
       "requires": [
         "forge.brace",
         "embers.zpm.ember_core"
@@ -619,8 +640,8 @@
         "id": "valiermagic:spacetime_helm",
         "damage": 0
       },
-      "x": 912,
-      "y": 0,
+      "x": 282,
+      "y": -12,
       "requires": [
         "forge.cores",
         "gtnh:bbed58f9-e43e-4cbc-b0f9-61a2e4412754"
@@ -660,8 +681,8 @@
         "id": "valiermagic:confluence_helm",
         "damage": 0
       },
-      "x": 1080,
-      "y": 0,
+      "x": 282,
+      "y": 30,
       "requires": [
         "forge.late_plates",
         "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26",

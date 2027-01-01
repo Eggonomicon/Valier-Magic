@@ -51,6 +51,8 @@ public final class QuestInstallTests extends SelfTestStep {
         first = ours.get(0);
         was = MagicConfig.questsAutoInstall;
 
+        // typed right after "Done", a self-test runs inside the server's first tick: before the install due at its end
+        if (QuestInstaller.last == null) QuestAutoInstall.INSTANCE.runPending();
         QuestInstaller.Result start = QuestInstaller.last;
         check(
             start != null && start.error == null,

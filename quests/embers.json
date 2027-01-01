@@ -9,8 +9,8 @@
         "id": "valiermagic:codex",
         "damage": 0
       },
-      "x": 0,
-      "y": 0,
+      "x": 24,
+      "y": 150,
       "main": true,
       "requires": [
         "gtnh:44",
@@ -41,7 +41,8 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36
     },
     {
       "key": "embers.caminite",
@@ -51,8 +52,8 @@
         "id": "valiermagic:caminite_bricks",
         "damage": 0
       },
-      "x": 48,
-      "y": 0,
+      "x": 72,
+      "y": 156,
       "requires": [
         "embers.codex"
       ],
@@ -98,8 +99,8 @@
         "id": "valiermagic:ember_bore",
         "damage": 0
       },
-      "x": 96,
-      "y": 0,
+      "x": 114,
+      "y": 156,
       "requires": [
         "embers.caminite"
       ],
@@ -144,8 +145,8 @@
         "id": "valiermagic:shard_ember",
         "damage": 0
       },
-      "x": 144,
-      "y": 0,
+      "x": 156,
+      "y": 156,
       "requires": [
         "embers.first_bore"
       ],
@@ -203,8 +204,8 @@
         "id": "valiermagic:ember_detector",
         "damage": 0
       },
-      "x": 0,
-      "y": 48,
+      "x": -12,
+      "y": 156,
       "requires": [
         "embers.codex"
       ],
@@ -249,8 +250,8 @@
         "id": "valiermagic:ember_activator",
         "damage": 0
       },
-      "x": 144,
-      "y": 48,
+      "x": 198,
+      "y": 156,
       "requires": [
         "embers.ember_crystals"
       ],
@@ -300,8 +301,8 @@
         "id": "valiermagic:ember_emitter",
         "damage": 0
       },
-      "x": 96,
-      "y": 48,
+      "x": 240,
+      "y": 156,
       "requires": [
         "embers.activator"
       ],
@@ -359,8 +360,8 @@
         "id": "valiermagic:copper_cell",
         "damage": 0
       },
-      "x": 48,
-      "y": 48,
+      "x": 492,
+      "y": 156,
       "requires": [
         "embers.network"
       ],
@@ -405,8 +406,8 @@
         "id": "valiermagic:melter",
         "damage": 0
       },
-      "x": 96,
-      "y": 96,
+      "x": 240,
+      "y": 114,
       "requires": [
         "embers.network"
       ],
@@ -451,8 +452,8 @@
         "id": "valiermagic:stamper",
         "damage": 0
       },
-      "x": 48,
-      "y": 96,
+      "x": 240,
+      "y": 72,
       "requires": [
         "embers.melter"
       ],
@@ -514,10 +515,13 @@
         "id": "valiermagic:mixer",
         "damage": 0
       },
-      "x": 48,
-      "y": 144,
+      "x": 240,
+      "y": 30,
       "requires": [
-        "embers.melter",
+        {
+          "key": "embers.melter",
+          "type": "implicit"
+        },
         "embers.stamper"
       ],
       "tasks": [
@@ -567,8 +571,8 @@
         "id": "valiermagic:dawnstone_anvil",
         "damage": 0
       },
-      "x": 96,
-      "y": 144,
+      "x": 282,
+      "y": 30,
       "requires": [
         "embers.mixer"
       ],
@@ -627,8 +631,8 @@
         "id": "valiermagic:superheater",
         "damage": 0
       },
-      "x": 144,
-      "y": 144,
+      "x": 282,
+      "y": -12,
       "requires": [
         "embers.dawnstone_anvil"
       ],
@@ -673,8 +677,8 @@
         "id": "valiermagic:tool_part",
         "damage": 0
       },
-      "x": 96,
-      "y": 192,
+      "x": 282,
+      "y": 72,
       "requires": [
         "embers.dawnstone_anvil"
       ],
@@ -732,8 +736,8 @@
         "id": "valiermagic:forged_pickaxe",
         "damage": 0
       },
-      "x": 144,
-      "y": 192,
+      "x": 324,
+      "y": 72,
       "requires": [
         "embers.forged_parts"
       ],
@@ -795,8 +799,8 @@
         "id": "valiermagic:delving_wand",
         "damage": 0
       },
-      "x": 48,
-      "y": 192,
+      "x": 240,
+      "y": -12,
       "requires": [
         "embers.mixer"
       ],
@@ -833,8 +837,8 @@
         "id": "valiermagic:ember_dynamo",
         "damage": 0
       },
-      "x": 216,
-      "y": 96,
+      "x": 240,
+      "y": 240,
       "main": true,
       "requires": [
         "gtnh:88",
@@ -885,8 +889,8 @@
         "id": "valiermagic:starfire_hearth",
         "damage": 0
       },
-      "x": 264,
-      "y": 48,
+      "x": 240,
+      "y": 282,
       "requires": [
         "embers.lv.dynamo"
       ],
@@ -935,8 +939,8 @@
         "id": "valiermagic:kindled_crystal",
         "damage": 0
       },
-      "x": 312,
-      "y": 48,
+      "x": 282,
+      "y": 282,
       "requires": [
         "embers.lv.bridge"
       ],
@@ -986,11 +990,14 @@
         "id": "valiermagic:socketing_table",
         "damage": 0
       },
-      "x": 264,
-      "y": 144,
+      "x": 324,
+      "y": 240,
       "requires": [
         "embers.lv.dynamo",
-        "embers.superheater"
+        {
+          "key": "embers.superheater",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -1041,8 +1048,8 @@
         "id": "valiermagic:rune_scribe",
         "damage": 0
       },
-      "x": 312,
-      "y": 96,
+      "x": 324,
+      "y": 282,
       "requires": [
         "embers.lv.socketing_table"
       ],
@@ -1110,8 +1117,8 @@
         "id": "valiermagic:starforge",
         "damage": 0
       },
-      "x": 408,
-      "y": 144,
+      "x": 366,
+      "y": 240,
       "main": true,
       "requires": [
         "gtnh:1148",
@@ -1158,8 +1165,8 @@
         "id": "valiermagic:socket_frame",
         "damage": 2
       },
-      "x": 456,
-      "y": 144,
+      "x": 408,
+      "y": 240,
       "requires": [
         "embers.mv.starforge"
       ],
@@ -1204,8 +1211,8 @@
         "id": "valiermagic:ember_jar",
         "damage": 0
       },
-      "x": 456,
-      "y": 96,
+      "x": 366,
+      "y": 198,
       "requires": [
         "embers.mv.starforge"
       ],
@@ -1250,8 +1257,8 @@
         "id": "valiermagic:caster_orb",
         "damage": 2
       },
-      "x": 504,
-      "y": 96,
+      "x": 408,
+      "y": 198,
       "requires": [
         "embers.mv.mantle_jar"
       ],
@@ -1296,11 +1303,14 @@
         "id": "valiermagic:tool_part",
         "damage": 3
       },
-      "x": 408,
-      "y": 192,
+      "x": 324,
+      "y": 198,
       "requires": [
         "embers.mv.starforge",
-        "embers.forged_tools"
+        {
+          "key": "embers.forged_tools",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -1368,8 +1378,8 @@
         "id": "valiermagic:reinforcing_mesh",
         "damage": 1
       },
-      "x": 456,
-      "y": 192,
+      "x": 366,
+      "y": 72,
       "requires": [
         "gtnh:1148",
         "embers.forged_tools"
@@ -1415,8 +1425,8 @@
         "id": "valiermagic:inferno_forge",
         "damage": 0
       },
-      "x": 576,
-      "y": 144,
+      "x": 450,
+      "y": 240,
       "main": true,
       "requires": [
         "gtnh:160",
@@ -1463,8 +1473,8 @@
         "id": "valiermagic:socket_frame",
         "damage": 3
       },
-      "x": 624,
-      "y": 144,
+      "x": 492,
+      "y": 198,
       "requires": [
         "embers.hv.inferno_forge"
       ],
@@ -1509,8 +1519,8 @@
         "id": "valiermagic:ember_relay",
         "damage": 0
       },
-      "x": 576,
-      "y": 96,
+      "x": 492,
+      "y": 240,
       "requires": [
         "embers.hv.inferno_forge"
       ],
@@ -1560,8 +1570,8 @@
         "id": "valiermagic:heat_coil",
         "damage": 0
       },
-      "x": 624,
-      "y": 96,
+      "x": 450,
+      "y": 282,
       "requires": [
         "embers.hv.inferno_forge"
       ],
@@ -1616,8 +1626,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 720,
-      "y": 0,
+      "x": 534,
+      "y": 198,
       "requires": [
         "gtnh:176",
         "embers.hv.resonant_frame"
@@ -1665,8 +1675,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 768,
-      "y": 0,
+      "x": 534,
+      "y": 240,
       "requires": [
         "embers.ev.astral_forge"
       ],
@@ -1713,8 +1723,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 720,
-      "y": 48,
+      "x": 30,
+      "y": 114,
       "requires": [
         "embers.codex"
       ],
@@ -1752,8 +1762,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 768,
-      "y": 48,
+      "x": 534,
+      "y": 156,
       "requires": [
         "gtnh:176",
         "embers.copper_cell"
@@ -1801,8 +1811,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 816,
-      "y": 48,
+      "x": 534,
+      "y": 114,
       "requires": [
         "embers.ev.crystal_cell"
       ],
@@ -1854,8 +1864,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 816,
-      "y": 96,
+      "x": 576,
+      "y": 72,
       "requires": [
         "embers.ev.exchange_tablet"
       ],
@@ -1908,8 +1918,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 864,
-      "y": 0,
+      "x": 576,
+      "y": 156,
       "main": true,
       "requires": [
         "gtnh:213",
@@ -1958,8 +1968,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 912,
-      "y": 0,
+      "x": 576,
+      "y": 198,
       "requires": [
         "embers.iv.ember_turbine"
       ],
@@ -2006,8 +2016,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 960,
-      "y": 0,
+      "x": 618,
+      "y": 198,
       "requires": [
         "embers.iv.ember_turbine"
       ],
@@ -2054,8 +2064,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 864,
-      "y": 96,
+      "x": 618,
+      "y": 72,
       "requires": [
         "gtnh:213",
         "embers.ev.ember_weapons"
@@ -2109,8 +2119,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1008,
-      "y": 0,
+      "x": 618,
+      "y": 156,
       "main": true,
       "requires": [
         "gtnh:1493",
@@ -2159,8 +2169,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1056,
-      "y": 0,
+      "x": 618,
+      "y": 114,
       "requires": [
         "embers.luv.dawn_reactor"
       ],
@@ -2207,8 +2217,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1008,
-      "y": 96,
+      "x": 324,
+      "y": 30,
       "requires": [
         "gtnh:1493",
         "embers.forged_tools"
@@ -2262,8 +2272,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1152,
-      "y": 0,
+      "x": 660,
+      "y": 156,
       "main": true,
       "requires": [
         "gtnh:2610",
@@ -2312,8 +2322,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1152,
-      "y": 96,
+      "x": 324,
+      "y": -12,
       "requires": [
         "gtnh:2610",
         "embers.luv.forged_hammer"
@@ -2361,8 +2371,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1296,
-      "y": 0,
+      "x": 702,
+      "y": 156,
       "main": true,
       "requires": [
         "gtnh:2613",
@@ -2411,8 +2421,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1344,
-      "y": 0,
+      "x": 702,
+      "y": 114,
       "requires": [
         "embers.uv.starfire_reactor",
         "embers.luv.ember_charger"
@@ -2460,8 +2470,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1296,
-      "y": 96,
+      "x": 366,
+      "y": -12,
       "requires": [
         "gtnh:2613",
         "embers.zpm.ember_core"
@@ -2515,8 +2525,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1440,
-      "y": 0,
+      "x": 744,
+      "y": 156,
       "main": true,
       "requires": [
         "gtnh:2616",
@@ -2565,8 +2575,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1488,
-      "y": 0,
+      "x": 744,
+      "y": 114,
       "requires": [
         "embers.uhv.ember_singularity"
       ],
@@ -2613,8 +2623,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1440,
-      "y": 96,
+      "x": 366,
+      "y": 30,
       "requires": [
         "gtnh:2616",
         "embers.uv.neutronium_runes"
@@ -2668,8 +2678,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1584,
-      "y": 0,
+      "x": 786,
+      "y": 156,
       "main": true,
       "requires": [
         "gtnh:93d3c0dd-bba1-4ef2-b510-9a4f7c0f1902",
@@ -2718,8 +2728,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1632,
-      "y": 0,
+      "x": 786,
+      "y": 114,
       "requires": [
         "embers.uev.heart_of_the_forge"
       ],
@@ -2766,8 +2776,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1584,
-      "y": 96,
+      "x": 408,
+      "y": 30,
       "requires": [
         "gtnh:93d3c0dd-bba1-4ef2-b510-9a4f7c0f1902",
         "embers.uhv.cosmic_runes"
@@ -2821,8 +2831,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1728,
-      "y": 0,
+      "x": 828,
+      "y": 156,
       "main": true,
       "requires": [
         "gtnh:bbed58f9-e43e-4cbc-b0f9-61a2e4412754",
@@ -2871,8 +2881,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1776,
-      "y": 0,
+      "x": 828,
+      "y": 114,
       "requires": [
         "embers.uiv.lattice_node"
       ],
@@ -2919,8 +2929,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1728,
-      "y": 96,
+      "x": 408,
+      "y": -12,
       "requires": [
         "gtnh:bbed58f9-e43e-4cbc-b0f9-61a2e4412754",
         "embers.uev.infinity_runes"
@@ -2974,8 +2984,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1872,
-      "y": 0,
+      "x": 870,
+      "y": 156,
       "main": true,
       "requires": [
         "gtnh:8e55efaa-a808-43f0-ab85-adad5b480442",
@@ -3024,8 +3034,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1920,
-      "y": 0,
+      "x": 870,
+      "y": 114,
       "requires": [
         "embers.umv.rift_bore"
       ],
@@ -3087,8 +3097,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 1872,
-      "y": 96,
+      "x": 450,
+      "y": -12,
       "requires": [
         "gtnh:8e55efaa-a808-43f0-ab85-adad5b480442",
         "embers.uiv.transcendent_runes"
@@ -3142,8 +3152,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 2016,
-      "y": 0,
+      "x": 912,
+      "y": 156,
       "main": true,
       "requires": [
         "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26",
@@ -3192,8 +3202,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 2064,
-      "y": 0,
+      "x": 954,
+      "y": 156,
       "requires": [
         "embers.uxv.eternal_forge"
       ],
@@ -3240,8 +3250,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 2016,
-      "y": 96,
+      "x": 912,
+      "y": 114,
       "requires": [
         "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26",
         "embers.umv.spacetime_armour"
@@ -3304,8 +3314,8 @@
         "damage": 0,
         "count": 1
       },
-      "x": 2064,
-      "y": 96,
+      "x": 450,
+      "y": 30,
       "requires": [
         "gtnh:ef023b56-e2ca-45ee-a5a8-0269b9828a26",
         "embers.umv.spacetime_runes"
@@ -3363,8 +3373,8 @@
         "id": "valiermagic:ember_dial",
         "damage": 0
       },
-      "x": 0,
-      "y": 96,
+      "x": 492,
+      "y": 114,
       "requires": [
         "embers.copper_cell"
       ],
@@ -3410,8 +3420,8 @@
         "id": "valiermagic:heat_coil",
         "damage": 0
       },
-      "x": 624,
-      "y": 48,
+      "x": 492,
+      "y": 282,
       "requires": [
         "embers.hv.inferno_forge"
       ],
@@ -3457,8 +3467,8 @@
         "id": "valiermagic:geo_separator",
         "damage": 0
       },
-      "x": 576,
-      "y": 192,
+      "x": 408,
+      "y": 282,
       "requires": [
         "embers.hv.inferno_forge"
       ],
@@ -3504,8 +3514,8 @@
         "id": "valiermagic:ember_siphon",
         "damage": 0
       },
-      "x": 624,
-      "y": 192,
+      "x": 450,
+      "y": 198,
       "requires": [
         "embers.hv.inferno_forge"
       ],
@@ -3551,8 +3561,8 @@
         "id": "valiermagic:combustion_chamber",
         "damage": 0
       },
-      "x": 720,
-      "y": 96,
+      "x": 576,
+      "y": 114,
       "requires": [
         "embers.ev.exchange_tablet"
       ],
@@ -3602,8 +3612,8 @@
         "id": "valiermagic:ember_injector",
         "damage": 0
       },
-      "x": 768,
-      "y": 96,
+      "x": 534,
+      "y": 72,
       "requires": [
         "embers.ev.exchange_tablet"
       ],

@@ -1,367 +1,370 @@
 {
- "line": "valiermagic_confluence",
- "quests": [
-  {
-   "key": "realm.worldbridge",
-   "name": "§bTwo Worlds, One Pool",
-   "desc": "§eGoal:§r Run a Worldbridge.\n\n1. On a Grand Ring of UEV, lay a Link focus bound to another Grand Ring of UEV or later in another world.\n2. Rites at either ring pay from both; goods cross between them.\n\nCodex: Worldbridge",
-   "icon": {
-    "id": "valiermagic:rite_sigil",
-    "damage": 16,
-    "count": 1
-   },
-   "x": 1728,
-   "y": 816,
-   "requires": [
-    "confluence.heartstone_uev"
-   ],
-   "tasks": [
+  "line": "valiermagic_confluence",
+  "quests": [
     {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 3
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "realm.gate",
-   "name": "§b§lA Door in the Ring",
-   "desc": "§eGoal:§r Build a Realm Gate.\n\n§eWhy§r\nThe way into the Confluence Realm and its Wardens.\n\n§eBuild§r\nTranscendent Sunsteel plates, Quintessence clusters and the Forge-Father's trophy.\n\n§eSet up§r\nPlace it inside an active Grand Ring of UIV or later. Each trip in costs 1,000 mB of the ring's Quintessence.\n\n§eUse§r\nUse it: you arrive on the Gate isle. The Return Gate there brings you back.\n\n§eBetter§r\nKeep the ring's tank piped full. Claims work there; nobody respawns in the realm.\n\n§eIf it stops§r\nNo trip: the Grand Ring is not whole or not active, the heartstone is below UIV, too little Quintessence, or it is not your team's ring.\n\nCodex: The Confluence Realm",
-   "icon": {
-    "id": "valiermagic:realm_gate",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 1896,
-   "y": 816,
-   "requires": [
-    "confluence.heartstone_uiv"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:realm_gate",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "enhancedlootbags:lootbag",
-       "damage": 14
-      }
-     ]
+      "key": "realm.worldbridge",
+      "name": "§bTwo Worlds, One Pool",
+      "desc": "§eGoal:§r Run a Worldbridge.\n\n1. On a Grand Ring of UEV, lay a Link focus bound to another Grand Ring of UEV or later in another world.\n2. Rites at either ring pay from both; goods cross between them.\n\nCodex: Worldbridge",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 16,
+        "count": 1
+      },
+      "x": 72,
+      "y": 324,
+      "requires": [
+        "confluence.heartstone_uev"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 3
+            }
+          ]
+        }
+      ]
     },
     {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 4
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "realm.enter",
-   "name": "§b§lAlways Midnight",
-   "desc": "§eGoal:§r Step into the Confluence Realm.\n\n1. Build the gate inside an active Grand Ring of UIV or later; each trip costs 1000 mB of its Quintessence.\n2. The Return Gate on the Gate isle takes you home.\n\nCodex: The Confluence Realm",
-   "icon": {
-    "id": "valiermagic:realm_stone",
-    "damage": 2,
-    "count": 1
-   },
-   "x": 1944,
-   "y": 816,
-   "requires": [
-    "realm.gate"
-   ],
-   "tasks": [
-    {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 4
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "realm.cinder_key",
-   "name": "§bCinders",
-   "desc": "§eGoal:§r Take the Warden of Cinders' key.\n\n1. Offer a Quintessence cluster at the altar on the Cinder isle.\n\nCodex: The Wardens and the Heart",
-   "icon": {
-    "id": "valiermagic:warden_key",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 1944,
-   "y": 864,
-   "requires": [
-    "realm.enter"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:warden_key",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "enhancedlootbags:lootbag",
-       "damage": 14
-      }
-     ]
+      "key": "realm.gate",
+      "name": "§b§lA Door in the Ring",
+      "desc": "§eGoal:§r Build a Realm Gate.\n\n§eWhy§r\nThe way into the Confluence Realm and its Wardens.\n\n§eBuild§r\nTranscendent Sunsteel plates, Quintessence clusters and the Forge-Father's trophy.\n\n§eSet up§r\nPlace it inside an active Grand Ring of UIV or later. Each trip in costs 1,000 mB of the ring's Quintessence.\n\n§eUse§r\nUse it: you arrive on the Gate isle. The Return Gate there brings you back.\n\n§eBetter§r\nKeep the ring's tank piped full. Claims work there; nobody respawns in the realm.\n\n§eIf it stops§r\nNo trip: the Grand Ring is not whole or not active, the heartstone is below UIV, too little Quintessence, or it is not your team's ring.\n\nCodex: The Confluence Realm",
+      "icon": {
+        "id": "valiermagic:realm_gate",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 198,
+      "y": 366,
+      "requires": [
+        "confluence.heartstone_uiv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:realm_gate",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 4
+            }
+          ]
+        }
+      ]
     },
     {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 5
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "realm.forge_key",
-   "name": "§bThe Forge",
-   "desc": "§eGoal:§r Take the Warden of the Forge's key.\n\n1. Offer a Quintessence cluster at the altar on the Forge isle. Watch for the sparks where an anvil will fall.\n\nCodex: The Wardens and the Heart",
-   "icon": {
-    "id": "valiermagic:warden_key",
-    "damage": 1,
-    "count": 1
-   },
-   "x": 1992,
-   "y": 864,
-   "requires": [
-    "realm.enter"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:warden_key",
-       "damage": 1
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "enhancedlootbags:lootbag",
-       "damage": 14
-      }
-     ]
+      "key": "realm.enter",
+      "name": "§b§lAlways Midnight",
+      "desc": "§eGoal:§r Step into the Confluence Realm.\n\n1. Build the gate inside an active Grand Ring of UIV or later; each trip costs 1000 mB of its Quintessence.\n2. The Return Gate on the Gate isle takes you home.\n\nCodex: The Confluence Realm",
+      "icon": {
+        "id": "valiermagic:realm_stone",
+        "damage": 2,
+        "count": 1
+      },
+      "x": 240,
+      "y": 366,
+      "requires": [
+        "realm.gate"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 4
+            }
+          ]
+        }
+      ]
     },
     {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 5
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "realm.heart",
-   "name": "§b§lThe Heart Opens",
-   "desc": "§eGoal:§r Open the Heart isle for your team.\n\n1. Set the three Warden Keys in the Heart Lock on the Heart isle's south edge.\n\nCodex: The Wardens and the Heart",
-   "icon": {
-    "id": "valiermagic:realm_altar",
-    "damage": 4,
-    "count": 1
-   },
-   "x": 2040,
-   "y": 840,
-   "requires": [
-    "realm.cinder_key",
-    "realm.forge_key",
-    "starrealm.dim_key"
-   ],
-   "tasks": [
-    {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 6
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "realm.gyre",
-   "name": "§b§lEye of the Storm",
-   "desc": "§eGoal:§r Take the Gyre Heart.\n\n1. Offer a Quintessence cluster at the Altar of the Heart. The Gyre pulls you in; keep your footing.\n\nCodex: The Gyre\n\n§eBefore the offering§r\nStore your UXV Heartstone away from your hotbar and main inventory. Carrying it selects the Last Light. Budget a Gyre Heart each for the Engine, the UXV Heartstone and Ascension.",
-   "icon": {
-    "id": "valiermagic:gyre_heart",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 2064,
-   "y": 840,
-   "requires": [
-    "realm.heart"
-   ],
-   "tasks": [
-    {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:gyre_heart",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
-    {
-     "type": "item",
-     "items": [
-      {
-       "id": "enhancedlootbags:lootbag",
-       "damage": 14
-      }
-     ]
+      "key": "realm.cinder_key",
+      "name": "§bCinders",
+      "desc": "§eGoal:§r Take the Warden of Cinders' key.\n\n1. Offer a Quintessence cluster at the altar on the Cinder isle.\n\nCodex: The Wardens and the Heart",
+      "icon": {
+        "id": "valiermagic:warden_key",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 282,
+      "y": 366,
+      "requires": [
+        "realm.enter"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:warden_key",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
     },
     {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 8
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "realm.engine",
-   "name": "§b§lThe Engine",
-   "desc": "§eGoal:§r Build a Confluence Engine and set the Gyre Heart in it.\n\n§eWhy§r\nA deep store that feeds all your team's circles and makes Quintessence by the bucketful.\n\n§eBuild§r\n3x3x3 of Engine Casing with the controller on top in the middle (the centre block may be anything).\nCasing: realm bricks round a plate. Controller: plates, exotic circuits, clusters, a brick.\n\n§eSet up§r\nSet the Gyre Heart in it. Feed ember and starlight. One per team.\n\n§eUse§r\n1. Build and set the heart.\n2. Your circles in that world draw from it when short.\n3. It makes 100,000 mB of Quintessence a second from 16 ember and 1 starlight each.\n\n§eBetter§r\nSneak with an empty hand to set the weather; a bound Biome Focus paints your claims. A Celestial Regulator beside it calls more night.\n\n§eIf it stops§r\nDoes nothing: a casing is missing, no Gyre Heart, or no ember and starlight.\n\nCodex: The Confluence Engine",
-   "icon": {
-    "id": "valiermagic:confluence_engine",
-    "damage": 0,
-    "count": 1
-   },
-   "x": 2112,
-   "y": 840,
-   "requires": [
-    "realm.gyre"
-   ],
-   "tasks": [
+      "key": "realm.forge_key",
+      "name": "§bThe Forge",
+      "desc": "§eGoal:§r Take the Warden of the Forge's key.\n\n1. Offer a Quintessence cluster at the altar on the Forge isle. Watch for the sparks where an anvil will fall.\n\nCodex: The Wardens and the Heart",
+      "icon": {
+        "id": "valiermagic:warden_key",
+        "damage": 1,
+        "count": 1
+      },
+      "x": 240,
+      "y": 408,
+      "requires": [
+        "realm.enter"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:warden_key",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
     {
-     "type": "retrieval",
-     "items": [
-      {
-       "id": "valiermagic:confluence_engine",
-       "damage": 0
-      }
-     ],
-     "consume": false
-    }
-   ],
-   "rewards": [
+      "key": "realm.heart",
+      "name": "§b§lThe Heart Opens",
+      "desc": "§eGoal:§r Open the Heart isle for your team.\n\n1. Set the three Warden Keys in the Heart Lock on the Heart isle's south edge.\n\nCodex: The Wardens and the Heart",
+      "icon": {
+        "id": "valiermagic:realm_altar",
+        "damage": 4,
+        "count": 1
+      },
+      "x": 324,
+      "y": 408,
+      "requires": [
+        "realm.cinder_key",
+        {
+          "key": "realm.forge_key",
+          "type": "implicit"
+        },
+        "starrealm.dim_key"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 6
+            }
+          ]
+        }
+      ]
+    },
     {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 8
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "realm.ascension",
-   "name": "§b§lAscendant",
-   "desc": "§eGoal:§r Ascend.\n\n1. On a Grand Ring with the UXV heartstone: the Sigil of Ascension, one of every token on the plinths, and you on the stone in a full set of UXV Confluence Plate.\n2. Once, for good: you fly at no cost, never take fall damage, and your circles run at half cost in your claims.\n\nCodex: Ascension\n\n§eLast check§r\nReturn the UXV Heartstone to the Grand Ring. Assemble four pieces of Confluence Plate, each around a UXV Kindled Core. The Confluence Ascendant socket suit cannot satisfy this check.\n\nUse circuit 4 in a UXV Athanor for the cores. Per core, supply four Confluent Magmatter plates, two salts of the same aspect and 204800 mB Quintessence at defaults. Try one first with four fluid input hatches and continuous ember and starlight.\n\nWear the Plate and remain on the Stone for all 1200 ticks. The ten tokens include a separate Gyre Heart. Reserve 64 million ember, 4 million starlight and 256000 mB Quintessence for the rite.",
-   "icon": {
-    "id": "valiermagic:rite_sigil",
-    "damage": 17,
-    "count": 1
-   },
-   "x": 2232,
-   "y": 840,
-   "requires": [
-    "realm.engine",
-    "starrealm.last_light"
-   ],
-   "tasks": [
+      "key": "realm.gyre",
+      "name": "§b§lEye of the Storm",
+      "desc": "§eGoal:§r Take the Gyre Heart.\n\n1. Offer a Quintessence cluster at the Altar of the Heart. The Gyre pulls you in; keep your footing.\n\nCodex: The Gyre\n\n§eBefore the offering§r\nStore your UXV Heartstone away from your hotbar and main inventory. Carrying it selects the Last Light. Budget a Gyre Heart each for the Engine, the UXV Heartstone and Ascension.",
+      "icon": {
+        "id": "valiermagic:gyre_heart",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 366,
+      "y": 408,
+      "requires": [
+        "realm.heart"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:gyre_heart",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 8
+            }
+          ]
+        }
+      ]
+    },
     {
-     "type": "checkbox"
-    }
-   ],
-   "rewards": [
+      "key": "realm.engine",
+      "name": "§b§lThe Engine",
+      "desc": "§eGoal:§r Build a Confluence Engine and set the Gyre Heart in it.\n\n§eWhy§r\nA deep store that feeds all your team's circles and makes Quintessence by the bucketful.\n\n§eBuild§r\n3x3x3 of Engine Casing with the controller on top in the middle (the centre block may be anything).\nCasing: realm bricks round a plate. Controller: plates, exotic circuits, clusters, a brick.\n\n§eSet up§r\nSet the Gyre Heart in it. Feed ember and starlight. One per team.\n\n§eUse§r\n1. Build and set the heart.\n2. Your circles in that world draw from it when short.\n3. It makes 100,000 mB of Quintessence a second from 16 ember and 1 starlight each.\n\n§eBetter§r\nSneak with an empty hand to set the weather; a bound Biome Focus paints your claims. A Celestial Regulator beside it calls more night.\n\n§eIf it stops§r\nDoes nothing: a casing is missing, no Gyre Heart, or no ember and starlight.\n\nCodex: The Confluence Engine",
+      "icon": {
+        "id": "valiermagic:confluence_engine",
+        "damage": 0,
+        "count": 1
+      },
+      "x": 408,
+      "y": 408,
+      "requires": [
+        "realm.gyre"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiermagic:confluence_engine",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 8
+            }
+          ]
+        }
+      ]
+    },
     {
-     "type": "item",
-     "items": [
-      {
-       "id": "dreamcraft:CoinDarkWizardIV",
-       "damage": 0,
-       "count": 16
-      }
-     ]
+      "key": "realm.ascension",
+      "name": "§b§lAscendant",
+      "desc": "§eGoal:§r Ascend.\n\n1. On a Grand Ring with the UXV heartstone: the Sigil of Ascension, one of every token on the plinths, and you on the stone in a full set of UXV Confluence Plate.\n2. Once, for good: you fly at no cost, never take fall damage, and your circles run at half cost in your claims.\n\nCodex: Ascension\n\n§eLast check§r\nReturn the UXV Heartstone to the Grand Ring. Assemble four pieces of Confluence Plate, each around a UXV Kindled Core. The Confluence Ascendant socket suit cannot satisfy this check.\n\nUse circuit 4 in a UXV Athanor for the cores. Per core, supply four Confluent Magmatter plates, two salts of the same aspect and 204800 mB Quintessence at defaults. Try one first with four fluid input hatches and continuous ember and starlight.\n\nWear the Plate and remain on the Stone for all 1200 ticks. The ten tokens include a separate Gyre Heart. Reserve 64 million ember, 4 million starlight and 256000 mB Quintessence for the rite.",
+      "icon": {
+        "id": "valiermagic:rite_sigil",
+        "damage": 17,
+        "count": 1
+      },
+      "x": 366,
+      "y": 366,
+      "requires": [
+        "realm.engine",
+        "starrealm.last_light"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 16
+            }
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

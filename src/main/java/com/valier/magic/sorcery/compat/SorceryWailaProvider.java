@@ -45,7 +45,8 @@ public final class SorceryWailaProvider implements IWailaDataProvider {
             com.valier.magic.sorcery.machine.TileObservatory.class,
             com.valier.magic.sorcery.machine.TileAstralGateway.class,
             com.valier.magic.sorcery.athanor.TileLensHatch.class,
-            com.valier.magic.sorcery.athanor.TileStarRetort.class }) registrar.registerNBTProvider(p, c);
+            com.valier.magic.sorcery.athanor.TileStarRetort.class,
+            com.valier.magic.sorcery.fallen.TileFallenStar.class }) registrar.registerNBTProvider(p, c);
         for (Class<?> c : new Class<?>[] { BlockLuminousTable.class, BlockStarlightGenerator.class,
             BlockLightwell.class, BlockStarlightLens.class, BlockRockCrystalOre.class, BlockAquamarineOre.class,
             com.valier.magic.sorcery.machine.BlockAttunementAltar.class,
@@ -54,7 +55,15 @@ public final class SorceryWailaProvider implements IWailaDataProvider {
             com.valier.magic.sorcery.machine.BlockLuvMachine.class,
             com.valier.magic.sorcery.machine.BlockAstralGateway.class,
             com.valier.magic.sorcery.athanor.BlockLensHatch.class,
-            com.valier.magic.sorcery.athanor.BlockStarRetort.class }) registrar.registerBodyProvider(p, c);
+            com.valier.magic.sorcery.athanor.BlockStarRetort.class,
+            com.valier.magic.sorcery.fallen.BlockFallenStar.class }) registrar.registerBodyProvider(p, c);
+        registrar.registerStackProvider(p, com.valier.magic.sorcery.fallen.BlockFallenStar.class);
+        registrar.registerHeadProvider(p, com.valier.magic.sorcery.fallen.BlockFallenStar.class);
+    }
+
+    /** A fallen star has no item of its own, so WAILA would call it "Unnamed": it shows the Cinder it holds, and its own name. */
+    private static boolean star(IWailaDataAccessor accessor) {
+        return accessor != null && accessor.getBlock() instanceof com.valier.magic.sorcery.fallen.BlockFallenStar;
     }
 
     @Override
@@ -80,12 +89,16 @@ public final class SorceryWailaProvider implements IWailaDataProvider {
 
     @Override
     public ItemStack getWailaStack(IWailaDataAccessor accessor, IWailaConfigHandler config) {
-        return null;
+        return star(accessor) ? new ItemStack(com.valier.magic.sorcery.fallen.FallenStars.cinder) : null;
     }
 
     @Override
     public List<String> getWailaHead(ItemStack stack, List<String> tip, IWailaDataAccessor accessor,
         IWailaConfigHandler config) {
+        if (tip != null && star(accessor)) {
+            tip.clear();
+            tip.add(SorceryWaila.WHITE + accessor.getBlock().getLocalizedName());
+        }
         return tip;
     }
 
