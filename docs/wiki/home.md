@@ -41,6 +41,12 @@ tabs for Basics, Ember, Starlight, Confluence, Forgecraft and Fairies.
 A [Fairy Bower](/guides/fairies.html) raises fairies the way an apiary raises bees, without flowers, weather or luck: you
 choose every brood. Their dust feeds magic, and every bee in the pack has a fairy that makes its combs.
 
+## New in 1.11.0
+
+- **[The quest book](/guides/quests.html)** is laid out anew: short lines, and a chapter of its own for alchemy, automata
+  and combined gear.
+- A fallen star tells you how to take it, and when it fades.
+
 ## New in 1.10.0
 
 - **[Regalia](/pages/hybrid/regalia.html):** a set for every age that gives forged gear powers, and
@@ -50,7 +56,7 @@ choose every brood. Their dust feeds magic, and every bee in the pack has a fair
 
 ## Where to start
 
-1. [Install Valier Magic 1.10.0](/guides/install.html): the download, and what players and server operators do.
+1. [Install Valier Magic 1.11.0](/guides/install.html): the download, and what players and server operators do.
 2. [Getting started](/guides/getting-started.html): the book, the research map, the quest line and what to build first.
 3. [Your first ember](/guides/first-ember.html) in the Steam Age.
 4. [Your first starlight](/guides/first-starlight.html) at LV.

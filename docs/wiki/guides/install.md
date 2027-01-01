@@ -1,5 +1,5 @@
 ---
-title: Installing Valier Magic 1.10.0
+title: Installing Valier Magic 1.11.0
 ages: [steam]
 systems: [world]
 ---
@@ -7,7 +7,7 @@ Valier Magic is one jar for **GT New Horizons 2.9.2** (Minecraft 1.7.10, Forge 1
 so the server and every player need the same version: Forge turns away a player whose Valier Magic differs from the
 server's.
 
-The Valier server runs **1.10.0** since 30 December 2026.
+The Valier server runs **1.11.0** since 1 January 2027.
 
 **Download:** [valiermagic.jar](https://github.com/Eggonomicon/Valier-Magic/releases/latest/download/valiermagic.jar)
 (always the newest release; the release page lists every version).
@@ -46,6 +46,13 @@ The Valier server runs **1.10.0** since 30 December 2026.
 **Upgrading from 1.0.x:** replace the jar. Everything built with 1.0 keeps working. Version 1.1 adds Confluence
 Circles: new blocks and items, a second quest chapter (added at start, as the first one is), new research on the Codex's
 Confluence tab, and summoned bosses. It changes no world generation, so there's no new retro-gen pass.
+
+**1.11.0** (1 January 2027; replace the jar, players must update their client too):
+- **Tidy quest pages:** every quest stands beside the one that leads to it, and far links show only while the mouse is on
+  a quest. Nobody loses progress.
+- **A sixth quest chapter,** Workshop, for alchemy, automata and combined gear. They stood in the Confluence chapter.
+- **A fallen star says what it is** when you look at it: its name, how to take it while it is hot, and the minutes until it
+  fades.
 
 **1.10.0** (30 December 2026; replace the jar, players must update their client too):
 - **[Regalia](/pages/hybrid/regalia.html):** 14 sets of looks and powers for forged armour, pickaxe, axe and sword, with

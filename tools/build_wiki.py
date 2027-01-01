@@ -28,7 +28,7 @@ WIKI = REPO / "docs" / "wiki"
 SITE = WIKI / "site"
 
 SCHOOLS = {"embers": "Embers", "sorcery": "Sorcery", "hybrid": "Both arts", "fae": "Fairies", "core": "Core"}
-VERSION = "1.10.0"  # the live version this site describes
+VERSION = "1.11.0"  # the live version this site describes
 TWEAKS = "https://eggonomicon.github.io/GTNH_Mods/"  # the server's other wiki, which has the same theme button
 AGES = ["steam", "lv", "mv", "hv", "ev", "iv", "luv", "zpm", "uv", "uhv", "uev", "uiv", "umv", "uxv"]
 AGE_NAMES = {"steam": "Steam", "lv": "LV", "mv": "MV", "hv": "HV", "ev": "EV", "iv": "IV", "luv": "LuV", "zpm": "ZPM",
@@ -284,7 +284,7 @@ class Data:
         for p in sorted((REPO / "quests").glob("*.json")):
             d = json.loads(p.read_text(encoding="utf-8"))
             if "quests" in d:
-                self.lessons[p.stem] = (d["line"], d["quests"])
+                self.lessons[p.stem] = (d["quests"][0].get("line", d["line"]), d["quests"])  # 1.11: three groups have a page of their own
                 for q in d["quests"]:
                     self.chapter[q["key"]] = p.stem
 

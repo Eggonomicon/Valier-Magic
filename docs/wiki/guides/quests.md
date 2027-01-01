@@ -3,7 +3,7 @@ title: The quest line
 ages: [steam, lv]
 systems: [quests, research]
 ---
-Valier Magic has five chapters in GTNH's quest book, 315 quests in all. This guide explains how it is laid out, how its quests teach
+Valier Magic has six chapters in GTNH's quest book, 315 quests in all. This guide explains how it is laid out, how its quests teach
 the mod, and how it stays in the book after a pack update.
 
 ## Where to find it
@@ -13,7 +13,8 @@ Open the quest book. The chapters stand together, after Adept Thaumaturgy:
 | Chapter | What it teaches |
 |---|---|
 | **Valier Magic** | ember and starlight, from the first bore to UXV |
-| **Valier Magic: Confluence** | circles, alchemy, automata, combined gear and the realm |
+| **Valier Magic: Confluence** | circles and the realm |
+| **Valier Magic: Workshop** | alchemy, automata and combined gear, in any order |
 | **Valier Magic: Forgecraft** | forged armour and weapons, the Grand Forge, and [Regalia](/pages/hybrid/regalia.html) |
 | **Valier Magic: Fairies** | from the first brood to a fairy for every bee |
 | **Valier Magic: Fieldwork** | a workshop for every age, Steam to UXV |
@@ -28,7 +29,9 @@ result. Seven extra trials are optional side workshops.
 
 ## How it is laid out
 
-- In the first chapter, quests run in columns by GT age, from Steam on the left to UXV on the right.
+- Every quest stands beside the one that leads to it. A backbone runs from left to right through the ages, from Steam to
+  UXV, and side quests branch off it.
+- A line to a quest far away shows only while the mouse is on one of the two.
 - **Ember** and **Confluence** quests (the hybrids, sockets, forged tools) run along the top; **Starlight** quests along
   the bottom.
 - Each age's first quest needs GTNH's own tier quest (Welcome to Tier 0.5, Steam!; Welcome to Tier 1, LV; Tier 2 (MV);
